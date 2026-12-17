@@ -1,6 +1,7 @@
-# Internal review logs and social staging (kept out of public repo)
+# Internal review logs, social staging, and arXiv upload tarballs (kept out of public repo)
 reviews/
 social_and_dxrg/
+arxiv_bundles/
 
 # LaTeX build intermediates
 paper/*.aux
@@ -11,6 +12,14 @@ paper/*.out
 paper/*.toc
 paper/*.blg
 paper/*.synctex.gz
+papers/*/*.aux
+papers/*/*.fdb_latexmk
+papers/*/*.fls
+papers/*/*.log
+papers/*/*.out
+papers/*/*.toc
+papers/*/*.blg
+papers/*/*.synctex.gz
 
 # Python & OS clutter
 __pycache__/

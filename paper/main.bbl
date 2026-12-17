@@ -18,10 +18,16 @@ T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
 \newblock arXiv preprint arXiv:2604.26091, April 2026.
 
 \bibitem{barton2026continuousrecord}
-T.J. Barton and {DX Research Group}.
+T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
+  Brian Bergeron, and Hunter Goodreau.
 \newblock What {LLM} trading agents actually do in production: A six-month,
   population-scale record from two fleets.
 \newblock arXiv preprint arXiv:2609.05663, September 2026.
+
+\bibitem{baur1983complexity}
+Walter Baur and Volker Strassen.
+\newblock The complexity of partial derivatives.
+\newblock {\em Theoretical Computer Science}, 22(3):317--330, 1983.
 
 \bibitem{becker2011knapsacks}
 Anja Becker, Jean-S{\'e}bastien Coron, and Antoine Joux.
@@ -29,11 +35,35 @@ Anja Becker, Jean-S{\'e}bastien Coron, and Antoine Joux.
 \newblock In {\em Advances in Cryptology -- EUROCRYPT 2011}, volume 6632 of
   {\em Lecture Notes in Computer Science}, pages 364--385. Springer, 2011.
 
+\bibitem{berkowitz1984computing}
+Stuart~J. Berkowitz.
+\newblock On computing the determinant in small parallel time using a small
+  number of processors.
+\newblock {\em Information Processing Letters}, 18(3):147--150, 1984.
+
 \bibitem{burgisser1997algebraic}
 Peter B{\"u}rgisser, Michael Clausen, and M.~Amin Shokrollahi.
 \newblock {\em Algebraic Complexity Theory}, volume 315 of {\em Grundlehren der
   mathematischen Wissenschaften}.
 \newblock Springer-Verlag, Berlin, Heidelberg, 1997.
+
+\bibitem{cayley1848resultant}
+Arthur Cayley.
+\newblock Note sur les fonctions semblables de plusieurs racines d'une
+  {\'e}quation.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik}, 38:93--96,
+  1848.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{ducos2000optimizations}
+Lionel Ducos.
+\newblock Optimizations of the subresultant algorithm.
+\newblock {\em Journal of Pure and Applied Algebra}, 145(2):149--163, 2000.
 
 \bibitem{eagen2022divisors}
 Liam Eagen.
@@ -70,6 +100,12 @@ Nick Howgrave-Graham and Antoine Joux.
 \newblock In {\em Advances in Cryptology -- EUROCRYPT 2010}, volume 6110 of
   {\em Lecture Notes in Computer Science}, pages 235--256. Springer, 2010.
 
+\bibitem{kaltofen2001determinants}
+Erich Kaltofen and Gilles Villard.
+\newblock On the complexity of computing determinants.
+\newblock In {\em Computer Mathematics (Proceedings of ASCM 2001)}, pages
+  13--27. World Scientific, 2001.
+
 \bibitem{liu2026eprint3020}
 Shuchang Liu, Bingsheng Zhang, and Kui Ren.
 \newblock A deterministic subexponential-time algorithm for the discrete
@@ -82,12 +118,23 @@ Kurt Mahler.
 \newblock {\em Journal of the London Mathematical Society}, s1-15(2):115--123,
   1940.
 
+\bibitem{prouhet1851memoire}
+Eug{\`e}ne Prouhet.
+\newblock M{\'e}moire sur quelques relations entre les puissances des nombres.
+\newblock {\em Comptes Rendus de l'Acad{\'e}mie des Sciences}, 33:225, 1851.
+
 \bibitem{saroha2026eprint3145}
 Ajitesh Saroha.
 \newblock The deterministic discrete-logarithm algorithm of {L}iu, {Z}hang and
   {R}en is slower than exhaustive search below $2^{2^{2^{524279}}}$: A
   parameter fix, and an extension to every elliptic curve.
 \newblock Cryptology ePrint Archive, Paper 2026/3145, 2026.
+
+\bibitem{schroeppel1981knapsack}
+Richard Schroeppel and Adi Shamir.
+\newblock A {$T = O(2^{n/2})$}, {$S = O(2^{n/4})$} algorithm for certain
+  {NP}-complete problems.
+\newblock {\em SIAM Journal on Computing}, 10(3):456--464, 1981.
 
 \bibitem{semaev2004summation}
 Igor Semaev.
@@ -106,5 +153,10 @@ Joseph~H. Silverman.
 \newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
   Texts in Mathematics}.
 \newblock Springer, second edition, 2009.
+
+\bibitem{strassen1969gaussian}
+Volker Strassen.
+\newblock Gaussian elimination is not optimal.
+\newblock {\em Numerische Mathematik}, 13(4):354--356, 1969.
 
 \end{thebibliography}

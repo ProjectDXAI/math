@@ -1,0 +1,112 @@
+\begin{thebibliography}{10}
+
+\bibitem{allouche2003automatic}
+Jean-Paul Allouche and Jeffrey Shallit.
+\newblock {\em Automatic Sequences: Theory, Applications, Generalizations}.
+\newblock Cambridge University Press, 2003.
+
+\bibitem{barton2026operatinglayercontrols}
+T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
+  Brian Bergeron, and Hunter Goodreau.
+\newblock Operating-layer controls for onchain language-model agents under real
+  capital.
+\newblock arXiv preprint arXiv:2604.26091, 2026.
+
+\bibitem{barton2026continuousrecord}
+T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
+  Brian Bergeron, and Hunter Goodreau.
+\newblock What {LLM} trading agents actually do in production: A six-month,
+  population-scale record from two fleets.
+\newblock arXiv preprint arXiv:2609.05663, 2026.
+
+\bibitem{colbourn2000quorum}
+Charles~J. Colbourn and Alan C.~H. Ling.
+\newblock Quorums from difference covers.
+\newblock {\em Information Processing Letters}, 75(1-2):9--12, 2000.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{flajolet1990random}
+Philippe Flajolet and Andrew~M. Odlyzko.
+\newblock Random mapping statistics.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT '89}, volume 434 of {\em
+  Lecture Notes in Computer Science}, pages 329--354. Springer, 1990.
+
+\bibitem{forster2002signrank}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{gardner1997discrete}
+Richard~J. Gardner and Peter Gritzmann.
+\newblock Discrete tomography: Determination of finite sets by {X}-rays.
+\newblock {\em Transactions of the American Mathematical Society},
+  349(6):2271--2295, 1997.
+
+\bibitem{gowers2025marton}
+W.~T. Gowers, Ben Green, Freddie Manners, and Terence Tao.
+\newblock On a conjecture of {M}arton.
+\newblock {\em Annals of Mathematics}, 201(2), 2025.
+
+\bibitem{horowitz1974partitions}
+Ellis Horowitz and Sartaj Sahni.
+\newblock Computing partitions with applications to the knapsack problem.
+\newblock {\em Journal of the ACM}, 21(2):277--292, 1974.
+
+\bibitem{kingman1982coalescent}
+J.~F.~C. Kingman.
+\newblock The coalescent.
+\newblock {\em Stochastic Processes and their Applications}, 13(3):235--248,
+  1982.
+
+\bibitem{kushilevitz1997communication}
+Eyal Kushilevitz and Noam Nisan.
+\newblock {\em Communication Complexity}.
+\newblock Cambridge University Press, 1997.
+
+\bibitem{madiman2012entropy}
+Mokshay Madiman, Adam~W. Marcus, and Prasad Tetali.
+\newblock Entropy and set cardinality inequalities for partition-determined
+  functions.
+\newblock {\em Random Structures \& Algorithms}, 40(4):399--424, 2012.
+
+\bibitem{naslund2017upper}
+Eric Naslund and Will Sawin.
+\newblock Upper bounds for sunflower-free sets.
+\newblock {\em Forum of Mathematics, Sigma}, 5:e15, 2017.
+
+\bibitem{prouhet1851memoire}
+Eug{\`e}ne Prouhet.
+\newblock M{\'e}moire sur quelques relations entre les puissances des nombres.
+\newblock {\em Comptes Rendus de l'Acad{\'e}mie des Sciences}, 33:225, 1851.
+
+\bibitem{ryser1957combinatorial}
+H.~J. Ryser.
+\newblock Combinatorial properties of matrices of zeros and ones.
+\newblock In {\em Classic Papers in Combinatorics}, pages 269--275.
+  Birkh{\"a}user, 2009.
+\newblock Originally published in \emph{Canadian Journal of Mathematics} 9
+  (1957), 371--377.
+
+\bibitem{schroeppel1981knapsack}
+Richard Schroeppel and Adi Shamir.
+\newblock A {$T = O(2^{n/2})$}, {$S = O(2^{n/4})$} algorithm for certain
+  {NP}-complete problems.
+\newblock {\em SIAM Journal on Computing}, 10(3):456--464, 1981.
+
+\bibitem{tao2010entropy}
+Terence Tao.
+\newblock Sumset and inverse sumset theory for {S}hannon entropy.
+\newblock {\em Combinatorics, Probability and Computing}, 19(4):603--639, 2010.
+
+\bibitem{vanoorschot1999parallel}
+Paul~C. van Oorschot and Michael~J. Wiener.
+\newblock Parallel collision search with cryptanalytic applications.
+\newblock {\em Journal of Cryptology}, 12(1):1--28, 1999.
+
+\end{thebibliography}

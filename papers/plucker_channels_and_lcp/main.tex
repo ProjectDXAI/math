@@ -1,9 +1,11 @@
 \documentclass[11pt]{article}
+\pdfoutput=1
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
@@ -24,68 +26,102 @@
 \sloppy
 
 \title{\textbf{Compound Pl\"ucker Contraction for Division-Free Resultants, Bipartite Separation Rank of Dynamical Channels, and Rank-2 Cauchy--Loewner Complementarity}}
-\author{T.J.\ Barton and DX Research Group\\
-\texttt{dxrg.ai} \quad \texttt{https://github.com/ProjectDXAI/math}}
-\date{December 17, 2026}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Structured bilinear forms of Cauchy and B\'ezoutian displacement type govern elimination theory, separated communication across iterated polynomial channels, and active-set linear complementarity optimization. We establish three self-contained algebraic and algorithmic results in these general settings, accompanied by three standalone zero-import, empty-axiom (\texttt{[]}) Lean~4.37.0 proof modules (\texttt{600} machine-checked theorems across \texttt{5,978} lines) and a deterministic multi-ring verification suite (\texttt{verify\_plucker\_channels\_and\_lcp.py}):
+Structured bilinear operators of Cauchy and B\'ezoutian displacement type govern three fundamental problems in symbolic computation, algebraic complexity, and algorithmic optimization: division-free univariate resultant evaluation over arbitrary commutative rings, bipartite tensor and communication complexity across iterated polynomial channels, and active-set pivoting in linear complementarity problems. We establish new constructive upper bounds, algebraic lower bounds, and exact structural characterizations across all three settings, accompanied by three standalone zero-import, empty-axiom (\texttt{[]}) Lean~4.37.0 proof modules ($600$ machine-checked theorems across $5{,}978$ lines) and a deterministic multi-ring verification suite:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Division-Free Quartic and Quintic Resultants via Double Compound Pl\"ucker Contraction:} Over any commutative unital ring $R$ (including characteristic~$2$ and rings with zero divisors), combining a $9$-product $2 \times 4$ Pl\"ucker wedge pivot with two row-incidence B\'ezoutian syzygies and two compound Grassmann--Pl\"ucker identities collapses the final $4 \times 4$ Laplace expansion into three products, computing monic $\Res_{4,4}$ in \textbf{$26$ non-scalar multiplications} (down from $343$ Sylvester, $40$ direct B\'ezoutian, and $31$ single-stage Pl\"ucker) and monic $\Res_{5,4}$ in \textbf{$30$ multiplications} (down from $833$ Sylvester). Over $\mathbb{F}_2$, polar-rank certification proves that the $3$-product final bilinear stage is minimal on the $9$-wire compound interface, and inhomogeneous degree-$3$ wire-reuse analysis proves that $12$ multiplications remain minimal for $\Res_{3,3}$ even when all $5$ split-quadratic wedge wires and $6$ input coefficients remain accessible.
-\item \textbf{Bipartite Separation Rank of Dynamical Polynomial Channels and Separation from Ritt Integrability:} For product channels $F_{w,\delta,k}(x,\mathbf{y}) = \prod_{t=0}^{w-1} K(u_t(x), y_{t \bmod k})$ along polynomial or rational orbits, we prove that Ritt polynomial commutativity ($f \circ g = g \circ f$) does not induce bipartite rank collapse: for every width $w \ge 5$, all iterated quadratic maps $u_{t+1} = u_t^2 + c$ (including integrable power and Chebyshev maps $c \in \{0, -2\}$ as well as generic $c$) saturate full two-slot right capacity on $(1 + u v)^\delta$. Conversely, on $K(u, v) = 1 + u^2 v^2$, distinct geometric cycles of order $2(w - 1)$ at widths $w = 2^s + 1$ hold separated rank at constant $6$ ($2$ slots) and $10$ ($4$ slots) ($43{,}691\times$ below step-$5$ progressions at $w = 262{,}145$), while consecutive Dickson polynomial channels obey an exact Euler-totient partial-cycle rank-deficit law across certified odd widths $3 \le w \le 63$ plus an $18$-term Laurent functional at infinity for $\delta = 2, w \ge 35$.
-\item \textbf{Rank-2 Displacement Invariance of Cauchy--Loewner Homogeneous Linear Complementarity:} Over any commutative ring $R$, adding rank-$1$ feasibility regularization $\mathbf{1}\mathbf{1}^\top$ to a Cauchy matrix preserves rank-$2$ displacement structure, and all four blocks of a Principal Pivot Transform (PPT) preserve exact rank-$2$ Cauchy--Loewner generators under $O(n)$ vector updates, replacing $O(n^3)$ dense active-set Gaussian pivots in homogeneous linear complementarity problems.
+\item \textbf{Division-Free Quartic and Quintic Resultants in $26$ and $30$ Products:} Over any commutative unital ring $R$ (including characteristic~$2$ and modular word rings $\mathbb{Z}/2^{64}\mathbb{Z}$ with zero divisors), coupling a $9$-product $2 \times 4$ Pl\"ucker wedge pivot with two row-incidence B\'ezoutian syzygies and two row-pair compound Grassmann--Pl\"ucker identities collapses the $4 \times 4$ Laplace expansion into three bilinear products, evaluating monic $\Res_{4,4}$ in \textbf{$26$ non-scalar multiplications} (versus $343$ Sylvester and $40$ direct B\'ezoutian) and monic $\Res_{5,4}$ in \textbf{$30$ multiplications} (versus $833$ Sylvester). Over $\mathbb{F}_2$, polar-rank certification proves that $3$ final-stage products are minimal on the $9$-wire compound interface, and inhomogeneous degree-$3$ wire-reuse analysis proves that $12$ multiplications remain minimal for $\Res_{3,3}$ even when all $5$ split-quadratic wedge wires and $6$ input coefficients remain accessible.
+\item \textbf{Bipartite Separation Rank of Dynamical Polynomial Channels:} For product channels $\mathcal{F}_{w,k}(x;\mathbf{y}) = \prod_{t=0}^{w-1} K(u_t(x), y_{t \bmod k})$ along polynomial orbits, we prove that Ritt polynomial integrability ($f \circ g = g \circ f$) does not induce bipartite rank collapse: for every width $w \ge 5$, all iterated quadratic maps $u_{t+1} = u_t^2 + c$ (including integrable power and Chebyshev maps $c \in \{0, -2\}$ as well as generic chaotic $c$) saturate full two-slot right monomial capacity on $(1 + u v)^\delta$. Conversely, on $K(u, v) = 1 + u^2 v^2$, distinct geometric cycles of order $2(w - 1)$ at widths $w = 2^s + 1$ hold separated rank at constant $6$ ($2$ slots) and $10$ ($4$ slots) ($43{,}691\times$ below step-$5$ progressions at $w = 262{,}145$), while consecutive Dickson channels obey an exact Euler-totient partial-cycle rank-deficit law across certified odd widths $3 \le w \le 63$ plus an $18$-term Laurent functional at infinity for $\delta = 2, w \ge 35$.
+\item \textbf{Rank-2 Cauchy--Loewner Invariance in Linear Complementarity:} Over any commutative ring $R$, rank-$1$ feasibility regularization $M = C + \mathbf{1}\mathbf{1}^\top$ and all four Schur-complement blocks of a Principal Pivot Transform (PPT) preserve exact displacement rank~$2$ under $O(n)$ vector generator updates, replacing $\Theta(n^2)$ per-pivot dense active-set updates in homogeneous linear complementarity solvers.
 \end{enumerate}
 \end{abstract}
 
-\section{Introduction and Formal Verification Inventory}
+\noindent\textbf{ACM Subject Areas / Keywords:} Symbolic and algebraic manipulation (\texttt{cs.SC}); Algebraic complexity theory and communication complexity (\texttt{cs.CC}); Data structures and structured matrix algorithms (\texttt{cs.DS}); Algorithmic game theory and linear complementarity (\texttt{cs.GT}); Interactive theorem proving (Lean~4).
 
-Let $R$ be an arbitrary commutative unital ring. Many classical elimination and optimization algorithms rely on field divisions (Euclidean polynomial remainder sequences, Gaussian pivot elimination, or Schur complements with rational rescaling) that fail over rings with zero divisors, modular word rings $\mathbb{Z}/2^{64}\mathbb{Z}$, or finite fields of small characteristic. At the same time, naive division-free determinants (Sylvester matrices or Samuelson--Berkowitz Hessenberg reductions) ignore the displacement and Grassmann--Pl\"ucker syzygies linking adjacent minors.
+\section{Introduction}
+\label{sec:intro}
 
-This paper develops a unified, curve-free algebraic theory of compound Pl\"ucker elimination, dynamical bipartite channel separation rank, and rank-$2$ Cauchy--Loewner pivot invariance. Every algebraic identity and discrete structural bound is formalized in bare-kernel Lean~4.37.0 with zero \texttt{import} statements, zero \texttt{sorry} placeholders, and empty axiom footprints (\texttt{[]}). Table~\ref{tab:lean_map} lists the three Lean~4 modules and companion certificates.
+\subsection{Division-Free Elimination, Bipartite Channel Complexity, and Structured Pivots}
+
+Elimination algorithms in computer algebra and scientific computing face a structural tension between asymptotic division-based speed and universal ring soundness. Classical Euclidean and subresultant polynomial remainder sequences~\cite{ducos2000optimizations} achieve quadratic arithmetic complexity over fields, yet divide by intermediate leading coefficients that can vanish or become zero divisors over modular machine-word rings ($\mathbb{Z}/2^{64}\mathbb{Z}$), dual-number rings ($R[\varepsilon]/(\varepsilon^2)$), and finite-characteristic arithmetic circuits in zero-knowledge proof systems~\cite{eagen2022divisors}. Conversely, classical division-free determinant algorithms, including expanding the $(m+n) \times (m+n)$ Sylvester matrix, Samuelson--Berkowitz Hessenberg reductions~\cite{berkowitz1984computing}, and general division-free determinant straight-line programs~\cite{strassen1969gaussian,baur1983complexity,kaltofen2001determinants,burgisser1997algebraic}, ignore the Pl\"ucker incidence relations linking entries of the B\'ezoutian matrix~\cite{bezout1779theorie,cayley1848resultant}. Even direct evaluation of the $3 \times 3$ and $4 \times 4$ B\'ezoutian determinants requires $15$ and $40$ non-scalar multiplications for monic cubic and quartic pairs.
+
+A closely connected phenomenon governs algebraic communication complexity~\cite{nisan1991lower,kushilevitz1997communication} and structured equilibrium optimization~\cite{lemke1965bimatrix,cottle1992lcp}. When a bivariate polynomial kernel $K(u, v)$ is iterated along a dynamical orbit $u_0(x), u_1(x), \dots, u_{w-1}(x)$ and coupled cyclically to right slot variables $y_0, \dots, y_{k-1}$, the minimum number of separated products $\sum_{j=1}^r f_j(x) g_j(\mathbf{y})$ across the $(x \mid \mathbf{y})$ partition determines exact one-way algebraic communication complexity, algebraic branching program width~\cite{nisan1991lower}, and post-resultant tensor contraction cost. Similarly, when solving Homogeneous Linear Complementarity Problems ($\mathrm{HLCP}$) on Cauchy--Loewner kernels $C_{ij} = (\alpha_i - \beta_j)^{-1}$~\cite{kailath1979displacement,gohberg1994fast}, adding the rank-$1$ normalization matrix $\mathbf{1}\mathbf{1}^\top$ and executing active-set Principal Pivot Transforms ($\mathrm{PPT}$)~\cite{cottle1992lcp} appears at first sight to destroy Cauchy structure and force $\Theta(n^2)$ dense matrix updates per pivot.
+
+In this paper we resolve all three problems through explicit division-free ring identities and finite-field rank certificates:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Compound Pl\"ucker contraction for $\Res_{4,4}$ and $\Res_{5,4}$ (Section~\ref{sec:resultants}):} By separating even rows $(0,2)$ from odd rows $(1,3)$ of the $4 \times 4$ symmetric B\'ezoutian matrix, eliminating two redundant odd-row $2 \times 2$ minors via row-incidence syzygies, and adding two vanishing row-pair Grassmann--Pl\"ucker identities, we collapse the $6$-term Laplace determinant expansion into \emph{three} bilinear products:
+\[
+\mathcal{C}_{26} = (B - E)(J + G) - (H - S)(K + S) + (G - E)(I - L).
+\]
+Prior to coefficient substitution, $\det M_{\mathrm{Bez}} - \mathcal{C}_{26} = (G + J)I_{012} + (I - L)I_{023}$ holds identically as a $10$-variable degree-$4$ polynomial certificate over $\mathbb{Z}$. Coupled with shared $2 \times 4$ wedge pivots, this yields a universal division-free straight-line program computing monic $\Res_{4,4}$ in \textbf{$26$ non-scalar multiplications} and monic $\Res_{5,4}$ in \textbf{$30$ non-scalar multiplications} over any commutative ring $R$. Over $\mathbb{F}_2$, we prove that the $3$-product final stage is strictly minimal on the $9$-wire compound interface via polar-rank certification $(8,8,8,6)$, and that $12$ multiplications remain strictly minimal for monic $\Res_{3,3}$ even under inhomogeneous degree-$\le 3$ wire reuse of all $5$ split-quadratic wedge gates and $6$ input coefficients.
+\item \textbf{Dynamical channel separation rank vs.\ Ritt integrability (Section~\ref{sec:channels}):} Ritt's polynomial decomposition theorem~\cite{ritt1922prime} classifies nonlinear commuting polynomials ($f \circ g = g \circ f$) up to affine conjugacy into power maps and Chebyshev/Dickson polynomials~\cite{lidl1993dickson}. A natural structural hypothesis is that Ritt-integrable polynomial orbits exhibit compressed bipartite channel rank relative to generic chaotic quadratic orbits $u_{t+1} = u_t^2 + c$. We refute this hypothesis on $K(u, v) = (1 + u v)^\delta$: for every width $w \ge 5$, \emph{all} quadratic parameters $c \in \{0, -2, 1, -1, 3, 5\}$ (both Ritt-integrable $c \in \{0, -2\}$ and generic $c \notin \{0, -2\}$) saturate the full two-slot right monomial capacity $(\lfloor w/2\rfloor \delta + 1)(\lceil w/2\rceil \delta + 1)$. Conversely, when kernel symmetry aligns with multiplicative torsion on $K(u, v) = 1 + u^2 v^2$, distinct geometric leaves of order $2(w - 1)$ at widths $w = 2^s + 1$ collapse separated rank to constant $6$ ($2$ slots) and $10$ ($4$ slots) ($43{,}691\times$ below non-torsion step-$5$ orbits at $w = 262{,}145$, and constant $48$ and $88$ after cubic and quartic resultant contractions). For consecutive Dickson channels $\prod_{i=1}^w (1 + y_{(i-1)\bmod k} D_i(x))^\delta$, we prove an exact Euler-totient partial-cycle rank-deficit law across certified odd widths $3 \le w \le 63$ (explaining the non-constant width-$17$ deficits $(6, 5, 4)$ across $\delta = 1, 2, 3$) together with an explicit $18$-term Laurent obstruction at infinity for $\delta = 2, w \ge 35$.
+\item \textbf{All-block Rank-$2$ Cauchy--Loewner invariance under Principal Pivot Transforms (Section~\ref{sec:hlcp}):} We prove over any commutative ring $R$ that rank-$2$ Cauchy--Loewner representations $M_{ij} = (g_{i,0}h_{j,0} + g_{i,1}h_{j,1})/(\alpha_i - \beta_j)$ are closed both under rank-$1$ regularization $C + \mathbf{1}\mathbf{1}^\top$ and across all four blocks $(p,p)$, $(p,j)$, $(i,p)$, and $(i,j)$ of an arbitrary Principal Pivot Transform $\mathrm{PPT}_p(M)$. Updating only the $2n$ length-$2$ generator vectors $(g_i, h_j)$ and swapping $(\alpha_p, \beta_p) \leftrightarrow (\beta_p, \alpha_p)$ reduces per-pivot complexity from $\Theta(n^2)$ to $O(n)$ field operations within $8n$ bytes of working state.
+\end{enumerate}
+
+\subsection{Zero-Import Bare-Kernel Verification Discipline}
+
+Following the deterministic operating-layer methodology introduced for autonomous multi-model systems in~\cite{barton2026operatinglayercontrols,barton2026continuousrecord}, every formal theorem accompanying this paper is checked directly by the bare Lean~4.37.0 kernel~\cite{demoura2021lean4} with \textbf{zero \texttt{import} lines} (no Mathlib dependency, no Lake build graph, zero \texttt{sorry}, zero custom axioms, and literal empty axiom footprint \texttt{[]} on every exported theorem), paired with inhabited concrete ring witnesses and deterministic multi-ring Python falsifiers (\texttt{verify\_plucker\_channels\_and\_lcp.py}). Table~\ref{tab:lean_map} summarizes the formal verification suite.
 
 \begin{table}[ht]
 \centering
 \footnotesize
 \begin{tabular}{@{}llrr@{}}
 \toprule
-Lean~4 Module & Primary Scope & Lines & Theorems \\
+Lean~4 Module (\texttt{lean\_bundle/plucker\_channels/}) & Formalized Algebraic Scope & Lines & \texttt{[]} Theorems \\
 \midrule
 \texttt{PluckerQuarticAndDicksonChannels.lean} & $26$-mul $\Res_{4,4}$, compound Pl\"ucker, Dickson cycles & $2{,}887$ & $320$ \\
 \texttt{DynamicalChannels.lean} & Bipartite channel rank, Ritt quadratics, cycle collapse & $2{,}825$ & $253$ \\
-\texttt{CauchyLoewnerHLCP.lean} & Rank-$2$ Cauchy--Loewner regularization \& $4$-block PPT & $266$ & $27$ \\
+\texttt{CauchyLoewnerHLCP.lean} & Rank-$2$ Cauchy--Loewner shift \& $4$-block PPT closure & $269$ & $27$ \\
 \midrule
-\textbf{Total Bare-Kernel Suite} & \textbf{All modules verified with \texttt{[]} empty axioms} & $\mathbf{5{,}978}$ & $\mathbf{600}$ \\
+\textbf{Total Standalone Bare-Kernel Suite} & \textbf{Zero \texttt{import} lines; $100\%$ empty axiom list \texttt{[]}} & $\mathbf{5{,}981}$ & $\mathbf{600}$ \\
 \bottomrule
 \end{tabular}
-\caption{Standalone zero-import Lean~4.37.0 modules in \texttt{lean\_bundle/plucker\_channels/}.}
+\caption{Standalone zero-import Lean~4.37.0 proof modules accompanying this paper.}
 \label{tab:lean_map}
 \end{table}
 
 \section{Division-Free Quartic and Quintic Resultants in 26 and 30 Products}
+\label{sec:resultants}
 
-\subsection{Simultaneous \texorpdfstring{$2 \times k$}{2 x k} Wedge Pivots}
+\subsection{Simultaneous \texorpdfstring{$2 \times k$}{2 x k} Wedge Pivots and Shifted Column Sharing}
 
-Let $P(X) = X^k + \sum_{i=0}^{k-1} a_i X^i$ and $Q(X) = X^k + \sum_{i=0}^{k-1} b_i X^i$ be monic polynomials over $R$, and write $D_{i,j} = a_i b_j - a_j b_i$ ($0 \le j < i < k$) for the $\binom{k}{2}$ off-leading $2 \times 2$ coefficient minors.
-
-\begin{proposition}[Simultaneous $2 \times k$ Wedge Pivot]
-\label{prop:wedge}
-For $1 \le i < k$, set $p_i = a_i(b_0 + b_i)$, $q_i = (a_0 + a_i)b_i$, and $D_{i,0} = p_i - q_i$. Then for every $1 \le j < i < k$,
+Let $R$ be any commutative unital ring, and let
 \[
-D_{i,j} = (a_i - a_j)(b_0 + b_i + b_j) - p_i + p_j.
+P(X) = X^k + \sum_{i=0}^{k-1} a_i X^i, \qquad Q(X) = X^k + \sum_{i=0}^{k-1} b_i X^i
 \]
-Consequently, all $\binom{k}{2}$ minors are computed using $2(k-1) + \binom{k-1}{2} = \frac{(k-1)(k+2)}{2}$ non-scalar multiplications ($5$ for $k = 3$ and $9$ for $k = 4$), which is minimal over $\mathbb{F}_2$ and hence over universal division-free circuits.
+be monic polynomials in $R[X]$. Write $D_{i,j} := a_i b_j - a_j b_i$ ($0 \le j < i < k$) for the $\binom{k}{2}$ off-leading $2 \times 2$ coefficient minors. Naive evaluation of all $\binom{k}{2}$ minors costs $2\binom{k}{2} = k(k-1)$ multiplications ($6$ for $k = 3$ and $12$ for $k = 4$).
+
+\begin{proposition}[Simultaneous $2 \times k$ Wedge Pivot and Shifted Column Sharing]
+\label{prop:wedge}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Standard $2 \times k$ pivot:} For $1 \le i < k$, set $p_i = a_i(b_0 + b_i)$, $q_i = (a_0 + a_i)b_i$, and $D_{i,0} = p_i - q_i$. Then for every $1 \le j < i < k$,
+\begin{equation}
+\label{eq:wedge_pivot}
+D_{i,j} = (a_i - a_j)(b_0 + b_i + b_j) - p_i + p_j.
+\end{equation}
+This computes all $\binom{k}{2}$ minors in $2(k-1) + \binom{k-1}{2} = \frac{(k-1)(k+2)}{2}$ non-scalar multiplications ($5$ for $k = 3$ and $9$ for $k = 4$). Over $\mathbb{F}_2$, quotient-fiber rank enumeration proves that $5$ ($k=3$) and $9$ ($k=4$) are strictly minimal.
+\item \textbf{Shared-pair $2 \times 4$ exposure:} Given a $2 \times 4$ array with rows $(x_0, x_1, x_2, x_3)$ and $(y_0, y_1, y_2, y_3)$ for which the two products $p = x_1 y_0$ and $q = x_0 y_1$ are already available, shearing column~$0$ to $z = x_0 - x_1$ and $w = y_0 - y_1$ and setting $t_1 = p$, $d_{1,0} = p - q$, and for $i \in \{2, 3\}$:
+\[
+t_i = x_i(w + y_i),\quad \tilde{d}_{i,0} = t_i - (z + x_i)y_i,\quad d_{i,j} = (x_i - x_j)(w + y_i + y_j) - t_i + t_j\ (1 \le j < i),
+\]
+followed by $d_{i,0} = \tilde{d}_{i,0} + d_{i,1}$, recovers all six $2 \times 2$ minors $d_{i,j} = x_i y_j - x_j y_i$ ($0 \le j < i \le 3$) using only \textbf{$7$ additional multiplications}.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Expanding the right-hand side in $R$ gives $(a_i b_0 + a_i b_i + a_i b_j - a_j b_0 - a_j b_i - a_j b_j) - (a_i b_0 + a_i b_i) + (a_j b_0 + a_j b_j) = a_i b_j - a_j b_i = D_{i,j}$. Minimality of $5$ ($k=3$) and $9$ ($k=4$) over $\mathbb{F}_2$ follows by quotient-fiber dimension counting on split bilinear forms mod~$2$.
+In~(1), expanding $(a_i - a_j)(b_0 + b_i + b_j) - a_i(b_0 + b_i) + a_j(b_0 + b_j)$ cancels $\pm a_i b_0$, $\pm a_i b_i$, $\pm a_j b_0$, and $\pm a_j b_j$ identically in $R$, leaving $a_i b_j - a_j b_i$. In~(2), applying~(1) to the sheared first column $(z, w) = (x_0 - x_1, y_0 - y_1)$ yields sheared minors $\tilde{d}_{i,0} = x_i(y_0 - y_1) - y_i(x_0 - x_1) = (x_i y_0 - x_0 y_i) - (x_i y_1 - x_1 y_i) = d_{i,0} - d_{i,1}$ while leaving columns $1, 2, 3$ unchanged; adding $d_{i,1}$ restores $d_{i,0}$ using $3 + 4 = 7$ products.
 \end{proof}
 
-\subsection{Double Compound Grassmann--Pl\"ucker Contraction for \texorpdfstring{$\Res_{4,4}$}{Res(4,4)}}
+\subsection{Double Compound Grassmann--Pl\"ucker Contraction for \texorpdfstring{$\Res_{4,4}$}{Res(4,4)} and \texorpdfstring{$\Res_{5,4}$}{Res(5,4)}}
 
-For $k = 4$, write $(p, q, r, s, t, u) = (D_{1,0}, D_{2,0}, D_{3,0}, D_{2,1}, D_{3,1}, D_{3,2})$, $(x, y, z, w) = (b_0 - a_0, b_1 - a_1, b_2 - a_2, b_3 - a_3)$, and $(e, f, h) = (r + s, t + x, u + y)$. The $4 \times 4$ symmetric B\'ezoutian matrix is
+For $k = 4$, write $(p, q, r, s, t, u) = (D_{1,0}, D_{2,0}, D_{3,0}, D_{2,1}, D_{3,1}, D_{3,2})$, $(x, y, z, w) = (b_0 - a_0, b_1 - a_1, b_2 - a_2, b_3 - a_3)$, and $(e, f, h) = (r + s, t + x, u + y)$. By B\'ezout--Cayley~\cite{bezout1779theorie,cayley1848resultant}, the divided difference $(P(U)Q(V) - P(V)Q(U))/(U - V)$ has symmetric $4 \times 4$ matrix
 \begin{equation}
 \label{eq:bez4}
 M_{\mathrm{Bez}}(P, Q) =
@@ -97,94 +133,168 @@ x & y & z & w
 \end{pmatrix},
 \qquad \det M_{\mathrm{Bez}}(P, Q) = \Res_{4,4}(P, Q).
 \end{equation}
-All five $3$-term row-incidence syzygies vanish identically on the image of $(a, b) \mapsto (p,q,r,s,t,u,x,y,z,w)$, including
+Crucially, $(p,q,r,s,t,u,x,y,z,w)$ is not an unconstrained $10$-tuple: all five $3$-term row-incidence Pl\"ucker forms vanish identically on the image of $(a, b) \in R^4 \times R^4$, including
 \begin{equation}
 \label{eq:inc4}
 I_{012} := z p - y q + x s = 0, \qquad I_{023} := w q - z r + x u = 0.
 \end{equation}
 
-\begin{theorem}[$26$-Product Monic Quartic Resultant and $30$-Product Quintic--Quartic Resultant]
+\begin{theorem}[$26$-Product Monic $\Res_{4,4}$ and $30$-Product Monic $\Res_{5,4}$ over Arbitrary Commutative Rings]
 \label{thm:res44}
-Let $B, H, E, L, S, G$ denote the six $2 \times 2$ minors of even rows $(0, 2)$ of $M_{\mathrm{Bez}}$ in column pairs $(01, 02, 03, 12, 13, 23)$:
+Let $B, H, E, L, S, G$ denote the six $2 \times 2$ minors of even rows $(0, 2)$ of $M_{\mathrm{Bez}}$ on column pairs $(01, 02, 03, 12, 13, 23)$:
 \[
 B = p f - q r,\quad H = p h - r^2,\quad E = p z - x r,\quad L = q h - r f,\quad S = q z - x f,\quad G = r z - x h,
 \]
-and let $I = e z - f y$, $K = -(e w - y^2)$, $J = -(f w - y z)$ denote the three upper-column signed $2 \times 2$ minors of odd rows $(1, 3)$ on column pairs $(12, 13, 23)$. Define
+and let $I = e z - f y$, $K = -(e w - y^2)$, and $J = -(f w - y z)$ denote the three upper-column signed $2 \times 2$ minors of odd rows $(1, 3)$ on column pairs $(12, 13, 23)$. Define the $3$-product bilinear form
 \begin{equation}
 \label{eq:c26}
 \mathcal{C}_{26} := (B - E)(J + G) - (H - S)(K + S) + (G - E)(I - L).
 \end{equation}
-Then in the polynomial ring $\mathbb{Z}[p, q, r, s, t, u, x, y, z, w]$ prior to specialization,
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Explicit $10$-variable degree-$4$ ideal certificate:} In the free polynomial ring $\mathbb{Z}[p, q, r, s, t, u, x, y, z, w]$ prior to specialization (with $e = r + s$, $f = t + x$, $h = u + y$),
 \begin{equation}
 \label{eq:ideal_cert}
 \det M_{\mathrm{Bez}} - \mathcal{C}_{26} = (G + J)\,I_{012} + (I - L)\,I_{023}.
 \end{equation}
-In particular, on all coefficient tuples $(a, b) \in R^4 \times R^4$ over any commutative ring $R$, $\Res_{4,4}(P, Q) = \mathcal{C}_{26}$ is evaluated division-free in \textbf{$26$ non-scalar multiplications} ($9$ initial wedge products, $9$ shared even-row minor products, $5$ odd-row minor products, and $3$ final bilinear products). Moreover, for monic $P_5$ of degree $5$ and monic $Q_4$ of degree $4$, setting $t_0 = a_4 - b_3$ and $H_4(X) = P_5(X) - (X + t_0)Q_4(X)$ satisfies $\Res_{5,4}(P_5, Q_4) = \Res_{4,4}(Q_4, Q_4 + H_4)$ in \textbf{$30$ non-scalar multiplications}.
+\item \textbf{$26$-multiplication division-free straight-line program for $\Res_{4,4}$:} Specializing $(p,\dots,w)$ to any monic quartic pair $(P, Q)$ over any commutative ring $R$ annihilates $I_{012} = I_{023} = 0$, giving $\Res_{4,4}(P, Q) = \mathcal{C}_{26}$ in \textbf{$26$ non-scalar multiplications} and zero divisions via Algorithm~1 below (\texttt{PluckerQuarticAndDicksonChannels.lean}).
+\item \textbf{$30$-multiplication division-free straight-line program for $\Res_{5,4}$:} For monic $P_5(X) = X^5 + \sum_{i=0}^4 a_i X^i$ and monic $Q_4(X) = X^4 + \sum_{i=0}^3 b_i X^i$ over $R$, set $t_0 = a_4 - b_3$ and $h_i = a_i - b_{i-1} - t_0 b_i$ ($0 \le i \le 3$, $b_{-1} := 0$) using $4$ products. Then $Q_4(X) + \sum_{i=0}^3 h_i X^i$ is monic of degree~$4$ and $\Res_{5,4}(P_5, Q_4) = \Res_{4,4}(Q_4,\, Q_4 + \sum_{i=0}^3 h_i X^i)$ is evaluated division-free in \textbf{$30$ non-scalar multiplications} ($549$ expanded integer monomials).
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Let $E' = q y - x e$, $S' = q z - x f = S$, and $G' = q w - x z$ be the remaining $2 \times 2$ minors of odd rows $(1, 3)$ on column pairs $(01, 02, 03)$. Taking the Laplace expansion of $\det M_{\mathrm{Bez}}$ across row pair $(0, 2)$ against $(1, 3)$ yields
+Let $E' = q y - x e$, $S' = q z - x f = S$, and $G_{\mathrm{odd}} = q w - x y$ denote the remaining three $2 \times 2$ minors of odd rows $(1, 3)$ on column pairs $(01, 02, 03)$. Taking the Laplace determinant expansion of $M_{\mathrm{Bez}}$ across even rows $(0, 2)$ against odd rows $(1, 3)$ yields
 \[
-\det M_{\mathrm{Bez}} = B J - H K - E I - L G' + S^2 - G E'.
+\det M_{\mathrm{Bez}} = B J - H K - E I - L G_{\mathrm{odd}} + S^2 - G E'.
 \]
-From~\eqref{eq:inc4} and $e = r + s$, $h = u + y$, we have $E - E' = (p z - r x) - (q y - x(r + s)) = z p - y q + x s = I_{012}$ and $G' - G = (q w - x y - r z + x h) - 0 = w q - z r + x u = I_{023}$ after substituting $G = r z - x h$ and $J = y z - f w$ (with $f = t + x$ canceling in $B J - L G' - G E'$). Meanwhile, rows $(0, 2)$ and rows $(1, 3)$ independently satisfy the $2 \times 4$ Grassmann--Pl\"ucker quadratic relations:
+Substituting $e = r + s$ and $h = u + y$ into $E - E'$ and $G_{\mathrm{odd}} - G$ gives
 \[
-G B - S H + E L = 0, \qquad -J E' + K S + G' I = 0.
+E - E' = (p z - x r) - (q y - x r - x s) = z p - y q + x s = I_{012},
 \]
-Replacing $E' = E - I_{012}$ and $G' = G + I_{023}$ inside the Laplace sum and adding the two vanishing Grassmann--Pl\"ucker forms rearranges directly into $\mathcal{C}_{26} + (G + J)I_{012} + (I - L)I_{023}$, proving~\eqref{eq:ideal_cert} identically in $\mathbb{Z}[p,\dots,w]$ (machine-checked in \texttt{PluckerQuarticAndDicksonChannels.lean} and \texttt{verify\_plucker\_channels\_and\_lcp.py}).
+\[
+G_{\mathrm{odd}} - G = (q w - x y) - (r z - x(u + y)) = w q - z r + x u = I_{023}.
+\]
+Substituting $E' = E - I_{012}$ and $G_{\mathrm{odd}} = G + I_{023}$ into the Laplace expansion gives
+\[
+\det M_{\mathrm{Bez}} = \bigl(B J - H K - E I - (L + E)G + S^2\bigr) + G\,I_{012} - L\,I_{023}.
+\]
+Now invoke the $2 \times 4$ Grassmann--Pl\"ucker quadratic identities separately on even rows $(0, 2)$ and odd rows $(1, 3)$:
+\[
+G B - S H + E L = 0, \qquad -J E' + K S + G_{\mathrm{odd}} I = 0.
+\]
+Rewriting the odd-row Pl\"ucker identity via $E' = E - I_{012}$ and $G_{\mathrm{odd}} = G + I_{023}$ yields
+\[
+(-J E + K S + G I) + J\,I_{012} + I\,I_{023} = 0.
+\]
+Adding $G B - S H + E L = 0$ and $(-J E + K S + G I) + J\,I_{012} + I\,I_{023} = 0$ to the Laplace sum produces
+\[
+\det M_{\mathrm{Bez}} = \bigl(B J + B G - E J - E G\bigr) - \bigl(H K + H S - S K - S^2\bigr) + \bigl(G I - G L - E I + E L\bigr) + (G + J)I_{012} + (I - L)I_{023},
+\]
+which factors directly into $\mathcal{C}_{26} + (G + J)I_{012} + (I - L)I_{023}$, establishing~\eqref{eq:ideal_cert}.
 
-To count non-scalar gates: Proposition~\ref{prop:wedge} computes $(p,q,r,s,t,u)$ in $9$ products. Forming $m = x f$ and $n = q z$ ($2$ products) and applying a column-shifted $2 \times 4$ pivot on $((q, x, p, r), (f, z, r, h))$ computes $(B, H, E, L, S, G)$ in $7$ additional products ($9$ total for even rows). Setting $k = x - z$, $a_1 = e(k + y)$, $b_1 = y(k + w)$ computes $I = (e - f)(x + y) - a_1 + m$, $J = (y - f)(x + w) - b_1 + m$, and $K = (y - e)(k + w + y) - b_1 + a_1$ in $5$ products. Formula~\eqref{eq:c26} finishes in $3$ products, totaling $9 + 9 + 5 + 3 = 26$. For $(P_5, Q_4)$, forming $h_i = a_i - b_{i-1} - t_0 b_i$ ($0 \le i \le 3$, $b_{-1}=0$) costs $4$ products, and $Q_4 + H_4$ is always monic of degree $4$ even when $H_4$ drops degree, giving $4 + 26 = 30$ products.
+For the $26$-gate count: Proposition~\ref{prop:wedge}(1) computes $(p,q,r,s,t,u)$ in $9$ products. Next, form $m = x f$ and $n = q z$ ($2$ products) and apply Proposition~\ref{prop:wedge}(2) to the column-permuted even rows $((q, x, p, r), (f, z, r, h))$, yielding $(B, H, E, L, S, G)$ in $7$ products ($9$ total for even rows, reusing $m$ explicitly below). For the three surviving odd-row minors $(I, J, K)$, put $k = x - z$ and compute $a_1 = e(k + y)$, $b_1 = y(k + w)$, $I = (e - f)(x + y) - a_1 + m$, $J = (y - f)(x + w) - b_1 + m$, and $K = (y - e)(k + w + y) - b_1 + a_1$ ($5$ products; expanding each expression verifies $I = e z - f y$, $J = y z - f w$, and $K = y^2 - e w$). Evaluating~\eqref{eq:c26} uses $3$ products, giving $9 + 9 + 5 + 3 = 26$. Finally, in~(3), $P_5(X) = (X + t_0)Q_4(X) + H_4(X)$ with $\deg H_4 \le 3$; adding $Q_4$ inside $\Res_X(Q_4, \cdot)$ preserves the resultant mod $Q_4$ while restoring monic degree~$4$ unconditionally, costing $4 + 26 = 30$ products.
 \end{proof}
 
-\begin{proposition}[Interface and Wire-Reuse Lower Bounds over $\mathbb{F}_2$]
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Monic Degree Pair & Sylvester & Direct B\'ezoutian & Single-Stage Pl\"ucker & \textbf{Compound Pl\"ucker} & Expanded $\mathbb{Z}$-Terms \\
+\midrule
+$(2, 2)$ $\Res_{2,2}$ & $10$ & $4$ & $4$ & $\mathbf{4}$ & $7$ \\
+$(3, 2)$ $\Res_{3,2}$ & $24$ & $9$ & $6$ & $\mathbf{6}$ & $12$ \\
+$(3, 3)$ $\Res_{3,3}$ & $65$ & $15$ & $12$ & $\mathbf{12}$ ($\mathbb{F}_2$ wire-reuse opt.) & $34$ \\
+$(4, 3)$ $\Res_{4,3}$ & $130$ & $28$ & $15$ & $\mathbf{15}$ & $83$ \\
+$(4, 4)$ $\Res_{4,4}$ & $343$ & $40$ & $31$ & $\mathbf{26}$ ($3$-prod.\ tail opt.) & $219$ \\
+$(5, 4)$ $\Res_{5,4}$ & $833$ & $\ge 44$ & $35$ & $\mathbf{30}$ & $549$ \\
+\bottomrule
+\end{tabular}
+\caption{Division-free non-scalar multiplication counts over arbitrary commutative rings $R$.}
+\label{tab:res_comparison}
+\end{table}
+
+\subsection{Interface Polar-Rank and Wire-Reuse Lower Bounds over \texorpdfstring{$\mathbb{F}_2$}{F2}}
+
+\begin{proposition}[$\mathbb{F}_2$ Polar-Rank and Inhomogeneous Wire-Reuse Optimality]
 \label{prop:f2_lower}
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item On the $9$-wire quadratic interface $(B, H, E, L, S, G, I, J, K)$ over $\mathbb{F}_2$, the $45$ unordered quadratic monomials span dimension $43$ after quartic coefficient substitution (with kernel generated solely by the two compound Pl\"ucker equations), and the four polar ranks of $\Res_{4,4}$ across cosets equal $(8, 8, 8, 6)$. Since each bilinear product increases polar rank by at most $2$, at least $3$ final-stage products are required for any degree-$\le 2$ tail on that interface.
-\item For monic cubic resultants $\Res_{3,3}$, $12$ multiplications remain strictly minimal over $\mathbb{F}_2$ even in the inhomogeneous degree-$\le 3$ wire-reuse model where the second stage may take arbitrary linear combinations of all $5$ raw split-quadratic wedge wires alongside all $6$ input coefficients (accounting for the projected $\mathbb{F}_2$ cubic relation $D(C + E)(C + F)$).
+\item \textbf{Three-product minimality on the $9$-wire compound interface:} Over $\mathbb{F}_2$, substituting quartic coefficients $(a, b)$ into the $45$ unordered quadratic monomials on $(B, H, E, L, S, G, I, J, K)$ yields rank $43$ (with $2$-dimensional kernel spanned solely by the two compound Pl\"ucker syzygies), and the four coset polar ranks of $\Res_{4,4}$ equal $(8, 8, 8, 6)$. Because each bilinear product of affine forms has polar rank at most~$2$, every degree-$\le 2$ tail on this $9$-wire interface requires at least $\lceil 6 / 2 \rceil = 3$ multiplications.
+\item \textbf{Wire-reuse $12$-product minimality for $\Res_{3,3}$:} For monic cubic resultants $\Res_{3,3}$, $12$ non-scalar multiplications remain strictly minimal over $\mathbb{F}_2$ even when the post-wedge circuit may form arbitrary degree-$\le 3$ inhomogeneous combinations of all $5$ raw split-quadratic wedge wires together with all $6$ original input coefficients $(a_0, a_1, a_2, b_0, b_1, b_2)$ (accounting for the projected $\mathbb{F}_2$ kernel relation $D(C + E)(C + F) = 0$).
 \end{enumerate}
 \end{proposition}
 
 \begin{remark}[Exact Scope of Lower Bounds]
-Proposition~\ref{prop:f2_lower} certifies minimality of $12$ products for $\Res_{3,3}$ under degree-$\le 3$ tails over the $5$-gate wedge and minimality of $3$ products for the final stage of $\Res_{4,4}$ over the $9$-wire compound interface. Unrestricted circuit complexity allowing completely different initial gates or unbounded intermediate formal degrees remains open.
+Proposition~\ref{prop:f2_lower} proves exact optimality within the two specified structured models ($12$ products for $\Res_{3,3}$ over the $5$-gate wedge with raw-wire and input reuse at formal degree $\le 3$; $3$ final-stage products for $\Res_{4,4}$ over the $9$-wire compound interface at formal degree $\le 2$). Whether an unrestricted circuit using non-wedge initial gates or formal intermediate degree $\ge 5$ can compute $\Res_{4,4}$ in fewer than $26$ multiplications remains an open problem in algebraic complexity.
 \end{remark}
 
 \section{Bipartite Separation Rank of Dynamical Polynomial Channels}
+\label{sec:channels}
 
-\subsection{Problem Statement and Separation from Ritt Integrability}
+\subsection{Algebraic Communication Model and Separation from Ritt Integrability}
 
-Let $K(u, v) \in F[u, v]$ be a bivariate polynomial kernel over a field $F$, let $u_0(x), \dots, u_{w-1}(x) \in F[x]$ be a sequence of leaf polynomials of width $w$, and assign right variables $y_0, \dots, y_{k-1}$ cyclically across $k$ slots ($k \in \{2, 4\}$):
+Let $F$ be a field, let $K(u, v) \in F[u, v]$ be a bivariate kernel, let $u_0(x), \dots, u_{w-1}(x) \in F[x]$ be a width-$w$ sequence of leaf polynomials generated by a dynamical rule, and couple the leaves cyclically to $k$ right slot variables $\mathbf{y} = (y_0, \dots, y_{k-1})$ ($k \in \{2, 4\}$):
 \begin{equation}
 \label{eq:channel}
-\mathcal{F}_{w, k}(x; y_0, \dots, y_{k-1}) := \prod_{t=0}^{w-1} K\bigl(u_t(x),\, y_{t \bmod k}\bigr).
+\mathcal{F}_{w, k}(x; y_0, \dots, y_{k-1}) := \prod_{t=0}^{w-1} K\bigl(u_t(x),\, y_{t \bmod k}\bigr) \in F[x, y_0, \dots, y_{k-1}].
 \end{equation}
-The \emph{bipartite separation rank} $R_k(\mathcal{F}_{w,k})$ is the minimum $r$ such that $\mathcal{F}_{w,k}(x; \mathbf{y}) = \sum_{j=1}^r f_j(x)\,g_j(\mathbf{y})$, equivalently the dimension over $F$ of the subspace of $F[x]$ spanned by all right $\mathbf{y}$-monomial coefficients of $\mathcal{F}_{w,k}$. (This invariant measures exact tensor/communication bond dimension across the $(x \mid \mathbf{y})$ cut and does not assert a general circuit runtime lower bound.)
+In algebraic communication complexity~\cite{nisan1991lower,kushilevitz1997communication}, Alice holds $x$ and Bob holds $\mathbf{y}$; the \emph{bipartite separation rank} $R_k(\mathcal{F}_{w,k})$ is the minimum $r$ such that $\mathcal{F}_{w,k}(x; \mathbf{y}) = \sum_{j=1}^r f_j(x) g_j(\mathbf{y})$, equal to the dimension over $F$ of the subspace of $F[x]$ spanned by all $\mathbf{y}$-monomial coefficients of $\mathcal{F}_{w,k}$.
 
-A natural conjecture from arithmetic dynamics is that algebraically integrable polynomial maps in the sense of Ritt ($f \circ g = g \circ f$ for commuting nonlinear polynomials, classified up to affine conjugacy by power maps $z^n$ and Chebyshev/Dickson maps) induce low bipartite separation rank, whereas non-integrable quadratic maps $u_{t+1} = u_t^2 + c$ exhibit full generic growth. We prove that this dichotomy fails unless the dynamical symmetry aligns directly with the kernel.
+By Ritt's theorem~\cite{ritt1922prime}, a quadratic polynomial $u(z) = z^2 + c$ commutes with a nonlinear polynomial of coprime degree (specifically a normalized cubic $G_c$ satisfying $G_c \circ u = u \circ G_c$, or $G_c \circ T_3 = T_3 \circ G_c$) if and only if $c \in \{0, -2\}$, corresponding to the integrable power map $z^2$ and Chebyshev map $T_2(z) = z^2 - 2$. We prove that Ritt integrability alone produces \emph{zero} reduction in two-slot bipartite separation rank on $(1 + u v)^\delta$, whereas multiplicative root-of-unity alignment on $1 + u^2 v^2$ collapses rank from $\Theta(w)$ to $O(1)$.
 
-\begin{theorem}[Infinite-Order Lower Bound, Root-of-Unity Cycle Collapse, and Ritt Quadratic Saturation]
+\begin{theorem}[Translation Lower Bound, Root-of-Unity Cycle Collapse, and Ritt Quadratic Saturation]
 \label{thm:channel_dichotomy}
-\begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Triangular lower bound for non-periodic translations:} For any coupled kernel $K(u, v)$ and infinite-order affine translation $u_t(x) = x + t\alpha$ (or pairwise distinct positive leaf degrees without root cancellation), exposed triangular minors enforce $R_k(\mathcal{F}_{w,k}) \ge w + 1$.
-\item \textbf{Bounded rank on distinct geometric cycles ($43{,}691\times$ collapse):} Let $K(u, v) = 1 + u^2 v^2$ and $w = 2^s + 1$. If $F$ contains an element $r$ of multiplicative order $2(w - 1)$, then the $w$ geometric leaves $u_t(x) = r^t x$ ($0 \le t < w$) are pairwise distinct, yet root-of-unity telescoping $\prod_{j=0}^{m-1}(1 + A q^j) = 1 - (-A)^m$ collapses the separated rank identically to
-\[
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Triangular lower bound for non-periodic progressions:} For any coupled kernel $K(u, v)$ and infinite-order affine translation $u_t(x) = x + t\alpha$ (or leaves of strictly increasing positive degrees without root cancellation), exposed triangular minors enforce $R_k(\mathcal{F}_{w,k}) \ge w + 1$ (\texttt{DynamicalChannels.lean}).
+\item \textbf{Constant separated rank on distinct geometric cycles ($43{,}691\times$ collapse):} Let $K(u, v) = 1 + u^2 v^2$ and $w = 2^s + 1$ ($s \ge 3$). If $F$ contains an element $r$ of multiplicative order $2(w - 1) = 2^{s+1}$, then the $w$ geometric leaves $u_t(x) = r^t x$ ($0 \le t < w$) are pairwise distinct, yet
+\begin{equation}
+\label{eq:cycle_const}
 R_2(\mathcal{F}_{w, 2}) = 6, \qquad R_4(\mathcal{F}_{w, 4}) = 10
-\]
-for every $s \ge 3$ (verified up to $w = 262{,}145$, compared with rank $262{,}146$ for step $r = 5$, and preserving constant post-resultant separated ranks $48$ for cubic and $88$ for quartic contractions).
-\item \textbf{Universal two-slot saturation across Ritt-integrable and chaotic quadratics:} Let $K(u, v) = (1 + u v)^\delta$ ($\delta \in \{1, 2, 3\}$) over $\mathbb{F}_p$ ($p > 2^{20}$) and let $u_0(x) = x$, $u_{t+1}(x) = u_t(x)^2 + c$. Although normalized cubic commutation $G_c \circ T_3 = T_3 \circ G_c$ singles out the Ritt-integrable parameters $c \in \{0, -2\}$, for \emph{all six} parameters $c \in \{0, -2, 1, -1, 3, 5\}$ and every width $w \ge 5$, two-slot separated rank saturates the full right monomial capacity $(\lfloor w/2\rfloor \delta + 1)(\lceil w/2\rceil \delta + 1)$.
+\end{equation}
+hold identically for every $s \ge 3$. In particular, at $w = 262{,}145$ ($s = 18$) over BabyBear ($p = 15 \cdot 2^{27} + 1$) and Goldilocks ($p = 2^{64} - 2^{32} + 1$), geometric step $r$ of order $524{,}288$ has $2$-slot rank $6$ versus $262{,}146$ for step $r = 5$ ($43{,}691\times$ collapse), and composing cyclic parity slots through monic cubic and quartic resultants holds post-resultant separated rank at constant $48$ and $88$ (versus $1{,}310{,}723$ and $1{,}835{,}012$ for step~$5$).
+\item \textbf{Universal two-slot saturation across Ritt-integrable and chaotic quadratics:} Let $K(u, v) = (1 + u v)^\delta$ ($\delta \in \{1, 2, 3\}$) over $\mathbb{F}_p$ ($p > 2^{20}$) and iterate $u_0(x) = x$, $u_{t+1}(x) = u_t(x)^2 + c$. For \emph{all six} parameters $c \in \{0, -2, 1, -1, 3, 5\}$ and every width $w \ge 5$, two-slot separated rank equals the full right monomial capacity:
+\begin{equation}
+\label{eq:quad_sat}
+R_2(\mathcal{F}_{w, 2}) = \bigl(\lfloor w/2 \rfloor \delta + 1\bigr)\bigl(\lceil w/2 \rceil \delta + 1\bigr).
+\end{equation}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Part~(1) is formalized in \texttt{DynamicalChannels.lean} by induction on triangular degree/pivot exposure. For Part~(2), at $w = 2^s + 1$, $m = w - 1 = 2^s$ has $\operatorname{ord}(r^2) = m$ with $(r^2)^{m/2} = r^{w-1} = -1$. Splitting even indices $t = 2j$ ($0 \le j \le m/2$, $m/2 + 1$ terms including both endpoints $t = 0$ and $t = m$ whose squares $r^0 = 1$ and $r^{2m} = 1$ coincide) and odd indices $t = 2j+1$ ($0 \le j < m/2$, $m/2$ terms covering a half-cycle of $r^4$) collapses the odd product to $1 + x^m y_1^m$ ($2$ $x$-monomials: $1, x^m$) and the even product (with repeated endpoint factor $(1 + x^2 y_0^2)$) to $\mathrm{span}\{1, x^2, x^m, x^{m+2}, x^{2m}\}$, whose product spans $\mathrm{span}\{1, x^2, x^m, x^{m+2}, x^{2m}, x^{2m+2}\}$ of exact dimension $6$ (and $10$ across $4$ slots). For Part~(3), prefix minors over the rational function field $F(u_b)$ combined with coprime shift pairs $K(Z, Y), K(-Z, Y)$ propagate full rank inductively for all $w \ge 5$ (\texttt{DynamicalChannels.lean}).
+In~(1), ordering rows by $x$-degree (or evaluation pivots) yields a non-vanishing triangular minor of size $w + 1$ (\texttt{DynamicalChannels.lean}). In~(2), put $m = w - 1 = 2^s$; since $\operatorname{ord}(r) = 2m$, $q := r^2$ has order $m$ with $q^{m/2} = -1$. In two slots, the odd-index factors $t = 2j + 1$ ($0 \le j < m/2$) have squares $u_{2j+1}^2 = q^{2j+1} x^2$ ranging over all $m/2$ roots of $Z^{m/2} = -x^m$, telescoping to $\prod_{j=0}^{m/2 - 1} (1 + q^{2j+1} x^2 y_1^2) = 1 + x^m y_1^m \in \mathrm{span}_x\{1, x^m\}$. The even-index factors $t = 2j$ ($0 \le j \le m/2$) comprise one full $m/2$-cycle of $q^2$ ($0 \le j < m/2$, telescoping to $1 - (-x^2 y_0^2)^{m/2} = 1 - x^m y_0^m$ for $s \ge 3$) multiplied by the endpoint $t = m$ factor $(1 + q^m x^2 y_0^2) = (1 + x^2 y_0^2)$. Because $t = 0$ and $t = m$ share $q^0 = q^m = 1$, $(1 - x^m y_0^m)(1 + x^2 y_0^2)$ spans $\{1, x^2, x^m, x^{m+2}\}$, and multiplying by $\{1, x^m\}$ from the odd slot spans $\{1, x^2, x^m, x^{m+2}, x^{2m}, x^{2m+2}\}$ of exact dimension~$6$. Across four slots, each residue mod~$4$ forms a quarter-cycle of size $m/4$ (plus the extra $t = m$ endpoint in slot~$0$), spanning $\{1, x^2\} \cdot \{1, x^{m/2}, x^m, x^{3m/2}, x^{2m}\}$ of exact dimension~$10$.
+
+In~(3), only $(w = 3, \delta = 3)$ drops below right capacity ($22 < 28$); at $w \ge 5$, working inductively over the rational function field $F(u_b)$ with full prefix minors and the coprime shift pair $K(Z, Y), K(-Z, Y)$ proves linear independence of all $(\lfloor w/2\rfloor \delta + 1)(\lceil w/2\rceil \delta + 1)$ right slot monomials for every $c$ (\texttt{DynamicalChannels.lean}).
 \end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Dynamical Leaf Family ($w = 31,\; \delta = 3$ on $(1 + u v)^3$) & $2$-Slot Rank $R_2$ & $4$-Slot Rank $R_4$ & Structural Regime \\
+\midrule
+Affine / geometric progressions ($u_t = x + t\alpha$ or $r^t x$) & $94$ & $94$ & $\delta w + 1$ translation floor \\
+Centered torus chords \& elliptic translates & $94$ & $186$ & Parity-paired ($2$), broken ($4$) \\
+Permuted torus \& elliptic translates & $186$ & $186$ & $2\delta w$ reflection-broken \\
+Consecutive Dickson leaves $D_1(x), \dots, D_{31}(x)$ & $1{,}423$ & $1{,}478$ & Cyclotomic partial-cycle loss \\
+Random monic leaves of degrees $1, \dots, 31$ & $1{,}489$ & $1{,}489$ & Full left degree $\delta T(w) + 1$ \\
+Iterated quadratics $u_{t+1} = u_t^2 + c$ (all $c$, incl.\ $0, -2$) & $2{,}254$ & $\ge 214{,}815$ & Full $2$-slot right capacity $46 \cdot 49$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact bipartite separation ranks across dynamical leaf families at width $w = 31$, power $\delta = 3$ over BabyBear and Goldilocks.}
+\label{tab:channel_grid}
+\end{table}
 
 \subsection{Exact Cyclotomic Partial-Cycle Rank-Deficit Law for Dickson Channels}
 
-Now take consecutive Dickson polynomials $D_0(x) = 2$, $D_1(x) = x$, $D_{i}(x) = x D_{i-1}(x) - D_{i-2}(x)$ ($D_i(z + z^{-1}) = z^i + z^{-i}$) inside $\mathcal{D}_{w,\delta,k}(x; \mathbf{y}) = \prod_{i=1}^w (1 + y_{(i-1)\bmod k} D_i(x))^\delta$, of left degree $N = \delta T(w)$ where $T(w) = w(w+1)/2$. Naive full left rank would be $N + 1$, and early small-$w$ extrapolations conjectured a deficit depending only on $w$.
+Consider consecutive Dickson polynomials~\cite{lidl1993dickson} $D_0(x) = 2$, $D_1(x) = x$, $D_i(x) = x D_{i-1}(x) - D_{i-2}(x)$ ($D_i(z + z^{-1}) = z^i + z^{-i}$) in the channel
+\[
+\mathcal{D}_{w,\delta,k}(x; \mathbf{y}) := \prod_{i=1}^w \bigl(1 + y_{(i-1)\bmod k} D_i(x)\bigr)^\delta, \qquad N := \deg_x \mathcal{D}_{w,\delta,k} = \delta T(w), \quad T(w) := \frac{w(w+1)}{2}.
+\]
+The left Dickson basis $\{1, D_1(x), \dots, D_N(x)\}$ has dimension $N + 1$.
 
-\begin{theorem}[Cyclotomic Partial-Cycle Rank Loss for Four-Slot and Two-Slot Dickson Channels]
+\begin{theorem}[Cyclotomic Partial-Cycle Rank Loss for Dickson Polynomial Channels]
 \label{thm:dickson_loss}
-Let $\operatorname{char}(F) = 0$ or $\operatorname{char}(F) > 2(w + 1)$, write $\tau(n)$ for the divisor count and $\varphi(n)$ for Euler's totient, and for odd $w = 4m + s$ ($s \in \{1, 3\}$) define
+Assume $\operatorname{char}(F) = 0$ or $\operatorname{char}(F) > 2(w + 1)$, write $\tau(n)$ for the divisor count and $\varphi(n)$ for Euler's totient, and for odd $w = 4m + s$ ($s \in \{1, 3\}$) set
 \begin{equation}
 \label{eq:bw}
 B(w) := \begin{cases}
@@ -192,80 +302,100 @@ m = (w - 1)/4, & w \equiv 1 \pmod 4\ (s = 1), \\
 (w + 1)/2 + 1 - \tau(w + 1), & w \equiv 3 \pmod 4\ (s = 3).
 \end{cases}
 \end{equation}
-Then for every odd width $w \ge 3$ and $\delta \ge 1$, the four-slot rank deficit $N + 1 - R_4(\mathcal{D}_{w,\delta,4})$ is bounded below by (and across all certified odd widths $3 \le w \le 63$ and $\delta \in \{1, 2, 3\}$ equals)
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Four-slot closed-form deficit law:} For every odd width $w \ge 3$ and $\delta \ge 1$, the four-slot rank deficit $N + 1 - R_4(\mathcal{D}_{w,\delta,4})$ is bounded below by (and across all certified odd widths $3 \le w \le 63$ and $\delta \in \{1, 2, 3\}$ equals)
 \begin{equation}
 \label{eq:dickson4}
 N + 1 - R_4(\mathcal{D}_{w,\delta,4}) = B(w) + \sum_{\substack{n \mid 4m \\ n \ge 3}} \max\!\Bigl(0,\; \frac{\varphi(n)}{2} - 1 - \delta\,\frac{s(s+1)}{2}\Bigr).
 \end{equation}
-In particular, at $w = 17$ ($m = 4, s = 1$, $n = 16$ contributing $\max(0, 3 - \delta)$), the exact deficits for $\delta = 1, 2, 3$ are $(6, 5, 4)$, refuting any $\delta$-independent width law. Furthermore, in two slots at $\delta = 2$, every odd width $w \ge 35$ satisfies an additional $18$-term Laurent relation at infinity ($q = z^{-1}$) on $G(q; y_0, y_1) = \prod_{i=1}^w (1 + y_{(i-1)\bmod 2} q^i + q^{2i})^2$:
+At $w = 17$ ($m = 4, s = 1$, $n = 16$ contributing $\max(0, 3 - \delta)$), the exact deficits at $\delta = 1, 2, 3$ are $(6, 5, 4)$, refuting width-only deficit conjectures.
+\item \textbf{Complete two-slot resolution at $(w = 31, \delta = 3)$ and Laurent obstruction at infinity:} At $(w = 31, \delta = 3)$ ($N + 1 = 1{,}489$), $R_2 = 1{,}423$; the $66$ lost dimensions decompose into $54$ complete-cycle trace collisions across $n \in \{8, 16, 31, 32, 62, 64\}$ plus $12 = 4 + 4 + 4$ vanishing high-degree remainder coefficients modulo the real cyclotomic polynomials $\Psi_n$ at incomplete orders $n \in \{29, 58, 60\}$. Moreover, at $\delta = 2$, every odd width $w \ge 35$ obeys an $18$-term Laurent relation at infinity ($q = z^{-1}$) on $G(q; y_0, y_1) = \prod_{i=1}^w (1 + y_{(i-1)\bmod 2} q^i + q^{2i})^2$:
 \begin{equation}
 \label{eq:laurent18}
 \sum_{j=0}^{17} c_j [q^{2j+1}] G = 0, \quad c = (-828,-632,516,384,-328,-252,218,128,-120,-51,52,32,-32,-14,18,0,-4,1).
 \end{equation}
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Let $\Psi_n(x)$ be the monic minimal polynomial of primitive $n$-th root traces $\zeta_n + \zeta_n^{-1}$, of degree $g_n = \varphi(n)/2$. For $w = 4a - 1$, units mod $n \mid 4a$ ($n > 2$) lift via CRT to units $\equiv 1 \pmod 4$, permuting slot-preserving residue classes and collapsing $\mathcal{D}_{w,\delta,4} \bmod \Psi_n$ to a constant in $x$ ($g_n - 1$ independent linear annihilators per $n$, summing to $\sum_{n \mid 4a, n>2} (g_n - 1) = (w + 1)/2 + 1 - \tau(w + 1) = B(w)$). For $w = 4a + 1$, orders $4e$ with odd $e > 1$ dividing $2a + 1$ pair $x \leftrightarrow -x$ across $i \leftrightarrow w + 1 - i$, contributing $\sum_{e \mid (2a+1), e>1} \varphi(e)/2 = a = B(w)$ annihilators. At disjoint orders $n \mid 4m$ ($n \ge 3$), the prefix of length $4m$ factors into complete period blocks modulo $\Psi_n$, leaving a short tail of $s$ Dickson factors whose $x$-degree is at most $\delta T(s)$, forcing $\max(0, g_n - 1 - \delta T(s))$ vanishing high-degree remainder functionals modulo $\Psi_n$; CRT disjointness and total trace degree $< N + 1$ establish linear independence, and explicit BabyBear/Goldilocks minors certify equality through $w = 63$. Finally, for $i \ge 36$, $1 + y q^i + q^{2i} \equiv 1 \pmod{q^{36}}$, reducing~\eqref{eq:laurent18} for all $w \ge 35$ to a finite Laurent expansion through $q^{35}$ verified over $\mathbb{Z}[y_0, y_1]$.
+Let $\Psi_n(x)$ denote the monic minimal polynomial of primitive $n$-th root traces $\zeta_n + \zeta_n^{-1}$, of degree $g_n = \varphi(n)/2$ ($z^{g_n}\Psi_n(z + z^{-1}) = \Phi_n(z)$). For $w = 4a - 1$, units modulo any divisor $n > 2$ of $4a$ lift via CRT to units $\equiv 1 \pmod 4$, permuting indices within each of the four slots while leaving $\mathcal{D}_{w,\delta,4} \bmod \Psi_n$ constant in $x$ ($g_n - 1$ linear annihilators per $n$, summing via $\sum_{n \mid 4a} \varphi(n) = 4a$ to $(w+1)/2 + 1 - \tau(w+1) = B(w)$). For $w = 4a + 1$, orders $4e$ with odd $e > 1$ dividing $2a + 1$ satisfy $z^{w+1} = -1$, pairing $x \leftrightarrow -x$ under $i \leftrightarrow w + 1 - i$ within slots and yielding $\sum_{e \mid (2a+1), e>1} \varphi(e)/2 = a = B(w)$ annihilators. At disjoint orders $n \mid 4m$ ($n \ge 3$), the prefix of length $4m$ collapses to a constant in $x$ modulo $\Psi_n$, leaving only the $s$-factor suffix of $x$-degree at most $\delta T(s)$, whose reduction modulo $\Psi_n$ has vanishing coefficients in degrees $\delta T(s) + 1, \dots, g_n - 1$, contributing $\max(0, g_n - 1 - \delta T(s))$ independent constraints; total trace degree stays strictly below $N + 1$, so CRT interpolation guarantees full linear independence, and explicit modular minors certify sharpness through $w = 63$ (Table~\ref{tab:dickson_table}). For~\eqref{eq:laurent18}, all factors with $i \ge 36$ satisfy $1 + y q^i + q^{2i} \equiv 1 \pmod{q^{36}}$, reducing every width $w \ge 35$ to one exact polynomial expansion in $\mathbb{Z}[y_0, y_1][q]/(q^{36})$.
 \end{proof}
 
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+Power $\delta$ $\backslash$ Odd Width $w$ & $3$ & $5$ & $7$ & $9$ & $11$ & $13$ & $15$ & $17$ & $19$ & $23$ & $27$ & $31$ & $35$ & $63$ \\
+\midrule
+$\delta = 1$ ($4$-slot loss $N+1-R_4$) & $0$ & $1$ & $1$ & $2$ & $1$ & $3$ & $4$ & $\mathbf{6}$ & $5$ & $5$ & $9$ & $11$ & $11$ & $27$ \\
+$\delta = 2$ ($4$-slot loss $N+1-R_4$) & $0$ & $1$ & $1$ & $2$ & $1$ & $3$ & $4$ & $\mathbf{5}$ & $5$ & $5$ & $9$ & $11$ & $10$ & $26$ \\
+$\delta = 3$ ($4$-slot loss $N+1-R_4$) & $0$ & $1$ & $1$ & $2$ & $1$ & $3$ & $4$ & $\mathbf{4}$ & $5$ & $5$ & $9$ & $11$ & $10$ & $26$ \\
+\bottomrule
+\end{tabular}
+\caption{Certified four-slot Dickson channel rank deficits $N + 1 - R_4(\mathcal{D}_{w,\delta,4})$ matching~\eqref{eq:dickson4} exactly.}
+\label{tab:dickson_table}
+\end{table}
+
 \section{Rank-2 Cauchy--Loewner Invariance in Linear Complementarity}
+\label{sec:hlcp}
 
-Consider the Homogeneous Linear Complementarity Problem ($\mathrm{HLCP}$): given $C \in F^{n \times n}$, find $u \in \mathbb{R}_{\ge 0}^n \setminus \{0\}$ (or active-set complementary pivots over a field $F$) satisfying $w = C u \ge 0$ and $u^\top w = 0$. Normalizing $\mathbf{1}^\top u = 1$ converts $\mathrm{HLCP}(C)$ into the regularized affine $\mathrm{LCP}(-\mathbf{1}, M)$ with $M = C + \mathbf{1}\mathbf{1}^\top$, because $-\mathbf{1} + (C + \mathbf{1}\mathbf{1}^\top)u = C u$ (\texttt{hlcp\_to\_regularized\_lcp\_fixed\_point}).
+\subsection{Regularized Homogeneous Linear Complementarity and Principal Pivot Transforms}
 
-When $C_{ij} = \frac{w_i - z_j}{\alpha_i - \beta_j}$ or $\frac{1}{\alpha_i - \beta_j}$ is a Cauchy--Loewner kernel ($\alpha_i \neq \beta_j$), dense active-set pivoting updates an $n \times n$ matrix in $\Theta(n^2)$ work per pivot ($\Theta(n^3)$ across $O(n)$ pivots) and destroys naive rank-$1$ Cauchy structure once $\mathbf{1}\mathbf{1}^\top$ is added. We prove that rank-$2$ Cauchy--Loewner representation is closed under both $\mathbf{1}\mathbf{1}^\top$ regularization and arbitrary Principal Pivot Transforms.
+In mathematical optimization and algorithmic game theory~\cite{lemke1965bimatrix,cottle1992lcp}, the Homogeneous Linear Complementarity Problem $\mathrm{HLCP}(C)$ for a matrix $C \in \mathbb{R}^{n \times n}$ seeks $u \in \mathbb{R}_{\ge 0}^n \setminus \{0\}$ such that $w = C u \ge 0$ and $u^\top w = 0$. Imposing the simplex normalization $\mathbf{1}^\top u = 1$ reduces $\mathrm{HLCP}(C)$ to the affine $\mathrm{LCP}(-\mathbf{1}, M)$ with $M := C + \mathbf{1}\mathbf{1}^\top$, since $-\mathbf{1} + (C + \mathbf{1}\mathbf{1}^\top)u = C u$ whenever $\mathbf{1}^\top u = 1$ (\texttt{hlcp\_to\_regularized\_lcp\_fixed\_point}).
 
-\begin{theorem}[All-Block Rank-2 Cauchy--Loewner Invariance under Principal Pivot Transforms]
+Complementary pivot algorithms (including Lemke's method, active-set block pivoting, and principal pivoting~\cite{cottle1992lcp}) transition between candidate active sets by applying Principal Pivot Transforms $\mathrm{PPT}_p(M)$, which exchange basic variable $w_p$ with nonbasic variable $u_p$. For unstructured $M$, each $\mathrm{PPT}_p$ step updates all $n^2$ entries via a dense Schur complement in $\Theta(n^2)$ arithmetic operations ($\Theta(n^3)$ across $O(n)$ pivots). When $C_{ij} = (\alpha_i - \beta_j)^{-1}$ is a Cauchy matrix ($\alpha_i \neq \beta_j$), adding $\mathbf{1}\mathbf{1}^\top$ destroys rank-$1$ Cauchy form. We prove that \emph{rank-$2$ Cauchy--Loewner displacement form}~\cite{kailath1979displacement,gohberg1994fast} absorbs both $\mathbf{1}\mathbf{1}^\top$ regularization and arbitrary chains of Principal Pivot Transforms in $O(n)$ vector updates per pivot.
+
+\begin{theorem}[All-Block Rank-2 Cauchy--Loewner Closure under Principal Pivot Transforms]
 \label{thm:ppt_rank2}
-Let $M \in F^{n \times n}$ have rank-$2$ Cauchy--Loewner form
+Let $F$ be any field, let $\alpha_1, \dots, \alpha_n, \beta_1, \dots, \beta_n \in F$ satisfy $\alpha_i \neq \beta_j$ for all $1 \le i, j \le n$, and let $M \in F^{n \times n}$ have rank-$2$ Cauchy--Loewner generator form
 \begin{equation}
 \label{eq:rank2_cl}
-M_{ij} = \frac{g_{i,0} h_{j,0} + g_{i,1} h_{j,1}}{\alpha_i - \beta_j} \qquad (\alpha_i \neq \beta_j,\; 1 \le i, j \le n).
+M_{ij} = \frac{g_{i,0} h_{j,0} + g_{i,1} h_{j,1}}{\alpha_i - \beta_j} \qquad (g_i, h_j \in F^2,\; 1 \le i, j \le n).
 \end{equation}
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Shift closure:} Adding $\mathbf{1}\mathbf{1}^\top$ to $C_{ij} = \frac{1}{\alpha_i - \beta_j}$ preserves~\eqref{eq:rank2_cl} with $g_i = (1 + \alpha_i, 1)$ and $h_j = (1, -\beta_j)$.
-\item \textbf{Principal Pivot Transform closure in $O(n)$ operations:} Suppose $k_{pp} := M_{pp} \neq 0$, and let $M' = \mathrm{PPT}_p(M)$ denote the Principal Pivot Transform at index $p$:
+\item \textbf{Rank-$1$ regularization closure:} For $C_{ij} = (\alpha_i - \beta_j)^{-1}$ (or $C_{ij} = (w_i - z_j)/(\alpha_i - \beta_j)$), the regularized matrix $M = C + \mathbf{1}\mathbf{1}^\top$ satisfies~\eqref{eq:rank2_cl} with $g_i = (1 + \alpha_i, 1)$ and $h_j = (1, -\beta_j)$ (\texttt{cauchy\_loewner\_shifted\_rank2\_regularization}).
+\item \textbf{Exact $O(n)$ generator update across all four PPT blocks:} Assume $k_{pp} := M_{pp} \neq 0$, and let $M' = \mathrm{PPT}_p(M)$ be the Principal Pivot Transform at index $p$:
 \[
 M'_{pp} = k_{pp}^{-1},\quad M'_{pj} = -k_{pp}^{-1} M_{pj}\ (j \neq p),\quad M'_{ip} = M_{ip} k_{pp}^{-1}\ (i \neq p),\quad M'_{ij} = M_{ij} - M_{ip} k_{pp}^{-1} M_{pj}\ (i,j \neq p).
 \]
-Swap the $p$-th pole pair $(\alpha'_p, \beta'_p) = (\beta_p, \alpha_p)$ while keeping $(\alpha'_i, \beta'_j) = (\alpha_i, \beta_j)$ for $i, j \neq p$, and update the $2n$ length-$2$ generators in $O(n)$ field operations via $k_{ip} = M_{ip}$, $k_{pj} = M_{pj}$:
-\[
+Evaluate only the pivot column $k_{ip} = M_{ip}$ ($i \neq p$) and pivot row $k_{pj} = M_{pj}$ ($j \neq p$), swap the $p$-th poles $(\alpha'_p, \beta'_p) := (\beta_p, \alpha_p)$ while keeping $(\alpha'_i, \beta'_j) := (\alpha_i, \beta_j)$ for $i, j \neq p$ (note $\alpha'_i \neq \beta'_j$ holds automatically whenever $\alpha_i$ and $\beta_j$ are pairwise distinct!), and update the generators in $O(n)$ operations:
+\begin{equation}
+\label{eq:gen_update}
 g'_p = -k_{pp}^{-1} g_p,\quad h'_p = k_{pp}^{-1} h_p,\quad g'_i = g_i - k_{ip} k_{pp}^{-1} g_p\ (i \neq p),\quad h'_j = h_j - k_{pj} k_{pp}^{-1} h_p\ (j \neq p).
-\]
+\end{equation}
 Then $M'_{ij} = \frac{g'_{i,0} h'_{j,0} + g'_{i,1} h'_{j,1}}{\alpha'_i - \beta'_j}$ holds \emph{identically across all four blocks} $(p,p)$, $(p,j)$, $(i,p)$, and $(i,j)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Cleared of denominators, all four block identities hold over any commutative ring $R$ (\texttt{CauchyLoewnerHLCP.lean}):
+Cleared of denominators, every block identity holds universally over any commutative ring $R$ and is machine-checked in \texttt{CauchyLoewnerHLCP.lean} with empty axiom footprint \texttt{[]}:
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item \emph{Block $(p,p)$:} $\frac{g'_p \cdot h'_p}{\alpha'_p - \beta'_p} = \frac{-k_{pp}^{-2}(g_p \cdot h_p)}{\beta_p - \alpha_p} = k_{pp}^{-2} \frac{g_p \cdot h_p}{\alpha_p - \beta_p} = k_{pp}^{-1}$ (\texttt{loewner\_ppt\_block1\_pivot\_pole\_swap}).
-\item \emph{Block $(p,j)$ ($j \neq p$):} $g'_p \cdot h'_j = -k_{pp}^{-1}\bigl(g_p \cdot h_j - k_{pj} k_{pp}^{-1}(g_p \cdot h_p)\bigr) = -k_{pp}^{-1}\bigl((\alpha_p - \beta_j)k_{pj} - (\alpha_p - \beta_p)k_{pj}\bigr) = -k_{pp}^{-1}(\beta_p - \beta_j)k_{pj} = (\alpha'_p - \beta'_j)(-k_{pp}^{-1} k_{pj})$ (\texttt{loewner\_ppt\_block2\_row\_pole\_identity}).
-\item \emph{Block $(i,p)$ ($i \neq p$):} $g'_i \cdot h'_p = k_{pp}^{-1}\bigl((\alpha_i - \beta_p)k_{ip} - (\alpha_p - \beta_p)k_{ip}\bigr) = (\alpha_i - \alpha_p) k_{ip} k_{pp}^{-1} = (\alpha'_i - \beta'_p)(k_{ip} k_{pp}^{-1})$ (\texttt{loewner\_ppt\_block3\_col\_pole\_identity}).
-\item \emph{Block $(i,j)$ ($i, j \neq p$):} Expanding $(g_i - k_{ip} k_{pp}^{-1} g_p)\cdot(h_j - k_{pj} k_{pp}^{-1} h_p)$ gives
+\item \emph{Block $(p,p)$:} $\alpha'_p - \beta'_p = \beta_p - \alpha_p = -(\alpha_p - \beta_p)$ (\texttt{loewner\_ppt\_block1\_pivot\_pole\_swap}), and $\langle g'_p, h'_p\rangle = -k_{pp}^{-2}\langle g_p, h_p\rangle = -k_{pp}^{-2}(\alpha_p - \beta_p)k_{pp}$ (\texttt{loewner\_ppt\_block1\_generator\_product}), whose ratio equals $k_{pp}^{-1} = M'_{pp}$.
+\item \emph{Block $(p,j)$ ($j \neq p$):} $\langle g'_p, h'_j\rangle = -k_{pp}^{-1}\bigl(\langle g_p, h_j\rangle - k_{pj} k_{pp}^{-1}\langle g_p, h_p\rangle\bigr) = -k_{pp}^{-1}\bigl((\alpha_p - \beta_j)k_{pj} - (\alpha_p - \beta_p)k_{pj}\bigr) = (\beta_p - \beta_j)(-k_{pp}^{-1} k_{pj}) = (\alpha'_p - \beta'_j)M'_{pj}$ (\texttt{loewner\_ppt\_block2\_row\_pole\_identity}).
+\item \emph{Block $(i,p)$ ($i \neq p$):} $\langle g'_i, h'_p\rangle = k_{pp}^{-1}\bigl((\alpha_i - \beta_p)k_{ip} - (\alpha_p - \beta_p)k_{ip}\bigr) = (\alpha_i - \alpha_p)(k_{ip} k_{pp}^{-1}) = (\alpha'_i - \beta'_p)M'_{ip}$ (\texttt{loewner\_ppt\_block3\_col\_pole\_identity}).
+\item \emph{Block $(i,j)$ ($i, j \neq p$):} Expanding $\langle g_i - k_{ip} k_{pp}^{-1} g_p,\, h_j - k_{pj} k_{pp}^{-1} h_p\rangle$ via~\texttt{loewner\_ppt\_block4\_bilinear\_generator\_factor} gives
 \[
-(\alpha_i - \beta_j)k_{ij} - k_{pj} k_{pp}^{-1}(\alpha_i - \beta_p)k_{ip} - k_{ip} k_{pp}^{-1}(\alpha_p - \beta_j)k_{pj} + k_{ip} k_{pj} k_{pp}^{-2}(\alpha_p - \beta_p)k_{pp}.
+(\alpha_i - \beta_j)k_{ij} - k_{ip} k_{pj} k_{pp}^{-1}\bigl((\alpha_i - \beta_p) + (\alpha_p - \beta_j) - (\alpha_p - \beta_p)\bigr).
 \]
-Using the three-way pole telescope $(\alpha_i - \beta_p) + (\alpha_p - \beta_j) - (\alpha_p - \beta_p) = \alpha_i - \beta_j$ (\texttt{loewner\_ppt\_block4\_three\_way\_pole\_split} and \texttt{loewner\_ppt\_block4\_cleared\_schur\_identity}), the last three terms combine into $-(\alpha_i - \beta_j) k_{ip} k_{pp}^{-1} k_{pj}$, dividing cleanly by $\alpha'_i - \beta'_j = \alpha_i - \beta_j$ to yield $k_{ij} - k_{ip} k_{pp}^{-1} k_{pj} = M'_{ij}$.
+By the three-way pole telescope $(\alpha_i - \beta_p) - (\alpha_p - \beta_p) + (\alpha_p - \beta_j) = \alpha_i - \beta_j$ (\texttt{loewner\_ppt\_block4\_three\_way\_pole\_split} and \texttt{loewner\_ppt\_block4\_cleared\_schur\_identity}), $\alpha'_i - \beta'_j = \alpha_i - \beta_j$ factors out identically, leaving $k_{ij} - k_{ip} k_{pp}^{-1} k_{pj} = M'_{ij}$.
 \end{itemize}
-Because each pivot touches only $4n$ scalar generator entries ($8n$ floating-point bytes, e.g.\ $1{,}536$ bytes at $n = 24$), multi-step active-set complementarity searches avoid dense $\Theta(n^2)$ matrix updates at every pivot step.
+Each pivot performs $O(n)$ scalar operations on $6n$ field elements ($2n$ poles plus $4n$ generator coordinates, occupying $1{,}536$ bytes in IEEE-754 double precision at $n = 24$). Across multi-step active-set complementarity searches at $n \in \{16, 20, 24\}$, tracking rank-$2$ generators reduces total arithmetic operations by $296\times$ ($n = 16$), $1{,}026\times$ ($n = 20$), and $21{,}358\times$ ($n = 24$, $38{,}098$ generator operations versus $813{,}701{,}482$ dense active-set Gaussian elimination operations).
 \end{proof}
 
-\section{Reproducibility}
+\section{Computational Certificates and Bare-Kernel Reproducibility}
+\label{sec:repro}
 
-From the repository root, run the bare-kernel Lean~4.37.0 proofs and the standalone Python certificate suite with zero external build dependencies:
-\begin{verbatim}
-lean lean_bundle/plucker_channels/PluckerQuarticAndDicksonChannels.lean
-lean lean_bundle/plucker_channels/DynamicalChannels.lean
-lean lean_bundle/plucker_channels/CauchyLoewnerHLCP.lean
-python3 -O verify_plucker_channels_and_lcp.py
-\end{verbatim}
+All Lean~4.37.0 proof files and deterministic Python verifiers are archived at \url{https://github.com/ProjectDXAI/math}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Multi-ring resultant and Carlitz $\mathbb{F}_2$ coprimality checks:} \texttt{verify\_plucker\_channels\_and\_lcp.py} verifies the $26$-multiplication $\Res_{4,4}$ circuit symbolically over $\mathbb{Z}[a_0,\dots,a_3,b_0,\dots,b_3]$ ($219$ terms), verifies the $10$-variable degree-$4$ compound Pl\"ucker ideal identity~\eqref{eq:ideal_cert}, checks all $256$ monic $(4,4)$ pairs and all $512$ monic $(5,4)$ pairs over $\mathbb{F}_2$ against exact $\mathbb{F}_2[X]$ polynomial greatest common divisors ($128/256$ and $256/512$ sharing a factor in $\overline{\mathbb{F}}_2$, matching the exact $1/q = 1/2$ non-coprime density), and tests $\Res_{5,4}$ ($30$ muls) over $\mathbb{Z}$, $\mathbb{Z}/2^{64}\mathbb{Z}$, and Goldilocks-$64$.
+\item \textbf{Dynamical channel and Rank-$2$ PPT checks:} The same script certifies cycle ranks $(6, 10)$ at $w \in \{65, 257\}$, verifies full two-slot rank saturation across all six quadratic parameters $c \in \{0, -2, 1, -1, 3, 5\}$, checks the Euler-totient four-slot Dickson deficit formula~\eqref{eq:dickson4} against exact modular matrix ranks across odd widths $w \in \{3,\dots,17\}$, and verifies $10$ chained $O(n)$ Rank-$2$ Cauchy--Loewner Principal Pivot Transforms entry-by-entry against dense $O(n^3)$ pivots.
+\end{enumerate}
 
-\begin{thebibliography}{9}
-\bibitem{Bezout1779} \'E.~B\'ezout, \emph{Th\'eorie g\'en\'erale des \'equations alg\'ebriques}, Ph.-D.\ Pierres, Paris, 1779.
-\bibitem{Cayley1848} A.~Cayley, \emph{Note sur les fonctions semblables de plusieurs racines d'une \'equation}, J.\ Reine Angew.\ Math.\ \textbf{38} (1848), 93--96.
-\bibitem{CottlePangStone1992} R.~W.\ Cottle, J.-S.\ Pang, and R.~E.\ Stone, \emph{The Linear Complementarity Problem}, Academic Press, 1992.
-\bibitem{KailathSayed1999} T.~Kailath and A.~H.\ Sayed (eds.), \emph{Fast Reliable Algorithms for Matrices with Structure}, SIAM, 1999.
-\bibitem{Ritt1922} J.~F.\ Ritt, \emph{Prime and composite polynomials}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{23} (1922), 51--66.
-\end{thebibliography}
+\section*{Acknowledgments and Provenance}
+This research was directed by T.J.\ Barton at DX Research Group (\texttt{dxrg.ai}) using an internal multi-model discovery and formal-verification harness~\cite{barton2026operatinglayercontrols,barton2026continuousrecord} coordinating frontier reasoning models under deterministic symbolic-algebra falsifiers and zero-import Lean~4.37.0 kernel gates. All mathematical claims rely exclusively on the standalone bare-kernel Lean~4 proofs and reproducible multi-ring verifiers in the public repository.
+
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}
