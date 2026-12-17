@@ -40,9 +40,8 @@
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\divv}{div}
 
-\title{\textbf{Unrestricted AI Discovery in Cryptographic Algebra:}\\
-\large Hidden Collapses on \texttt{secp256k1}, All-Density Subset-Sum in $< 2^{0.34 n}$,\\
-and 12-Gate Division-Free Resultants}
+\title{\textbf{Division-Free Resultants, All-Density Modular Subset-Sum,}\\
+\textbf{and Algebraic Syzygies on Elliptic Curves}}
 
 \author{T.J.\ Barton and DX Research Group (\texttt{dxrg.ai} $\cdot$ \texttt{github.com/ProjectDXAI})}
 \date{December 2026}
@@ -68,7 +67,7 @@ First, over \emph{any} commutative ring $R$ (including $\mathbb{F}_2$ and $\ZZ/2
 
 \subsection{Separating Real Algebraic Collapses from Galactic Claims and Secrecy}
 
-Recent restrictions by frontier AI laboratories on cryptographic mathematics have fueled two opposite misconceptions: panic that standard elliptic-curve keys are about to fall overnight, and complacency that classical algebraic primitives behave like unstructured generic black boxes. Auditing both questions openly requires separating asymptotic or vacuous artifacts from finite, machine-checked collapses:
+Recent machine-assisted advances in computational algebra and number theory highlight two opposite pitfalls: mistaking asymptotic or vacuous artifacts for practical breaks of standard elliptic-curve keys, and assuming that classical algebraic primitives behave like unstructured generic black boxes. Auditing both questions rigorously requires separating galactic or vacuous claims from finite, machine-checked collapses:
 \begin{enumerate}[leftmargin=2em]
   \item \textbf{Galactic asymptotic claims vs.\ finite bound breaks:} Uncalibrated subexponential parameters can hide crossover thresholds far beyond physical scale, as illustrated by~\cite{liu2026eprint3020}, which Saroha~\cite{saroha2026eprint3145} showed requires at least $2^{16}|G|^4$ query terms for all primes $2^{20} \le p < 2^{2^{2^{524279}}}$ and stores more than $7.75\sqrt{|G|}$ group elements below $65{,}534$ bits. Every constructive bound in this monograph improves concrete finite cost at practical sizes today.
   \item \textbf{What breaks vs.\ what holds on \texttt{secp256k1} ($y^2 = x^3 + 7$):} Single-target discrete-logarithm recovery on prime-order \texttt{secp256k1} remains $\Theta(\sqrt{N})$; in Proposition~\ref{prop:right-way-reductions} we prove directly that arbitrary-point signed zero-sum ideals $I_{\mathrm{arb}}$ absorb worst-case \textup{\textsc{Modular-Subset-Sum}} and \textup{\textsc{3-SAT}}. Yet inside the curve's coordinate ring, Semaev summation polynomials ($f_3^{\otimes m}$, $f_4$, $f_6$), doubling-orbit divisors ($256\text{ GiB} \to 84.26\text{ KiB}$), and doubling-tower Hilbert spaces ($H_5(d) = 1024d - 10260$) collapse well below classical generic B\'ezout and Sylvester predictions.

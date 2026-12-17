@@ -1,8 +1,8 @@
 # Proof and Audit Guide (`ProjectDXAI/math`)
 
-This guide maps every headline claim in **Unrestricted AI Discovery in Cryptographic Algebra** (`paper/main.pdf`) to its exact zero-import Lean 4.37.0 theorem or deterministic certificate script, and states the exact boundary between what breaks and what holds.
+This guide maps every headline claim in **Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves** (`paper/main.pdf`) and the companion nodal/cuspidal $L_q[1/2]$ finite-scale audit (`notes/nodal_cuspidal_lhalf_audit.md`) to its exact zero-import Lean 4.37.0 theorem or deterministic certificate script, and states the exact boundary between what breaks and what holds.
 
-## 1. One-Command Bare-Kernel Verification (< 58 Seconds Total)
+## 1. One-Command Bare-Kernel Verification (< 70 Seconds Total)
 
 Every Lean 4 file in `lean_bundle/` has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.0`) and `python3` (`sympy`) can replay the entire repository offline:
 
@@ -10,6 +10,7 @@ Every Lean 4 file in `lean_bundle/` has **zero `import` lines** (zero Mathlib, z
 LEAN_BIN="${LEAN:-$(command -v lean || echo ~/.elan/bin/lean)}"
 for f in lean_bundle/*.lean lean_bundle/companions/*.lean; do "$LEAN_BIN" "$f"; done
 python3 -O verify_flagship_certificates.py
+python3 -O verify_nodal_cuspidal_lhalf_audit.py
 ```
 
 ## 2. Exact Claim-to-Kernel Map (Where Formal Proofs End and Finite Certificates Begin)
@@ -25,4 +26,4 @@ python3 -O verify_flagship_certificates.py
 ## 3. Explicit Cryptographic Scope Boundary (No Alarmism, No Galactic Claims)
 
 - **256-bit `secp256k1` private keys remain secure at $\Theta(\sqrt{N}) = 2^{128}$ group operations.** Proposition 4.5 proves right-way reductions from worst-case `Modular-Subset-Sum` and `3-SAT` into arbitrary-point elliptic zero-sum ideals $I_{\mathrm{arb}}$, explaining why generic algebraic/MinRank solvers stall exponentially.
-- **Concrete finite wins vs. galactic asymptotics:** Unlike recent asymptotic preprints (`ePrint 2026/3020` requiring $> 2^{16}|G|^4$ terms below $2^{2^{2^{524279}}}$, or $L_q[1/2, \sqrt{12}]$ evaluating above $2^{151}$ at 256-bit scale), every bound improvement in this repository holds at finite production sizes today.
+- **Concrete finite wins vs. galactic asymptotics:** Unlike recent asymptotic preprints (`ePrint 2026/3020` requiring $> 2^{16}|G|^4$ terms below $2^{2^{2^{524279}}}$, or $L_q[1/2, \sqrt{12}]$ schedules evaluating to `337.11` to `670.77` bits at 256-bit scale in `notes/nodal_cuspidal_lhalf_audit.md`), every bound improvement in this repository holds at finite production sizes today.

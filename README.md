@@ -1,26 +1,39 @@
-# Unrestricted AI Discovery in Cryptographic Algebra (`ProjectDXAI/math`)
+<h1 align="center">Math</h1>
 
-**Hidden Collapses on `secp256k1`, All-Density Subset-Sum in $< 2^{0.34 n}$, and 12-Gate Division-Free Resultants**
-
-*T.J. Barton and DX Research Group (`dxrg.ai` | `github.com/ProjectDXAI`)* | December 2026
-
-This repository releases our 23-page monograph ([`paper/main.pdf`](paper/main.pdf)), **25,961 lines of zero-import Lean 4.37.0 proofs** (`2,032` theorems across `11` standalone files, `2,015` with empty axiom footprint `[]`, under `58` seconds total bare-kernel replay), an external auditor roadmap ([`proof-guide.md`](proof-guide.md)), Groebner staircase certificates ([`certificates/`](certificates/)), and a deterministic multi-ring and two-prime Python certificate suite ([`verify_flagship_certificates.py`](verify_flagship_certificates.py)).
+<p align="center">
+  Mathematical preprints, zero-import Lean 4 formalizations, and reproducible computational certificates<br>
+  <strong>DX Research Group (<a href="https://dxrg.ai">dxrg.ai</a> · <a href="https://www.dxap.ai">dxap.ai</a>)</strong><br>
+  <a href="paper/main.pdf">Monograph PDF</a> ·
+  <a href="proof-guide.md">Proof Guide</a> ·
+  <a href="lean_bundle/">Lean 4</a> ·
+  <a href="notes/nodal_cuspidal_lhalf_audit.md">Nodal/Cuspidal L[1/2] Audit</a> ·
+  <a href="CITATION.cff">Citation</a>
+</p>
 
 ---
 
-## What broke vs. what held (exact cryptographic reality boundary)
+## Releases
+
+| Work | Formal Lean 4 & Computational Certificate Scope |
+| :--- | :--- |
+| **Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 23 pages<br>[PDF](paper/main.pdf) · [TeX](paper/main.tex) · [Proof guide](proof-guide.md) | **11 standalone zero-import Lean 4.37.0 modules** (`25,961` lines, `2,032` theorems, `2,015` with empty axiom footprint `[]`, `< 58s` bare-kernel replay in [`lean_bundle/`](lean_bundle/)) + Groebner staircase certificates ([`certificates/`](certificates/)) + multi-ring / two-prime verifier ([`verify_flagship_certificates.py`](verify_flagship_certificates.py)) |
+| **Exact Finite-Scale Bounds and 1D/2D Algebraic-Group Obstructions for Nodal and Cuspidal $L_q[1/2]$ Elliptic-Net Algorithms**<br>*T.J. Barton and DX Research Group* · Dec 2026 · Companion Note<br>[Note](notes/nodal_cuspidal_lhalf_audit.md) · [Verifier](verify_nodal_cuspidal_lhalf_audit.py) | Exact $\mathbb{F}_p(S)$ rational-function Stickelberger recovery on $E_S^{\text{cusp}} : y^2 = x^3 + 7S$, all-orders $\wp'' = 6\wp^2$ cuspidal degree-$6m$ positivity, 2D $(\mathbb{G}_m)^2$ Newton-polygon/UFD single-divisor Laurent non-divisibility, and 80-digit coercivity-certified `256`-bit surrogate upper-bound minima |
+
+---
+
+## What broke vs. what held (exact cryptographic scope)
 
 | Target | Classical Textbook / Production Assumption | What Our Runs Proved & Verified | Practical Impact Today |
 | :--- | :--- | :--- | :--- |
-| **`secp256k1` Semaev summation ($f_3^{\otimes m}, f_4, f_6$)** | Behaves at generic Bezout rank ($5^m$ Kronecker, rank $70$ for 6-point $f_6$) | **$T_{f_3}^{\otimes m}$ drops to $5\cdot 3^{m-1}$**; fixed-diff $f_4$ factors at rank $\le 3$; 18-term self-isotropic quartic $Q_4$ drops **$f_6(3\|3)$ rank $70 \to 68$** | Reveals deep missed CM/invariant syzygies inside `secp256k1` index-calculus polynomials |
-| **`secp256k1` doubling orbits & towers** | Degree-$2^{35}$ orbit polynomial takes $256\text{ GiB}$ dense state; unfiltered $4^k d$ growth | 3-product Karatsuba section merges evaluate **$256\text{ GiB}$ polynomials in $84.26\text{ KiB}$** ($3.18\times 10^6\times$); depth-5 tower loses $10{,}260$ dims ($1024d - 10260$) | Exponential memory collapse exclusively on doubling progressions $[2^j]G$ |
 | **Non-native `secp256k1` ZK circuits & $\mathrm{Res}_{3,3}$** | 65 Sylvester / 15 Bezoutian muls for $\mathrm{Res}_{3,3}$; 817 witness cols (Eagen 2022) | **12-mul division-free monic $\mathrm{Res}_{3,3}$** over *any* ring ($\mathbb{F}_2$ optimal); **ZK witness columns cut $3.73\times$ ($817 \to 219$)** | Immediate prover speedup for ZK bridges, SNARKs, and rollups |
 | **Modular subset-sum ($\sum w_j x_j \equiv T_0 \bmod p$)** | $2^{0.50 n}$ outside unit density $\rho \approx 1$ (HGJ/BCJ divisibility filters degrade as $\rho \to 0, \infty$) | Depth-3 eight-arm cyclic-arc Voronoi merger solves **all densities $\rho \in (0,\infty)$ in $< 2^{0.3400 n}$ time** and $< 2^{0.2500 n}$ space | Breaks $2^{0.50 n}$ across arbitrary prime moduli with a Stirling-free Lean 4 proof |
-| **Single-target 256-bit `secp256k1` private keys** | $\Theta(\sqrt{N}) = 2^{128}$ group operations | **Holds at $2^{128}$**: arbitrary-point zero-sum ideals $I_{\mathrm{arb}}$ absorb worst-case `3-SAT` and `Modular-Subset-Sum` (Prop. 4.5) | **Bitcoin & Ethereum wallets are NOT broken** (and galactic $2^{151}$ / $2^{16}\|G\|^4$ preprints do not beat $2^{128}$) |
+| **`secp256k1` Semaev summation ($f_3^{\otimes m}, f_4, f_6$)** | Behaves at generic Bezout rank ($5^m$ Kronecker, rank $70$ for 6-point $f_6$) | **$T_{f_3}^{\otimes m}$ drops to $5\cdot 3^{m-1}$**; fixed-diff $f_4$ factors at rank $\le 3$; 18-term self-isotropic quartic $Q_4$ drops **$f_6(3\|3)$ rank $70 \to 68$** | Reveals CM/invariant syzygies inside $j = 0$ summation polynomials |
+| **`secp256k1` doubling orbits & towers** | Degree-$2^{35}$ orbit polynomial takes $256\text{ GiB}$ dense state; unfiltered $4^k d$ growth | 3-product Karatsuba section merges evaluate **$256\text{ GiB}$ polynomials in $84.26\text{ KiB}$** ($3.18\times 10^6\times$); depth-5 tower loses $10{,}260$ dims ($1024d - 10260$) | Exponential memory collapse exclusively on doubling progressions $[2^j]G$ |
+| **Single-target 256-bit `secp256k1` private keys** | $\Theta(\sqrt{N}) = 2^{128}$ group operations | **Holds at $2^{128}$**: arbitrary-point zero-sum ideals $I_{\mathrm{arb}}$ absorb worst-case `3-SAT` and `Modular-Subset-Sum` (Prop. 4.5), and nodal $L_q[1/2, \sqrt{12}]$ schedules evaluate to `337.11` to `670.77` bits at $n = 256$ | **Bitcoin & Ethereum 256-bit keys are NOT broken** |
 
 ---
 
-## One-command bare-kernel replay (< 58 seconds, zero external dependencies)
+## One-command bare-kernel replay (zero external dependencies)
 
 See [`proof-guide.md`](proof-guide.md) for the declaration-by-declaration specification audit. Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and compiles directly under bare `lean`:
 
@@ -42,8 +55,9 @@ for f in \
   "$LEAN_BIN" "$f"
 done
 
-# 2. Run the multi-ring (Z, F_2, Z/2^64Z) and two-prime (p_31, p_secp) certificate verifier (~11s)
+# 2. Run the multi-ring (Z, F_2, Z/2^64Z), two-prime (p_31, p_secp), and nodal/cuspidal verifiers (~18s total)
 python3 -O verify_flagship_certificates.py
+python3 -O verify_nodal_cuspidal_lhalf_audit.py
 ```
 
 ---
@@ -92,4 +106,4 @@ This research program was led by **T.J. Barton (`poof`, [`@poof_eth`](https://x.
 T.J. trained in physics and brings enough background in set theory, algebra, and cryptography to be dangerous: formulating targets, enforcing right-way complexity reductions and random-control kill checks, and steering multi-branch search away from dead ends. At the same time, many of the multi-thousand-line algebraic constructions and formal kernel proofs in this repository sit well above his personal manual proof-writing capability beyond high-level steering and verification-harness design. That human boundary is why every headline theorem here is gated on standalone zero-import Lean 4.37.0 kernel verification and deterministic multi-ring Python falsifiers rather than informal prose. Independent review, critiques, and simplifications from the mathematical community are warmly welcomed.
 
 ### License
- Code, Python verifiers, and Lean 4 sources are released under the [MIT License](LICENSE). The monograph (`paper/`) and documentation are licensed under CC BY 4.0.
+Code, Python verifiers, and Lean 4 sources are released under the [MIT License](LICENSE). The monograph (`paper/`) and documentation are licensed under CC BY 4.0.
