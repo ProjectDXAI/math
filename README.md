@@ -3,82 +3,81 @@
 <p align="center">
   Mathematical preprints, zero-import Lean 4 formalizations, and reproducible computational certificates<br>
   <strong>DX Research Group (<a href="https://dxrg.ai">dxrg.ai</a> · <a href="https://www.dxap.ai">dxap.ai</a>)</strong><br>
-  <a href="paper/main.pdf">Monograph PDF</a> ·
+  <a href="paper/main.pdf">Monograph I (Resultants, Subset-Sum &amp; EC Syzygies)</a> ·
+  <a href="papers/plucker_channels_and_lcp/main.pdf">Paper II (Compound Plucker, Dynamical Channels &amp; LCP)</a> ·
+  <a href="papers/coalescence_fibring_and_tomography/main.pdf">Paper III (Entropic Fibring, Coalescence &amp; Tomography)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4</a> ·
-  <a href="notes/nodal_cuspidal_lhalf_audit.md">Nodal/Cuspidal L[1/2] Audit</a> ·
-  <a href="CITATION.cff">Citation</a>
+  <a href="lean_bundle/">Lean 4 (3,762 Theorems)</a>
 </p>
 
 ---
 
 ## Releases
 
-| Work | Formal Lean 4 & Computational Certificate Scope |
+| Work | Formal Bare-Kernel Lean 4 & Computational Certificate Scope |
 | :--- | :--- |
-| **Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 23 pages<br>[PDF](paper/main.pdf) · [TeX](paper/main.tex) · [Proof guide](proof-guide.md) | **11 standalone zero-import Lean 4.37.0 modules** (`25,961` lines, `2,032` theorems, `2,015` with empty axiom footprint `[]`, `< 58s` bare-kernel replay in [`lean_bundle/`](lean_bundle/)) + Groebner staircase certificates ([`certificates/`](certificates/)) + multi-ring / two-prime verifier ([`verify_flagship_certificates.py`](verify_flagship_certificates.py)) |
-| **Exact Finite-Scale Bounds and 1D/2D Algebraic-Group Obstructions for Nodal and Cuspidal $L_q[1/2]$ Elliptic-Net Algorithms**<br>*T.J. Barton and DX Research Group* · Dec 2026 · Companion Note<br>[Note](notes/nodal_cuspidal_lhalf_audit.md) · [Verifier](verify_nodal_cuspidal_lhalf_audit.py) | Exact $\mathbb{F}_p(S)$ rational-function Stickelberger recovery on $E_S^{\text{cusp}} : y^2 = x^3 + 7S$, all-orders $\wp'' = 6\wp^2$ cuspidal degree-$6m$ positivity, 2D $(\mathbb{G}_m)^2$ Newton-polygon/UFD single-divisor Laurent non-divisibility, and 80-digit coercivity-certified `256`-bit surrogate upper-bound minima |
+| **Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 23 pages<br>[PDF](paper/main.pdf) · [TeX](paper/main.tex) · [Proof guide](proof-guide.md) | **11 standalone zero-import Lean 4.37.0 modules** (`25,961` lines, `2,032` theorems, `2,015` with empty axiom footprint `[]`, `< 58s` bare-kernel replay) + Groebner staircase certificates ([`certificates/`](certificates/)) + multi-ring / two-prime verifier ([`verify_flagship_certificates.py`](verify_flagship_certificates.py)) |
+| **Compound Plucker Contraction for Division-Free Resultants, Bipartite Separation Rank of Dynamical Channels, and Rank-2 Cauchy-Loewner Complementarity**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 7 pages (General Algebra & Optimization)<br>[PDF](papers/plucker_channels_and_lcp/main.pdf) · [TeX](papers/plucker_channels_and_lcp/main.tex) · [Verifier](verify_plucker_channels_and_lcp.py) | **3 standalone zero-import Lean 4.37.0 modules** (`5,978` lines, `600` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/plucker_channels/`](lean_bundle/plucker_channels/)): `26`-mul monic $\mathrm{Res} _ {4,4}$ and `30`-mul $\mathrm{Res} _ {5,4}$, Ritt integrability vs. bipartite channel rank, Dickson partial-cycle rank-loss law, and $O(n)$ Rank-2 Cauchy-Loewner Principal Pivot Transforms for Homogeneous Linear Complementarity |
+| **Non-Homomorphic Entropic Fibring, Harmonic Coalescence Duality, Zero-Collision Frontier Rings, and Higher-Moment Matrix Tomography**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 6 pages (Information Theory, Coalescence & Subquadratic Algorithms)<br>[PDF](papers/coalescence_fibring_and_tomography/main.pdf) · [TeX](papers/coalescence_fibring_and_tomography/main.tex) · [Verifier](verify_coalescence_fibring_and_tomography.py) | **4 standalone zero-import Lean 4.37.0 modules** (`11,133` lines, `1,130` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/coalescence_tomography/`](lean_bundle/coalescence_tomography/)): non-homomorphic PFR entropic Ruzsa fibring (even on non-abelian groups), $\Theta(j \log j)$ harmonic coalescence & Shannon-Kingman space-time duality, zero-collision modulo $2j$ circular frontier rings, exponent `1.0625` Toeplitz-harmonic filtering, and Prouhet-Thue-Morse moment non-uniqueness |
+| **Exact Finite-Scale Bounds and 1D/2D Algebraic-Group Obstructions for Nodal and Cuspidal $L _ q[1/2]$ Elliptic-Net Algorithms**<br>*T.J. Barton and DX Research Group* · Dec 2026 · Companion Audit<br>[Note](notes/nodal_cuspidal_lhalf_audit.md) · [Verifier](verify_nodal_cuspidal_lhalf_audit.py) | Exact $\mathbb{F} _ p(S)$ rational-function Stickelberger recovery on $E _ S^{\mathrm{cusp}} : y^2 = x^3 + 7S$, all-orders $\wp'' = 6\wp^2$ cuspidal degree $6m$ positivity, 2D $(\mathbb{G} _ m)^2$ Newton-polygon/UFD single-divisor Laurent non-divisibility, and 80-digit coercivity-certified `256`-bit surrogate upper-bound minima |
 
 ---
 
-## What broke vs. what held (exact cryptographic scope)
+## Summary of Principal Results (What Broke vs. What Held)
 
-| Target | Classical Textbook / Production Assumption | What Our Runs Proved & Verified | Practical Impact Today |
+| Domain / Target | Classical Baseline or Folklore Assumption | Proved & Machine-Checked Result | Practical or Theoretical Impact |
 | :--- | :--- | :--- | :--- |
-| **Non-native `secp256k1` ZK circuits & $\mathrm{Res}_{3,3}$** | 65 Sylvester / 15 Bezoutian muls for $\mathrm{Res}_{3,3}$; 817 witness cols (Eagen 2022) | **12-mul division-free monic $\mathrm{Res}_{3,3}$** over *any* ring ($\mathbb{F}_2$ optimal); **ZK witness columns cut $3.73\times$ ($817 \to 219$)** | Immediate prover speedup for ZK bridges, SNARKs, and rollups |
-| **Modular subset-sum ($\sum w_j x_j \equiv T_0 \bmod p$)** | $2^{0.50 n}$ outside unit density $\rho \approx 1$ (HGJ/BCJ divisibility filters degrade as $\rho \to 0, \infty$) | Depth-3 eight-arm cyclic-arc Voronoi merger solves **all densities $\rho \in (0,\infty)$ in $< 2^{0.3400 n}$ time** and $< 2^{0.2500 n}$ space | Breaks $2^{0.50 n}$ across arbitrary prime moduli with a Stirling-free Lean 4 proof |
-| **`secp256k1` Semaev summation ($f_3^{\otimes m}, f_4, f_6$)** | Behaves at generic Bezout rank ($5^m$ Kronecker, rank $70$ for 6-point $f_6$) | **$T_{f_3}^{\otimes m}$ drops to $5\cdot 3^{m-1}$**; fixed-diff $f_4$ factors at rank $\le 3$; 18-term self-isotropic quartic $Q_4$ drops **$f_6(3\|3)$ rank $70 \to 68$** | Reveals CM/invariant syzygies inside $j = 0$ summation polynomials |
-| **`secp256k1` doubling orbits & towers** | Degree-$2^{35}$ orbit polynomial takes $256\text{ GiB}$ dense state; unfiltered $4^k d$ growth | 3-product Karatsuba section merges evaluate **$256\text{ GiB}$ polynomials in $84.26\text{ KiB}$** ($3.18\times 10^6\times$); depth-5 tower loses $10{,}260$ dims ($1024d - 10260$) | Exponential memory collapse exclusively on doubling progressions $[2^j]G$ |
-| **Single-target 256-bit `secp256k1` private keys** | $\Theta(\sqrt{N}) = 2^{128}$ group operations | **Holds at $2^{128}$**: arbitrary-point zero-sum ideals $I_{\mathrm{arb}}$ absorb worst-case `3-SAT` and `Modular-Subset-Sum` (Prop. 4.5), and nodal $L_q[1/2, \sqrt{12}]$ schedules evaluate to `337.11` to `670.77` bits at $n = 256$ | **Bitcoin & Ethereum 256-bit keys are NOT broken** |
+| **Division-free univariate resultants ($\mathrm{Res} _ {3,3}, \mathrm{Res} _ {4,4}, \mathrm{Res} _ {5,4}$)** | Sylvester (`65, 343, 833` muls); direct Bezoutian (`15, 40` muls); Euclidean PRS fails on zero divisors | **`12` muls for $\mathrm{Res} _ {3,3}$** ($\mathbb{F} _ 2$ wire-reuse optimal), **`26` muls for $\mathrm{Res} _ {4,4}$**, and **`30` muls for $\mathrm{Res} _ {5,4}$** over *any* commutative ring; non-native EC ZK witness columns cut **$3.73\times$ ($817 \to 219$)** | Drop-in multiplication savings in computer algebra, real geometry, and ZK bridges/SNARKs |
+| **Dynamical polynomial channels & Ritt integrability** | Commuting integrable dynamics ($f \circ g = g \circ f$) induce low tensor rank; translation lower bounds $\delta w + 1$ look universal | All quadratic orbits $u _ {t+1} = u _ t^2 + c$ (**including Ritt-integrable $c \in \{0, -2\}$**) saturate full 2-slot channel rank ($w \ge 5$); root-of-unity cycles on $1 + u^2 v^2$ collapse width `262,145` rank by **$43{,}691\times$ (`262,146` $\to$ `6`)** | Separates Ritt dynamical integrability from bipartite communication/tensor rank |
+| **Cauchy-Loewner Linear Complementarity (`HLCP`)** | Active-set complementarity pivots on $M = C + \mathbf{1}\mathbf{1}^\top$ take $\Theta(n^2)$ per pivot ($\Theta(n^3)$ total) | Rank-1 shift regularization and **all 4 blocks of Principal Pivot Transforms preserve exact displacement rank `2`** in $O(n)$ generator updates (`> 21,358x` op reduction at $n = 24$) | Fast structured equilibrium and quadratic-programming pivots |
+| **Non-homomorphic PFR entropic fibring & tensor ranks** | GGMT PFR entropic fibring assumes a homomorphism $\pi : G \to H$; full matrix rank often conflated with hardness | Marginal coboundary entropy $\mathbb{H}(\mathcal{C} _ \Phi)$ **cancels identically to zero** for *any* map $\Phi : G \to H$; cyclic windows have full rank $p$, **Forster sign-rank $\le 3$**, and 3-mode slice-rank $\Omega(\sqrt{N})$ | Extends Ruzsa entropic fibring to nonlinear coordinate/carry maps on arbitrary groups |
+| **All-density modular subset-sum & coalescent filtering** | $2^{0.50 n}$ outside unit density $\rho \approx 1$; $O(j^2)$ certification space for $j$-jump coalescence | Depth-3 8-arm cyclic-arc Voronoi solves **all densities $\rho \in (0,\infty)$ in $< 2^{0.3400 n}$ time** ($< 2^{0.2500 n}$ space); modulo $2j$ circular frontier rings have **`0` collisions** ($O(j)$ space) and reach `1.0625` Toeplitz-harmonic filtering exponent | Uniform $< 2^{0.50 n}$ modular subset-sum + $O(j)$-space coalescent streaming |
+| **Single-target 256-bit `secp256k1` private keys** | $\Theta(\sqrt{N}) = 2^{128}$ group operations | **Holds at $2^{128}$**: arbitrary-point zero-sum ideals $I _ {\mathrm{arb}}$ absorb worst-case `3-SAT` and `Modular-Subset-Sum` (Prop. 4.5), and nodal $L _ q[1/2, \sqrt{12}]$ schedules evaluate to `337.11` to `670.77` bits at $n = 256$ | **Bitcoin & Ethereum 256-bit keys are NOT broken** |
 
 ---
 
-## One-command bare-kernel replay (zero external dependencies)
+## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the declaration-by-declaration specification audit. Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and compiles directly under bare `lean`:
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `18` modules (`43,072` lines, `3,762` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and compiles directly under bare `lean` (`v4.37.0`):
 
 ```bash
-# 1. Replay all 11 standalone zero-import Lean 4.37.0 modules (< 58s total)
+# 1. Replay all 18 standalone zero-import Lean 4.37.0 modules (~115s total; < 58s for Monograph I)
 LEAN_BIN="${LEAN:-$(command -v lean || echo ~/.elan/bin/lean)}"
 for f in \
-  lean_bundle/DXRG_Flagship_ZeroAxiom_Core.lean \
-  lean_bundle/Wave12VietaMontgomeryLadderAndDynamicPebbling20261216.lean \
-  lean_bundle/Wave14AdditiveCircuitSynthesisBeforeDivisors20261216.lean \
-  lean_bundle/FoldCertificates.lean \
-  lean_bundle/ProofSigned.lean \
-  lean_bundle/CurveSections.lean \
-  lean_bundle/Sections70.lean \
-  lean_bundle/companions/MorseWidth.lean \
-  lean_bundle/companions/Round71.lean \
-  lean_bundle/companions/Resultant.lean \
-  lean_bundle/companions/IntegralSLP.lean; do
+  lean_bundle/*.lean \
+  lean_bundle/companions/*.lean \
+  lean_bundle/plucker_channels/*.lean \
+  lean_bundle/coalescence_tomography/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
-# 2. Run the multi-ring (Z, F_2, Z/2^64Z), two-prime (p_31, p_secp), and nodal/cuspidal verifiers (~18s total)
+# 2. Run all four deterministic multi-ring / exact-arithmetic Python certificate verifiers (~30s total)
 python3 -O verify_flagship_certificates.py
+python3 -O verify_plucker_channels_and_lcp.py
+python3 -O verify_coalescence_fibring_and_tomography.py
 python3 -O verify_nodal_cuspidal_lhalf_audit.py
 ```
 
 ---
 
-## Six result families in the monograph
+## Highlights Across the Repository
 
-1. **Family I (Sec. 2, `companions/Resultant.lean`, 209 `[]` theorems):** 12-multiplication division-free monic cubic resultant (`cubic_twelve`) over any commutative ring $R$, nonlinear-decoder $\mathbb{F}_2$ optimality (`five_products_required`), $\mathrm{Res}_{3,2}$ in 6, $\mathrm{Res}_{4,3}$ in 15, symmetric $4\times 4$ det in 22, $\mathrm{Res}_{4,4}$ in 31 (26 polar), and $817 \to 219$ non-native elliptic-curve ZK witness columns.
-2. **Family II (Sec. 3, `companions/Round71.lean`, 219 `[]` theorems):** Arbitrary-density modular subset-sum in Stirling-free certified time $< 2^{0.339998 n} < 2^{0.3400 n}$ and space $< 2^{0.2500 n}$ across all $\rho = n/\log_2 p \in (0, \infty)$.
-3. **Family III (Sec. 4, `ProofSigned.lean`, `Wave12*.lean`, `Wave14*.lean`):** Semaev summation tensor hierarchy on $E_7 : y^2 = x^3 + 7$ ($5\cdot 3^{m-1}$ Kronecker rank, 4-factor $f_4$ rank $\le 3$, self-isotropic 18-term quartic $Q_4$ dropping $f_6(3|3)$ to exact rank $68 < 70$), right-way `3-SAT` / `Modular-Subset-Sum` reductions into $I_{\mathrm{arb}}$, and $84.26\text{ KiB}$ evaluation of $256\text{ GiB}$ degree-$2^{35}$ doubling-orbit polynomials.
-4. **Family IV (Sec. 5, `Sections70.lean`, `FoldCertificates.lean`, `certificates/graph0..4.json`):** Exact torsion-layer Hilbert polynomials through depth 5 ($1024d - 10260$ at $d_5^\star = 23$), central trinomial pole spectra $[z^0](z^{-1}+1+z)^w$ for $\mathrm{SL}_3$ unipotent pullbacks, minimum Cauchy separation rank $2\cdot 4^m + 4k - 3$, pair-Pfaffian linear series $\dim = 2m + 2t - 4$, and character-controlled quotient Lattes factorizations.
-5. **Family V (Sec. 6, `companions/IntegralSLP.lean`, 295 `[]` theorems):** Division-free Hasse-binomial finite-difference stencils proving sharp minimum norms $\min \|c\|_1 = \min \|c\|_2^2 = 2\gcd(M, H^k(2k)!/k!)$ on $H\mathbb{Z} \cup (H\mathbb{Z}+1)$.
-6. **Family VI (Sec. 7, `companions/MorseWidth.lean`, 86 `[]` theorems):** Exact minimum final terms $(W-1)^2$ and $W(W-1)$ and sharp $k \ge 4$ step bound $c \ge 2^k - 1$ for monochromatic dyadic progressions in the Thue-Morse word, plus the $|Z|/4$ carry-split cumulant limit law in part-capped binary partitions.
+1. **Division-Free Resultant SLPs (`Resultant.lean`, `PluckerQuarticAndDicksonChannels.lean`, 529 `[]` theorems):** 12-multiplication division-free monic cubic resultant (`cubic_twelve`) over any commutative ring $R$ with wire-reuse $\mathbb{F} _ 2$ optimality (`five_products_required`), $\mathrm{Res} _ {3,2}$ in 6, $\mathrm{Res} _ {4,3}$ in 15, symmetric $4 \times 4$ det in 22, **26-multiplication monic $\mathrm{Res} _ {4,4}$** via double row-pair compound Grassmann-Plucker contraction (`3`-product final stage optimal on the 9-wire $\mathbb{F} _ 2$ interface), **30-multiplication monic $\mathrm{Res} _ {5,4}$**, and $817 \to 219$ non-native elliptic-curve ZK witness columns.
+2. **Dynamical Channel Separation Rank & Rank-2 Cauchy-Loewner Complementarity (`DynamicalChannels.lean`, `CauchyLoewnerHLCP.lean`, 280 `[]` theorems):** Separation of Ritt polynomial commutativity from two-slot bipartite channel rank across all quadratic orbits $u _ {t+1} = u _ t^2 + c$ ($w \ge 5$), constant separated rank `6` (2-slot) and `10` (4-slot) on distinct geometric cycles of $1 + u^2 v^2$, exact Euler-totient partial-cycle rank-deficit law $B(w) + \sum _ {n \mid 4m, n \ge 3} \max(0, \varphi(n)/2 - 1 - \delta s(s+1)/2)$ for consecutive Dickson polynomials, and all-block Rank-2 Cauchy-Loewner invariance under $O(n)$ Principal Pivot Transforms.
+3. **Non-Homomorphic Entropic Fibring, Coalescence Duality & Matrix Tomography (`HarmonicCoalescence.lean`, `ShannonKingmanDuality.lean`, `ToeplitzFrontierRing.lean`, `MarginTomography.lean`, 1,130 `[]` theorems):** Exact cancellation of marginal coboundary entropy $\mathbb{H}(\mathcal{C} _ \Phi)$ for arbitrary maps $\Phi : G \to H$ from any discrete group $G$ into an abelian group $H$, matching $\Theta(j \log j)$ harmonic coalescence bounds and $4w \le (q+b)^2$ difference-cover optimality, Shannon-Kingman space-time conservation and zero-waste 3-zone splits, zero-collision modulo $2j$ circular frontier rings, and $2^k \times 2^k$ Prouhet-Thue-Morse binary matrices matching all row and column moments of degrees $0, \dots, k - 1$ while separating by $2^{k(k-1)/2} k!$ at degree $k$.
+4. **All-Density Modular Subset-Sum (`companions/Round71.lean`, 219 `[]` theorems):** Depth-3 eight-arm shared-core cyclic-arc Voronoi contraction solving modular subset-sum in Stirling-free certified time $< 2^{0.339998 n} < 2^{0.3400 n}$ and space $< 2^{0.2500 n}$ across all densities $\rho = n / \log _ 2 p \in (0, \infty)$.
+5. **Elliptic Summation Syzygies & Doubling Towers (`Sections70.lean`, `CurveSections.lean`, `ProofSigned.lean`, `FoldCertificates.lean`, `Wave12*.lean`, `Wave14*.lean`, 1,223 theorems):** Exact torsion-layer Hilbert polynomials through depth 5 ($1024d - 10260$ at $d _ 5^\star = 23$), central trinomial pole spectra $[z^0]\,(z^{-1} + 1 + z)^w$ for $\mathrm{SL} _ 3$ unipotent pullbacks, minimum Cauchy separation rank $2 \cdot 4^m + 4k - 3$, Semaev Kronecker rank $5 \cdot 3^{m-1}$, 18-term self-isotropic quartic $Q _ 4$ dropping $f _ 6(3 \mid 3)$ to exact rank $68 < 70$, right-way `3-SAT` / `Modular-Subset-Sum` reductions into $I _ {\mathrm{arb}}$, and $84.26\text{ KiB}$ evaluation of $256\text{ GiB}$ degree $2^{35}$ doubling-orbit polynomials.
+6. **Moment-Annihilating Integer Measures, Thue-Morse Progressions & Binary Partitions (`companions/IntegralSLP.lean`, `companions/MorseWidth.lean`, 381 `[]` theorems):** Division-free Hasse-binomial stencils proving sharp minimum norms $\min \lVert c \rVert _ 1 = \min \lVert c \rVert _ 2^2 = 2 \gcd(M, H^k(2k)!/k!)$ on $H\mathbb{Z} \cup (H\mathbb{Z} + 1)$, exact extremal endpoints $(W - 1)^2$ and $W(W - 1)$ and sharp $k \ge 4$ step bound $c \ge 2^k - 1$ in the Thue-Morse word, and local cumulant $|Z|/4$ limit laws in part-capped binary partitions.
 
 ---
 
-## Copy-pasteable 12-gate division-free cubic resultant (`Resultant.lean`)
+## Copy-Pasteable Division-Free Cubic (12-Gate) and Quartic (26-Gate) Resultants
 
-For $P(T) = T^3 + z T^2 + y T + x$ and $Q(T) = T^3 + w T^2 + v T + u$ over **any** commutative ring $R$:
+Over **any** commutative ring $R$ (ascending monic coefficients $P(T) = T^n + \sum _ {i=0}^{n-1} a _ i T^i$):
 
 ```python
 def resultant_monic_cubic_12_muls(x, y, z, u, v, w):
+    """P(T) = T^3 + z*T^2 + y*T + x, Q(T) = T^3 + w*T^2 + v*T + u (12 muls, 0 divs)."""
     m1, m2 = y * (u + v), z * (u + w)
     m3, m4 = (x + y) * v, (x + z) * w
     m5 = (z - y) * (u + v + w)
@@ -89,6 +88,35 @@ def resultant_monic_cubic_12_muls(x, y, z, u, v, w):
     m10, m11 = f * m9, c * c
     m12 = m11 * (c - d)
     return m8 + m10 + m12
+
+
+def resultant_monic_quartic_26_muls(a, b):
+    """a = [a0, a1, a2, a3], b = [b0, b1, b2, b3] (26 muls, 0 divs)."""
+    p1, q1 = a[1] * (b[0] + b[1]), (a[0] + a[1]) * b[1]
+    p2, q2 = a[2] * (b[0] + b[2]), (a[0] + a[2]) * b[2]
+    p3, q3 = a[3] * (b[0] + b[3]), (a[0] + a[3]) * b[3]
+    p, q, r = p1 - q1, p2 - q2, p3 - q3
+    s = (a[2] - a[1]) * (b[0] + b[2] + b[1]) - p2 + p1
+    t = (a[3] - a[1]) * (b[0] + b[3] + b[1]) - p3 + p1
+    u = (a[3] - a[2]) * (b[0] + b[3] + b[2]) - p3 + p2
+    x, y, z, w = b[0] - a[0], b[1] - a[1], b[2] - a[2], b[3] - a[3]
+    e, f, h = r + s, t + x, u + y
+    m, n = x * f, q * z
+    zw, ww = q - x, f - z
+    t2 = p * (ww + r)
+    d21 = (p - x) * (ww + r + z) - t2 + m
+    d20 = t2 - (zw + p) * r + d21
+    t3 = r * (ww + h)
+    d31 = (r - x) * (ww + h + z) - t3 + m
+    d32 = (r - p) * (ww + h + r) - t3 + t2
+    d30 = t3 - (zw + r) * h + d31
+    B, H, E, L, S, G = d20, -d32, d21, -d30, n - m, d31
+    k = x - z
+    a1, b1 = e * (k + y), y * (k + w)
+    I = (e - f) * (x + y) - a1 + m
+    J = (y - f) * (x + w) - b1 + m
+    K = (y - e) * (k + w + y) - b1 + a1
+    return (B - E) * (J + G) - (H - S) * (K + S) + (G - E) * (I - L)
 ```
 
 ---
@@ -96,9 +124,9 @@ def resultant_monic_cubic_12_muls(x, y, z, u, v, w):
 ## About, Multi-Model Autoresearch Stack, and Provenance
 
 ### Internal Multi-Model Autoresearch Architecture
-These results were generated and verified using DX Research Group's internal autonomous research and formal-verification platform (`dxrg.ai`, `@DXRGai`), building on the deterministic operating-layer control methodology introduced in `arXiv:2604.26091` and `arXiv:2609.05663`. Rather than relying on a single model family or open-loop prompting, our internal research engine coordinates competing multi-branch discovery, cross-model adversarial refutation, symbolic computer-algebra checks, and bare-kernel Lean 4 gating across an ensemble of four frontier model families: **Claude Fable**, **GPT Astra**, **Qwen4**, and **Gemini 4 Carbon**. In our exploration of different agent harnesses across these runs, Nous Research's [Hermes Agent](https://github.com/NousResearch/hermes-agent) ([`@NousResearch`](https://x.com/NousResearch)) base setup performed best for most models.
+These results were generated and verified using DX Research Group's internal autonomous research and formal-verification platform (`dxrg.ai`, `@DXRGai`), building on the deterministic operating-layer control methodology introduced in `arXiv:2604.26091` and `arXiv:2609.05663`. Rather than relying on a single model family or open-loop prompting, our internal research engine coordinates competing multi-branch discovery, cross-model adversarial refutation, symbolic computer-algebra checks, and bare-kernel Lean 4 gating across an ensemble of four frontier model families: **Claude Fable**, **GPT Astra**, **Qwen4**, and **Gemini 4 Carbon**.
 
-This public repository releases one self-contained algebraic and algorithmic slice from a much broader internal body of mathematical research at DXRG covering stochastic market microstructure, non-convex and combinatorial optimization, and sequential decision-making under uncertainty, which we actively deploy in our live agentic trading system on **[DXAP.ai](https://www.dxap.ai/)**.
+This public repository releases self-contained algebraic, combinatorial, information-theoretic, and optimization slices from a much broader internal body of mathematical research at DXRG covering stochastic market microstructure, non-convex and combinatorial optimization, and sequential decision-making under uncertainty, which we actively deploy in our live agentic trading system on **[DXAP.ai](https://www.dxap.ai/)**.
 
 ### Author Profile and Human-AI Scope
 This research program was led by **T.J. Barton (`poof`, [`@poof_eth`](https://x.com/poof_eth))**, Co-Founder of DX Research Group (`DXRG`), working alongside the multi-model autoresearch system above and several friends in mathematics who reviewed the context and literature relevance of selected results.
@@ -106,4 +134,4 @@ This research program was led by **T.J. Barton (`poof`, [`@poof_eth`](https://x.
 T.J. trained in physics and brings enough background in set theory, algebra, and cryptography to be dangerous: formulating targets, enforcing right-way complexity reductions and random-control kill checks, and steering multi-branch search away from dead ends. At the same time, many of the multi-thousand-line algebraic constructions and formal kernel proofs in this repository sit well above his personal manual proof-writing capability beyond high-level steering and verification-harness design. That human boundary is why every headline theorem here is gated on standalone zero-import Lean 4.37.0 kernel verification and deterministic multi-ring Python falsifiers rather than informal prose. Independent review, critiques, and simplifications from the mathematical community are warmly welcomed.
 
 ### License
-Code, Python verifiers, and Lean 4 sources are released under the [MIT License](LICENSE). The monograph (`paper/`) and documentation are licensed under CC BY 4.0.
+Code, Python verifiers, and Lean 4 sources are released under the [MIT License](LICENSE). All preprints (`paper/`, `papers/`, `notes/`) and documentation are licensed under CC BY 4.0.
