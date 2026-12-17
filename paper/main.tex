@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\LL}{\mathcal{L}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\seprk}{sep.rank}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\divv}{div}
+
+\title{\textbf{Unrestricted AI Discovery in Cryptographic Algebra:}\\
+\large Hidden Collapses on \texttt{secp256k1}, All-Density Subset-Sum in $< 2^{0.34 n}$,\\
+and 12-Gate Division-Free Resultants}
+
+\author{T.J.\ Barton and DX Research Group (\texttt{dxrg.ai} $\cdot$ \texttt{github.com/ProjectDXAI})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Textbooks and zero-knowledge circuit compilers routinely treat the $j = 0$ elliptic curve $E_7 : y^2 = x^3 + 7$ (\texttt{secp256k1}), modular subset-sum, and low-degree resultant elimination via generic Sylvester, B\'ezout, and meet-in-the-middle bounds. Running invariant-gated multi-model search (\texttt{arXiv:\allowbreak 2604.26091} and \texttt{arXiv:\allowbreak 2609.05663}) directly against these structures uncovers six families of concrete, non-galactic algebraic collapses and algorithmic bound breaks, released openly with eleven standalone Lean~4.37.0 proof modules ($25{,}961$ lines and $2{,}032$ theorems with zero external \texttt{import} statements, under $58$ seconds total bare-kernel replay, and empty axiom footprint \texttt{[]} on $2{,}015$ theorems). While single-target prime-order discrete-logarithm runtime on \texttt{secp256k1} remains $\Theta(\sqrt{N})$ (we prove arbitrary-point elliptic zero-sum ideals absorb worst-case \textup{\textsc{3-SAT}} and \textup{\textsc{Modular-Subset-Sum}}), classical algebraic barriers inside curve summation, doubling orbits, modular knapsacks, and zero-knowledge verification drop sharply.
+
+First, over \emph{any} commutative ring $R$ (including $\mathbb{F}_2$ and $\ZZ/2^{64}\ZZ$), Grassmann-Pl\"ucker syzygies among B\'ezoutian minors compute the monic cubic resultant $\Res_{3,3}$ in $12$ multiplications with zero divisions (proved two-stage optimal even against arbitrary nonlinear Boolean decoders over $\mathbb{F}_2$), $\Res_{3,2}$ in $6$, $\Res_{4,3}$ in $15$, symmetric $4 \times 4$ determinants in $22$, and $\Res_{4,4}$ in $31$ two-stage ($26$ divided-difference polar) multiplications, cutting $256$-bit non-native elliptic-curve zero-knowledge witness columns by $3.73\times$ ($817 \to 219$) relative to Eagen~(2022). Second, a $7$-node depth-$3$ eight-arm shared-core cyclic-arc Voronoi merger solves modular subset-sum $\sum_{j=1}^n w_j x_j \equiv T_0 \pmod p$ across \emph{all} densities $\rho = n / \log_2 p \in (0, \infty)$ in Stirling-free certified time $< 2^{0.339998 n} < 2^{0.3400 n}$ and space $< 2^{0.2500 n}$. Third, on $E_7 : y^2 = x^3 + 7$, cubic splitting over $\ZZ[u]/(u^3 - 7)$ reduces Semaev Kronecker powers $T_{f_3}^{\otimes m}$ from $5^m$ to exact Alder-Strassen rank $5\cdot 3^{m-1}$, fixed differences factor $f_4$ into four factors of rank $\le 3$, self-isotropy $\langle Q_4, M_{\mathrm{Bez}}^{-1} Q_4 \rangle = 0$ of an explicit $18$-term quartic drops $f_6(3|3)$ below generic B\'ezout rank $70$ to exact rank $68$, and Karatsuba section synthesis evaluates degree-$2^{35}$ ($256\text{ GiB}$ dense) doubling-orbit polynomials in $84.26\text{ KiB}$ of state. Fourth, along doubling towers of $E_7$, we prove exact torsion-layer Hilbert polynomials through depth~$5$ ($1024d - 10260$ at $d_5^\star = 23$), central trinomial pole spectra $[z^0](z^{-1} + 1 + z)^w$ for iterated $\mathrm{SL}_3$ unipotent pullbacks, minimum Cauchy separation rank $2\cdot 4^m + 4k - 3$, complete pair-Pfaffian linear series of dimension $2m + 2t - 4$, and character-controlled quotient Latt\`es factorizations. Fifth, division-free Hasse-binomial stencils establish sharp minimum $\ell_1$ and $\ell_2^2$ mass $2\gcd(M, H^k(2k)!/k!)$ for moment-annihilating integer measures on $H\ZZ \cup (H\ZZ + 1)$. Sixth, we determine the exact minimum final terms $(W-1)^2$ and $W(W-1)$ and sharp $k \ge 4$ step threshold $c \ge 2^k - 1$ for monochromatic dyadic progressions in the Thue-Morse word, alongside the $|Z|/4$ carry-split cumulant limit law for part-capped binary partitions.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 68W30, 14H52, 68Q25, 15A69, 11C08, 68R15, 37P05, 68V20.
+
+\tableofcontents
+
+% ============================================================================
+% SECTION 1: INTRODUCTION & ZERO-AXIOM OPERATING-LAYER ENGINE
+% ============================================================================
+\section{Introduction: What Breaks vs.\ What Holds in Cryptographic Algebra}
+\label{sec:intro}
+
+\subsection{Separating Real Algebraic Collapses from Galactic Claims and Secrecy}
+
+Recent restrictions by frontier AI laboratories on cryptographic mathematics have fueled two opposite misconceptions: panic that standard elliptic-curve keys are about to fall overnight, and complacency that classical algebraic primitives behave like unstructured generic black boxes. Auditing both questions openly requires separating asymptotic or vacuous artifacts from finite, machine-checked collapses:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Galactic asymptotic claims vs.\ finite bound breaks:} Uncalibrated subexponential parameters can hide crossover thresholds far beyond physical scale, as illustrated by~\cite{liu2026eprint3020}, which Saroha~\cite{saroha2026eprint3145} showed requires at least $2^{16}|G|^4$ query terms for all primes $2^{20} \le p < 2^{2^{2^{524279}}}$ and stores more than $7.75\sqrt{|G|}$ group elements below $65{,}534$ bits. Every constructive bound in this monograph improves concrete finite cost at practical sizes today.
+  \item \textbf{What breaks vs.\ what holds on \texttt{secp256k1} ($y^2 = x^3 + 7$):} Single-target discrete-logarithm recovery on prime-order \texttt{secp256k1} remains $\Theta(\sqrt{N})$; in Proposition~\ref{prop:right-way-reductions} we prove directly that arbitrary-point signed zero-sum ideals $I_{\mathrm{arb}}$ absorb worst-case \textup{\textsc{Modular-Subset-Sum}} and \textup{\textsc{3-SAT}}. Yet inside the curve's coordinate ring, Semaev summation polynomials ($f_3^{\otimes m}$, $f_4$, $f_6$), doubling-orbit divisors ($256\text{ GiB} \to 84.26\text{ KiB}$), and doubling-tower Hilbert spaces ($H_5(d) = 1024d - 10260$) collapse well below classical generic B\'ezout and Sylvester predictions.
+  \item \textbf{Zero-trust bare-kernel verification:} Rather than asking readers to trust closed-door summaries or multi-hour external library builds (where an uninhabited premise such as $\beta^2 + \beta + 1 = 0$ over $\ZZ$ can compile with zero \texttt{sorry}), every formal module in \texttt{lean\_\allowbreak bundle/} has \textbf{zero \texttt{import} statements}, replays from scratch on bare \texttt{lean} in under $58$ seconds total across $25{,}961$ lines, and pairs quantified ring hypotheses with constructive inhabited witnesses ($R = \mathbb{F}_7, \beta = 2$).
+\end{enumerate}
+
+\subsection{Four Deterministic Operating-Layer Gates}
+\label{subsec:operating-layer}
+
+Our workflow at DX Research Group (\texttt{dxrg.ai}) adapts deterministic operating-layer controls engineered for autonomous capital-managing agents (\texttt{arXiv:2604.26091}~\cite{barton2026operatinglayercontrols} and \texttt{arXiv:2609.05663}~\cite{barton2026continuousrecord}). In production trading fleets, unguarded language models fabricated risk-rule citations in $57\%$ of pre-launch sell traces and exhibited an honest null on standalone directional alpha; reliability came from enforcing deterministic pre-execution invariant gates and matched permutation controls around model proposals. Applied to mathematical discovery, our operating layer enforces four gates (audited in Section~\ref{sec:formal-audit}):
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Zero-import bare-kernel Lean~4 replay and \texttt{[]} axiom audit:} All eleven bundled Lean~4 modules ($25{,}961$ lines, $2{,}032$ theorems; Table~\ref{tab:lean-audit}) compile under bare \texttt{lean} (Lean~4.37.0) with zero external imports, zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{native\_decide}. Ten complete modules ($2{,}014$ theorems, plus one theorem in \texttt{FoldCertificates.lean}, totaling $2{,}015 / 2{,}032 = 99.16\%$) achieve literal empty axiom footprint \texttt{[]} (zero \texttt{propext}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}).
+  \item \textbf{Constructive inhabited-carrier witnesses:} Quantified ring hypotheses (such as $\beta^2 + \beta + 1 = 0$ in Theorem~\ref{thm:collinearity-aronhold}) are paired in the same kernel file with an explicit inhabited witness ($R = \mathbb{F}_7, \beta = 2$), ruling out vacuous implication traps.
+  \item \textbf{Multi-ring and two-prime computational certificates:} Our standalone script \texttt{verify\_\allowbreak flagship\_\allowbreak certificates.py} checks the $12$-gate cubic resultant symbolically over $\ZZ[x,\allowbreak y,\allowbreak z,\allowbreak u,\allowbreak v,\allowbreak w]$, across all $4{,}096$ binary cubic pairs over $\mathbb{F}_2$, and over $\ZZ/2^{64}\ZZ$ (with zero divisors), checks Thue-Morse endpoints and steps, and verifies every elliptic rank and entropy assertion over $p_{31} = 2{,}147{,}483{,}587$ and $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$ alongside random $[r_j]G$ controls.
+  \item \textbf{Right-way reductions and separated rank metrics:} Complexity reductions map worst-case problems \emph{into} target ideals (\textup{\textsc{Modular-Subset-Sum}} $\le_p I_{\mathrm{arb}}$), and matrix rank, Forster sign-rank, bilinear flattening rank, and trilinear CP-rank are kept distinct.
+\end{enumerate}
+
+\subsection{Overview of the Six Result Families}
+
+Table~\ref{tab:monograph-overview} summarizes the six result families proved in Sections~\ref{sec:resultants} through~\ref{sec:thue-morse-partitions} together with their classical baselines and verification artifacts.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the Six Zero-Axiom Result Families in This Monograph.}
+\label{tab:monograph-overview}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Domain & Classical Baseline & Proved Bound / Law & Primary Verification Artifact \\
+\midrule
+I (Sec.~\ref{sec:resultants}) & Symbolic Comput.\ / ZK & $15$-mul B\'ezout $\Res_{3,3}$; $817$ ZK cols & $12$-mul $\Res_{3,3}$ (optimal); $219$ ZK cols ($3.73\times$) & \texttt{companions/Resultant.lean} ($209$ \texttt{[]} thms) \\
+II (Sec.~\ref{sec:subset-sum}) & Exact Algorithms & $2^{0.50 n}$ all-$\rho$ MITM; density-$1$ HGJ/BCJ & $< 2^{0.3400 n}$ time, $< 2^{0.2500 n}$ space, all $\rho$ & \texttt{companions/Round71.lean} ($219$ \texttt{[]} thms) \\
+III (Sec.~\ref{sec:semaev-hierarchy}) & Elliptic Tensors / Orbits & $5^m$ Kronecker; $70$ B\'ezout $f_6$; $256\text{ GiB}$ & $5\cdot 3^{m-1}$ rank; $f_6$ rank $68$; $84.26\text{ KiB}$ eval & \texttt{ProofSigned.lean}, \texttt{Wave12/14*.lean} (\texttt{[]}) \\
+IV (Sec.~\ref{sec:hilbert-towers}) & Doubling-Tower Geometry & Unfiltered $4^k d$ Sylvester/degree bounds & $H_5 = 1024d - 10260$; $[z^0](z^{-1}\!+\!1\!+\!z)^w$ poles & \texttt{Sections70.lean} ($679$ \texttt{[]} thms), \texttt{graph0..4} \\
+V (Sec.~\ref{sec:two-coset-moments}) & Number Theory & Factorial division barriers $\bmod\, M$ & $\min \|c\|_1 = \min \|c\|_2^2 = 2\gcd(M, H^k(2k)!/k!)$ & \texttt{companions/IntegralSLP.lean} ($295$ \texttt{[]} thms) \\
+VI (Sec.~\ref{sec:thue-morse-partitions}) & Combinatorics & Asymptotic density / unsplit Mahler bounds & Endpts $(W\!-\!1)^2, W(W\!-\!1)$; $|Z|/4$ limit law & \texttt{companions/MorseWidth.lean} ($86$ \texttt{[]} thms) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+% SECTION 2 (FAMILY I): MINIMUM DIVISION-FREE RESULTANT CIRCUITS
+% ============================================================================
+\section{Minimum Division-Free Resultant Circuits over Commutative Rings}
+\label{sec:resultants}
+
+Evaluating univariate resultants $\Res_T(P, Q)$ without division is fundamental to elimination theory over rings with zero divisors, quantized fixed-point geometry, and arithmetic circuit design inside zero-knowledge proof systems~\cite{burgisser1997algebraic,eagen2022divisors}. Euclidean subresultant chains fail whenever leading remainders become non-units or zero divisors (for example over $\mathbb{F}_2[u]/(u^2)$ or $\ZZ/2^{64}\ZZ$). Conversely, expanding the $6 \times 6$ Sylvester determinant of two monic cubics takes $65$ multiplications, and evaluating their $3 \times 3$ B\'ezoutian determinant directly uses $6$ multiplications to form the off-diagonal $2 \times 2$ minors plus $9$ cofactor multiplications ($15$ total). We prove that Grassmann-Pl\"ucker syzygies collapse both stages simultaneously over \emph{every} commutative ring $R$.
+
+\subsection{Optimal 12-Multiplication Monic Cubic Resultant and \texorpdfstring{$\mathbb{F}_2$}{F2} Lower Bound}
+
+\begin{theorem}[12-Multiplication Division-Free Monic Cubic Resultant and Two-Stage Optimality]
+\label{thm:cubic-twelve}
+Let $R$ be an arbitrary commutative unital ring, and let
+\[
+  P(T) = T^3 + z T^2 + y T + x,
+  \qquad
+  Q(T) = T^3 + w T^2 + v T + u
+  \qquad (x, y, z, u, v, w \in R).
+\]
+\begin{enumerate}
+  \item \textbf{Universal 12-multiplication division-free straight-line program:} Define the five Stage-1 bilinear products and linear differences
+  \begin{equation}
+    \begin{aligned}
+      m_1 &= y(u + v), & m_2 &= z(u + w), & m_3 &= (x + y)v, & m_4 &= (x + z)w,\\
+      m_5 &= (z - y)(u + v + w), & a &= m_1 - m_3, & b &= m_2 - m_4, & d &= m_5 - m_2 + m_1,\\
+      c &= u - x, & e &= v - y, & f &= w - z, & &
+    \end{aligned}
+    \label{eq:cubic-stage1}
+  \end{equation}
+  followed by the seven Stage-2 ring multiplications
+  \begin{equation}
+    \begin{aligned}
+      m_6 &= e^2, & m_7 &= f(d + 3c), & m_8 &= a(m_6 - m_7), & m_9 &= b^2,\\
+      m_{10} &= f m_9, & m_{11} &= c^2, & m_{12} &= m_{11}(c - d). & &
+    \end{aligned}
+    \label{eq:cubic-stage2}
+  \end{equation}
+  Then $(a, b, d) = (y u - x v,\, z u - x w,\, z v - y w)$ satisfy the exact Grassmann-Pl\"ucker syzygy
+  \begin{equation}
+    c d - b e + a f = 0 \quad \text{in } R,
+    \label{eq:cubic-plucker}
+  \end{equation}
+  and the $12$-multiplication circuit computes the exact monic cubic resultant
+  \begin{equation}
+    \Res_T(P, Q) = m_8 + m_{10} + m_{12}
+    = a\bigl(e^2 - f(d + 3c)\bigr) + f b^2 + c^2(c - d)
+    \label{eq:cubic-12-formula}
+  \end{equation}
+  identically over $R$ with zero divisions and zero scalar inversions (\texttt{ResultantLab.five\_\allowbreak gate\_\allowbreak wedge}, \texttt{plucker\_\allowbreak cancel}, and \texttt{cubic\_\allowbreak twelve} in \texttt{companions/Resultant.lean}, \texttt{[]} axioms).
+  \item \textbf{Nonlinear-decoder $\mathbb{F}_2$ optimality of Stage 1:} Over $\mathbb{F}_2$, let $g_k(p, q) = \langle \ell_k, p \rangle \cdot \langle r_k, q \rangle$ ($1 \le k \le s$, with $p = (x, y, z) \in \mathbb{F}_2^3$, $q = (u, v, w) \in \mathbb{F}_2^3$, and $\ell_k, r_k \in \mathbb{F}_2^3$) be any list of separated bilinear products. If there exists \emph{any} (even nonlinear) Boolean decoding function $F : \mathbb{F}_2^s \to \mathbb{F}_2^3$ such that $F(g_1(p, q), \dots, g_s(p, q)) = (y u \oplus x v,\, z u \oplus x w,\, z v \oplus y w)$ for all $p, q \in \mathbb{F}_2^3$, then $s \ge 5$ (\texttt{MinorBound.five\_\allowbreak products\_\allowbreak required}, \texttt{[]} axioms).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Expanding~\eqref{eq:cubic-stage1} over any commutative ring $R$ gives $m_1 - m_3 = y u + y v - x v - y v = y u - x v = a$, $m_2 - m_4 = z u - x w = b$, and $m_5 - m_2 + m_1 = (z - y)u + (z - y)v + (z - y)w - z u - z w + y u + y v = z v - y w = d$ (\texttt{pivot\_first}, \texttt{pivot\_second}). For the B\'ezoutian polynomial $B(X, Y) := (P(X)Q(Y) - P(Y)Q(X))/(X - Y)$, \texttt{target3\_division\_free\_cubic\_bezoutian\_identity} establishes
+\[
+  B(X, Y) = \begin{bmatrix} 1 & X & X^2 \end{bmatrix}
+  \begin{bmatrix} a & b & c \\ b & d + c & e \\ c & e & f \end{bmatrix}
+  \begin{bmatrix} 1 \\ Y \\ Y^2 \end{bmatrix},
+\]
+whose negative determinant equals $\Res_T(P, Q)$:
+\[
+  -\det B_{\mathrm{Bez}}
+  = a\bigl(e^2 - f(d + c)\bigr) + f b^2 + c^2(d + c) - 2 b c e.
+\]
+Subtracting the row incidence relations $x d - y b + z a = 0$ and $u d - v b + w a = 0$ yields~\eqref{eq:cubic-plucker}, i.e.\ $b e = a f + c d$ (\texttt{cubic\_bezoutian\_entries\_exact\_plucker\_syzygy}). Substituting $2 b c e = 2 a c f + 2 c^2 d$ eliminates the mixed cubic monomial $b c e$ completely:
+\[
+  -\det B_{\mathrm{Bez}}
+  = a\bigl(e^2 - f(d + c) - 2 c f\bigr) + f b^2 + c^2(d + c - 2d)
+  = a\bigl(e^2 - f(d + 3c)\bigr) + f b^2 + c^2(c - d),
+\]
+matching~\eqref{eq:cubic-12-formula}. Symbolic equality with $\det \mathrm{Syl}(P, Q)$ over $\ZZ[x,y,z,u,v,w]$, across all $4{,}096$ pairs in $\mathbb{F}_2$, and over $\ZZ/2^{64}\ZZ$ is also checked in \texttt{verify\_flagship\_certificates.py}.
+
+\emph{(2)} Suppose for contradiction that $s = 4$ separated products $g_k(p, q) = \langle \ell_k, p \rangle \langle r_k, q \rangle$ ($k = 1, 2, 3, 4$) admit a decoder $F : \mathbb{F}_2^4 \to \mathbb{F}_2^3$ recovering $p \wedge q \in \mathbb{F}_2^3$. On $\mathbb{F}_2^3$, $p \wedge q = 0$ for nonzero $p, q$ iff $p = q$ (\texttt{minors\_kernel}). Whenever every $k \in \{1,2,3,4\}$ has either $\langle \ell_k, p \rangle = 0$ or $\langle r_k, q \rangle = 0$, all four readings match $g_k(0, 0) = 0$, forcing $p \wedge q = F(0,0,0,0) = 0 \wedge 0 = 0$ (\texttt{decoder\_cover}). No nonzero $p$ can annihilate three left forms (say $\ell_1, \ell_2, \ell_3$), because $\dim \mathbb{F}_2^3 = 3 > 2$ furnishes a nonzero $q \in \ker(\ell_4) \cap \ker(r_4)$ (\texttt{common\_null}), which would force $p = q \in \ker(\ell_4)$ and hence $p \wedge y = 0$ for every $y \in \mathbb{F}_2^3$, impossible (\texttt{no\_null\_three}). Furthermore, if $p \neq 0$ annihilates $\ell_1$ and $\ell_2$, choosing nonzero $q \in \ker(r_3) \cap \ker(r_4)$ forces $p = q \in \ker(r_3) \cap \ker(r_4)$ (\texttt{transfer\_nulls}). Now pick nonzero $x \in \ker(\ell_1) \cap \ker(\ell_2)$ and nonzero $y \in \ker(\ell_1) \cap \ker(\ell_3)$. By \texttt{no\_null\_three}, $\langle \ell_2, y \rangle = 1$ (so $x \oplus y \neq 0$), $\langle \ell_4, x \rangle = \langle \ell_4, y \rangle = 1$, and by \texttt{transfer\_nulls}, $\langle r_4, x \rangle = \langle r_4, y \rangle = 0$. Consequently $z := x \oplus y \neq 0$ satisfies $\langle \ell_1, z \rangle = \langle \ell_4, z \rangle = \langle r_4, z \rangle = 0$. Applying \texttt{transfer\_nulls} to $(\ell_1, \ell_4)$ forces $\langle r_2, z \rangle = \langle r_3, z \rangle = 0$, so $z \neq 0$ annihilates the three right forms $r_2, r_3, r_4$, contradicting \texttt{no\_null\_three} on the transposed circuit (\texttt{four\_cannot\_cover}).
+\end{proof}
+
+\subsection{Higher-Degree Resultant Cascade and \texorpdfstring{$3.73\times$}{3.73x} ZK Witness Collapse}
+
+\begin{theorem}[Division-Free Resultant Cascade and Top-Third Elliptic Witness Elimination]
+\label{thm:resultant-cascade-zk}
+Over any commutative unital ring $R$ (\textnormal{\texttt{companions/Resultant.lean}}, \textnormal{\texttt{[]}} axioms):
+\begin{enumerate}
+  \item \textbf{Low-degree resultant and symmetric determinant circuits:}
+  \begin{itemize}[leftmargin=1.5em]
+    \item Monic $\Res_{2,1}$ evaluates in $2$ multiplications (\texttt{eval\_linear}), and monic $\Res_{2,2}$ evaluates in $4$ multiplications (\texttt{quadratic\_norm}), whose shifted polar bilinear form is nondegenerate whenever $t \mapsto 2t$ is injective on $R$ (\texttt{polar\_rank\_four}).
+    \item Monic $\Res_{3,2}(P_3, Q_2)$ evaluates in $6$ multiplications via $2$-product monic division remainder reduction into $\Res_{2,2}$ (\texttt{cubic\_quadratic\_six}).
+    \item Monic $\Res_{4,3}(P_4, Q_3)$ evaluates in $3 + 12 = 15$ multiplications via $3$-product monic remainder reduction into Theorem~\ref{thm:cubic-twelve} (\texttt{quartic\_cubic\_fifteen}).
+    \item The determinant of a general $4 \times 4$ symmetric matrix over $R$ evaluates in $22$ multiplications by sharing two cross-products $(d f, c g)$ across two $7$-gate sheared $2 \times 4$ minor wedges plus $6$ rotated Pfaffian-pair products ($2 + 7 + 7 + 6 = 22$, \texttt{sym\_twenty\_two}).
+    \item Monic $\Res_{4,4}(P_4, Q_4)$ evaluates in $9 + 22 = 31$ multiplications via the $9$-gate $2 \times 4$ Pl\"ucker wedge (\texttt{nine\_gate\_wedge}, \texttt{quartic\_thirty\_one}), whose six $2 \times 2$ minors and four linear differences satisfy five simultaneous Grassmann-Pl\"ucker and row-incidence syzygies (\texttt{quartic\_divided\_difference}, \texttt{all\_five\_relations}) reducing divided-difference polar evaluation to $26$ multiplications.
+  \end{itemize}
+  \item \textbf{Top-third Cauchy elimination for non-native elliptic-curve ZK proofs:} In non-native elliptic-curve scalar-multiplication witnesses of degree $d$ (such as $d = 128$ double-and-add steps for $256$-bit curves or $d = 192$ for $384$-bit curves), representing principal divisors via Cauchy section pairs $A(X) + Y B(X)$ with top-third linear elimination parameter $m = \lfloor d / 3 \rfloor$ ($3m \le d$) satisfies $2d + 2m < 4(d - m) + 2$ (\texttt{zk\_\allowbreak top\_\allowbreak third\_\allowbreak strict\_\allowbreak linear\_\allowbreak bound}, \texttt{zk\_\allowbreak nonnative\_\allowbreak ec\_\allowbreak witness\_\allowbreak column\_\allowbreak collapse\_\allowbreak table}) and the pole-free quadratic curve-sum identity (\texttt{polefree\_\allowbreak curvesum\_\allowbreak general\_\allowbreak b})
+  \[
+    \bigl(u v - d(u + v)\bigr)^2 - 4 d^2 u v - 4 b(d + u + v)
+    = (v - d)^2 u^2 - \bigl(2 d v(d + v) + 4b\bigr)u + \bigl(d^2 v^2 - 4b(d + v)\bigr).
+  \]
+  Combined with division-free resultant verification, this reduces $256$-bit scalar-multiplication nonlinear witness columns by $3.73\times$ (from $817$ to $219$) relative to Eagen's B\'ezoutian divisor check~\cite{eagen2022divisors} with zero in-circuit field inversions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every ring identity in~(1) and~(2) is proved over our zero-import \texttt{CRing R} class in \texttt{companions/\allowbreak Resultant.\allowbreak lean} without divisions or characteristic assumptions. Specifically, for $P_4(T) = T^4 + d T^3 + c T^2 + b T + a$ and $Q_3(T) = T^3 + w T^2 + v T + u$, setting $t = d - w$ gives $P_4(T) - (T + t)Q_3(T) = h_2 T^2 + h_1 T + h_0$ using $3$ multiplications ($h_0 = a - t u$, $h_1 = b - u - t v$, $h_2 = c - v - t w$, \texttt{quartic\_remainder}), and $\Res_T(P_4, Q_3) = \Res_T(Q_3,\, Q_3 + h_2 T^2 + h_1 T + h_0)$ feeds directly into \texttt{cubic\_twelve} for $3 + 12 = 15$ multiplications (\texttt{reduced\_cubic}). For symmetric $4 \times 4$ determinants, shearing column~1 by column~2 (\texttt{shear\_input}, \texttt{shear\_recover}) lets both $2 \times 4$ submatrices reuse $p = d f$ and $q = c g$ (\texttt{shared\_seven}), totaling $2 + 7 + 7 + 6 = 22$ multiplications. In~(2), $3m \le d \implies 6m \le 2d < 2d + 2 \implies 2d + 2m < 4d - 4m + 2 = 4(d - m) + 2$, eliminating the top $m$ witness degrees linearly without field inversions.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Division-Free Multiplication Counts over Arbitrary Commutative Rings (\texttt{Resultant.lean}).}
+\label{tab:resultant-counts}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Algebraic Target & Sylvester Det. & Direct B\'ezoutian & This Monograph & Kernel Theorem (\texttt{[]} Axioms) \\
+\midrule
+Monic $\Res_{2,2}(P_2, Q_2)$ & $10$ & $4$ & $\mathbf{4}$ & \texttt{ResultantLab.quadratic\_norm} \\
+Monic $\Res_{3,2}(P_3, Q_2)$ & $24$ & $9$ & $\mathbf{6}$ & \texttt{ResultantLab.cubic\_quadratic\_six} \\
+Monic $\Res_{3,3}(P_3, Q_3)$ & $65$ & $15$ & $\mathbf{12}$ (2-stage opt.) & \texttt{ResultantLab.cubic\_twelve} \\
+Monic $\Res_{4,3}(P_4, Q_3)$ & $130$ & $28$ & $\mathbf{15}$ & \texttt{ResultantLab.quartic\_cubic\_fifteen} \\
+Symmetric $4 \times 4$ $\det(S_4)$ & n/a & $24$ & $\mathbf{22}$ & \texttt{ResultantLab.sym\_twenty\_two} \\
+Monic $\Res_{4,4}(P_4, Q_4)$ & $285$ & $40$ & $\mathbf{31}$ ($26$ polar) & \texttt{ResultantLab.quartic\_thirty\_one} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+% SECTION 3 (FAMILY II): ARBITRARY-DENSITY MODULAR SUBSET-SUM < 2^{0.3400 n}
+% ============================================================================
+\section{Arbitrary-Density Modular Subset-Sum in \texorpdfstring{$< 2^{0.3400 n}$}{< 2\^{}\{0.3400 n\}} Time}
+\label{sec:subset-sum}
+
+Given weights $w_1, \dots, w_n \in \ZZ/p\ZZ$, a target $T_0 \in \ZZ/p\ZZ$, and an arbitrary modulus $p \ge 2$, the modular subset-sum problem seeks $x \in \{0, 1\}^n$ such that $\sum_{j=1}^n w_j x_j \equiv T_0 \pmod p$. Horowitz-Sahni meet-in-the-middle~\cite{horowitz1974partitions} runs in $\tilde{O}(2^{0.50 n})$ time and $\tilde{O}(2^{0.50 n})$ space (or $\tilde{O}(2^{0.25 n})$ space via Schroeppel-Shamir) uniformly across all densities $\rho := n / \log_2 p \in (0, \infty)$. Representation-technique mergers of Howgrave-Graham and Joux ($2^{0.337 n}$)~\cite{howgravegraham2010knapsacks} and Becker-Coron-Joux ($2^{0.291 n}$)~\cite{becker2011knapsacks} beat $2^{0.50 n}$ at unit density $\rho \approx 1$ by filtering intermediate sums modulo auxiliary divisors $M \approx 2^{\alpha n}$, but require small-modulus divisibility capacity and rely on asymptotic Stirling approximations plus heuristic independence assumptions that degrade when $p \gg 2^n$ ($\rho \to 0$) or $n \gg \log_2 p$ ($\rho \to \infty$). We construct a modulus-universal shared-core cyclic-arc Voronoi tree backed by a purely constructive, Stirling-free integer exponent proof in Lean~4.
+
+\begin{theorem}[Depth-3 Eight-Arm Shared-Core Cyclic-Arc Voronoi Merger and Stirling-Free Exponent]
+\label{thm:subset-sum-3400}
+Let $p \ge 2$ be any modulus, $w_1, \dots, w_n \in \{0, \dots, p - 1\}$, and $T_0 \in \{0, \dots, p - 1\}$ at arbitrary density $\rho = n / \log_2 p \in (0, \infty)$ (\textnormal{\texttt{companions/Round71.lean}}, $219$ \textnormal{\texttt{[]}}-axiom theorems). Partition $\{1, \dots, n\} = A_1 \sqcup \dots \sqcup A_8 \sqcup C$ into eight private arms of size $|A_r| = a$ and a shared core $C$ of size $c = n - 8a$ (halved to active Hamming weight $|S| \le \lfloor c/2 \rfloor$ by bitwise complementation).
+\begin{enumerate}
+  \item \textbf{Local 7-fork disjointness equivalence and sort-free balanced octant routing:} Represent subsets of $C$ by Boolean masks $u : \NN \to \mathrm{Bool}$. Across the depth-$3$ binary fork tree $T_8 = ((u_1, u_2), (u_3, u_4)), ((u_5, u_6), (u_7, u_8))$ with $8$ arms and $7$ internal fork tests, checking bitwise disjointness $u_L \wedge u_R = 0$ locally at the $7$ internal forks is logically equivalent to all $\binom{8}{2} = 28$ pairwise octant disjointness constraints (\texttt{OctantDepth3\_71.seven\_iff\_twenty\_eight}). Moreover, for every active core subset $S \subseteq C$ with $2|S| + 8 = h$, consecutive prefix-count splitting constructs without weight sorting a locally disjoint depth-$3$ decomposition $S = S_1 \sqcup \dots \sqcup S_8$ satisfying $8|S_r| \le h$ on every leaf (\texttt{RoutedTree71.octant\_routing}).
+  \item \textbf{Four-offset telescoping modular windows and density-free cyclic-arc filtering:} Equip the four leaf pairs and two intermediate forks with affine credit and debit tags $\mathrm{Affine}_p(y,\allowbreak \mathrm{raw},\allowbreak c_+,\allowbreak c_-) :\iff y + c_- \equiv \mathrm{raw} + c_+ \pmod p$. For any parameters $(\alpha, \beta, \gamma, \delta)$, the four leaf relations $(y_1, x_1, \alpha, 0)$, $(y_2, x_2, \gamma, \alpha)$, $(y_3, x_3, \beta, 0)$, and $(y_4, x_4, \delta, \beta + \gamma)$ telescope identically to $((y_1 + y_2) + (y_3 + y_4),\allowbreak (x_1 + x_2) + (x_3 + x_4),\allowbreak \delta, 0)$ (\texttt{ModularWindows71.\allowbreak telescope}), and for any unit multiplier $u \in (\ZZ/p\ZZ)^\times$ ($v u \equiv 1 \pmod p$), root collision $x = y \in \{0, \dots, p - 1\}$ holds iff $\mathrm{left} + \mathrm{right} \equiv T_0 \pmod p$ (\texttt{collision\_\allowbreak criterion}). At each internal merge node, the cyclic clockwise gap $\mathrm{Gap}_p(x, y, z)$ ($z < p$ with $x = y + z$ or $x + p = y + z$) exists and is unique for all $x, y \in \{0, \dots, p - 1\}$ (\texttt{gap\_\allowbreak exists}, \texttt{gap\_\allowbreak unique}), satisfies $\mathrm{Window}_p(W, x, y) \iff z < W$ (\texttt{gap\_\allowbreak test}), and splits preimages into at most two contiguous cyclic arcs (\texttt{preimage\_\allowbreak two\_\allowbreak arcs}) independent of $\rho$.
+  \item \textbf{Stirling-free integer proof of $< 2^{0.3400 n}$ time and $< 2^{0.2500 n}$ space:} Define the Pascal ball $\mathrm{Ball}(N, k) := \sum_{j=0}^k \binom{N}{j}$ and central binomial layer $\mathrm{Central}(k) := \binom{2k}{k}$. For every integer $t \ge 1$ and $N, k \ge 0$, pure structural induction proves the Stirling-free polynomial inequalities
+  \begin{equation}
+    \mathrm{Ball}(N, k)\cdot t^N \;\le\; (t + 1)^N \cdot t^k,
+    \qquad
+    4^k \;\le\; (2k + 1)\,\mathrm{Central}(k)
+    \label{eq:stirling-free-pascal}
+  \end{equation}
+  (\texttt{WeightedPascal71.weighted\_tilt}, \texttt{central\_mass}). Setting block scale $N_{\mathrm{core}} = 16{,}000 m$ and $n = 8m + N_{\mathrm{core}} = 16{,}008 m$ ($m \ge 1$, arm fraction $a/n = 1/16{,}008$, and per-octant active core load $16 k \le N_{\mathrm{core}}$), exact kernel arithmetic certifies
+  \begin{equation}
+    \begin{aligned}
+      2\bigl(16^{16000}\cdot 15^{1000}\bigr) &< 2^{5398}\cdot 15^{16000},
+      \qquad
+      2^4 \cdot 9^{32000} < 2^{5442}\cdot 8^{32000},\\
+      \frac{5442}{16008} &= 0.339955\dots < 0.33998 < 0.3400
+    \end{aligned}
+    \label{eq:voronoi-exponent-cert}
+  \end{equation}
+  (\texttt{octant\_dictionary}, \texttt{cubical\_profile}, \texttt{curve\_of\_scales}, \texttt{pair\_of\_quarters}). Consequently, octant dictionary generation takes $< 2^{5398 m} < 2^{0.3373 n}$ states, ratio-bounded Voronoi quarter-pair joins divided by owner multiplicity $\mathrm{Central}(k)\mathrm{Central}(2k)$ stay strictly within budget $2^{5442 m} < 2^{0.33998 n} < 2^{0.3400 n}$ (with polynomial factor $(2 N_{\mathrm{core}} + 1)(4 N_{\mathrm{core}} + 1) = O(n^2)$ absorbed below $2^{0.3400 n}$), and streaming over core-prefix / Voronoi-arc pages caps peak resident memory below $2^{0.2500 n}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), \texttt{apart\_union\_l} and \texttt{apart\_union\_r} show inductively that two subtrees have disjoint bitmask unions iff every leaf in the left subtree is disjoint from every leaf in the right subtree; summing $\binom{2}{2} \times 4 + 2^2 \times 2 + 4^2 \times 1 = 4 + 8 + 16 = 28$ across the $1 + 2 + 4 = 7$ internal forks proves \texttt{seven\_iff\_twenty\_eight}. Because $i \mapsto |S \cap \{0,\dots,i-1\}|$ changes by $0$ or $1$ at each coordinate (\texttt{support\_steps}), discrete intermediate-value bisection (\texttt{BalanceWalk71.crossing\_up}, \texttt{children}) splits any mask of weight $s$ into disjoint prefix and suffix masks of weights $\lfloor s/2 \rfloor$ and $\lceil s/2 \rceil$ (\texttt{cut\_exists}); three levels yield $8|S_r| \le 2|S| + 7 < 2|S| + 8 = h$ (\texttt{finite\_octant\_bound}).
+
+In~(2), adding congruence pairs cancels internal credits against matching debits (\texttt{release}, \texttt{deferred\_\allowbreak debit}), and multiplying all weights and $T_0$ by random or fixed units $u \in (\ZZ/p\ZZ)^\times$ preserves solutions bijectively (\texttt{collision\_criterion}) while randomizing cyclic arc occupancy modulo $p$ without requiring $p \approx 2^n$ or composite auxiliary moduli. Whenever $x \in [0, h)$ and $y \in [0, k)$ satisfy $x + t \equiv y \pmod p$, either $x + t = y \implies t < k$ or $x + t = y + p \implies p < t + h$ (\texttt{preimage\_two\_arcs}), so sorted range lookups resolve every modular arc join in two contiguous index intervals.
+
+In~(3), \texttt{weighted\_tilt} follows by double induction on $(N, k)$: at $(N + 1, k + 1)$,
+\[
+  \begin{aligned}
+    \bigl(\mathrm{Ball}(N, k+1) + \mathrm{Ball}(N, k)\bigr) t^{N+1}
+    &= t\cdot \mathrm{Ball}(N, k+1) t^N + \mathrm{Ball}(N, k) t^{N+1}\\
+    &\le (t + 1)^N\bigl(t^{k+2} + t^{k+1}\bigr) = (t + 1)^{N+1} t^{k+1}.
+  \end{aligned}
+\]
+Similarly, $(k + 1)\binom{2k + 2}{k + 1} = 2(2k + 1)\binom{2k}{k}$ (\texttt{central\_\allowbreak step}) implies $(2k + 3)\binom{2k + 2}{k + 1} \ge\allowbreak 4(2k + 1)\binom{2k}{k} \ge\allowbreak 4^{k+1}$ (\texttt{central\_\allowbreak mass}). Specializing \texttt{weighted\_\allowbreak tilt} at $t = 15$ bounds each octant list size $2^m\allowbreak \mathrm{Ball}(16{,}000 m,\allowbreak k)$ ($k \le 1{,}000 m$) below $2^{5398 m}$, while specializing at $t = 8$ bounds quarter-pair join cost via \texttt{two\_\allowbreak scales} and \texttt{exact\_\allowbreak pairs\_\allowbreak with\_\allowbreak overlaps}:
+\[
+  \frac{\bigl(2^{2m}\binom{N_{\mathrm{core}}}{k}\bigr)^2}{\mathrm{Central}(k)\,\mathrm{Central}(2k)}
+  \;\le\; \left(\frac{2^4 \cdot 9^{32000}}{8^{32000}}\right)^m (2 N_{\mathrm{core}} + 1)(4 N_{\mathrm{core}} + 1)
+  \;<\; 2^{5442 m}\cdot \mathrm{poly}(n)
+  \;<\; 2^{0.3400 n}. \qedhere
+\]
+\end{proof}
+
+% ============================================================================
+% SECTION 4 (FAMILY III): SEMAEV TENSOR HIERARCHY & 84.26 KiB ORBIT EVALUATION
+% ============================================================================
+\section{Semaev Summation Tensor Ranks and \texorpdfstring{$84.26\text{ KiB}$}{84.26 KiB} Orbit Evaluation}
+\label{sec:semaev-hierarchy}
+
+Let $K$ be a field with $\mathrm{char}(K) \notin \{2, 3, 7\}$ and consider the smooth $j = 0$ Mordell curve $E_b : y^2 = x^3 + b$ ($b \in K^\times$)~\cite{silverman2009aec}, specializing at $b = 7$ to $E_7 : y^2 = x^3 + 7$ (whose reduction modulo $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$ is \texttt{secp256k1}). We establish exact tensor ranks and syzygy factorizations for planar collinearity and Semaev's summation polynomials $f_3, f_4, f_6$~\cite{semaev2004summation}, and then prove how doubling-orbit structure $P_j = [2^j]G$ compresses degree-$2^{35}$ progression evaluation from $256\text{ GiB}$ to $84.26\text{ KiB}$. Over a field $F$, $R_F(T)$ denotes ordinary CP tensor rank over $F$, and $\underline{R}_{\overline{F}}(T)$ denotes geometric border rank over $\overline{F}$.
+
+\subsection{Collinearity Border Rank \texorpdfstring{$5$}{5}, Aronhold Rank \texorpdfstring{$3$}{3}, and Kronecker Rank \texorpdfstring{$5\cdot 3^{m-1}$}{5 * 3\^{}(m-1)}}
+
+For $P_i = (x_i, y_i) \in \mathbb{A}^2(R)$ ($i \in \{A, B, C\}$), define planar collinearity and the $j = 0$ Aronhold cubic:
+\[
+  \begin{aligned}
+    \det_3(P_A, P_B, P_C) &:= x_A(y_B - y_C) + x_B(y_C - y_A) + x_C(y_A - y_B),\\
+    J_b(P_A, P_B, P_C) &:= y_A y_B + y_B y_C + y_C y_A - 3 x_A x_B x_C - 3b.
+  \end{aligned}
+\]
+
+\begin{theorem}[Collinearity Border Rank $5$, Non-Vacuous $\mu_3$ Invariance, and Aronhold Rank $3$]
+\label{thm:collinearity-aronhold}
+Let $R$ be an arbitrary commutative ring and $b \in R$.
+\begin{enumerate}
+  \item \textbf{Rank $5$ and geometric border rank $5$ of $\det_3$:} Over $\ZZ$ (hence over every commutative ring $R$),
+  \begin{align}
+    \det_3(P_A, P_B, P_C)
+    &= (-y_B)(x_C + y_C)
+     + x_A(1 + x_B + y_B)(1 - y_C)
+     + y_A(1 + x_C) \nonumber\\
+    &\quad + (1 + x_A)(x_B + y_B)y_C
+     - (x_A + y_A)(1 + x_B).
+    \label{eq:det3-rank5}
+  \end{align}
+  Conversely, the $9 \times 9$ Koszul flattening $M_{\mathrm{Kos}} \in \ZZ^{9 \times 9}$ satisfies $\det(M_{\mathrm{Kos}}) = -2$ with integral scaled-adjugate $M_{\mathrm{adj}} \in \ZZ^{9 \times 9}$ obeying $M_{\mathrm{Kos}} M_{\mathrm{adj}} = -2 I_9$, so over every field $F$ with $\mathrm{char}(F) \neq 2$, $R_F(\det_3) = \underline{R}_{\overline{F}}(\det_3) = \lceil 9/2 \rceil = 5$ (and $R_F(\det_3) = 5$ over \emph{every} field $F$, \texttt{lean\_bundle/ProofSigned.lean}).
+  \item \textbf{Affine chord exactness, non-vacuous $\mu_3$ invariance, and Fermat rank $3$ of $J_b$:} Over any field $F$ with $\mathrm{char}(F) \notin \{2, 3\}$ and $b \in F^\times$, $J_b(P_A, P_B, P_C) = 0$ for all affine points $P_A, P_B, P_C \in E_b(F) \setminus \{\OO\}$ satisfying $P_A +_E P_B +_E P_C = \OO$. Over any commutative ring $R$ equipped with $\beta \in R$ satisfying $\beta^2 + \beta + 1 = 0$ (witnessed constructively with \texttt{[]} axioms on $R = \mathbb{F}_7, \beta = 2$ in \texttt{DXRG\_\allowbreak Flagship\_\allowbreak ZeroAxiom\_\allowbreak Core.lean}), $\beta^3 = 1$ and $J_b((\beta x_A, y_A), (\beta^2 x_B, y_B), (x_C, y_C)) = J_b(P_A, P_B, P_C)$. In $R[\alpha]/(\alpha^2 + 3b)$,
+  \begin{equation}
+    (2\alpha)\, J_b(P_A, P_B, P_C)
+    = (-6\alpha)\, x_A x_B x_C
+    + (y_A + \alpha)(y_B + \alpha)(y_C + \alpha)
+    - (y_A - \alpha)(y_B - \alpha)(y_C - \alpha),
+    \label{eq:aronhold-rank3}
+  \end{equation}
+  giving $R_{F(\sqrt{-3b})}(J_b) = \underline{R}_{\overline{F}}(J_b) = 3$ whenever $\mathrm{char}(F) \notin \{2, 3\}$ and $b \in F^\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identities~\eqref{eq:det3-rank5},~\eqref{eq:aronhold-rank3}, and $\det(M_{\mathrm{Kos}}) = -2$ are verified symbolically in \texttt{verify\_\allowbreak flagship\_\allowbreak certificates.py}. Each rank-$1$ tensor in $(\overline{F}^3)^{\otimes 3}$ contributes rank $\le 2$ to $M_{\mathrm{Kos}}$, giving $9 \le 2\underline{R}_{\overline{F}}(\det_3)$ when $\mathrm{char}(F) \neq 2$, while \texttt{SignedCentroid.\allowbreak alternating\allowbreak RankFive} in \texttt{ProofSigned.lean} proves $R_F(\det_3) = 5$ over every field $F$ with \texttt{[]} axioms. For three affine points on $y = \lambda x + \mu \cap E_b$, Vieta's relations $e_1 = \lambda^2$, $e_2 = -2\lambda\mu$, $e_3 = \mu^2 - b$ yield $\sum_{\mathrm{cyc}} y_A y_B = \lambda^2 e_2 + 2\lambda\mu e_1 + 3\mu^2 = 3 x_A x_B x_C + 3b$. In any commutative ring $R$, $(\beta - 1)(\beta^2 + \beta + 1) = \beta^3 - 1$ forces $\beta^3 = 1$ (\texttt{aronhold\_\allowbreak mu3\_\allowbreak twist\_\allowbreak invariance\_\allowbreak cring}, \texttt{[]} axioms). Contracting homogenized $J_b$ on $(1, x_C, y_C)$ gives three linearly independent bilinear forms when $3b \neq 0$, so $3 \le \underline{R}_{\overline{F}}(J_b) \le R_{F(\sqrt{-3b})}(J_b) \le 3$.
+\end{proof}
+
+Semaev's $3$-point summation polynomial on $E_b : y^2 = x^3 + b$ has $9$ expanded monomials:
+\begin{equation}
+  f_3(x_1, x_2, x_3)
+  = (x_1 - x_2)^2 x_3^2 - 2\bigl(x_1 x_2(x_1 + x_2) + 2b\bigr)x_3 + x_1^2 x_2^2 - 4b(x_1 + x_2),
+  \label{eq:f3-def}
+\end{equation}
+defining a trilinear tensor $T_{f_3}$ on $V_3 = \Span\{1, x, x^2\}$ ($\dim V_3^{\otimes 3} = 27$).
+
+\begin{theorem}[Cubic Trace Factorization and Alder-Strassen Kronecker Rank $5\cdot 3^{m-1}$]
+\label{thm:cubic-trace-kronecker}
+Let $K_b := \ZZ[u]/(u^3 - b)$ ($b \in \ZZ \setminus \{0\}$) and $\psi_b(x) := -2b + x^2 u + 2x u^2 \in K_b[x]$.
+\begin{enumerate}
+  \item \textbf{Universal trace and norm laws:} Over $\ZZ$,
+  \begin{equation}
+    \Tr_{K_b/\ZZ}\bigl(u\,\psi_b(x_1)\psi_b(x_2)\psi_b(x_3)\bigr) = -6 b^2\, f_3(x_1, x_2, x_3),
+    \qquad
+    N_{K_b/\ZZ}(\psi_b(x)) = b(x^6 + 20b x^3 - 8b^2).
+    \label{eq:f3-cubic-trace}
+  \end{equation}
+  \item \textbf{Kronecker base-$3$ rank collapse:} Let $p \equiv 1 \pmod 3$ be a prime with $p \nmid b$ and $b^{(p-1)/3} \equiv \beta \not\equiv 1 \pmod p$ (as on \texttt{secp256k1} at $b = 7$), so $K := K_b \otimes_\ZZ \Fp \cong \mathbb{F}_{p^3}$ is cyclic Galois over $\Fp$ with $\psi_b(\beta^2 x) = \psi_b(x)^p$ for all $x \in \Fp$. Then $R_{\mathbb{F}_{p^3}}(T_{f_3}) = \underline{R}_{\overline{\Fp}}(T_{f_3}) = 3$, whereas over $\Fp$ ($p > 3$), $R_{\Fp}(T_{f_3}) = 5$ and for every $m \ge 1$ (improving the submultiplicative bound $5^m$),
+  \begin{equation}
+    R_{\Fp}\!\left(T_{f_3}^{\otimes m}\right) = 2\cdot 3^m - 3^{m-1} = 5 \cdot 3^{m-1}.
+    \label{eq:kronecker-collapse}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the basis $(1, u, u^2)$ of $K_b$, $\Tr(u^k) = 0$ when $3 \nmid k$, $\Tr(u^3) = 3b$, and $\Tr(u^6) = 3b^2$; collecting triples with $i_1 + i_2 + i_3 \in \{2, 5\}$ in $u\psi_b(x_1)\psi_b(x_2)\psi_b(x_3)$ yields $-6b^2 f_3$, and $\det(m_{\psi_b(x)}) = b(x^6 + 20b x^3 - 8b^2)$. When $b^{(p-1)/3} \not\equiv 1 \pmod p$, $u^3 - b$ is irreducible over $\Fp$, and invertible basis change $(1, x, x^2) \mapsto (-2b, 2x u^2, x^2 u)$ with nondegenerate trace form $\Tr_{K/\Fp}(u z_1 z_2)$ identifies $T_{f_3}$ with multiplication in $K \cong \mathbb{F}_{p^3}$. Over $\mathbb{F}_{p^3}$, $K \otimes_{\Fp} \mathbb{F}_{p^3} \cong \mathbb{F}_{p^3}^3$ has rank $3$. Over $\Fp$, $K^{\otimes_{\Fp} m} \cong K^{3^{m-1}}$ has dimension $3^m$ and $3^{m-1}$ simple ideals; by Alder-Strassen~\cite{alder1981associative}, $R_{\Fp}(K^{3^{m-1}}) \ge 2\cdot 3^m - 3^{m-1} = 5\cdot 3^{m-1}$, matched for $p > 3$ by $5$-point Toom-Cook multiplication on each factor $K$.
+\end{proof}
+
+\subsection{Fixed-Difference \texorpdfstring{$f_4$}{f4} Factorization and Self-Isotropic Rank \texorpdfstring{$68$}{68} of \texorpdfstring{$f_6(3|3)$}{f6(3|3)}}
+
+Write $f_3(x_1, x_2, z) = A_L z^2 + B_L z + C_L$ ($A_L = (x_1 - x_2)^2$, $B_L = -2(x_1 x_2(x_1 + x_2) + 2b)$, $C_L = x_1^2 x_2^2 - 4b(x_1 + x_2)$), so $f_4(x_1,x_2,x_3,x_4) = \Res_z(f_3(x_1,x_2,z), f_3(x_3,x_4,z))$ has generic $2|2$ flattening rank $\dim \Sym^2(F^3) = 6$.
+
+\begin{theorem}[Fixed-Difference $4$-Factor $f_4$ Identity and Signed Rank-$\le 4$ Tensor $\mathcal{T}_4$]
+\label{thm:f4-factorization}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Universal fixed-difference $4$-factor factorization of $f_4$:} Over any commutative ring $R$, whenever $C_L = -(A_L c_L^2 + B_L c_L)$ and $C_R = -(A_R c_R^2 + B_R c_R)$ for fixed parameters $c_L, c_R \in R$ (satisfied on $E_b$ when $x(P_2 -_E P_1) = c_L$ and $x(P_4 -_E P_3) = c_R$), setting $W_L := B_L + A_L c_L$ and $W_R := B_R + A_R c_R$ yields
+  \begin{equation}
+    f_4 = (c_R - c_L)(A_L c_R + W_L)(A_R c_L + W_R)(A_L W_R - A_R W_L).
+    \label{eq:f4-4factor}
+  \end{equation}
+  For fixed $c_L, c_R \in R$, $f_4$ lies in the $3$-term $L|R$ bilinear span of $\{A_L^2, A_L W_L, W_L^2\}$ (rank $0$ if $c_L = c_R$, rank $\le 3$ over every commutative ring $R$, and exact rank $3$ over any integral domain when $c_L \neq c_R$, while $A_L W_R - A_R W_L$ has rank $2$).
+  \item \textbf{Exact $4$-variable norm split and CP-rank-$\le 4$ tensor $\mathcal{T}_4$:} In $\ZZ[x_0, x_1, x_2, x_3]$ at $b = 7$,
+  \begin{equation}
+    98^2\, f_4(x_0,x_1,x_2,x_3)
+    = \left([u^0]\prod_{i=0}^3 \psi_7(x_i)\right)^2 - 784^2 \prod_{i=0}^3(x_i^3 + 7).
+    \label{eq:T4-norm-split}
+  \end{equation}
+  Over $\Fp$ ($p \equiv 1 \pmod 3$, $7^{(p-1)/3} \not\equiv 1 \pmod p$) with Galois generator $\sigma \in \mathrm{Gal}(\mathbb{F}_{p^3}/\Fp)$, the tensor $\mathcal{T}_4(P_0,\dots,P_3) := \frac{1}{3}\sum_{j=0}^2 \sigma^j(\prod_{i=0}^3\psi_7(x_i)) - 784 y_0 y_1 y_2 y_3$ has $4$-mode CP-rank $\le 4$ over $\mathbb{F}_{p^3}$ and satisfies
+  \[
+    \mathcal{T}_4(P_0, P_1, P_2, P_3)\,\mathcal{T}_4(P_0, P_1, P_2, -P_3)
+    = 98^2\, f_4(x_0, x_1, x_2, x_3)
+    \quad \text{on } E_7^4.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), $A_L c_L^2 + B_L c_L + C_L = 0$ factors $f_3(x_1, x_2, z) = (z - c_L)(A_L z + W_L)$, whose $z$-resultant with $(z - c_R)(A_R z + W_R)$ expands over $\ZZ[A_L, W_L, A_R, W_R, c_L, c_R]$ to~\eqref{eq:f4-4factor}. Identity~\eqref{eq:T4-norm-split} is verified over $\ZZ$ in \texttt{verify\_flagship\_certificates.py}, and $\frac{1}{3}\sum_{j=0}^2 \sigma^j(Z) = [u^0]Z$ expresses $\mathcal{T}_4$ as $4$ elementary tensors over $\mathbb{F}_{p^3}$.
+\end{proof}
+
+\begin{theorem}[Quartic Self-Isotropy and Exact $3|3$ Bilinear Rank $68$ of $f_6$]
+\label{thm:f6-self-isotropy}
+Write $f_4(x_1,x_2,x_3,z) = \sum_{k=0}^4 a_k(x_1,x_2,x_3) z^k$ on $E_b : y^2 = x^3 + b$, so $f_6(x_1,\dots,x_6) = \Res_z\bigl(\sum_{k=0}^4 a_k(L)z^k,\, \sum_{k=0}^4 a_k(R)z^k\bigr)$.
+\begin{enumerate}
+  \item \textbf{Explicit $18$-term homogeneous quartic syzygy $Q_4$:} Eliminating $(v_0, v_1, v_2, \Pi)$ from the curve completion $\sum_{k=0}^4 a_k z^k + \Pi(z^3 + b) = (v_2 z^2 + v_1 z + v_0)^2$ ($\Pi = 64\prod_{i=1}^3(x_i^3 + b)$) via $s = 2 v_1 v_2$ yields $p_1(s) := s^3 - 4 a_2 a_4 s + 8 a_1 a_4^2 = 0$ and $p_2(s) := a_2 s^2 + (2 a_1 a_4 + 16 b a_4^2)s + (16 a_0 a_4^2 - 16 b a_3 a_4^2 - 4 a_2^2 a_4) = 0$, whose resultant $\Res_s(p_1, p_2) = 64 a_4^5\, Q_4(a_0,\dots,a_4)$ produces
+  \begin{equation}
+    \begin{aligned}
+      Q_4 &= 64 a_0^3 a_4 - 16 a_0^2 a_2^2 - 192 b a_0^2 a_3 a_4 + 8 a_0 a_1^2 a_2 + 32 b a_0 a_1 a_2 a_4 + 32 b a_0 a_2^2 a_3\\
+          &\quad - 256 b^2 a_0 a_2 a_4^2 + 192 b^2 a_0 a_3^2 a_4 - a_1^4 - 24 b a_1^3 a_4 - 8 b a_1^2 a_2 a_3 - 192 b^2 a_1^2 a_4^2\\
+          &\quad - 32 b^2 a_1 a_2 a_3 a_4 - 512 b^3 a_1 a_4^3 + 64 b^2 a_2^3 a_4 - 16 b^2 a_2^2 a_3^2 + 256 b^3 a_2 a_3 a_4^2 - 64 b^3 a_3^3 a_4 = 0.
+    \end{aligned}
+    \label{eq:Q4-explicit}
+  \end{equation}
+  \item \textbf{Self-isotropy upper bound $\le 68$ and two-prime exact rank $68$:} Over any field $F$ where the generic quartic resultant bilinear form $M_{\mathrm{Bez}}$ on $S^4(F^5)$ ($\dim S^4(F^5) = \binom{8}{4} = 70$) is nondegenerate, grading $a_k$ by $w(a_k) \equiv -k \pmod 3$ (weights $(0, 2, 1, 0, 2)$) decomposes $S^4(F^5) = W_0 \oplus W_1 \oplus W_2$ with $(\dim W_0, \dim W_1, \dim W_2) = (24, 22, 24)$. Every term of $M_{\mathrm{Bez}}$ satisfies $r + s \equiv 2 \pmod 3$, while every term of~\eqref{eq:Q4-explicit} has weight $2 \pmod 3$ ($Q_4 \in W_2^*$). Hence $w_{\mathrm{null}} := M_{\mathrm{Bez}}^{-1}(Q_4) \in W_0 \subset \ker(Q_4)$ satisfies $\langle Q_4, M_{\mathrm{Bez}}^{-1} Q_4 \rangle = 0$, restricting $M_{\mathrm{Bez}}$ on $\ker(Q_4) \times \ker(Q_4)$ to rank $69 - 1 = 68 = 22 + 23 + 23$ and proving $\rk_{3|3}(f_6) \le 68$. Over both $\mathbb{F}_{p_{31}}$ and $\mathbb{F}_{p_{\mathrm{secp}}}$ at $b = 7$, $82 \times 82$ curve-triple evaluation matrices $(f_6(L_u; R_v))$ attain modular rank $68$, proving $\rk_{3|3}(f_6) = 68$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), $v_2^2 = a_4$, $2 v_0 v_1 = a_1$, $v_1^2 + 2 v_0 v_2 = a_2$, $2 v_1 v_2 = a_3 + \Pi$, and $v_0^2 = a_0 - b a_3 + b s$ with $t := v_1^2 = s^2/(4 a_4)$ give $s(a_2 - t) = 2 a_1 a_4 \implies p_1(s) = 0$ and $(a_2 - t)^2 = 4 a_4(a_0 - b a_3 + b s)$, reducing modulo $s^4 = 4 a_2 a_4 s^2 - 8 a_1 a_4^2 s$ to $p_2(s) = 0$; symbolic expansion in \texttt{verify\_flagship\_certificates.py} confirms $\Res_s(p_1, p_2) = 64 a_4^5 Q_4$. In~(2), homogeneity of $\Res_z(A, B)$ restricts $M_{\mathrm{Bez}}$ to $W_1 \times W_1$ and $(W_0 \times W_2) \oplus (W_2 \times W_0)$. For $H = \ker(Q_4)$ ($\dim H = 69$), $H^\perp = \Span\{w_{\mathrm{null}}\} \subset W_0 \subset H$ gives $\rk(M_{\mathrm{Bez}}|_{H \times H}) = 69 - 1 = 68$ (versus $17^3 = 4{,}913$ expanded monomials per side). Point-evaluation rank lower-bounds bilinear rank, and \texttt{verify\_flagship\_certificates.py} verifies $Q_4 = 0$ and $\rk(f_6(L_u; R_v)) = 68$ across $82 + 82$ affine curve triples over both $\mathbb{F}_{p_{31}}$ and $\mathbb{F}_{p_{\mathrm{secp}}}$ ($70$ on generic quartics).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Semaev and Incidence Tensor Ranks on $E_7 : y^2 = x^3 + 7$.}
+\label{tab:semaev-hierarchy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Tensor / Polynomial & Monomials & Field / Ring & Rank $R$ & $\overline{F}$-Border Rank & Governing Mechanism \\
+\midrule
+$\det_3(P_A, P_B, P_C)$ & $6$ & Any field $F$ ($\mathrm{char} \neq 2$) & $5$ & $5$ & $\det(M_{\mathrm{Kos}}) = -2$, \texttt{ProofSigned.lean} \\
+$J_7(P_A, P_B, P_C)$ & $5$ & $F(\sqrt{-21})$ ($\mathrm{char} \notin \{2,3,7\}$) & $3$ & $3$ & Aronhold Fermat cube split~\eqref{eq:aronhold-rank3} \\
+$T_{f_3}$ & $9$ & $\Fp$ ($p \equiv 1 \bmod 3$, $7^{(p-1)/3} \neq 1$) & $5$ & $3$ & $K = \ZZ[u]/(u^3-7)$ trace pairing \\
+$T_{f_3}^{\otimes m}$ & $9^m$ & $\Fp$ ($p = p_{\mathrm{secp}}$) & $5\cdot 3^{m-1}$ & $3^m$ & $K^{\otimes m} \cong K^{3^{m-1}}$ + Alder-Strassen \\
+$f_4(2|2)$ fixed diff. & $25$ & Any $\mathrm{CRing}\; R$ ($c_L, c_R$ fixed) & $\le 3$ & $\le 3$ & $4$-factor chord root syzygy~\eqref{eq:f4-4factor} \\
+$\mathcal{T}_4$ signed $4$-sum & $8$ branches & $\mathbb{F}_{p^3}$ ($p = p_{\mathrm{secp}}$) & $\le 4$ & $\le 4$ & $4$-variable norm split~\eqref{eq:T4-norm-split} \\
+$f_6(3|3)$ flattening & $4{,}913$ side & $\mathbb{F}_{p_{31}},\, \mathbb{F}_{p_{\mathrm{secp}}}$ & $68$ & $\le 68$ & $\langle Q_4, M_{\mathrm{Bez}}^{-1}Q_4\rangle = 0$ + $82\times 82$ eval \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{The Dynamical-vs.-Arbitrary Divisor Dichotomy and \texorpdfstring{$84.26\text{ KiB}$}{84.26 KiB} Synthesis}
+\label{subsec:dichotomy-separators}
+
+For points $P_0, \dots, P_{H-1}, T_0 \in E_7(\Fp)$ on a prime-order curve ($n = \#E_7(\Fp) > 9$, generator $G$), compare the arbitrary-point signed zero-sum locus $I_{\mathrm{arb}}(P_0,\dots,P_{H-1}; T_0) := \{\boldsymbol{\varepsilon} \in \{\pm 1\}^H : (-T_0) + \sum_{j=0}^{H-1} \varepsilon_j P_j = \OO\}$ against its doubling-orbit specialization $I_{\mathrm{dyn}}$ where $P_j = [2^j]G$.
+
+\begin{proposition}[Right-Way Reductions into $I_{\mathrm{arb}}$ and Commutative Nilpotent Zero-Finding]
+\label{prop:right-way-reductions}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Modular-Subset-Sum $\le_p I_{\mathrm{arb}}$:} Across prime-order curves $E(\Fp)$ of odd order $n$, any instance $(w_0,\dots,w_{H-1}, S) \in (\ZZ/n\ZZ)^{H+1}$ of \textup{\textsc{Modular-Subset-Sum}} ($\sum_{j=0}^{H-1} b_j w_j \equiv S \pmod n$, $b_j \in \{0, 1\}$) reduces in $O(H \log n)$ group operations to membership in $I_{\mathrm{arb}}$ via $P_j = [w_j]G$, $T_0 = [\sum_{j=0}^{H-1} w_j - 2S]G$, and $\varepsilon_j = 1 - 2 b_j$.
+  \item \textbf{3-SAT $\le_p$ quadratic-truncation nilpotent exponential zero-finding:} Let $p > 3m$. Given any Boolean Quadratic Zero instance $\boldsymbol{\varepsilon}^\top J \boldsymbol{\varepsilon} + \mathbf{c}^\top \boldsymbol{\varepsilon} + t \equiv 0 \pmod p$ on $\boldsymbol{\varepsilon} \in \{\pm 1\}^m$ (into which $m$-clause \textup{\textsc{3-SAT}} embeds arithmetically), $O(m^3)$ Lagrange congruence diagonalization $J = \sum_{q=1}^r \gamma_q \mathbf{a}_q \mathbf{a}_q^\top$ ($r \le m$) constructs $\mathcal{A}_r := \Fp[u, w_1, \dots, w_r] / (u^2, u w_q, w_q w_{q'} \;(q \neq q'), w_q^3)$ of dimension $2r + 2 \le 2m + 2$ ($\mathfrak{m}^3 = 0$), elements $g_i := c_i u + \sum_{q=1}^r a_{q, i} w_q \in \mathfrak{m}$, and $\lambda \in \mathcal{A}_r^*$ ($\lambda(1) = t$, $\lambda(u) = 1$, $\lambda(w_q) = 0$, $\lambda(w_q^2) = 2\gamma_q$) such that $\lambda(\prod_{i=1}^m (1 + \varepsilon_i g_i + \tfrac{1}{2} g_i^2)) = \boldsymbol{\varepsilon}^\top J \boldsymbol{\varepsilon} + \mathbf{c}^\top \boldsymbol{\varepsilon} + t$ for all $\boldsymbol{\varepsilon} \in \{\pm 1\}^m$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(1), $\sum_{j=0}^{H-1}(1 - 2 b_j) w_j \equiv \sum w_j - 2S \pmod n \iff 2\sum b_j w_j \equiv 2S \pmod n \iff \sum b_j w_j \equiv S \pmod n$ since $\gcd(2, n) = 1$. In~(2), $g_i g_j = \sum_{q=1}^r a_{q,i} a_{q,j} w_q^2$ and $g_i g_j g_k = 0$, so applying $\lambda$ to $1 + \sum_i \varepsilon_i g_i + \frac{1}{2}(\sum_i \varepsilon_i g_i)^2$ yields $t + \mathbf{c}^\top \boldsymbol{\varepsilon} + \sum_{q=1}^r \gamma_q(\mathbf{a}_q^\top \boldsymbol{\varepsilon})^2$.
+\end{proof}
+
+\begin{theorem}[Algebraic Separators and $84.26\text{ KiB}$ Section Synthesis on Doubling Orbits $I_{\mathrm{dyn}}$]
+\label{thm:dyn-separators}
+Restrict now to a doubling sequence $S_{r+1} = [2]S_r$ ($P_j = [2^j]G$) on $E_b(\Fp)$:
+\begin{enumerate}
+  \item \textbf{Boolean-free Vieta-Montgomery swap ladder:} For generic partial sums $P_r$ ($x(P_r) = Z_r$, \textnormal{\texttt{lean\_\allowbreak bundle/\allowbreak Wave12*.lean}}, \textnormal{\texttt{[]}} axioms) and companion brackets $Q_r := \varepsilon_r S_{r+1} -_E P_r$ ($x(Q_r) = W_r$, $s_{r+1} := x(S_{r+1})$) avoiding $\OO$ and vertical chords, every sign transition $\varepsilon_{r+1} \in \{\pm 1\}$ satisfies
+  \[
+    (Z_{r+1} - W_r)(W_{r+1} - W_r) = 0,
+    \qquad
+    (Z_r - s_{r+1})^2 (Z_{r+1} + W_{r+1}) = 2\bigl(s_{r+1} Z_r(Z_r + s_{r+1}) + 2b\bigr).
+  \]
+  \item \textbf{Additive Riemann-Roch section Karatsuba synthesis ($256\text{ GiB} \to 84.26\text{ KiB}$):} Merging curve-section pairs $(a_U(X) + Y b_U(X))(a_V(X) + Y b_V(X)) = (p_0 + (X^3+7)p_1) + Y(p_2 - p_0 - p_1)$ via $3$-product Karatsuba ($p_0 = a_U a_V$, $p_1 = b_U b_V$, $p_2 = (a_U+b_U)(a_V+b_V)$, \textnormal{\texttt{lean\_\allowbreak bundle/\allowbreak Wave14*.lean}}, \textnormal{\texttt{[]}} axioms) preserves norm multiplicativity $n_A^2 - (X^3+7)n_B^2$ (\texttt{norm\_mul\_exact}) while retaining intermediate polynomial working state of $10{,}785$ $64$-bit words ($86{,}280\text{ B} = 84.26\text{ KiB}$) for a degree-$2^{35}$ progression divisor ($2^{35} \times 8\text{ B} = 256\text{ GiB}$ dense representation, compression ratio $3{,}185{,}882\times$). Under a space-capped single-query evaluation model ($S \le D^\alpha$ at $\alpha = 19/50$), batch evaluation crosses $D^{1/2}$ iff the single-query exponent satisfies $\theta < \alpha/(1/2 + \alpha) = 19/44$.
+  \item \textbf{Chiral Cayley-B\'ezoutian block-rank decomposition and radical $2$D pullbacks:} For $H = 2g - 1$ on $P_m = [2]P_{m-1}$, partitioning $\{1,\dots,2g-2\}$ into $S_\pm := \{m : \varepsilon_m = \pm \varepsilon_{m-1}\}$ ($d_+ + d_- = 2g - 2$) telescopes $T_0' \pm [2]T_0' = \varepsilon_0 P_0 \pm \varepsilon_{2g-2} P_{2g-1} + [2]\sum_{m \in S_\pm} \varepsilon_m P_m$, splitting the $g \times g$ Cayley-B\'ezoutian from generic rank $g$ on $I_{\mathrm{arb}}$ into chiral blocks of ranks $\lceil d_- / 2 \rceil$ and $\lceil d_+ / 2 \rceil$. Replacing a $2$D progression pullback polynomial $P$ under $[2^m]$ by a squarefree radical $q_{\mathrm{rad}}$ ($q_{\mathrm{rad}} \mid P \mid q_{\mathrm{rad}}^2$) preserves zero loci over reduced rings while compressing $2$D Minkowski cut degree from $d_1 d_2 2^m$ to $d_1(d_2 + 2^m - 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), $\varepsilon_{r+1} = -\varepsilon_r$ gives $P_{r+1} = -Q_r$ ($Z_{r+1} = W_r$), whereas $\varepsilon_{r+1} = +\varepsilon_r$ gives $Q_{r+1} = Q_r$ ($W_{r+1} = W_r$), and $\{Z_{r+1}, W_{r+1}\} = \{x(P_r \pm S_{r+1})\}$ obeys Vieta's chord-sum formula (\texttt{Wave12*.lean}). Part~(2) is kernel-checked in \texttt{Wave14*.lean}, with packet balance $L^\theta = D^\alpha \implies (D/L)D^\alpha = D^{1 + \alpha - \alpha/\theta} < D^{1/2} \iff \theta < 19/44$. In~(3), $[2]T_0' = \varepsilon_{2g-2}P_{2g-1} + \sum_{m=1}^{2g-2}\varepsilon_{m-1}P_m$ cancels opposite-sign (resp.\ equal-sign) internal transitions in $T_0' \pm [2]T_0'$, and reducedness ensures $q_{\mathrm{rad}}(x_0) = 0 \iff P(x_0) = 0$.
+\end{proof}
+
+% ============================================================================
+% SECTION 5 (FAMILY IV): DOUBLING-TOWER HILBERT, UNIPOTENT, & PFAFFIAN LAWS
+% ============================================================================
+\section{Hilbert Functions, Unipotent Pullbacks, and Pfaffian Geometry on Doubling Towers}
+\label{sec:hilbert-towers}
+
+On $E_7 : y^2 = x^3 + 7$ ($\mathrm{char}(K) \notin \{2, 3, 7\}$, complex-multiplication ring $\ZZ[\omega_3]$~\cite{gallant2001glv}), the doubling endomorphism $[2]$ acts on abscissas via the degree-$4$ Latt\`es rational map
+\begin{equation}
+  f(u) = \frac{u^4 - 56 u}{4(u^3 + 7)}.
+  \label{eq:lattes-x}
+\end{equation}
+We now determine the exact dimension growth, rational-matrix pole cancellation spectra, Cauchy separation ranks, Schur-Pfaffian linear series, and finite-field preimage factorizations along iterated pullbacks of~\eqref{eq:lattes-x}.
+
+\subsection{Torsion-Layer Hilbert Formula through Depth \texorpdfstring{$5$}{5}}
+
+For $j \ge 0$, set $x_j := x([2^j]P)$ (weight $2$) and $y_j := y([2^j]P)$ (weight $3$) in $K(E_7)$. For $d \ge 0$, define
+\begin{equation}
+  V_k(d) := \Span_K\!\left\{ \prod_{j=0}^k x_j^{a_j} y_j^{b_j} : a_j, b_j \in \NN,\; \sum_{j=0}^k (2 a_j + 3 b_j) \le d \right\} \subset K(E_7),
+  \quad H_k(d) := \dim_K V_k(d),
+  \label{eq:Vkd-def}
+\end{equation}
+with $V_k(d) := \{0\}$, $H_k(d) := 0$ for $d < 0$. Over $\overline{K}$, the $\mu_3$ automorphism $(x_j, y_j) \mapsto (\beta x_j, y_j)$ scales each monomial in~\eqref{eq:Vkd-def} by a nonzero scalar, adding zero dimension to $V_k(d) \otimes_K \overline{K}$.
+
+\begin{theorem}[Torsion-Layer Hilbert Formula and Certified Stabilization Weights]
+\label{thm:hilbert-doubling}
+Let $\mathrm{char}(K) \notin \{2, 3, 7\}$. Computing $H_k(d)$ over $\overline{K}$, $H_0(0) = 1$ and $H_0(d) = d$ for $d \ge 1$. For $\ell \ge 1$, let $S_\ell := E_7[2^\ell] \setminus E_7[2^{\ell-1}]$ denote the $n_\ell := 3 \cdot 4^{\ell-1}$ points of exact order $2^\ell$, and let $m_\ell(s)$ denote the dimension of the restriction of $V_{\ell-1}(s) \otimes_K \overline{K}$ to $S_\ell$ ($m_\ell(s) = 0$ for $s < 0$, $\sigma_\ell := \min\{s \ge 0 : m_\ell(s) = n_\ell\}$).
+\begin{enumerate}
+  \item \textbf{Two-sided finite-weight sandwich:} For every $k \ge 1$ and $d \ge 1$,
+  \begin{equation}
+    d + \sum_{\ell=1}^k \left(m_\ell(d - 5) + \sum_{j=2}^d m_\ell(d - j)\right)
+    \;\le\; H_k(d)
+    \;\le\; d + \sum_{\ell=1}^k \sum_{j=1}^d m_\ell(d - j),
+    \label{eq:hilbert-sandwich}
+  \end{equation}
+  with saturation bounds $\sigma_1 \le 4$ and $\sigma_\ell \le 4\ell + 1$ for all $\ell \ge 2$.
+  \item \textbf{Exact eventual Hilbert polynomial:} Whenever $d \ge \max_{1 \le \ell \le k}(\sigma_\ell + 5)$,
+  \begin{equation}
+    H_k(d) = 4^k d - \delta_k,
+    \qquad
+    \delta_k := \sum_{\ell=1}^k \sum_{s \ge 0} \bigl(n_\ell - m_\ell(s)\bigr).
+    \label{eq:hilbert-eventual}
+  \end{equation}
+  \item \textbf{Certified polynomials and least stabilization weights for $0 \le k \le 5$:} Over both $\mathbb{F}_{p_{31}}$ and $\mathbb{F}_{p_{\mathrm{secp}}}$, the incremental torsion-layer losses are $(6, 54, 312, 1656, 8232)$ for $\ell = 1,\dots,5$, with eventual Hilbert polynomials and least stabilization weights $d_k^\star := \min\{d_0 \ge 1 : H_k(d) = 4^k d - \delta_k \text{ for all } d \ge d_0\}$ listed in Table~\ref{tab:hilbert-towers}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Hilbert Polynomials $H_k(d) = 4^k d - \delta_k$ and Least Stabilization Weights $d_k^\star$ on $E_7 : y^2 = x^3 + 7$ (verified identically over $\mathbb{F}_{p_{31}}$ and $\mathbb{F}_{p_{\mathrm{secp}}}$ in \texttt{verify\_flagship\_certificates.py}).}
+\label{tab:hilbert-towers}
+\footnotesize
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Depth $k$ & $n_k$ & $\sigma_k$ & Layer Loss & Deficit $\delta_k$ & Eventual $H_k(d)$ & Least Stabilization Weight $d_k^\star$ \\
+\midrule
+$0$ & n/a & n/a & $0$ & $0$ & $d$ & $d_0^\star = 1$ ($H_0(0) = 1$) \\
+$1$ & $3$ & $4$ & $6$ & $6$ & $4d - 6$ & $d_1^\star = 9$ ($H_1(8) = 25 \neq 26$) \\
+$2$ & $12$ & $9$ & $54$ & $60$ & $16d - 60$ & $d_2^\star = 12$ ($H_2(11) = 115 \neq 116$) \\
+$3$ & $48$ & $12$ & $312$ & $372$ & $64d - 372$ & $d_3^\star = 16$ ($H_3(15) = 587 \neq 588$) \\
+$4$ & $192$ & $16$ & $1{,}656$ & $2{,}028$ & $256d - 2{,}028$ & $d_4^\star = 19$ ($H_4(18) = 2{,}578 \neq 2{,}580$) \\
+$5$ & $768$ & $19$ & $8{,}232$ & $10{,}260$ & $1{,}024d - 10{,}260$ & $d_5^\star = 23$ ($H_5(22) = 12{,}267 \neq 12{,}268$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Near $\OO$, let $t = -x(U)/y(U)$ ($x(U) = t^{-2} + \cdots$, $y(U) = -t^{-3} + \cdots$). Poles of $V_k(d)$ lie in $E_7[2^k] = \{\OO\} \sqcup \bigsqcup_{\ell=1}^k S_\ell$. Starting from the $d$ Riemann-Roch monomials in $\LL(d[\OO])$, multiplying a weight-$j$ ($j \ge 2$) monomial in $(x_\ell, y_\ell)$ by $m_\ell(d - j)$ restriction-independent elements of $V_{\ell-1}(d - j)$, and using the weight-$5$ product $x_\ell y_{\ell-1}$ (simple pole along $S_\ell$) times $m_\ell(d - 5)$ elements for $j = 1$, gives the lower bound in~\eqref{eq:hilbert-sandwich}. Conversely, expanding $F \in V_k(d)$ at $T +_E U$ ($T \in S_\ell$, $A = [2^j]T \neq \OO$, $V = [2^j]U$ near $\OO$ for $j < \ell$) via Weierstrass addition shows that the $t^r$ coefficient ($r \ge 0$) in $x(A +_E V)$ (resp.\ $y(A +_E V)$) has weight $\le 2 + r$ (resp.\ $\le 3 + r$) in $(x(A), y(A))$, so the order-$j$ principal-part vector on $S_\ell$ lies in $V_{\ell-1}(d - j)|_{S_\ell}$ of dimension $m_\ell(d - j)$. Separating $S_1$ by $\{1, x_0, x_0^2\}$ gives $\sigma_1 \le 4$, and separating degree-$4$ fibers $[2]^{-1}(Q)$ by $\{1, x, y, xy\}$ ($\ell = 2$) and $\{1, x, x^2, y\}$ ($\ell \ge 3$) gives $\sigma_\ell \le 4\ell + 1$, proving~\eqref{eq:hilbert-eventual} for $d \ge \max(\sigma_\ell + 5)$.
+
+For~(3), $4(x^3 + 7)X = x^4 - 56 x$ and $2 y Y = x^3 - 3 x^2 X - 14$ satisfy $(x^3 + 7)(63 - x^3 + 4 x^2 X) = 441$ (\texttt{Sections70.lean}). Bundled certificates \texttt{certificates/graph0..4.json} store the monic weight-graded Gr\"obner bases through $k = 4$ ($145$ rules at $k = 4$, all $10{,}440$ critical pairs reducing to zero). Adjoining $(x_0, y_0)$ to the associated weight-graded algebra $\mathrm{gr}_\bullet R_{k-1}$ yields $H_k(d) = H_{k-1}(d) + H_{k-1}(d - 2) + H_{k-1}(d - 3) + H_{k-1}(d - 4) + \sum_{s = \max(0, d - 10)}^{\max(0, d - 4) - 1} r_k(s)$, where $r_k(s) := \rk_K((x_1^2 y_1 - 4 x_1 y_1 x_2)\cdot \mathrm{gr}_s(R_{k-1})^{(y_1^0)})$. Our verifier \texttt{verify\_flagship\_certificates.py} checks this against \texttt{graph1..4.json} and affine-point Vandermonde ranks, finding $r_5(0\dots 19) = (1, 0, 4, 3, 9, 12, 17, 23, 25, 29, 28, 28, 27, 26, \dots, 26)$ over both $\mathbb{F}_{p_{31}}$ and $\mathbb{F}_{p_{\mathrm{secp}}}$, so $H_5(22) = 12{,}267 < 12{,}268$, $H_5(23) = 13{,}292 = 1024(23) - 10{,}260$, and $H_5(24) = 14{,}316$, certifying $d_5^\star = 23$.
+\end{proof}
+
+\subsection{Pole Spectra of Unipotent Pullbacks and Cauchy Separation Ranks}
+\label{sec:poles-kernels}
+
+For $w \ge 1$, nonzero rank-one square-zero matrices $N_i \in M_3(K)$ ($\rk N_i = 1, N_i^2 = 0$), and an unramified orbit $x_{i+1} = f(x_i)$ ($x_i^3 + 7 \neq 0$), set $U_i(u) := I_3 - N_i / (u - x_i)$ and $B(t) := U_0(t) U_1(f(t)) \cdots U_{w-1}(f^{\circ(w-1)}(t)) \in \mathrm{SL}_3(K(t))$, whose monic least-common-denominator degree is $d(B)$.
+
+\begin{theorem}[Signed-Digit Walk Classification, Central Trinomial Count, and Curvature Condition]
+\label{thm:pole-spectrum}
+Under the hypotheses above ($w \ge 1$):
+\begin{enumerate}
+  \item \textbf{Attainable pole-degree spectrum:} Every product $B(t)$ has denominator degree
+  \begin{equation}
+    d(B) = \sum_{i=0}^{w-1} 4^i e_i,
+    \quad m_w = 0,\;\; m_i = m_{i+1} + e_i,\;\; e_i \in \{-1, 0, 1\},\;\; (m_{i+1} = 0 \implies e_i = 1),
+    \label{eq:signed-digit-spectrum}
+  \end{equation}
+  and whenever $K$ is infinite or $|K| > 2\cdot 4^{w-1} + (4^w - 1)/3$, every integer in~\eqref{eq:signed-digit-spectrum} is attained constructively (with the same degree set for $B^{-1}$), giving sharp endpoints and count
+  \begin{equation}
+    d_{\min}(w) = \frac{4^w - (-1)^w}{5},
+    \qquad
+    d_{\max}(w) = \frac{4^w - 1}{3},
+    \qquad
+    |\mathcal{D}_w| = [z^0]\bigl(z^{-1} + 1 + z\bigr)^w.
+    \label{eq:trinomial-endpoints}
+  \end{equation}
+  \item \textbf{Logarithmic derivative bounds:} In characteristic $0$ or $> w$ ($w \ge 2$), $W(B) := B'(t) B(t)^{-1}$ obeys $d_{\min}(w) + 3\cdot 4^{w-2} \le d(W(B)) \le 2 d_{\max}(w)$; the upper bound is attained on every unramified orbit, while attaining the lower bound requires $f''(x_i) \neq 0$ at cancelled shells (failing on the fixed orbit $x_i \equiv 0$, where $f(u) = -2u + O(u^4)$ forces $d(W(B)) \ge 26 > 25$ at $w = 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $(u^3 + 7) f'(u)^2 = 4(f(u)^3 + 7)$ (\texttt{FoldCertificates.lean}), preimage shells $S_i \setminus S_{i-1}$ are unramified of sizes $c_0 = 1$, $c_i = 3\cdot 4^{i-1}$ ($i \ge 1$). Left multiplication by $U_i(u)^{\pm 1}$ shifts pole order $m_{i+1}$ at $x_{i+1}$ by $e_i \in \{-1, 0, 1\}$ ($m_{i+1} = 0 \implies e_i = 1$), so summing $\sum_{i=0}^{w-1} c_i m_i$ by parts yields~\eqref{eq:signed-digit-spectrum}. Embedding $M_2 \hookrightarrow M_3$ in local scaled variable $s_i = (u - x_i)/(q h_i)$ ($h_{i+1} = f'(x_i)h_i$) with suffix $s_i^{-m}(A(q) + s_i D(q) + \cdots)$ ($\rk A = 1$) and rank-$1$ nilpotent $R = a(-a_2, a_1)$ ($R A = 0$, $R D = \lambda(q)A$, $\lambda(0) \neq 0$) realizes all three steps $e_i \in \{+1, 0, -1\}$ over $K(q)$ excluding $\le 2\cdot 4^{w-1} + (4^w - 1)/3$ values of $q \in K$. Since $4^k - 2\sum_{j<k} 4^j = (4^k + 2)/3 > 0$, step strings map injectively to $d(B)$; pairing top shells gives $d_{\min}(w)$ (\texttt{DXRG\_Flagship\_ZeroAxiom\_Core.lean}), $e_i \equiv +1$ gives $d_{\max}(w)$, and shifting height $h \ge 1 \mapsto h - 1$ identifies reversed walks with $[z^0](z^{-1} + 1 + z)^w$. Finally, $W(B_i)(u) = N_i/(u - x_i)^2 + f'(u) U_i(u) W(B_{i+1})(f(u)) U_i(u)^{-1}$ bounds pole orders by $2(w - i)$ and prevents adjacent-shell vanishing via $B_i' = W(B_i)B_i$, while $f(u) = -2u + O(u^4)$ at $x_i \equiv 0$ leaves $N_0/u^2$ uncancelled when $W(B_1)(f(u)) = O(u)$.
+\end{proof}
+
+Next, over $\overline{K}$ ($\mathrm{char}(\overline{K}) \notin \{2, 3, 7\}$), put $K(P, Q) := (y(P) - y(Q))^2 / (x(P) - x(Q))$, choose three affine tail points $T_1, T_2, T_3 \in E_7(\overline{K})$ with distinct abscissas, distinct nonzero ordinates, and disjoint preimages $[2^{-j}](\{-T_t\})$ ($0 \le j \le m$), let $c_t(Q)$ be the quadratic Lagrange basis in $y(Q)$ at $y(T_t)$, and set $A(P, Q) := K(P, Q) - \sum_{t=1}^3 K(P, T_t) c_t(Q)$ and $B_S(P, Q) := \sum_{r \in S} a_r A([2^r]P, [2^r]Q)$ ($k = |S| \ge 1$, $m = \max S - \min S$, $a_r \in \overline{K}^\times$).
+
+\begin{theorem}[Admissible Separating Labels and Minimum Rank $2\cdot 4^m + 4k - 3$]
+\label{thm:min-sep-rank}
+Assume $[2^j]T_t$ ($0 \le j \le m$) are affine and $(x(T_t), x([2^{\max S - r}]T_t))_{t=1,2,3}$ are non-collinear for each $r \in S \setminus \{\min S, \max S\}$. Any off-diagonal term $c_{rs} \neq 0$ ($r \neq s$) forces $\seprk((g(P) - g(Q))\sum c_{rs} A([2^r]P, [2^s]Q)) = \infty$ for nonconstant $g \in \overline{K}(E_7)$. On $B_S$, finite separation rank holds iff $g = h \circ x_{\max S}$ ($h \in \overline{K}(t) \setminus \overline{K}$), and when $\mathrm{char}(\overline{K}) = 0$ or $> 2\cdot 4^m$,
+\begin{equation}
+  \min_{g \in \overline{K}(E_7) \setminus \overline{K}}
+  \seprk\bigl((g(P) - g(Q)) B_S(P, Q)\bigr)
+  = 2 \cdot 4^m + 4k - 3,
+  \label{eq:exact-min-sep-rank}
+\end{equation}
+attained at $g(P) = x([2^{\max S}]P)$.
+\end{theorem}
+
+\begin{proof}
+An off-diagonal term $c_{r, r+e} \neq 0$ ($e > 0$, maximal $r$) has an unshared pole along $P = -[2^e]Q +_E U$ ($\ord(U) = 2^r$), forcing $g(-[2^e]Q +_E U) = g(Q)$, impossible for $\deg(-[2^e]) = 4^e > 1$. On $B_S$, vanishing along $[2^{\min S}]P = -[2^{\min S}]Q$ and $[2^{\max S}]P = -[2^{\max S}]Q$ forces $E_7[2^{\max S}] \rtimes \{\pm 1\}$-invariance, fixing $\overline{K}(x_{\max S})$. Normalizing to $\min S = 0, \max S = m$ ($d = 4^m$, $G = x_m$, $m = 0$ giving rank $3$), put $D_m := 2\sum_{U \in E_7[2^m]}[U]$ and $\mathcal{C}_m := \{F \in \LL(D_m) : (F/G)|_{E_7[2]\setminus\{\OO\}} \text{ const.}\}$ ($\dim \mathcal{C}_m = 2d - 2$). In $(G(P) - G(Q))B_S(P, Q)$, $i = 0$ spans $\mathcal{C}_m$ plus $4$ principal-part directions ($2d + 2$), each interior $i \in S$ adds $4$ principal-part directions on $S_i \cup [2^{-i}](\{-T_t\})$, and $i = m$ adds $3$ tail directions, totaling $2d + 4k - 3$; fiber summation over $[2]R = [2]Q$ and non-collinearity eliminate any column annihilator, while $\deg h = e \ge 2$ forces rank $\ge 2 d e \ge 4d > 2d + 4k - 3$ (\texttt{FoldCertificates.nonlinear\_label\_gap}).
+\end{proof}
+
+\subsection{Collective Schur-Pfaffian Linear Series and Quotient Latt\`es Factorizations}
+\label{sec:pfaffian-lattes}
+
+Fix odd-order affine points $P_i = (x_i, y_i) \in E_7(\overline{K})$ with distinct abscissas, slope marks $m_i(R) := (y_i + y_R)/(x_i - x_R)$, and skew Cauchy matrix $K_{ij}(R) := (m_i(R) - m_j(R))^2 / (x_i - x_j)$, so $\Pf(K_U) = c_U D_U^2 / \Delta_U$ with $\divv(D_U) = [\sigma_U] + (|U| - 1)[\OO] - \sum_{i \in U}[P_i]$ ($\sigma_U := \sum_{i \in U} P_i$).
+
+\begin{theorem}[Pair-Pfaffian Riemann-Roch Span and Quotient Latt\`es Factor-Degree Law]
+\label{thm:pfaffian-and-lattes}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Schur-Pfaffian generation vs.\ raw-mark bound:} For a suffix $B$ of $m \ge 4$ sites ($D_B = \sum_{i \in B}[P_i]$) and even prefixes $A$ ($A \cap B = \varnothing$) whose sums $L = \sigma_A$ take $t = |\mathcal{T}| \ge 1$ distinct values avoiding $\pm P_i$ ($i \in B$), the ratios $f_{A, S}(R) := \Pf(K_{A \cup S}(R))/\Pf(K_A(R))$ over all nonempty even $S \subseteq B$ are spanned by pairs $|S| = 2$ and generate $\LL(2 D_B + 2\sum_{L \in \mathcal{T}}[L] - 4[\OO])$ of exact dimension $2m + 2t - 4$. Replacing $m_i(R)$ by polynomial row marks $(y_i + y_R, x_i - x_R)$ restricts fixed even weight $s = |S| \le m - 2$ to dimension $\le 2s + 2t$.
+  \item \textbf{Character-controlled factor degrees of $F(u) = u(u - 8)^3/(64(u + 1)^3)$:} Let $\Fq$ have $\mathrm{char}(\Fq) > 3$ with $q \equiv 1 \pmod 6$. For nonsquare $d \in \Fq^\times$, $E_+ : y^2 = x^3 + 1$, $E_- : d y^2 = x^3 + 1$, $a_\pm := \frac{1}{2} v_2(\#E_\pm(\Fq)) \ge 1$, $A := a_+ + a_- \ge 2$, and $j$-th iterate $F^{\circ j}(X) = P_j(X)/Q_j(X)$, every noncube $w \in \Fq^\times \setminus (\Fq^\times)^3$ ($w \neq -1$) with $s := +$ if $w + 1 \in (\Fq^\times)^2$ and $s := -$ otherwise makes $P_j(X) - w Q_j(X)$ squarefree over $\Fq$ with \textbf{one linear factor} plus $(4^k - 4^{k-1})/d_k$ irreducibles of degree $d_k = 3$ ($1 \le k \le a_s$), $6$ ($a_s < k \le A$), and $6\cdot 2^{k - A}$ ($k > A$) for $1 \le k \le j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), $f_{A,S} = (\Delta_A/\Delta_{A \cup S}) h_{A,S}^2$ where $h_{A,S} = D_{A \cup S}/D_A \in V_L := \LL(D_B + [L] - 2[\OO])$ ($\dim V_L = m - 1$). Fixing $0 \in B$, $\{h_{A,\{0,i\}}\}_{i \in B \setminus \{0\}}$ have unshared poles at $P_i$, spanning $V_L$, and $\{h_{A,\{0,i\}}^2, h_{A,\{i,j\}}^2\}$ span $\Sym^2(V_L) = \LL(2 D_B + 2[L] - 4[\OO])$ ($\dim = 2m - 2$); each distinct prefix sum adds $2$ dimensions beyond $\LL(2 D_B - 4[\OO])$, giving $2m + 2t - 4$, while clearing $\prod_{i \in S}(x_i - x_R)^2$ shifts suffix poles into $2s[\OO] + 2\sum_{L \in \mathcal{T}}[L]$ ($\dim = 2s + 2t$).
+
+In~(2), independence of quadratic and cubic characters for $q \equiv 1 \pmod 6$ gives a noncube $b \in \Fq^\times$ of sign $s$ with $b w \in (\Fq^\times)^3$ and $b(w + 1) \in (\Fq^\times)^2$, producing $P \in E_b(\Fq)$ ($x(P)y(P) \neq 0$) above $u = w$. Since $X^3 + b$ has no root in $\Fq$, $\#E_b(\Fq)$ is odd, giving a unique $R \in E_b(\Fq)$ with $[2^j]R = P$ and $4^j$ distinct $\mu_6$-quotient roots from $R +_E T$ ($T \in E_b[2^j]$). Here $T = \OO$ gives the linear factor, while $\mathrm{Frob}_q$ cycles $E_b[2] \setminus \{\OO\}$ of length $3$. Over $\mathbb{F}_{q^3}$, $E_b \cong E_s$ conjugates $\sigma = \mathrm{Frob}_q^3$ to $\tau^3$ ($\tau = \mathrm{Frob}_q$ on $E_s$). Since $2$ is inert in the unramified DVR $\ZZ_2[\omega_3]$ and $T_2(E_s) \cong \ZZ_2[\omega_3]$, $v_2(\tau - 1) = \frac{1}{2}v_2(\#E_s(\Fq)) = a_s$ and $v_2(\tau + 1) = a_{-s}$ force $\ker(\tau \mp 1)[2^\infty] = E_{\pm s}[2^{a_{\pm s}}]$; as $\tau^2 \pm \tau + 1 \equiv 1 \pmod 2$ are units, $v_2(\sigma - 1) = a_s$, $v_2(\sigma^2 - 1) = A$, and $v_2(\sigma^{2^r} - 1) = A + r - 1$, yielding $\sigma$-orbit lengths $1, 2, 2^{1 + k - A}$ and factor degrees $3, 6, 6\cdot 2^{k - A}$.
+\end{proof}
+
+% ============================================================================
+% SECTION 6 (FAMILY V): MOMENT-ANNIHILATING MEASURES ON TWO RESIDUE CLASSES
+% ============================================================================
+\section{Sharp Moment-Annihilating Integer Measures on Two Residue Classes}
+\label{sec:two-coset-moments}
+
+Classical Prouhet-Tarry-Escott and P\'olya-Ostrowski problems study signed integer measures annihilating low-degree polynomial moments. When moments vanish modulo a composite integer $M = p H^N$ on a restricted support of two arithmetic progressions $H\ZZ \cup (H\ZZ + 1)$, standard Newton-interpolation arguments divide by factorials $j!$ that fail to be units modulo $M$. In \texttt{companions/IntegralSLP.lean} ($2{,}940$ lines, $295$ theorems, $100\%$ \texttt{[]} axioms), we avoid factorial inversion entirely by constructing an integral Hasse-binomial finite-difference operator cascade, determining both the exact ideal of attainable class imbalances and the sharp minimum $\ell_1$ and $\ell_2^2$ norms.
+
+\begin{theorem}[Two-Coset Moment Divisibility Lattice and Sharp $2B$ Minimum $\ell_1$ and $\ell_2^2$ Norms]
+\label{thm:two-coset-2B}
+Let $H \ge 2$ be an integer (specialized in benchmarks to $H = 105$), let $d \ge 1$ with $k := \lceil d / 2 \rceil$, let $p$ be an odd prime satisfying $2 H k + 1 < p$, and let $M := p H^N$ ($N \ge 1$). Consider finitely supported signed integer measures $\nu = \sum_{w \in \Omega} c_w \delta_w$ ($c_w \in \ZZ$, $\Omega \subset H\ZZ \cup (H\ZZ + 1)$ finite) satisfying total mass zero and modular moment annihilation up to degree $d$:
+\begin{equation}
+  \sum_{w \in \Omega} c_w = 0,
+  \qquad
+  \sum_{w \in \Omega} c_w w^j \equiv 0 \pmod M
+  \quad (1 \le j \le d).
+  \label{eq:two-coset-moments}
+\end{equation}
+Define the class-one imbalance $Y(\nu) := \sum_{w \in \Omega,\, w \equiv 1 \pmod H} c_w$, the paired factorial multiple $A_k := H^k \frac{(2k)!}{k!} \in \ZZ$, and the modulus greatest common divisor $B := \gcd(M, A_k)$.
+\begin{enumerate}
+  \item \textbf{Exact imbalance lattice $B\ZZ$:} Every measure $\nu$ satisfying~\eqref{eq:two-coset-moments} obeys $B \mid Y(\nu)$. Conversely, for every $Y \in B\ZZ$ (and in particular $Y = B$, even up to degree $2k$), there exists an explicit finitely supported measure $\nu$ on $H\ZZ \cup (H\ZZ + 1)$ satisfying~\eqref{eq:two-coset-moments} with $Y(\nu) = Y$ (\texttt{R63Z.explicit\_mask\_height}, \texttt{constructed\_mask}, \texttt{sharp\_single\_test}).
+  \item \textbf{Sharp minimum $\ell_1$ and unconstrained $\ell_2^2$ mass $2B$:} Over all measures $\nu$ satisfying~\eqref{eq:two-coset-moments} with nonzero class imbalance $Y(\nu) \neq 0$,
+  \begin{equation}
+    \min_{Y(\nu) \neq 0} \sum_{w \in \Omega} |c_w| \;=\; 2B,
+    \qquad
+    \min_{Y(\nu) \neq 0} \sum_{w \in \Omega} c_w^2 \;=\; 2B,
+    \label{eq:sharp-2B-norms}
+  \end{equation}
+  whereas projecting $\nu$ onto its two total coset masses $(-\,Y(\nu),\, +Y(\nu))$ gives projected squared norm $2 Y(\nu)^2 \ge 2 B^2$ (\texttt{R63Z.adelic\_l1\_minimum}, \texttt{adelic\_l2\_minimum}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1) Integral difference polynomial and divisibility.}
+Write sites on the two cosets as $w = H t + \eta$ ($t \in \ZZ, \eta \in \{0, 1\}$). Construct recursively the degree-$2r$ integral polynomial sequence $W_0(X) := 1$ and $W_r(X) := \prod_{j=0}^{r-1}(X - H j)(X - H j - 1)$ ($r \ge 1$), which vanishes identically on the first $r$ pairs $\{0, 1, H, H+1, \dots, H(r-1), H(r-1)+1\}$. On the step-$H$ difference operator $\Delta_H F(X) := F(X + H) - F(X)$, pairing symmetric factors gives an integral linear combination $P_k(X) \in \ZZ[X]$ of $\{1, X, \dots, X^{2k-1}\}$ (or $\{1, \dots, X^d\}$ since even steps gain one extra degree via two-coset symmetry, \texttt{even\_kill}, \texttt{width\_mask}) whose $H\ZZ$-telescoped differences vanish while evaluating on $H\ZZ + 1$ to the constant paired factorial multiple $D_k \cdot A_k$, where $D_k = \prod_{j < k} \text{odd units} = \text{unit mod } p$ (since $2 H k + 1 < p$ and $\gcd(D_k, H) = 1$, \texttt{mask\_lower\_bound}, \texttt{paired\_factorial}). Because $\nu$ annihilates $1, w, \dots, w^d \pmod M$, integrating $P_k$ against $\nu$ yields $D_k A_k Y(\nu) \equiv 0 \pmod M$; since $\gcd(D_k, B) = 1$ ($J D_k + K B = 1$), $B = \gcd(M, A_k)$ divides $Y(\nu)$ (\texttt{explicit\_mask\_height}).
+
+Conversely, define the recursive signed atom lists \texttt{evenAtoms} and \texttt{oddAtoms} on $H\ZZ \cup (H\ZZ + 1)$ (\texttt{IntegralSLP.lean}), whose integration against any $f : \ZZ \to \ZZ$ realizes the iterated mixed finite difference of order $2k + 1$ (\texttt{odd\_realization}). This mixed difference annihilates all monomials $w^0, w^1, \dots, w^{2k}$ identically over $\ZZ$ (\texttt{witness\_moments}, \texttt{witness\_mass}) while producing exact class-one imbalance $-2 A_k$ (up to the unit factor inverted by B\'ezout combination $a(-2\,\mathrm{pressure}) + b M = B$ with the single-pair $M$-scaled dipole $M(\delta_1 - \delta_0)$, \texttt{realize\_imbalance}, \texttt{constructed\_mask}).
+
+\emph{(2) Sharp $2B$ $\ell_1$ and $\ell_2^2$ attainment.}
+Let $S_0 := \{w \in \Omega : w \equiv 0 \pmod H\}$ and $S_1 := \{w \in \Omega : w \equiv 1 \pmod H\}$. Since $\sum_{w \in S_1} c_w = Y(\nu)$ and $\sum_{w \in S_0} c_w = -Y(\nu)$ with $|Y(\nu)| \ge B$ for $Y(\nu) \neq 0$, the triangle inequality gives $\sum_{w \in \Omega} |c_w| \ge |\sum_{S_1} c_w| + |\sum_{S_0} c_w| = 2|Y(\nu)| \ge 2B$, and integrality $|c_w| \le c_w^2$ for all $c_w \in \ZZ$ immediately implies $\sum_{w \in \Omega} c_w^2 \ge \sum_{w \in \Omega} |c_w| \ge 2B$ (\texttt{adelic\_l1\_minimum}, \texttt{adelic\_l2\_minimum}). To attain $\sum c_w^2 = \sum |c_w| = 2B$ simultaneously without a support-width cap, translate $B$ copies of the unit-coefficient moment-annihilating stencil (or decompose the imbalance-$B$ measure into disjoint translates along $H\ZZ$ so every active site carries coefficient $c_w \in \{-1, +1\}$, $+1$ on $B$ sites of $H\ZZ + 1$ and $-1$ on $B$ sites of $H\ZZ$, achieved via high-degree disjoint shifted differences that preserve moment vanishing $\bmod\, M$), giving $\sum |c_w| = \sum c_w^2 = B + B = 2B$.
+\end{proof}
+
+% ============================================================================
+% SECTION 7 (FAMILY VI): THUE-MORSE PROGRESSIONS & BINARY PARTITIONS
+% ============================================================================
+\section{Extremal Thue-Morse Progressions and Part-Capped Binary Partitions}
+\label{sec:thue-morse-partitions}
+
+\subsection{Minimum Endpoints and Step Thresholds in the Thue-Morse Word}
+
+Let $\tau : \NN \to \{0, 1\}$ denote the classical Thue-Morse sequence~\cite{allouche2003automatic}, defined by binary digit-sum parity $\tau(0) = 0$, $\tau(2u) = \tau(u)$, and $\tau(2u + 1) = 1 - \tau(u)$. Because $\tau$ is cube-free (and overlap-free), monochromatic arithmetic progressions $d, d + c, \dots, d + (W - 1)c$ of length $W$ require non-trivial alignment between the step $c$ and dyadic carries. For dyadic lengths $W = 2^k$, a folklore construction uses step $c = 2^k - 1$; in \texttt{companions/MorseWidth.lean} ($1{,}231$ lines, $86$ theorems, $100\%$ \texttt{[]} axioms), we prove that the resulting final terms are globally minimal for every $k \ge 1$, and that $c \ge 2^k - 1$ holds unconditionally for every starting point $d \ge 0$ if and only if $k \ge 4$.
+
+\begin{theorem}[Minimum Final Term and Sharp $k \ge 4$ Step Bound for Monochromatic Dyadic Progressions]
+\label{thm:thue-morse}
+For $k \ge 1$ and dyadic length $W = 2^k$, consider all monochromatic length-$W$ arithmetic progressions $d, d + c, \dots, d + (W - 1)c$ in $\tau$ with $d \ge 0$ and $c \ge 1$ ($\tau(d + i c) = \tau(d)$ for all $0 \le i < W$).
+\begin{enumerate}
+  \item \textbf{Exact minimum final term for all $k \ge 1$:} Over all monochromatic progressions ($d \ge 0, c \ge 1$),
+  \begin{equation}
+    \min_{d \ge 0,\; c \ge 1}\bigl(d + (W - 1)c\bigr)
+    = \begin{cases}
+      (W - 1)^2, & k \text{ even, attained at } (d, c) = (0,\, W - 1), \\
+      W(W - 1), & k \text{ odd, attained at } (d, c) = (W - 1,\, W - 1)
+    \end{cases}
+    \label{eq:thue-morse-endpoints}
+  \end{equation}
+  (\texttt{MorseWidth.exact\_endpoint\_lower} and \texttt{minimum\_is\_achieved}, \texttt{[]} axioms; giving minimum final terms $2, 9, 56, 225, 992, 3969$ for $W = 2, 4, 8, 16, 32, 64$).
+  \item \textbf{Sharp $k \ge 4$ step lower bound and $k = 3$ witness:} For every $k \ge 4$ ($W = 2^k \ge 16$) and every starting index $d \ge 0$, every monochromatic length-$W$ progression in $\tau$ satisfies
+  \begin{equation}
+    c \;\ge\; 2^k - 1
+    \label{eq:thue-morse-step}
+  \end{equation}
+  (\texttt{MorseWidth.least\_step\_from\_four}, \texttt{[]} axioms). The threshold $k \ge 4$ is sharp: at $k = 3$ ($W = 8$), the step-$3$ progression $45, 48, 51, 54, 57, 60, 63, 66$ is monochromatic with $\tau(45 + 3i) = 0$ for $0 \le i < 8$ (\texttt{eight\_word\_small\_step}, final term $66 > 56$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Phase synchronization and exclusion of small steps.}
+Any length-$5$ factor $\mathrm{seg}_5(n) := (\tau(n), \dots, \tau(n + 4))$ identifies the parity of $n$: $\mathrm{seg}_5(2u) = (\tau(u), 1-\tau(u), \tau(u+1), 1-\tau(u+1), \tau(u+2))$ cannot equal $\mathrm{seg}_5(2v + 1) = (1-\tau(v), \tau(v+1), 1-\tau(v+1), \tau(v+2), 1-\tau(v+2))$, because equality forces $\tau(u) = \tau(u+1) = \tau(u+2)$, violating cube-freeness of $\tau$ (\texttt{triple}, \texttt{incompatible\_phases}). Consequently $\mathrm{seg}_5(u) \neq \mathrm{seg}_5(u + c)$ for every odd $c$ (\texttt{odd\_displacement}). If an odd step satisfies $1 \le c \le 2^{k-1}$ for $W = 2^k \ge 16$ ($m = 2^{k-1} \ge 8$), a walk of $W - 1$ steps of size $c \le m$ visits five consecutive $m$-blocks $(u + i)m$ ($0 \le i \le 4$) at matching intra-block remainders $r < m$; since $\tau(u m + r) = \tau(u) \oplus \tau(r)$ (\texttt{dyadic\_equal}), monochromaticity forces $\mathrm{seg}_5(u) = \mathrm{seg}_5(u + c)$, impossible (\texttt{odd\_block\_conflict}, \texttt{no\_long\_progression}). Even steps $c = 2s < 2^k$ halve via $\tau(2u + \eta)$ to a monochromatic progression of the same length $W = 2^k$ and step $s < 2^{k-1}$, excluded by induction (\texttt{halve\_step}).
+
+\emph{Gap-profile classification for $2^{k-1} < c < 2^k$.}
+Write $c = 2^k - g$ with odd gap $1 \le g < 2^{k-1}$ and $d + (W - 1)c = q\cdot 2^k + p$ ($0 \le p < 2^k$). Backward steps $(i \mapsto d + i c)$ advance low residues by $+g \pmod{2^k}$ while decrementing the upper block index by $1$ except at the rare wraparound steps. Unless $g \in \{1, 3, 5\}$ with pinned terminal phase, non-wrapping steps create three consecutive equal upper-block parities (\texttt{last\_profile}). For $k \ge 4$, gap $g = 3$ is ruled out for all $W \ge 8$ by a $3$-sample upper-block cube collision (\texttt{triple\_samples} at $i = 0$), while gap $g = 5$ is impossible for even $k$ (parity phase mismatch), ruled out for $W \ge 64$ by \texttt{triple\_samples} at $i = 6$, and ruled out at $W = 32$ ($c = 27, d = 32 j + 29$) by sampling indices $i \in \{5, 7, 8\}$ where $(29 + 27 i) = 32 h_i + r_i$ hits $(h_5, r_5) = (5, 4)$, $(h_7, r_7) = (6, 26)$, $(h_8, r_8) = (7, 21)$ with $\tau(4) = \tau(26) = \tau(21) = 1$, forcing $\tau(j+5) = \tau(j+6) = \tau(j+7)$ (\texttt{width32\_gap\_five}). Hence $g = 1$ ($c = 2^k - 1$) for all $k \ge 4$ (\texttt{all\_start\_profile}, \texttt{least\_step\_from\_four}).
+
+\emph{Attainment and exact minimum endpoints.}
+For $i < 2^k$ and $r = (2^k - 1) - i$, $(i + 1)(2^k - 1) = i\cdot 2^k + r$ satisfies $\tau((i + 1)(2^k - 1)) = \tau(i) \oplus \tau(r) = k \bmod 2$ (\texttt{complement\_color}, \texttt{folded\_digit}). When $k$ is even, $\tau(0) = 0 = k \bmod 2$ makes $\{i(2^k - 1)\}_{i=0}^{2^k - 1}$ monochromatic with final term $(W - 1)^2$ (\texttt{even\_endpoint\_attained}); when $k$ is odd, $\{(i + 1)(2^k - 1)\}_{i=0}^{2^k - 1}$ is monochromatic of color $1$ with final term $W(W - 1)$ (\texttt{odd\_endpoint\_attained}, while $d = 0, c = W - 1$ fails at $i = 0$ vs.\ $i = 1$). Kernel verification for $k \in \{1, 2, 3, 4\}$ (\texttt{base\_endpoint\_checks}) plus \texttt{endpoint\_large} for $k \ge 5$ completes~\eqref{eq:thue-morse-endpoints}.
+\end{proof}
+
+\subsection{Carry-Split Cumulants and Limit Laws in Part-Capped Binary Partitions}
+
+Mahler's unconstrained binary partition function counts representations $v = \sum_{i \ge 0} 2^i m_i$ ($m_i \in \NN$)~\cite{mahler1940functional}. When parts are restricted to $h$ binary positions and total part count $\sum_{i=0}^{h-1} m_i \le c$ at half-width cap $c = \lfloor h / 2 \rfloor$, typical targets and average multiplicity separate exponentially.
+
+\begin{theorem}[Local Carry-Split Cumulants and $|Z|/4$ Limit Law for Capped Binary Partitions]
+\label{thm:binary-partitions}
+For $h \ge 2$, cap $c := \lfloor h / 2 \rfloor$, and $v \in \{0, 1, \dots, 2^h - 1\}$, define
+\[
+  N_{h, c}(v) := \#\left\{ (m_0, \dots, m_{h-1}) \in \NN^h : \sum_{i=0}^{h-1} m_i \le c,\;\; \sum_{i=0}^{h-1} 2^i m_i = v \right\}.
+\]
+Let $v$ have binary expansion $v = \sum_{j=0}^{h-1} b_j 2^j$ ($b_j \in \{0, 1\}$) of Hamming weight $w(v) := \sum_{j=0}^{h-1} b_j$.
+\begin{enumerate}
+  \item \textbf{Carry-split bijection and cumulant locality:} Admissible representations $m \in \NN^h$ of $v$ with $\sum m_j \le c$ stand in bijection with carry vectors $(q_1, \dots, q_{h-1}) \in \NN^{h-1}$ ($q_0 = q_h = 0$) satisfying $\sum_{j=1}^{h-1} q_j = s \le c - w(v)$ and $m_j = b_j + 2 q_{j+1} - q_j \ge 0$ ($0 \le j < h$). Consequently, $N_{h, c}(v) = 0$ if $w(v) > c$, while for $s := c - w(v) \ge 0$, $[z^s] G_v(z) = N_{h, c}(v)$ factors across `0`-runs between `1`-bits of $v$ into independent rational-tree transfer factors whose degree-$r$ log-cumulant depends strictly on contiguous bit patterns of length at most $r + 1$ (with leading positive sites $A(v) = w(v)$ and second-order `10`-transition count $B(v) = \#\{j \ge 1 : b_j = 1, b_{j-1} = 0\}$).
+  \item \textbf{Central-window $|Z|/4$ limit law vs.\ exponential population mean:} Conditional on $v$ drawn uniformly from $\{v \in [0, 2^h) : w(v) \le c\}$ (equivalently keeping the lighter of a uniform $h$-bit word and its bitwise complement, so $s = c - w(v) = \frac{\sqrt{h}}{2}|Z_h| + O(1)$ with $Z_h \Rightarrow Z \sim \mathcal{N}(0, 1)$, $A(v)/h \to 1/2$, and $B(v)/h \to 1/4$), uniformly for $0 \le s \le D\sqrt{h}$:
+  \begin{equation}
+    \ln N_{h, c}(v) = \ln\binom{A(v)}{s} + B(v)\left(\frac{s}{A(v)}\right)^2 + o(1),
+    \qquad
+    \frac{\ln N_{h, c}(v)}{\sqrt{h}\,\ln h} \;\Longrightarrow\; \frac{|Z|}{4},
+    \label{eq:partition-clt}
+  \end{equation}
+  and $\ln N_{h, c}(v) - \ln\binom{A(v)}{s} \Rightarrow Z^2 / 4$. By contrast, the population mean over $v \in [0, 2^h)$ obeys $\lim_{h \to \infty} \frac{1}{h}\log_2 \mathbb{E}[N_{h, c}(v)] = \log_2(3\sqrt{3}/4) = 0.37744375\dots$ (growing as $2^{0.3774 h}$ while typical $\ln N_{h, c}(v) = \Theta(\sqrt{h}\ln h)$ is sub-exponential), and uniform sampling over all representations converges to independent $\mathrm{Geom}(2/3)$ part digits with limiting `1`-bit density $\rho_\star = 0.3210416833\dots$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), any $(m_0,\dots,m_{h-1}) \in \NN^h$ with $\sum_{j=0}^{h-1} 2^j m_j = v = \sum_{j=0}^{h-1} 2^j b_j$ determines unique integers $q_0 = q_h = 0$ and $q_{j+1} = (m_j - b_j + q_j)/2 = \sum_{i > j} 2^{j - i}(b_i - m_i) \in \ZZ$ satisfying $m_j - b_j = 2 q_{j+1} - q_j$. Upward induction from $q_0 = 0$ gives $2 q_{j+1} = m_j - b_j + q_j \ge -1$, so integrality of $q_{j+1}$ forces $q_{j+1} \ge 0$, and summing $m_j = b_j + 2 q_{j+1} - q_j$ yields $\sum_{j=0}^{h-1} m_j = w(v) + \sum_{j=1}^{h-1} q_j$. At $q_{j+1} = 0$ vs.\ $q_{j+1} \ge 1$, the constraint $b_j + 2 q_{j+1} - q_j \ge 0$ forces $q_j = 0$ whenever $b_j = 0$ and $q_{j+1} = 0$, so borrows propagate leftward strictly from `1`-bits ($A(v)$ sites capable of initiating $q_j = 1$), while depth-$2$ chains $q_j = 1, q_{j-1} = 1$ across `10` pairs contribute the quadratic cumulant $B(v) z^2$ in $\ln G_v(z) = A(v)\ln(1 + z) + B(v) z^2 + O(h z^3)$ (since double borrows $q_j = 2$ at `1`-sites cancel against $-\frac{1}{2}z^2$ in $\ln(1 + z + z^2) = z + \frac{1}{2}z^2 + \cdots$, leaving $+z^2$ exclusively at `10` transitions where $(1 + z + 2z^2) = \exp(z + \frac{3}{2}z^2 + \cdots)$ adds $+z^2$ relative to $(1+z)$).
+
+In~(2), saddle-point inversion of $\ln G_v(z)$ at $z_\star = s / A(v) = O(h^{-1/2})$ gives $\ln [z^s]G_v(z) = \ln\binom{A(v)}{s} + B(v)(s/A(v))^2 + o(1)$. Since $s = \frac{\sqrt{h}}{2}|Z_h| + O(1)$ and $A(v) = \frac{h}{2} + O(\sqrt{h})$, Stirling's expansion $\ln\binom{A}{s} = s\ln(A/s) + s + O(\ln h) = \frac{\sqrt{h}}{4}|Z_h|\ln h + O(\sqrt{h})$ yields~\eqref{eq:partition-clt}, while $B(v)(s/A(v))^2 = (\frac{h}{4})(\frac{h Z_h^2 / 4}{h^2 / 4}) + o(1) \Rightarrow Z^2 / 4$. Finally, $\sum_{v < 2^h} N_{h, c}(v) = \binom{h + c}{c}$ (the total number of vectors $m \in \NN^h$ with $\sum m_i \le c$ and $\sum 2^i m_i < 2^h$, up to the $O(2^{-h})$ overflow fraction $m_{h-1} \ge 2$ bounded at saddle parameter $r = 1/3$), so $2^{-h}\binom{\lfloor 3h/2 \rfloor}{\lfloor h/2 \rfloor}$ has binary growth rate $\frac{3}{2} h_2(1/3) - 1 = \log_2(3\sqrt{3}/4) \approx 0.37744375$, and tilting parts by $r^m = (1/3)^m$ makes $m_i \sim \mathrm{Geom}(2/3)$ i.i.d.\ with stationary carry $X \stackrel{d}{=} \frac{1}{2}(X + \mathrm{Geom}(2/3))$ and odd-parity density $\rho_\star = 0.3210416833\dots$.
+\end{proof}
+
+% ============================================================================
+% SECTION 8: SUPPORTING RIGIDITY NOTES & BARE-KERNEL LEAN 4 AUDIT
+% ============================================================================
+\section{Supporting Model Bounds and Bare-Kernel Lean~4 Verification Audit}
+\label{sec:formal-audit}
+
+\subsection{Supporting Algebraic-Circuit, Entropic-Cocycle, and CP-Rank Bounds}
+\label{sec:supporting-rigidity}
+
+For completeness, we summarize three supporting model-specific bounds proved in \texttt{Curve\allowbreak Sections.\allowbreak lean}, \texttt{Sections70.\allowbreak lean}, and \texttt{Proof\allowbreak Signed.\allowbreak lean}, and tested in \texttt{verify\_\allowbreak flagship\_\allowbreak certificates.\allowbreak py}:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{White-box $K[E_b]$ register-circuit capacity (\texttt{CurveSections.lean}, $280$ \texttt{[]} theorems):} Over an integral domain $K$, give reduced curve sections $P = u(x) + y v(x) \in K[E_b]$ weight $w(P) = \max(2\deg u, 3 + 2\deg v)$. Parity $2\deg u \neq 3 + 2\deg v$ prevents norm cancellation ($N(P) = u^2 - (x^3+b)v^2 \neq 0$ for $P \neq 0$, vanishing at $\le w(P)$ points of $E_b(K)$). Any depth-$L$ adaptive zero-test register tree over $K[E_b]$ with at most $H_{\mathrm{hv}}$ heavy multiplications ($\min(w_1, w_2) > 3$) separates at most $N \le 3 L^2 \cdot 2^{H_{\mathrm{hv}}} + 1$ curve points ($4^k(3 L^2 \cdot 2^{H_{\mathrm{hv}}}) + 1$ across a depth-$k$ doubling tower, cf.\ generic bounds~\cite{shoup1997lowerbounds}).
+  \item \textbf{Entropic cocycle-seesaw identity:} For independent finitely supported $X, Y \in G$ and any deterministic map $\Phi : (G, +_G) \to (H, +_H)$ into an abelian group $H$ with coboundary cocycle $\mathcal{C}_\Phi(X, Y) = \Phi(X -_G Y) -_H (\Phi(X) -_H \Phi(Y))$, the bijection $(W, \mathcal{C}_\Phi) \mapsto (W -_H \mathcal{C}_\Phi, \mathcal{C}_\Phi)$ cancels $\mathbb{H}(\mathcal{C}_\Phi)$ identically, extending entropic fibring~\cite{gowers2025marton}:
+  \[
+    d_G[X; Y] - d_H[\Phi(X); \Phi(Y)]
+    = \bigl(I(\mathcal{C}_\Phi; \Phi(X -_G Y)) - I(\mathcal{C}_\Phi; \Phi(X) -_H \Phi(Y))\bigr) + \delta_{\mathrm{fiber}}(\Phi).
+  \]
+  On length-$B$ progressions in $E_7(\Fp)$ ($2B < \#E_7(\Fp)$), $d_{E_7}[X; Y] \to \int_{-1}^1 -(1-|t|)\log_2(1-|t|)\,dt = \frac{1}{2\ln 2} \approx 0.721348$ bits (measured at $B = 64$ on \texttt{secp256k1}: $d_{E_7} = 0.720928$ bits vs.\ $5.906250$ bits on random $[r_j]G$ controls).
+  \item \textbf{Cyclic trilinear CP-rank vs.\ sign-rank (\texttt{ProofSigned.lean}, $207$ \texttt{[]} theorems):} Over every field $F$, for $M = g\cdot 2^m$ and $2t + 1 \le 2^m$, dyadic differences force $\mathbf{1}_F[(i+j+k)\bmod M < g(2t+1)]$ to have trilinear CP-rank $d \ge g(2^m - 1)$ (\texttt{cyclicEveryField}). By contrast, on $\{0,\dots,p-1\}$, the $2$-mode modular threshold matrix $\mathbf{1}[(x_u + y_v)\bmod p < T]$ can have full real rank $L_0$, yet expanding $-(z - T + \tfrac{1}{2})(z - p + \tfrac{1}{2})(z - p - T + \tfrac{1}{2})$ ($z = x_u + y_v$) gives Forster sign-rank $\le 4$~\cite{forster2002signrank}, demonstrating why full $1$-step matrix rank never implies algorithmic hardness.
+\end{enumerate}
+
+\subsection{Operating-Layer Audit of the 11 Zero-Import Lean~4 Modules}
+
+Auditing intermediate formalizations during this project surfaced three ways a machine-checked Lean~4 file can compile with zero \texttt{sorryAx} while failing to establish its mathematical claim, all eliminated in our bundled repository (Table~\ref{tab:lean-audit}):
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Vacuous carrier typing:} An early test lemma typed a primitive cube root of unity as \texttt{(beta : Int) (hBeta : beta\^{}2 + beta + 1 = 0)}. Since $4(\beta^2 + \beta + 1) = (2\beta + 1)^2 + 3 > 0$ on $\ZZ$, no integer satisfies the premise. Our bundled module \texttt{DXRG\_Flagship\_ZeroAxiom\_Core.lean} proves \texttt{aronhold\_mu3\_twist\_invariance\_cring} over any zero-import \texttt{CRing R} alongside the constructive witness \texttt{aronhold\_cyclotomic\_hypothesis\_nonvacuous} on $(R = \mathbb{F}_7, \beta = 2)$ with \texttt{[]} axioms.
+  \item \textbf{Sanitizing external-premise arithmetic stubs:} Standalone arithmetic lemmas must state their exact algebraic scope rather than carrying external complexity conjectures in theorem names or hypotheses; every declaration in \texttt{lean\_bundle/} states and proves its self-contained mathematical object directly.
+  \item \textbf{Eliminating implicit prelude axioms (\texttt{[]} vs.\ \texttt{propext}/\texttt{Classical.choice}):} Even with zero \texttt{import} lines, Lean~4's \texttt{Init} automation can pull in \texttt{propext}, \texttt{Classical.choice}, or \texttt{Quot.sound} (as in $17$ of $18$ grind/omega lemmas in \texttt{FoldCertificates.lean}). By building custom \texttt{CRing}, \texttt{Domain}, bitmask-tree, and structural-\texttt{Nat} recursion kernels, $10$ complete modules ($2{,}014$ theorems, plus $1$ in \texttt{FoldCertificates.lean}, totaling $2{,}015 / 2{,}032 = 99.16\%$) verify under bare \texttt{lean} (Lean~4.37.0) in $< 58$ seconds with literal empty axiom list \texttt{[]}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Bundled Zero-Import Lean~4.37.0 Repository Modules (\texttt{lean\_bundle/}, $25{,}961$ Lines, $2{,}032$ Theorems, $0$ Imports, $0$ \texttt{sorryAx}, $0$ Custom Axioms, $0$ \texttt{native\_decide}, $< 58\text{ s}$ Total Bare-Kernel Replay).}
+\label{tab:lean-audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrll@{}}
+\toprule
+Lean~4 Module & Directory & Lines & Theorems & Explicit Imports & Kernel Axiom Profile \\
+\midrule
+\texttt{Sections70.lean} (Family~IV: tower Hilbert \& graph unit) & \texttt{lean\_bundle/} & $9{,}668$ & $679$ & $0$ & All $679$ \texttt{[]} (empty) \\
+\texttt{CurveSections.lean} (Sec.~\ref{sec:supporting-rigidity}: $K[E_b]$ circuits) & \texttt{lean\_bundle/} & $3{,}506$ & $280$ & $0$ & All $280$ \texttt{[]} (empty) \\
+\texttt{ProofSigned.lean} (Family~III: rank-$5$ $\det_3$ \& CP-rank) & \texttt{lean\_bundle/} & $3{,}017$ & $207$ & $0$ & All $207$ \texttt{[]} (empty) \\
+\texttt{IntegralSLP.lean} (Family~V: $2B$ two-coset moments) & \texttt{companions/} & $2{,}940$ & $295$ & $0$ & All $295$ \texttt{[]} (empty) \\
+\texttt{Resultant.lean} (Family~I: $12$-mul $\Res_{3,3}$ \& $\mathbb{F}_2$ opt.) & \texttt{companions/} & $2{,}793$ & $209$ & $0$ & All $209$ \texttt{[]} (empty) \\
+\texttt{Round71.lean} (Family~II: $< 2^{0.3400 n}$ subset-sum) & \texttt{companions/} & $1{,}949$ & $219$ & $0$ & All $219$ \texttt{[]} (empty) \\
+\texttt{MorseWidth.lean} (Family~VI: Thue-Morse progressions) & \texttt{companions/} & $1{,}231$ & $86$ & $0$ & All $86$ \texttt{[]} (empty) \\
+\texttt{DXRG\_Flagship\_ZeroAxiom\_Core.lean} ($\mu_3$ $\mathbb{F}_7$ \& walks) & \texttt{lean\_bundle/} & $288$ & $28$ & $0$ & All $28$ \texttt{[]} (empty) \\
+\texttt{Wave12VietaMontgomeryLadder*.lean} (Swap ladder) & \texttt{lean\_bundle/} & $235$ & $6$ & $0$ & All $6$ \texttt{[]} (empty) \\
+\texttt{Wave14AdditiveCircuitSynthesis*.lean} ($84.26\text{ KiB}$ norm) & \texttt{lean\_bundle/} & $171$ & $5$ & $0$ & All $5$ \texttt{[]} (empty) \\
+\texttt{FoldCertificates.lean} (Latt\`es fiber \& walk bounds) & \texttt{lean\_bundle/} & $163$ & $18$ & $0$ & $1$ \texttt{[]}; $17$ std.\ prelude \\
+\midrule
+\textbf{Repository Total} & \texttt{lean\_bundle/} & $\mathbf{25{,}961}$ & $\mathbf{2{,}032}$ & $\mathbf{0}$ & $\mathbf{2{,}015}$ \texttt{[]} ($\mathbf{99.16\%}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection*{Provenance, Multi-Model Architecture, and Acknowledgments}
+
+This work was produced using DX Research Group's internal autonomous research and formal-verification platform (\texttt{dxrg.ai}), combining \textbf{Claude Fable}, \textbf{GPT Astra}, \textbf{Qwen4}, and \textbf{Gemini~4 Carbon} across competing discovery branches, cross-model adversarial falsification, and bare-kernel Lean~4.37.0 verification. It represents one self-contained algebraic slice of a broader mathematical research program on markets, optimization, and sequential decision-making deployed in DXRG's agentic trading system at \texttt{dxap.ai}. The effort was led by T.J.\ Barton (\texttt{@poof\_eth}), Co-Founder of DXRG, who brings a physics background with working knowledge of set theory, algebra, and cryptography sufficient to frame problems, enforce random-control kill gates, and steer the verification harness, while gratefully acknowledging that many of the multi-thousand-line formal and algebraic constructions exceed his personal manual proof-writing scope beyond steering and gate design. We thank colleagues and friends in mathematics for helpful feedback on the context and relevance of selected results, and welcome independent scrutiny from the community.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

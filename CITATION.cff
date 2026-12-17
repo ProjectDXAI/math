@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these proofs, circuits, or results, please cite this repository."
+title: "Unrestricted AI Discovery in Cryptographic Algebra: Hidden Collapses on secp256k1, All-Density Subset-Sum in < 2^(0.34 n), and 12-Gate Division-Free Resultants"
+authors:
+  - family-names: "Barton"
+    given-names: "T.J."
+    alias: "poof"
+  - name: "DX Research Group"
+date-released: "2026-12-17"
+url: "https://github.com/ProjectDXAI/math"
+repository-code: "https://github.com/ProjectDXAI/math"
+license: MIT

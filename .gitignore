@@ -1,0 +1,18 @@
+# Internal review logs and social staging (kept out of public repo)
+reviews/
+social_and_dxrg/
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.blg
+paper/*.synctex.gz
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
