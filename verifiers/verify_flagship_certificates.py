@@ -28,9 +28,10 @@ P_31 = 2_147_483_587
 GX = 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798
 GY = 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8
 
-ROOT_DIR = Path(__file__).resolve().parent
-CERT_DIR = ROOT_DIR / "certificates"
-OUT_JSON = ROOT_DIR / "flagship_verification_receipt.json"
+VERIFIER_DIR = Path(__file__).resolve().parent
+REPO_ROOT = VERIFIER_DIR.parent
+CERT_DIR = REPO_ROOT / "certificates"
+OUT_JSON = VERIFIER_DIR / "flagship_verification_receipt.json"
 
 
 def require(cond: bool, msg: str) -> None:

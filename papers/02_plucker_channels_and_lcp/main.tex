@@ -4,12 +4,15 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Compound Plucker Contraction for Division-Free Resultants, Bipartite Separation Rank of Dynamical Channels, and Rank-2 Cauchy-Loewner Complementarity},
+  pdfauthor={T.J. Barton}]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -25,7 +28,10 @@
 \newcommand{\seprk}{\operatorname{sep.rank}}
 \sloppy
 
-\title{\textbf{Compound Pl\"ucker Contraction for Division-Free Resultants, Bipartite Separation Rank of Dynamical Channels, and Rank-2 Cauchy--Loewner Complementarity}}
+\title{\textbf{Compound Pl\"ucker Contraction for}\\
+\textbf{Division-Free Resultants, Bipartite}\\
+\textbf{Separation Rank of Dynamical Channels, and}\\
+\textbf{Rank-2 Cauchy--Loewner Complementarity}}
 \author{T.J.\ Barton\\
 DX Research Group (DXRG Inc.)\\
 \texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
@@ -67,11 +73,12 @@ Prior to coefficient substitution, $\det M_{\mathrm{Bez}} - \mathcal{C}_{26} = (
 
 \subsection{Zero-Import Bare-Kernel Verification Discipline}
 
-Following the deterministic operating-layer methodology introduced for autonomous multi-model systems in~\cite{barton2026operatinglayercontrols,barton2026continuousrecord}, every formal theorem accompanying this paper is checked directly by the bare Lean~4.37.0 kernel~\cite{demoura2021lean4} with \textbf{zero \texttt{import} lines} (no Mathlib dependency, no Lake build graph, zero \texttt{sorry}, zero custom axioms, and literal empty axiom footprint \texttt{[]} on every exported theorem), paired with inhabited concrete ring witnesses and deterministic multi-ring Python falsifiers (\texttt{verify\_plucker\_channels\_and\_lcp.py}). Table~\ref{tab:lean_map} summarizes the formal verification suite.
+Following the deterministic operating-layer methodology introduced for autonomous multi-model systems in~\cite{barton2026operatinglayercontrols,barton2026continuousrecord}, every formal theorem accompanying this paper is checked directly by the bare Lean~4.37.0 kernel~\cite{demoura2021lean4} with \textbf{zero \texttt{import} lines} (no Mathlib dependency, no Lake build graph, zero \texttt{sorry}, zero custom axioms, and literal empty axiom footprint \texttt{[]} on every exported theorem), paired with inhabited concrete ring witnesses and deterministic multi-ring Python falsifiers (\texttt{verifiers/\allowbreak verify\_\allowbreak plucker\_\allowbreak channels\_\allowbreak and\_\allowbreak lcp.py}). Table~\ref{tab:lean_map} summarizes the formal verification suite.
 
 \begin{table}[ht]
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Lean~4 Module (\texttt{lean\_bundle/plucker\_channels/}) & Formalized Algebraic Scope & Lines & \texttt{[]} Theorems \\
@@ -82,7 +89,8 @@ Lean~4 Module (\texttt{lean\_bundle/plucker\_channels/}) & Formalized Algebraic 
 \midrule
 \textbf{Total Standalone Bare-Kernel Suite} & \textbf{Zero \texttt{import} lines; $100\%$ empty axiom list \texttt{[]}} & $\mathbf{5{,}981}$ & $\mathbf{600}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Standalone zero-import Lean~4.37.0 proof modules accompanying this paper.}
 \label{tab:lean_map}
 \end{table}
@@ -156,7 +164,7 @@ and let $I = e z - f y$, $K = -(e w - y^2)$, and $J = -(f w - y z)$ denote the t
 \label{eq:ideal_cert}
 \det M_{\mathrm{Bez}} - \mathcal{C}_{26} = (G + J)\,I_{012} + (I - L)\,I_{023}.
 \end{equation}
-\item \textbf{$26$-multiplication division-free straight-line program for $\Res_{4,4}$:} Specializing $(p,\dots,w)$ to any monic quartic pair $(P, Q)$ over any commutative ring $R$ annihilates $I_{012} = I_{023} = 0$, giving $\Res_{4,4}(P, Q) = \mathcal{C}_{26}$ in \textbf{$26$ non-scalar multiplications} and zero divisions via Algorithm~1 below (\texttt{PluckerQuarticAndDicksonChannels.lean}).
+\item \textbf{$26$-multiplication division-free straight-line program for $\Res_{4,4}$:} Specializing $(p,\dots,w)$ to any monic quartic pair $(P, Q)$ over any commutative ring $R$ annihilates $I_{012} = I_{023} = 0$, giving $\Res_{4,4}(P, Q) = \mathcal{C}_{26}$ in \textbf{$26$ non-scalar multiplications} and zero divisions via Algorithm~1 below (\texttt{Plucker\allowbreak Quartic\allowbreak And\allowbreak Dickson\allowbreak Channels.\allowbreak lean}).
 \item \textbf{$30$-multiplication division-free straight-line program for $\Res_{5,4}$:} For monic $P_5(X) = X^5 + \sum_{i=0}^4 a_i X^i$ and monic $Q_4(X) = X^4 + \sum_{i=0}^3 b_i X^i$ over $R$, set $t_0 = a_4 - b_3$ and $h_i = a_i - b_{i-1} - t_0 b_i$ ($0 \le i \le 3$, $b_{-1} := 0$) using $4$ products. Then $Q_4(X) + \sum_{i=0}^3 h_i X^i$ is monic of degree~$4$ and $\Res_{5,4}(P_5, Q_4) = \Res_{4,4}(Q_4,\, Q_4 + \sum_{i=0}^3 h_i X^i)$ is evaluated division-free in \textbf{$30$ non-scalar multiplications} ($549$ expanded integer monomials).
 \end{enumerate}
 \end{theorem}
@@ -187,7 +195,10 @@ Rewriting the odd-row Pl\"ucker identity via $E' = E - I_{012}$ and $G_{\mathrm{
 \]
 Adding $G B - S H + E L = 0$ and $(-J E + K S + G I) + J\,I_{012} + I\,I_{023} = 0$ to the Laplace sum produces
 \[
-\det M_{\mathrm{Bez}} = \bigl(B J + B G - E J - E G\bigr) - \bigl(H K + H S - S K - S^2\bigr) + \bigl(G I - G L - E I + E L\bigr) + (G + J)I_{012} + (I - L)I_{023},
+\begin{aligned}
+\det M_{\mathrm{Bez}} &= \bigl(B J + B G - E J - E G\bigr) - \bigl(H K + H S - S K - S^2\bigr) \\
+&\quad + \bigl(G I - G L - E I + E L\bigr) + (G + J)I_{012} + (I - L)I_{023},
+\end{aligned}
 \]
 which factors directly into $\mathcal{C}_{26} + (G + J)I_{012} + (I - L)I_{023}$, establishing~\eqref{eq:ideal_cert}.
 
@@ -197,6 +208,7 @@ For the $26$-gate count: Proposition~\ref{prop:wedge}(1) computes $(p,q,r,s,t,u)
 \begin{table}[ht]
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrl@{}}
 \toprule
 Monic Degree Pair & Sylvester & Direct B\'ezoutian & Single-Stage Pl\"ucker & \textbf{Compound Pl\"ucker} & Expanded $\mathbb{Z}$-Terms \\
@@ -208,7 +220,8 @@ $(4, 3)$ $\Res_{4,3}$ & $130$ & $28$ & $15$ & $\mathbf{15}$ & $83$ \\
 $(4, 4)$ $\Res_{4,4}$ & $343$ & $40$ & $31$ & $\mathbf{26}$ ($3$-prod.\ tail opt.) & $219$ \\
 $(5, 4)$ $\Res_{5,4}$ & $833$ & $\ge 44$ & $35$ & $\mathbf{30}$ & $549$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Division-free non-scalar multiplication counts over arbitrary commutative rings $R$.}
 \label{tab:res_comparison}
 \end{table}
@@ -241,10 +254,10 @@ In algebraic communication complexity~\cite{nisan1991lower,kushilevitz1997commun
 
 By Ritt's theorem~\cite{ritt1922prime}, a quadratic polynomial $u(z) = z^2 + c$ commutes with a nonlinear polynomial of coprime degree (specifically a normalized cubic $G_c$ satisfying $G_c \circ u = u \circ G_c$, or $G_c \circ T_3 = T_3 \circ G_c$) if and only if $c \in \{0, -2\}$, corresponding to the integrable power map $z^2$ and Chebyshev map $T_2(z) = z^2 - 2$. We prove that Ritt integrability alone produces \emph{zero} reduction in two-slot bipartite separation rank on $(1 + u v)^\delta$, whereas multiplicative root-of-unity alignment on $1 + u^2 v^2$ collapses rank from $\Theta(w)$ to $O(1)$.
 
-\begin{theorem}[Translation Lower Bound, Root-of-Unity Cycle Collapse, and Ritt Quadratic Saturation]
+\begin{theorem}[Translation Lower Bound, Cycle Collapse, and Ritt Saturation]
 \label{thm:channel_dichotomy}
 \begin{enumerate}[leftmargin=2em,itemsep=3pt]
-\item \textbf{Triangular lower bound for non-periodic progressions:} For any coupled kernel $K(u, v)$ and infinite-order affine translation $u_t(x) = x + t\alpha$ (or leaves of strictly increasing positive degrees without root cancellation), exposed triangular minors enforce $R_k(\mathcal{F}_{w,k}) \ge w + 1$ (\texttt{DynamicalChannels.lean}).
+\item \textbf{Triangular lower bound for non-periodic progressions:} For any coupled kernel $K(u, v)$ and infinite-order affine translation $u_t(x) = x + t\alpha$ (or leaves of strictly increasing positive degrees without root cancellation), exposed triangular minors enforce $R_k(\mathcal{F}_{w,k}) \ge w + 1$ (\texttt{Dynamical\allowbreak Channels.\allowbreak lean}).
 \item \textbf{Constant separated rank on distinct geometric cycles ($43{,}691\times$ collapse):} Let $K(u, v) = 1 + u^2 v^2$ and $w = 2^s + 1$ ($s \ge 3$). If $F$ contains an element $r$ of multiplicative order $2(w - 1) = 2^{s+1}$, then the $w$ geometric leaves $u_t(x) = r^t x$ ($0 \le t < w$) are pairwise distinct, yet
 \begin{equation}
 \label{eq:cycle_const}
@@ -260,14 +273,15 @@ R_2(\mathcal{F}_{w, 2}) = \bigl(\lfloor w/2 \rfloor \delta + 1\bigr)\bigl(\lceil
 \end{theorem}
 
 \begin{proof}
-In~(1), ordering rows by $x$-degree (or evaluation pivots) yields a non-vanishing triangular minor of size $w + 1$ (\texttt{DynamicalChannels.lean}). In~(2), put $m = w - 1 = 2^s$; since $\operatorname{ord}(r) = 2m$, $q := r^2$ has order $m$ with $q^{m/2} = -1$. In two slots, the odd-index factors $t = 2j + 1$ ($0 \le j < m/2$) have squares $u_{2j+1}^2 = q^{2j+1} x^2$ ranging over all $m/2$ roots of $Z^{m/2} = -x^m$, telescoping to $\prod_{j=0}^{m/2 - 1} (1 + q^{2j+1} x^2 y_1^2) = 1 + x^m y_1^m \in \mathrm{span}_x\{1, x^m\}$. The even-index factors $t = 2j$ ($0 \le j \le m/2$) comprise one full $m/2$-cycle of $q^2$ ($0 \le j < m/2$, telescoping to $1 - (-x^2 y_0^2)^{m/2} = 1 - x^m y_0^m$ for $s \ge 3$) multiplied by the endpoint $t = m$ factor $(1 + q^m x^2 y_0^2) = (1 + x^2 y_0^2)$. Because $t = 0$ and $t = m$ share $q^0 = q^m = 1$, $(1 - x^m y_0^m)(1 + x^2 y_0^2)$ spans $\{1, x^2, x^m, x^{m+2}\}$, and multiplying by $\{1, x^m\}$ from the odd slot spans $\{1, x^2, x^m, x^{m+2}, x^{2m}, x^{2m+2}\}$ of exact dimension~$6$. Across four slots, each residue mod~$4$ forms a quarter-cycle of size $m/4$ (plus the extra $t = m$ endpoint in slot~$0$), spanning $\{1, x^2\} \cdot \{1, x^{m/2}, x^m, x^{3m/2}, x^{2m}\}$ of exact dimension~$10$.
+In~(1), ordering rows by $x$-degree (or evaluation pivots) yields a non-vanishing triangular minor of size $w + 1$ (\texttt{Dynamical\allowbreak Channels.\allowbreak lean}). In~(2), put $m = w - 1 = 2^s$; since $\operatorname{ord}(r) = 2m$, $q := r^2$ has order $m$ with $q^{m/2} = -1$. In two slots, the odd-index factors $t = 2j + 1$ ($0 \le j < m/2$) have squares $u_{2j+1}^2 = q^{2j+1} x^2$ ranging over all $m/2$ roots of $Z^{m/2} = -x^m$, telescoping to $\prod_{j=0}^{m/2 - 1} (1 + q^{2j+1} x^2 y_1^2) = 1 + x^m y_1^m \in \mathrm{span}_x\{1, x^m\}$. The even-index factors $t = 2j$ ($0 \le j \le m/2$) comprise one full $m/2$-cycle of $q^2$ ($0 \le j < m/2$, telescoping to $1 - (-x^2 y_0^2)^{m/2} = 1 - x^m y_0^m$ for $s \ge 3$) multiplied by the endpoint $t = m$ factor $(1 + q^m x^2 y_0^2) = (1 + x^2 y_0^2)$. Because $t = 0$ and $t = m$ share $q^0 = q^m = 1$, $(1 - x^m y_0^m)(1 + x^2 y_0^2)$ spans $\{1, x^2, x^m, x^{m+2}\}$, and multiplying by $\{1, x^m\}$ from the odd slot spans $\{1, x^2, x^m, x^{m+2}, x^{2m}, x^{2m+2}\}$ of exact dimension~$6$. Across four slots, each residue mod~$4$ forms a quarter-cycle of size $m/4$ (plus the extra $t = m$ endpoint in slot~$0$), spanning $\{1, x^2\} \cdot \{1, x^{m/2}, x^m, x^{3m/2}, x^{2m}\}$ of exact dimension~$10$.
 
-In~(3), only $(w = 3, \delta = 3)$ drops below right capacity ($22 < 28$); at $w \ge 5$, working inductively over the rational function field $F(u_b)$ with full prefix minors and the coprime shift pair $K(Z, Y), K(-Z, Y)$ proves linear independence of all $(\lfloor w/2\rfloor \delta + 1)(\lceil w/2\rceil \delta + 1)$ right slot monomials for every $c$ (\texttt{DynamicalChannels.lean}).
+In~(3), only $(w = 3, \delta = 3)$ drops below right capacity ($22 < 28$); at $w \ge 5$, working inductively over the rational function field $F(u_b)$ with full prefix minors and the coprime shift pair $K(Z, Y), K(-Z, Y)$ proves linear independence of all $(\lfloor w/2\rfloor \delta + 1)(\lceil w/2\rceil \delta + 1)$ right slot monomials for every $c$ (\texttt{Dynamical\allowbreak Channels.\allowbreak lean}).
 \end{proof}
 
 \begin{table}[ht]
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrl@{}}
 \toprule
 Dynamical Leaf Family ($w = 31,\; \delta = 3$ on $(1 + u v)^3$) & $2$-Slot Rank $R_2$ & $4$-Slot Rank $R_4$ & Structural Regime \\
@@ -279,7 +293,8 @@ Consecutive Dickson leaves $D_1(x), \dots, D_{31}(x)$ & $1{,}423$ & $1{,}478$ & 
 Random monic leaves of degrees $1, \dots, 31$ & $1{,}489$ & $1{,}489$ & Full left degree $\delta T(w) + 1$ \\
 Iterated quadratics $u_{t+1} = u_t^2 + c$ (all $c$, incl.\ $0, -2$) & $2{,}254$ & $\ge 214{,}815$ & Full $2$-slot right capacity $46 \cdot 49$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Exact bipartite separation ranks across dynamical leaf families at width $w = 31$, power $\delta = 3$ over BabyBear and Goldilocks.}
 \label{tab:channel_grid}
 \end{table}
@@ -312,7 +327,10 @@ At $w = 17$ ($m = 4, s = 1$, $n = 16$ contributing $\max(0, 3 - \delta)$), the e
 \item \textbf{Complete two-slot resolution at $(w = 31, \delta = 3)$ and Laurent obstruction at infinity:} At $(w = 31, \delta = 3)$ ($N + 1 = 1{,}489$), $R_2 = 1{,}423$; the $66$ lost dimensions decompose into $54$ complete-cycle trace collisions across $n \in \{8, 16, 31, 32, 62, 64\}$ plus $12 = 4 + 4 + 4$ vanishing high-degree remainder coefficients modulo the real cyclotomic polynomials $\Psi_n$ at incomplete orders $n \in \{29, 58, 60\}$. Moreover, at $\delta = 2$, every odd width $w \ge 35$ obeys an $18$-term Laurent relation at infinity ($q = z^{-1}$) on $G(q; y_0, y_1) = \prod_{i=1}^w (1 + y_{(i-1)\bmod 2} q^i + q^{2i})^2$:
 \begin{equation}
 \label{eq:laurent18}
-\sum_{j=0}^{17} c_j [q^{2j+1}] G = 0, \quad c = (-828,-632,516,384,-328,-252,218,128,-120,-51,52,32,-32,-14,18,0,-4,1).
+\begin{aligned}
+&\sum_{j=0}^{17} c_j [q^{2j+1}] G = 0, \\
+&c = (-828,-632,516,384,-328,-252,218,128,-120,-51,52,32,-32,-14,18,0,-4,1).
+\end{aligned}
 \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -357,7 +375,10 @@ M_{ij} = \frac{g_{i,0} h_{j,0} + g_{i,1} h_{j,1}}{\alpha_i - \beta_j} \qquad (g_
 \item \textbf{Rank-$1$ regularization closure:} For $C_{ij} = (\alpha_i - \beta_j)^{-1}$ (or $C_{ij} = (w_i - z_j)/(\alpha_i - \beta_j)$), the regularized matrix $M = C + \mathbf{1}\mathbf{1}^\top$ satisfies~\eqref{eq:rank2_cl} with $g_i = (1 + \alpha_i, 1)$ and $h_j = (1, -\beta_j)$ (\texttt{cauchy\_loewner\_shifted\_rank2\_regularization}).
 \item \textbf{Exact $O(n)$ generator update across all four PPT blocks:} Assume $k_{pp} := M_{pp} \neq 0$, and let $M' = \mathrm{PPT}_p(M)$ be the Principal Pivot Transform at index $p$:
 \[
-M'_{pp} = k_{pp}^{-1},\quad M'_{pj} = -k_{pp}^{-1} M_{pj}\ (j \neq p),\quad M'_{ip} = M_{ip} k_{pp}^{-1}\ (i \neq p),\quad M'_{ij} = M_{ij} - M_{ip} k_{pp}^{-1} M_{pj}\ (i,j \neq p).
+\begin{aligned}
+M'_{pp} &= k_{pp}^{-1}, & M'_{pj} &= -k_{pp}^{-1} M_{pj}\ (j \neq p), \\
+M'_{ip} &= M_{ip} k_{pp}^{-1}\ (i \neq p), & M'_{ij} &= M_{ij} - M_{ip} k_{pp}^{-1} M_{pj}\ (i,j \neq p).
+\end{aligned}
 \]
 Evaluate only the pivot column $k_{ip} = M_{ip}$ ($i \neq p$) and pivot row $k_{pj} = M_{pj}$ ($j \neq p$), swap the $p$-th poles $(\alpha'_p, \beta'_p) := (\beta_p, \alpha_p)$ while keeping $(\alpha'_i, \beta'_j) := (\alpha_i, \beta_j)$ for $i, j \neq p$ (note $\alpha'_i \neq \beta'_j$ holds automatically whenever $\alpha_i$ and $\beta_j$ are pairwise distinct!), and update the generators in $O(n)$ operations:
 \begin{equation}
@@ -388,7 +409,7 @@ Each pivot performs $O(n)$ scalar operations on $6n$ field elements ($2n$ poles 
 
 All Lean~4.37.0 proof files and deterministic Python verifiers are archived at \url{https://github.com/ProjectDXAI/math}:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Multi-ring resultant and Carlitz $\mathbb{F}_2$ coprimality checks:} \texttt{verify\_plucker\_channels\_and\_lcp.py} verifies the $26$-multiplication $\Res_{4,4}$ circuit symbolically over $\mathbb{Z}[a_0,\dots,a_3,b_0,\dots,b_3]$ ($219$ terms), verifies the $10$-variable degree-$4$ compound Pl\"ucker ideal identity~\eqref{eq:ideal_cert}, checks all $256$ monic $(4,4)$ pairs and all $512$ monic $(5,4)$ pairs over $\mathbb{F}_2$ against exact $\mathbb{F}_2[X]$ polynomial greatest common divisors ($128/256$ and $256/512$ sharing a factor in $\overline{\mathbb{F}}_2$, matching the exact $1/q = 1/2$ non-coprime density), and tests $\Res_{5,4}$ ($30$ muls) over $\mathbb{Z}$, $\mathbb{Z}/2^{64}\mathbb{Z}$, and Goldilocks-$64$.
+\item \textbf{Multi-ring resultant and Carlitz $\mathbb{F}_2$ coprimality checks:} \texttt{verifiers/\allowbreak verify\_\allowbreak plucker\_\allowbreak channels\_\allowbreak and\_\allowbreak lcp.py} verifies the $26$-multiplication $\Res_{4,4}$ circuit symbolically over $\mathbb{Z}[a_0,\dots,a_3,b_0,\dots,b_3]$ ($219$ terms), verifies the $10$-variable degree-$4$ compound Pl\"ucker ideal identity~\eqref{eq:ideal_cert}, checks all $256$ monic $(4,4)$ pairs and all $512$ monic $(5,4)$ pairs over $\mathbb{F}_2$ against exact $\mathbb{F}_2[X]$ polynomial greatest common divisors ($128/256$ and $256/512$ sharing a factor in $\overline{\mathbb{F}}_2$, matching the exact $1/q = 1/2$ non-coprime density), and tests $\Res_{5,4}$ ($30$ muls) over $\mathbb{Z}$, $\mathbb{Z}/2^{64}\mathbb{Z}$, and Goldilocks-$64$.
 \item \textbf{Dynamical channel and Rank-$2$ PPT checks:} The same script certifies cycle ranks $(6, 10)$ at $w \in \{65, 257\}$, verifies full two-slot rank saturation across all six quadratic parameters $c \in \{0, -2, 1, -1, 3, 5\}$, checks the Euler-totient four-slot Dickson deficit formula~\eqref{eq:dickson4} against exact modular matrix ranks across odd widths $w \in \{3,\dots,17\}$, and verifies $10$ chained $O(n)$ Rank-$2$ Cauchy--Loewner Principal Pivot Transforms entry-by-entry against dense $O(n^3)$ pivots.
 \end{enumerate}
 

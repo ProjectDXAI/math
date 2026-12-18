@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standalone Exact Algebraic & Finite-Scale Surrogate Upper-Bound Verifier for Nodal/Cuspidal L_q[1/2] Schedules.
 
-Part of ProjectDXAI/math (`notes/nodal_cuspidal_lhalf_audit.md`).
+Part of ProjectDXAI/math (`papers/04_nodal_cuspidal_lhalf_audit/`).
 Verifies:
 1. Simultaneous residue norm-shell identity on all 25 cosets of (Z/5Z)^2, exact rational coset-theta ranks
    for B in {5, 17}, and full Q-rank 12 of the 12x12 node-by-state discrete-log phase matrix at ell = 43.
@@ -22,6 +22,11 @@ from fractions import Fraction
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 getcontext().prec = 80
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(f"Certificate verification failed: {msg}")
 
 
 def poly_trim(a: Sequence[int], p: int) -> List[int]:
@@ -81,7 +86,7 @@ def poly_pow(a: Sequence[int], e: int, p: int) -> List[int]:
 
 def poly_divmod(num: Sequence[int], den: Sequence[int], p: int) -> Tuple[List[int], List[int]]:
     rem, d = poly_trim(num, p), poly_trim(den, p)
-    assert not poly_is_zero(d, p)
+    require(not poly_is_zero(d, p), "Division by zero polynomial in F_p[S]")
     deg_d = len(d) - 1
     if len(rem) - 1 < deg_d or poly_is_zero(rem, p):
         return [0], rem
@@ -116,7 +121,7 @@ class RatFpS:
     def __init__(self, num: Sequence[int], den: Sequence[int], p: int):
         self.p = p
         tn, td = poly_trim(num, p), poly_trim(den, p)
-        assert not poly_is_zero(td, p)
+        require(not poly_is_zero(td, p), "Zero denominator in RatFpS")
         if poly_is_zero(tn, p):
             self.num, self.den = [0], [1]
         else:
@@ -444,14 +449,17 @@ def verify_shells_and_node_kernel() -> Dict[str, Any]:
     for z1 in range(5):
         for z2 in range(5):
             r = conv(V5[z1], V5[z2], 66)
-            assert Fraction(1) * r[0] + Fraction(-15) * r[2] + Fraction(1, 3) * r[66] == Fraction(1)
+            require(
+                Fraction(1) * r[0] + Fraction(-15) * r[2] + Fraction(1, 3) * r[66] == Fraction(1),
+                "25-coset simultaneous residue identity failed at (B=5, h=2)",
+            )
 
     V17 = one_coord(4, 17, 60)
     u17 = list({tuple(V17[z]) for z in range(17)})
     u17_h2 = list({tuple(conv(a, b, 60)) for a in u17 for b in u17})
     rk_17_1 = q_matrix_rank([[Fraction(x) for x in r] for r in u17])
     rk_17_2 = q_matrix_rank([[Fraction(x) for x in r] for r in u17_h2])
-    assert rk_17_1 == 5 and rk_17_2 == 15
+    require(rk_17_1 == 5 and rk_17_2 == 15, f"Unexpected B=17 coset-theta ranks: {(rk_17_1, rk_17_2)}")
 
     ell, rho = 43, 3
     dlog = {pow(rho, e, ell): e for e in range(ell - 1)}
@@ -461,7 +469,7 @@ def verify_shells_and_node_kernel() -> Dict[str, Any]:
         for lam in nodes
     ]
     rk_node = q_matrix_rank(K_mat)
-    assert rk_node == 12
+    require(rk_node == 12, f"Expected rank 12 node-by-state kernel at ell=43, got {rk_node}")
     return {"B5_h2_25_cosets_verified": True, "B17_theta_ranks_h1_h2": [rk_17_1, rk_17_2], "node_kernel_rank_ell43": rk_node}
 
 
@@ -469,13 +477,13 @@ def verify_cuspidal_and_2d_torus() -> Dict[str, Any]:
     c: Dict[int, Fraction] = {1: Fraction(1, 28)}
     for m in range(2, 9):
         c[m] = sum((c[k] * c[m - k] for k in range(1, m)), Fraction(0)) / Fraction((m - 1) * (6 * m + 1))
-        assert c[m] > 0
+        require(c[m] > 0, f"Expected c_{m} > 0")
 
     prime_results = {}
     for p, g_pt in [(43, (2, 12)), (67, (2, 22))]:
         beta = next(b for b in range(2, p) if pow(b, 3, p) == 1)
         P1, P2 = g_pt, ec_mul(3, g_pt, p)
-        assert P2 is not None
+        require(P2 is not None, "Unexpected point at infinity for P2")
         qrs = [x * x % p for x in range(1, (p + 1) // 2)]
         xi1 = qrs[1]
         xi2 = next(q for q in qrs[2:] if q not in {xi1, (beta * xi1) % p, (beta * beta * xi1) % p})
@@ -483,7 +491,7 @@ def verify_cuspidal_and_2d_torus() -> Dict[str, Any]:
         E1_p = poly_add(poly_pow(x1_p, 3, p), [0, 7 % p], p)
         E2_p = poly_add(poly_pow(x2_p, 3, p), [0, 7 % p], p)
         bx1_p = poly_scale(x1_p, beta, p)
-        assert poly_add(poly_pow(bx1_p, 3, p), [0, 7 % p], p) == E1_p
+        require(poly_add(poly_pow(bx1_p, 3, p), [0, 7 % p], p) == E1_p, "CM twist failed to preserve E_S^cusp")
 
         z_r, o_r = RatFpS.const(0, p), RatFpS.const(1, p)
         Y1, Y2 = QuadAlgElem(z_r, o_r, z_r, z_r, E1_p, E2_p, p), QuadAlgElem(z_r, z_r, o_r, z_r, E1_p, E2_p, p)
@@ -495,16 +503,20 @@ def verify_cuspidal_and_2d_torus() -> Dict[str, Any]:
             g_r = wv.c00 + wv.c10 * RatFpS.const(P1[1], p) + wv.c01 * RatFpS.const(P2[1], p) + wv.c11 * RatFpS.const((P1[1] * P2[1]) % p, p)
             D_c = poly_mul(poly_mul(poly_pow(E1_p, (v[0] * v[0]) // 2 + 1, p), poly_pow(E2_p, (v[1] * v[1]) // 2 + 1, p), p), poly_pow(dx_p, max(0, v[0] * v[1]), p), p)
             clr = g_r * RatFpS.from_poly(D_c, p)
-            assert clr.is_polynomial()
+            require(clr.is_polynomial(), f"Stickelberger clearing failed at v={v}, p={p}")
             rec = (poly_eval(clr.num, 1, p) * pow(poly_eval(D_c, 1, p), -1, p)) % p
-            assert rec == stange_net_short_fp([P1, P2], v, p)
+            require(rec == stange_net_short_fp([P1, P2], v, p), f"S=1 evaluation mismatch at v={v}, p={p}")
 
         wv_cm = stange_net_exact_quad_algebra([x1_p, bx1_p], [E1_p, E1_p], [Y1, Y1], [Y1_i, Y1_i], (2, 1), p)
         g_cm = wv_cm.c00 + wv_cm.c10 * RatFpS.const(P1[1], p)
         D_cm = poly_mul(poly_pow(E1_p, 3, p), poly_pow(poly_sub(bx1_p, x1_p, p), 2, p), p)
         clr_cm = g_cm * RatFpS.from_poly(D_cm, p)
-        assert clr_cm.is_polynomial() and poly_deg(clr_cm.num, p) == 12
-        assert (poly_eval(clr_cm.num, 1, p) * pow(poly_eval(D_cm, 1, p), -1, p)) % p == stange_net_short_fp([P1, ((beta * P1[0]) % p, P1[1])], (2, 1), p)
+        require(clr_cm.is_polynomial() and poly_deg(clr_cm.num, p) == 12, f"CM cleared degree mismatch at p={p}")
+        require(
+            (poly_eval(clr_cm.num, 1, p) * pow(poly_eval(D_cm, 1, p), -1, p)) % p
+            == stange_net_short_fp([P1, ((beta * P1[0]) % p, P1[1])], (2, 1), p),
+            f"CM S=1 Stickelberger evaluation mismatch at p={p}",
+        )
 
         # Moving-point pole-cleared degree-7 check at order S^1 across v1 = 1..9:
         eta1 = next(r for r in range(1, p) if (r * r - pow(xi1, 3, p)) % p == 0)
@@ -534,15 +546,18 @@ def verify_cuspidal_and_2d_torus() -> Dict[str, Any]:
             d7 = [(d7[i + 1] - d7[i]) % p for i in range(len(d7) - 1)]
         d8 = [(d7[1] - d7[0]) % p]
         pred = (168 * pow(t1, 7, p)) % p
-        assert d7[0] == d7[1] and d7[0] in {pred, (-pred) % p} and d8 == [0]
+        require(d7[0] == d7[1] and d7[0] in {pred, (-pred) % p} and d8 == [0], f"Degree-7 S^1 difference check failed at p={p}")
         prime_results[f"p={p}"] = {"exact_S1_vectors": "9/9", "cm_cleared_deg": 12, "S1_diff7": d7, "S1_diff8": d8}
 
     # 2D (G_m)^2 O_2(Z) order-3 exclusion:
     uv = [(1, 0), (-1, 0), (0, 1), (0, -1)]
     o2 = [(c1, c2) for c1 in uv for c2 in uv if c1[0] * c2[0] + c1[1] * c2[1] == 0]
-    assert len(o2) == 8
+    require(len(o2) == 8, f"Expected |O_2(Z)| = 8, got {len(o2)}")
     for (a, c0), (b, d) in o2:
-        assert not (a * a + b * c0 + a + 1 == 0 and a * b + b * d + b == 0 and c0 * a + d * c0 + c0 == 0 and c0 * b + d * d + d + 1 == 0)
+        require(
+            not (a * a + b * c0 + a + 1 == 0 and a * b + b * d + b == 0 and c0 * a + d * c0 + c0 == 0 and c0 * b + d * d + d + 1 == 0),
+            "Unexpected order-3 matrix in O_2(Z)",
+        )
 
     return {"weierstrass_positivity_m1_to_8": True, "cuspidal_FpS": prime_results, "o2_z_order3_excluded": True}
 
@@ -586,10 +601,13 @@ def verify_n256_surrogate_minima() -> Dict[str, Any]:
         for ai in range(1, amax + 1):
             for di in range(1, dmax + 1):
                 v = eval_ub(mid, ai, di)
-                assert v >= al * Decimal(ai + 1) + be * Decimal(di)
+                require(v >= al * Decimal(ai + 1) + be * Decimal(di), f"Coercivity lower bound violated for {mid} at {(ai, di)}")
                 if best_v is None or v < best_v:
                     best_v, best_pair = v, (ai, di)
-        assert best_v is not None and al * Decimal(amax + 2) > best_v and be * Decimal(dmax + 1) > best_v
+        require(
+            best_v is not None and al * Decimal(amax + 2) > best_v and be * Decimal(dmax + 1) > best_v,
+            f"Outside-box coercivity certificate failed for {mid}",
+        )
         out[mid] = {"optimal_a_d": list(best_pair), "min_log2_ops": float(round(best_v, 2)), "coercivity_certified": True}
     return out
 

@@ -4,12 +4,15 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Non-Homomorphic Entropic Fibring, Harmonic Coalescence Duality, Zero-Collision Frontier Rings, and Higher-Moment Matrix Tomography},
+  pdfauthor={T.J. Barton}]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -66,6 +69,7 @@ Following the invariant-gated verification architecture of~\cite{barton2026opera
 \begin{table}[ht]
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Lean~4 Module (\texttt{lean\_bundle/coalescence\_tomography/}) & Formalized Algorithmic \& Combinatorial Scope & Lines & \texttt{[]} Theorems \\
@@ -77,7 +81,8 @@ Lean~4 Module (\texttt{lean\_bundle/coalescence\_tomography/}) & Formalized Algo
 \midrule
 \textbf{Total Standalone Bare-Kernel Suite} & \textbf{Zero \texttt{import} lines; $100\%$ empty axiom list \texttt{[]}} & $\mathbf{11{,}133}$ & $\mathbf{1{,}130}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Standalone zero-import Lean~4.37.0 modules accompanying this paper.}
 \label{tab:lean_coalescence}
 \end{table}
@@ -98,7 +103,7 @@ where $\HH(U) = -\sum_{u} \Pr[U = u]\log_2 \Pr[U = u]$ denotes binary Shannon en
 \label{thm:pfr_seesaw}
 Let $(G, \cdot_G)$ be any discrete group, let $(H, +_H)$ be any discrete abelian group, let $X, Y$ be independent finitely supported $G$-valued random variables, and let $\Phi : G \to H$ be any deterministic function. Define the quotient variable, target observables, and coboundary carry cocycle
 \[
-Z := X \cdot_G Y^{-1} \in G,\qquad W := \Phi(Z) \in H,\qquad \Delta_H := \Phi(X) -_H \Phi(Y) \in H,\qquad \mathcal{C}_\Phi := W -_H \Delta_H \in H,
+Z := X \cdot_G Y^{-1} \in G,\quad W := \Phi(Z) \in H,\quad \Delta_H := \Phi(X) -_H \Phi(Y) \in H,\quad \mathcal{C}_\Phi := W -_H \Delta_H \in H,
 \]
 together with the conditional fiber-entropy discrepancy
 \[
@@ -168,13 +173,13 @@ Suppose we scan a $1\mathrm{D}$ progression $[0, L)$ for marked states of densit
 \begin{theorem}[Difference-Cover Ceiling and Harmonic Jump Coalescence]
 \label{thm:coalescence}
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Difference-cover inequality (\texttt{HarmonicCoalescence.lean}, \texttt{CoverBalance72.sharpCover}):} Any $1\mathrm{D}$ point-walk schedule comparing $q$ giant query steps against $b$ baby landmarks to cover $w \le q b$ distinct differences within an evaluation budget $q + b$ satisfies
+\item \textbf{Difference-cover inequality (\textnormal{\texttt{HarmonicCoalescence.lean}}, \textnormal{\texttt{CoverBalance72.sharpCover}}):} Any $1\mathrm{D}$ point-walk schedule comparing $q$ giant query steps against $b$ baby landmarks to cover $w \le q b$ distinct differences within an evaluation budget $q + b$ satisfies
 \begin{equation}
 \label{eq:diff_cover}
 4 w \le (q + b)^2, \qquad \text{with equality iff } w = q b \text{ and } q = b.
 \end{equation}
 Consequently, $1\mathrm{D}$ point-by-point difference-cover walks over an $M \times M$ grid at mark density $M^{-\rho}$ require $\tilde{\Omega}(M^{2 - \rho/2} + K_{\mathrm{out}})$ point evaluations.
-\item \textbf{Matching $\Theta(j \log j)$ harmonic coalescence bounds (\texttt{HarmonicCoalescence.lean}):} Under uniform arrow offsets $\psi(x) \in \{0, \dots, j - 1\}$, the $2j - 1$ entry branches starting in $\{0, 1, \dots, 2j - 2\}$ merge into a single trajectory in $\Theta(j \log j)$ expected distinct site visits, matching Kingman's harmonic $\sum_{r=2}^{2j-1} \binom{r}{2}^{-1}$-scaled discrete waiting time~\cite{kingman1982coalescent} up to constant factors.
+\item \textbf{Matching $\Theta(j \log j)$ harmonic coalescence bounds (\textnormal{\texttt{HarmonicCoalescence.lean}}):} Under uniform arrow offsets $\psi(x) \in \{0, \dots, j - 1\}$, the $2j - 1$ entry branches starting in $\{0, 1, \dots, 2j - 2\}$ merge into a single trajectory in $\Theta(j \log j)$ expected distinct site visits, matching Kingman's harmonic $\sum_{r=2}^{2j-1} \binom{r}{2}^{-1}$-scaled discrete waiting time~\cite{kingman1982coalescent} up to constant factors.
 \end{enumerate}
 \end{theorem}
 
@@ -189,7 +194,7 @@ Now suppose a search space of size $2^n$ is covered by $N_L = S_L W_L$ left elem
 \begin{theorem}[Shannon--Kingman Pigeonhole Duality and $3$-Zone Interval Optimality]
 \label{thm:shannon_kingman}
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Space-time conservation at $c_{\mathrm{exp}} = 1/2$ (\texttt{ShannonKingmanDuality.lean}):} Whenever $\sum_{x \in \mathcal{C}_{\mathrm{dom}}} D_{\mathrm{rep}}(x) \le S_L^2$ and $|\mathcal{C}_{\mathrm{dom}}| W_L^2 = 2^n$, any $1\mathrm{D}$ coalescent filter with work exponent $1 - c_{\mathrm{exp}} = 1/2$ satisfies
+\item \textbf{Space-time conservation at $c_{\mathrm{exp}} = 1/2$ (\textnormal{\texttt{ShannonKingmanDuality.lean}}):} Whenever $\sum_{x \in \mathcal{C}_{\mathrm{dom}}} D_{\mathrm{rep}}(x) \le S_L^2$ and $|\mathcal{C}_{\mathrm{dom}}| W_L^2 = 2^n$, any $1\mathrm{D}$ coalescent filter with work exponent $1 - c_{\mathrm{exp}} = 1/2$ satisfies
 \begin{equation}
 \label{eq:sk_duality}
 N_L \sqrt{\mu} = \frac{S_L W_L}{\sqrt{\bar{D}_{\mathrm{rep}}}} \ge \sqrt{|\mathcal{C}_{\mathrm{dom}}|} \, W_L = 2^{n/2}.
@@ -227,7 +232,7 @@ To certify exact mark detection across all entry phases $E_0 = \{0, 1, \dots, 2j
 \label{thm:mod2j}
 Let $f : \mathbb{N} \to \mathbb{N}$ satisfy $x + j \le f(x) \le x + 2j - 1$ for all $x \in \mathbb{N}$.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Moving-window span invariant and zero collisions (\texttt{ToeplitzFrontierRing.lean}):} At the start of every iteration of Step~2 in Algorithm~1, let $x_{\min} = \min H$. Every active element $u \in H$ satisfies
+\item \textbf{Moving-window span invariant and zero collisions (\textnormal{\texttt{ToeplitzFrontierRing.lean}}):} At the start of every iteration of Step~2 in Algorithm~1, let $x_{\min} = \min H$. Every active element $u \in H$ satisfies
 \begin{equation}
 \label{eq:span_inv}
 x_{\min} \le u \le x_{\min} + 2j - 2 < x_{\min} + 2j.
@@ -306,6 +311,7 @@ On the other hand, $P_k(e^t) = \sum_{d \ge 0} \bigl(\sum_{c=0}^{2^k - 1} (-1)^{\
 \begin{table}[ht]
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
 Order $k$ & Matrix Size $2^k \times 2^k$ & Support Overlap $|A \cap B|$ & Indistinguishable Degrees $d$ & Separating Degree-$k$ Gap $2^{k(k-1)/2}k!$ \\
@@ -315,15 +321,16 @@ $4$ & $16 \times 16$ & $0$ ($128$ vs.\ $128$ ones) & $d \in \{0, 1, 2, 3\}$ & $1
 $5$ & $32 \times 32$ & $0$ ($512$ vs.\ $512$ ones) & $d \in \{0, 1, 2, 3, 4\}$ & $122{,}880$ ($d = 5$) \\
 $6$ & $64 \times 64$ & $0$ ($2{,}048$ vs.\ $2{,}048$ ones) & $d \in \{0, 1, 2, 3, 4, 5\}$ & $23{,}592{,}960$ ($d = 6$) \\
 \bottomrule
-\end{tabular}
-\caption{Disjoint complementary Prouhet--Thue--Morse tomography matrices verified by \texttt{verify\_coalescence\_fibring\_and\_tomography.py}.}
+\end{tabular}%
+}
+\caption{Disjoint complementary Prouhet--Thue--Morse tomography matrices verified by \texttt{verifiers/\allowbreak verify\_\allowbreak coalescence\_\allowbreak fibring\_\allowbreak and\_\allowbreak tomography.py}.}
 \label{tab:tomography}
 \end{table}
 
 \section{Computational Verification and Reproducibility}
 \label{sec:repro}
 
-All Lean~4.37.0 proof files and Python verification suites are openly available at \url{https://github.com/ProjectDXAI/math}. Running \texttt{python3 -O verify\_coalescence\_fibring\_and\_tomography.py} executes three independent deterministic audits:
+All Lean~4.37.0 proof files and Python verification suites are openly available at \url{https://github.com/ProjectDXAI/math}. Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak coalescence\_\allowbreak fibring\_\allowbreak and\_\allowbreak tomography.py} executes three independent deterministic audits:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \textbf{Non-abelian entropic Ruzsa fibring on $G = S_4$:} Evaluates independent non-uniform distributions $X, Y$ on the non-abelian symmetric group $S_4$ ($|S_4| = 24$) projected via a nonlinear inversion-count and quadratic-displacement observable $\Phi : S_4 \to \mathbb{Z}/7\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z}$, verifying $\HH(\mathcal{C}_\Phi) = 4.987674$ bits while the seesaw residual $|d_{S_4}[X;Y] - d_H[\Phi(X);\Phi(Y)] - ((I(\mathcal{C}_\Phi; W) - I(\mathcal{C}_\Phi; \Delta_H)) + \delta_{\mathrm{fiber}}(\Phi))|$ equals $2.22 \times 10^{-16}$ (IEEE-754 machine epsilon), alongside exhaustive verification of the rank-$3$ trigonometric sign factorization on $(\mathbb{Z}/37\mathbb{Z})^2$.
 \item \textbf{Zero-collision modulo-$2j$ circular frontier ring:} Simulates Algorithm~1 across strides $j \in \{7, 19, 64, 127\}$ on intervals $L = j^2 + 5j$, confirming $0$ modulo-$2j$ slot collisions, $4/4$ single-branch early certifications, and bit-for-bit set equality against unbounded dense $O(L)$ visited arrays.

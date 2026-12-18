@@ -4,14 +4,6 @@ social_and_dxrg/
 arxiv_bundles/
 
 # LaTeX build intermediates
-paper/*.aux
-paper/*.fdb_latexmk
-paper/*.fls
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/*.blg
-paper/*.synctex.gz
 papers/*/*.aux
 papers/*/*.fdb_latexmk
 papers/*/*.fls
