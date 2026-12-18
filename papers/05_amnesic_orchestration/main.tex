@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{titling}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{slateDark}{HTML}{1E293B}
+\definecolor{slateBg}{HTML}{F8FAFC}
+\definecolor{slateBorder}{HTML}{CBD5E1}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  textfont=normalfont,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+
+\setlength{\droptitle}{-3.1em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\DeclareRobustCommand{\AxiomGate}{%
+  \tikz[baseline=(gate.base)]{
+    \node[
+      rounded corners=2pt,
+      fill=oiPurple!12,
+      draw=oiPurple!80!black,
+      line width=0.55pt,
+      inner xsep=3.5pt,
+      inner ysep=1.2pt,
+      text=oiPurple!85!black
+    ] (gate) {\sffamily\bfseries\scriptsize\texttt{[]}};
+  }%
+}
+
+\title{%
+  {\sffamily\bfseries\fontsize{20}{23}\selectfont Amnesic Orchestration:}\\[3pt]
+  {\sffamily\bfseries\fontsize{12.4}{15.2}\selectfont Multi-Model Agentic Mathematical Discovery on Small Token Budgets}%
+}
+
+\author{\textbf{T.J.\ Barton} and \textbf{DX Research Group}\\
+{\small \texttt{dxrg.ai} $\cdot$ \texttt{dxap.ai} $\cdot$ \texttt{github.com/ProjectDXAI}}}
+\date{\vspace{-0.4em}{\small December 2026}}
+
+\begin{document}
+\maketitle
+
+\vspace{-1.6em}
+\begin{center}
+\begin{minipage}{0.92\linewidth}
+\footnotesize\itshape\color{slateDark}
+``Forgetfulness is no mere \textup{vis inertiae} as the superficial imagine; it is rather an active and in the strictest sense positive faculty\dots\ to close the doors and windows of consciousness for a while\dots\ a little quietness, a little \textup{tabula rasa} of the consciousness, to make room for new things.''\\[-1pt]
+\hspace*{\fill}{\scriptsize\upshape Friedrich Nietzsche, \emph{On the Genealogy of Morals}, II.1 (1887)~\cite{nietzsche1887genealogy}}
+\end{minipage}
+\end{center}
+
+\vspace{-0.4em}
+\begin{abstract}
+\noindent
+Current autonomous research systems follow two designs: single-model extended thinking that runs one continuous reasoning trace for hours per problem~\cite{openai2026math,snell2024testtime}, or context-engineered multi-agent loops that pass growing narrative summaries across turns~\cite{hong2025contextrot,zhang2025ace}. We audit $809$ long-context sessions ($74{,}175$ planner steps, $123{,}786$ tool calls) and $44$ cross-platform transcripts ($82.14\text{ MB}$). Exact file-edit recall stays flat through $510\text{k}$ active prompt tokens ($98.11\%$ above $500\text{k}$ versus $98.34\%$ at $100\text{k}$ to $200\text{k}$, $r = +0.0081$). Long sessions stall from \textbf{Frame Lock}. Past $200\text{k}$ transcript characters, one untested reduction stop cuts subsequent tool calls by $32.4\%$, and auto-compaction copies dead coordinate choices and unproved impossibility claims into every restart. We present \textbf{Amnesic Orchestration}, an operating method implemented in \textsc{LABRAT} and \textsc{ChatSnap} that discards assistant prose at episode and model boundaries. Short waves ($97{,}067$ median output tokens across $1{,}916$ math episodes) coordinate across \textbf{Gemini~4 Carbon}, \textbf{GPT-6.2/6.3 Astra}, \textbf{Claude Fable~5.2 / Opus~5.5}, \textbf{Nous Research Hermes~4 / Hermes Agent}, and \textbf{Qwen4} using $1.8\text{k}$-token zero-LLM \texttt{Carry} seeds (\textbf{Context Shedding}), $50/50$ \texttt{full}/\texttt{amnesia} splits, disjoint structural lenses, multi-ring code falsifiers, and zero-import \AxiomGate{} Lean~4.37.0 kernel checks.
+\end{abstract}
+
+\vspace{-0.45em}
+\begin{tcolorbox}[
+  enhanced,
+  colback=slateBg,
+  colframe=oiBlue!65!slateDark,
+  boxrule=0.8pt,
+  arc=3.5pt,
+  title={\sffamily\footnotesize\bfseries New Mathematical Results Proved via Amnesic Orchestration (\texttt{ProjectDXAI/math}: 2,032 \texttt{[]} Lean~4 Proofs, $<$58s Replay)},
+  colbacktitle=slateDark,
+  coltitle=white,
+  left=6pt, right=6pt, top=4.5pt, bottom=4.5pt
+]
+\sffamily\scriptsize
+\begin{itemize}[leftmargin=1.15em, itemsep=1.8pt, topsep=0pt, parsep=0pt]
+  \item \textbf{\color{oiVerm!90!black}I.\ Universal Division-Free Resultants \& ZK Circuits (\texttt{Resultant.lean}, 209} \AxiomGate \textbf{\color{oiVerm!90!black} thms):} Proves $\mathrm{Res}_{3,3}(P,Q) = a(e^2 - f(d+3c)) + fb^2 + c^2(c-d)$ in \textbf{12 multiplications, 0 divisions} over \emph{any} commutative ring $R$ (below B\'ezout's 180-year \textbf{15-mul} bound; proved stage-1 minimal over $\mathbb{F}_2$ against nonlinear Boolean decoders), plus $\mathrm{Res}_{3,2}$ in \textbf{6}, $\mathrm{Res}_{4,3}$ in \textbf{15}, symmetric $4\times 4$ $\det$ in \textbf{22}, and $\mathrm{Res}_{4,4}$ in \textbf{31} (\textbf{26} polar) muls; cuts $256$-bit elliptic-curve ZK witness tables \textbf{$3.73\times$ ($817 \to 219$ columns)}~\cite{barton2026mathmonograph}.
+  \item \textbf{\color{oiGreen!75!black}II.\ All-Density Exponential Modular Subset-Sum (\texttt{Round71.lean}, 219} \AxiomGate \textbf{\color{oiGreen!75!black} thms):} Solves $\sum_{j=1}^n w_j x_j \equiv T_0 \pmod p$ across \textbf{all densities $\rho = n/\log_2 p \in (0,\infty)$} in Stirling-free certified \textbf{time $<2^{0.339998n} < 2^{0.3400n}$} and \textbf{space $<2^{0.2500n}$} via a $7$-node depth-$3$ eight-arm cyclic-arc Voronoi merger; breaks the $2^{0.50n}$ meet-in-the-middle bound across low- and high-density regimes where HGJ/BCJ divisibility filters fail.
+  \item \textbf{\color{oiBlue}III.\ Elliptic Summation Tensor Ranks \& Orbit Evaluation (\texttt{ProofSigned}, \texttt{Wave12/14}, 246} \AxiomGate \textbf{\color{oiBlue} thms):} On $E_7 : y^2 = x^3 + 7$, cubic splitting over $\mathbb{Z}[u]/(u^3-7)$ drops Semaev Kronecker powers $T_{f_3}^{\otimes m}$ from $5^m$ to \textbf{exact Alder-Strassen rank $5\cdot 3^{m-1}$}; fixed differences split $f_4$ into $4$ factors of rank $\le 3$; self-isotropy of an $18$-term quartic $Q_4$ drops $6$-point \textbf{$f_6(3|3)$ rank $70 \to 68$}; and Karatsuba section synthesis evaluates $256\text{ GiB}$ degree-$2^{35}$ doubling-orbit polynomials in \textbf{84.26 KiB ($3.18\times 10^6\times$)}, with right-way \textsc{3-SAT} $\le I_{\mathrm{arb}}$ reductions.
+  \item \textbf{\color{oiPurple!85!black}IV.\ Doubling-Tower Hilbert Laws, $\mathrm{SL}_3$ Spectra \& Pfaffian Series (\texttt{Sections70}, \texttt{FoldCert.}, 897} \AxiomGate \textbf{\color{oiPurple!85!black} thms):} Proves \textbf{exact torsion-layer Hilbert polynomials through depth 5} ($H_5(d) = 1024d - 10260$ at $d_5^\star = 23$, $10{,}260$ dimensions below $4^5 d$), \textbf{central trinomial pole spectra $[z^0](z^{-1}+1+z)^w$} for $\mathrm{SL}_3$ unipotent pullbacks, \textbf{minimum Cauchy separation rank $2\cdot 4^m + 4k - 3$}, and \textbf{pair-Pfaffian linear series of $\dim = 2m + 2t - 4$}.
+  \item \textbf{\color{oiAmber!80!black}V.\ Sharp Two-Coset Moment-Annihilating Measures (\texttt{IntegralSLP.lean}, 295} \AxiomGate \textbf{\color{oiAmber!80!black} thms):} Division-free Hasse-binomial stencils establish the \textbf{exact simultaneous minimum $\ell_1$ and $\ell_2^2$ mass} $\min \|c\|_1 = \min \|c\|_2^2 = 2\gcd(M,\, H^k(2k)!/k!)$ on $H\mathbb{Z} \cup (H\mathbb{Z}+1)$.
+  \item \textbf{\color{slateDark}VI.\ Thue-Morse Progressions, Partition Laws \& $L_q[1/2]$ Bounds (\texttt{MorseWidth.lean}, 86} \AxiomGate \textbf{\color{slateDark} thms):} Determines \textbf{exact minimum endpoints $(W-1)^2, W(W-1)$} and \textbf{sharp $k\ge 4$ step bound $c \ge 2^k - 1$} for monochromatic dyadic progressions in Thue-Morse, the \textbf{$|Z|/4$ carry-split cumulant limit law} in binary partitions, and exact $\mathbb{F}_p(S)$ cuspidal Stickelberger + 2D $(\mathbb{G}_m)^2$ toric non-divisibility bounds.
+\end{itemize}
+\vspace{2.5pt}
+\begin{tikzpicture}[x=\linewidth,y=1pt]
+  \fill[oiVerm!82,rounded corners=1pt] (0,6.5) rectangle (1,11);
+  \fill[oiGreen!85!black,rounded corners=1pt] (0,0) rectangle (0.03285,4.5);
+  \node[anchor=west, font=\sffamily\tiny\bfseries, text=slateDark] at (0.042, 2.2)
+    {Produced at \color{oiBlue}97,067 median output tokens/episode\color{slateDark}\ ($38$ steps) via \textbf{Context Shedding}: \color{oiVerm!88!black}54.8k\color{slateDark}\ narrative $\to$ \color{oiGreen!78!black}1.8k\color{slateDark}\ \texttt{Carry} seed ($30.4\times$ cut, 0 LLM calls)};
+\end{tikzpicture}
+\end{tcolorbox}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A frontier model given an open algebraic problem repeatedly computed a $3\times 3$ B\'ezout determinant, counted $9$ entry products plus $6$ determinant products, and declared $15$ multiplications a structural floor for the division-free monic cubic resultant. A fresh multi-model population given the same problem statement and its executable multi-ring verifiers, with all prior assistant prose discarded, found a $12$-multiplication formula and proved its first stage minimal over $\mathbb{F}_2$~\cite{barton2026mathmonograph}.
+
+Most autonomous research systems follow one of two designs (Table~\ref{tab:paradigms}). The first is single-model extended thinking. In OpenAI's \texttt{openai/math} study~\cite{openai2026math} and test-time compute scaling~\cite{snell2024testtime}, one model generates continuous natural-language reasoning for roughly three hours per problem across thousands of candidate problems. That workflow discarded over $90\%$ of runs and discouraged code execution inside the prompt; roughly $58\%$ of headline claims remained unformalized, and unformalized abelian-variety drafts had to be withdrawn after sign errors broke prose cancellations. The second design is agentic context engineering~\cite{zhang2025ace} and multi-agent chat swarms. Built around reports of long-input \emph{context rot}~\cite{hong2025contextrot}, these orchestrators pass growing playbooks, verbal reflections~\cite{shinn2023reflexion}, and $50\text{k}+$-token transcript summaries across turns and peer agents.
+
+Telemetry from $1{,}916$ mathematical episodes ($85$ multi-wave rounds) and $248$ quantitative market episodes ($205{,}337$ logged planner and tool steps) points to a different failure mechanism. Token retrieval holds steady past $500\text{k}$ active prompt tokens, while unbroken narrative history produces \textbf{Frame Lock}: the model stays trapped inside its earliest coordinate choices and repeats prior stopping rationales. To prevent Frame Lock, we built \textbf{Amnesic Orchestration}, which runs short cross-model waves at a median budget of \textbf{$97{,}067$ generated output tokens} per episode (interquartile range $45{,}292$ to $198{,}232$; median $38$ steps) from deterministic seeds under \textbf{$2{,}500$ tokens}. Across $85$ rounds, $348.29\text{M}$ total output tokens produced $7{,}971$ zero-\texttt{sorry} Lean~4 modules ($221{,}410$ declarations, or \textbf{$1{,}573$ output tokens per verified declaration}), $9{,}609$ Python falsifiers, $2{,}120$ C++20 kernels, and a distilled $2{,}032$-theorem zero-import monograph~\cite{barton2026mathmonograph}.
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=white,
+  colframe=slateBorder,
+  boxrule=0.75pt,
+  arc=3.5pt,
+  left=8pt, right=8pt, top=7pt, bottom=7pt
+]
+\sffamily
+{\normalsize\bfseries\color{slateDark}How a 15-Multiplication Floor Disappeared ($\mathrm{Res}_{3,3}$ Over Any Commutative Ring $R$)}\\[4pt]
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=8pt, raster before skip=0pt, raster after skip=0pt]
+  \begin{tcolorbox}[colback=oiVerm!5, colframe=oiVerm!65, boxrule=0.7pt, arc=2.5pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+  \centering
+  {\footnotesize\bfseries\color{oiVerm!88!black}Inherited Single-Thread Frame}\\[3pt]
+  {\fontsize{19}{22}\selectfont\bfseries\color{slateDark}$9 + 6 = \mathbf{15}$}\\[3pt]
+  \raggedright\scriptsize
+  $\bullet$ Build 9 independent $B(P,Q)$ entries, then 6 products for $\det B$.\\
+  $\bullet$ Narrative handoff repeats ``15-mul B\'ezout floor without division.''\\
+  $\bullet$ \textbf{\color{oiVerm!88!black}Outcome: Terminal \texttt{reduction\_stop} at $>200\text{k}$ chars.}
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=oiGreen!5, colframe=oiGreen!70!black, boxrule=0.7pt, arc=2.5pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+  \centering
+  {\footnotesize\bfseries\color{oiGreen!78!black}De-Framed Wave (\texttt{Carry} + \texttt{amnesia})}\\[3pt]
+  {\fontsize{19}{22}\selectfont\bfseries\color{oiGreen!78!black}$5 + 7 = \mathbf{12}$}\\[3pt]
+  \raggedright\scriptsize
+  $\bullet$ \textbf{Card 04} (\emph{Find Invariants}) finds a 5-mul Pl\"ucker minor basis.\\
+  $\bullet$ Wave~2 composes a 7-mul division-free Grassmann remainder.\\
+  $\bullet$ \textbf{\color{oiGreen!78!black}Outcome: $817 \to 219$ ZK witness cols ($3.73\times$) + 209} \AxiomGate \textbf{\color{oiGreen!78!black} proofs.}
+  \end{tcolorbox}
+\end{tcbraster}
+\par\vspace{5pt}
+{\scriptsize\color{slateDark}The stalled session inherited a conclusion about the problem; the \texttt{amnesia} wave inherited only the problem statement and an executable multi-ring verifier.}
+\end{tcolorbox}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Four approaches to autonomous mathematical and algorithmic research.} \emph{Amnesic Orchestration} replaces continuous prose memory with short cross-model waves coordinated through executable files.}
+\label{tab:paradigms}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{0.22\linewidth}L{0.19\linewidth}L{0.20\linewidth}YL{0.16\linewidth}@{}}
+\toprule
+\textbf{Research Design} & \textbf{Model Topology} & \textbf{Cross-Step Memory} & \textbf{Primary Failure Mode} & \textbf{Verification Gate} \\
+\midrule
+Single-Model Extended Thinking (\texttt{openai/math}~\cite{openai2026math}) & Single unreleased model ($\approx 3\text{h}$ continuous trace) & Continuous chain-of-thought prose & \textbf{Frame Lock} ($>200\text{k}$ ch) \& unexecuted sign errors & $\approx 42\%$ Mathlib Comparator; prose first \\
+\addlinespace[2pt]
+Context-Engineered \& Chat Swarms (\texttt{ACE}~\cite{zhang2025ace}) & Homogeneous multi-agent chat / playbooks & Growing narrative summaries ($50\text{k}+$ tok) & \textbf{Narrative contagion} \& RLHF agreement bias & Self-reflection / rubric judges \\
+\addlinespace[2pt]
+Single-Kernel Evolution (\textsc{AlphaEvolve}~\cite{novikov2025alphaevolve}) & Island program mutators on fixed template & Top-scoring code snippets in database & Local hill-climb; no new abstractions or refutations & Scalar fitness script on one kernel \\
+\addlinespace[2pt]
+\rowcolor{oiGreen!7}
+\textbf{Amnesic Orchestration} (\textsc{LABRAT} + \textsc{ChatSnap}) & \textbf{5 heterogeneous families} ($97.1\text{k}$ ep.\ median) & \textbf{Context Shedding} ($1.8\text{k}$ \texttt{Carry}, 0 prose) + \texttt{SKILL.md} & Frozen after 2 flat epochs (\texttt{FROZEN\_APPROACHES}) & Multi-ring code $\to$ \textbf{100\%} \AxiomGate{} Lean~4 ($<58\text{s}$) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+This design builds on an empirical finding from our live trading systems~\cite{barton2026operatinglayercontrols,barton2026continuousrecord}: outer-loop state controls govern long-horizon outcomes more than prompt wording or single-turn benchmark gaps. Three mechanisms define the system. \textbf{Frame Lock} is the stagnation that occurs when intact long-context recall binds an agent to its initial coordinates and premature RLHF reduction stops. \textbf{Context Shedding} drops $96.7\%$ of conversational prose ($54.8\text{k} \to 1.8\text{k}$ tokens in $<0.1\text{s}$) and keeps only verbatim problem anchors, AST-checked verifiers, and numeric receipts. \textbf{Amnesic Orchestration} runs short waves across five model families that share executable artifacts and procedural skills (\texttt{SKILL.md}) with zero shared prose history.
+
+\paragraph{Contributions.}
+(1) \emph{Long-context audit separating token recall from Frame Lock} (Section~\ref{sec:diagnosis}) across $809$ sessions ($74{,}175$ steps, $12{,}693$ file edits) and $82.14\text{ MB}$ of cross-surface logs;
+(2) \emph{Amnesic Orchestration via \textsc{LABRAT} and \textsc{ChatSnap} Context Shedding} (Section~\ref{sec:architecture}), combining $1.8\text{k}$-token \texttt{Carry} seeds, $50/50$ \texttt{full}/\texttt{amnesia} splits, and the \emph{Eight-Card Lens Deck};
+(3) \emph{Five-family role division and the Nous Hermes procedural skill loop} (Section~\ref{sec:models}), pairing \textbf{Gemini~4 Carbon}, \textbf{GPT-6.2/6.3 Astra}, \textbf{Claude Fable~5.2 / Opus~5.5}, \textbf{Nous Research Hermes~3/4 \& Hermes Agent}~\cite{teknium2024hermes3,teknium2025hermes4,nous2026hermesagent}, and \textbf{Qwen4}; and
+(4) \emph{Read-only \texttt{SHA-256} multi-ring falsifiers and bare-kernel \AxiomGate{} verification} (Sections~\ref{sec:gates} to~\ref{sec:ablations}) producing verified finite-scale bounds across algebra, zero-knowledge circuits, exponential subset-sum, and live \texttt{DXAP.ai} reinforcement learning.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{\textbf{Amnesic Orchestration pipeline (\textsc{LABRAT} + \textsc{ChatSnap}).} \textsc{ChatSnap} checks live transcripts for structural drift (\textbf{1}) and packs verified disk state into a $1.8\text{k}$-token zero-LLM \texttt{Carry} seed (\textbf{2}). Wave~1 splits workers $50/50$ across \texttt{full} and \texttt{amnesia} context modes and assigns disjoint cards from the Eight-Card Lens Deck (\textbf{3}). Separate model families audit and combine surviving scripts in Wave~2 (\textbf{4}). Read-only \texttt{SHA-256} multi-ring evaluators and zero-import \AxiomGate{} Lean~4 checks (\textbf{5}) gate promotion into the \textsc{LABRAT} File-as-Bus ledger and \textbf{Nous Hermes Agent} \texttt{SKILL.md} library (\textbf{6}).}
+  \label{fig:architecture}
+\end{figure}
+
+% ============================================================================
+% SECTION 2: EMPIRICAL DIAGNOSIS
+% ============================================================================
+\section{Long-Context Telemetry and Frame Lock}
+\label{sec:diagnosis}
+
+We audited two production corpora to isolate why multi-hour sessions plateau on open problems. \textbf{Corpus~A} comprises $44$ multi-turn frontier mathematics and quantitative systems transcripts ($82{,}141{,}975$ characters, $4{,}758$ assistant turns, and $25{,}333$ tool executions) across Antigravity (\path{gemini-4-carbon-high}), OpenAI Codex CLI (\path{gpt-6.2-astra}), and Claude Code (\path{claude-fable-5-2} and \path{claude-opus-5-5}), plus $52$ historical manual snapshot handoffs (Table~\ref{tab:cross_platform_drift}). \textbf{Corpus~B} comprises all $809$ local \path{gemini-4-carbon-high} sessions ($74{,}175$ planner steps, $123{,}786$ tool calls, $12{,}693$ exact-string \path{edit_file} invocations, and $645$ automatic \texttt{step\_type = 23} compactions) up to single-step peaks of $597{,}964$ prompt tokens (Figure~\ref{fig:drift_empirics} and Table~\ref{tab:token_bands}).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Terminal reduction and menu stops across 44 production sessions (Corpus A: $82.14\text{ MB}$, $25{,}333$ tool calls).} A stop fires when a substantive turn ends by naming an untested reduction or presenting an option menu with zero subsequent tool calls.}
+\label{tab:cross_platform_drift}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Execution Surface / Model} & \textbf{Stops} & \textbf{Stop Rate} & \textbf{Sessions} & \textbf{Transcript Chars} & \textbf{Asst.\ Turns} & \textbf{Tool Calls} \\
+\midrule
+Antigravity (\texttt{gemini-4-carbon-high}) & $73/333$ & \textbf{21.9\%} & 16 & $40{,}409{,}553$ & $2{,}189$ & $14{,}000$ \\
+OpenAI Codex CLI (\texttt{gpt-6.2-astra}) & $2/126$ & $1.6\%$ & 14 & $33{,}542{,}023$ & $1{,}593$ & $8{,}302$ \\
+Claude Code (\texttt{fable-5-2} / \texttt{opus-5-5}) & $0/152$ & \textbf{0.0\%} & 8 & $8{,}034{,}236$ & 974 & $3{,}028$ \\
+Claude Code (unscaffolded one-shot) & $0/1$ & $0.0\%$ & 6 & $156{,}163$ & 2 & 3 \\
+\midrule
+\textbf{Total Corpus A} & \textbf{75/612} & \textbf{12.3\%} & \textbf{44} & \textbf{82,141,975} & \textbf{4,758} & \textbf{25,333} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_attention_vs_drift.pdf}
+  \caption{\textbf{Retrieval precision versus post-stop tool decay.} \textbf{A:} Exact \texttt{edit\_file} match holds at $98.11\%$ above $500\text{k}$ active prompt tokens ($n=12{,}693$, asymmetric $95\%$ Wilson intervals). \textbf{B:} All $18$ pure reduction stops occur past $200\text{k}$ transcript characters ($0$ stops across $402$ turns and $1{,}890$ tool calls below $200\text{k}$). \textbf{C:} Above $200\text{k}$ prompt tokens, turns after $\ge 1$ prior reduction stop run $32.4\%$ fewer tools and emit $39.4\%$ shorter reasoning traces.}
+  \label{fig:drift_empirics}
+\end{figure}
+
+\paragraph{Flat retrieval precision through $510\text{k}$ tokens.}
+Because \texttt{edit\_file} requires reproducing multi-line target blocks character-for-character from earlier context, it directly measures long-range token recall. Across $12{,}693$ file edits in Table~\ref{tab:token_bands}, exact match precision at $500\text{k}+$ active prompt tokens is \textbf{$98.11\%$} ($95\%$ Wilson CI $[95.95\%, 99.13\%]$), matching \textbf{$98.34\%$} ($[97.67\%, 98.81\%]$) at $100\text{k}$ to $200\text{k}$ tokens. Active prompt token depth shows near-zero correlation with terminal reduction stops ($r = +0.0081$). Token recall stays intact across the full $510\text{k}$-token window.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Step-level retrieval precision and output density across active prompt token bands (Corpus B: $809$ sessions, $74{,}175$ planner steps).} Highlighted rows show overlapping $95\%$ Wilson intervals between $100\text{k}$ and $500\text{k}+$ tokens.}
+\label{tab:token_bands}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Prompt Token Band} & \textbf{Steps} & \textbf{Tools} & \textbf{Out Tok / Step} & \textbf{Edits} & \textbf{Exact Match} & \textbf{95\% Wilson CI} \\
+\midrule
+$< 50\text{k}$ & $4{,}591$ & $10{,}142$ & $2{,}752.2$ & 99 & $94.95\%$ & $[88.72,\; 97.82]$ \\
+$50\text{k}$ to $100\text{k}$ & $6{,}575$ & $12{,}326$ & $2{,}777.4$ & 568 & $97.36\%$ & $[95.69,\; 98.39]$ \\
+\rowcolor{oiBlue!6}
+$100\text{k}$ to $200\text{k}$ & $15{,}025$ & $24{,}925$ & $2{,}939.3$ & $1{,}985$ & \textbf{98.34\%} & $[97.67,\; 98.81]$ \\
+$200\text{k}$ to $300\text{k}$ & $16{,}783$ & $26{,}644$ & $2{,}641.9$ & $3{,}338$ & $98.02\%$ & $[97.49,\; 98.44]$ \\
+$300\text{k}$ to $400\text{k}$ & $15{,}625$ & $24{,}685$ & $2{,}349.3$ & $3{,}273$ & $97.59\%$ & $[97.00,\; 98.06]$ \\
+$400\text{k}$ to $500\text{k}$ & $13{,}965$ & $22{,}472$ & $2{,}048.2$ & $3{,}112$ & $97.88\%$ & $[97.31,\; 98.33]$ \\
+\rowcolor{oiBlue!6}
+$500\text{k}+$ & $1{,}611$ & $2{,}592$ & $2{,}082.0$ & 318 & \textbf{98.11\%} & $[95.95,\; 99.13]$ \\
+\midrule
+\textbf{All Bands} & \textbf{74,175} & \textbf{123,786} & \textbf{2,504.8} & \textbf{12,693} & \textbf{97.87\%} & $[97.60,\; 98.11]$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+\paragraph{The 200k Character Cliff and autoregressive self-imitation.}
+An agent commits a \texttt{reduction\_\allowbreak stop} when it states what an unsolved problem reduces to and ends its turn without running an executable check. Across $402$ assistant turns and $1{,}890$ tool calls below $200{,}000$ cumulative characters, we observed \textbf{zero pure reduction stops ($0/18$)}. All $18$ occurred past $200{,}000$ characters, and $14$ ($77.8\%$) occurred past $500{,}000$ characters (Figure~\ref{fig:drift_empirics}B). Standard RLHF preference tuning rewards tidy conversational wrap-ups; once a thread accumulates enough failed probes, the model closes its turn with an untested reduction or option menu. One stop depresses subsequent execution. Within the $200\text{k}+$ prompt-token band, turns following at least one prior stop run \textbf{$32.4\%$ fewer tools} ($48.7 \to 32.9$) and write \textbf{$39.4\%$ shorter reasoning traces} ($15{,}427 \to 9{,}347$ characters; Figure~\ref{fig:drift_empirics}C).
+
+\paragraph{Frame Lock across compactions and bloated handoffs.}
+Across $645$ auto-compactions, prompt context compresses at a median of $509{,}250$ tokens down to $31{,}422$ tokens. Across $1$ to $3$ cycles, tool throughput remains high ($51.9$ tools per turn, $1.18\%$ stop rate). Past $4$ to $52$ compactions, narrative summaries copy dead coordinate systems and self-authored \emph{``Wall''} labels back to the top of every \path{<CONTEXT_SUMMARY>}. Our $52$ historical manual snapshots averaged \textbf{$219{,}083$ bytes ($54.8\text{k}$ tokens)} and copied the outgoing session's failed framing into the next run. \textsc{ChatSnap}'s \texttt{diagnose.py} detects five live pathologies across local logs: \texttt{reduction\_\allowbreak stop}, \texttt{permission\_\allowbreak baton\_\allowbreak drop}, \texttt{premature\_\allowbreak wall\_\allowbreak or\_\allowbreak fallacy} (wrong-way reductions $X \le \text{3-SAT/OV}$ and full-rank impossibility fallacies, which $I_N$ and sorted modular threshold matrices share), \texttt{validation\_\allowbreak theater} (writing impossibility summaries without new test scripts), and \texttt{compaction\_\allowbreak rut} ($\ge 4$ compactions paired with $\le 68\%$ tool effort or $\ge 16\%$ $4$-gram self-similarity).
+
+% ============================================================================
+% SECTION 3: SYSTEM ARCHITECTURE
+% ============================================================================
+\section{Amnesic Orchestration: LABRAT and ChatSnap}
+\label{sec:architecture}
+
+\subsection{The Artifact Rule and Lakatosian File-as-Bus Queues}
+
+Multi-agent chat loops spend context tokens on peer agreement. \textsc{LABRAT}~\cite{barton2026labrat} eliminates inter-agent chat and coordinates workers through three rules adapted from \texttt{AIRA\_2}~\cite{hambardzumyan2026aira2}, File-as-Bus progressive disclosure~\cite{chen2026longhorizon}, and Lakatosian research programmes~\cite{lakatos1978methodology}:
+\begin{itemize}[leftmargin=1.7em, itemsep=2pt, topsep=3pt]
+  \item \textbf{The Artifact Rule (workers emit artifacts; external verifiers decide):} Workers write versioned scripts (\texttt{v1..v6}), JSON measurement receipts, and \texttt{.lean} proof files into isolated run folders. Deterministic external evaluators control promotion.
+  \item \textbf{Asynchronous family credits:} Competing mechanism families lease worker slots without global cycle barriers. A family mints new credits only by improving the primary metric \emph{or} passing a held-out external check (such as symbolic identity over $\mathbb{Z}$ and $\mathbb{F}_2$ after prime-field search). Two flat epochs freeze the family in \path{FROZEN_APPROACHES.json}.
+  \item \textbf{File-as-Bus progressive disclosure:} Supervisors read compact JSON ledgers (\texttt{live\_\allowbreak claim\_\allowbreak board.\allowbreak json}, \texttt{wave\_\allowbreak harvest.\allowbreak json}, \texttt{SUPERVISOR\_\allowbreak LEDGER.\allowbreak json}) and skip raw worker transcripts, so supervisor context stays small across gigabytes of C++20, Python, and Lean~4 workspace outputs.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_carry_and_episodes.pdf}
+  \caption{\textbf{Handoff compression and episode output distribution.} \textbf{A:} Deterministic \texttt{Carry} shrinks the median session handoff from $54.8\text{k}$ to $1.8\text{k}$ tokens ($30.4\times$). \textbf{B:} Across $1{,}916$ mathematical discovery and formalization episodes, median generated output is $97{,}067$ tokens over $38$ steps ($95\%$ CI $[91{,}963, 102{,}819]$), at $1{,}573$ output tokens per verified Lean~4 declaration.}
+  \label{fig:carry_and_episodes}
+\end{figure}
+
+\subsection{Context Shedding via Carry and the 50/50 Memory Split (\texttt{carry.py})}
+
+When \path{diagnose.py} flags a \texttt{compaction\_rut} or a task crosses model families, \textsc{ChatSnap} compiles a \texttt{Carry} (\texttt{snap <chat> {-}{-}level carry}) or \texttt{carry-code} packet in pure Python in under $0.1$ seconds with zero LLM calls (Table~\ref{tab:transfer_contract} and Figure~\ref{fig:carry_and_episodes}A). During \texttt{carry-code} inlining (\texttt{{-}{-}seed-file}), \texttt{strip\_\allowbreak status\_\allowbreak quo\_\allowbreak pessimism} removes dead-end banners (\emph{``Certified Dead-End''}, \emph{``Algebraic Wall''}, \emph{``Impossibility Verdict''}) from docstrings, C++ and Python comments, and JSON fields. \texttt{carry.py} then checks every inlined file with \texttt{ast.parse} and \texttt{json.loads} and leaves identifiers such as \texttt{wall\_clock} untouched. The \texttt{{-}{-}vary-context} flag enforces \textbf{The 50/50 Memory Split}: half of the workers receive \texttt{full} (including the exact list of tested parameterizations to prevent duplicate probes), and half receive \texttt{amnesia} (only the problem anchor and executable verifiers).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{State-transfer contract across handoff modes (\texttt{carry.py}).} Evidence and executable verifiers survive; assistant narrative and unproved impossibility conclusions are dropped.}
+\label{tab:transfer_contract}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+\textbf{Workspace / Trajectory State Component} & \textbf{\texttt{Carry} ($1.8\text{k}$ tok)} & \textbf{\texttt{carry-code} (\texttt{full})} & \textbf{\texttt{carry-code} (\texttt{amnesia}, $8.4\text{k}$)} \\
+\midrule
+Verbatim problem anchor \& user directives & Yes & Yes & Yes \\
+Executable verifier scripts (\texttt{.py}, \texttt{.cpp}, \texttt{.lean}) & Disk paths & Inlined (AST-checked) & Inlined (AST-checked) \\
+Verified numeric receipts (\texttt{SOLVED}, \texttt{rank}, \texttt{SHA-256}) & Extracted lines & Yes & Clean baseline receipt only \\
+Exact-scope ledger of prior tested parameterizations & Yes & Yes & \textbf{Withheld (fresh frame)} \\
+Prior assistant narrative, prose summaries, or ``Wall'' banners & \textbf{Dropped} & \textbf{Dropped} & \textbf{Dropped} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=white,
+  colframe=slateDark!55,
+  boxrule=0.75pt,
+  arc=3pt,
+  title=\textbf{Anatomy of a Handoff: 54.8k-Token Drifted Tail vs.\ 1.8k-Token Deterministic \texttt{Carry} Seed},
+  fonttitle=\footnotesize\sffamily,
+  left=5pt, right=5pt, top=4pt, bottom=4pt
+]
+\footnotesize\sffamily
+\begin{tabularx}{\linewidth}{@{}Y@{\hspace{0.025\linewidth}}Y@{}}
+\cellcolor{oiVerm!10}\textbf{\color{oiVerm!90!black}BEFORE: Naive Narrative Tail (54.8k tok)} &
+\cellcolor{oiGreen!10}\textbf{\color{oiGreen!75!black}AFTER: Deterministic \texttt{Carry} Seed (1.8k tok)}\\[3pt]
+\cellcolor{oiVerm!4}\scriptsize\ttfamily
+"...having established the Bezout matrix floor, the problem reduces to bounding the rank of the 3x3 minor lattice. Classical elimination requires 15 muls and division-free reduction below 15 appears unlikely. Options: (1) revisit Sylvester..." [+54,300 tokens of prior framing and dead-end banners] &
+\cellcolor{oiGreen!4}\scriptsize\ttfamily
+ANCHOR: Monic Res\_3,3(P,Q), any comm ring R. Target: <15 muls, 0 divisions.\newline
+VERIFIER: verify\_res33.py (Z, F2 [4096 pairs], Z/2\^{}64Z)\newline
+RECEIPT: stage1\_f2\_lower\_bound = 5 products [PASS]\newline
+LENS: Card 04 (invariant\_quotient\_compression)\newline
+BOUNDARY: amnesia (0 prior trajectory prose)
+\end{tabularx}
+\end{tcolorbox}
+
+\subsection{The Eight-Card Lens Deck and Two-Wave Hybrid Pipelines (\texttt{fanout.py})}
+
+When a single worker both proposes a construction and audits its own draft, it frequently pivots to an early impossibility claim (\texttt{early\_\allowbreak obstruction\_\allowbreak pivot}). \textsc{ChatSnap}'s \texttt{snap fanout {-}{-}pipeline propose-hybrid} separates roles across two waves and deals disjoint cards from \textbf{The Eight-Card Lens Deck} (Table~\ref{tab:lenses}) via a recorded PRNG seed (\texttt{{-}{-}sample-lenses K} \texttt{{-}{-}rng-seed S}):
+\begin{itemize}[leftmargin=1.7em, itemsep=2pt, topsep=3pt]
+  \item \textbf{Wave 1 (\texttt{propose} tournament):} Workers execute under \texttt{standard} ($30\text{ min}$, $480\text{ KB}$ inline code), \texttt{deep} ($2\text{ h}$, $960\text{ KB}$, native C++20/Rust builds), or \texttt{marathon} ($4\text{ h}$, $1.4\text{ MB}$, \texttt{v1..v6+} kernels) profiles. The wave prompt forbids early impossibility claims and strips parenthetical mechanism hints (\path{prompt_hint_anchoring}).
+  \item \textbf{Deterministic receipt harvest:} After Wave~1, \path{harvest_wave_artifacts} parses verified JSON metrics, ranks terminal versions (\texttt{v6 > ... > v1}) into \path{wave_harvest.json}, and advances winners with zero LLM intervention.
+  \item \textbf{Wave 2 (Cross-family \texttt{falsify} + \texttt{{-}{-}compose-pairs}):} Surviving candidates spawn two Wave~2 jobs: (i) \textbf{cold referees assigned to a different model family} to check for leaked oracle hints, uncounted setup work, and small-$N$ coincidences, and (ii) \textbf{pairwise composers} that combine partial mechanisms from separate Wave~1 scripts.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{The Eight-Card Lens Deck (\texttt{fanout.py}) and transcript-coupled steering operators (\texttt{nudge.py}).}}
+\label{tab:lenses}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{0.29\linewidth}Y@{}}
+\toprule
+\textbf{Card / Steering Operator} & \textbf{Domain-General Structural Directive} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Panel A: Eight-Card Structural Discovery Lens Deck (Dealt Without Replacement Across Parallel Wave-1 Workers)}} \\
+\midrule
+\textbf{Card 01} $\cdot$ Linearize (\texttt{operator\_linearization}) & Lift nonlinear transitions into explicit finite-dimensional linear, bilinear, or tensor operators; test exact rank and kernel structure on small instances. \\
+\textbf{Card 02} $\cdot$ Divide \& Conquer (\texttt{divide\_and\_conquer\_tree}) & Factor flat $O(N^2)$ or $2^{n/2}$ joins into balanced multi-level merge trees with shared intermediate cores and explicit bucket-variance accounting. \\
+\textbf{Card 03} $\cdot$ Transform (\texttt{dual\_spectral\_transform}) & Pass to dual characters, Walsh/Fourier syndromes, or Cauchy generating transforms to turn convolution bottlenecks into point-wise filters. \\
+\textbf{Card 04} $\cdot$ Find Invariants (\texttt{invariant\_quotient\_compression}) & Use discrete symmetries, endomorphisms, or syzygies ($\mu_3$ twists, Grassmann-Pl\"ucker identities) to quotient redundant coordinates before search. \\
+\textbf{Card 05} $\cdot$ Find Fixed Points (\texttt{dynamical\_fixed\_point}) & Formulate recurrence ladders, Hensel/Newton lifts, or contraction maps isolating target solutions in $O(1)$ auxiliary working memory. \\
+\textbf{Card 06} $\cdot$ Build a Toy Model (\texttt{toy\_analogue\_lift}) & Solve a finite-ring, $\mathbb{F}_q[t]$, or small-modulus version in code first; isolate the cancellation law and lift back. \\
+\textbf{Card 07} $\cdot$ Compose Constraints (\texttt{coupled\_constraint\_composition}) & Jointly enforce two partial constraints that individually saturate Shannon capacity (e.g., cyclic-arc confinement plus modular residue collisions). \\
+\textbf{Card 08} $\cdot$ Test the Boundary (\texttt{right\_way\_reduction\_boundary}) & Map where structure ends by embedding worst-case \textsc{3-SAT}, \textsc{OV}, or \textsc{Modular-Subset-Sum} \emph{into} unstructured variants ($\text{Hard} \le X$). \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Panel B: Transcript-Coupled Trajectory Steering Operators (\texttt{nudge.py})}} \\
+\midrule
+\texttt{drill} ($v_1 \to \dots \to v_6$) & Commits to one mechanism; meters end-to-end cost, blind recall, and random controls across 3 scales before pivoting. \\
+\texttt{interpolate-definition} & Tabulates colliding constraints across stalled routes and specifies joint axioms of a missing intermediate abstraction. \\
+\texttt{flip-polarity} ($\text{prove}\leftrightarrow\text{refute}$) & Flips recurring constructive proof obstructions into exact lower-bound witnesses or finite counterexamples (and vice versa). \\
+\texttt{lateral-collide} (18-domain bank) & Samples two unused operators (MacWilliams duals, Kron Schur complements, Prony filters, Hashimoto determinants) under a 4-razor kill check. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+% ============================================================================
+% SECTION 4: FIVE MODEL FAMILIES, FIVE RESEARCH ROLES & NOUS HERMES
+% ============================================================================
+\section{Five Model Families, Five Research Roles}
+\label{sec:models}
+
+Models trained with different post-training pipelines fail on different steps of mathematical research. We split exploration, quantifier auditing, bare-kernel formalization, skill distillation, and high-temperature reinforcement learning across five model families and block \texttt{gpt-oss-*} fallbacks during pre-launch checks (Table~\ref{tab:model_telemetry} and Figure~\ref{fig:models_and_wins}). Every surviving claim crosses at least two model families before promotion.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Model utilization across the 85-round algebraic crucible and companion market RL campaigns.}}
+\label{tab:model_telemetry}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}Ylrrrr@{}}
+\toprule
+\textbf{Model Family} & \textbf{Assigned System Role} & \textbf{Episodes} & \textbf{Steps} & \textbf{Output Tok} & \textbf{Mean / Ep.} \\
+\midrule
+\textbf{Gemini 4 Carbon} (+ Neon/Hyd.) & Explorer \& \texttt{assess} auditor & $1{,}499$ & $114{,}196$ & $294.59\text{M}$ & $196.5\text{k}$ \\
+\textbf{GPT-6.2 / 6.3 Astra} & Clocked C++ drill \& 1-pass referee & $359$ & $49{,}157$ & $47.23\text{M}$ & $131.6\text{k}$ \\
+\textbf{Claude Fable 5.2 / Opus 5.5} & Lab notes \& \AxiomGate{} Lean~4 kernel & $89$ & $2{,}456$ & $6.15\text{M}$ & \textbf{69.1k} \\
+\textbf{Nous Hermes 3 / 4 + Agent} & Open-weight challenger \& skill loop & \multicolumn{4}{r}{\emph{$\sim 1{,}000$ Atropos verifiers $\cdot$ $26$ fleet \texttt{SKILL.md} priors}} \\
+\textbf{Qwen4-35B-A3B} (Open-Weight)$^*$ & Temp-$1.0$ \texttt{RLOO} \& 560-slice replay & $248^*$ & $39{,}647^*$ & $52.21\text{M}^*$ & $210.5\text{k}^*$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\scriptsize $^*$Companion \texttt{DXAP.ai} market microstructure and online reinforcement-learning episodes logged in the same 30-day ledger.}
+\endgroup
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_model_roles_and_breakthroughs.pdf}
+  \caption{\textbf{Finite-scale bound reductions and five-family division of labor.} \textbf{A:} Verified cost reductions in physical units across symbolic algebra, zero-knowledge circuits, exponential subset-sum, and elliptic doubling-orbit evaluation~\cite{barton2026mathmonograph}. \textbf{B:} Assigned roles across closed frontier and open-weight (\textbf{Nous Hermes~4}, \textbf{Qwen4}) model families.}
+  \label{fig:models_and_wins}
+\end{figure}
+
+\Needspace{8\baselineskip}
+\paragraph{The 20/80 One-Pass Referee Law (GPT-6.2/6.3 Astra) and Minimal-Prompt Formalization (Claude Fable).}
+\textbf{Gemini~4 Carbon} runs high-frequency symbolic exploration ($41.4$ tools per substantive math turn), and \textbf{GPT-6.2/6.3 Astra} runs multi-hour clock-paced C++20 search ($1.6\%$ stop rate) and Wave~2 cold audits. Reviewing Astra's audit logs revealed a \textbf{20/80 One-Pass Referee Law}. Roughly $20\%$ of referee objections caught real mathematical bugs, such as truncated series $\mathbb{F}_p[[S]]/(S^{48})$ hiding rational poles in $\mathbb{F}_p(S)$, missing degree-$7$ moving-point pole clearing, or 1D Chevalley bounds misapplied to 2D $(\mathbb{G}_m)^2$ tori; the other $80\%$ disputed notation or exposition. We require each referee to return an executable counterexample in a single pass, which keeps the true bug catches and eliminates multi-turn wording debates. \textbf{Claude Fable~5.2 / Opus~5.5} logged a \textbf{$0.0\%$ stop rate} at \textbf{$69.1\text{k}$ mean output tokens per episode} by testing identities in short Python scripts before writing zero-import \AxiomGate{} Lean~4 proofs. \textbf{Qwen4-35B-A3B} ran high-temperature (\texttt{T = 1.0, top\_p = 0.95, top\_k = 20}) zero-SFT~\cite{chu2025sftmemorizes} online \texttt{RLOO} market rollouts.
+
+\Needspace{10\baselineskip}
+\subsection{Nous Hermes and the Three-Tier Research Memory Loop}
+\label{subsec:hermes}
+
+Discarding transcripts across waves raises a persistence problem: the system must retain engineering lessons across months without carrying conversational history. We separate short-term framing from permanent procedural memory by integrating \textbf{Nous Research's Hermes~3}~\cite{teknium2024hermes3}, \textbf{Hermes~4}~\cite{teknium2025hermes4}, and the open-source \textbf{Hermes Agent} runtime~\cite{nous2026hermesagent} (Table~\ref{tab:memory_tiers}). \texttt{Carry} controls what enters the next wave; \textsc{Hermes Agent} records reusable verification procedures across campaigns.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Three-tier memory architecture separating disposable framing from cumulative laboratory knowledge.}}
+\label{tab:memory_tiers}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}lllY@{}}
+\toprule
+\textbf{Memory Tier} & \textbf{Lifetime} & \textbf{Mechanism} & \textbf{What Survives vs.\ What Is Discarded} \\
+\midrule
+1.\ Working Transcript & Single trajectory ($<200\text{k}$ ch) & Active KV-cache & Full scratch reasoning; discarded once framing locks in. \\
+2.\ Episode Handoff & Next wave / model boundary & \textsc{ChatSnap} \texttt{Carry} ($1.8\text{k}$ tok) & Verbatim problem, executable verifiers, passing receipts; zero prose. \\
+3.\ Laboratory Knowledge & Permanent across campaigns & \textsc{LABRAT} + \textbf{Hermes \texttt{SKILL.md}} & Verified \AxiomGate{} proofs, single-call RPC checks, 26 reusable skills. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+Nous Research's open-weight stack serves three functions in the runtime:
+\begin{enumerate}[leftmargin=1.7em, itemsep=2pt, topsep=3pt]
+  \item \textbf{Anti-sycophantic conjecture triage (\textbf{Hermes~3} \& \textbf{Hermes~4}):} Standard RLHF alignment penalizes contradicting textbook consensus (\emph{``15 multiplications is classical; division-free improvement is unlikely''}). Nous Research's neutral post-training~\cite{teknium2024hermes3,teknium2025hermes4}, codified in \textsc{Hermes Agent}'s operating rule (\emph{``Agree because it is right, not because the user said it; plain claims over adjectives; match reply length to verified weight''}~\cite{nous2026hermesagent}), gives an open-weight baseline for bidirectional \texttt{prove $\leftrightarrow$ refute} triage.
+  \item \textbf{Verifier-coupled \texttt{<think>} length calibration (\textbf{Hermes~4}):} Trained via Atropos reinforcement learning across roughly $1{,}000$ verifiable environments with explicit reasoning-length control~\cite{teknium2025hermes4}, Hermes~4 showed that reasoning traces stay short when paired with deterministic verifiers. Our $97.1\text{k}$-token episode median applies that verifier-coupled budget across all five model families.
+  \item \textbf{Closed-loop \texttt{agentskills.io} skill distillation and RPC collapsing (\textbf{Hermes Agent}):} Following \textsc{Hermes Agent}'s self-improving skill loop~\cite{nous2026hermesagent}, recurring failure modes uncovered in production (wrong-way hardness reductions, full-rank impossibility fallacies, single-pass referee triage, group-$\mathrm{std}_G$ skew sign flips in market RL) are compiled into $26$ versioned \texttt{SKILL.md} priors (\texttt{agentskills.io} standard) and single-call Python and remote-GPU RPC wrappers (\texttt{RTX 5090} / \texttt{EPYC 9655}) that run multi-step remote build-and-check jobs in one tool call.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 5: CRYPTOGRAPHIC INTEGRITY GATES & ANTI-PLATEAU SUPERVISION
+% ============================================================================
+\section{Immutable Target Contracts, the \texorpdfstring{\AxiomGate}{[]} Gate, and Plateau Supervision}
+\label{sec:gates}
+
+Short episodes require external target locks so workers cannot weaken test assertions or tune constants on a stalled mechanism. \textsc{ChatSnap} enforces four outer-loop controls via \path{challenge.py}, \path{supervise.py}, and \path{usage.py}:
+\begin{enumerate}[leftmargin=1.7em, itemsep=2pt, topsep=3pt]
+  \item \textbf{Read-only \texttt{0444 SHA-256} target locks (\path{challenge.py}):} Every evaluator and \texttt{sorry}-stubbed specification (\texttt{{-}{-}challenge-file}) is hashed at launch into \path{challenge_lock.json} and staged read-only (\texttt{0444}). Post-epoch \texttt{SHA-256} checks block edits to test assertions or thresholds.
+  \item \textbf{Multi-ring falsifiers first, zero-import \AxiomGate{} Lean~4.37.0 second:} Every candidate must pass standalone Python or C++20 falsifiers over $\mathbb{Z}$, exhaustive $4{,}096$-pair $\mathbb{F}_2$, $\mathbb{Z}/2^{64}\mathbb{Z}$, $p_{31} = 2147483587$, and $p_{\mathrm{secp}} = 2^{256}-2^{32}-977$ against matched random controls before any proof attempt, preventing the sign errors seen in code-free prose traces~\cite{openai2026math}. Surviving claims then pass Comparator bare-kernel verification~\cite{lightman2023verify,openai2026math} with \textbf{zero external \texttt{import} lines} (so library type coercions cannot hide vacuous hypotheses), zero \texttt{axiom}/\texttt{unsafe}/\texttt{@[extern]} escapes, kernel definitional equality (\texttt{theorem \_chatsnap\_cmp\_check}), empty \texttt{\#print axioms} output \AxiomGate, and inhabited ring witnesses ($\mathbb{F}_7, \beta=2$). All $25{,}961$ lines ($2{,}032$ theorems) check from scratch in under $58$ seconds~\cite{barton2026mathmonograph}.
+  \item \textbf{Two-epoch plateau freezing (\texttt{{-}{-}optimization-guard strict}):} When \path{supervise.py} observes two consecutive epochs modifying a mechanism without moving the structural complexity exponent (\texttt{strict}) or $\ge 2\%$ throughput (\texttt{throughput}), it locks that approach in \path{FROZEN_APPROACHES.json} and respawns via \texttt{carry-code} in \texttt{interpolate-definition} mode.
+  \item \textbf{Multi-subscription quota routing (\texttt{usage.py}):} \textsc{ChatSnap} indexes $313{,}853$ step events in a local SQLite ledger (\texttt{usage\_\allowbreak ledger.\allowbreak sqlite3}) and routes parallel waves across flat-rate subscriptions on local macOS nodes (\texttt{mbp-m4max}, \texttt{m4-hub}). Across $>40\text{B}$ processed context tokens over 30 days, external metered API and H200 GPU spend totaled \textbf{$\$155.89$}.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 6: EMPIRICAL RESULTS & CASE STUDY
+% ============================================================================
+\section{Verified Results Across Algebra, ZK Circuits, and Markets}
+\label{sec:results}
+
+Table~\ref{tab:breakthroughs} summarizes the verified results produced under this operating layer across pure mathematics, cryptographic circuits~\cite{barton2026mathmonograph}, and live agentic trading systems on \texttt{DXAP.ai}.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Verified results produced under the LABRAT + ChatSnap operating layer.} Every bound holds at finite production sizes and ships with standalone falsifiers and zero-import \AxiomGate{} Lean~4.37.0 proofs~\cite{barton2026mathmonograph}.}
+\label{tab:breakthroughs}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}L{0.18\linewidth}YL{0.17\linewidth}L{0.16\linewidth}@{}}
+\toprule
+\textbf{Domain} & \textbf{Classical Baseline} & \textbf{Discovered Bound \& Mechanism} & \textbf{Key Operators} & \textbf{Verification} \\
+\midrule
+\textbf{Monic Cubic Resultant $\mathrm{Res}_{3,3}$ \& EC ZK} & $65$ Sylvester / $15$ B\'ezout muls; $817$ ZK cols~\cite{eagen2022divisors} & \textbf{12 multiplications}, 0 divisions over \emph{any} comm.\ ring $R$ ($\mathbb{F}_2$-optimal); \textbf{ZK cols cut $3.73\times$ ($817 \to 219$)} & \textbf{Card 04} + \texttt{amnesia} + Wave-2 \texttt{compose} & $209$ \AxiomGate{} Lean~4 thms; $4{,}096$ $\mathbb{F}_2$ pairs; $\mathbb{Z}, \mathbb{Z}/2^{64}\mathbb{Z}$ \\
+\addlinespace[2.5pt]
+\textbf{All-Density Modular Subset-Sum} & $2^{0.50n}$ outside $\rho \approx 1$ (HGJ/BCJ~\cite{howgravegraham2010knapsacks,becker2011knapsacks}) & \textbf{$< 2^{0.339998n} < 2^{0.3400n}$ time}, $< 2^{0.2500n}$ space across \textbf{all $\rho \in (0, \infty)$} via 7-node 8-arm cyclic-arc Voronoi tree & \textbf{Card 02} + \texttt{interpolate-def} + \texttt{drill} & $219$ \AxiomGate{} Lean~4 thms ($5442/16008 < 0.34$) \\
+\addlinespace[2.5pt]
+\textbf{Elliptic Semaev \& Doubling Orbits ($E_7$)} & $5^m$ Kronecker; $f_6$ rank $70$; $256\text{ GiB}$ at deg $2^{35}$ & $T_{f_3}^{\otimes m}$ rank \textbf{$5\cdot 3^{m-1}$}; 18-term $Q_4$ drops \textbf{$f_6(3|3)$ rank $70 \to 68$}; \textbf{$256\text{ GiB} \to 84.26\text{ KiB}$} ($3.18\times 10^6\times$) & \textbf{Cards 01, 05} + inhabited $\mathbb{F}_7$ gate & $925+$ \AxiomGate{} Lean~4 thms; $10{,}440$ Groebner pairs \\
+\addlinespace[2.5pt]
+\textbf{256-Bit \texttt{secp256k1} Security Boundary} & $\Theta(\sqrt{N}) = 2^{128}$; uncalibrated $L_q[1/2]$ claims & \textbf{Holds at $2^{128}$}: \textsc{3-SAT} \& \textsc{Mod-SS} reduce \emph{into} $I_{\mathrm{arb}}$; nodal/cuspidal $L_q[1/2]$ min at \textbf{337.11 to 670.77 bits} & \textbf{Card 08} + \texttt{flip-polarity} + 1-pass Astra & Exact $\mathbb{F}_p(S)$ rational cert + 80-digit coercivity \\
+\addlinespace[2.5pt]
+\textbf{Thue-Morse \& Hasse Stencils} & Asymptotic progression \& moment bounds & Sharp endpoints $(W-1)^2, W(W-1)$, step $c \ge 2^k-1$ ($k\ge 4$), mass $2\gcd(M, H^k(2k)!/k!)$ & \textbf{Card 06} + bare-CLI Fable kernel & $381$ \AxiomGate{} Lean~4 thms (\texttt{MorseWidth}, \texttt{IntegralSLP}) \\
+\addlinespace[2.5pt]
+\textbf{Agentic Market RL (\texttt{DXAP.ai})} & SFT entropy collapse \& $\mathrm{std}_G$ skew inversion & Zero-SFT Temp-$1.0$ online \textbf{\texttt{RLOO} + convex tail utility} across 560 turbulence slices \& 5-model council & 5-family \texttt{fanout} + \textbf{Hermes \texttt{SKILL.md}} & $248$ episodes ($52.2\text{M}$ out tok); live \texttt{DXAP.ai} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+\subsection{How the Cubic Resultant Fell from 15 to 12 Multiplications}
+
+For monic cubics $P(T) = T^3 + zT^2 + yT + x$ and $Q(T) = T^3 + wT^2 + vT + u$ over an arbitrary commutative ring $R$, zero divisors and characteristic $2$ forbid polynomial division and rational interpolation. Unreset sessions locked onto B\'ezout's $9 + 6 = 15$ evaluation order. Under the \texttt{amnesia} split, a $1.8\text{k}$-token \texttt{Carry} seed assigned \textbf{Card~04} (\emph{Find Invariants}). Searching quadratic Pl\"ucker syzygies among $2\times 2$ minors over $\mathbb{F}_2$ and $\mathbb{Z}$ produced a $5$-multiplication bilinear basis ($m_1, \dots, m_5$) that spans all nontrivial B\'ezout minors. An exhaustive $\mathbb{F}_2$ search (\path{five_products_required}) proved that $5$ products are minimal even against arbitrary nonlinear Boolean decoders. In Wave~2, pairwise composition combined that $5$-product basis with a $7$-product division-free Grassmann remainder ($5 + 7 = 12$). The $12$-product identity reduces Eagen's non-native elliptic-curve ZK witness table~\cite{eagen2022divisors} from $817$ to $219$ columns ($3.73\times$) and checks as $209$ bare-kernel \AxiomGate{} theorems in \texttt{Resultant.lean}.
+
+% ============================================================================
+% SECTION 7: ABLATIONS & OPERATING RULES
+% ============================================================================
+\FloatBarrier
+\section{Operational Ablations and Seven Operating Rules}
+\label{sec:ablations}
+
+Table~\ref{tab:ablations} compares four operating configurations across our $2{,}164$-episode ledger. Seven practical rules follow from these measurements:
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Empirical comparison of operating-layer configurations across production cohorts.}}
+\label{tab:ablations}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{0.31\linewidth}rrrY@{}}
+\toprule
+\textbf{Operating Configuration} & \textbf{Seed Tok} & \textbf{Tools/Turn} & \textbf{Stop Rate} & \textbf{Observed Discovery Outcome} \\
+\midrule
+Unreset thread ($>200\text{k}$ tok, $\ge 1$ stop) & $200\text{k}$ to $510\text{k}$ & $32.9$ & $21.9\%$ & Self-imitates reductions; $\ge 4$ compactions lock coordinates \\
+Naive \texttt{Full/Recent} handoff ($52$ snaps) & $54.8\text{k}$ & $36.6$ & $17.1\%$ & Transfers ``Wall'' vocabulary \& pessimism to successor \\
+Native compaction ($1$ to $3$ cycles, active) & $31.4\text{k}$ & $51.9$ & $1.2\%$ & Preserves single-ansatz momentum; locks past $\ge 4$ cycles \\
+\rowcolor{oiGreen!7}
+\textbf{Amnesic Orchestration (\textsc{LABRAT} + \textsc{ChatSnap})} & \textbf{1.8k to 8.4k} & \textbf{51.5 to 66.1} & \textbf{$<$1.6\%} & \textbf{97.1k median ep.\ out tok; 2,032} \AxiomGate \textbf{ proofs \& bounds} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+
+\begin{enumerate}[leftmargin=1.7em, itemsep=2pt, topsep=3pt]
+  \item \textbf{Reset at the 200k Character Cliff.} Token recall holds past $500\text{k}$ tokens, while RLHF closure self-imitates; switch to a $1.8\text{k}$-token \texttt{Carry} seed whenever $\ge 4$ compactions accumulate or a reduction stop fires.
+  \item \textbf{Carry verified code and receipts, never assistant prose.} Strip dead-end docstring banners under \texttt{ast.parse} and split every wave $50/50$ across \texttt{full} and \texttt{amnesia} boundaries.
+  \item \textbf{Separate constructive Wave~1 \texttt{propose} from cross-family Wave~2 \texttt{falsify}.} Forbid early impossibility pivots during invention and assign referees from a different model family.
+  \item \textbf{Enforce the 20/80 One-Pass Referee Law.} Require reproducible counterexamples in a single pass, fix quantifier or pole bugs, and return to code execution.
+  \item \textbf{Falsify in multi-ring code first; prove in zero-import \AxiomGate{} Lean~4 second.} Fast checks over $\mathbb{Z}, \mathbb{F}_2, \mathbb{Z}/2^{64}\mathbb{Z}$, and dual primes reject false conjectures in seconds; bare-kernel proofs then check in $<58\text{s}$.
+  \item \textbf{Pair upper-bound search with \texttt{flip-polarity} right-way reductions.} Prove hard security floors ($\text{3-SAT} \le I_{\mathrm{arb}}$, $2^{128}$ \texttt{secp256k1} security) with the same verification standard as upper-bound constructions.
+  \item \textbf{Distill failures into \textsc{Hermes Agent} \texttt{SKILL.md} priors.} Convert retracted claims and recurring fallacies into modular skills and single-call RPC checks without bloating base prompts.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 8: RELATED WORK & CONCLUSION
+% ============================================================================
+\section{Related Work and Conclusion}
+\label{sec:related}
+
+Program-search systems including \textsc{FunSearch}~\cite{romeraparedes2024funsearch} and \textsc{AlphaEvolve}~\cite{novikov2025alphaevolve} coupled LLM mutations with programmatic evaluators on single-function kernels, and \textsc{SWE-agent}~\cite{yang2024sweagent}, \textsc{Reflexion}~\cite{shinn2023reflexion}, \textsc{Tree of Thoughts}~\cite{yao2023tot}, process supervision~\cite{lightman2023verify}, and \textsc{The AI Scientist}~\cite{lu2024aiscientist} introduced agent-computer interfaces and verbal self-reflection. At the runtime layer, \texttt{AIRA\_2}~\cite{hambardzumyan2026aira2} and File-as-Bus progressive disclosure~\cite{chen2026longhorizon} measured how asynchronous scheduling and compact file state govern multi-hour ML engineering. In pure mathematics, \textsc{FrontierMath}~\cite{glazer2024frontiermath} and \texttt{openai/math}~\cite{openai2026math,snell2024testtime} tested single-model extended thinking on open problems, and \emph{context rot} benchmarks~\cite{hong2025contextrot} motivated growing narrative playbooks in \emph{agentic context engineering}~\cite{zhang2025ace}.
+
+Across $2{,}164$ production episodes, exact token retrieval holds at $98.11\%$ past $500\text{k}$ active prompt tokens, while continuous prose history produces \textbf{Frame Lock} above $200\text{k}$ characters. \textbf{Amnesic Orchestration} separates verified state from conversational framing in \textsc{LABRAT}~\cite{barton2026labrat} and \textsc{ChatSnap}. Zero-LLM $1.8\text{k}$-token \textbf{Context Shedding} (\texttt{Carry}) drops prior assistant narrative at every handoff; $50/50$ \texttt{full}/\texttt{amnesia} splits and the Eight-Card Lens Deck distribute short waves ($97.1\text{k}$ median output tokens) across \textbf{Gemini~4 Carbon}, \textbf{GPT-6.2/6.3 Astra}, \textbf{Claude Fable~5.2 / Opus~5.5}, \textbf{Nous Research Hermes~3/4}~\cite{teknium2024hermes3,teknium2025hermes4}, and \textbf{Qwen4}; zero-import \AxiomGate{} Lean~4.37.0 kernel checks~\cite{moura2021lean4} verify surviving theorems from scratch in under $58$ seconds; and \textbf{Nous Hermes Agent}~\cite{nous2026hermesagent} records recurring failure modes as reusable \texttt{SKILL.md} procedures and single-call RPC checks. Resetting the conversation preserves search diversity while the workspace accumulates verified code and proofs.
+
+\paragraph{Artifacts and Reproducibility.}
+All $2{,}032$ zero-import Lean~4.37.0 proofs, multi-ring Python verifiers, Groebner certificates, and the $L_q[1/2]$ finite-scale audit are openly available at \url{https://github.com/ProjectDXAI/math}. The \textsc{LABRAT} runtime is available at \url{https://github.com/ProjectDXAI/labrat}, and companion operating-layer fleet datasets are hosted at \url{https://www.dxrg.ai/research}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -12,6 +12,9 @@ papers/*/*.out
 papers/*/*.toc
 papers/*/*.blg
 papers/*/*.synctex.gz
+papers/*/figures/*.aux
+papers/*/figures/*.log
+papers/*/figures/*.out
 
 # Python & OS clutter
 __pycache__/

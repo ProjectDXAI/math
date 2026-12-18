@@ -1,0 +1,76 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{slateDark}{HTML}{1E293B}
+\definecolor{slateBg}{HTML}{F8FAFC}
+\definecolor{slateBorder}{HTML}{CBD5E1}
+
+\newcommand{\resultcard}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \filldraw[fill=slateBg, draw=slateBorder, line width=0.9pt, rounded corners=4pt] (0,0) rectangle (3.55, 2.05);
+    \node[font=\sffamily\scriptsize\bfseries, text=slateDark] at (1.775, 1.72) {#3};
+    \node[font=\sffamily\large\bfseries] at (1.775, 1.05)
+      {{\color{slateDark!75}#4}$\;\rightarrow\;${\color{oiGreen!80!black}#5}};
+    \node[font=\sffamily\scriptsize, text=slateDark!90] at (1.775, 0.36) {#6};
+  \end{scope}
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+
+% PANEL A: Four Physical-Unit Breakthrough Transformation Cards (7.4cm wide)
+\node[font=\sffamily\footnotesize\bfseries, text=slateDark] at (3.70, 4.72)
+  {A. Finite-Scale Bound Breaks in Physical Units};
+
+\resultcard{0.0}{2.35}{Monic Cubic Resultant}{15}{12}{Multiplications (any ring $R$)}
+\resultcard{3.85}{2.35}{EC ZK Witness Columns}{817}{219}{$3.73\times$ smaller ($-73.2\%$)}
+\resultcard{0.0}{0.0}{All-Density Subset-Sum}{$2^{0.50n}$}{$2^{0.34n}$}{Time across all $\rho \in (0,\infty)$}
+\resultcard{3.85}{0.0}{Doubling-Orbit RAM}{256 GiB}{84 KiB}{$3.18\times 10^6\times$ compression}
+
+% PANEL B: Five Model Families, Five Research Roles + Explicit OPEN-WEIGHT Badges
+\begin{scope}[shift={(8.05, 0.0)}]
+  \node[font=\sffamily\footnotesize\bfseries, text=slateDark] at (4.35, 4.72)
+    {B. Five Model Families, Five Research Roles};
+
+  % Row 1: Gemini 4 Carbon
+  \filldraw[fill=oiBlue!6, draw=oiBlue!45, rounded corners=3.5pt] (0, 3.64) rectangle (8.70, 4.36);
+  \node[fill=oiBlue, text=white, rounded corners=2.5pt, minimum width=2.45cm, minimum height=0.46cm, font=\sffamily\scriptsize\bfseries] at (1.35, 4.00) {Gemini 4 Carbon};
+  \node[anchor=west, font=\sffamily\scriptsize, text=slateDark] at (2.72, 4.11) {\textbf{Explorer \& Assessor} $\cdot$ 41.4 tools/turn};
+  \node[anchor=west, font=\sffamily\tiny, text=slateDark!80] at (2.72, 3.84) {108,562 steps $\cdot$ Symbolic synthesis \& trajectory health};
+
+  % Row 2: GPT-6.2/6.3 Astra
+  \filldraw[fill=oiVerm!6, draw=oiVerm!45, rounded corners=3.5pt] (0, 2.73) rectangle (8.70, 3.45);
+  \node[fill=oiVerm, text=white, rounded corners=2.5pt, minimum width=2.45cm, minimum height=0.46cm, font=\sffamily\scriptsize\bfseries] at (1.35, 3.09) {GPT-6.2/6.3 Astra};
+  \node[anchor=west, font=\sffamily\scriptsize, text=slateDark] at (2.72, 3.20) {\textbf{Clocked Search \& 1-Pass Referee} $\cdot$ 1.6\% stops};
+  \node[anchor=west, font=\sffamily\tiny, text=slateDark!80] at (2.72, 2.93) {49,157 steps $\cdot$ C++20 drill \& 20/80 quantifier triage};
+
+  % Row 3: Claude Fable / Opus
+  \filldraw[fill=oiGreen!7, draw=oiGreen!50!black, rounded corners=3.5pt] (0, 1.82) rectangle (8.70, 2.54);
+  \node[fill=oiGreen!85!black, text=white, rounded corners=2.5pt, minimum width=2.45cm, minimum height=0.46cm, font=\sffamily\scriptsize\bfseries] at (1.35, 2.18) {Claude Fable / Opus};
+  \node[anchor=west, font=\sffamily\scriptsize, text=slateDark] at (2.72, 2.29) {\textbf{Bare-Kernel Formalizer} $\cdot$ \textbf{69.1k} out tok/ep};
+  \node[anchor=west, font=\sffamily\tiny, text=slateDark!80] at (2.72, 2.02) {0.0\% stop rate $\cdot$ 2,032 zero-import \texttt{[]} Lean~4 proofs};
+
+  % Row 4: Nous Hermes 4 + Agent (OPEN-WEIGHT HIGHLIGHT!)
+  \filldraw[fill=oiPurple!9, draw=oiPurple!80!black, line width=0.95pt, rounded corners=3.5pt] (0, 0.91) rectangle (8.70, 1.63);
+  \node[fill=oiPurple!85!black, text=white, rounded corners=2.5pt, minimum width=2.45cm, minimum height=0.46cm, font=\sffamily\scriptsize\bfseries] at (1.35, 1.27) {Nous Hermes 4};
+  \node[anchor=west, font=\sffamily\scriptsize, text=slateDark] at (2.72, 1.38) {\textbf{Challenger \& Skill Distiller}};
+  \node[fill=oiPurple!20, draw=oiPurple!80!black, rounded corners=2pt, inner xsep=3pt, inner ysep=1pt, font=\sffamily\tiny\bfseries, text=oiPurple!85!black, anchor=east] at (8.55, 1.38) {OPEN-WEIGHT};
+  \node[anchor=west, font=\sffamily\tiny, text=slateDark!85] at (2.72, 1.11) {Anti-sycophancy $\cdot$ Atropos \texttt{<think>} control $\cdot$ 26 \texttt{SKILL.md} priors};
+
+  % Row 5: Qwen4-35B-A3B (OPEN-WEIGHT HIGHLIGHT!)
+  \filldraw[fill=oiAmber!10, draw=oiAmber!85!black, line width=0.95pt, rounded corners=3.5pt] (0, 0.00) rectangle (8.70, 0.72);
+  \node[fill=oiAmber!85!black, text=white, rounded corners=2.5pt, minimum width=2.45cm, minimum height=0.46cm, font=\sffamily\scriptsize\bfseries] at (1.35, 0.36) {Qwen4-35B-A3B};
+  \node[anchor=west, font=\sffamily\scriptsize, text=slateDark] at (2.72, 0.47) {\textbf{Stochastic Rollout \& RLOO Engine}};
+  \node[fill=oiAmber!22, draw=oiAmber!85!black, rounded corners=2pt, inner xsep=3pt, inner ysep=1pt, font=\sffamily\tiny\bfseries, text=oiAmber!80!black, anchor=east] at (8.55, 0.47) {OPEN-WEIGHT};
+  \node[anchor=west, font=\sffamily\tiny, text=slateDark!85] at (2.72, 0.20) {Temp 1.0 zero-SFT learning $\cdot$ 248 episodes $\cdot$ 560-slice replay};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

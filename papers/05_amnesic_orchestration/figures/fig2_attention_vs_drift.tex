@@ -1,0 +1,157 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18, set layers}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{slateDark}{HTML}{1E293B}
+\definecolor{slateBg}{HTML}{F8FAFC}
+\definecolor{slateBorder}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+
+% PANEL A: Exact asymmetric Wilson 95% CIs + clear plateau annotation
+\begin{axis}[
+    name=ax1,
+    width=5.3cm,
+    height=4.7cm,
+    title={\textbf{A. 98.11\% Exact Edits at 500k+}},
+    title style={font=\sffamily\footnotesize, yshift=2pt, text=slateDark},
+    xlabel={Active Prompt Context (tokens)},
+    ylabel={Exact Match / Tool Success (\%)},
+    xlabel style={font=\sffamily\scriptsize},
+    ylabel style={font=\sffamily\scriptsize},
+    ymin=88, ymax=101,
+    xmin=0.5, xmax=7.6,
+    xtick={1,2,3,4,5,6,7},
+    xticklabels={$<50\text{k}$, $75\text{k}$, $150\text{k}$, $250\text{k}$, $350\text{k}$, $450\text{k}$, $500\text{k}+$},
+    xticklabel style={font=\sffamily\scriptsize, rotate=28, anchor=east},
+    ytick={88,92,96,100},
+    yticklabel style={font=\sffamily\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed, gray!30},
+    axis line style={slateDark!65},
+]
+\draw[densely dashed, oiGreen!80!black, line width=0.9pt] (axis cs:0.5,98.0) -- (axis cs:7.6,98.0);
+\addplot[
+    color=slateDark!55,
+    line width=1.0pt,
+    dashed,
+    mark=square*,
+    mark size=1.5pt
+] coordinates {
+    (1, 98.12) (2, 97.17) (3, 96.27) (4, 96.46) (5, 96.86) (6, 97.55) (7, 97.69)
+};
+\addplot[
+    color=oiBlue,
+    line width=1.5pt,
+    mark=*,
+    mark size=2.1pt,
+    error bars/.cd,
+    y dir=both,
+    y explicit,
+    error bar style={line width=0.85pt, oiBlue}
+] coordinates {
+    (1, 94.95) += (0, 2.87) -= (0, 6.23)
+    (2, 97.36) += (0, 1.03) -= (0, 1.67)
+    (3, 98.34) += (0, 0.47) -= (0, 0.67)
+    (4, 98.02) += (0, 0.42) -= (0, 0.53)
+    (5, 97.59) += (0, 0.47) -= (0, 0.59)
+    (6, 97.88) += (0, 0.45) -= (0, 0.57)
+    (7, 98.11) += (0, 1.02) -= (0, 2.16)
+};
+\node[anchor=south, font=\sffamily\scriptsize\bfseries, text=oiBlue] at (axis cs:3.1, 98.85) {98.34\%};
+\node[anchor=north east, font=\sffamily\scriptsize\bfseries, text=oiBlue, fill=white, inner sep=1.5pt] at (axis cs:7.45, 95.6) {98.11\%};
+\node[anchor=south west, font=\sffamily\scriptsize, align=left, fill=white, draw=slateBorder, rounded corners=2pt, inner sep=2.5pt] at (axis cs:0.75, 88.45) {
+  {\color{oiBlue}\textbf{$\bullet$ \texttt{edit\_file}}} ($n=12{,}693$)\\
+  {\color{slateDark!75}$\blacksquare$ All tools} ($n=123{,}786$)\\
+  {\color{oiGreen!75!black}\textbf{No decay ($r=+0.0081$)}}
+};
+\end{axis}
+
+% PANEL B: Physical 200k-Char Boundary with Shaded Drift Zone & Exact Counts
+\begin{axis}[
+    name=ax2,
+    at={(ax1.east)},
+    anchor=west,
+    xshift=1.45cm,
+    width=5.1cm,
+    height=4.7cm,
+    title={\textbf{B. All 18 Stops $>$ 200k Chars}},
+    title style={font=\sffamily\footnotesize, yshift=2pt, text=slateDark},
+    xlabel={Cumulative Thread Length (chars)},
+    ylabel={Share of Reduction Stops (\%)},
+    xlabel style={font=\sffamily\scriptsize},
+    ylabel style={font=\sffamily\scriptsize},
+    ybar,
+    bar width=15pt,
+    ymin=0, ymax=98,
+    xmin=0.4, xmax=4.6,
+    xtick={1,2,3,4},
+    xticklabels={$<50\text{k}$, $50\text{--}200\text{k}$, $200\text{--}500\text{k}$, $500\text{k}+$},
+    xticklabel style={font=\sffamily\scriptsize, rotate=22, anchor=east},
+    ytick={0,25,50,75},
+    yticklabel style={font=\sffamily\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed, gray!30},
+    axis line style={slateDark!65},
+]
+\begin{pgfonlayer}{axis background}
+  \fill[oiVerm!7] (axis cs:2.5,0) rectangle (axis cs:4.6,98);
+\end{pgfonlayer}
+\addplot[fill=oiVerm!82, draw=oiVerm!95!black, line width=0.85pt] coordinates {
+    (1, 0.0) (2, 0.0) (3, 22.2) (4, 77.8)
+};
+\draw[dashed, line width=1.2pt, oiVerm!90!black] (axis cs:2.5,0) -- (axis cs:2.5,95);
+\node[font=\sffamily\scriptsize\bfseries, text=oiGreen!75!black] at (axis cs:1, 6.5) {0/18};
+\node[font=\sffamily\scriptsize\bfseries, text=oiGreen!75!black] at (axis cs:2, 6.5) {0/18};
+\node[font=\sffamily\scriptsize\bfseries, text=oiVerm!90!black] at (axis cs:3, 28.5) {4/18};
+\node[font=\sffamily\scriptsize\bfseries, text=oiVerm!90!black] at (axis cs:4, 84.5) {14/18};
+\node[anchor=north west, font=\sffamily\scriptsize, align=left, text=slateDark] at (axis cs:0.48, 92) {
+  \textbf{\color{oiGreen!75!black}0 stops $<200\text{k}$}\\
+  402 turns\\
+  1,890 tools
+};
+\end{axis}
+
+% PANEL C: Unscaled Direct Paired Comparisons in Native Units (No ÷300!)
+\begin{scope}[shift={([xshift=1.35cm]ax2.east)}]
+  \node[font=\sffamily\footnotesize\bfseries, text=slateDark] at (2.55, 2.25)
+    {C. 32.4\% Fewer Tools After 1 Stop};
+
+  \filldraw[fill=slateBg, draw=slateBorder, rounded corners=4pt] (0, -1.65) rectangle (5.15, 1.85);
+
+  % Metric 1: Tools per turn (48.7 -> 32.9)
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=slateDark] at (0.20, 1.48)
+    {Tool Executions per Turn ($200\text{k}+$ tok)};
+  \fill[oiBlue!85, rounded corners=1.5pt] (0.20, 1.05) rectangle (3.50, 1.28);
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiBlue] at (3.58, 1.16) {48.7 {\tiny(0 stops)}};
+
+  \fill[oiVerm!85, rounded corners=1.5pt] (0.20, 0.72) rectangle (2.43, 0.95);
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiVerm!90!black] at (2.51, 0.83) {32.9 {\tiny($\ge 1$ stop)}};
+  \node[anchor=east, font=\sffamily\footnotesize\bfseries, text=oiVerm!90!black] at (4.98, 0.46) {$-$32.4\% effort};
+
+  \draw[gray!35] (0.20, 0.18) -- (4.95, 0.18);
+
+  % Metric 2: Reasoning characters per turn (15,427 -> 9,347)
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=slateDark] at (0.20, -0.10)
+    {Internal Reasoning Chars per Turn};
+  \fill[oiBlue!85, rounded corners=1.5pt] (0.20, -0.53) rectangle (3.50, -0.30);
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiBlue] at (3.58, -0.42) {15,427};
+
+  \fill[oiVerm!85, rounded corners=1.5pt] (0.20, -0.86) rectangle (2.20, -0.63);
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiVerm!90!black] at (2.28, -0.75) {9,347};
+  \node[anchor=east, font=\sffamily\footnotesize\bfseries, text=oiVerm!90!black] at (4.98, -1.12) {$-$39.4\% depth};
+
+  \node[anchor=west, font=\sffamily\tiny, text=slateDark!80] at (0.20, -1.45)
+    {Controlled $200\text{k}+$ band: $n=112$ clean vs.\ $n=229$ post-stop turns};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

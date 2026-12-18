@@ -1,0 +1,124 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{slateDark}{HTML}{1E293B}
+\definecolor{slateBg}{HTML}{F8FAFC}
+\definecolor{slateBorder}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Latex,
+    stage/.style={draw=slateBorder, rounded corners=4pt, fill=white, line width=0.9pt, align=center, inner sep=5.5pt},
+    flow/.style={-{Latex[length=2.4mm,width=1.7mm]}, line width=1.2pt, draw=slateDark!85},
+    pill/.style={rounded corners=3pt, inner xsep=6pt, inner ysep=3.5pt, font=\sffamily\footnotesize\bfseries}
+]
+
+% Outer 16.6cm frame (1:1 match with \textwidth so fonts stay ~8.5-10pt!)
+\fill[slateBg, rounded corners=6pt, draw=slateBorder, line width=1pt] (-0.2,-5.85) rectangle (16.5,2.75);
+\node[anchor=west, font=\sffamily\bfseries\normalsize, text=slateDark] at (0.1, 2.32)
+  {Amnesic Orchestration via Context Shedding};
+\node[anchor=east, font=\sffamily\scriptsize\bfseries, text=oiBlue] at (16.2, 2.32)
+  {Adapted LABRAT Population Runtime + ChatSnap Operating Layer};
+
+% 1. Drift Detected
+\node[stage, fill=oiVerm!6, draw=oiVerm!75, text width=2.55cm, minimum height=2.55cm] (drift) at (1.35, 0.35) {
+  {\bfseries\color{oiVerm}1. Drift Watch}\\[3pt]
+  {\scriptsize Cross-surface logs}\\[-1pt]
+  {\scriptsize (\texttt{claude}, \texttt{codex}, \texttt{agy})}\\[4pt]
+  {\scriptsize $\bullet$ $>200\text{k}$ Stop Cliff}\\[-1pt]
+  {\scriptsize $\bullet$ $\ge 4\times$ Compaction Rut}\\[-1pt]
+  {\scriptsize $\bullet$ Premature ``Wall''}
+};
+
+% 2. Prominent Carry Compiler
+\node[stage, fill=oiGreen!8, draw=oiGreen!80!black, line width=1.45pt, text width=2.95cm, minimum height=2.55cm] (carry) at (4.75, 0.35) {
+  {\bfseries\color{oiGreen!75!black}2. \texttt{Carry} Compiler}\\[3pt]
+  {\normalsize\bfseries\color{slateDark}54.8k $\to$ 1.8k}\\[-1pt]
+  {\scriptsize\bfseries\color{oiGreen!75!black}$30.4\times$ cut $\cdot$ 0 LLM calls}\\[4pt]
+  {\scriptsize Verbatim problem +}\\[-1pt]
+  {\scriptsize AST \texttt{carry-code} + receipts}\\[-1pt]
+  {\scriptsize \emph{Zero assistant prose}}
+};
+
+% 3. Explicit 50/50 Memory Split Branches
+\node[stage, fill=oiBlue!6, draw=oiBlue!70, text width=2.25cm, minimum height=1.10cm] (full) at (8.15, 1.05) {
+  {\scriptsize\bfseries\color{oiBlue}50\% \texttt{full}}\\[-1pt]
+  {\tiny Tested scope + verifier}
+};
+\node[stage, fill=oiAmber!10, draw=oiAmber!85!black, text width=2.25cm, minimum height=1.10cm] (amn) at (8.15, -0.35) {
+  {\scriptsize\bfseries\color{oiAmber!80!black}50\% \texttt{amnesia}}\\[-1pt]
+  {\tiny Clean anchor + verifier}
+};
+
+% 4. Wave 1 Propose + 8-Card Lens Deck
+\node[stage, fill=oiAmber!7, draw=oiAmber!85!black, text width=2.65cm, minimum height=2.55cm] (w1) at (11.40, 0.35) {
+  {\bfseries\color{oiAmber!75!black}3. Wave 1: Propose}\\[3pt]
+  {\scriptsize \textbf{Eight-Card Lens Deck}}\\[-1pt]
+  {\tiny \texttt{[01..08]} dealt disjointly}\\[4pt]
+  {\scriptsize \textbf{5 Model Families:}}\\[-1pt]
+  {\tiny Carbon $\cdot$ Astra $\cdot$ Fable}\\[-1pt]
+  {\tiny \textbf{Nous Hermes 4} $\cdot$ Qwen4}
+};
+
+% 5. Wave 2 Cross-Family Falsify + Compose
+\node[stage, fill=oiBlue!5, draw=oiBlue!75, text width=2.55cm, minimum height=2.55cm] (w2) at (14.80, 0.35) {
+  {\bfseries\color{oiBlue}4. Wave 2: Hybrid}\\[3pt]
+  {\scriptsize Auto-harvest receipts:}\\[4pt]
+  {\scriptsize $\bullet$ \textbf{1-Pass Referee}}\\[-1pt]
+  {\tiny (Cross-family cold audit)}\\[2pt]
+  {\scriptsize $\bullet$ \textbf{Pairwise Compose}}\\[-1pt]
+  {\tiny (\texttt{{-}{-}compose-pairs})}
+};
+
+% BOTTOM ROW RIGHT: Verification Gate
+\node[stage, fill=oiPurple!8, draw=oiPurple!80!black, line width=1.2pt, text width=6.55cm, minimum height=1.75cm] (gate) at (12.75, -3.35) {
+  {\bfseries\color{oiPurple!80!black}5. External Verification Gate (\texttt{challenge.py})}\\[2pt]
+  {\scriptsize Read-only \texttt{0444 SHA-256} targets $\cdot$ Multi-ring falsifiers ($\mathbb{Z}, \mathbb{F}_2, \mathbb{Z}/2^{64}\mathbb{Z}, p_{31}, p_{\mathrm{secp}}$)}\\[-1pt]
+  {\scriptsize Bare-kernel Lean~4.37.0 Comparator $\cdot$ \textbf{Zero \texttt{import}s} $\cdot$ \textbf{Axioms \texttt{[]}} $\cdot$ Inhabited witnesses}
+};
+
+% BOTTOM ROW LEFT: File-as-Bus Ledger + Hermes Agent Skill Loop
+\node[stage, fill=white, draw=slateDark!65, line width=1.0pt, text width=7.25cm, minimum height=1.75cm] (ledger) at (3.95, -3.35) {
+  {\bfseries\color{slateDark}6. LABRAT File-as-Bus Ledger \& Hermes Skill Loop}\\[2pt]
+  {\scriptsize \textbf{Promote:} Mints family credits $\to$ \texttt{live\_claim\_board.json} \& reusable \textbf{Hermes \texttt{SKILL.md}} priors}\\[-1pt]
+  {\scriptsize \textbf{Freeze:} 2 flat epochs trigger \texttt{{-}{-}optimization-guard strict} $\to$ \texttt{FROZEN\_APPROACHES.json} + reset}
+};
+
+% Bottom Iconic Rule Banner
+\node[pill, fill=slateDark, text=white, minimum width=16.25cm, align=center] at (8.15, -5.15) {
+  Workers produce artifacts. Verifiers decide. $\;\cdot\;$ Median episode: 97,067 output tokens (38 steps) $\;\cdot\;$ 2,032 \texttt{[]} Lean proofs ($<$58s)
+};
+
+% Clean high-contrast arrows
+\draw[flow, oiVerm!85!black] (drift.east) -- (carry.west);
+\draw[flow, oiGreen!75!black] ([yshift=0.35cm]carry.east) -- (full.west);
+\draw[flow, oiGreen!75!black] ([yshift=-0.35cm]carry.east) -- (amn.west);
+\draw[flow, oiBlue] (full.east) -- ([yshift=0.35cm]w1.west);
+\draw[flow, oiAmber!85!black] (amn.east) -- ([yshift=-0.35cm]w1.west);
+\draw[flow, slateDark] (w1.east) -- (w2.west);
+
+% Wave 2 down into Verification Gate
+\draw[flow, oiPurple!85!black, line width=1.4pt] (w2.south) -- ++(0,-0.62) -| ([xshift=1.6cm]gate.north)
+  node[pos=0.78, right, font=\sffamily\scriptsize\bfseries, text=oiPurple!85!black] {candidates};
+
+% Gate left into Ledger
+\draw[flow, oiPurple!85!black, line width=1.4pt] (gate.west) -- (ledger.east)
+  node[midway, above, yshift=1pt, font=\sffamily\scriptsize\bfseries, text=oiPurple!85!black] {pass / freeze};
+
+% Two prominent feedback loops from Ledger back up to Carry and Wave 1
+\draw[flow, oiGreen!75!black, line width=1.5pt] ([xshift=-0.5cm]ledger.north) -- ++(0,0.68) -| (carry.south)
+  node[pos=0.45, below, yshift=-1pt, font=\sffamily\scriptsize\bfseries, text=oiGreen!75!black] {de-framed \texttt{Carry} reset};
+\draw[flow, dashed, oiPurple!85!black, line width=1.4pt] ([xshift=2.3cm]ledger.north) -- ++(0,0.42) -| (w1.south)
+  node[pos=0.30, below, font=\sffamily\scriptsize\bfseries, text=oiPurple!85!black] {minted credits + \texttt{SKILL.md}};
+
+\end{tikzpicture}
+\end{document}

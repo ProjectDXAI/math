@@ -7,6 +7,7 @@
   <a href="papers/02_plucker_channels_and_lcp/main.pdf">Paper II (Compound Plucker, Channels &amp; LCP)</a> ·
   <a href="papers/03_coalescence_fibring_and_tomography/main.pdf">Paper III (Entropic Fibring, Coalescence &amp; Tomography)</a> ·
   <a href="papers/04_nodal_cuspidal_lhalf_audit/main.pdf">Audit IV (Nodal &amp; Cuspidal L[1/2] Bounds)</a> ·
+  <a href="papers/05_amnesic_orchestration/main.pdf">Paper V (Amnesic Orchestration)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
   <a href="lean_bundle/">Lean 4 (3,762 Theorems)</a>
 </p>
@@ -21,6 +22,7 @@
 | **II. Compound Plucker Contraction for Division-Free Resultants, Bipartite Separation Rank of Dynamical Channels, and Rank-2 Cauchy-Loewner Complementarity**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 12 pages (`cs.AI, cs.SC, cs.CC, cs.DS, cs.GT`)<br>[PDF](papers/02_plucker_channels_and_lcp/main.pdf) · [Download](papers/02_plucker_channels_and_lcp/main.pdf?raw=1) · [TeX](papers/02_plucker_channels_and_lcp/main.tex) · [Verifier](verifiers/verify_plucker_channels_and_lcp.py) | **3 standalone zero-import Lean 4.37.0 modules** (`5,978` lines, `600` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/plucker_channels/`](lean_bundle/plucker_channels/)): `26`-mul monic $\mathrm{Res} _ {4,4}$ and `30`-mul $\mathrm{Res} _ {5,4}$, Ritt integrability vs. bipartite channel rank, Dickson partial-cycle rank-loss law, and $O(n)$ Rank-2 Cauchy-Loewner Principal Pivot Transforms for Homogeneous Linear Complementarity |
 | **III. Non-Homomorphic Entropic Fibring, Harmonic Coalescence Duality, Zero-Collision Frontier Rings, and Higher-Moment Matrix Tomography**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 11 pages (`cs.AI, cs.DS, cs.IT, cs.CC, cs.DM`)<br>[PDF](papers/03_coalescence_fibring_and_tomography/main.pdf) · [Download](papers/03_coalescence_fibring_and_tomography/main.pdf?raw=1) · [TeX](papers/03_coalescence_fibring_and_tomography/main.tex) · [Verifier](verifiers/verify_coalescence_fibring_and_tomography.py) | **4 standalone zero-import Lean 4.37.0 modules** (`11,133` lines, `1,130` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/coalescence_tomography/`](lean_bundle/coalescence_tomography/)): non-homomorphic PFR entropic Ruzsa fibring (even on non-abelian groups), $\Theta(j \log j)$ harmonic coalescence & Shannon-Kingman space-time duality, zero-collision modulo $2j$ circular frontier rings, exponent `1.0625` Toeplitz-harmonic filtering, and Prouhet-Thue-Morse moment non-uniqueness |
 | **IV. Exact Finite-Scale Bounds and 1D/2D Algebraic-Group Obstructions for Nodal and Cuspidal $L _ q[1/2]$ Elliptic-Net Algorithms**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 6 pages (`cs.CR, cs.SC, math.NT, math.AG`)<br>[PDF](papers/04_nodal_cuspidal_lhalf_audit/main.pdf) · [Download](papers/04_nodal_cuspidal_lhalf_audit/main.pdf?raw=1) · [TeX](papers/04_nodal_cuspidal_lhalf_audit/main.tex) · [Summary](papers/04_nodal_cuspidal_lhalf_audit/README.md) · [Verifier](verifiers/verify_nodal_cuspidal_lhalf_audit.py) | Exact $\mathbb{F} _ p(S)$ rational-function Stickelberger recovery on $E _ S^{\mathrm{cusp}} : y^2 = x^3 + 7S$, all-orders $\wp'' = 6\wp^2$ cuspidal degree $6m$ positivity, 2D $(\mathbb{G} _ m)^2$ Newton-polygon/UFD single-divisor Laurent non-divisibility, and 80-digit coercivity-certified `256`-bit surrogate upper-bound minima |
+| **V. Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 15 pages (`cs.AI`)<br>[PDF](papers/05_amnesic_orchestration/main.pdf) · [Download](papers/05_amnesic_orchestration/main.pdf?raw=1) · [TeX](papers/05_amnesic_orchestration/main.tex) · [Summary](papers/05_amnesic_orchestration/README.md) · [Figures](papers/05_amnesic_orchestration/figures/) | Multi-model agentic systems study (`LABRAT` + `ChatSnap`) across `809` long-context sessions (`98.11%` exact edit recall past `500k` tokens; `-32.4%` tool drop from **Frame Lock** after `1` stop past `200k` chars), `54.8k` to `1.8k`-token zero-LLM `Carry` **Context Shedding**, `97,067` median output tokens/episode (`1,916` math episodes), and 5-family role division (**Gemini 4 Carbon**, **GPT-6.2/6.3 Astra**, **Claude Fable 5.2 / Opus 5.5**, **Nous Research Hermes 3/4 + Hermes Agent**, and **Qwen4**) |
 
 ---
 
@@ -28,11 +30,12 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (53 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (68 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
-│   └── 04_nodal_cuspidal_lhalf_audit/
+│   ├── 04_nodal_cuspidal_lhalf_audit/
+│   └── 05_amnesic_orchestration/
 ├── lean_bundle/                               # 18 zero-import Lean 4.37.0 modules (43,072 lines, 3,762 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
@@ -156,7 +159,7 @@ def resultant_monic_quartic_26_muls(a, b):
 ## About, Multi-Model Autoresearch Stack, and Provenance
 
 ### Internal Multi-Model Autoresearch Architecture
-These results were generated and verified using DX Research Group's internal autonomous research and formal-verification platform (`dxrg.ai`, `@DXRGai`), building on the deterministic operating-layer control methodology introduced in `arXiv:2604.26091` and `arXiv:2609.05663`. Rather than relying on a single model family or open-loop prompting, our internal research engine coordinates competing multi-branch discovery, cross-model adversarial refutation, symbolic computer-algebra checks, and bare-kernel Lean 4 gating across an ensemble of four frontier model families: **Claude Fable**, **GPT Astra**, **Qwen4**, and **Gemini 4 Carbon**. In our exploration of different agent harnesses across these runs, Nous Research's [Hermes Agent](https://github.com/NousResearch/hermes-agent) ([`@NousResearch`](https://x.com/NousResearch)) base setup performed best for most models.
+These results were generated and verified using DX Research Group's internal autonomous research and formal-verification platform (`dxrg.ai`, `@DXRGai`), documented in **[Paper V: Amnesic Orchestration](papers/05_amnesic_orchestration/main.pdf)** and building on the deterministic operating-layer control methodology introduced in `arXiv:2604.26091` and `arXiv:2609.05663`. Instead of running a single model family in one unbroken narrative thread, our internal engine (`LABRAT` + `ChatSnap`) coordinates short multi-branch waves (`97,067` median output tokens per episode from `1.8k`-token deterministic `Carry` seeds), cross-model adversarial refutation, symbolic multi-ring computer-algebra checks, and bare-kernel Lean 4 gating across five complementary model families: **Claude Fable**, **GPT Astra**, **Nous Research Hermes 3/4 + [Hermes Agent](https://github.com/NousResearch/hermes-agent)** ([`@NousResearch`](https://x.com/NousResearch)), **Qwen4**, and **Gemini 4 Carbon**.
 
 This public repository releases self-contained algebraic, combinatorial, information-theoretic, and optimization slices from a much broader internal body of mathematical research at DXRG covering stochastic market microstructure, non-convex and combinatorial optimization, and sequential decision-making under uncertainty, which we actively deploy in our live agentic trading system on **[DXAP.ai](https://www.dxap.ai/)**.
 

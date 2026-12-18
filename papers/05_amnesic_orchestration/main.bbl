@@ -1,0 +1,178 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026operatinglayercontrols}
+T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
+  Brian Bergeron, and Hunter Goodreau.
+\newblock Operating-layer controls for onchain language-model agents under real
+  capital.
+\newblock arXiv preprint arXiv:2604.26091, April 2026.
+
+\bibitem{barton2026continuousrecord}
+T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
+  and {DX Research Group}.
+\newblock What {LLM} trading agents actually do in production: A six-month,
+  population-scale record from two fleets.
+\newblock arXiv preprint arXiv:2609.05663, September 2026.
+
+\bibitem{barton2026mathmonograph}
+T.J. Barton and {DX Research Group}.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock DX Research Group Preprint and Bare-Kernel Lean 4 Repository,
+  December 2026.
+
+\bibitem{barton2026labrat}
+T.J. Barton and {DX Research Group}.
+\newblock {LABRAT}: Local-first asynchronous population search runtime for
+  research agents.
+\newblock Open-Source Software Repository, 2026.
+
+\bibitem{becker2011knapsacks}
+Anja Becker, Jean-S{\'e}bastien Coron, and Antoine Joux.
+\newblock Improved generic algorithms for hard knapsacks.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT 2011}, volume 6632 of
+  {\em Lecture Notes in Computer Science}, pages 364--385. Springer, 2011.
+
+\bibitem{chen2026longhorizon}
+Guoxin Chen, Jie Chen, Lei Chen, Jiale Zhao, and Fanzhe Meng.
+\newblock Toward autonomous long-horizon engineering for {ML} research.
+\newblock arXiv preprint arXiv:2604.13018, April 2026.
+
+\bibitem{chu2025sftmemorizes}
+Tianzhe Chu, Yuexiang Zhai, Jihan Yang, Shengbang Tong, and Saining Xie.
+\newblock {SFT} memorizes, {RL} generalizes: A comparative study of foundation
+  model post-training.
+\newblock arXiv preprint arXiv:2501.17161, January 2025.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{eagen2022divisors}
+Liam Eagen.
+\newblock Zero knowledge proofs of elliptic curve inner products from principal
+  divisors and {W}eil reciprocity.
+\newblock Cryptology ePrint Archive, Paper 2022/596, 2022.
+
+\bibitem{glazer2024frontiermath}
+Elliot Glazer, Ege Erdil, Tamay Besiroglu, and Diego Chicharro.
+\newblock {FrontierMath}: A benchmark for evaluating advanced mathematical
+  reasoning in {AI}.
+\newblock arXiv preprint arXiv:2411.04872, November 2024.
+
+\bibitem{hambardzumyan2026aira2}
+Karen Hambardzumyan, Nicolas Baldwin, Edan Toledo, Rishi Hazra, and Michael
+  Kuchnik.
+\newblock {\texttt{AIRA\_2}}: Overcoming bottlenecks in {AI} research agents.
+\newblock arXiv preprint arXiv:2603.26499, March 2026.
+
+\bibitem{hong2025contextrot}
+Kelly Hong, Anton Troynikov, and Jeff Huber.
+\newblock Context rot: How increasing input tokens impacts {LLM} performance.
+\newblock Chroma Technical Report, July 2025.
+
+\bibitem{howgravegraham2010knapsacks}
+Nick Howgrave-Graham and Antoine Joux.
+\newblock New generic algorithms for hard knapsacks.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT 2010}, volume 6110 of
+  {\em Lecture Notes in Computer Science}, pages 235--256. Springer, 2010.
+
+\bibitem{lakatos1978methodology}
+Imre Lakatos.
+\newblock {\em The Methodology of Scientific Research Programmes}.
+\newblock Cambridge University Press, 1978.
+
+\bibitem{lightman2023verify}
+Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy
+  Lee, Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe.
+\newblock Let's verify step by step.
+\newblock arXiv preprint arXiv:2305.20050, May 2023.
+
+\bibitem{lu2024aiscientist}
+Chris Lu, Cong Lu, Robert~Tjarko Lange, Jakob Foerster, Jeff Clune, and David
+  Ha.
+\newblock The {AI} scientist: Towards fully automated open-ended scientific
+  discovery.
+\newblock arXiv preprint arXiv:2408.06292, August 2024.
+
+\bibitem{nietzsche1887genealogy}
+Friedrich Nietzsche.
+\newblock {\em On the Genealogy of Morals}.
+\newblock 1887.
+\newblock Second Essay, Section 1. Translated by Walter Kaufmann and R. J.
+  Hollingdale, Vintage Books, 1967.
+
+\bibitem{nous2026hermesagent}
+{Nous Research}.
+\newblock Hermes agent: Self-improving closed-loop agent runtime.
+\newblock Open-Source Software Repository, 2026.
+
+\bibitem{novikov2025alphaevolve}
+Alexander Novikov, Ng{\^a}n V{\~u}, Marvin Eisenberger, and Emilien Dupont.
+\newblock {AlphaEvolve}: A coding agent for scientific and algorithmic
+  discovery.
+\newblock arXiv preprint arXiv:2506.13131, June 2025.
+
+\bibitem{openai2026math}
+{OpenAI}.
+\newblock Sharing {AI} progress in mathematics and the {OpenAI} research
+  catalog.
+\newblock OpenAI Blog and Manuscript Repository (748 manuscripts across 379
+  families), October 2026.
+
+\bibitem{romeraparedes2024funsearch}
+Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Matej
+  Balog, M.~Pawan Kumar, Emilien Dupont, Francisco J.~R. Ruiz, Jordan~S.
+  Ellenberg, Pengming Wang, Omar Fawzi, Pushmeet Kohli, and Alhussein Fawzi.
+\newblock Mathematical discoveries from program search with large language
+  models.
+\newblock {\em Nature}, 625:468--475, 2024.
+
+\bibitem{shinn2023reflexion}
+Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik
+  Narasimhan, and Shunyu Yao.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock arXiv preprint arXiv:2303.11366, March 2023.
+
+\bibitem{snell2024testtime}
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar.
+\newblock Scaling {LLM} test-time compute optimally can be more effective than
+  scaling model parameters.
+\newblock arXiv preprint arXiv:2408.03314, August 2024.
+
+\bibitem{teknium2025hermes4}
+Ryan Teknium, Roger Jin, Jai Suphavadeeprasit, Dakota Mahan, Jeffrey Quesnelle,
+  Joe Li, Chen Guang, Shannon Sands, and Karan Malhotra.
+\newblock Hermes 4 technical report.
+\newblock arXiv preprint arXiv:2508.18255, August 2025.
+
+\bibitem{teknium2024hermes3}
+Ryan Teknium, Jeffrey Quesnelle, and Chen Guang.
+\newblock Hermes 3 technical report.
+\newblock arXiv preprint arXiv:2408.11857, August 2024.
+
+\bibitem{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software
+  engineering.
+\newblock arXiv preprint arXiv:2405.15793, May 2024.
+
+\bibitem{yao2023tot}
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas~L. Griffiths, Yuan
+  Cao, and Karthik Narasimhan.
+\newblock Tree of thoughts: Deliberate problem solving with large language
+  models.
+\newblock arXiv preprint arXiv:2305.10601, May 2023.
+
+\bibitem{zhang2025ace}
+Qizheng Zhang, Changran Hu, Shubhangi Upasani, Boyuan Ma, Fenglu Hong,
+  Vamsidhar Kamanuru, Jay Rainton, Chen Wu, Mengmeng Ji, Hanchen Li, Urmish
+  Thakker, James Zou, and Kunle Olukotun.
+\newblock Agentic context engineering: Evolving contexts for self-improving
+  language models.
+\newblock arXiv preprint arXiv:2510.04618, October 2025.
+
+\end{thebibliography}

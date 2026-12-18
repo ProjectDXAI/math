@@ -1,0 +1,113 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiAmber}{HTML}{E69F00}
+\definecolor{slateDark}{HTML}{1E293B}
+\definecolor{slateBorder}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize, >=Latex]
+
+% PANEL A: Tight 0..64k axis so the 54.8k vs 1.8k physical bar contrast dominates!
+\begin{axis}[
+    name=p1,
+    width=7.8cm,
+    height=4.8cm,
+    title={\textbf{A. Handoff Footprint: 54.8k $\to$ 1.8k Tokens}},
+    title style={font=\sffamily\footnotesize, yshift=2pt, text=slateDark},
+    xbar,
+    bar width=13pt,
+    bar shift=0pt,
+    xmin=0, xmax=65,
+    ymin=0.4, ymax=4.6,
+    ytick={1,2,3,4},
+    yticklabels={
+      {\textbf{ChatSnap \texttt{Carry}}},
+      {\textbf{\texttt{carry-code}} (\texttt{amnesia})},
+      {Native Compaction},
+      {Narrative Handoff}
+    },
+    yticklabel style={font=\sffamily\scriptsize, align=right},
+    xlabel={Median Seed Prompt Footprint (thousands of tokens)},
+    xlabel style={font=\sffamily\scriptsize},
+    xtick={0,10,20,30,40,50,60},
+    xticklabel style={font=\sffamily\scriptsize},
+    xmajorgrids=true,
+    grid style={dashed, gray!30},
+    axis line style={slateDark!65},
+]
+\addplot[fill=oiGreen!85!black, draw=oiGreen!95!black, line width=0.85pt] coordinates {(1.8, 1)};
+\addplot[fill=oiBlue!80, draw=oiBlue!95!black, line width=0.85pt] coordinates {(8.4, 2)};
+\addplot[fill=oiAmber!80, draw=oiAmber!90!black, line width=0.85pt] coordinates {(31.4, 3)};
+\addplot[fill=oiVerm!82, draw=oiVerm!95!black, line width=0.85pt] coordinates {(54.8, 4)};
+
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiGreen!75!black] at (axis cs:2.6, 1.0) {\textbf{1.8k} (0 prose walls)};
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiBlue] at (axis cs:9.2, 2.0) {\textbf{8.4k} (AST code)};
+\node[anchor=west, font=\sffamily\scriptsize, text=slateDark] at (axis cs:32.2, 3.0) {31.4k ($\ge 4\times$ locks)};
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=oiVerm!90!black] at (axis cs:55.4, 4.0) {\textbf{54.8k}};
+
+% Bold visual compression gesture from 54.8k down to 1.8k
+\draw[->, line width=1.35pt, oiGreen!75!black] (axis cs:54.0, 3.65) to[out=-75, in=10] (axis cs:27.5, 1.12);
+\node[fill=white, draw=oiGreen!75!black, rounded corners=2.5pt, inner sep=3pt, font=\sffamily\footnotesize\bfseries, text=oiGreen!75!black] at (axis cs:50.5, 1.55) {$30.4\times$ smaller};
+\end{axis}
+
+% PANEL B: Median p50 visually highlighted in saturated green below 100k reference line!
+\begin{axis}[
+    name=p2,
+    at={(p1.east)},
+    anchor=west,
+    xshift=1.65cm,
+    width=7.3cm,
+    height=4.8cm,
+    title={\textbf{B. Episode Output Budget ($N=1{,}916$)}},
+    title style={font=\sffamily\footnotesize, yshift=2pt, text=slateDark},
+    ylabel={Generated Output Tokens (thousands)},
+    xlabel={Empirical Episode Quantile (85-Round Crucible)},
+    xlabel style={font=\sffamily\scriptsize},
+    ylabel style={font=\sffamily\scriptsize},
+    ybar,
+    bar width=17pt,
+    bar shift=0pt,
+    ymin=0, ymax=355,
+    xmin=0.4, xmax=5.6,
+    xtick={1,2,3,4,5},
+    xticklabels={{p10}, {p25}, {\textbf{p50 (Median)}}, {p75}, {p90}},
+    xticklabel style={font=\sffamily\scriptsize},
+    ytick={0,50,100,150,200,250,300,350},
+    yticklabel style={font=\sffamily\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed, gray!30},
+    axis line style={slateDark!65},
+]
+\addplot[fill=slateDark!32, draw=slateDark!65, line width=0.8pt] coordinates {
+    (1, 22.6) (2, 45.3) (4, 198.2) (5, 306.7)
+};
+\addplot[fill=oiGreen!85!black, draw=oiGreen!95!black, line width=1.0pt] coordinates {
+    (3, 97.1)
+};
+\draw[densely dashed, line width=1.0pt, slateDark!65] (axis cs:0.4,100.0) -- (axis cs:5.6,100.0);
+\node[anchor=south west, font=\sffamily\scriptsize\bfseries, text=slateDark!80] at (axis cs:0.48, 102) {100k threshold};
+
+\node[font=\sffamily\scriptsize, text=slateDark] at (axis cs:1, 33) {22.6k};
+\node[font=\sffamily\scriptsize, text=slateDark] at (axis cs:2, 56) {45.3k};
+\node[font=\sffamily\footnotesize\bfseries, text=oiGreen!75!black] at (axis cs:3, 114) {97.1k};
+\node[font=\sffamily\scriptsize, text=slateDark] at (axis cs:4, 210) {198.2k};
+\node[font=\sffamily\scriptsize, text=slateDark] at (axis cs:5, 318) {306.7k};
+
+\node[anchor=north west, font=\sffamily\scriptsize, align=left, fill=white, draw=slateBorder, rounded corners=2.5pt, inner sep=3pt] at (axis cs:0.52, 342) {
+  \textbf{\color{oiGreen!75!black}Median: 97,067 tok} (38 steps)\\
+  95\% CI: $[91{,}963,\; 102{,}819]$\\
+  \textbf{1,573 out tok / verified Lean thm}
+};
+\end{axis}
+
+\end{tikzpicture}
+\end{document}
