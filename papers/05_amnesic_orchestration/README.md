@@ -1,8 +1,8 @@
 # Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets
 
 **Authors:** T.J. Barton and DX Research Group ([`dxrg.ai`](https://dxrg.ai) · [`dxap.ai`](https://www.dxap.ai))
-**Date:** December 2026 · 15 pages (`cs.AI`)
-**Links:** [PDF](main.pdf) · [Download](main.pdf?raw=1) · [TeX](main.tex) · [Figures](figures/) · [Lean 4 Modules](../../lean_bundle/) · [Python Verifiers](../../verifiers/)
+**Date:** December 2026 · 15 pages (`arXiv:2612.29781` · `cs.AI`)
+**Links:** [arXiv:2612.29781](https://arxiv.org/abs/2612.29781) · [HF Paper](https://huggingface.co/papers/2612.29781) · [HF Dataset](https://huggingface.co/datasets/DXRG/amnesic-orchestration-and-lean4-math) · [PDF](main.pdf) · [Download](main.pdf?raw=1) · [TeX](main.tex) · [Figures](figures/) · [Lean 4 Modules](../../lean_bundle/) · [Python Verifiers](../../verifiers/)
 
 ## Overview
 

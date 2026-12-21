@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these proofs, circuits, or results, please cite this repository."
+message: "If you use these proofs, circuits, or orchestration methods, please cite the accompanying arXiv preprints and repository."
 title: "Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves"
 authors:
   - family-names: "Barton"
@@ -10,3 +10,10 @@ date-released: "2026-12-17"
 url: "https://github.com/ProjectDXAI/math"
 repository-code: "https://github.com/ProjectDXAI/math"
 license: MIT
+identifiers:
+  - type: other
+    value: "arXiv:2612.29654"
+    description: "Mathematical Monograph and Bare-Kernel Lean 4 Certificates"
+  - type: other
+    value: "arXiv:2612.29781"
+    description: "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets"
