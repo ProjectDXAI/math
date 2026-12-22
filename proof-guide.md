@@ -1,13 +1,13 @@
 # Proof and Audit Guide (`ProjectDXAI/math`)
 
-This guide maps every headline claim across all four works in [`papers/`](papers/) to its standalone zero-import Lean 4.37.0 theorem (`18` modules, `43,072` lines, `3,762` machine-checked theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
+This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`21` modules, `46,311` lines, `3,927` machine-checked theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
 
 ## 1. One-Command Bare-Kernel Verification
 
-Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.0`) and `python3` (`sympy`) can replay the entire repository offline:
+Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.0` / `v4.37.1`) and `python3` (`sympy`, `numpy`) can replay the entire repository offline:
 
 ```bash
-# Run all 18 zero-import Lean 4 modules + all 4 Python verifiers
+# Run all 21 zero-import Lean 4 modules + all 5 Python verifiers
 python3 verifiers/run_all.py
 ```
 
@@ -19,7 +19,8 @@ for f in \
   lean_bundle/*.lean \
   lean_bundle/companions/*.lean \
   lean_bundle/plucker_channels/*.lean \
-  lean_bundle/coalescence_tomography/*.lean; do
+  lean_bundle/coalescence_tomography/*.lean \
+  lean_bundle/elliptic_hgm_kirillov/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -27,6 +28,7 @@ python3 -O verifiers/verify_flagship_certificates.py
 python3 -O verifiers/verify_plucker_channels_and_lcp.py
 python3 -O verifiers/verify_coalescence_fibring_and_tomography.py
 python3 -O verifiers/verify_nodal_cuspidal_lhalf_audit.py
+python3 -O verifiers/verify_g18_hgm_kirillov.py
 ```
 
 ## 2. Exact Claim-to-Kernel Map (Where Formal Proofs End and Finite Certificates Begin)
@@ -41,6 +43,7 @@ python3 -O verifiers/verify_nodal_cuspidal_lhalf_audit.py
 | **`secp256k1` Semaev summation ($5 \cdot 3^{m-1}$, $f _ 4$ rank $\le 3$, $f _ 6$ rank $68 < 70$) & doubling towers** | [`ProofSigned.lean`](lean_bundle/ProofSigned.lean) (`207` `[]` thms), [`DXRG_Flagship_ZeroAxiom_Core.lean`](lean_bundle/DXRG_Flagship_ZeroAxiom_Core.lean) (`28` `[]` thms), [`Sections70.lean`](lean_bundle/Sections70.lean) (`679` `[]` thms), [`CurveSections.lean`](lean_bundle/CurveSections.lean) (`280` `[]` thms), [`FoldCertificates.lean`](lean_bundle/FoldCertificates.lean) (`18` thms), `Wave12*.lean`, `Wave14*.lean` | [Paper I](papers/01_resultants_subset_sum_and_ec_syzygies/main.pdf) Sec. 4 & Sec. 5, [`certificates/graph0..4.json`](certificates/) ($10{,}440$ critical pairs), and two-prime rank checks over $p _ {31}$ and $p _ {\mathrm{secp}}$ ($H _ 5(d) = 1024d - 10260$ at $d _ 5^\star = 23$) |
 | **Two-coset $2B$ moment stencils & Thue-Morse progressions** | [`companions/IntegralSLP.lean`](lean_bundle/companions/IntegralSLP.lean) (`295` `[]` thms): `sharp_single_test`, `adelic_l1_minimum`, `adelic_l2_minimum`; [`companions/MorseWidth.lean`](lean_bundle/companions/MorseWidth.lean) (`86` `[]` thms): `exact_endpoint_lower`, `minimum_is_achieved`, `least_step_from_four` | [Paper I](papers/01_resultants_subset_sum_and_ec_syzygies/main.pdf) Sec. 6 & Sec. 7.2: local carry-split cumulant limit law $(\ln N _ {h,c}) / (\sqrt{h}\ln h) \Rightarrow \lvert Z \rvert / 4$ |
 | **Finite-scale $L _ q[1/2]$ elliptic-net bounds & 1D/2D algebraic-group obstructions** | Rational Weierstrass positivity, Newton-polygon, and $\mathbb{Z}[\omega]$ UFD proofs ([Audit IV](papers/04_nodal_cuspidal_lhalf_audit/main.pdf) Thms. 3.1, 3.2, 4.1) | [`verifiers/verify_nodal_cuspidal_lhalf_audit.py`](verifiers/verify_nodal_cuspidal_lhalf_audit.py): exact $\mathbb{F} _ p(S) \to \mathbb{F} _ p[S]$ Stickelberger clearing (`18/18` vectors), `O_2(Z)` order-3 exclusion, and 80-digit coercivity-certified `256`-bit surrogate minima (`670.77`, `337.11`, `129.17` bits) |
+| **$G _ {18}$ cubic character splitting, Halphen-Gauss-Manin $p$-curvature & affine Kirillov kernels** | [`elliptic_hgm_kirillov/G18CubicCharacterAndGenus2.lean`](lean_bundle/elliptic_hgm_kirillov/G18CubicCharacterAndGenus2.lean) (`62` `[]` thms): `three_torsion_chord_cube_identity`, `three_torsion_orbit_norm_identity`, `three_torsion_orbit_linear_law`, `euv_discriminant_and_j_isogeny`, `x1_three_universal_curve_invariants`, `genus2_mobius_sextic_pullback`, `clebsch_invariants_hq_family`; [`HalphenGaussManinCrystalline.lean`](lean_bundle/elliptic_hgm_kirillov/HalphenGaussManinCrystalline.lean) (`49` `[]` thms): `hgm_curve_tangency_conservation`, `hgm_linearized_x_cancellation`, `katz_igusa_pcurvature_rank1_nilpotent`, `artin_schreier_anomalous_cancellation`, `dwork_katz_double_pole_precision_budget`; [`AffineKirillovAndCatalecticant.lean`](lean_bundle/elliptic_hgm_kirillov/AffineKirillovAndCatalecticant.lean) (`54` `[]` thms): `general_D_affine_chord_product_on_curve`, `general_D_affine_dual_curve_on_curve`, `sylvester_waring_rank2_catalecticant_zero`, `prime_order_dag_merge_obstruction` | [Paper VI](papers/06_g18_elliptic_characters_hgm_kirillov/main.pdf) & [`verifiers/verify_g18_hgm_kirillov.py`](verifiers/verify_g18_hgm_kirillov.py): `180/180` exhaustive $A _ 3^{(D)}(Q)$ orbits across $D \in \{1, 2, 3, 5, 7\}$, `28/28` genus-2 M\"obius pullbacks, `3/3` double-pole $k = p^2$ precision-$m = 4$ crossings (`p = 5, 7, 11`), `16/16` Katz-Igusa Jacobian entries, `30/30` zero-lift char-$p$ anomalous logs, `9,216/9,216` general-$D$ affine pair identities, `5.87x` $O(L \cdot p)$ Kirillov matvec demo, rank wall, and catalecticant controls |
 
 ## 3. Explicit Cryptographic Scope Boundary (No Alarmism, No Galactic Claims)
 

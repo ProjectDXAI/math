@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all four deterministic Python certificate verifiers and (unless --python-only
-is passed) all 18 standalone zero-import Lean 4.37.0 modules under bare `lean`.
+Replays all five deterministic Python certificate verifiers and (unless --python-only
+is passed) all 21 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ PYTHON_VERIFIERS = [
     "verify_plucker_channels_and_lcp.py",
     "verify_coalescence_fibring_and_tomography.py",
     "verify_nodal_cuspidal_lhalf_audit.py",
+    "verify_g18_hgm_kirillov.py",
 ]
 
 LEAN_PATTERNS = [
@@ -29,6 +30,7 @@ LEAN_PATTERNS = [
     "lean_bundle/companions/*.lean",
     "lean_bundle/plucker_channels/*.lean",
     "lean_bundle/coalescence_tomography/*.lean",
+    "lean_bundle/elliptic_hgm_kirillov/*.lean",
 ]
 
 
@@ -47,8 +49,8 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 4 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 18 zero-import Lean 4 modules.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 5 Python certificate scripts.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 21 zero-import Lean 4 modules.")
     args = parser.parse_args()
 
     t_start = time.perf_counter()
@@ -60,8 +62,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 18:
-            raise RuntimeError(f"Expected 18 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 21:
+            raise RuntimeError(f"Expected 21 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

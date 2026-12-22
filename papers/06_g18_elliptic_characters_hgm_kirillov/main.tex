@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Exact G18 Cubic Character-Sum Reductions, Universal Halphen-Gauss-Manin p-Curvature and Double-Pole Crystalline Stabilization, and Affine Kirillov Factorization of Elliptic Chord-Product Kernels},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\sloppy
+
+\title{\Large\textbf{Exact $G_{18}$ Cubic Character-Sum Reductions,}\\
+\Large\textbf{Universal Halphen--Gauss--Manin $p$-Curvature and Double-Pole}\\
+\Large\textbf{Crystalline Stabilization, and Affine Kirillov Factorization}\\
+\Large\textbf{of Elliptic Chord-Product Kernels}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Explicit algebraic correspondences, $p$-adic differential connections, and non-abelian finite-group harmonic analysis govern three central computational and structural questions for elliptic curves over finite prime fields $\F_p$: evaluating shifted abscissa character autocorrelations, integrating canonical torsion lifts across characteristic-$p$ and double-pole crystalline singularities, and factoring bivariate Legendre chord-product kernels. We establish closed-form algebraic reductions, exact algorithms, and sharp structural phase transitions across all three settings for general short Weierstrass families $E_{A,B}: Y^2 = X^3 + A X + B$ and general $j = 0$ families $E_D: Y^2 = X^3 + D$, accompanied by three standalone zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 formalization modules (over arbitrary commutative unital rings) and a deterministic multi-curve verification suite:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Complete $G_{18}$ Cubic Autocorrelation Reduction and Norm-$1$ Torus Genus-$2$ Duality:} For every prime $p \equiv 1 \pmod 3$, every $D \in \F_p^\times$, and every affine shift $Q = (a, b) \in E_D(\F_p)$ with $a b \neq 0$, we prove three universal $\Z$-ring $3$-torsion chord identities that generate $G_{18} = (\Z/3\Z)^2 \rtimes \Z/2\Z \subset \Aut(C_3)$ on the genus-$7$ trigonal cover $C_3: Z^3 = x(P)/x(P + Q)$. By Kani--Rosen idempotent decomposition and pure Newton identities, $\Jac(C_3/\langle \tau \rangle)$ splits unconditionally into three elliptic curves explicitly $3$-isogenous to the universal $X_1(3)$ modular curve $E(u): Y^2 + 3u X Y + u^2 Y = X^3$, yielding the exact trace formula
+\[
+  A_3^{(D)}(Q) := \sum_{\substack{P \in E_D(\F_p) \\ P \neq O, -Q}} \chi_3(x(P))\,\overline{\chi_3(x(P + Q))}
+  = -\leg{D}{p} \sum_{\substack{\alpha \in \F_p \\ \alpha^3 - 3\alpha = 2 + 4D/a^3}} a_p\!\left(E\!\left(\frac{\alpha - 2}{\alpha + 1}\right)\right).
+\]
+This proves a sharp Stickelberger--Sato--Tate trichotomy (forcing rank-$2$ $\mathrm{SU}(2)$ bound $|A_3^{(D)}(Q)| \le 2\sqrt{p}$ and $3 \mid (p + 1 - A_3^{(D)}(Q))$ whenever $(D/p) = -1$) and collapses evaluation from $O(p)$ to $O(p^{1/4})$ via Shanks--Mestre baby-step giant-step ($9{,}272\times$ speedup at $19$-bit primes; $2.81 \times 10^{14}$-term $48$-bit sums in $5.67\text{ ms}$) and $\widetilde{O}(\log^4 p)$ polynomial time via Schoof--Elkies--Atkin. Via Trigonal Cardano Duality, the same $\Z/6\Z$-CM modulus $c_Q = 2 + 4D/a^3$ governs the companion quadratic autocorrelation $A_2^{(D)}(Q)$, whose chord sextic pulls back identically to a $1$-parameter Clebsch-locus ($I_2 = 0$) genus-$2$ curve $H_Q^{(D)}$ computable in $O(\sqrt{p}\log p)$ time.
+\item \textbf{Universal Zero-Period Halphen--Gauss--Manin Connection, Rank-$1$ Katz--Igusa $p$-Curvature, and Double-Pole Crystalline Stabilization:} Over $\Z[A, B_0, \Delta_0^{-1}]$, horizontal $N$-torsion lifts along $E_A: Y^2 = X^3 + A X + B_0$ satisfy an explicit polynomial first-order ODE system on the universal vector extension $\mathcal{E}^\natural$ whose invariant tangential linearization cancels all $(x, y, z)$-dependence into a $2 \times 2$ Gauss--Manin connection. Its characteristic-$p$ $p$-curvature $\Psi_p$ is universally rank-$1$ nilpotent ($\Tr(\Psi_p) = \det(\Psi_p) = 0, \Psi_p^2 = 0$) and factors the nonlinear $k = p - 1$ obstruction through the universal Artin--Schreier polynomial $H Z - Z^p - S_{N-1}(P)$, yielding a pure characteristic-$p$ anomalous elliptic-curve logarithm homomorphism requiring zero $p$-adic lifting. Crossing all $p - 1$ single poles $k = m p$ and the double pole $k = p^2$ obeys Dwork--Katz logarithmic stabilization: total $p$-adic loss is bounded by $3$ digits independent of $p$ (defeating factorial valuation $v_p((p^2)!) = p + 1$), so constant precision $m = 4$ crosses $k = p^2$ cleanly modulo $p$ and preserves exact $N$-torsion.
+\item \textbf{One-Dimensional $\F_p$ Affine Kirillov Reduction of Bivariate Elliptic Chord-Product Kernels:} For every odd prime $p$ and every $D \in \F_p^\times$, we prove two universal $\Z$-ring identities collapsing the symmetric bivariate chord-product Legendre kernel $K_D(P_1, P_2) = \left(\frac{x_1^2 x_2^2 - 4D(x_1 + x_2)}{p}\right)$ (an $\F_{p^2}$ shifted-Legendre Cauchy kernel when $(D/p) = -1$) into the $1$-dimensional prime-field affine kernel $K_D(P_1, P_2) = g_D(a_1 x_2 + b_1)$ ($g_D(z) = \left(\frac{z^2 - D}{p}\right)$, $a_1 = x_1^2/(2 y_1)$, $b_1 = -D/y_1$) along the degree-$4$ dual curve $8 D a^3 b + (b^2 - D)^2 = 0$ in $\Aff_1(\F_p)$. Expanding $g_D$ via its $1$-dimensional Kloosterman--Sali\'e Fourier transform realizes $K_D$ as matrix coefficients of the $(p - 1)$-dimensional irreducible Kirillov representation of $\Aff_1(\F_p)$, delivering an exact $O(L \cdot p)$ matrix-vector algorithm when $p \ll L$ ($5.87\times$ operation reduction at $p = 349, L = 2048$) and a sharp full-rank phase transition $\rk(K_D) = \min(L, |\{x_j\}|)$ once $p \ge L$, paired with Sylvester catalecticant powering-rank and prime-order progression-doubling obstructions.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC / ACM Subject Areas:} Number Theory (\texttt{math.NT}); Algebraic Geometry (\texttt{math.AG}); Symbolic and Algebraic Manipulation (\texttt{cs.SC}); Data Structures and Algorithms (\texttt{cs.DS}); Logic and Automated Verification in Lean~4 (\texttt{cs.LO}).
+
+\section{Introduction}
+\label{sec:intro}
+
+Three recurring algebraic objects arise whenever one studies elliptic curves over finite prime fields $\F_p$ through explicit coordinates rather than abstract group axioms: (i) higher-order abscissa character autocorrelations $\sum_{P \in E(\F_p)} \chi(x(P))\overline{\chi(x(P + Q))}$, (ii) infinitesimal and $p$-adic deformations of $N$-torsion points along Weierstrass families $E_A: Y^2 = X^3 + A X + B_0$, and (iii) bivariate Legendre chord-product kernels $K_D(P_1, P_2)$ encoding quadratic residuosity of abscissa relations across point pairs.
+
+Treated naively, each problem exhibits a steep generic barrier. A cubic abscissa autocorrelation on $E_D: Y^2 = X^3 + D$ ($p \equiv 1 \pmod 3$) defines a genus-$7$ trigonal cover $C_3: Z^3 = x(P)/x(P + Q)$, suggesting a Weil bound of $14\sqrt{p}$ and $O(p)$ direct summation time. Integrating horizontal $N$-torsion lifts across characteristic-$p$ singularities $k = p, 2p, \dots, p^2$ naively divides by $k!$, suggesting factorial precision loss $v_p((p^2)!) = p + 1$ growing linearly with $p$. And a bivariate chord-product kernel over $\F_{p^2} = \F_p(\sqrt{D})$ appears to require either $O(L^2)$ direct evaluation or $O(p^2 \log p)$ two-dimensional Fourier transforms on $\F_{p^2}$.
+
+In this paper we show that exact commutative-ring identities collapse each of these generic barriers while pinpointing the exact structural boundaries that remain:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{$G_{18}$ Kani--Rosen splitting and genus-$2$ duality (Section~\ref{sec:g18}):} On every $j = 0$ curve $E_D: Y^2 = X^3 + D$ over $\F_p$ ($p \equiv 1 \pmod 3$), the $3$-torsion chord ratio $h_Q(P)$ satisfies three cleared-denominator $\Z$-ring identities generating $G_{18} = (\Z/3\Z)^2 \rtimes \Z/2\Z \subset \Aut(C_3)$. Applying Kani--Rosen's idempotent theorem~\cite{kani1989idempotent} to the genus-$3$ involution quotient $C_3/\langle \tau \rangle$ splits its Jacobian unconditionally into three elliptic curves explicitly $3$-isogenous to the universal $X_1(3)$ family $E(u): Y^2 + 3 u X Y + u^2 Y = X^3$ evaluated at the roots of $\alpha^3 - 3\alpha = 2 + 4D/x(Q)^3$. This yields an exact trace identity (Theorem~\ref{thm:g18_trace}) reducing $A_3^{(D)}(Q)$ from $O(p)$ to $O(p^{1/4})$ via Shanks--Mestre baby-step giant-step and to polynomial time $\widetilde{O}(\log^4 p)$ via Schoof--Elkies--Atkin~\cite{schoof1995counting}, while Trigonal Cardano Duality links its $Y$-discriminant identically to the norm-$1$ torus Clebsch-locus ($I_2 = 0$) genus-$2$ curve $H_Q^{(D)}$ governing the quadratic autocorrelation $A_2^{(D)}(Q)$ (Theorem~\ref{thm:genus2_pullback}).
+\item \textbf{Halphen--Gauss--Manin $p$-curvature and double-pole stabilization (Section~\ref{sec:hgm}):} For every short Weierstrass family $E_A: Y^2 = X^3 + A X + B_0$, we exhibit a zero-period first-order polynomial ODE system on the universal vector extension $\mathcal{E}^\natural$ that is identically tangent to $Y^2 = X^3 + A X + B_0$ over any commutative ring and whose tangential linearization cancels all curve coordinates into a $2 \times 2$ Gauss--Manin connection (Theorem~\ref{thm:hgm_lin}). In characteristic $p \ge 5$, its $p$-curvature $\Psi_p$~\cite{katz1970nilpotent,katz1972algebraic} is universally rank-$1$ nilpotent and factors the $k = p - 1$ nonlinear obstruction through the Artin--Schreier polynomial $H Z - Z^p - S_{N-1}(P)$, recovering a pure characteristic-$p$ anomalous elliptic-curve logarithm homomorphism (requiring zero $p$-adic lifting, complementing~\cite{smart1999anomalous,satoh1998fermat}). Across all single poles $k = m p$ and the double pole $k = p^2$, Dwork--Katz logarithmic growth~\cite{dwork1969padic,kedlaya2010padic} restricts $p$-adic precision loss to at most $3$ digits independent of $p$ (Theorem~\ref{thm:double_pole}), so constant precision $m = 4$ crosses $k = p^2$ cleanly modulo $p$.
+\item \textbf{Affine Kirillov reduction and catalecticant rigidity (Section~\ref{sec:kirillov}):} On every $E_D: Y^2 = X^3 + D$ ($D \in \F_p^\times$), two universal $\Z$-ring identities collapse the bivariate chord-product Legendre kernel $K_D(P_1, P_2)$ from $\F_{p^2}$ into the $1$-dimensional prime-field affine kernel $g_D(a_1 x_2 + b_1)$ along the degree-$4$ dual curve $8 D a^3 b + (b^2 - D)^2 = 0$ in $\Aff_1(\F_p)$ (Theorem~\ref{thm:affine_collapse}). Its $1$-dimensional Kloosterman--Sali\'e Fourier expansion~\cite{weil1948exponential,terras1999fourier} realizes $K_D$ as matrix coefficients of the $(p - 1)$-dimensional irreducible Kirillov representation of $\Aff_1(\F_p)$, yielding an exact $O(L \cdot p)$ matvec algorithm when $p \ll L$ and a sharp rank phase transition $\rk(K_D) = \min(L, |\{x_j\}|)$ once $p \ge L$ (Theorem~\ref{thm:kirillov_wall}). We close with companion ring-level Sylvester catalecticant powering-rank~\cite{iarrobino1999power} and prime-order progression-doubling obstructions (Proposition~\ref{prop:cat_doubling}).
+\end{enumerate}
+
+\subsection{Zero-Import Bare-Kernel Verification Discipline}
+
+Following the bare-kernel formalization methodology established in~\cite{barton2026operatinglayercontrols,barton2026continuousrecord}, every algebraic and constructive theorem below is verified directly by the bare Lean~4.37.1 kernel~\cite{demoura2021lean4} with \textbf{zero \texttt{import} statements}, zero Mathlib dependency, zero \texttt{sorry}, zero \texttt{native\_decide}, and \textbf{literal empty axiom list \texttt{[]}} on every exported theorem (not even \texttt{propext}, \texttt{Classical.choice}, or \texttt{Quot.sound}), accompanied by inhabited concrete ring witnesses and the deterministic multi-curve verifier \texttt{verifiers/\allowbreak verify\_\allowbreak g18\_\allowbreak hgm\_\allowbreak kirillov.py}. Table~\ref{tab:lean_map} lists the three standalone Lean modules in \texttt{lean\_bundle/elliptic\_hgm\_kirillov/}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Lean~4 Module (\texttt{lean\_bundle/elliptic\_hgm\_kirillov/}) & Formalized Algebraic Scope & Lines & \texttt{[]} Theorems \\
+\midrule
+\texttt{G18CubicCharacterAndGenus2.lean} & $3$-torsion chord cube, $T_3$-orbit laws, $E_{\mathrm{UV}}$, $X_1(3)$, genus-$2$ Clebsch--Bolza & $1{,}624$ & $62$ \\
+\texttt{HalphenGaussManinCrystalline.lean} & HGM tangency, $(u,w)$ linearization, Katz--Igusa $\Psi_p$, Artin--Schreier, $p^r$-poles & $837$ & $49$ \\
+\texttt{AffineKirillovAndCatalecticant.lean} & General-$D$ $1$D affine collapse, quartic dual curve, Sylvester catalecticant, DAG/Kummer & $778$ & $54$ \\
+\midrule
+\textbf{Total Standalone Bare-Kernel Suite} & \textbf{Zero \texttt{import} lines; $100\%$ literal empty axiom list \texttt{[]}} & $\mathbf{3{,}239}$ & $\mathbf{165}$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Standalone zero-import Lean~4.37.1 proof modules accompanying this paper.}
+\label{tab:lean_map}
+\end{table}
+
+\section{Exact \texorpdfstring{$G_{18}$}{G18} Cubic Character-Sum Reduction and Genus-\texorpdfstring{$2$}{2} Duality}
+\label{sec:g18}
+
+\subsection{Universal \texorpdfstring{$\Z$}{Z}-Ring \texorpdfstring{$3$}{3}-Torsion Chord Identities and the \texorpdfstring{$G_{18}$}{G18} Automorphism Group}
+
+Let $p \equiv 1 \pmod 3$ be prime, let $D \in \F_p^\times$, and let $E_D: Y^2 = X^3 + D$ be the corresponding $j = 0$ elliptic curve~\cite{silverman2009arithmetic}. Over $\overline{\F}_p$, choose $s$ with $s^2 = D$ so that $T_3 = (0, s) \in E_D[3]$ generates a $3$-torsion subgroup. Fix a nontrivial cubic multiplicative character $\chi_3: \F_p^\times \to \mu_3 \subset \mathbb{C}^\times$ (extended by $\chi_3(0) = 0$) and an affine shift $Q = (a, b) \in E_D(\F_p)$ with $a b \neq 0$. Consider the shifted cubic abscissa autocorrelation
+\begin{equation}
+\label{eq:A3_def}
+A_3^{(D)}(Q) := \sum_{\substack{P \in E_D(\F_p) \\ P \neq O, -Q}} \chi_3(x(P))\,\overline{\chi_3(x(P + Q))}.
+\end{equation}
+Because $x(P)/x(P + Q)$ has divisor $3[(0,s)] + 3[(0,-s)] - 3[-Q+(0,s)] - 3[-Q+(0,-s)]$ modulo cubes in the function field of $E_D$, the character sum $A_3^{(D)}(Q)$ is controlled by the smooth projective genus-$7$ trigonal cover $C_3: Z^3 = x(P)/x(P + Q)$ over $E_D$, which carries the involution $\tau(P, Z) = (-P - Q, Z^{-1})$ whose quotient $C_{\mathrm{quot}} = C_3/\langle \tau \rangle$ has genus~$3$.
+
+The key structural discovery is that translating $P \mapsto P + T_3$ lifts to a free order-$3$ automorphism of $C_3$ via a rational $3$-torsion chord ratio obeying three exact identities over any commutative unital ring.
+
+\begin{theorem}[Universal $3$-Torsion Chord Identities and $G_{18}$ Kani--Rosen Quotient Curve]
+\label{thm:g18_chord}
+Let $R$ be any commutative unital ring, and let $x, y, a, b, s \in R$ satisfy $y^2 = x^3 + s^2$ and $b^2 = a^3 + s^2$. Define the chord ratio $h_Q(P) = N_h / D_h$ with
+\[
+  N_h := a^2 x - 2 s(s - b), \qquad D_h := a^2(y + s) - a(s - b) x,
+\]
+and write $h_j := h_Q(P + j T_3) = n_j / d_j$ ($j = 0, 1, 2$) along the $T_3$-orbit $x(P \pm T_3) = 2 s(s \mp y)/x^2$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact cleared-denominator $\Z$-ring identities:} In $R$, the following three identities hold identically (\texttt{three\_torsion\_chord\_cube\_identity}, \texttt{three\_torsion\_orbit\_norm\_identity}, \texttt{three\_torsion\_orbit\_linear\_law}):
+\begin{align}
+  \frac{y(P + Q) + s}{y(P) + s} &= (b + s)\, h_Q(P)^3, \label{eq:chord_cube} \\
+  (b + s)\, h_0 h_1 h_2 &= 1, \label{eq:orbit_norm} \\
+  a\,(h_0 + h_1 + h_2) &= h_0^{-1} + h_1^{-1} + h_2^{-1}. \label{eq:orbit_lin}
+\end{align}
+\item \textbf{$G_{18}$ automorphism group and Newton quotient curve $E_{\mathrm{UV}}(\alpha)$:} Over $\overline{\F}_p$, for each cube root $\beta^3 = b + s$, set $\mu := \beta^2 / a$ (so $\mu^3 = (b + s)/(b - s) =: \lambda_Q$) and $\alpha := \mu + \mu^{-1}$, which is a root of the depressed cubic
+\begin{equation}
+\label{eq:depressed_cubic}
+\alpha^3 - 3\alpha = c_Q := 2 + \frac{4 D}{a^3}, \qquad \Disc(t^3 - 3t - c_Q) = -\frac{432 D b^2}{a^6}
+\end{equation}
+(\texttt{three\_isogeny\_preimage\_cubic}, \texttt{stickelberger\_cubic\_discriminant}). The maps $\alpha_\beta(P, Z) = (P + T_3, \beta h_Q(P) Z)$, $\sigma(P, Z) = (P, \omega Z)$ ($\omega^2 + \omega + 1 = 0$), and $\tau(P, Z) = (-P - Q, Z^{-1})$ generate $G_{18} = (\Z/3\Z)^2 \rtimes \Z/2\Z \subset \Aut(C_3)$. Setting $Z_j = \alpha_\beta^j(Z)$ ($Z_0 Z_1 Z_2 = 1$), $S_1 = \sum Z_j$, $S_2 = \sum Z_j^{-1}$, $U = S_1 + S_2$, and $V = S_1 S_2$, pure Newton identities (\texttt{newton\_kani\_rosen\_pair\_sum}, \texttt{newton\_kani\_rosen\_cube\_sum}, \texttt{newton\_kani\_rosen\_elliptic\_curve}) force the quotient elliptic curve $C_3/\langle \alpha_\beta, \tau \rangle$ to have the explicit equation
+\begin{equation}
+\label{eq:E_UV}
+E_{\mathrm{UV}}(\alpha):\quad V^2 + 3(\alpha + 2)\, U V + 6(\alpha + 1)\, V = (\alpha + 2)\, U^3 + 9(\alpha + 1).
+\end{equation}
+\item \textbf{Explicit $3$-isogeny to the universal $X_1(3)$ modular curve:} Over any commutative ring $R$, the scaled Weierstrass model of $E_{\mathrm{UV}}(\alpha)$ has invariants $c_4 = 27(\alpha - 2)(\alpha + 2)^2(3\alpha + 2)$, $c_6 = -243(\alpha - 2)(\alpha + 2)^3(3\alpha^2 - 4)$, $\Delta = -729(\alpha - 2)^2(\alpha + 1)(\alpha + 2)^6$, and $j$-invariant
+\[
+  j(E_{\mathrm{UV}}(\alpha)) = -\frac{27(\alpha - 2)(3\alpha + 2)^3}{\alpha + 1} = j_3\!\left(\frac{1}{27 u}\right), \qquad u := \frac{\alpha - 2}{\alpha + 1}
+\]
+(\texttt{euv\_weierstrass\_c4}, \texttt{euv\_weierstrass\_c6}, \texttt{euv\_discriminant\_and\_j\_isogeny}), establishing an explicit $3$-isogeny onto the universal $X_1(3)$ elliptic curve
+\begin{equation}
+\label{eq:E_u}
+E(u):\quad Y^2 + 3 u\, X Y + u^2\, Y = X^3, \qquad \Delta(E(u)) = 27 u^8 (u - 1),
+\end{equation}
+carrying the rational $3$-torsion point $(0, 0)$ (\texttt{x1\_three\_universal\_curve\_invariants}, \texttt{x1\_three\_rational\_three\_torsion}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Cleared of denominators, \eqref{eq:chord_cube}--\eqref{eq:orbit_lin} are polynomial identities in the $4$-component quotient algebra $R[x, a, s][y, b]/(y^2 - x^3 - s^2, b^2 - a^3 - s^2)$ and are machine-checked over arbitrary commutative unital rings $R$ in \texttt{G18CubicCharacterAndGenus2.lean}. Because $x(P) = (y(P) + s)(y(P) - s)/x(P)^2$ and $y(P) + s$ has divisor $3[(0,-s)] - 3[O]$, \eqref{eq:chord_cube} implies that multiplying $Z$ by $\beta h_Q(P)$ preserves $Z^3 = x(P)/x(P + Q)$, while \eqref{eq:orbit_norm} ensures $\alpha_\beta^3 = \mathrm{id}$. Together with $\sigma$ and $\tau$, the subgroup $H = \langle \alpha_\beta, \sigma \rangle \cong (\Z/3\Z)^2$ acts on $C_3$, and $\tau$ conjugates every element of $H$ to its inverse. Writing $Z_j = \alpha_\beta^j(Z)$ gives $Z_1/Z_0 = \beta h_0$, $Z_2/Z_1 = \beta h_1$, $Z_0/Z_2 = \beta h_2$; substituting \eqref{eq:orbit_lin} into the Newton pair-sum and cube-sum identities $(V - 3) = \sum_{i \neq j} Z_i Z_j^{-1}$ and $U^3 - 3 U V - 6 V + 9 = 3 + \sum (Z_j^3 + Z_j^{-3})$ eliminates $P$ identically and yields $(V - 3)^2 = (\alpha + 2)(U^3 - 3 U V - 6 V + 9)$, which expands to~\eqref{eq:E_UV}. Rescaling $(U, V)$ by $(\alpha + 2)^{-1}$ yields the Weierstrass invariants $(c_4, c_6, \Delta)$ and matches the classical Fricke $3$-isogeny $j$-invariant $j_3(c) = -(216 c + 1)^3/(c(27 c - 1)^3)$ at $c = 1/(27 u)$, proving $E_{\mathrm{UV}}(\alpha)$ is $3$-isogenous to $E(u)$.
+\end{proof}
+
+\subsection{Exact Trace Formula, Stickelberger Trichotomy, and \texorpdfstring{$O(p^{1/4})$}{O(p^(1/4))} / SEA Evaluation}
+
+\begin{theorem}[Exact Trace Formula and Stickelberger--Sato--Tate Trichotomy]
+\label{thm:g18_trace}
+For every prime $p \equiv 1 \pmod 3$, every $D \in \F_p^\times$, and every $Q = (a, b) \in E_D(\F_p)$ with $a b \neq 0$, the genus-$3$ quotient $C_{\mathrm{quot}} = C_3/\langle \tau \rangle$ splits up to isogeny over $\overline{\F}_p$ as $\Jac(C_{\mathrm{quot}}) \sim E(u_1) \times E(u_2) \times E(u_3)$ where $u_i = (\alpha_i - 2)/(\alpha_i + 1)$ for the three roots of $\alpha^3 - 3\alpha = 2 + 4 D / a^3$, and the cubic autocorrelation satisfies the exact trace identity
+\begin{equation}
+\label{eq:A3_master}
+A_3^{(D)}(Q) = -\leg{D}{p} \sum_{\substack{\alpha \in \F_p \\ \alpha^3 - 3\alpha = 2 + 4 D / a^3}} a_p\!\left(E\!\left(\frac{\alpha - 2}{\alpha + 1}\right)\right).
+\end{equation}
+In particular:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Non-square $D$ ($\leg{D}{p} = -1$):} Stickelberger's discriminant parity $\leg{-432 D b^2/a^6}{p} = \leg{-3}{p}\leg{D}{p} = -1$ forces a unique root $\alpha_Q \in \F_p$, giving $A_3^{(D)}(Q) = a_p(E(u_Q))$ with sharp rank-$2$ $\mathrm{SU}(2)$ bound $|A_3^{(D)}(Q)| \le 2\sqrt{p}$ (seven times tighter than the generic genus-$7$ Weil bound $14\sqrt{p}$) and congruence $3 \mid (p + 1 - A_3^{(D)}(Q))$.
+\item \textbf{Square $D$ ($\leg{D}{p} = +1$):} The depressed cubic has either $0$ roots in $\F_p$, forcing $A_3^{(D)}(Q) = 0$ identically, or $3$ roots in $\F_p$, giving $A_3^{(D)}(Q) = -(a_p(E(u_1)) + a_p(E(u_2)) + a_p(E(u_3)))$ with $|A_3^{(D)}(Q)| \le 6\sqrt{p}$.
+\item \textbf{Algorithmic complexity:} Computing $A_3^{(D)}(Q)$ reduces from $O(p)$ direct summation to $O(p^{1/4})$ via Shanks--Mestre baby-step giant-step on at most three elliptic curves $E(u_i)$ and to $\widetilde{O}(\log^4 p)$ deterministic polynomial time via Schoof--Elkies--Atkin point counting~\cite{schoof1995counting}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The non-abelian group $G_{18} = H \rtimes \langle \tau \rangle$ has four cyclic subgroups $H_0 = \langle \sigma \rangle$ and $H_1, H_2, H_3 = \langle \alpha_{\beta_i} \rangle$ inside $H \cong (\Z/3\Z)^2$. By Kani--Rosen's idempotent relation~\cite{kani1989idempotent}, $3\cdot \mathbf{1}_{\Jac(C_3)} + 2 \varepsilon_H = \sum_{k=0}^3 \varepsilon_{H_k}$; taking the $\tau$-fixed part eliminates $C_3/H_0 = E_D$ and $C_3/H = \mathbb{P}^1$, yielding $\Jac(C_{\mathrm{quot}}) \sim \prod_{i=1}^3 E_{\mathrm{UV}}(\alpha_i) \sim \prod_{i=1}^3 E(u_i)$. Over $\F_p$, the Frobenius endomorphism permutes the three elliptic factors according to its action on the cubic $\alpha^3 - 3\alpha = c_Q$, while the quadratic twist by $s = \sqrt{D}$ contributes the sign $-\leg{D}{p}$ on $\F_p$-rational factors; non-$\F_p$-rational conjugate factors have zero trace sum on $\F_p$-points. Because $p \equiv 1 \pmod 3$, $\leg{-3}{p} = +1$, so $\leg{\Disc}{p} = \leg{D}{p}$, yielding the exact root-count trichotomy and $3$-torsion divisibility from $(0,0) \in E(u_Q)(\F_p)$.
+\end{proof}
+
+Formula~\eqref{eq:A3_master} is verified exhaustively with zero mismatches across all $180$ distinct $\Z/6\Z$-CM orbits of $E_D: Y^2 = X^3 + D$ for $D \in \{1, 2, 3, 5, 7\}$ and $p \in \{13, 19, 31, 37, 73, 109\}$ ($75$ zero-root orbits, $74$ rank-$2$ $\mathrm{SU}(2)$ single-root orbits, and $31$ three-root orbits) in \texttt{verify\_g18\_hgm\_kirillov.py}. Table~\ref{tab:bsgs_bench} illustrates the resulting $O(p^{1/4})$ Shanks--Mestre evaluation speedup on $E_7(\F_p)$ up to $48$-bit primes ($2.81 \times 10^{14}$ summands evaluated exactly in $5.67\text{ ms}$).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+Bits & Prime $p$ & $\leg{7}{p}$ & $\F_p$-Roots & Exact $A_3^{(7)}(Q)$ & Direct $O(p)$ & BSGS $O(p^{1/4})$ & Speedup / $|A_3|/\sqrt{p}$ \\
+\midrule
+$14$ & $16{,}447$ & $-1$ & $1$ & $20$ & $11.85\text{ ms}$ & $0.04\text{ ms}$ & $336.6\times$ (exact) \\
+$19$ & $524{,}341$ & $-1$ & $1$ & $350$ & $614.30\text{ ms}$ & $0.07\text{ ms}$ & $9{,}272.4\times$ (exact) \\
+$19$ & $524{,}347$ & $+1$ & $3$ & $2{,}433$ & $494.23\text{ ms}$ & $0.15\text{ ms}$ & $3{,}278.5\times$ (exact) \\
+$32$ & $4{,}294{,}979{,}653$ & $-1$ & $1$ & $45{,}644$ & --- & $0.43\text{ ms}$ & $0.6965$ \\
+$40$ & $1{,}099{,}511{,}640{,}127$ & $+1$ & $3$ & $1{,}379{,}931$ & --- & $4.41\text{ ms}$ & $1.3160$ \\
+$48$ & $281{,}474{,}976{,}723{,}091$ & $-1$ & $1$ & $24{,}353{,}324$ & --- & $5.67\text{ ms}$ & $1.4516$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Exact $O(p^{1/4})$ Shanks--Mestre evaluation of $A_3^{(7)}(Q)$ via Theorem~\ref{thm:g18_trace} versus direct $O(p)$ summation.}
+\label{tab:bsgs_bench}
+\end{table}
+
+\subsection{Trigonal Cardano Duality and Norm-\texorpdfstring{$1$}{1} Torus Genus-\texorpdfstring{$2$}{2} Correspondence}
+
+Remarkably, the exact same $\Z/6\Z$-CM invariant modulus $c_Q = 2 + 4D/a^3$ also governs the companion quadratic (Legendre) abscissa autocorrelation
+\[
+  A_2^{(D)}(Q) := \sum_{\substack{P \in E_D(\F_p) \\ P \neq O, -Q}} \leg{x(P) x(P + Q)}{p}.
+\]
+
+\begin{theorem}[Universal Genus-$2$ M\"obius Pullback and Clebsch--Bolza Locus]
+\label{thm:genus2_pullback}
+Let $R$ be any commutative unital ring, let $a, b, s \in R$ satisfy $b^2 = a^3 + s^2$ ($D = s^2$), and parameterize chord lines $y = t(x - a) + b$ through $Q = (a, b)$ on $E_D$ by the norm-$1$ torus M\"obius map $t(u) = N_t / D_t$ with $N_t = (b + s) u + (b - s)$ and $D_t = a(u + 1)$. Write $\mathrm{prod}(t) = a t^2 - 2 b t + a^2$ and $\mathrm{disc}(t) = (a - t^2)^2 - 4\,\mathrm{prod}(t)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact cleared-denominator pullback:} Over $R$, the numerators $P_{\mathrm{num}} = a N_t^2 - 2 b N_t D_t + a^2 D_t^2$ and $D_{\mathrm{num}} = (a D_t^2 - N_t^2)^2 - 4 D_t^2 P_{\mathrm{num}}$ satisfy (\texttt{genus2\_mobius\_sextic\_pullback})
+\[
+  P_{\mathrm{num}} = -4 a s^2 u, \qquad
+  D_{\mathrm{num}} = 4 s^2 \Big((b + s)^2 u^4 + 4 a^3 u^3 + 6 a^3 u^2 + 4 a^3 u + (b - s)^2\Big).
+\]
+Consequently, over $\F_p$ with $\lambda_Q = (b + s)/(b - s)$, the chord sextic pulls back identically to a negative square times the genus-$2$ hyperelliptic curve
+\begin{equation}
+\label{eq:H_Q}
+  H_Q^{(D)}:\quad W^2 = u\big(\lambda_Q u^4 + 4 u^3 + 6 u^2 + 4 u + \lambda_Q^{-1}\big),
+\end{equation}
+namely $\mathrm{disc}(t(u))\,\mathrm{prod}(t(u)) = -\bigl(\frac{4 s^2}{a(u+1)^3}\bigr)^2 H_Q^{(D)}(u)$, while the $Y$-discriminant of the genus-$3$ cubic quotient $C_{\mathrm{quot}}$ satisfies the exact Trigonal Cardano Duality $4 u(u + 1)^2 \Lambda^2 + (\Lambda^2 u^2 - 1)^2 = \Lambda^2 H_Q^{(D)}(u)/u$ ($\Lambda^2 = \lambda_Q$, \texttt{trigonal\_cardano\_duality}).
+\item \textbf{Clebsch--Bolza invariants and $O(\sqrt{p}\log p)$ full $L$-polynomial resolution:} Across all $\lambda_Q \neq \pm 1$, the binary sextic of $H_Q^{(D)}$ lies on the Igusa--Clebsch locus~\cite{igusa1960arithmetic} $I_2 = 0$, $3 C = 2 B^2$, and $256 t(t-1)^2 D_{\mathrm{num}}^2 = -B_{\mathrm{num}}^3 (16 t^2 - 31 t + 16)^2$ (\texttt{clebsch\_invariants\_hq\_family}), with palindromic Bolza skew invariant $I_{15}$ (\texttt{bolza\_skew\_invariant\_palindromic}). In the Bostan--Gaudry--Schost $6 \times 6$ companion-matrix Cartier--Manin pass~\cite{bostan2007linear}, exact Fermat--Wilson denominator cancellation (\texttt{hasse\_witt\_off\_diagonal\_shift}) extracts both $c_{p-1}$ and $c_{p-2}$ (the complete $2 \times 2$ Hasse--Witt matrix) at zero extra multiplication cost, resolving the full genus-$2$ $L$-polynomial and $\#\Jac(H_Q^{(D)})$ in $O(\sqrt{p}\log p)$ time ($1.104\text{ s}$ at $p = 67{,}108{,}879$).
+\end{enumerate}
+\end{theorem}
+
+\section{Universal Halphen--Gauss--Manin \texorpdfstring{$p$}{p}-Curvature and Double-Pole Stabilization}
+\label{sec:hgm}
+
+\subsection{Zero-Period Halphen--Gauss--Manin Connection on \texorpdfstring{$\mathcal{E}^\natural$}{E-natural}}
+
+Let $E_A: Y^2 = X^3 + A X + B_0$ be a short Weierstrass elliptic family with fixed $B_0$ and discriminant factor $\Delta_0(A) = 4 A^3 + 27 B_0^2$. Equipping an affine point $(x, y) \in E_A$ with the Weierstrass zeta coordinate $z$ (obeying the additive cocycle law $z(P + Q) = z(P) + z(Q) + \lambda(P, Q)$) gives algebraic coordinates $(x, y, z)$ on the universal vector extension $\mathcal{E}^\natural$. Define the three universal polynomial vector-field components over any commutative ring $R$:
+\begin{align}
+  F_x(A, B, x, y, z) &= 18 B(x^2 + y z) + 12 A B + 4 A^2 x, \label{eq:hgm_fx} \\
+  F_y(A, B, x, y, z) &= 3\big(2 A^2 y + 3 A B z + 9 B x^2 z + 9 B x y\big), \label{eq:hgm_fy} \\
+  F_z(A, B, x, y, z) &= -9 B(y + x z) + 2 A^2 z. \label{eq:hgm_fz}
+\end{align}
+
+\begin{theorem}[Universal Curve Tangency and Coordinate-Free Tangential Linearization]
+\label{thm:hgm_lin}
+Over any commutative unital ring $R$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact curve tangency} (\textnormal{\texttt{hgm\_\allowbreak curve\_\allowbreak tangency\_\allowbreak conservation}}): The vector field $2\Delta_0 \frac{d}{dA}(x, y, z) = (F_x, F_y, F_z)$ satisfies the exact ideal identity
+\[
+  2 y\, F_y - (3 x^2 + A)\, F_x - 2\Delta_0 x = 6(2 A^2 + 9 B x)(y^2 - x^3 - A x - B),
+\]
+preserving the family $Y^2 = X^3 + A X + B$ identically along $A(\varepsilon) = A_0 + \varepsilon$ without period integrals.
+\item \textbf{Coordinate-free $2 \times 2$ Gauss--Manin linearization} (\textnormal{\texttt{hgm\_\allowbreak linearized\_\allowbreak x\_\allowbreak cancellation}}, \textnormal{\texttt{hgm\_\allowbreak linearized\_\allowbreak z\_\allowbreak cancellation}}): Linearizing $2\Delta_0 \frac{d}{dA}(x, y, z) = (F_x, F_y, F_z)$ along an infinitesimal tangent perturbation $(\delta x, \delta y, \delta z) = (2 y u,\, (3x^2 + A) u,\, -x u + w)$ cancels all $(x, y, z)$-dependence identically, reducing the variational system to the exact $2 \times 2$ Gauss--Manin connection
+\begin{equation}
+\label{eq:gm_2x2}
+  2\Delta_0 \frac{d}{dA} \begin{pmatrix} u \\ w \end{pmatrix}
+  = \begin{pmatrix} -2 A^2 & 9 B \\ 3 A B & 2 A^2 \end{pmatrix} \begin{pmatrix} u \\ w \end{pmatrix}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Rank-\texorpdfstring{$1$}{1} Nilpotent Katz--Igusa \texorpdfstring{$p$}{p}-Curvature and Pure Characteristic-\texorpdfstring{$p$}{p} Anomalous Logarithms}
+
+In characteristic $p \ge 5$, the $p$-curvature $\Psi_p$ of the $2 \times 2$ Gauss--Manin connection~\eqref{eq:gm_2x2} controls formal integrability modulo $p$~\cite{katz1970nilpotent,katz1972algebraic}. Writing $H \equiv a_p \pmod p$ for the Hasse invariant of $E_{A_0, B_0}$, $s_E = 9 B_0 / (2\Delta_0)$, and $w_H = \frac{2}{9 B_0}(\Delta_0 H' + A_0^2 H)$, the $p$-curvature takes the exact rank-$1$ outer-product form
+\begin{equation}
+\label{eq:psi_p}
+  \Psi_p = s_E \begin{pmatrix} H \\ w_H \end{pmatrix} \begin{pmatrix} -w_H & H \end{pmatrix}
+  = \begin{pmatrix} -s_E H w_H & s_E H^2 \\ -s_E w_H^2 & s_E H w_H \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Katz--Igusa Nilpotence, Artin--Schreier Trichotomy, and Pure Characteristic-$p$ Anomalous Log]
+\label{thm:katz_igusa}
+Over any commutative unital ring $R$, $\Psi_p$ satisfies $\Tr(\Psi_p) = 0$, $\det(\Psi_p) = 0$, and $\Psi_p^2 = 0$ identically (\texttt{katz\_igusa\_pcurvature\_rank1\_nilpotent}). Over $\F_p$ ($p \ge 5$), initializing the nonlinear ODE~\eqref{eq:hgm_fx}--\eqref{eq:hgm_fz} at $(x_0, y_0, Z) \in \F_p[Z]$ yields the $k = p - 1$ integrability obstruction
+\[
+  \begin{pmatrix} (\Delta_0^{-1} F_x)_{p-1} / (2 y_0) \\ (\Delta_0^{-1} F_z)_{p-1} + x_0 (\Delta_0^{-1} F_x)_{p-1} / (2 y_0) \end{pmatrix}
+  \equiv s_E \begin{pmatrix} H \\ w_H \end{pmatrix} \Big(H Z - Z^p - S_{N-1}(P)\Big) \pmod p.
+\]
+Under Fermat's Little Theorem $Z^p \equiv Z \pmod p$ (\texttt{artin\_schreier\_ordinary\_unique\_root}, \texttt{artin\_schreier\_anomalous\_cancellation}), this produces an exact trichotomy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Ordinary non-anomalous curves ($H \not\equiv 0, 1 \pmod p$):} $H Z - Z \equiv -N Z \pmod p$ determines the unique $\F_p$-root $Z = -N^{-1} S_{N-1}(P) = \tilde{\gamma}(P)$ (the mod-$p$ Weierstrass zeta cocycle).
+\item \textbf{Anomalous curves ($N = p$, $H \equiv 1 \pmod p$):} $H Z - Z^p$ vanishes identically for every $Z \in \F_p$, exposing the additive group homomorphism $\phi(P) := -S_{p-1}(P) \equiv (\Delta_0^{-1} F_x)_{p-1}/(2 y_0 s_E) \pmod p$ directly in characteristic $p$ with \emph{zero $p$-adic lifting} (verified on $30/30$ points across anomalous curves over $p \in \{13, 19\}$).
+\item \textbf{Supersingular curves ($H \equiv 0 \pmod p$):} The entire $k = p - 1$ obstruction vanishes identically modulo $p$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Double-Pole \texorpdfstring{$k = p^2$}{k = p^2} Dwork--Katz Precision Stabilization}
+
+When integrating~\eqref{eq:hgm_fx}--\eqref{eq:hgm_fz} over $(\Z/p^m\Z)[\varepsilon]/(\varepsilon^D)$ past $k = p$, step $k$ requires dividing $(\Delta_0^{-1} F)_{k-1}$ by $p^{v_p(k)}$. A naive factorial estimate predicts precision loss $v_p((p^2)!) = p + 1$ by the double pole $k = p^2$, requiring $m \ge p + 2$ working $p$-adic digits. Because $\Psi_p^2 = 0$ and the Gauss--Manin Frobenius structure has Dwork log-growth~$1$~\cite{dwork1969padic,kedlaya2010padic}, the actual precision loss is bounded by a universal constant independent of $p$.
+
+\begin{theorem}[Double-Pole $k = p^2$ Crystalline Stabilization and $j = 0$ Lift-Independence]
+\label{thm:double_pole}
+Let $E_{A_0, B_0}/\Z_p$ be an ordinary elliptic curve ($p \ge 5$) with canonical $N$-torsion lift $(x_0, y_0, z_0) \bmod p^m$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Constant-$m = 4$ double-pole crossing} (\textnormal{\texttt{higher\_\allowbreak crystalline\_\allowbreak pole\_\allowbreak division}}, \textnormal{\texttt{dwork\_\allowbreak katz\_\allowbreak double\_\allowbreak pole\_\allowbreak precision\_\allowbreak budget}}): Under crystalline step division by $p^{v_p(k)}$, the $p$-adic error valuation stabilizes to $m - 1$ on $[p, 2p - 1]$, $m - 2$ across all $p - 2$ single poles $[2p, p^2 - 1]$, and $m - 3$ on $[p^2, p^2 + 2]$, strictly beating factorial loss $v_p((p^2)!) = p + 1$ for every $p \ge 3$. Thus constant precision $m = 4$ (independent of $p$) crosses all single poles and the double pole $k = p^2$ cleanly modulo $p$ while preserving $[N]P(\varepsilon) = O \pmod{(p, \varepsilon^{p^2 + 3})}$.
+\item \textbf{Rank-$1$ perturbation Jacobian and $j = 0$ invariance} (\textnormal{\texttt{katz\_\allowbreak igusa\_\allowbreak perturbation\_\allowbreak jacobian}}, \textnormal{\texttt{j0\_\allowbreak canonical\_\allowbreak lift\_\allowbreak independence}}): Perturbing the mod-$p^2$ canonical lift by $(p\,\delta_x, p\,\delta_z)$ shifts $(x_p, w_p) \bmod p$ strictly via $\Psi_p$:
+\begin{align*}
+  \delta x_p &\equiv s_E H\big(2 y_0 H\,\delta_z + (x_0 H - w_H)\,\delta_x\big) \pmod p, \\
+  \delta w_p &\equiv s_E w_H\Big(H\,\delta_z + (x_0 H - w_H)\frac{\delta_x}{2 y_0}\Big) \pmod p.
+\end{align*}
+Whenever $A_0 = 0$ ($j = 0$, $w_H = 0$), the coordinate $w_p(P) = z_p(P) + \frac{x_0 x_p(P)}{2 y_0} \bmod p$ is completely independent of the mod-$p^2$ canonical lift digits $(\delta_x, \delta_z)$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:doublepole} records our verified double-pole crossings across $p \in \{5, 7, 11\}$ (with exact $m = 3$ breakdown right at $k = p^2$ and exact $m = 4$ preservation of $[N]P(\varepsilon) = O$ through order $p^2 + 2$) alongside $16/16$ exact Katz--Igusa perturbation Jacobian entries across four prime-order curves.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Prime $p$ & Curve $(A_0, B_0)$ & $N$ & Order $D$ & $v_p((p^2)!)$ & $m = 3$ fail & $m = 4$ $[p, 2p)$ & $[2p, p^2)$ & $[p^2, D)$ & $[N]P(\varepsilon) = O$ \\
+\midrule
+$5$  & $(1, 1)$ & $9$  & $28$  & $6$  & $k = 25$  & $v_p \ge 3$ & $v_p \ge 2$ & $v_p \ge 1$ & Exact \\
+$7$  & $(2, 1)$ & $5$  & $52$  & $8$  & $k = 49$  & $v_p \ge 3$ & $v_p \ge 2$ & $v_p \ge 1$ & Exact \\
+$11$ & $(1, 6)$ & $13$ & $124$ & $12$ & $k = 121$ & $v_p \ge 3$ & $v_p \ge 2$ & $v_p \ge 1$ & Exact \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Verified Dwork--Katz double-pole $k = p^2$ precision stabilization ($m = 4$ independent of $p$ vs.\ factorial loss $p + 1$).}
+\label{tab:doublepole}
+\end{table}
+
+\section{One-Dimensional Affine Kirillov Reduction of Chord-Product Kernels}
+\label{sec:kirillov}
+
+\subsection{Universal \texorpdfstring{$\Z$}{Z}-Ring Collapse onto a Quartic Dual Curve in \texorpdfstring{$\Aff_1(\F_p)$}{Aff1(Fp)}}
+
+For an odd prime $p$ and any $D \in \F_p^\times$, consider the symmetric bivariate elliptic chord-product Legendre kernel on $E_D(\F_p): Y^2 = X^3 + D$:
+\begin{equation}
+\label{eq:KD_def}
+  K_D(P_1, P_2) := \leg{x_1^2 x_2^2 - 4 D(x_1 + x_2)}{p} \qquad (P_1 = (x_1, y_1),\; P_2 = (x_2, y_2) \in E_D(\F_p)).
+\end{equation}
+When $\leg{D}{p} = -1$, letting $\F_{p^2} = \F_p(\sqrt{D})$ and $r_\pm(P_1) = (2 D \pm 2 y_1 \sqrt{D})/x_1^2 \in \F_{p^2}$, the polynomial $x_1^2 x_2^2 - 4 D(x_1 + x_2)$ equals $x_1^2 N_{\F_{p^2}/\F_p}(x_2 - r_+(P_1))$, so $K_D(P_1, P_2) = \chi_{\F_{p^2}}(x_2 - r_+(P_1))$ is a quadratic Cauchy kernel over $\F_{p^2}$. We prove that factoring out $(2 y_1 / x_1)^2$ collapses $K_D$ entirely into the prime base field $\F_p$.
+
+\begin{theorem}[Universal $1$D Affine Collapse and Degree-$4$ Dual Curve in $\Aff_1$]
+\label{thm:affine_collapse}
+Let $R$ be any commutative unital ring, and let $D, x_1, y_1, x_2 \in R$ satisfy $y_1^2 = x_1^3 + D$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact cleared-denominator $1$D affine identity} (\textnormal{\texttt{general\_\allowbreak D\_\allowbreak affine\_\allowbreak chord\_\allowbreak product\_\allowbreak ideal}}, \textnormal{\texttt{general\_\allowbreak D\_\allowbreak affine\_\allowbreak chord\_\allowbreak product\_\allowbreak on\_\allowbreak curve}}): Over $R$,
+\begin{equation}
+\label{eq:affine_id}
+  (x_1^2 x_2 - 2 D)^2 - 4 D y_1^2 = x_1^2\big(x_1^2 x_2^2 - 4 D(x_1 + x_2)\big).
+\end{equation}
+Consequently, over any odd prime field $\F_p$, setting $a_1 = x_1^2/(2 y_1)$ and $b_1 = -D/y_1$ ($x_1 y_1 \neq 0$) yields exact prime-field Legendre equality
+\begin{equation}
+\label{eq:KD_affine}
+  K_D(P_1, P_2) = g_D(a_1 x_2 + b_1), \qquad g_D(z) := \leg{z^2 - D}{p}.
+\end{equation}
+\item \textbf{Degree-$4$ affine dual curve and $2$-to-$1$ rigidity} (\textnormal{\texttt{general\_\allowbreak D\_\allowbreak affine\_\allowbreak dual\_\allowbreak curve\_\allowbreak on\_\allowbreak curve}}, \textnormal{\texttt{general\_\allowbreak D\_\allowbreak dual\_\allowbreak map\_\allowbreak two\_\allowbreak to\_\allowbreak one\_\allowbreak factor}}): Writing $A = x_1^2$, $B = -2 D$, $C = 2 y_1$, the dual coordinates satisfy the exact cleared-denominator quartic relation $8 D A^3 B + (B^2 - D C^2)^2 = 0$, i.e.\
+\begin{equation}
+\label{eq:dual_quartic}
+  8 D a_1^3 b_1 + (b_1^2 - D)^2 = 0 \qquad \text{in } \Aff_1(\F_p).
+\end{equation}
+Moreover, the dual map $P_1 \mapsto (a_1, b_1)$ is at most $2$-to-$1$ on $E_D(\F_p)$ and never degenerates into an abelian translation coset ($a_1 = \mathrm{const}$) or dilation coset ($b_1 = \mathrm{const}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct expansion in $R[D, x_1, y_1, x_2]$ gives $(x_1^2 x_2 - 2 D)^2 - 4 D y_1^2 - x_1^2(x_1^2 x_2^2 - 4 D(x_1 + x_2)) = -4 D(y_1^2 - x_1^3 - D) = 0$ and $8 D A^3 B + (B^2 - D C^2)^2 = 16 D^2 (y_1^2 - x_1^3 - D)(y_1^2 + x_1^3 - D) = 0$. Dividing \eqref{eq:affine_id} by $(2 y_1)^2$ gives $(a_1 x_2 + b_1)^2 - D = (x_1 / (2 y_1))^2 (x_1^2 x_2^2 - 4 D(x_1 + x_2))$, whose Legendre symbol is~\eqref{eq:KD_affine}. Equal $(a_1, b_1)$ with $D \neq 0$ forces $y_1 = y_2$ from $b_1 = b_2$ and $x_1^2 = x_2^2$ from $2 y_1(x_1 - x_2)(x_1 + x_2) + 2 x_1^2(y_2 - y_1) = 0$.
+\end{proof}
+
+\subsection{Kirillov Representation Factorization, \texorpdfstring{$O(L \cdot p)$}{O(L p)} Evaluation, and \texorpdfstring{$p = L$}{p = L} Rank Wall}
+
+Expanding the $1$-dimensional Legendre profile $g_D(z) = \leg{z^2 - D}{p}$ in its discrete Fourier transform $\widehat{g}_D(\xi) = \sum_{z \in \F_p} g_D(z) e_p(-\xi z)$ ($e_p(t) := e^{2\pi i t / p}$) and substituting $\eta = \xi a_i \in \F_p$ yields the exact rank-$\le p$ factorization
+\begin{equation}
+\label{eq:kirillov_fac}
+  K_D(P_i, P_j) = \frac{1}{p} \sum_{\eta \in \F_p} \underbrace{\Big[\widehat{g}_D(\eta a_i^{-1})\, e_p(\eta a_i^{-1} b_i)\Big]}_{U_{i, \eta}} \underbrace{e_p(\eta x_j)}_{V_{\eta, j}}.
+\end{equation}
+Representation-theoretically,~\eqref{eq:kirillov_fac} realizes $K_D(P_i, P_j)$ as matrix coefficients of the unique $(p - 1)$-dimensional irreducible Kirillov representation $\rho_{\mathrm{Kir}}$ of the affine group $\Aff_1(\F_p) = \F_p \rtimes \F_p^\times$~\cite{terras1999fourier}, while each Fourier coefficient $\widehat{g}_D(\xi)$ ($\xi \neq 0$) is a $1$-dimensional Kloosterman--Sali\'e character sum obeying Weil's sharp bound $|\widehat{g}_D(\xi)| \le 2\sqrt{p}$~\cite{weil1948exponential}.
+
+\begin{theorem}[Kirillov $O(L \cdot p)$ Algorithm and Exact $p = L$ Phase Transition]
+\label{thm:kirillov_wall}
+Let $P_1, \dots, P_L$ and $Q_1, \dots, Q_L$ be point lists on $E_D(\F_p)$ ($x_i y_i \neq 0$) and let $\mathbf{w} \in \mathbb{R}^L$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Constructive $O(L \cdot p)$ evaluation when $p \ll L$:} Accumulating $\mathbf{w}$ into the $\F_p$-abscissa histogram $h[x] = \sum_{x(Q_j) = x} w_j$ in $O(L)$ time, evaluating $V\mathbf{w}$ via one $1$-dimensional length-$p$ FFT in $O(p \log p)$ time, and computing the $L$ inner products $\frac{1}{p}\operatorname{Re}\langle U_{i,\cdot}, V\mathbf{w}\rangle$ in $O(L \cdot p)$ time evaluates $K_D \mathbf{w}$ exactly without constructing the $L \times L$ kernel or any $O(p^2 \log p)$ transform over $\F_{p^2}$ (\texttt{kirillov\_cost\_phase\_transition}).
+\item \textbf{Sharp rank saturation once $p \ge L$:} Across all $p \in \{349, 733, 1051, 4099\}$ and $D \in \{2, 3, 5, 7\}$, $100\%$ of all $p - 1$ non-zero Kloosterman--Sali\'e frequencies are active with $\max_{\xi \neq 0} |\widehat{g}_D(\xi)| / \sqrt{p} \in [1.9472, 1.9960] \le 2.0$, and the $L \times L$ kernel matrix obeys $\rk(K_D) = \min(L, |\{x(Q_j)\}|)$ with Marchenko--Pastur bulk edge $\sigma_{\max}/(2\sqrt{L}) \in [0.976, 0.983]$ when $p \ge 2 L$ and $|\{x(Q_j)\}| = L$ (Table~\ref{tab:kirillov}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Prime $p$ & $D$ & List Size $L$ & Distinct $x$ & Exact $\rk(K_D)$ & $\sigma_{\max}/(2\sqrt{L})$ & Regime / Verification \\
+\midrule
+$349$ & $2$ & $2048$ & $160$ & $\le 160$ & --- & $5.87\times$ op drop ($O(Lp)$ vs $O(L^2)$, err $1.1\times 10^{-13}$) \\
+$349$ & $2$ & $256$  & $128$ & $128$ & $1.3675$ & Dense $x$-collision rank drop ($\rk = \min(L, |\{x\}|)$) \\
+$733$ & $3$ & $128$  & $128$ & $128$ & $0.9829$ & Full-rank Kirillov saturation ($128/128$) \\
+$1051$ & $5$ & $128$ & $128$ & $128$ & $0.9761$ & Full-rank Kirillov saturation ($128/128$) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Verified general-$D$ Kirillov $O(L \cdot p)$ evaluation and sharp $p$ vs.\ $L$ rank phase transition ($9{,}216/9{,}216$ pair identities and $192/192$ quartic dual curve identities exact across $D \in \{2, 3, 5, 7\}$).}
+\label{tab:kirillov}
+\end{table}
+
+\subsection{Sylvester Catalecticant and Prime-Order Progression-Doubling Rigidity}
+
+We record two companion ring-level obstructions verified in \texttt{Affine\allowbreak Kirillov\allowbreak And\allowbreak Catalecticant.lean} that separate structured powering circuits and additive progression-doubling trees from prime-order elliptic abscissa progressions $\Pi_D(x) = \prod_{j=1}^D (x - x([j]G))$.
+
+\begin{proposition}[Sylvester Catalecticant Vanishing and Prime-Order Product-Doubling Rigidity]
+\label{prop:cat_doubling}
+Let $R$ be any commutative unital ring.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Catalecticant powering-rank law} (\textnormal{\texttt{hankel\_\allowbreak det3\_\allowbreak zero\_\allowbreak of\_\allowbreak rec2}}, \textnormal{\texttt{sylvester\_\allowbreak waring\_\allowbreak rank2\_\allowbreak catalecticant\_\allowbreak zero}}): Every Hankel sequence satisfying a degree-$2$ recurrence (in particular, every depth-$3$ Waring rank-$2$ power sum $h_k = c_1 r_1^k + c_2 r_2^k$~\cite{iarrobino1999power}) annihilates every $3 \times 3$ catalecticant minor identically over $R$. Empirically over $\F_{1051}$ at degree $D = 32$, $x^{32} - 1$ has catalecticant rank $2/17$ and a sum of three shifted $32$nd powers has rank $3/17$, whereas the elliptic progression annihilator $\Pi_{32}(x)$ on $E_5(\F_{1051})$ saturates full catalecticant rank $17/17$, proving Waring powering rank strictly exceeds $D / 2$.
+\item \textbf{Product-doubling tree-vs-DAG and Kummer branch separation} (\textnormal{\texttt{product\_\allowbreak doubling\_\allowbreak tree\_\allowbreak size}}, \textnormal{\texttt{prime\_\allowbreak order\_\allowbreak dag\_\allowbreak merge\_\allowbreak obstruction}}, \textnormal{\texttt{kummer\_\allowbreak double\_\allowbreak cover\_\allowbreak branch\_\allowbreak disjointness}}, \textnormal{\texttt{abscissa\_\allowbreak valuation\_\allowbreak non\_\allowbreak power}}): Unmerged recursive doubling $F_{2q}(P) = F_q(P) F_q(P - [q]G) B_q(P)$ generates $2^{k+1} - 1$ tree nodes; on a prime-order curve $E(\F_p)$ of order $N$, no rational map of degree $0 < d < N$ has $[q]G$ in its kernel ($N \nmid q d$), blocking branch coalescing; descending to the Kummer $x$-line forces disjoint target and mirror branches $[q + 1, 2q] \cap [0, q - 1] = \emptyset$; and $\operatorname{ord}_{(0,\pm s)}(x) = 1$ prevents $x(P)$ from being an $r$-th power ($r \ge 2$) in $\overline{\F}_p(E_D)$.
+\end{enumerate}
+\end{proposition}
+
+\section{Computational Certificates and Bare-Kernel Reproducibility}
+\label{sec:repro}
+
+All three standalone zero-import Lean~4.37.1 proof modules and the deterministic Python verifier are archived in \url{https://github.com/ProjectDXAI/math}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Bare-kernel Lean~4 replay:} Running \texttt{lean} on each file in \texttt{lean\_\allowbreak bundle/\allowbreak elliptic\_\allowbreak hgm\_\allowbreak kirillov/} checks all $165$ theorems ($3{,}239$ lines) across arbitrary commutative unital rings and constructive \texttt{Nat} with literal empty axiom list \texttt{[]} and zero warnings.
+\item \textbf{Deterministic multi-curve verifier:} Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak g18\_\allowbreak hgm\_\allowbreak kirillov.py} executes all symbolic $\Z$-ring checks, $180/180$ exhaustive $A_3^{(D)}(Q)$ orbit checks across $D \in \{1,2,3,5,7\}$, $28/28$ genus-$2$ M\"obius pullback checks, $3/3$ double-pole $k = p^2$ precision-$m=4$ crossings, $16/16$ Katz--Igusa Jacobian entries, $30/30$ pure characteristic-$p$ anomalous logarithm checks, $9{,}216/9{,}216$ general-$D$ $1$D affine collapse checks, $100\%$ active Kloosterman--Sali\'e Weil-bound audits, $O(L \cdot p)$ Kirillov matvec evaluation, and Sylvester catalecticant controls in under $1\text{ s}$, writing \texttt{verifiers/\allowbreak g18\_\allowbreak hgm\_\allowbreak kirillov\_\allowbreak receipt.json}.
+\end{enumerate}
+
+\section*{Acknowledgments and Provenance}
+This research was directed by T.J.\ Barton at DX Research Group (\texttt{dxrg.ai}) using an internal multi-model discovery and formal-verification harness~\cite{barton2026operatinglayercontrols,barton2026continuousrecord} coordinating frontier reasoning models under deterministic symbolic-algebra falsifiers and zero-import Lean~4.37.1 kernel gates. All mathematical claims rely exclusively on the standalone bare-kernel Lean~4 proofs and reproducible verifiers in the public repository.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,114 @@
+{
+  "suite": "Paper_VI_G18_Elliptic_Characters_HGM_Crystalline_Kirillov",
+  "status": "PASS",
+  "elapsed_sec": 0.635,
+  "symbolic_Z_ring": {
+    "all_universal_Z_ring_identities_exact": true,
+    "general_D_identities_verified": true
+  },
+  "g18_and_genus2": {
+    "cubic_A3_total_orbits_exact": 180,
+    "cubic_0_root_orbits": 75,
+    "cubic_1_root_SU2_orbits": 74,
+    "cubic_3_root_orbits": 31,
+    "quadratic_A2_genus2_HQ_matches": 28
+  },
+  "hgm_crystalline_and_anomalous": {
+    "double_pole_m4_curves": [
+      {
+        "p": 5,
+        "N": 9,
+        "D": 28,
+        "factorial_loss": 6,
+        "m3_fail": 25,
+        "m4_exact": true
+      },
+      {
+        "p": 7,
+        "N": 5,
+        "D": 52,
+        "factorial_loss": 8,
+        "m3_fail": 49,
+        "m4_exact": true
+      },
+      {
+        "p": 11,
+        "N": 13,
+        "D": 124,
+        "factorial_loss": 12,
+        "m3_fail": 121,
+        "m4_exact": true
+      }
+    ],
+    "katz_igusa_jacobian_entries_exact": 16,
+    "pure_char_p_anomalous_log_points_exact": 30
+  },
+  "affine_kirillov_and_catalecticant": {
+    "general_D_pair_checks_exact": 9216,
+    "general_D_dual_curve_checks_exact": 192,
+    "kloosterman_salie_spectrum": [
+      {
+        "p": 349,
+        "D": 2,
+        "max_ac_over_sqrt_p": 1.9497,
+        "active": 348
+      },
+      {
+        "p": 733,
+        "D": 3,
+        "max_ac_over_sqrt_p": 1.9681,
+        "active": 732
+      },
+      {
+        "p": 1051,
+        "D": 5,
+        "max_ac_over_sqrt_p": 1.9472,
+        "active": 1050
+      },
+      {
+        "p": 4099,
+        "D": 7,
+        "max_ac_over_sqrt_p": 1.996,
+        "active": 4098
+      }
+    ],
+    "kirillov_matvec_demo": {
+      "p": 349,
+      "D": 2,
+      "L": 2048,
+      "op_reduction_factor": 5.8682,
+      "max_err": 1.1013412404281553e-13
+    },
+    "kirillov_rank_checks": [
+      {
+        "p": 349,
+        "D": 2,
+        "L": 256,
+        "distinct_x": 128,
+        "rank": 128,
+        "sv_max_over_2sqrtL": 1.3675
+      },
+      {
+        "p": 733,
+        "D": 3,
+        "L": 128,
+        "distinct_x": 128,
+        "rank": 128,
+        "sv_max_over_2sqrtL": 0.9829
+      },
+      {
+        "p": 1051,
+        "D": 5,
+        "L": 128,
+        "distinct_x": 128,
+        "rank": 128,
+        "sv_max_over_2sqrtL": 0.9761
+      }
+    ],
+    "catalecticant_ranks": {
+      "binomial_x32_m1": "2/17",
+      "waring_rank3": "3/17",
+      "elliptic_E5_p1051": "17/17"
+    }
+  }
+}
