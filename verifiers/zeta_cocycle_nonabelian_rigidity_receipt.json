@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "elapsed_sec": 0.7,
+  "live_secp256k1_zeta_checks": "8/8 exact (add, omega, sym_sum, sym_diff, H_3, conjugation, phi_3 pullback)",
+  "live_secp256k1_sylvester_ranks": {
+    "raw": 8,
+    "sylvester_dx": 4,
+    "centered_cauchy": 1
+  },
+  "glr_trivial_r_le_500": true,
+  "ctrl_supersingular_gl2_p4159_q13": "169/169 exact zero-coboundary hom",
+  "live_secp256k1_mod_p2_p3_witt_carry": "3/3 exact mod-p^2 Witt carry + mod-p^3 tower",
+  "ctrl_anomalous_smart_p353": "24/24 exact Smart p-adic DLP",
+  "zeta_bellman_rational_certs": "3/3 exact GPU dominance + universal S*(1-tau)/tau margin",
+  "exact_card_X6_F13": 26802
+}

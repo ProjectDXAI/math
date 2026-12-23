@@ -39,11 +39,12 @@ LEAN_PATTERNS = [
     "lean_bundle/variational_kangaroo_jump_oracle/*.lean",
     "lean_bundle/parseval_pell_gf2/*.lean",
     "lean_bundle/border_ideals_elliptic_tc0/*.lean",
+    "lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
 # standard Lean prelude axioms (propext / Classical.choice / Quot.sound); zero custom axioms
-# and zero sorryAx anywhere. All other 27 modules (including 100% of Papers III, VI, VII, VIII, IX, X, and XI)
+# and zero sorryAx anywhere. All other 28 modules (including 100% of Papers III, VI, VII, VIII, IX, X, XI, and XII)
 # enforce literal `permitted_axioms = []` in nanoda_bin.
 STANDARD_AXIOM_MODULES = {
     "lean_bundle/CurveSections.lean",

@@ -29,3 +29,6 @@ identifiers:
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/11_border_circuit_ideals_and_logfree_elliptic_tc0"
     description: "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^{1/6} Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity"
+    description: "Paper XII: Zero-Squaring Weierstrass Zeta-Cocycle Kangaroo Walks, Unconditional Non-Abelian and Witt-Vector Cocycle Rigidity, and the Exact S_2k Completion-Triangle Barrier on secp256k1"

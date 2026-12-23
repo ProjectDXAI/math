@@ -1,0 +1,126 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper9}
+T.J. Barton.
+\newblock Bellman-optimal rejection kangaroo walks, exact {K}aramata barriers,
+  and the \texttt{EllipticJumpOracle} reduction for bounded-interval {ECDLP}.
+\newblock DX Research Group Preprint IX, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper8}
+T.J. Barton.
+\newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
+  $p^{1/3}(\log p)^3$ and unconditional exponential circuit lower bounds on
+  compressed elliptic curve public keys.
+\newblock DX Research Group Preprint VIII, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock arXiv preprint arXiv:2612.29654, 2026.
+
+\bibitem{barton2026paper6}
+T.J. Barton.
+\newblock Exact ${G}_{18}$ cubic character-sum reductions, universal
+  {H}alphen--{G}auss--{M}anin $p$-curvature and double-pole crystalline
+  stabilization, and affine {K}irillov factorization of elliptic chord-product
+  kernels.
+\newblock DX Research Group Preprint VI, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper7}
+T.J. Barton.
+\newblock Finite-scale sub-quadratic modular pair filtering, non-natural
+  algebraic folding and border-{VBP} obstructions, secondary complexity
+  exponents, and four-kernel zero-import verification: Quantitative complements
+  to \texttt{anthropics/crypto-notes}.
+\newblock DX Research Group Preprint VII, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{corrigangibbs2018discrete}
+Henry Corrigan-Gibbs and Dmitry Kogan.
+\newblock The discrete-logarithm problem with preprocessing.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT 2018, Part II}, volume
+  10821 of {\em Lecture Notes in Computer Science}, pages 415--447. Springer,
+  2018.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{deligne1980weil2}
+Pierre Deligne.
+\newblock La conjecture de {W}eil : {II}.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 52:137--252,
+  1980.
+
+\bibitem{galbraith2010using}
+Steven~D. Galbraith and Raminder~S. Ruprai.
+\newblock Using equivalence classes to accelerate solving the discrete
+  logarithm problem in a short interval.
+\newblock In {\em Public Key Cryptography -- PKC 2010}, volume 6056 of {\em
+  Lecture Notes in Computer Science}, pages 368--383. Springer, 2010.
+
+\bibitem{menezes1993reducing}
+Alfred~J. Menezes, Tatsuaki Okamoto, and Scott~A. Vanstone.
+\newblock Reducing elliptic curve logarithms to logarithms in a finite field.
+\newblock {\em IEEE Transactions on Information Theory}, 39(5):1639--1646,
+  1993.
+
+\bibitem{montgomery1987speeding}
+Peter~L. Montgomery.
+\newblock Speeding the {P}ollard and elliptic curve methods of factorization.
+\newblock {\em Mathematics of Computation}, 48(177):243--264, 1987.
+
+\bibitem{pollard1978monte}
+J.~M. Pollard.
+\newblock Monte {C}arlo methods for index computation ({$\bmod\, p$}).
+\newblock {\em Mathematics of Computation}, 32(143):918--924, 1978.
+
+\bibitem{satoh1998fermat}
+Takakazu Satoh and Kiyomichi Araki.
+\newblock Fermat quotients and the polynomial time discrete log algorithm for
+  anomalous elliptic curves.
+\newblock {\em Commentarii Mathematici Universitatis Sancti Pauli},
+  47(1):81--92, 1998.
+
+\bibitem{semaev1998evaluation}
+I.~A. Semaev.
+\newblock Evaluation of discrete logarithms in a group of $p$-torsion points of
+  an elliptic curve in characteristic $p$.
+\newblock {\em Mathematics of Computation}, 67(221):353--356, 1998.
+
+\bibitem{serre1979local}
+Jean-Pierre Serre.
+\newblock {\em Local Fields}, volume~67 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, 1979.
+
+\bibitem{shoup1997lowerbounds}
+Victor Shoup.
+\newblock Lower bounds for discrete logarithms and related problems.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT '97}, volume 1233 of {\em
+  Lecture Notes in Computer Science}, pages 256--266. Springer, 1997.
+
+\bibitem{silverman2009aec}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, second edition, 2009.
+
+\bibitem{smart1999discrete}
+Nigel~P. Smart.
+\newblock The discrete logarithm problem on elliptic curves of trace one.
+\newblock {\em Journal of Cryptology}, 12(3):193--196, 1999.
+
+\bibitem{vanoorschot1999parallel}
+Paul~C. van Oorschot and Michael~J. Wiener.
+\newblock Parallel collision search with cryptanalytic applications.
+\newblock {\em Journal of Cryptology}, 12(1):1--28, 1999.
+
+\bibitem{velu1971isogenies}
+Jacques V{\'e}lu.
+\newblock Isog{\'e}nies entre courbes elliptiques.
+\newblock {\em Comptes Rendus Hebdomadaires des S{\'e}ances de l'Acad{\'e}mie
+  des Sciences, S{\'e}rie A}, 273:238--241, 1971.
+
+\end{thebibliography}
