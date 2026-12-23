@@ -1,0 +1,121 @@
+{
+  "verifier": "verify_sec1_circuit_and_p13.py",
+  "paper": "Paper VIII (Perverse X_4 p^{1/3} Breakthrough & SEC1 Circuit Lower Bounds)",
+  "python_optimize_safe": true,
+  "symbolic_and_6cycle": {
+    "lagrange_riesz_cring": true,
+    "six_cycle_polynomial_and_zero_2odd": {
+      "L=4": {
+        "0_odd": 928,
+        "2_odd": 0,
+        "4_odd": 2592,
+        "6_odd": 576
+      },
+      "L=5": {
+        "0_odd": 2425,
+        "2_odd": 0,
+        "4_odd": 9600,
+        "6_odd": 3600
+      }
+    },
+    "riesz_s4_constant": 2.41421356,
+    "riesz_s6_constant_bracket": [
+      3.873556,
+      3.873558
+    ],
+    "x4_collinear_cancellation": true
+  },
+  "mauduit_rivat_and_sec1": {
+    "riesz_2step_max": 1.847759,
+    "gamma_2": 0.442888,
+    "gamma_4": 0.361932,
+    "gamma_8": 0.270948,
+    "sec1_prime_order_injections": {
+      "p=349": {
+        "group_order_N": 313,
+        "sec1_bits": 10,
+        "injective_points": 312,
+        "cube_density": 0.304688
+      },
+      "p=733": {
+        "group_order_N": 691,
+        "sec1_bits": 11,
+        "injective_points": 690,
+        "cube_density": 0.336914
+      }
+    }
+  },
+  "half_cosine_and_pruning": {
+    "discrete_fp_half_cosine_checks": {
+      "p=1009": {
+        "H": 15,
+        "half_cosine_L1": 1.178347,
+        "sharp_box_L1": 2.3813,
+        "normalized_ratio_le_1_8528": 1.794542,
+        "box_over_cosine_drop": 2.02
+      },
+      "p=4001": {
+        "H": 31,
+        "half_cosine_L1": 1.17882,
+        "sharp_box_L1": 2.6686,
+        "normalized_ratio_le_1_8528": 1.82312,
+        "box_over_cosine_drop": 2.26
+      },
+      "p=16001": {
+        "H": 63,
+        "half_cosine_L1": 1.178944,
+        "sharp_box_L1": 2.9527,
+        "normalized_ratio_le_1_8528": 1.837505,
+        "box_over_cosine_drop": 2.5
+      }
+    },
+    "problem140_problem149_theta_lt_7_12_verified": true
+  },
+  "m_riesz_and_secp256k1": {
+    "m_riesz_max_s4_ratio_25_trials": 0.772744,
+    "m_riesz_s4_ceiling": 2.414214,
+    "m_riesz_max_s6_ratio_25_trials": 0.797593,
+    "m_riesz_s6_ceiling": 3.873581,
+    "secp256k1_x3_plus_7_irreducible": true,
+    "secp256k1_concrete_circuit_certs": {
+      "QBIT_midpoint_ROBP_min": "2^81",
+      "QBIT_MAJ_o_LTF_S4_min": 570000,
+      "SEC1_midpoint_ROBP_min": "2^54",
+      "SEC1_MAJ_o_LTF_S4_min": 4800,
+      "QBIT_AnyOrder_ROBP_S6_min": "2^33",
+      "TwoPoint_MAJ_o_LTF_min": "2^111"
+    }
+  },
+  "perverse_x4_and_p13_scaling": {
+    "f13_exact_6pt_fourier_variety_match": {
+      "sum_S6_6": 3471.0,
+      "p_times_X4_count": 3471,
+      "X4_points_in_3x3": 267
+    },
+    "sing_X4_branches_Z_omega": 31,
+    "sing_X4_with_Z_coll_components": 186,
+    "empirical_p_one_third_scaling": {
+      "p=43": {
+        "N": 31,
+        "L": 5,
+        "mean_op_over_p_1_3": 0.9746,
+        "rms_S6_over_L_2_3_p_1_6": 0.6639
+      },
+      "p=97": {
+        "N": 79,
+        "L": 8,
+        "mean_op_over_p_1_3": 1.0419,
+        "rms_S6_over_L_2_3_p_1_6": 0.6073
+      },
+      "p=349": {
+        "N": 313,
+        "L": 17,
+        "mean_op_over_p_1_3": 1.0781,
+        "rms_S6_over_L_2_3_p_1_6": 0.4968
+      }
+    },
+    "secp256k1_lambda_V_packing_zero_interior": true
+  },
+  "elapsed_sec": 0.086,
+  "status": "PASS"
+}

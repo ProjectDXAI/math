@@ -1,0 +1,80 @@
+{
+  "verifier": "verify_variational_kangaroo_and_jump_oracle.py",
+  "paper": "Paper IX (Bellman-Optimal Var-SOTA-F Kangaroo, Karamata Barriers & EllipticJumpOracle)",
+  "python_optimize_safe": true,
+  "symbolic_identities": {
+    "shared_inversion_negation_equivariance": true,
+    "secp256k1_chord_and_karatsuba_ideal": true,
+    "omega_cubic_norm_and_katz_e2": true,
+    "lazy_karamata_cubic": true
+  },
+  "karamata_and_bellman_var_sota_f": {
+    "maximal_involution_moduli": [
+      1,
+      2
+    ],
+    "karamata_ck_ceilings": {
+      "k=1": "1",
+      "k=2": "4/3",
+      "k=3": "9/5",
+      "k=4": "16/7",
+      "k=6": "36/11"
+    },
+    "gpu_I_over_M_3_00_bellman_optimum": {
+      "optimal_t1_t2_100bin": [
+        82,
+        82
+      ],
+      "tau_exact": "41/50 (0.82)",
+      "fieldm_ratio_vs_1choice": 0.983949,
+      "fieldm_ratio_vs_part18_lazy": 0.995851,
+      "dp_ram_ratio_vs_1choice": 0.905539,
+      "dp_ram_ratio_vs_part18_lazy": 0.988949
+    },
+    "small_batch_I_over_M_4_252_phase_transition": {
+      "staged_tau": [
+        0.7575,
+        0.8425
+      ],
+      "fieldm_ratio_vs_1choice": 0.973534,
+      "fieldm_ratio_vs_part18_lazy": 0.998864,
+      "strictly_beats_all_400_hard_thresholds": true
+    }
+  },
+  "live_secp256k1_engines": {
+    "glv_endomorphism_verified": true,
+    "six_point_cubic_norm_single_inversion": "6/6 exact match on live 256-bit secp256k1",
+    "omega_folded_X3_product_tree_B24": {
+      "signed_orbit_pairs_screened": 3456,
+      "exact_match_with_3B_linear_factors": "24/24",
+      "planted_phi2_negation_collision_zero": true
+    }
+  },
+  "exact_scope_barriers_and_glv_2215": {
+    "e0_f43_compressed_lsb_f2_rank": "12/15",
+    "secp256k1_pade_degree_W16": {
+      "min_rational_interp_degree_on_secp256k1": 8,
+      "rational_deg2_control_rank_drop": true
+    },
+    "eisenstein_norm_mod3_residues": [
+      0,
+      1
+    ],
+    "problem140_glv_2d_exact_wrapping": {
+      "v1": [
+        "-64502973549206556628585045361533709077",
+        "303414439467246543595250775667605759171"
+      ],
+      "v2": [
+        "367917413016453100223835821029139468248",
+        "64502973549206556628585045361533709077"
+      ],
+      "cross_c1": 388,
+      "cross_c2": 1826,
+      "exact_n_segments": 2215,
+      "sum_equals_2_139_exact": true
+    }
+  },
+  "elapsed_sec": 0.294,
+  "status": "PASS"
+}

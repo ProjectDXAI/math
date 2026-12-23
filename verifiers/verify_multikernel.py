@@ -35,11 +35,13 @@ LEAN_PATTERNS = [
     "lean_bundle/coalescence_tomography/*.lean",
     "lean_bundle/elliptic_hgm_kirillov/*.lean",
     "lean_bundle/crypto_notes_complements/*.lean",
+    "lean_bundle/sec1_circuit_and_p13/*.lean",
+    "lean_bundle/variational_kangaroo_jump_oracle/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
 # standard Lean prelude axioms (propext / Classical.choice / Quot.sound); zero custom axioms
-# and zero sorryAx anywhere. All other 17 modules (including 100% of Papers III, VI, and VII)
+# and zero sorryAx anywhere. All other 19 modules (including 100% of Papers III, VI, VII, VIII, and IX)
 # enforce literal `permitted_axioms = []` in nanoda_bin.
 STANDARD_AXIOM_MODULES = {
     "lean_bundle/CurveSections.lean",

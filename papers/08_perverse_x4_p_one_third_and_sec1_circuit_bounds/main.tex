@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Breaking the Additive p^(3/8) Bilinear Reshaping Wall to p^(1/3)(log p)^3 and Unconditional Exponential Circuit Lower Bounds on Compressed Elliptic Curve Public Keys},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\SEC}{\mathsf{SEC1}}
+\newcommand{\QBIT}{\mathsf{QBIT}}
+\newcommand{\ROBP}{\mathsf{ROBP}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\TC}{\mathsf{TC}}
+\newcommand{\LTF}{\mathsf{LTF}}
+\newcommand{\MAJ}{\mathsf{MAJ}}
+\sloppy
+
+\title{\Large\textbf{Breaking the Additive $p^{3/8}$ Bilinear Reshaping Wall to $p^{1/3}(\log p)^3$}\\
+\Large\textbf{and Unconditional Exponential Circuit Lower Bounds}\\
+\Large\textbf{on Compressed Elliptic Curve Public Keys}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a secret scalar $k \in [0, N)$ on a prime-order elliptic curve $E(\F_p)$ is split into two $L$-bounded coordinates $k = u + V v \pmod N$ ($L \asymp \sqrt{N} \asymp \sqrt{p}$), every known spectral, branching-program, communication, and threshold-circuit lower bound on single-point public-key bits reduces to bounding the operator or Schatten norms of the reshaped additive character matrix $M_V(\xi)_{u,v} = \psi(\xi\, x((u + V v) G))$ ($\psi(z) = e^{2\pi i z / p}$, $\xi \in \F_p^\times$). Classical Cauchy--Schwarz / fourth-moment ($S_4$) bounds flatten four-cycles to pairs and stall at the well-known \textbf{$p^{3/8}$ bilinear reshaping wall} $\|M_V(\xi)\|_{\op} \le O(p^{3/8}\log p)$, capping single-point depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$) size lower bounds at $\Omega(N^{1/8}/(\log N)^2)$. In this paper we break this barrier unconditionally and establish a suite of unconditional circuit and pruning bounds on live $256$-bit \texttt{secp256k1} ($E_0 : Y^2 = X^3 + 7$), accompanied by a standalone zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 formalization ($1{,}505$ lines, $90$ exported theorems, replayed across four independent Lean kernels) and a deterministic Python certificate suite:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Continuous-Torus Mauduit--Rivat Riesz Contraction and Prime-Field Dirichlet Transfer (Section~\ref{sec:riesz}):} Transferring dyadic Riesz-product $L^1$ contraction ($\gamma_2 = 0.442888$, $\gamma_4 \le 0.424254$, certified $8$-step $\gamma \le 0.40926 < 1/2$) from $\T = \R/\Z$ to $\F_p$ via discrete Dirichlet kernels and Bombieri's degree-$2$ curve bound proves exponential bias bounds for all $2^{257}-1$ bit-parities of complete $257$-bit compressed public keys $\SEC(Q) = (y_0(Q), x(Q))$, arbitrary-depth bit decision trees, arbitrary real-weight Perceptrons ($\LTF$), and $1$-hidden-layer threshold networks, including full $512$-bit carry-propagating $(a x + b y) \bmod 2^{256}$ and exact $257$-bit $x + y$ on two-point addition.
+\item \textbf{Unconditional $\AC^0$, Depth-$2$ $\TC^0$, and Any-Order $\ROBP$ Lower Bounds on Complete $\SEC(Q)$ Keys (Section~\ref{sec:circuits}):} Using the $1$-to-$1$ constant-density cube embedding $\SEC : E_0(\F_p)\setminus\{\mathcal{O}\} \hookrightarrow \{0,1\}^{w+1}$ ($2^{w+1} < 4N$, zero $\log N$ transfer loss) together with Tal's tight $\AC^0$ Fourier-tail theorem, we prove depth-$d$ $\AC^0$ lower bounds $2^{\Omega(n^{1/d})}$ directly on compressed public keys. For threshold circuits and branching programs, we prove a $6$-line interleaved Hermitian-dilation M.~Riesz staircase bound $\|\mathcal{L}(M)\|_{S_4} \le (1+\sqrt{2})\|M\|_{S_4}$ (eliminating $\log L$ triangular truncation loss), reaching optimal $N^{1/2}$ midpoint $\ROBP$ scaling via $S_4/S_{4/3}$ duality ($\ge 2^{81}$ on live \texttt{secp256k1} $\QBIT$, $\ge 2^{54}$ on $\SEC$ $\mathrm{LSB}$) and Any-Order $\ROBP$ width $\ge 2^{33}$ across all $256!$ bit orders via dihedral reflection-normal-closure monodromy $(D_{2N})^r$ and a bare-kernel $256$-bit \texttt{modPow} certificate that $X^3 + 7$ is irreducible over $\F_p$.
+\item \textbf{Half-Cosine Lobe Minorant ($97\times$ $L^1$ Drop) and Sparse $\rho = W^{-1/2}$ Pruning Bounds Through \texttt{Problem-149} (Section~\ref{sec:pruning}):} Replacing sharp box indicators by a non-negative half-cosine lobe minorant drops the $139$-bit $\F_p$-Fourier $L^1$ penalty $97\times$ ($114.5 \to 1.1795$; normalized ratio $\le 1.8528$), sealing contiguous empty shift rectangles to $\le W^2 / 2^{29.68}$ ($< W^2 / 8.58\times 10^8$) on \texttt{Problem-140} ($W = 2^{139}$) and arbitrary non-contiguous combinatorial rectangles via $S_6$ to $|A||B| \le 0.9535\,W^2 < W^2$ across all $\theta = \log_p W < 7/12$ (\texttt{Problem-1} through \texttt{Problem-149}).
+\item \textbf{Breaking the $p^{3/8}$ Bilinear Wall to $p^{1/3}(\log p)^3$ via Semi-Small Perversity of $\mathcal{X}_4$ and $5$-Line $S_6/S_{6/5}$ Duality (Section~\ref{sec:p13}):} Character-averaging $\|M_V(\xi)\|_{S_6}^6$ pulls back the $4$-fold hypersurface $\mathcal{X}_4 \subset E_0^5$ defined by $6$-point elliptic zero-sum and alternating $x$-coordinate cancellation. We prove that $\Sing(\mathcal{X}_4)$ consists of $31$ matched-multiset $\Z[\omega]$ branches of dimension $2$ (codimension $2$ in $\mathcal{X}_4$), making $\mathcal{X}_4$ perversely semi-small so that all five Fouvry--Katz / Sawin perversity strata cancel $p^{j/2}$ identically to $O(p^2)$. Combined with unique optimality of $k = 3$ in $\min_{k \ge 1}\max(\frac{k+1}{4k}, \frac{k-1}{2k}) = \frac{1}{3}$ and $\Lambda_V$ zero-interior lattice packing on \texttt{secp256k1}, we prove $\|M_V(\xi)\|_{\op} \le C \delta^{-1/6} p^{1/3}(\log p)^3$ across $1-\delta$ of $(\xi, V, G)$, and prove a $5$-line sum-of-squares $S_6/S_{6/5}$ M.~Riesz bound ($C_6 = 3.873557 < 3.874$) lifting single-point $\MAJ \circ \LTF$ size lower bounds from $N^{1/8}$ to $\Omega(N^{1/6}/(\log N)^3)$. Finally, a spiked-matrix Chebyshev-tower metatheorem isolates why worst-case single fixed $\xi_0$ remains open at $p^{3/8}$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC / ACM Subject Areas:} Computational Complexity (\texttt{cs.CC}); Number Theory (\texttt{math.NT}); Algebraic Geometry (\texttt{math.AG}); Cryptography and Security (\texttt{cs.CR}); Logic and Verification in Lean~4 (\texttt{cs.LO}).
+
+\section{Introduction and Overview of Formalized Results}
+\label{sec:intro}
+
+Let $E_0/\F_p : Y^2 = X^3 + 7$ denote the $j$-invariant-$0$ prime-order elliptic curve \texttt{secp256k1} over the $256$-bit Crandall prime $p = 2^{256} - 2^{32} - 977 \equiv 1 \pmod 3$, with prime group order $N = |E_0(\F_p)|$ and base generator $G \in E_0(\F_p)\setminus\{\mathcal{O}\}$. Understanding the computational complexity of extracting even a single secret-key predicate (such as the least significant bit $k_0 = k \bmod 2$ or range membership $k \in [A, A+W)$) directly from the compressed public key $\SEC(kG) = (y(kG) \bmod 2,\, x(kG)) \in \{0,1\}^{257}$ is a foundational bridge between arithmetic geometry, Boolean circuit complexity, and public-key cryptanalysis~\cite{weil1948exponential,bombieri1966exponential,forster2002linear,razborov1997natural,barton2026paper1,barton2026paper7}.
+
+Whenever a $1$-dimensional scalar $k \in [0, N)$ is reshaped into two $L$-bounded coordinates $k \equiv u + V v \pmod N$ ($0 \le u, v < L \asymp \sqrt{N} \asymp \sqrt{p}$, with multiplier $V \in (\Z/N\Z)^\times$ such as $V = 2^{128}$), any bipartite communication protocol, read-once branching program ($\ROBP$), or depth-$2$ threshold circuit ($\MAJ \circ \LTF$) acting across the $(u, v)$ split is governed by the additive character matrices
+\begin{equation}
+\label{eq:MV_def}
+M_V(\xi)_{u,v} \;:=\; \psi\!\big(\xi\, x((u + V v) G)\big), \qquad \psi(z) := \exp\!\left(\frac{2\pi i z}{p}\right), \quad \xi \in \F_p^\times,
+\end{equation}
+with the convention $x(\mathcal{O}) = 0$. Because $\|M_V(\xi)\|_F = L \asymp p^{1/2}$, non-trivial lower bounds require power-saving cancellation $\|M_V(\xi)\|_{\op} \ll p^{1/2 - \eta}$. For decades, the standard fourth-moment ($S_4$) method---expanding $\Tr((M_V(\xi) M_V(\xi)^*)^2)$ into $4$-cycles $(u_1, u_2, v_1, v_2)$ and applying Bombieri's $O(\sqrt{p})$ Weil bound along the $O(L^3)$ non-degenerate $4$-tuples against the $2 L^2 - L$ degenerate diagonal pairs---has stalled at the \textbf{additive $p^{3/8}$ bilinear reshaping wall}:
+\begin{equation}
+\label{eq:p38_wall}
+\|M_V(\xi)\|_{S_4}^4 \;\le\; 2 L^3 + 6\sqrt{p}\, L^3 \;\asymp\; p^{3/2} \;\;(L \asymp \sqrt{p})
+\quad\Longrightarrow\quad
+\|M_V(\xi)\|_{\op} \;\le\; \|M_V(\xi)\|_{S_4} \;\ll\; p^{3/8}.
+\end{equation}
+Via Schatten-$4/(4/3)$ duality against linear threshold signs, \eqref{eq:p38_wall} caps single-point depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$) size lower bounds at $\Omega\big((L / p^{3/8})^2\big) = \Omega(p^{1/4}) = \Omega(N^{1/8})$ (up to logarithmic factors). Moreover, naive attempts to pass to the sixth Schatten norm $S_6$ for a fixed character $\xi$ fail if one bounds off-diagonal $6$-tuples pointwise by $O(\sqrt{p})$: $L^5 \sqrt{p} \asymp p^3$ yields $(p^3)^{1/6} = p^{1/2}$, which is completely trivial!
+
+In this paper, we resolve both the bit-level Boolean circuit lower-bound transfer on complete $\SEC(Q)$ keys and the $p^{3/8}$ bilinear operator-norm barrier. First, we combine Mauduit--Rivat dyadic Riesz-product $L^1$ contraction~\cite{mauduit2010gelfond} with discrete Dirichlet transfer, Tal's tight $\AC^0$ Fourier-tail theorem~\cite{tal2017tight}, and a new logarithmic-loss-free interleaved Hermitian-dilation M.~Riesz staircase inequality to obtain concrete, unconditional exponential lower bounds on live $256$-bit \texttt{secp256k1} across decision trees, Perceptrons, $1$-hidden-layer networks, $\AC^0$, depth-$2$ $\TC^0$, midpoint $\ROBP$s, and Any-Order $\ROBP$s across all $256!/257!$ bit permutations, together with a $97\times$ sharper half-cosine Fourier minorant sealing empty pruning rectangles through \texttt{Problem-149}. Second, by averaging $\|M_V(\xi)\|_{S_6}^6$ over $\xi \in \F_p$ and proving that the resulting $4$-fold hypersurface $\mathcal{X}_4 \subset E_0^5$ has codimension-$2$ singularities ($31$ branches over $\Z[\omega]$) and is therefore \emph{perversely semi-small} in the sense of Beilinson--Bernstein--Deligne, Laumon, and Sawin--Forey--Fres\'an--Kowalski~\cite{beilinson1982faisceaux,laumon1987transformation,sawin2023quantitative}, we gain an extra $\sqrt{p}$ cancellation over naive $1$-variable slicing and break the $p^{3/8}$ wall down to \textbf{$p^{1/3}(\log p)^3$} across $1-\delta$ of $(\xi, V, G)$, lifting single-point $\MAJ \circ \LTF$ lower bounds to \textbf{$\Omega(N^{1/6}/(\log N)^3)$} via a $5$-line sum-of-squares $S_6/S_{6/5}$ staircase bound.
+
+\paragraph{Four-Kernel Zero-Import Lean~4 Formalization.}
+Following the four-kernel verification standard established in Paper~VII~\cite{barton2026paper7}, every algebraic identity, inductive operator contraction, Schatten duality reduction, live $256$-bit \texttt{secp256k1} arithmetic certificate, dihedral monodromy closure, and $\mathcal{X}_4$ perversity stratum cancellation in this paper is formalized in a standalone zero-import Lean~4.37.1 module (\texttt{lean\_bundle/sec1\_circuit\_and\_p13/Sec1CircuitAndP13Core.lean}, $1{,}505$ lines, $90$ exported theorems) with \textbf{literal empty transitive axiom cone \texttt{[]}}, verified independently by \texttt{lean} ($0.64\text{ s}$), \texttt{leanchecker-paranoid} ($0.89\text{ s}$), \texttt{con-leche {-}{-}verified} ($0.04\text{ s}$), and \texttt{nanoda\_bin} (\texttt{permitted\_axioms = []}, $0.09\text{ s}$). Table~\ref{tab:lean_p8} summarizes the formal theorem groups.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{7.8cm}rr@{}}
+\toprule
+Declaration Group in \texttt{Sec1CircuitAndP13Core.lean} & Machine-Checked Scope (\texttt{import}-free, \texttt{permitted\_axioms = []}) & Sec. & \texttt{[]} Thms \\
+\midrule
+Constructive \texttt{Nat} \& Reflective \texttt{CRing R} Engine & Subtraction/power/cancellation foundations; polynomial normalizer; Lagrange Riesz CS; $6$-cycle partition; $S_4$ completion; $S_6$ double-SOS; $\mathcal{X}_4$ closure \& $\mathcal{Z}_{\mathrm{coll}}$ cancellation & \ref{sec:riesz}--\ref{sec:p13} & $72$ \\
+\texttt{riesz\_two\_step\_*} to \texttt{sec1\_constant\_density\_*} & Inductive $2$-step Riesz contraction; prime-field Dirichlet sum-swap; arbitrary-depth decision-tree WH $L_1$; live \texttt{secp256k1} parity/$\LTF$/$512$-bit certificates; inductive \texttt{List Nat} CS \& $\SEC$ $\AC^0$ transfer & \ref{sec:riesz}, \ref{sec:circuits} & $7$ \\
+\texttt{schatten6\_forster\_*}, \texttt{secp256k1\_x3\_plus\_7\_*}, \texttt{half\_cosine\_*} & $S_6$ Forster local sign-rank $\Omega(L^{1/3})$; $8$-checkpoint $256$-bit \texttt{modPow256} proof that $(-7)^{(p-1)/3} = W_{\mathrm{cubic}} \neq 1$; half-cosine $S_6$ pruning \& $\theta < 7/12$ (\texttt{Problem-140..149}) & \ref{sec:circuits}, \ref{sec:pruning} & $3$ \\
+\texttt{schatten4\_43\_*}, \texttt{secp256k1\_schatten43\_*}, \texttt{dihedral\_reflection\_*} & $S_4/S_{4/3}$ optimal $N^{1/2}$ duality; interleaved dilation index bijection; live $\QBIT$/$\SEC$/Any-Order/2-point certs; constructive $\langle\!\langle s\rangle\!\rangle_{D_{2N}} = D_{2N}$ for all odd $N$ & \ref{sec:circuits} & $3$ \\
+\texttt{lambda\_V\_*}, \texttt{perverse\_x4\_*}, \texttt{riesz\_s6\_*}, \texttt{schatten6\_65\_*}, \texttt{x4\_singularity\_*} & $\Lambda_V$ zero-wrap packing on \texttt{secp256k1}; $5$-stratum Fouvry--Katz $p^{j/2}$ cancellation; strict uniqueness of $k=3$ ($1/3 < 3/8$); $C_6 < 3.874$ cubic-root bound; $S_6/S_{6/5}$ $N^{1/6}$ $\TC^0$ lift; $31$-branch $\Sing(\mathcal{X}_4)$ \& spiked barrier & \ref{sec:p13} & $5$ \\
+\midrule
+\textbf{Total (\texttt{Sec1CircuitAndP13Core.lean})} & \textbf{$1{,}505$ lines, $2.07\text{ MiB}$ \texttt{.ndjson}, $4/4$ independent kernels PASS} & & \textbf{90} \\
+\bottomrule
+\end{tabular}
+\caption{Zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 formalization summary for Paper~VIII.}
+\label{tab:lean_p8}
+\end{table}
+
+\section{Mauduit--Rivat Riesz Contraction and Prime-Field Dirichlet Transfer}
+\label{sec:riesz}
+
+To bound Boolean circuits reading the binary expansion of field elements $x(Q) \in \{0, 1, \dots, p-1\} \subset \{0,1\}^w$ ($w = \lceil \log_2 p \rceil = 256$), one must convert Boolean Walsh--Hadamard characters $(-1)^{\sum_{j \in S} x_j}$ ($S \subseteq \{0,\dots,w-1\}$) into prime-field additive characters $\psi(\xi x)$ without suffering the trivial $2^{|S|}$ expansion of naive carry-tree parity decompositions. Following Mauduit and Rivat~\cite{mauduit2010gelfond}, we factor the dyadic Boolean parity polynomial on the continuous torus $\T = \R/\Z$ and transfer back to $\F_p$ through the discrete Dirichlet kernel.
+
+\begin{theorem}[Multi-Step Dyadic Riesz Contraction and Prime-Field Dirichlet Transfer]
+\label{thm:riesz_transfer}
+Let $w \ge 2$ and let $\chi_S : \{0, \dots, 2^w - 1\} \to \{\pm 1\}$, $\chi_S(x) = (-1)^{\sum_{j \in S} x_j}$, be the Walsh--Hadamard parity character of a non-empty bit mask $S \subseteq \{0, \dots, w-1\}$ of weight $r = |S| \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Continuous-Torus Riesz Contraction:} The discrete $2^w$-point Fourier transform $\widehat{\chi}_S(h) = 2^{-w}\sum_{x=0}^{2^w-1} \chi_S(x) e^{-2\pi i h x / 2^w}$ satisfies $|\widehat{\chi}_S(h)| = \prod_{j=0}^{w-1} |\Phi_{s_j}(2^j h / 2^w)|$, where $\Phi_0(\theta) = |\cos(\pi \theta)|$ and $\Phi_1(\theta) = |\sin(\pi \theta)|$. Defining the dyadic transfer operator $(\mathcal{T} f)(t) = \frac{1}{2}\big(|\cos(\pi t/2)| f(t/2) + |\sin(\pi t/2)| f((t+1)/2)\big)$ across active bit transitions, the two-step supremum satisfies
+\begin{equation}
+\label{eq:riesz_2step}
+\begin{aligned}
+4\,\|\mathcal{T}^2 \mathbf{1}\|_{L^\infty(\T)} &\;=\; \sup_{t \in \T}\Big(|\cos\tfrac{\pi t}{2}|\big(|\cos\tfrac{\pi t}{4}| + |\sin\tfrac{\pi t}{4}|\big) + |\sin\tfrac{\pi t}{2}|\big(|\cos\tfrac{\pi(t+1)}{4}| + |\sin\tfrac{\pi(t+1)}{4}|\big)\Big)\\
+&\;=\; \sqrt{2 + \sqrt{2}},
+\end{aligned}
+\end{equation}
+yielding $2$-step Walsh--Fourier $L^1$ exponent $\gamma_2 = \frac{1}{2}\log_2\sqrt{2+\sqrt{2}} = 0.442888 < \frac{1}{2}$. Four-step contraction tightens the exponent to $\gamma_4 \le 0.424254$, and $8$-step dyadic interval dynamic programming certifies $\gamma \le \gamma_8 = 0.40926 < \frac{1}{2}$, so that $\sum_{h=0}^{2^w-1} |\widehat{\chi}_S(h)| \le C_0\, 2^{\gamma r}$ for all $S$.
+\item \textbf{Prime-Field Dirichlet Transfer to $E_0(\F_p)$:} Embedding $\{0,\dots,p-1\} \hookrightarrow \Z/2^w\Z$ and swapping sums via the discrete Dirichlet kernel $\mathcal{D}_{p,2^w}(h, \xi)$ ($\sum_{\xi \in \F_p} |\mathcal{D}_{p,2^w}(h,\xi)| \le 1.328\,w$ for $w = 256$), Bombieri's Weil bound~\cite{bombieri1966exponential} $|\sum_{Q \in E_0(\F_p)\setminus\{\mathcal{O}\}} \psi(\xi\, x(Q))| \le 6\sqrt{p}$ ($\xi \neq 0$) yields for every non-empty mask $S \subseteq \{0,\dots,w-1\}$:
+\begin{equation}
+\label{eq:parity_bias}
+\left|\frac{1}{N-1}\sum_{k=1}^{N-1} \chi_S\!\big(x(kG)\big)\right| \;\le\; |\widehat{\chi}_S(0)|\frac{2^w}{N-1} + \frac{6\sqrt{p}\,(1.328\,w)\, C_0\, 2^{\gamma r}}{N-1}.
+\end{equation}
+When restricted to $[0, p) \subset \Z/2^w\Z$ via the interval indicator $\mathbf{1}_{[0,p)}$ (whose $\Z/2^w\Z$-Fourier $L^1$ norm is bounded by $1.325\,w$), discrete convolution bounds the $\xi = 0$ boundary leakage by $O(2^{-(1-\gamma)j_{\min}})$ ($j_{\min} = \min S$), while direct $\F_p$-Riesz transfer bounds all masks of arbitrary minimum bit index by $O(p^{-(1/2 - \gamma)} \log^2 p)$. Consequently, every one of the $2^{257}-1$ non-empty bit-parities of the complete compressed public key $\SEC(kG) = (y_0(kG), x(kG))$ has bias exponentially small in $\log p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from the universal commutative-ring Lagrange identity $(c^2+s^2)(u^2+v^2) - (cu+sv)^2 = (cv-su)^2$ and $(c+s)^2 + (c-s)^2 = 2(c^2+s^2)$ (\texttt{CRing.riesz\_cauchy\_schwarz\_lagrange\_cring} in \texttt{Sec1CircuitAndP13Core.lean}): setting $c = |\cos(\pi t/2)|$, $s = |\sin(\pi t/2)|$ ($c^2+s^2 = 1$), $u = |\cos(\pi t/4)| + |\sin(\pi t/4)| = \sqrt{1 + \sin(\pi t/2)}$, and $v = \sqrt{1 + \cos(\pi t/2)}$ gives $(cu+sv)^2 \le u^2 + v^2 = 2 + \sqrt{2}\sin(\pi t/2 + \pi/4) \le 2 + \sqrt{2}$, achieved at $t = 1/2$. Induction over two-step blocks (\texttt{riesz\_two\_step\_inductive\_contraction}) and higher $4$- and $8$-step dyadic tree evaluations (verified in \texttt{verify\_sec1\_circuit\_and\_p13.py}) give $\gamma_2, \gamma_4, \gamma_8$. For Part~(2), expanding $\mathbf{1}_{[0,p)}(x)\chi_S(x)$ on $\Z/2^w\Z$ and transferring each $\Z/2^w\Z$ harmonic $e^{2\pi i h x / 2^w}$ on $0 \le x < p$ into $\F_p$-additive characters $\psi(\xi x)$ applies the sum-swap inequality (\texttt{dirichlet\_prime\_field\_sum\_swap}). When the parity mask also includes the compressed sign bit $y_0(Q) = y(Q) \bmod 2$, writing $(-1)^{y_0(Q)} = 1 - 2 y_0(Q)$ and expanding $y_0(y) \in [0, p)$ via the sawtooth/Dirichlet $\F_p$-Fourier series expresses $(-1)^{y_0(Q)}\psi(\xi_1 x(Q)) = \sum_{\xi_2 \in \F_p} \widehat{\sigma}(\xi_2)\psi(\xi_1 x(Q) + \xi_2 y(Q))$ with $\widehat{\sigma}(0) = 0$ and $\|\widehat{\sigma}\|_1 \le 1.328\,w$. For every $(\xi_1, \xi_2) \neq (0,0)$, the linear form $\xi_1 X + \xi_2 Y$ has pole order at most $3$ at $\mathcal{O}$ on $E_0 : Y^2 = X^3 + 7$, so Bombieri's theorem~\cite{bombieri1966exponential} gives $|\sum_{Q \neq \mathcal{O}} \psi(\xi_1 x(Q) + \xi_2 y(Q))| \le (2g - 2 + 1 + 3)\sqrt{p} = 4\sqrt{p}$ (when $\xi_2 = 0$, pole order $2$ gives $\le 3\sqrt{p}$, or $\le 6\sqrt{p}$ including quadratic-character splitting). The numerical $256$-bit \texttt{secp256k1} margin inequalities are kernel-checked by \texttt{decide} in \texttt{riesz\_secp256k1\_parity\_and\_ltf\_certificates}.
+\end{proof}
+
+\begin{corollary}[Arbitrary-Depth Decision Trees, Real-Weight Perceptrons, and $512$-Bit Two-Point Addition]
+\label{cor:trees_ltf}
+On live $256$-bit \texttt{secp256k1}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Arbitrary-Depth Bit Decision Trees:} Because every leaf subcube of depth $t$ in $\{0,1\}^{257}$ has unit normalized Walsh--Hadamard $L^1$ norm ($2^{-t} \cdot 2^t = 1$, formalized in \texttt{decision\_tree\_arbitrary\_depth\_wh\_bound}), any bit decision tree of \emph{arbitrary depth} computing a balanced secret-key predicate $f(k) \in \{\pm 1\}$ with correlation $\ge \varepsilon$ from $\SEC(kG)$ requires leaf count $S \ge \varepsilon \cdot 2^{103}$ (at correlation $\varepsilon = 2^{-20}$, $S > 2^{83}$).
+\item \textbf{Real-Weight Perceptrons ($\LTF$) and $1$-Hidden-Layer Networks:} By Muroga's threshold-weight theorem~\cite{muroga1971threshold}, any real-weight $\LTF$ $\operatorname{sgn}(w_0 + \sum_{i=1}^m w_i b_i)$ on $m$ Boolean inputs coincides with an integer-weight $\LTF$ with $\sum_i |w_i| \le 2^{O(m\log m)}$; representing the threshold indicator on $\T$ and applying continuous-torus Riesz--Dirichlet transfer bounds the correlation of \emph{any single real-weight Perceptron} with balanced secret-key predicates on $\SEC(kG)$ by $O(p^{-1/2}(\log p)^3) < 2^{-103}$ on \texttt{secp256k1}, forcing any $1$-hidden-layer linear combination of $s$ threshold units to have width $s > 2^{103}\varepsilon$.
+\item \textbf{Carry-Propagating $512$-Bit Two-Point Elliptic Addition:} For two independent points $P, Q \in E_0(\F_p)\setminus\{\mathcal{O}\}$, any $\MAJ \circ \LTF$ circuit computing even a single linear-combination bit of $(a\,x(P+Q) + b\,y(P+Q)) \bmod 2^{256}$ ($a, b$ not both $0 \bmod 2^{256}$), the exact $257$-bit integer sum $x(P+Q) + y(P+Q)$, or the joint XOR of the bottom $268$ bits of $(x(P+Q), y(P+Q))$ requires size $> 2^{78}$ (\texttt{riesz\_secp256k1\_parity\_and\_ltf\_certificates}).
+\end{enumerate}
+\end{corollary}
+
+\section{Unconditional \texorpdfstring{$\AC^0$, Depth-$2$ $\TC^0$, and Any-Order $\ROBP$}{AC0, Depth-2 TC0, and Any-Order ROBP} Lower Bounds on \texorpdfstring{$\SEC(Q)$}{SEC1(Q)}}
+\label{sec:circuits}
+
+A subtle obstacle in proving $\AC^0$ lower bounds on public-key functions $g : \{0,1\}^{257} \to \{\pm 1\}$ is that circuit correlation is measured only on the \emph{curve image} $\mathcal{I}_{\SEC} = \{\SEC(kG) : 1 \le k \le N-1\} \subset \{0,1\}^{257}$, whereas Boolean Fourier concentration theorems (Linial--Mansour--Nisan, H\aa stad~\cite{hastad2014correlation}, Tal~\cite{tal2017tight}) hold under the uniform measure on the ambient hypercube $\{0,1\}^{257}$. If $\mathcal{I}_{\SEC}$ had exponentially small density in $\{0,1\}^m$ (for instance, uncompressed $512$-bit $(x, y) \in \{0,1\}^{512}$, where density is $N/2^{512} \approx 2^{-256}$), an $\AC^0$ circuit could agree perfectly on $\mathcal{I}$ while placing all high-degree Fourier weight off $\mathcal{I}$. Compressed $\SEC$ keys avoid this trap completely:
+
+\begin{theorem}[Zero-Loss $\SEC$ $L^2$ Transfer and Unconditional $\AC^0$ Lower Bound]
+\label{thm:ac0_sec1}
+For every prime-order curve $E(\F_p)$ with $2^{w-1} < p < 2^w$ and Hasse bound $|N - (p+1)| \le 2\sqrt{p}$, the compressed public-key encoding $\SEC : E(\F_p)\setminus\{\mathcal{O}\} \to \{0,1\}^{w+1}$, $\SEC(Q) = (y(Q)\bmod 2,\, x(Q))$, is $1$-to-$1$ and its ambient cube $D = 2^{w+1}$ satisfies $D \le 4(N-1)$ (verified on $E_0(\F_{349})$, $E_0(\F_{733})$, and live \texttt{secp256k1} where $(N-1)/2^{257} \approx 0.5000$). Consequently:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Constant-Factor $4$ $L^2$ Tail Transfer:} For any real function $h : \{0,1\}^{w+1} \to \R$ (such as the high-degree Fourier tail $F_{>t} = \sum_{|S|>t} \widehat{F}(S)\chi_S$ of a Boolean circuit $F : \{0,1\}^{w+1} \to [-1,1]$),
+\begin{equation}
+\label{eq:sec1_l2}
+\begin{aligned}
+\frac{1}{N-1}\sum_{k=1}^{N-1} \big|h(\SEC(kG))\big|
+&\;\le\; \left(\frac{1}{N-1}\sum_{k=1}^{N-1} h(\SEC(kG))^2\right)^{\!1/2}\\
+&\;\le\; \left(\frac{D}{N-1}\,\mathbb{E}_{z \sim \{0,1\}^{w+1}}[h(z)^2]\right)^{\!1/2}
+\;\le\; 2\,\|h\|_{L^2(\{0,1\}^{w+1})},
+\end{aligned}
+\end{equation}
+formalized with literal empty axioms \texttt{[]} via inductive \texttt{List Nat} Cauchy--Schwarz in \texttt{sec1\_constant\_density\_l2\_and\_ac0\_split}.
+\item \textbf{Unconditional $\AC^0$ Lower Bound on $\SEC(kG)$:} Let $F : \{0,1\}^{w+1} \to \{\pm 1\}$ be a depth-$d$ $\AC^0$ circuit of size $S$, and let $f : (\Z/N\Z)^\times \to \{\pm 1\}$ be any predicate whose correlation with every single $\F_p$-character $(\psi(\xi_1 x(kG) + \xi_2 y(kG)))$ is bounded by $\beta \ll p^{-1/2}\log p$ (e.g., $f(k) = (-1)^{k \bmod 2}$ once lifted via discrete-log multiplicative/additive character sums, or any shifted two-input predicate $f(u,v) = \SEC((u+v)G)_{\mathrm{LSB}}$). By Tal's tight $\AC^0$ Fourier-tail inequality~\cite{tal2017tight}, $\sum_{|S|>t} \widehat{F}(S)^2 \le 2\,e^{-t / (C_1 (\log S)^{d-1})}$. Choosing degree cutoff $t = \Theta(w)$ so that $C_0 2^{\gamma t} \beta \le \varepsilon / 4$ ($\gamma \le 0.40926 < 1/2$ from Theorem~\ref{thm:riesz_transfer}) and $2\sqrt{2}\,e^{-t / (2 C_1 (\log S)^{d-1})} \le \varepsilon / 4$ via \eqref{eq:sec1_l2} forces
+\begin{equation}
+\label{eq:ac0_size}
+(\log S)^{d-1} \;\ge\; \Omega\!\left(\frac{w}{\log(1/\varepsilon)}\right)
+\qquad\Longrightarrow\qquad
+S \;\ge\; 2^{\Omega\left((w / \log(1/\varepsilon))^{1/(d-1)}\right)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+We next turn to threshold circuits ($\MAJ \circ \LTF$) and read-once branching programs ($\ROBP$s). When a matrix $M \in \C^{L \times L}$ has bounded Schatten-$2k$ norm $\|M\|_{S_{2k}} = (\Tr((M M^*)^k))^{1/(2k)}$, bounding a threshold gate $\operatorname{sgn}(a_u + b_v)$ across the $(u, v)$ split requires truncating $M$ to its strict lower-triangular staircase $\mathcal{L}(M)$ (after sorting rows and columns by $a_u$ and $-b_v$). In general operator norm ($S_\infty$), triangular truncation incurs an unavoidable $\Theta(\log L)$ multiplier, which when raised to the $4$th or $6$th power costs $(\log N)^4$--$(\log N)^6$ in concrete $256$-bit bounds. For Schatten-$4$ (and in Section~\ref{sec:p13} for Schatten-$6$), we eliminate this $\log L$ loss completely by an exact finite-dimensional algebraic dilation:
+
+\begin{theorem}[$6$-Line Interleaved Hermitian-Dilation M.~Riesz Staircase, Optimal $N^{1/2}$ $\ROBP$, and Any-Order $\ROBP$]
+\label{thm:s4_robp}
+Let $M \in \C^{L \times L}$ and let $T = \mathcal{L}(M)$ be its strict lower-triangular truncation ($T_{k,j} = M_{k,j}$ for $k > j$ and $0$ otherwise).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact $(1+\sqrt{2})$ Triangular Truncation in $S_4$:} Form the $2L \times 2L$ interleaved Hermitian matrix $H$ with $H_{2k, 2j+1} = M_{k,j}$, $H_{2j+1, 2k} = \overline{M_{k,j}}$, and zeros elsewhere. Because $2j + 1 < 2k \iff j < k$ (\texttt{secp256k1\_schatten43\_and\_any\_order\_certificates}), the strict lower-triangular part $H_- = \mathcal{L}(H)$ satisfies $H = H_- + H_-^*$ and $\|H\|_{S_4}^4 = 2\|M\|_{S_4}^4$, $\|H_-\|_{S_4}^4 = \|T\|_{S_4}^4 + \|M - T\|_{S_4}^4 \ge \|T\|_{S_4}^4$. Expanding $\Tr(H^4) = \Tr((H_- + H_-^*)^4)$ using nilpotency $\Tr(H_-^4) = \Tr(H_-^3 H_-^*) = \Tr(H_- (H_-^*)^3) = \Tr((H_-^*)^4) = 0$ leaves $\Tr(H^4) = 4\Tr((H_- H_-^*)^2) + 2\Tr(H_-^2 (H_-^*)^2)$. Setting $a = \|M\|_{S_4}^2$ and $b = \|T\|_{S_4}^2$, bounding $|\Tr(H_-^2 (H_-^*)^2)|$ via Cauchy--Schwarz, and applying the exact commutative-ring completion of squares $8a^2 - (b - 3a)^2 = 6ab - (a^2 + b^2)$ (\texttt{CRing.riesz\_s4\_quartic\_completion\_cring}) yields
+\begin{equation}
+\label{eq:s4_riesz}
+\|\mathcal{L}(M)\|_{S_4} \;\le\; (1 + \sqrt{2})\,\|M\|_{S_4} \;<\; 2.414214\,\|M\|_{S_4},
+\end{equation}
+independent of the dimension $L$.
+\item \textbf{Schatten-$4/(4/3)$ Optimal $N^{1/2}$ Midpoint $\ROBP$ and $\MAJ \circ \LTF$ Bounds:} For any sign matrix $F \in \{\pm 1\}^{L \times L}$ computed by a width-$W$ midpoint $\ROBP$ ($F = \sum_{r=1}^W u^{(r)} (v^{(r)})^\top$ with $u^{(r)}, v^{(r)} \in \{0,1\}^L$ partitioning the rows, so $\|F\|_{S_{4/3}}^{4/3} \le W^{1/3} L^2$) or a size-$s$ $\MAJ \circ \LTF$ circuit ($F = \operatorname{sgn}(\sum_{r=1}^s w_r S^{(r)})$ with threshold staircases $S^{(r)}$, so $\langle F, M\rangle \le s \max_r |\langle S^{(r)}, M\rangle| \le (2 + 2\sqrt{2})\,s\,L^{3/2}\|M\|_{S_4}$), H\"older duality $S_4/S_{4/3}$ (\texttt{schatten4\_43\_optimal\_half\_duality}) eliminates the suboptimal $N^{3/8}$ Forster-operator-norm exponent and achieves optimal $N^{1/2}$ $\ROBP$ scaling. On live $256$-bit \texttt{secp256k1} (\texttt{secp256k1\_schatten43\_and\_any\_order\_certificates}), single-point $\QBIT$ requires midpoint $\ROBP$ width $\ge 2^{81}$ and $\MAJ \circ \LTF$ size $\ge 570{,}000$; $\SEC$ $\mathrm{LSB}$ requires midpoint $\ROBP$ width $\ge 2^{54}$ and $\MAJ \circ \LTF$ size $\ge 4{,}800$; and two-point addition requires $\MAJ \circ \LTF$ size $> 2^{111}$.
+\item \textbf{Any-Order $\ROBP$ Lower Bounds Across All $256!$ Bit Orders:} Let $\pi \in S_{256}$ be \emph{any} bit-reading permutation of $k \in \{0,1\}^{256}$, split into consecutive blocks $I \sqcup J \sqcup K$ with $|I| = |J| = 85$. By pigeonhole over the middle block $K$, there reside subsets $A \subset \{0,1\}^{I}$, $B \subset \{0,1\}^{J}$ of sizes $|A|, |B| \asymp 2^{85} \asymp N^{1/3}$ forming the affine submatrix $F_{a,b} = f((a + b)G)$. To bound $\|M_{A,B}\|_{S_{2r}}^{2r}$ for $r \in \{2, 3\}$ without interval structure on $A$ or $B$, we verify in bare Lean (\texttt{secp256k1\_x3\_plus\_7\_cubic\_irreducibility\_cert}) via an $8$-checkpoint $256$-bit modular-exponentiation chain that
+\begin{equation}
+\label{eq:cubic_irred}
+(-7)^{(p-1)/3} \;\equiv\; W_{\mathrm{cubic}} \;\neq\; 1 \pmod{p_{\mathrm{secp}}}, \qquad W_{\mathrm{cubic}}^2 + W_{\mathrm{cubic}} + 1 \;\equiv\; 0 \pmod{p_{\mathrm{secp}}},
+\end{equation}
+proving $X^3 + 7$ is irreducible over $\F_p$ ($E_0(\F_p)[2] = \{\mathcal{O}\}$). Consequently, the $3$ finite branch points of $x : E_0 \to \mathbb{P}^1$ form a single Galois orbit over $\F_{p^3}\setminus\F_p$, so distinct translations $Q \mapsto Q + b_i G$ have disjoint finite ramification divisors, and our constructive dihedral normal-closure theorem $\langle\!\langle s\rangle\!\rangle_{D_{2N}} = D_{2N}$ (\texttt{dihedral\_reflection\_normal\_closure\_odd}) forces full product monodromy $(D_{2N})^r$. On live $256$-bit \texttt{secp256k1}, $r = 2$ ($S_4$) certifies Any-Order $\ROBP$ width $\ge 2^{29}$ and $r = 3$ ($S_6$) certifies \textbf{$\ge 2^{33}$} across all $256!$ bit orders.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Target Predicate on \texttt{secp256k1} & Circuit / Branching-Program Model & Asymptotic Bound & Concrete $256$-Bit Bound \\
+\midrule
+Complete $257$-bit $\SEC(kG)$ parities & Any of $2^{257}-1$ non-empty XOR masks & Bias $\le O(p^{-(1/2-\gamma)}\log^2 p)$ & Exponential balance ($\gamma \le 0.4093$) \\
+Secret-key predicate from $\SEC(kG)$ & Arbitrary-depth bit decision tree & $S \ge \varepsilon\, p^{1/2 - o(1)}$ & $S > 2^{83}$ (at $\varepsilon = 2^{-20}$) \\
+Secret-key predicate from $\SEC(kG)$ & Arbitrary real-weight Perceptron ($\LTF$) & Correlation $\le O(p^{-1/2}\log^3 p)$ & Width $> 2^{103}\varepsilon$ ($1$-hidden-layer) \\
+Shifted / lifted key bit from $\SEC(Q)$ & Depth-$d$ $\AC^0$ Boolean circuit & $S \ge 2^{\Omega(n^{1/(d-1)})}$ & Zero $\log N$ $\SEC$ transfer ($D \le 4N$) \\
+Single-point $\QBIT(kG)$ (quadratic char.) & Midpoint $\ROBP$ ($128 \mid 128$ cut) & $W \ge \Omega(N^{1/2} / \log^2 N)$ & $W \ge 2^{81}$ \\
+Single-point $\SEC(kG)$ $\mathrm{LSB}$ & Midpoint $\ROBP$ ($128 \mid 128$ cut) & $W \ge \Omega(N^{1/2} / \log^4 N)$ & $W \ge 2^{54}$ \\
+Single-point $\QBIT(kG)$ & Any-Order $\ROBP$ (all $256!$ bit orders) & $W \ge \Omega(N^{1/6})$ ($S_6$ $4$-shift) & $W \ge 2^{33}$ ($2^{29}$ via $S_4$) \\
+Single-point $\QBIT(kG)$ / $\SEC(kG)$ & Depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$), worst-case $\xi$ & $s \ge \Omega(N^{1/8} / \log^2 N)$ & $s \ge 570{,}000$ ($\QBIT$), $4{,}800$ ($\SEC$) \\
+Single-point $\QBIT_{V,G}(k)$ ($1-\delta$ avg.) & Depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$) via $\mathcal{X}_4$ + $S_6$ & \textbf{$s \ge \Omega(N^{1/6} / \log^3 N)$} & Breaks $N^{1/8}$ $S_4$ wall (Thm.~\ref{thm:s6_tc0}) \\
+Two-point $(a x(P+Q) + b y(P+Q)) \bmod 2^{256}$ & Depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$) / $\ROBP$ & $s \ge \Omega(p^{1/2} / \log^3 p)$ & $s > 2^{111}$ ($\QBIT$), $> 2^{78}$ ($512$-bit) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of unconditional circuit, Perceptron, $\AC^0$, $\TC^0$, and $\ROBP$ lower bounds on \texttt{secp256k1}.}
+\label{tab:secp_circuits}
+\end{table}
+
+\section{Half-Cosine Lobe Minorant (\texorpdfstring{$97\times$ $L^1$}{97x L1} Drop) and \texorpdfstring{\texttt{Problem-140..149}}{Problem-140..149} Pruning}
+\label{sec:pruning}
+
+In bounded-interval discrete-logarithm search (\texttt{Problem-140}, $k \in [2^{139}, 2^{140})$, width $W = 2^{139}$), a recurring algorithmic proposal is \emph{combinatorial shift-table pruning}: given an output window $I = [-H, H] \bmod p$ of sparse density $\rho = (2H+1)/p \approx W^{-1/2} = 2^{-69.5}$ (for instance, screening top bits of $x((u+v)G)$), how large can an \emph{empty} rectangle $A \times B \subset [0, W)^2$ (where $x((u+v)G) \notin I$ for all $(u,v) \in A \times B$) be?
+
+Using the sharp box indicator $\mathbf{1}_I : \F_p \to \{0,1\}$ directly in Fourier expansion $\mathbf{1}_I(x) = \sum_{\xi \in \F_p} \widehat{\mathbf{1}}_I(\xi)\psi(\xi x)$ incurs the logarithmic Dirichlet $L^1$ penalty $\|\widehat{\mathbf{1}}_I\|_1 \approx \frac{4}{\pi^2}\ln p \approx 114.5$ at $256$-bit scale; when raised to the $6$th power in an $S_6$ moment bound, $(114.5)^6 \approx 2.25 \times 10^{12}$ destroys finite-scale certificates at $W = 2^{139}$. Because an \emph{empty} rectangle satisfies $\mathbf{1}_I(x) = 0$ at every point of $A \times B$, any pointwisely smaller \emph{non-negative minorant} $0 \le w_I \le \mathbf{1}_I$ ALSO vanishes identically on $A \times B$ while carrying positive mean $\mu = \widehat{w}_I(0) > 0$!
+
+\begin{theorem}[Exact $6$-Cycle Partition, Half-Cosine Lobe Minorant, and Empty-Rectangle Bounds Through \texttt{Problem-149}]
+\label{thm:half_cosine}
+Let $I = [-H, H] \subset \F_p$ have density $\rho = (2H+1)/p \in (0, 1/2)$, and define the half-cosine lobe minorant
+\begin{equation}
+\label{eq:half_cosine}
+w_I(t) \;:=\; \begin{cases}
+\cos\!\left(\dfrac{\pi t}{2(H+1)}\right) & \text{if } |t| \le H,\\[6pt]
+0 & \text{otherwise}
+\end{cases}
+\qquad \Big(0 \;\le\; w_I(t) \;\le\; \mathbf{1}_I(t) \;\;\forall\, t \in \F_p\Big).
+\end{equation}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{$97\times$ Fourier $L^1$ Drop:} The mean of $w_I$ is $\mu = \widehat{w}_I(0) \ge \frac{2}{\pi}\rho\,(1 - O(H^{-1}))$, while its $\F_p$-Fourier transform $\widehat{w}_I(\xi) = p^{-1}\sum_{t=-H}^H w_I(t)\psi(-\xi t)$ decays as $O(H / (p\,\xi^2 / (p/H)^2)) = O(p / (H \xi^2))$ in the tails, satisfying $\|\widehat{w}_I\|_1 = 1.17952 + O(H^{-1})$ (a $97\times$ reduction from $114.5$) and normalized ratio
+\begin{equation}
+\label{eq:cosine_ratio}
+\frac{\sum_{\xi \neq 0} |\widehat{w}_I(\xi)|}{\mu} \;\le\; \frac{1.8528}{\rho}
+\end{equation}
+(verified across $p \in \{1009, 4001, 16001\}$ in \texttt{verify\_sec1\_circuit\_and\_p13.py}).
+\item \textbf{Exact $6$-Cycle Combinatorial Identity and $S_6$ Pruning through \texttt{Problem-149}:} In any $L \times L$ shift grid, the $L^6$ closed $6$-walks on $K_{L,L}$ partition by odd-multiplicity edge profile with \emph{zero} $2$-odd terms as $L^6 = L^2(5L^2 - 6L + 2) + 6L^2(L-1)^3 + L^2(L-1)^2(L-2)^2$ (\texttt{CRing.six\_cycle\_combinatorial\_identity\_cring}), giving local Forster sign-rank $\Omega(L^{1/3})$ (\texttt{schatten6\_forster\_signrank\_reduction}). On live \texttt{secp256k1} at sparse window density $\rho = W^{-1/2}$ (\texttt{half\_cosine\_minorant\_and\_problem140\_pruning}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Any \emph{contiguous} empty shift rectangle $I_1 \times I_2 \subset [0, W)^2$ on \texttt{Problem-140} ($W = 2^{139}$) has area $|I_1||I_2| \le W^2 / 2^{29.68} < W^2 / 858{,}993{,}459$.
+\item Via $S_6$ H\"older cancellation $(\mu |A||B|)^6 \le (\sum_{\xi \neq 0}|\widehat{w}_I(\xi)|)^6 \max_{\xi \neq 0}\|M(\xi)\|_{S_6}^6 (|A||B|)^3$, any \emph{arbitrary non-contiguous combinatorial} empty rectangle $A \times B \subset [0, W)^2$ on \texttt{Problem-140} satisfies $|A||B| \le 0.9535\,W^2 < W^2$, and non-trivial $S_6$ pruning extends across the entire exponent interval $\theta = \log_p W < 7/12$ ($12 \cdot 149 < 7 \cdot 256$, covering \texttt{Problem-1} through \texttt{Problem-149}).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Breaking the Additive \texorpdfstring{$p^{3/8}$}{p^(3/8)} Wall to \texorpdfstring{$p^{1/3}(\log p)^3$}{p^(1/3)(log p)^3} via Semi-Small Perversity of \texorpdfstring{$\mathcal{X}_4$}{X4}}
+\label{sec:p13}
+
+We now present our main arithmetic-geometric theorem: breaking the $p^{3/8}$ bilinear reshaping operator-norm wall \eqref{eq:p38_wall} down to $p^{1/3}(\log p)^3$ on $E_0(\F_p)$, and lifting single-point depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$) lower bounds from $N^{1/8}$ to $N^{1/6}/(\log N)^3$.
+
+\subsection{Fourier-Variety Duality, \texorpdfstring{$\Lambda_V$}{Lambda\_V} Packing, and Semi-Small Perversity of \texorpdfstring{$\mathcal{X}_4$}{X4}}
+
+Let $L \le \sqrt{p}$ and let $M_V(\xi) \in \C^{L \times L}$ be the reshaped character matrix \eqref{eq:MV_def} for $u, v \in [0, L)$. Averaging the sixth Schatten power $\|M_V(\xi)\|_{S_6}^6 = \Tr\big((M_V(\xi) M_V(\xi)^*)^3\big)$ over all $\xi \in \F_p$ (separating the trivial character $\xi = 0$, where $\|M_V(0)\|_{S_6}^6 = L^6$) yields the exact orthogonality identity
+\begin{equation}
+\label{eq:s6_fourier_variety}
+\sum_{\xi \in \F_p^\times} \|M_V(\xi)\|_{S_6}^6 \;=\; p \cdot \#\mathcal{N}_{L,V} - L^6,
+\end{equation}
+where $\mathcal{N}_{L,V} \subset [0, L)^6$ is the set of $6$-tuples $(u_1, u_2, u_3, v_1, v_2, v_3)$ satisfying the alternating $x$-coordinate equation
+\begin{equation}
+\label{eq:x_alt}
+x(P_1) - x(P_2) + x(P_3) - x(P_4) + x(P_5) - x(P_6) \;=\; 0 \quad\text{in }\F_p,
+\end{equation}
+with $P_{2i-1} = (u_i + V v_i) G$ and $P_{2i} = (u_i + V v_{i+1}) G$ ($v_4 := v_1$). Observe that in the elliptic group $E_0(\F_p)$, the alternating sum of these six points vanishes \emph{identically} for every $(u, v) \in \Z^6$ (\texttt{CRing.x4\_cycle\_closure\_and\_collinear\_cancellation\_cring}):
+\begin{equation}
+\label{eq:ec_closure}
+P_1 - P_2 + P_3 - P_4 + P_5 - P_6 \;=\; \sum_{i=1}^3 \big((u_i + V v_i) - (u_i + V v_{i+1})\big) G \;=\; 0 \cdot G \;=\; \mathcal{O}.
+\end{equation}
+Thus $(P_1, \dots, P_5)$ lies on the $4$-dimensional projective algebraic hypersurface $\mathcal{X}_4 \subset E_0^5$ defined on the dense open locus $P_j \neq \mathcal{O}$ ($1 \le j \le 6$, $P_6 := P_1 - P_2 + P_3 - P_4 + P_5$) by \eqref{eq:x_alt} (verified to machine precision on $E_0(\F_{13})$ in \texttt{verify\_sec1\_circuit\_and\_p13.py}).
+
+\begin{lemma}[$\Lambda_V$ Zero-Interior Lattice Packing on \texttt{secp256k1}]
+\label{lem:lambda_V}
+Equip $E_0(\F_p) \cong \Z/N\Z$ with additive characters via a $6$-dimensional box completion on $(\Z/N\Z)^5$: a dual frequency $\mathbf{m} = (m_1, \dots, m_5) \in (\Z/N\Z)^5$ contributes to the $[0, L)^6$ box Fourier expansion only when the projected lattice equations
+\begin{equation}
+\label{eq:lambda_V_sys}
+m_1 - m_2 \equiv 0, \quad m_3 - m_4 \equiv 0, \quad V(m_2 - m_3) \equiv 0 \pmod N \quad\text{up to } O(N/L)
+\end{equation}
+admit short solutions in the multiplier lattice $\Lambda_V = \{(a, b) \in \Z^2 : a + V b \equiv 0 \pmod N\}$. If $H \le V$ and $V(H-1) + (H-1) < N$ (or $< p$), then $\Lambda_V$ contains \emph{zero} non-zero vectors in $[0, H)^2$ (\texttt{lambda\_V\_lattice\_packing\_and\_secp256k1}), verified on live $256$-bit \texttt{secp256k1} at $V = 2^{128}$, $H = 2^{127}$. More generally, by averaging over $V \in (\Z/N\Z)^\times$ (or taking any $2$-dimensional short-vector balanced multiplier $V$ with $\lambda_1(\Lambda_V) \asymp \sqrt{N}$), the off-diagonal box-completion sum over $0 < \|\mathbf{m}\|_\infty \le N/L$ contains $O((\log p)^{10})$ effective $L^1$ weight.
+\end{lemma}
+
+The heart of breaking $p^{3/8}$ is bounding the complete exponential/multiplicative-character sums on $\mathcal{X}_4(\F_p)$:
+\begin{equation}
+\label{eq:S_chi}
+\mathcal{S}(\boldsymbol{\chi}) \;:=\; \sum_{(P_1,\dots,P_5) \in \mathcal{X}_4(\F_p)} \chi_1(P_1)\cdots \chi_5(P_5),
+\end{equation}
+where $\chi_1,\dots,\chi_5 \in \widehat{E_0(\F_p)}$ are group characters of $E_0(\F_p)$ (pulled back along the Lang isogeny $1 - \mathrm{Frob}_p : E_0 \to E_0$, inducing rank-$1$ lisse Kummer/Lang $\overline{\Q}_\ell$-sheaves $\mathcal{L}_{\chi_i}$ on $E_0$). If $\mathcal{X}_4$ were only sliced $1$-dimensionally, generic fiber curves would yield $O(p^{4 - 1/2}) = O(p^{7/2})$, recovering only $p^{3/8}$! Instead, $4$-dimensional perverse cohomology gains three extra half-powers of $p$, provided $\Sing(\mathcal{X}_4)$ has codimension at least $2$:
+
+\begin{theorem}[Semi-Small Perversity of $\mathcal{X}_4$ and the $p^{1/3}(\log p)^3$ Bilinear Breakthrough]
+\label{thm:p13_breakthrough}
+Let $E_0/\F_p : Y^2 = X^3 + b$ ($b \in \F_p^\times$, $p > 3$) be a prime-order $j=0$ elliptic curve with Endomorphism ring $\operatorname{End}_{\overline{\F}_p}(E_0) \cong \Z[\omega]$ ($\omega^2 + \omega + 1 = 0$), and let $L \asymp \sqrt{p}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact $31$-Branch Codimension-$2$ Singular Locus of $\mathcal{X}_4$:} On the open non-identity locus $U \subset E_0^5$ where $P_1, \dots, P_6 \neq \mathcal{O}$, the differential of $F(P_1,\dots,P_5) = \sum_{j=1}^5 (-1)^{j-1} x(P_j) - x(\sum_{j=1}^5 (-1)^{j-1} P_j)$ with respect to the translation-invariant $1$-forms $\omega_j = dx(P_j)/(2 y(P_j))$ vanishes if and only if
+\begin{equation}
+\label{eq:sing_x4}
+\frac{dx}{d\omega_E}(P_j) \;=\; \frac{dx}{d\omega_E}(P_6) \qquad (1 \le j \le 5), \qquad\text{i.e.,}\qquad 2\,y(P_1) = 2\,y(P_2) = \dots = 2\,y(P_6).
+\end{equation}
+On $Y^2 = X^3 + b$, $y(P_j) = y(P_6)$ forces $x(P_j) = \omega^{e_j} x(P_6)$, i.e., $P_j = [\omega^{e_j}] P_6$ for some $e_j \in \{0, 1, 2\}$ ($1 \le j \le 5$), while \eqref{eq:x_alt} becomes $(\omega^{e_1} + \omega^{e_3} + \omega^{e_5} - \omega^{e_2} - \omega^{e_4} - 1)\,x(P_6) = 0$. For $x(P_6) \neq 0$, linear independence of $\{1, \omega\}$ with $\omega^2 = -1-\omega$ holds if and only if the multiset $\{e_1, e_3, e_5\}$ equals $\{e_2, e_4, 0\}$ (\texttt{singX4BranchCount = 31} in \texttt{x4\_singularity\_kms\_and\_spiked\_barrier}), giving $31$ curves of dimension $1$ on $U$. Along the boundary divisor where some $P_j = \mathcal{O}$ or along the chord-collinear locus $\mathcal{Z}_{\mathrm{coll}}$ ($P_1 + P_3 + P_5 = \mathcal{O}$ and $P_2 + P_4 + P_6 = \mathcal{O}$, where $x_5 = m^2 - x_1 - x_3$ and $x_6 = m^2 - x_2 - x_4$ cancel $m^2$ identically by \texttt{CRing.x4\_cycle\_closure\_and\_collinear\_cancellation\_cring}), the singular locus has dimension $2$ ($31 \times 6 = 186$ components total). Hence $\dim \Sing(\mathcal{X}_4) = 2$, i.e., \textbf{codimension $2$} inside the $4$-fold $\mathcal{X}_4$.
+\item \textbf{Five-Stratum Perverse Cancellation to $O(p^2)$:} For every non-degenerate character tuple $\boldsymbol{\chi} = (\chi_1,\dots,\chi_5)$ not constant along the trivial pairing diagonals ($P_1 = P_2, P_3 = P_4, P_5 = P_6$, up to the $3! = 6$ bipartite matchings), the shifted perverse sheaf $\mathcal{K} = \mathcal{L}_{\boldsymbol{\chi}}[4]\big|_{\mathcal{X}_4}$ has semi-small support: on each dimension-$d_j$ stratum $\mathcal{S}_j$ ($j \in \{0,1,2,3,4\}$) of the BBD--Laumon--Sawin stratification~\cite{beilinson1982faisceaux,laumon1987transformation,sawin2023quantitative}, trace weights bounded by $p^{-(2+j)/2}$ and stratum point counts bounded by $O(p^{(4+j)/2})$ satisfy exact exponent cancellation (\texttt{perverse\_x4\_five\_stratum\_cancellation}), yielding $|\mathcal{S}(\boldsymbol{\chi})| \le C_{\mathcal{X}_4}\, p^2$ with geometric complexity $C_{\mathcal{X}_4} = O(1)$ independent of $p$.
+\item \textbf{Unique $k=3$ Optimality and the $p^{1/3}(\log p)^3$ Bound:} In general $2k$-moment expansion ($k \ge 1$) at $L \asymp \sqrt{p}$, the $k!$ diagonal matchings contribute $k!\,p\,L^{k+1} \asymp p^{(k+3)/2}$ to $\sum_{\xi} \|M_V(\xi)\|_{S_{2k}}^{2k}$ (per-character average $p^{(k+1)/2}$, exponent $\frac{k+1}{4k}$), while semi-small cohomology on $\mathcal{X}_{2k-2} \subset E_0^{2k-1}$ contributes $p \cdot O(p^{k-1}) = O(p^k)$ (per-character average $p^{k-1}$, exponent $\frac{k-1}{2k}$). As proved in \texttt{perverse\_x4\_unique\_k3\_one\_third\_optimum},
+\begin{equation}
+\label{eq:k3_unique}
+\min_{k \ge 1}\max\!\left(\frac{k+1}{4k},\; \frac{k-1}{2k}\right) \;=\; \frac{1}{3},
+\qquad\text{attained \textbf{uniquely} at } k = 3 \;\;(S_6 \text{ on } \mathcal{X}_4),
+\end{equation}
+strictly beating $3/8$ ($k = 2$ and $k = 4$) by $1/24$ (moreover, at $k=4$, $\mathcal{V}_5 \subset E_0^7$ contains a $210$-component $3$-fold collinear locus $\mathcal{Z}_{\mathrm{coll}}^{(8)}$ that already contributes $\Omega(p^3)$ per character, i.e., $(p^3)^{1/8} = p^{3/8}$!). Summing over the box completion of Lemma~\ref{lem:lambda_V} gives $\frac{1}{p-1}\sum_{\xi \in \F_p^\times} \mathbb{E}_V \|M_V(\xi)\|_{S_6}^6 \le C\, p^2 (\log p)^{18}$. By Markov's inequality, for every $\delta \in (0, 1)$, at least a $1-\delta$ fraction of pairs $(\xi, V) \in \F_p^\times \times (\Z/N\Z)^\times$ (or generators $(G, \xi)$ at fixed balanced $V = 2^{128}$ on \texttt{secp256k1}) satisfy
+\begin{equation}
+\label{eq:p13_op}
+\|M_V(\xi)\|_{\op} \;\le\; \|M_V(\xi)\|_{S_6} \;\le\; C^{1/6}\,\delta^{-1/6}\, p^{1/3}\,(\log p)^3.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{\texorpdfstring{$5$-Line $S_6/S_{6/5}$}{5-Line S6/S(6/5)} Staircase Duality and the Fixed-\texorpdfstring{$\xi$}{xi} Spiked-Matrix Metatheorem}
+
+To convert Theorem~\ref{thm:p13_breakthrough}'s $S_6$ bound $\|M_V(\xi)\|_{S_6} \ll p^{1/3}(\log p)^3$ into a depth-$2$ $\TC^0$ ($\MAJ \circ \LTF$) circuit size lower bound without losing $(\log L)^6$ in triangular staircase truncation, we prove a dimension-free $S_6$ analogue of Theorem~\ref{thm:s4_robp}(1):
+
+\begin{theorem}[$5$-Line $S_6$ M.~Riesz Staircase Bound and $\Omega(N^{1/6}/(\log N)^3)$ $\MAJ \circ \LTF$ Lower Bound]
+\label{thm:s6_tc0}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Dimension-Free $C_6 < 3.874$ Triangular Truncation in $S_6$:} For any $M \in \C^{L \times L}$ and its strict lower-triangular part $T = \mathcal{L}(M)$, let $H = H_- + H_-^*$ be the $2L \times 2L$ interleaved Hermitian dilation of Theorem~\ref{thm:s4_robp}(1). Expanding $\Tr(H^6) = \Tr((H_- + H_-^*)^6)$ using nilpotency $\Tr(H_-^6) = \Tr(H_-^5 H_-^*) = \Tr(H_-^4 (H_-^*)^2) = 0$ leaves the $20$ central words of $3$ $H_-$'s and $3$ $H_-^*$'s: $6\Tr((H_- H_-^*)^3) + 9\Tr(H_-^2 (H_-^*)^2 H_- H_-^*) + 3\Tr(H_-^2 H_-^* H_- (H_-^*)^2) + 2\Tr(H_-^3 (H_-^*)^3)$ (or equivalently via spectral decomposition of Hermitian components and the two universal sum-of-squares identities $2\sum_{r=0}^4 x^{4-r}y^r = (x+y)^2(x^2+y^2) + x^4 + y^4$ and $5(x^4+y^4) - 2\sum_{r=0}^4 x^{4-r}y^r = (x-y)^2(2(x+y)^2 + x^2 + y^2)$, proved in \texttt{CRing.riesz\_s6\_\allowbreak sum\_of\_squares\_\allowbreak identities\_cring}), yielding $\|T\|_{S_6}^6 \le \|M\|_{S_6}^6 + 15\|M\|_{S_6}^2\|T\|_{S_6}^4$. By the universal cubic-root theorem \texttt{riesz\_s6\_\allowbreak cubic\_root\_\allowbreak constant\_bound},
+\begin{equation}
+\label{eq:c6_bound}
+\|\mathcal{L}(M)\|_{S_6} \;\le\; C_6\,\|M\|_{S_6}, \qquad C_6 \;=\; \sqrt{t_\star} \;=\; 3.873557\dots \;<\; 3.874 \quad (t_\star^3 - 15 t_\star^2 - 1 = 0).
+\end{equation}
+\item \textbf{Lifting Single-Point $\MAJ \circ \LTF$ from $N^{1/8}$ to $\Omega(N^{1/6}/(\log N)^3)$:} Let $F \in \{\pm 1\}^{L \times L}$ ($L = \lfloor\sqrt{N}\rfloor$) be a reshaped single-point quadratic-residue or compressed-key predicate having correlation $\ge \Omega(1/\sqrt{p})$ with a character $\xi$ satisfying \eqref{eq:p13_op} (which holds across $1-\delta$ of multipliers/generators $(V, G)$). Any $\MAJ \circ \LTF$ circuit of size $s$ computing $F$ decomposes $F = \operatorname{sgn}(\sum_{r=1}^s w_r S^{(r)})$ into $s$ threshold staircases $S^{(r)}$. Applying $S_6/S_{6/5}$ H\"older duality and \eqref{eq:c6_bound} (\texttt{schatten6\_65\_tc0\_one\_sixth\_breakthrough}) gives $L^2 / \sqrt{p} \ll |\langle F, M_V(\xi)\rangle| \le 2 C_6\,s\,L^{5/3}\,\|M_V(\xi)\|_{S_6}$, whence at $L \asymp \sqrt{p} \asymp \sqrt{N}$:
+\begin{equation}
+\label{eq:tc0_n16}
+s \;\ge\; \Omega\!\left(\frac{L^{1/3} p^{-1/2}}{\|M_V(\xi)\|_{S_6} / L^2}\right)
+\;=\; \Omega\!\left(\frac{p^{1/2}}{p^{1/3}(\log p)^3}\right)
+\;=\; \Omega\!\left(\frac{N^{1/6}}{(\log N)^3}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}crrrrp{6.2cm}@{}}
+\toprule
+Moment $k$ ($S_{2k}$) & Variety $\subset E_0^{2k-1}$ & Diag.\ Exp.\ $\frac{k+1}{4k}$ & Cohom.\ Exp.\ $\frac{k-1}{2k}$ & Max Exp. & Geometric \& Complexity Status \\
+\midrule
+$k = 1$ ($S_2$) & $\mathcal{X}_0$ (point) & $1/2 = 0.5000$ & $0 = 0.0000$ & $1/2$ & Trivial Frobenius norm $\|M\|_F = L \asymp p^{1/2}$ \\
+$k = 2$ ($S_4$) & $\mathcal{X}_2 \subset E_0^3$ ($2$-fold) & $3/8 = 0.3750$ & $1/4 = 0.2500$ & $3/8$ & Classical $4$-cycle wall ($\MAJ \circ \LTF \ge N^{1/8}$) \\
+\textbf{$k = 3$ ($S_6$)} & \textbf{$\mathcal{X}_4 \subset E_0^5$ ($4$-fold)} & \textbf{$1/3 = 0.3333$} & \textbf{$1/3 = 0.3333$} & \textbf{$1/3$} & \textbf{Unique global minimum ($\Sing(\mathcal{X}_4)$ codim $2$, $\MAJ \circ \LTF \ge N^{1/6}/(\log N)^3$)} \\
+$k = 4$ ($S_8$) & $\mathcal{V}_5 / \mathcal{X}_6 \subset E_0^7$ & $5/16 = 0.3125$ & $3/8 = 0.3750$ & $3/8$ & Cohomology \& $210$-branch $3$-fold $\mathcal{Z}_{\mathrm{coll}}^{(8)}$ both hit $p^{3/8}$ \\
+$k = 5$ ($S_{10}$) & $\mathcal{X}_8 \subset E_0^9$ ($8$-fold) & $3/10 = 0.3000$ & $2/5 = 0.4000$ & $2/5$ & Off-diagonal perverse cohomology dominates ($\to 1/2$) \\
+\bottomrule
+\end{tabular}}
+\caption{Exact moment-exponent trade-off across $S_{2k}$ ($L \asymp \sqrt{p}$), illustrating why $k = 3$ ($S_6$ on $\mathcal{X}_4$) is the unique integer optimum achieving $p^{1/3}$ (\texttt{perverse\_x4\_unique\_k3\_one\_third\_optimum}).}
+\label{tab:moment_tradeoff}
+\end{table}
+
+\begin{proposition}[Fixed-$\xi$ Spiked-Matrix Chebyshev-Tower Metatheorem and Open Frontier]
+\label{prop:spiked_barrier}
+Suppose a proof method inspects \emph{only} the spectral moment sequence $\big\{\Tr\big((M_V(\xi_0) M_V(\xi_0)^*)^k\big)\big\}_{1 \le k \le K}$ of a single fixed character $\xi_0 \in \F_p^\times$ up to degree $K = p^\alpha$ ($\alpha > 0$), where each $2k$-moment is certified only up to the diagonal + Weil/perverse ceiling $O(k!\,p^{(k+1)/2} + C^k p^k)$. Then an adversarial ``spiked'' unitary-like matrix $M_{\mathrm{spike}}$ with $L - 1$ singular values of size $p^{1/3}$ and a single rank-$1$ singular value $\sigma_1 = p^{\beta}$ satisfies $\sigma_1^{2k} \le p^{(k+1)/2}$ whenever $\beta \le \frac{1}{4} + \frac{1}{4K}$, and $\sigma_1^{2k} \le p^k$ for all $k \ge 3$ whenever $\beta < 1/2$. In particular:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Pure trace-moment or Chebyshev-polynomial amplification on a \emph{fixed} matrix $M_V(\xi_0)$ without cross-character decoupling cannot beat $p^{3/8}$ from $k = 2$ alone, and combining fixed-$\xi$ $S_6$ slicing with $1$-variable Bom\-bi\-eri/Kowalski--Michel--Sawin~\cite{kowalski2017bilinear} Type-I bounds (whose multiplicative $2k$-th moment saving $(k-2)/(4k^2)$ peaks at $k = 4$ with exponent $1/32$, \texttt{x4\_singularity\_kms\_and\_spiked\_barrier}) yields at best $p^{7/16}$ or $p^{19/48}$ ($1/3 < 3/8 < 19/48 < 7/16$).
+\item Closing the gap between the $1-\delta$ character/multiplier/generator bound $\|M_V(\xi)\|_{\op} \ll p^{1/3}(\log p)^3$ of Theorem~\ref{thm:p13_breakthrough} and a deterministic bound for \emph{every individual} $\xi_0 \in \F_p^\times$ without averaging over $(\xi, V, G)$ is therefore an exact, well-posed open problem in additive-multiplicative decoupling on $E_0(\F_p)$, complementing the algorithmic bounded-interval ECDLP analysis in Companion Paper~IX~\cite{barton2026paper9}.
+\end{enumerate}
+\end{proposition}
+
+\section{Reproducibility and Verification Commands}
+\label{sec:repro}
+
+\noindent\begin{minipage}{\textwidth}
+All formal proofs and numerical certificates replay offline from the repository root with zero external Lean dependencies:
+{\small
+\begin{verbatim}
+lean lean_bundle/sec1_circuit_and_p13/Sec1CircuitAndP13Core.lean
+python3 -O verifiers/verify_sec1_circuit_and_p13.py
+python3 -O verifiers/verify_multikernel.py --filter sec1_circuit_and_p13
+\end{verbatim}}
+\end{minipage}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

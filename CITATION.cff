@@ -6,14 +6,20 @@ authors:
     given-names: "T.J."
     alias: "poof"
   - name: "DX Research Group"
-date-released: "2026-12-17"
+date-released: "2026-12-23"
 url: "https://github.com/ProjectDXAI/math"
 repository-code: "https://github.com/ProjectDXAI/math"
 license: MIT
 identifiers:
   - type: other
     value: "arXiv:2612.29654"
-    description: "Mathematical Monograph and Bare-Kernel Lean 4 Certificates"
+    description: "Paper I: Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves"
   - type: other
     value: "arXiv:2612.29781"
-    description: "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets"
+    description: "Paper V: Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/08_perverse_x4_p_one_third_and_sec1_circuit_bounds"
+    description: "Paper VIII: Breaking the Additive p^{3/8} Bilinear Reshaping Wall to p^{1/3}(log p)^3 and Unconditional Exponential Circuit Lower Bounds on Compressed Elliptic Curve Public Keys"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/09_variational_rejection_kangaroo_and_jump_oracle"
+    description: "Paper IX: Bellman-Optimal Rejection Kangaroo Walks, Exact Karamata Barriers, and the EllipticJumpOracle Reduction for Bounded-Interval ECDLP"

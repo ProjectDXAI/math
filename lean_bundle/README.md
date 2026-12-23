@@ -1,6 +1,6 @@
 # Zero-Import Bare-Kernel Lean 4 Formalizations (`lean_bundle/`)
 
-Every `.lean` file in this directory tree contains zero `import` lines, zero Mathlib dependencies, zero `sorryAx`, zero custom axioms, and zero `native_decide` / `Lean.ofReduceBool`. All `24` modules (`47,847` lines, `4,063` exported theorems) replay independently across **four Lean 4.37.1 kernels** (`lean`, `leanchecker-paranoid`, `con-leche --verified` in `2.99s`, and `nanoda_bin` in `6.83s`) in `142.39s` total via [`../verifiers/verify_multikernel.py`](../verifiers/verify_multikernel.py).
+Every `.lean` file in this directory tree contains zero `import` lines, zero Mathlib dependencies, zero `sorryAx`, zero custom axioms, and zero `native_decide` / `Lean.ofReduceBool`. All `26` modules (`50,949` lines, `4,231` exported theorems) replay independently across **four Lean 4.37.1 kernels** (`lean`, `leanchecker-paranoid`, `con-leche --verified` in `3.27s`, and `nanoda_bin` in `7.07s`) in `154.08s` total via [`../verifiers/verify_multikernel.py`](../verifiers/verify_multikernel.py).
 
 ## Directory Layout (4-Kernel Transitive Axiom Audit)
 
@@ -12,7 +12,9 @@ Every `.lean` file in this directory tree contains zero `import` lines, zero Mat
 | [`coalescence_tomography/`](coalescence_tomography/) | [Paper III](../papers/03_coalescence_fibring_and_tomography/main.pdf) (Harmonic coalescence, Shannon-Kingman duality, mod $2j$ rings, tomography) | 4 | `11,133` | `1,130` | **`100%` (`4/4` modules, `1,130/1,130`) literal empty `[]`** |
 | [`elliptic_hgm_kirillov/`](elliptic_hgm_kirillov/) | [Paper VI](../papers/06_g18_elliptic_characters_hgm_kirillov/main.pdf) ($G _ {18}$ cubic characters & genus-2, Halphen-Gauss-Manin $p$-curvature, 1D affine Kirillov) | 3 | `3,239` | `165` | **`100%` (`3/3` modules, `165/165`) literal empty `[]`** |
 | [`crypto_notes_complements/`](crypto_notes_complements/) | [Paper VII](../papers/07_finite_scale_complements_crypto_notes/main.pdf) (CF mod-mul, above-$W^2$ Poisson dual, Border-VBP / folding, secondary exponents, 9-AND $\mathbb{F} _ 2$ $\mathrm{Res} _ {3,3}$) | 3 | `1,533` | `136` | **`100%` (`3/3` modules, `136/136`) literal empty `[]`** |
-| **Total** | | **24** | **`47,847`** | **`4,063`** | **`17/24` strict `[]` (`2,669` thms); `0` custom axioms, `0` `sorryAx` across `24/24`** |
+| [`sec1_circuit_and_p13/`](sec1_circuit_and_p13/) | [Paper VIII](../papers/08_perverse_x4_p_one_third_and_sec1_circuit_bounds/main.pdf) (Mauduit-Rivat Riesz, `SEC1` $\mathsf{AC}^0$/$\mathsf{TC}^0$/ROBP, half-cosine pruning, perverse $\mathcal{X} _ 4$ $p^{1/3}$ & $S _ 6/S _ {6/5}$ $N^{1/6}$) | 1 | `1,505` | `90` | **`100%` (`1/1` module, `90/90`) literal empty `[]`** |
+| [`variational_kangaroo_jump_oracle/`](variational_kangaroo_jump_oracle/) | [Paper IX](../papers/09_variational_rejection_kangaroo_and_jump_oracle/main.pdf) ($m=2$ involution, Karamata $C _ k$, Bellman `Var-SOTA-F`, `EllipticJumpOracle`, $\omega$-folded $X^3$, tropical/Padé/Kani barriers) | 1 | `1,597` | `78` | **`100%` (`1/1` module, `78/78`) literal empty `[]`** |
+| **Total** | | **26** | **`50,949`** | **`4,231`** | **`19/26` strict `[]` (`2,837` thms); `0` custom axioms, `0` `sorryAx` across `26/26`** |
 
 ## Replay Commands
 
@@ -26,7 +28,9 @@ for f in \
   lean_bundle/plucker_channels/*.lean \
   lean_bundle/coalescence_tomography/*.lean \
   lean_bundle/elliptic_hgm_kirillov/*.lean \
-  lean_bundle/crypto_notes_complements/*.lean; do
+  lean_bundle/crypto_notes_complements/*.lean \
+  lean_bundle/sec1_circuit_and_p13/*.lean \
+  lean_bundle/variational_kangaroo_jump_oracle/*.lean; do
   "$LEAN_BIN" "$f"
 done
 ```

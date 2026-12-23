@@ -1,0 +1,107 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper8}
+T.J. Barton.
+\newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
+  $p^{1/3}(\log p)^3$ and unconditional exponential circuit lower bounds on
+  compressed elliptic curve public keys.
+\newblock DX Research Group Preprint VIII, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock arXiv preprint arXiv:2612.29654, 2026.
+
+\bibitem{barton2026paper4}
+T.J. Barton.
+\newblock Exact finite-scale bounds and {1D/2D} algebraic-group obstructions
+  for nodal and cuspidal {$L_q[1/2]$} elliptic-net algorithms.
+\newblock DX Research Group Preprint IV, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper7}
+T.J. Barton.
+\newblock Finite-scale sub-quadratic modular pair filtering, non-natural
+  algebraic folding and border-{VBP} obstructions, secondary complexity
+  exponents, and four-kernel zero-import verification: Quantitative complements
+  to \texttt{anthropics/crypto-notes}.
+\newblock DX Research Group Preprint VII, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{coppersmith1997small}
+Don Coppersmith.
+\newblock Small solutions to polynomial equations, and low exponent {RSA}
+  vulnerabilities.
+\newblock {\em Journal of Cryptology}, 10(4):233--260, 1997.
+
+\bibitem{corrigangibbs2018discrete}
+Henry Corrigan-Gibbs and Dmitry Kogan.
+\newblock The discrete-logarithm problem with preprocessing.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT 2018, Part II}, volume
+  10821 of {\em Lecture Notes in Computer Science}, pages 415--447. Springer,
+  2018.
+
+\bibitem{develin2005rank}
+Mike Develin, Francisco Santos, and Bernd Sturmfels.
+\newblock On the rank of a tropical matrix.
+\newblock In {\em Combinatorial and Computational Geometry}, volume~52 of {\em
+  Mathematical Sciences Research Institute Publications}, pages 213--242.
+  Cambridge University Press, 2005.
+
+\bibitem{galbraith2010using}
+Steven~D. Galbraith and Raminder~S. Ruprai.
+\newblock Using equivalence classes to accelerate solving the discrete
+  logarithm problem in a short interval.
+\newblock In {\em Public Key Cryptography -- PKC 2010}, volume 6056 of {\em
+  Lecture Notes in Computer Science}, pages 368--383. Springer, 2010.
+
+\bibitem{gallant2001glv}
+Robert~P. Gallant, Robert~J. Lambert, and Scott~A. Vanstone.
+\newblock Faster point multiplication on elliptic curves with efficient
+  endomorphisms.
+\newblock In {\em Advances in Cryptology -- CRYPTO 2001}, volume 2139 of {\em
+  Lecture Notes in Computer Science}, pages 190--200. Springer, 2001.
+
+\bibitem{hardy1952inequalities}
+G.~H. Hardy, J.~E. Littlewood, and G.~P{\'o}lya.
+\newblock {\em Inequalities}.
+\newblock Cambridge University Press, 2nd edition, 1952.
+
+\bibitem{kani1997number}
+Ernst Kani.
+\newblock The number of curves of genus two with elliptic differentials.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  485:93--122, 1997.
+
+\bibitem{mazur1991padic}
+Barry Mazur and John Tate.
+\newblock The $p$-adic sigma function.
+\newblock {\em Duke Mathematical Journal}, 62(3):663--688, 1991.
+
+\bibitem{montgomery1987speeding}
+Peter~L. Montgomery.
+\newblock Speeding the {P}ollard and elliptic curve methods of factorization.
+\newblock {\em Mathematics of Computation}, 48(177):243--264, 1987.
+
+\bibitem{pollard1978monte}
+J.~M. Pollard.
+\newblock Monte {C}arlo methods for index computation ({$\bmod\, p$}).
+\newblock {\em Mathematics of Computation}, 32(143):918--924, 1978.
+
+\bibitem{semaev2004summation}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock Cryptology ePrint Archive, Paper 2004/031, 2004.
+
+\bibitem{shoup1997lowerbounds}
+Victor Shoup.
+\newblock Lower bounds for discrete logarithms and related problems.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT '97}, volume 1233 of {\em
+  Lecture Notes in Computer Science}, pages 256--266. Springer, 1997.
+
+\bibitem{vanoorschot1999parallel}
+Paul~C. van Oorschot and Michael~J. Wiener.
+\newblock Parallel collision search with cryptanalytic applications.
+\newblock {\em Journal of Cryptology}, 12(1):1--28, 1999.
+
+\end{thebibliography}
