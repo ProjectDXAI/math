@@ -9,8 +9,9 @@
   <a href="papers/04_nodal_cuspidal_lhalf_audit/main.pdf">Audit IV (Nodal &amp; Cuspidal L[1/2] Bounds)</a> ·
   <a href="papers/05_amnesic_orchestration/main.pdf">Paper V (Amnesic Orchestration)</a> ·
   <a href="papers/06_g18_elliptic_characters_hgm_kirillov/main.pdf">Paper VI (G18 Characters, HGM &amp; Kirillov)</a> ·
+  <a href="papers/07_finite_scale_complements_crypto_notes/main.pdf">Paper VII (Crypto-Notes Complements &amp; 4-Kernel Audit)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (3,927 Theorems)</a>
+  <a href="lean_bundle/">Lean 4 (4,063 Theorems · 4 Kernels)</a>
 </p>
 
 ---
@@ -25,6 +26,7 @@
 | **IV. Exact Finite-Scale Bounds and 1D/2D Algebraic-Group Obstructions for Nodal and Cuspidal $L _ q[1/2]$ Elliptic-Net Algorithms**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 6 pages (`cs.CR, cs.SC, math.NT, math.AG`)<br>[PDF](papers/04_nodal_cuspidal_lhalf_audit/main.pdf) · [Download](papers/04_nodal_cuspidal_lhalf_audit/main.pdf?raw=1) · [TeX](papers/04_nodal_cuspidal_lhalf_audit/main.tex) · [Summary](papers/04_nodal_cuspidal_lhalf_audit/README.md) · [Verifier](verifiers/verify_nodal_cuspidal_lhalf_audit.py) | Exact $\mathbb{F} _ p(S)$ rational-function Stickelberger recovery on $E _ S^{\mathrm{cusp}} : y^2 = x^3 + 7S$, all-orders $\wp'' = 6\wp^2$ cuspidal degree $6m$ positivity, 2D $(\mathbb{G} _ m)^2$ Newton-polygon/UFD single-divisor Laurent non-divisibility, and 80-digit coercivity-certified `256`-bit surrogate upper-bound minima |
 | **V. Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets**<br>*T.J. Barton and DX Research Group* · Dec 2026 · 15 pages (`arXiv:2612.29781` · `cs.AI`)<br>[arXiv](https://arxiv.org/abs/2612.29781) · [HF Paper](https://huggingface.co/papers/2612.29781) · [HF Dataset](https://huggingface.co/datasets/DXRG/amnesic-orchestration-and-lean4-math) · [PDF](papers/05_amnesic_orchestration/main.pdf) · [Download](papers/05_amnesic_orchestration/main.pdf?raw=1) · [TeX](papers/05_amnesic_orchestration/main.tex) · [Summary](papers/05_amnesic_orchestration/README.md) · [Figures](papers/05_amnesic_orchestration/figures/) | Multi-model agentic systems study (`LABRAT` + `ChatSnap`) across `809` long-context sessions (`98.11%` exact edit recall past `500k` tokens; `-32.4%` tool drop from **Frame Lock** after `1` stop past `200k` chars), `54.8k` to `1.8k`-token zero-LLM `Carry` **Context Shedding**, `97,067` median output tokens/episode (`1,916` math episodes), and 5-family role division (**Gemini 4 Carbon**, **GPT-6.2/6.3 Astra**, **Claude Fable 5.2 / Opus 5.5**, **Nous Research Hermes 3/4 + Hermes Agent**, and **Qwen4**) |
 | **VI. Exact $G _ {18}$ Cubic Character-Sum Reductions, Universal Halphen-Gauss-Manin $p$-Curvature and Double-Pole Crystalline Stabilization, and Affine Kirillov Factorization of Elliptic Chord-Product Kernels**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 13 pages (`math.NT, math.AG, cs.SC, cs.DS, cs.LO`)<br>[PDF](papers/06_g18_elliptic_characters_hgm_kirillov/main.pdf) · [Download](papers/06_g18_elliptic_characters_hgm_kirillov/main.pdf?raw=1) · [TeX](papers/06_g18_elliptic_characters_hgm_kirillov/main.tex) · [Summary](papers/06_g18_elliptic_characters_hgm_kirillov/README.md) · [Verifier](verifiers/verify_g18_hgm_kirillov.py) | **3 standalone zero-import Lean 4.37.1 modules** (`3,239` lines, `165` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/elliptic_hgm_kirillov/`](lean_bundle/elliptic_hgm_kirillov/)): $G _ {18}$ Kani-Rosen splitting of cubic abscissa autocorrelations to the universal $X _ 1(3)$ elliptic curve ($O(p^{1/4})$ BSGS / $\tilde{O}(\log^4 p)$ SEA) + norm-1 torus genus-2 Clebsch-Bolza pullback, zero-period Halphen-Gauss-Manin ODE with rank-1 Katz-Igusa $p$-curvature, pure char-$p$ anomalous logarithm, and constant-$m=4$ double-pole $k = p^2$ stabilization, plus 1D $\mathbb{F} _ p$ affine Kirillov $O(L \cdot p)$ kernel reduction on a quartic dual curve |
+| **VII. Finite-Scale Sub-Quadratic Modular Pair Filtering, Non-Natural Algebraic Folding and Border-VBP Obstructions, Secondary Complexity Exponents, and Four-Kernel Zero-Import Verification: Quantitative Complements to `anthropics/crypto-notes`**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 11 pages (`cs.CC, cs.CR, cs.SC, math.NT, cs.LO`)<br>[PDF](papers/07_finite_scale_complements_crypto_notes/main.pdf) · [Download](papers/07_finite_scale_complements_crypto_notes/main.pdf?raw=1) · [TeX](papers/07_finite_scale_complements_crypto_notes/main.tex) · [Summary](papers/07_finite_scale_complements_crypto_notes/README.md) · [Verifier](verifiers/verify_crypto_notes_complements.py) · [4-Kernel Audit](verifiers/verify_multikernel.py) | **3 standalone zero-import Lean 4.37.1 modules** (`1,533` lines, `136` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/crypto_notes_complements/`](lean_bundle/crypto_notes_complements/)) + **4-kernel independent audit across all `24/24` repository modules** (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`, `4,063` exported theorems, `142.39s`): exact `9`-AND $\mathbb{F} _ 2$ collapse of $\mathrm{Res} _ {3,3}$ and codimension-2 cap $d+2$ on Note `000144` lucky-subspace bounds, Dirichlet CF local rank-3 $O(L^{1.60})$ / $O(L^{4/3}p^{1/3}\log L)$ modular pair filtering, above-$W^2$ Chebyshev Poisson-dual Legendre screening (`10.67x` op drop, `861.81x` wall speedup), non-natural Border-VBP Koszul-Plucker syzygies ($4m+1 < m^2$) and Commutative Endomorphism Descent ($|G _ f| \le 6$), sub-half secondary complexity exponents under $W^2 \ge 4N$, Cauchy-Schur central-binomial ranks $\binom{2B}{B}$, and MPS / Clifford+T quantum floors |
 
 ---
 
@@ -32,21 +34,24 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (81 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (92 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
 │   ├── 04_nodal_cuspidal_lhalf_audit/
 │   ├── 05_amnesic_orchestration/
-│   └── 06_g18_elliptic_characters_hgm_kirillov/
-├── lean_bundle/                               # 21 zero-import Lean 4.37.x modules (46,311 lines, 3,927 theorems)
+│   ├── 06_g18_elliptic_characters_hgm_kirillov/
+│   └── 07_finite_scale_complements_crypto_notes/
+├── lean_bundle/                               # 24 zero-import Lean 4.37.x modules (47,847 lines, 4,063 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
 │   ├── plucker_channels/                      # 3 modules: PluckerQuartic, DynamicalChannels, CauchyLoewnerHLCP
 │   ├── coalescence_tomography/                # 4 modules: HarmonicCoalescence, ShannonKingman, Toeplitz, Tomography
-│   └── elliptic_hgm_kirillov/                 # 3 modules: G18CubicCharacterAndGenus2, HalphenGaussManin, AffineKirillov
-├── verifiers/                                 # Deterministic multi-ring and exact-arithmetic Python verifiers
-│   ├── run_all.py                             # Single-command runner for all 21 Lean modules and 5 Python verifiers
+│   ├── elliptic_hgm_kirillov/                 # 3 modules: G18CubicCharacterAndGenus2, HalphenGaussManin, AffineKirillov
+│   └── crypto_notes_complements/              # 3 modules: SubQuadraticModMul, FoldingDescentVBP, SecondaryExponents
+├── verifiers/                                 # Deterministic multi-ring verifiers + 4-kernel Lean replay harness
+│   ├── run_all.py                             # Single-command runner for all 24 Lean modules and 6 Python verifiers
+│   ├── verify_multikernel.py                  # Independent 4-kernel audit (lean, paranoid, con-leche, nanoda_bin)
 │   └── verify_*.py                            # Individual paper certificate verifiers + JSON verification receipts
 ├── certificates/                              # Monic weight-graded Groebner staircase JSON bases (graph0..4.json)
 └── proof-guide.md                             # Complete claim-to-kernel and cryptographic boundary map
@@ -64,17 +69,21 @@ ProjectDXAI/math/
 | **Non-homomorphic PFR entropic fibring & tensor ranks** | GGMT PFR entropic fibring assumes a homomorphism $\pi : G \to H$; full matrix rank often conflated with hardness | Marginal coboundary entropy $\mathbb{H}(\mathcal{C} _ \Phi)$ **cancels identically to zero** for *any* map $\Phi : G \to H$; cyclic windows have full rank $p$, **Forster sign-rank $\le 3$**, and 3-mode slice-rank $\Omega(\sqrt{N})$ | Extends Ruzsa entropic fibring to nonlinear coordinate/carry maps on arbitrary groups |
 | **All-density modular subset-sum & coalescent filtering** | $2^{0.50 n}$ outside unit density $\rho \approx 1$; $O(j^2)$ certification space for $j$-jump coalescence | Depth-3 8-arm cyclic-arc Voronoi solves **all densities $\rho \in (0,\infty)$ in $< 2^{0.3400 n}$ time** ($< 2^{0.2500 n}$ space); modulo $2j$ circular frontier rings have **`0` collisions** ($O(j)$ space) and reach `1.0625` Toeplitz-harmonic filtering exponent | Uniform $< 2^{0.50 n}$ modular subset-sum + $O(j)$-space coalescent streaming |
 | **Elliptic cubic character sums, HGM $p$-curvature & chord kernels** | $O(p)$ genus-7 cubic sums ($14\sqrt{p}$ bound); $v _ p((p^2)!) = p + 1$ double-pole precision loss; $O(L^2)$ or $O(p^2 \log p)$ $\mathbb{F} _ {p^2}$ chord kernels | **$G _ {18}$ Kani-Rosen split to $X _ 1(3)$** cuts $A _ 3^{(D)}(Q)$ to **$O(p^{1/4})$ BSGS / $\tilde{O}(\log^4 p)$ SEA** (`9,272x` at 19-bit; `5.67 ms` at 48-bit) with $2\sqrt{p}$ $\mathrm{SU}(2)$ bound; **rank-1 nilpotent $\Psi _ p$** yields a zero-lift char-$p$ anomalous log and **constant $m = 4$** double-pole $k = p^2$ crossing; **1D $\mathbb{F} _ p$ Kirillov collapse** gives $O(L \cdot p)$ evaluation (`5.87x` at $p = 349, L = 2048$) and sharp $p = L$ rank saturation | Fast exact character-sum evaluation, $p$-adic ODE stabilization, and non-abelian finite-group kernel factorization |
+| **Finite-scale $\mathbb{F} _ 2$ resultants, sub-quadratic mod-mul, Border-VBP & 4-kernel Lean replay** | $12$-mul $\mathrm{Res} _ {3,3}$; $O(L^2)$ mod-mul; $O(W)$ Legendre windows above $p = W^2$; single-kernel `#print axioms` spot-checks | **Exact `9`-AND $\mathbb{F} _ 2$ $\mathrm{Res} _ {3,3}$** (`64/64`) + codim-2 cap $d+2$ on Note `000144` lucky-subspace bounds; Dirichlet CF local rank-3 **$O(L^{1.60})$** & **$O(L^{4/3}p^{1/3}\log L)$** filtering; above-$W^2$ Poisson-dual screening (**`10.67x` op drop, `861.81x` wall**); Border-VBP Koszul-Plucker syzygies ($4m+1 < m^2$); **4 independent kernels** (`lean`, `paranoid`, `con-leche`, `nanoda_bin`) across all `24/24` modules (`4,063` thms, `142.39s`) | Quantitative finite-scale complements to `anthropics/crypto-notes` + planted-fault-tested multi-kernel verification |
 | **Single-target 256-bit `secp256k1` private keys** | $\Theta(\sqrt{N}) = 2^{128}$ group operations | **Holds at $2^{128}$**: arbitrary-point zero-sum ideals $I _ {\mathrm{arb}}$ absorb worst-case `3-SAT` and `Modular-Subset-Sum` (Prop. 4.5), and nodal $L _ q[1/2, \sqrt{12}]$ schedules evaluate to `337.11` to `670.77` bits at $n = 256$ | **Bitcoin & Ethereum 256-bit keys are NOT broken** |
 
 ---
 
 ## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `21` modules (`46,311` lines, `3,927` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and compiles directly under bare `lean` (`v4.37.0` / `v4.37.1`):
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `24` modules (`47,847` lines, `4,063` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three independent external checkers (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
 
 ```bash
-# Replay all 21 zero-import Lean 4 modules + all 5 Python verifiers in one command
+# Replay all 24 zero-import Lean 4 modules + all 6 Python verifiers in one command
 python3 verifiers/run_all.py
+
+# Also replay all 24 modules across 4 independent Lean kernels (planted-fault tested, ~142s)
+python3 -O verifiers/verify_multikernel.py
 
 # Or run the deterministic Python certificate suite alone (~40s, requires sympy & numpy)
 python3 verifiers/run_all.py --python-only
@@ -89,7 +98,8 @@ for f in \
   lean_bundle/companions/*.lean \
   lean_bundle/plucker_channels/*.lean \
   lean_bundle/coalescence_tomography/*.lean \
-  lean_bundle/elliptic_hgm_kirillov/*.lean; do
+  lean_bundle/elliptic_hgm_kirillov/*.lean \
+  lean_bundle/crypto_notes_complements/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -98,6 +108,7 @@ python3 -O verifiers/verify_plucker_channels_and_lcp.py
 python3 -O verifiers/verify_coalescence_fibring_and_tomography.py
 python3 -O verifiers/verify_nodal_cuspidal_lhalf_audit.py
 python3 -O verifiers/verify_g18_hgm_kirillov.py
+python3 -O verifiers/verify_crypto_notes_complements.py
 ```
 
 ---
@@ -111,6 +122,7 @@ python3 -O verifiers/verify_g18_hgm_kirillov.py
 5. **Elliptic Summation Syzygies & Doubling Towers (`Sections70.lean`, `CurveSections.lean`, `ProofSigned.lean`, `FoldCertificates.lean`, `Wave12*.lean`, `Wave14*.lean`, 1,223 theorems):** Exact torsion-layer Hilbert polynomials through depth 5 ($1024d - 10260$ at $d _ 5^\star = 23$), central trinomial pole spectra $[z^0]\,(z^{-1} + 1 + z)^w$ for $\mathrm{SL} _ 3$ unipotent pullbacks, minimum Cauchy separation rank $2 \cdot 4^m + 4k - 3$, Semaev Kronecker rank $5 \cdot 3^{m-1}$, 18-term self-isotropic quartic $Q _ 4$ dropping $f _ 6(3 \mid 3)$ to exact rank $68 < 70$, right-way `3-SAT` / `Modular-Subset-Sum` reductions into $I _ {\mathrm{arb}}$, and $84.26\text{ KiB}$ evaluation of $256\text{ GiB}$ degree $2^{35}$ doubling-orbit polynomials.
 6. **Moment-Annihilating Integer Measures, Thue-Morse Progressions & Binary Partitions (`companions/IntegralSLP.lean`, `companions/MorseWidth.lean`, 381 `[]` theorems):** Division-free Hasse-binomial stencils proving sharp minimum norms $\min \lVert c \rVert _ 1 = \min \lVert c \rVert _ 2^2 = 2 \gcd(M, H^k(2k)!/k!)$ on $H\mathbb{Z} \cup (H\mathbb{Z} + 1)$, exact extremal endpoints $(W - 1)^2$ and $W(W - 1)$ and sharp $k \ge 4$ step bound $c \ge 2^k - 1$ in the Thue-Morse word, and local cumulant $|Z|/4$ limit laws in part-capped binary partitions.
 7. **$G _ {18}$ Elliptic Cubic Character Reductions, Halphen-Gauss-Manin $p$-Curvature & Affine Kirillov Kernels (`elliptic_hgm_kirillov/*.lean`, 165 `[]` theorems):** Universal $\mathbb{Z}$-ring $3$-torsion chord identities generating $G _ {18} \subset \operatorname{Aut}(C _ 3)$, Kani-Rosen splitting to the universal $X _ 1(3)$ modular curve $E(u)$ ($O(p^{1/4})$ BSGS / $\tilde{O}(\log^4 p)$ SEA evaluation) and norm-1 torus genus-2 Clebsch-Bolza pullback, zero-period Halphen-Gauss-Manin connection with rank-1 nilpotent Katz-Igusa $p$-curvature, pure char-$p$ anomalous logarithm, and constant-$m = 4$ double-pole $k = p^2$ precision stabilization, plus 1D $\mathbb{F} _ p$ affine Kirillov $O(L \cdot p)$ reduction on the quartic dual curve $8 D a^3 b + (b^2 - D)^2 = 0$ and Sylvester catalecticant rigidity.
+8. **Finite-Scale Complements to `anthropics/crypto-notes` & Four-Kernel Independent Verification (`crypto_notes_complements/*.lean`, 136 `[]` theorems; `verify_multikernel.py`, 24/24 modules):** Exact `9`-AND-gate $\mathbb{F} _ 2$ collapse of monic $\mathrm{Res} _ {3,3}$ (`64/64`) and codimension-2 zero-subspace obstruction capping Note `000144` lucky-subspace bounds at $d + 2$, Dirichlet continued-fraction local rank-3 $O(L^{1.60})$ and dense $O(L^{4/3}p^{1/3}\log L)$ modular filtering with sharp $p = L^2$ wall, above-$W^2$ Chebyshev Poisson-dual Legendre screening (`10.67x` op drop, `861.81x` wall speedup), non-natural Border-VBP Koszul-Plucker syzygies ($4m+1 < m^2$) and Commutative Endomorphism Descent ($|G _ f| \le 6$), sub-half secondary complexity exponents under $W^2 \ge 4N$, Cauchy-Schur central-binomial ranks $\binom{2B}{B}$, MPS / Clifford+T quantum floors, and planted-fault-tested 4-kernel replay (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`) across all `24` modules (`4,063` exported theorems, `142.39s`).
 
 ---
 

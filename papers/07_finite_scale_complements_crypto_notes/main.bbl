@@ -1,0 +1,111 @@
+\begin{thebibliography}{10}
+
+\bibitem{anthropic2026cryptonotes}
+{Anthropic Cryptography Research}.
+\newblock \texttt{crypto-notes}: Working notes and verification tools in
+  cryptography research.
+\newblock GitHub repository, MIT / CC0~1.0 dual license, 223 notes
+  (\texttt{000000}--\texttt{000222}) and 5 verification tools, 2026.
+
+\bibitem{barton2026paper2}
+T.J. Barton.
+\newblock Compound {P}l{\"u}cker contraction for division-free resultants,
+  bipartite separation rank of dynamical channels, and rank-2
+  {C}auchy--{L}oewner complementarity.
+\newblock DX Research Group Preprint II, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock arXiv preprint arXiv:2612.29654, 2026.
+
+\bibitem{barton2026paper4}
+T.J. Barton.
+\newblock Exact finite-scale bounds and {1D/2D} algebraic-group obstructions
+  for nodal and cuspidal {$L_q[1/2]$} elliptic-net algorithms.
+\newblock DX Research Group Preprint IV, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper6}
+T.J. Barton.
+\newblock Exact $g_{18}$ cubic character-sum reductions, universal
+  {H}alphen--{G}auss--{M}anin $p$-curvature and double-pole crystalline
+  stabilization, and affine {K}irillov factorization of elliptic chord-product
+  kernels.
+\newblock DX Research Group Preprint VI, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper3}
+T.J. Barton.
+\newblock Non-homomorphic entropic fibring, harmonic coalescence duality,
+  zero-collision frontier rings, and higher-moment matrix tomography.
+\newblock DX Research Group Preprint III, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper5}
+T.J. Barton and {DX Research Group}.
+\newblock Amnesic orchestration: Multi-model agentic mathematical discovery on
+  small token budgets.
+\newblock arXiv preprint arXiv:2612.29781, 2026.
+
+\bibitem{beullens2020legendre}
+Ward Beullens, Tim Beyne, Aleksei Udovenko, and Giuseppe Vitto.
+\newblock Cryptanalysis of the {L}egendre {PRF} and generalizations.
+\newblock {\em IACR Transactions on Symmetric Cryptology}, 2020(1):313--330,
+  2020.
+
+\bibitem{boyar2008tight}
+Joan Boyar and Ren{\'e} Peralta.
+\newblock Tight bounds for the multiplicative complexity of symmetric
+  functions.
+\newblock {\em Theoretical Computer Science}, 396(1--3):223--246, 2008.
+
+\bibitem{bravyi2016improved}
+Sergey Bravyi and David Gosset.
+\newblock Improved classical simulation of quantum circuits dominated by
+  {C}lifford gates.
+\newblock {\em Physical Review Letters}, 116(25):250501, 2016.
+
+\bibitem{damgard1990randomness}
+Ivan~B. Damg{\aa}rd.
+\newblock On the randomness of {L}egendre and {J}acobi sequences.
+\newblock In {\em Advances in Cryptology -- CRYPTO '88}, volume 403 of {\em
+  Lecture Notes in Computer Science}, pages 163--172. Springer, 1990.
+
+\bibitem{davenport1939character}
+Harold Davenport.
+\newblock On character sums in finite fields.
+\newblock {\em Acta Mathematica}, 71:99--121, 1939.
+
+\bibitem{efremenko2018barriers}
+Klim Efremenko, Ankit Garg, Rafael Oliveira, and Avi Wigderson.
+\newblock Barriers for rank methods in arithmetic complexity.
+\newblock In {\em 9th Innovations in Theoretical Computer Science Conference
+  (ITCS 2018)}, volume~94 of {\em LIPIcs}, pages 1:1--1:19. Schloss Dagstuhl,
+  2018.
+
+\bibitem{find2016multiplicative}
+Magnus~Gausdal Find, Alexander Golovnev, Edward~A. Hirsch, and Alexander~S.
+  Kulikov.
+\newblock A better-than-$3n$ lower bound for the circuit complexity of an
+  explicit function.
+\newblock In {\em IEEE 57th Annual Symposium on Foundations of Computer Science
+  (FOCS 2016)}, pages 89--98. IEEE, 2016.
+
+\bibitem{forster2002linear}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{froberg1985inequality}
+Ralf Fr{\"o}berg.
+\newblock An inequality for {H}ilbert series of graded algebras.
+\newblock {\em Mathematica Scandinavica}, 56:117--144, 1985.
+
+\bibitem{roetteler2017quantum}
+Martin Roetteler, Michael Naehrig, Krysta~M. Svore, and Kristin Lauter.
+\newblock Quantum resource estimates for computing elliptic curve discrete
+  logarithms.
+\newblock In {\em Advances in Cryptology -- ASIACRYPT 2017}, volume 10625 of
+  {\em Lecture Notes in Computer Science}, pages 241--270. Springer, 2017.
+
+\end{thebibliography}

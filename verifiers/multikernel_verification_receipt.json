@@ -1,0 +1,452 @@
+{
+  "status": "PASS",
+  "toolchain": "leanprover--lean4---v4.37.1",
+  "kernels": [
+    "lean",
+    "leanchecker-paranoid",
+    "con-leche --verified",
+    "nanoda_bin"
+  ],
+  "planted_fault_selftest": {
+    "sorryAx_rejected_by_nanoda": true,
+    "custom_axiom_rejected_by_nanoda": true,
+    "corrupted_proof_rejected_by_con_leche": true,
+    "corrupted_proof_rejected_by_nanoda": true,
+    "con_leche_sorry_exit": 2
+  },
+  "modules_verified": 24,
+  "strict_empty_axiom_modules": 17,
+  "total_exported_theorems": 4063,
+  "total_ndjson_mb": 97.743,
+  "total_wall_sec": 142.39,
+  "modules": [
+    {
+      "module": "lean_bundle/CurveSections.lean",
+      "exported_theorems": 280,
+      "exported_axioms": [
+        "Classical.choice"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 4822782,
+      "con_leche_decls": 993,
+      "nanoda_decls": 1123,
+      "times_sec": {
+        "lean": 7.358,
+        "leanchecker_paranoid": 1.656,
+        "leanexport": 0.595,
+        "con_leche": 0.151,
+        "nanoda_bin": 0.322
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/DXRG_Flagship_ZeroAxiom_Core.lean",
+      "exported_theorems": 28,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 1311139,
+      "con_leche_decls": 274,
+      "nanoda_decls": 335,
+      "times_sec": {
+        "lean": 0.98,
+        "leanchecker_paranoid": 0.838,
+        "leanexport": 0.462,
+        "con_leche": 0.073,
+        "nanoda_bin": 0.114
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/FoldCertificates.lean",
+      "exported_theorems": 18,
+      "exported_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 11154524,
+      "con_leche_decls": 2404,
+      "nanoda_decls": 2688,
+      "times_sec": {
+        "lean": 0.265,
+        "leanchecker_paranoid": 2.117,
+        "leanexport": 0.734,
+        "con_leche": 0.09,
+        "nanoda_bin": 0.545
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/ProofSigned.lean",
+      "exported_theorems": 207,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 4502339,
+      "con_leche_decls": 711,
+      "nanoda_decls": 797,
+      "times_sec": {
+        "lean": 1.587,
+        "leanchecker_paranoid": 0.783,
+        "leanexport": 0.52,
+        "con_leche": 0.03,
+        "nanoda_bin": 0.088
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/Sections70.lean",
+      "exported_theorems": 679,
+      "exported_axioms": [
+        "Classical.choice"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 12879783,
+      "con_leche_decls": 2055,
+      "nanoda_decls": 2271,
+      "times_sec": {
+        "lean": 17.684,
+        "leanchecker_paranoid": 2.215,
+        "leanexport": 0.736,
+        "con_leche": 0.176,
+        "nanoda_bin": 0.733
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/Wave12VietaMontgomeryLadderAndDynamicPebbling20261216.lean",
+      "exported_theorems": 6,
+      "exported_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 15418935,
+      "con_leche_decls": 3013,
+      "nanoda_decls": 3329,
+      "times_sec": {
+        "lean": 0.208,
+        "leanchecker_paranoid": 0.66,
+        "leanexport": 0.828,
+        "con_leche": 0.102,
+        "nanoda_bin": 0.611
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/Wave14AdditiveCircuitSynthesisBeforeDivisors20261216.lean",
+      "exported_theorems": 5,
+      "exported_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 14718314,
+      "con_leche_decls": 2888,
+      "nanoda_decls": 3204,
+      "times_sec": {
+        "lean": 0.219,
+        "leanchecker_paranoid": 0.61,
+        "leanexport": 0.786,
+        "con_leche": 0.105,
+        "nanoda_bin": 0.615
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/companions/IntegralSLP.lean",
+      "exported_theorems": 295,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 2491935,
+      "con_leche_decls": 868,
+      "nanoda_decls": 948,
+      "times_sec": {
+        "lean": 4.988,
+        "leanchecker_paranoid": 5.084,
+        "leanexport": 0.479,
+        "con_leche": 0.786,
+        "nanoda_bin": 1.045
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/companions/MorseWidth.lean",
+      "exported_theorems": 86,
+      "exported_axioms": [
+        "Classical.choice"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 2523746,
+      "con_leche_decls": 520,
+      "nanoda_decls": 604,
+      "times_sec": {
+        "lean": 0.927,
+        "leanchecker_paranoid": 1.578,
+        "leanexport": 0.482,
+        "con_leche": 0.534,
+        "nanoda_bin": 0.372
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/companions/Resultant.lean",
+      "exported_theorems": 209,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 4154723,
+      "con_leche_decls": 860,
+      "nanoda_decls": 950,
+      "times_sec": {
+        "lean": 5.184,
+        "leanchecker_paranoid": 0.995,
+        "leanexport": 0.708,
+        "con_leche": 0.039,
+        "nanoda_bin": 0.182
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/companions/Round71.lean",
+      "exported_theorems": 219,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 2419802,
+      "con_leche_decls": 736,
+      "nanoda_decls": 819,
+      "times_sec": {
+        "lean": 0.541,
+        "leanchecker_paranoid": 0.779,
+        "leanexport": 2.714,
+        "con_leche": 0.02,
+        "nanoda_bin": 0.055
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/plucker_channels/CauchyLoewnerHLCP.lean",
+      "exported_theorems": 27,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 334610,
+      "con_leche_decls": 90,
+      "nanoda_decls": 106,
+      "times_sec": {
+        "lean": 0.181,
+        "leanchecker_paranoid": 0.628,
+        "leanexport": 0.434,
+        "con_leche": 0.01,
+        "nanoda_bin": 0.009
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/plucker_channels/DynamicalChannels.lean",
+      "exported_theorems": 253,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 3525777,
+      "con_leche_decls": 725,
+      "nanoda_decls": 809,
+      "times_sec": {
+        "lean": 7.502,
+        "leanchecker_paranoid": 0.84,
+        "leanexport": 0.5,
+        "con_leche": 0.039,
+        "nanoda_bin": 0.139
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/plucker_channels/PluckerQuarticAndDicksonChannels.lean",
+      "exported_theorems": 320,
+      "exported_axioms": [
+        "Classical.choice"
+      ],
+      "strict_empty_axioms": false,
+      "ndjson_bytes": 3893798,
+      "con_leche_decls": 897,
+      "nanoda_decls": 1003,
+      "times_sec": {
+        "lean": 5.865,
+        "leanchecker_paranoid": 1.822,
+        "leanexport": 0.737,
+        "con_leche": 0.104,
+        "nanoda_bin": 0.673
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/coalescence_tomography/HarmonicCoalescence.lean",
+      "exported_theorems": 272,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 2704127,
+      "con_leche_decls": 695,
+      "nanoda_decls": 772,
+      "times_sec": {
+        "lean": 0.592,
+        "leanchecker_paranoid": 0.656,
+        "leanexport": 0.428,
+        "con_leche": 0.018,
+        "nanoda_bin": 0.055
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/coalescence_tomography/MarginTomography.lean",
+      "exported_theorems": 8,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 242334,
+      "con_leche_decls": 120,
+      "nanoda_decls": 155,
+      "times_sec": {
+        "lean": 0.142,
+        "leanchecker_paranoid": 0.621,
+        "leanexport": 0.39,
+        "con_leche": 0.012,
+        "nanoda_bin": 0.012
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/coalescence_tomography/ShannonKingmanDuality.lean",
+      "exported_theorems": 445,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 4364351,
+      "con_leche_decls": 911,
+      "nanoda_decls": 972,
+      "times_sec": {
+        "lean": 0.842,
+        "leanchecker_paranoid": 0.731,
+        "leanexport": 0.506,
+        "con_leche": 0.03,
+        "nanoda_bin": 0.109
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/coalescence_tomography/ToeplitzFrontierRing.lean",
+      "exported_theorems": 405,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 2482795,
+      "con_leche_decls": 700,
+      "nanoda_decls": 757,
+      "times_sec": {
+        "lean": 0.669,
+        "leanchecker_paranoid": 0.654,
+        "leanexport": 0.525,
+        "con_leche": 0.019,
+        "nanoda_bin": 0.055
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/elliptic_hgm_kirillov/AffineKirillovAndCatalecticant.lean",
+      "exported_theorems": 54,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 1626121,
+      "con_leche_decls": 464,
+      "nanoda_decls": 550,
+      "times_sec": {
+        "lean": 8.398,
+        "leanchecker_paranoid": 0.681,
+        "leanexport": 0.46,
+        "con_leche": 0.027,
+        "nanoda_bin": 0.079
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/elliptic_hgm_kirillov/G18CubicCharacterAndGenus2.lean",
+      "exported_theorems": 62,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 2286794,
+      "con_leche_decls": 474,
+      "nanoda_decls": 562,
+      "times_sec": {
+        "lean": 2.637,
+        "leanchecker_paranoid": 5.976,
+        "leanexport": 0.681,
+        "con_leche": 0.532,
+        "nanoda_bin": 0.833
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/elliptic_hgm_kirillov/HalphenGaussManinCrystalline.lean",
+      "exported_theorems": 49,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 1597735,
+      "con_leche_decls": 429,
+      "nanoda_decls": 511,
+      "times_sec": {
+        "lean": 9.475,
+        "leanchecker_paranoid": 3.537,
+        "leanexport": 0.43,
+        "con_leche": 0.039,
+        "nanoda_bin": 0.096
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/crypto_notes_complements/FoldingDescentVBPAndProofLocks.lean",
+      "exported_theorems": 61,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 1557069,
+      "con_leche_decls": 450,
+      "nanoda_decls": 525,
+      "times_sec": {
+        "lean": 0.406,
+        "leanchecker_paranoid": 0.883,
+        "leanexport": 0.465,
+        "con_leche": 0.023,
+        "nanoda_bin": 0.052
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/crypto_notes_complements/SecondaryExponentsAndQuantumFloors.lean",
+      "exported_theorems": 33,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 875195,
+      "con_leche_decls": 248,
+      "nanoda_decls": 296,
+      "times_sec": {
+        "lean": 0.229,
+        "leanchecker_paranoid": 0.794,
+        "leanexport": 0.623,
+        "con_leche": 0.017,
+        "nanoda_bin": 0.025
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/crypto_notes_complements/SubQuadraticModMulAndPoissonDual.lean",
+      "exported_theorems": 42,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 602678,
+      "con_leche_decls": 221,
+      "nanoda_decls": 267,
+      "times_sec": {
+        "lean": 0.191,
+        "leanchecker_paranoid": 0.581,
+        "leanexport": 0.609,
+        "con_leche": 0.012,
+        "nanoda_bin": 0.016
+      },
+      "status": "PASS"
+    }
+  ]
+}

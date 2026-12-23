@@ -1,0 +1,148 @@
+{
+  "verifier": "verify_crypto_notes_complements.py",
+  "python_optimize_safe": true,
+  "symbolic_ring_identities": {
+    "local_rank3_block_factorization": true,
+    "cyclic_arc_three_term_decomposition": true,
+    "mobius_step2_involution_and_fixed_quadratic": true,
+    "border_vbp_koszul_plucker_syzygy": true,
+    "cramer_3x3_adjugate_conservation": true
+  },
+  "cf_subquadratic_modmul": {
+    "rungs": [
+      {
+        "L": 64,
+        "p": 4099,
+        "q_max": 12,
+        "best_q": 5,
+        "drift": 213,
+        "q_max_times_drift_le_p": true,
+        "exact_hits": 142,
+        "filter_exact_match": true,
+        "max_transitions_per_unwrapped_block": 2,
+        "dense_bound_ratio_to_L2": 1.0002
+      },
+      {
+        "L": 128,
+        "p": 16411,
+        "q_max": 18,
+        "best_q": 17,
+        "drift": 128,
+        "q_max_times_drift_le_p": true,
+        "exact_hits": 279,
+        "filter_exact_match": true,
+        "max_transitions_per_unwrapped_block": 2,
+        "dense_bound_ratio_to_L2": 1.0005
+      },
+      {
+        "L": 256,
+        "p": 65537,
+        "q_max": 28,
+        "best_q": 16,
+        "drift": 247,
+        "q_max_times_drift_le_p": true,
+        "exact_hits": 519,
+        "filter_exact_match": true,
+        "max_transitions_per_unwrapped_block": 2,
+        "dense_bound_ratio_to_L2": 1.0
+      }
+    ],
+    "sharp_L2_crossover_verified": true
+  },
+  "poisson_dual_above_W2": {
+    "rungs": [
+      {
+        "p": 65537,
+        "W": 128,
+        "K": 32,
+        "L": 256,
+        "p_over_W2": 4.0001,
+        "op_ratio_W_over_K": 4.0,
+        "energy_frac": 0.1244,
+        "emp_corr": 0.3452,
+        "theory_corr": 0.3528
+      },
+      {
+        "p": 262153,
+        "W": 256,
+        "K": 64,
+        "L": 256,
+        "p_over_W2": 4.0001,
+        "op_ratio_W_over_K": 4.0,
+        "energy_frac": 0.1244,
+        "emp_corr": 0.2903,
+        "theory_corr": 0.3528
+      },
+      {
+        "p": 1000033,
+        "W": 512,
+        "K": 128,
+        "L": 256,
+        "p_over_W2": 3.8148,
+        "op_ratio_W_over_K": 4.0,
+        "energy_frac": 0.1304,
+        "emp_corr": 0.3934,
+        "theory_corr": 0.3612
+      }
+    ]
+  },
+  "folding_obstructions_and_controls": {
+    "prime_j0_p": 97,
+    "prime_j0_order": 79,
+    "prime_j0_step2_mobius_max_pairs": "2/8",
+    "control_2torsion_p": 127,
+    "control_step2_mobius_max_pairs": "8/8",
+    "prime_j0_psi16_raw_zeros": 0,
+    "control_order16_psi16_zeros": "14/14"
+  },
+  "cauchy_schur_and_quantum_floors": {
+    "cauchy_schur_ranks": {
+      "B=1": {
+        "rank": 2,
+        "expected_C_2B_B": 2,
+        "pow4": 4
+      },
+      "B=2": {
+        "rank": 6,
+        "expected_C_2B_B": 6,
+        "pow4": 16
+      },
+      "B=3": {
+        "rank": 20,
+        "expected_C_2B_B": 20,
+        "pow4": 64
+      },
+      "B=4": {
+        "rank": 70,
+        "expected_C_2B_B": 70,
+        "pow4": 256
+      }
+    },
+    "border_vbp_width_4m_plus_1_lt_m2_verified_m5_to_20": true,
+    "mps_schmidt_floor_checks": [
+      {
+        "M": 16,
+        "exact_schmidt_rank": 4,
+        "sqrt_M": 4
+      },
+      {
+        "M": 64,
+        "exact_schmidt_rank": 8,
+        "sqrt_M": 8
+      }
+    ]
+  },
+  "note_000144_f2_resultants": {
+    "res33_f2_exact_and_gates": 9,
+    "res33_f2_universal_muls": 12,
+    "res33_f2_exhaustive_matches": "64/64",
+    "res33_codim2_zero_subspace": "16/16 (dim 4 in F_2^6)",
+    "res33_no_5d_constant_hyperplane": true,
+    "res33_note000144_lucky_subspace_cap": "3d - (2d - 2) = d + 2 = 5",
+    "res44_f2_paper2_and_gates": 26,
+    "res44_f2_exhaustive_matches": "256/256",
+    "res44_codim2_zero_subspace": "64/64 (dim 6 in F_2^8)"
+  },
+  "elapsed_sec": 0.258,
+  "status": "PASS"
+}

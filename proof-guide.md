@@ -1,14 +1,17 @@
 # Proof and Audit Guide (`ProjectDXAI/math`)
 
-This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`21` modules, `46,311` lines, `3,927` machine-checked theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
+This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`24` modules, `47,847` lines, `4,063` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
 
-## 1. One-Command Bare-Kernel Verification
+## 1. One-Command Bare-Kernel and Four-Kernel Verification
 
-Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.0` / `v4.37.1`) and `python3` (`sympy`, `numpy`) can replay the entire repository offline:
+Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.1`) and `python3` (`sympy`, `numpy`) can replay the entire repository offline, and toolchains carrying `leanchecker-paranoid`, `con-leche`, and `nanoda_bin` can additionally run the planted-fault-tested 4-kernel replay:
 
 ```bash
-# Run all 21 zero-import Lean 4 modules + all 5 Python verifiers
+# Run all 24 zero-import Lean 4 modules + all 6 Python verifiers
 python3 verifiers/run_all.py
+
+# Run independent 4-kernel audit across all 24 Lean 4 modules (142.39s)
+python3 -O verifiers/verify_multikernel.py
 ```
 
 Or run the individual steps directly:
@@ -20,7 +23,8 @@ for f in \
   lean_bundle/companions/*.lean \
   lean_bundle/plucker_channels/*.lean \
   lean_bundle/coalescence_tomography/*.lean \
-  lean_bundle/elliptic_hgm_kirillov/*.lean; do
+  lean_bundle/elliptic_hgm_kirillov/*.lean \
+  lean_bundle/crypto_notes_complements/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -29,6 +33,7 @@ python3 -O verifiers/verify_plucker_channels_and_lcp.py
 python3 -O verifiers/verify_coalescence_fibring_and_tomography.py
 python3 -O verifiers/verify_nodal_cuspidal_lhalf_audit.py
 python3 -O verifiers/verify_g18_hgm_kirillov.py
+python3 -O verifiers/verify_crypto_notes_complements.py
 ```
 
 ## 2. Exact Claim-to-Kernel Map (Where Formal Proofs End and Finite Certificates Begin)
@@ -44,6 +49,7 @@ python3 -O verifiers/verify_g18_hgm_kirillov.py
 | **Two-coset $2B$ moment stencils & Thue-Morse progressions** | [`companions/IntegralSLP.lean`](lean_bundle/companions/IntegralSLP.lean) (`295` `[]` thms): `sharp_single_test`, `adelic_l1_minimum`, `adelic_l2_minimum`; [`companions/MorseWidth.lean`](lean_bundle/companions/MorseWidth.lean) (`86` `[]` thms): `exact_endpoint_lower`, `minimum_is_achieved`, `least_step_from_four` | [Paper I](papers/01_resultants_subset_sum_and_ec_syzygies/main.pdf) Sec. 6 & Sec. 7.2: local carry-split cumulant limit law $(\ln N _ {h,c}) / (\sqrt{h}\ln h) \Rightarrow \lvert Z \rvert / 4$ |
 | **Finite-scale $L _ q[1/2]$ elliptic-net bounds & 1D/2D algebraic-group obstructions** | Rational Weierstrass positivity, Newton-polygon, and $\mathbb{Z}[\omega]$ UFD proofs ([Audit IV](papers/04_nodal_cuspidal_lhalf_audit/main.pdf) Thms. 3.1, 3.2, 4.1) | [`verifiers/verify_nodal_cuspidal_lhalf_audit.py`](verifiers/verify_nodal_cuspidal_lhalf_audit.py): exact $\mathbb{F} _ p(S) \to \mathbb{F} _ p[S]$ Stickelberger clearing (`18/18` vectors), `O_2(Z)` order-3 exclusion, and 80-digit coercivity-certified `256`-bit surrogate minima (`670.77`, `337.11`, `129.17` bits) |
 | **$G _ {18}$ cubic character splitting, Halphen-Gauss-Manin $p$-curvature & affine Kirillov kernels** | [`elliptic_hgm_kirillov/G18CubicCharacterAndGenus2.lean`](lean_bundle/elliptic_hgm_kirillov/G18CubicCharacterAndGenus2.lean) (`62` `[]` thms): `three_torsion_chord_cube_identity`, `three_torsion_orbit_norm_identity`, `three_torsion_orbit_linear_law`, `euv_discriminant_and_j_isogeny`, `x1_three_universal_curve_invariants`, `genus2_mobius_sextic_pullback`, `clebsch_invariants_hq_family`; [`HalphenGaussManinCrystalline.lean`](lean_bundle/elliptic_hgm_kirillov/HalphenGaussManinCrystalline.lean) (`49` `[]` thms): `hgm_curve_tangency_conservation`, `hgm_linearized_x_cancellation`, `katz_igusa_pcurvature_rank1_nilpotent`, `artin_schreier_anomalous_cancellation`, `dwork_katz_double_pole_precision_budget`; [`AffineKirillovAndCatalecticant.lean`](lean_bundle/elliptic_hgm_kirillov/AffineKirillovAndCatalecticant.lean) (`54` `[]` thms): `general_D_affine_chord_product_on_curve`, `general_D_affine_dual_curve_on_curve`, `sylvester_waring_rank2_catalecticant_zero`, `prime_order_dag_merge_obstruction` | [Paper VI](papers/06_g18_elliptic_characters_hgm_kirillov/main.pdf) & [`verifiers/verify_g18_hgm_kirillov.py`](verifiers/verify_g18_hgm_kirillov.py): `180/180` exhaustive $A _ 3^{(D)}(Q)$ orbits across $D \in \{1, 2, 3, 5, 7\}$, `28/28` genus-2 M\"obius pullbacks, `3/3` double-pole $k = p^2$ precision-$m = 4$ crossings (`p = 5, 7, 11`), `16/16` Katz-Igusa Jacobian entries, `30/30` zero-lift char-$p$ anomalous logs, `9,216/9,216` general-$D$ affine pair identities, `5.87x` $O(L \cdot p)$ Kirillov matvec demo, rank wall, and catalecticant controls |
+| **Complements to `anthropics/crypto-notes` (9-AND $\mathbb{F} _ 2$ $\mathrm{Res} _ {3,3}$, CF mod-mul, above-$W^2$ Poisson dual, Border-VBP, secondary exponents, 4-kernel audit)** | [`crypto_notes_complements/SubQuadraticModMulAndPoissonDual.lean`](lean_bundle/crypto_notes_complements/SubQuadraticModMulAndPoissonDual.lean) (`42` `[]` thms): `dirichlet_cf_block_drift_bound`, `subquadratic_progression_exponent_beat`, `dense_modmul_subquadratic_iff_below_L2`, `poisson_dual_above_W2_and_three_regimes`, `scaling_entropy_wall_p_ge_L2`, `local_rank3_block_matvec_factorization`; [`FoldingDescentVBPAndProofLocks.lean`](lean_bundle/crypto_notes_complements/FoldingDescentVBPAndProofLocks.lean) (`61` `[]` thms): `hilbert_series_telescoping_floor`, `prezero_rank_collapse_exponential_gap`, `advice_to_slp_space_time_conservation`, `commutative_endomorphism_descent_cap`, `crandall_three_way_uncertainty_lock`, `border_vbp_linear_vs_quadratic_width`, `mobius_step2_involution_and_fixed_quadratic`, `border_vbp_koszul_plucker_syzygy`, `cramer_module_adjugate_conservation`; [`SecondaryExponentsAndQuantumFloors.lean`](lean_bundle/crypto_notes_complements/SecondaryExponentsAndQuantumFloors.lean) (`33` `[]` thms): `subhalf_secondary_exponents_strict_hierarchy`, `single_target_total_work_conservation`, `cauchy_schur_central_binomial_floor`, `quantum_mps_bond_dimension_floor`, `clifford_t_stabilizer_rank_magic_floor`, `f2_monic_cubic_resultant_nine_and_gates`, `f2_resultant_codim2_lucky_subspace_obstruction` | [Paper VII](papers/07_finite_scale_complements_crypto_notes/main.pdf), [`verifiers/verify_crypto_notes_complements.py`](verifiers/verify_crypto_notes_complements.py) (`64/64` 9-AND $\mathbb{F} _ 2$ $\mathrm{Res} _ {3,3}$, `256/256` 26-AND $\mathrm{Res} _ {4,4}$, codim-2 cap $d+2$, CF $L \in \{64,128,256\}$, above-$W^2$ Poisson dual, prime-order vs 2-torsion folding/$\psi _ {16}$ controls, exact Cauchy-Schur ranks `2, 6, 20, 70`, MPS Schmidt ranks `4, 8`), and [`verifiers/verify_multikernel.py`](verifiers/verify_multikernel.py) (`24/24` modules across 4 kernels, `4,063` thms, `17/24` strict `[]`, `0` custom/`sorryAx`) |
 
 ## 3. Explicit Cryptographic Scope Boundary (No Alarmism, No Galactic Claims)
 
