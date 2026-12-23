@@ -1,0 +1,51 @@
+name = "projectdxai-math"
+version = "0.12.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, and Weierstrass zeta-cocycle rigidity (35 modules, 4,562 theorems)."
+keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
+homepage = "https://github.com/ProjectDXAI/math"
+license = "MIT"
+licenseFiles = ["LICENSE"]
+readmeFile = "README.md"
+reservoir = true
+srcDir = "lean_bundle"
+defaultTargets = ["ProjectDXAIMath"]
+
+[[lean_lib]]
+name = "ProjectDXAIMath"
+roots = [
+  "CurveSections",
+  "DXRG_Flagship_ZeroAxiom_Core",
+  "FoldCertificates",
+  "ProofSigned",
+  "Sections70",
+  "Wave12VietaMontgomeryLadderAndDynamicPebbling20261216",
+  "Wave14AdditiveCircuitSynthesisBeforeDivisors20261216",
+  "companions.IntegralSLP",
+  "companions.MorseWidth",
+  "companions.Resultant",
+  "companions.Round71",
+  "plucker_channels.CauchyLoewnerHLCP",
+  "plucker_channels.DynamicalChannels",
+  "plucker_channels.PluckerQuarticAndDicksonChannels",
+  "coalescence_tomography.HarmonicCoalescence",
+  "coalescence_tomography.MarginTomography",
+  "coalescence_tomography.ShannonKingmanDuality",
+  "coalescence_tomography.ToeplitzFrontierRing",
+  "elliptic_hgm_kirillov.AffineKirillovAndCatalecticant",
+  "elliptic_hgm_kirillov.G18CubicCharacterAndGenus2",
+  "elliptic_hgm_kirillov.HalphenGaussManinCrystalline",
+  "crypto_notes_complements.FoldingDescentVBPAndProofLocks",
+  "crypto_notes_complements.SecondaryExponentsAndQuantumFloors",
+  "crypto_notes_complements.SubQuadraticModMulAndPoissonDual",
+  "sec1_circuit_and_p13.Sec1CircuitAndP13Core",
+  "variational_kangaroo_jump_oracle.VariationalKangarooAndJumpOracleCore",
+  "parseval_pell_gf2.K3SquareClassHalvingAndRadix3Pell",
+  "parseval_pell_gf2.NonHomomorphicParsevalAndCosetConservation",
+  "parseval_pell_gf2.ZeroKnownBitGF2CompoundSearch",
+  "border_ideals_elliptic_tc0.BoundaryAVmSquareRootDefectTower",
+  "border_ideals_elliptic_tc0.BoundaryBDvpLeibnizAndGos2",
+  "border_ideals_elliptic_tc0.BoundaryBLiveSecp256k1ConcreteCertificates",
+  "border_ideals_elliptic_tc0.Round2BoundaryADeepSlackThreeBranch",
+  "border_ideals_elliptic_tc0.Round2BoundaryBEffectiveX4AndSubgroup",
+  "zeta_cocycle_nonabelian_rigidity.ZetaCocycleNonAbelianCore",
+]

@@ -16,7 +16,8 @@ papers/*/figures/*.aux
 papers/*/figures/*.log
 papers/*/figures/*.out
 
-# Python & OS clutter
+# Python, Lake & OS clutter
+.lake/
 __pycache__/
 *.pyc
 .DS_Store
