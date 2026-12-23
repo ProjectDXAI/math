@@ -23,3 +23,9 @@ identifiers:
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/09_variational_rejection_kangaroo_and_jump_oracle"
     description: "Paper IX: Bellman-Optimal Rejection Kangaroo Walks, Exact Karamata Barriers, and the EllipticJumpOracle Reduction for Bounded-Interval ECDLP"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/10_nonhomomorphic_parseval_pell_and_gf2_loci"
+    description: "Paper X: Absorbed-Target Non-Homomorphic Overcomplete Filtering, Parseval Correlation Duality, Universal K_3 Square-Class and Radix-3 Pell Divisors, and Zero-Known-Bit F_2-Affine Subgroup Search"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/11_border_circuit_ideals_and_logfree_elliptic_tc0"
+    description: "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^{1/6} Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves"

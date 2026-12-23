@@ -1,0 +1,37 @@
+{
+  "paper": "Paper X: Absorbed-Target Non-Homomorphic Overcomplete Filtering, K_3 Square-Class & Radix-3 Pell Divisors, and Zero-Known-Bit F_2-Affine Subgroup Search",
+  "status": "PASS",
+  "elapsed_sec": 1.933,
+  "section2_parseval_duality": {
+    "curve": {
+      "p": 4273,
+      "b": 20,
+      "N_E": 4327
+    },
+    "overcomplete_uniform_recovery": "50/50",
+    "left_filtered_size": 35,
+    "separable_bucket_parseval_mult": 0.971738,
+    "sum_projection_parseval_mult": 0.252558
+  },
+  "section3_k3_and_radix3_pell": {
+    "universal_k3_rings_verified": [
+      "Z",
+      "Z/2^64Z",
+      "F_p_256bit"
+    ],
+    "paired_256bit_blocks_trace1_verified": 69,
+    "halving_256bit_k3_sqrt_verified": true,
+    "border_vbp_koszul_m11_m12": [
+      1616,
+      3005
+    ]
+  },
+  "section4_zero_known_bit_gf2": {
+    "H_bits": 56,
+    "unknown_gf2_relations_r": 27,
+    "known_interior_bits": 0,
+    "interval_span_log2": 55.0,
+    "mitm_states_evaluated": 32768,
+    "blind_256bit_recovery_exact": true
+  }
+}

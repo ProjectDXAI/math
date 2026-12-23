@@ -1,0 +1,92 @@
+\begin{thebibliography}{10}
+
+\bibitem{anthropic2026cryptonotes}
+{Anthropic Cryptography Research}.
+\newblock \texttt{crypto-notes}: Working notes and verification tools in
+  cryptography research.
+\newblock GitHub repository, MIT / CC0~1.0 dual license, 223 notes
+  (\texttt{000000}--\texttt{000222}) and 5 verification tools, 2026.
+
+\bibitem{barton2026paper2}
+T.J. Barton.
+\newblock Compound {P}l{\"u}cker contraction for division-free resultants,
+  bipartite separation rank of dynamical channels, and rank-2
+  {C}auchy--{L}oewner complementarity.
+\newblock DX Research Group Preprint II, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock arXiv preprint arXiv:2612.29654, 2026.
+
+\bibitem{barton2026paper4}
+T.J. Barton.
+\newblock Exact finite-scale bounds and {1D/2D} algebraic-group obstructions
+  for nodal and cuspidal {$L_q[1/2]$} elliptic-net algorithms.
+\newblock DX Research Group Preprint IV, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper6}
+T.J. Barton.
+\newblock Exact $g_{18}$ cubic character-sum reductions, universal
+  {H}alphen--{G}auss--{M}anin $p$-curvature and double-pole crystalline
+  stabilization, and affine {K}irillov factorization of elliptic chord-product
+  kernels.
+\newblock DX Research Group Preprint VI, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper7}
+T.J. Barton.
+\newblock Finite-scale sub-quadratic modular pair filtering, non-natural
+  algebraic folding and border-{VBP} obstructions, secondary complexity
+  exponents, and four-kernel zero-import verification: Quantitative complements
+  to \texttt{anthropics/crypto-notes}.
+\newblock DX Research Group Preprint VII, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper3}
+T.J. Barton.
+\newblock Non-homomorphic entropic fibring, harmonic coalescence duality,
+  zero-collision frontier rings, and higher-moment matrix tomography.
+\newblock DX Research Group Preprint III, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper5}
+T.J. Barton and {DX Research Group}.
+\newblock Amnesic orchestration: Multi-model agentic mathematical discovery on
+  small token budgets.
+\newblock arXiv preprint arXiv:2612.29781, 2026.
+
+\bibitem{bcj2011}
+Anja Becker, Jean-S{\'e}bastien Coron, and Antoine Joux.
+\newblock Improved generic algorithms for hard knapsacks.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT 2011}, volume 6632 of
+  {\em Lecture Notes in Computer Science}, pages 364--385. Springer, 2011.
+
+\bibitem{cassels1998twodescent}
+J.~W.~S. Cassels.
+\newblock Second descents for elliptic curves.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  494:101--127, 1998.
+
+\bibitem{hgj2010}
+Nick Howgrave-Graham and Antoine Joux.
+\newblock New generic algorithms for hard knapsacks.
+\newblock In {\em Advances in Cryptology -- EUROCRYPT 2010}, volume 6110 of
+  {\em Lecture Notes in Computer Science}, pages 235--256. Springer, 2010.
+
+\bibitem{pollard1978}
+John~M. Pollard.
+\newblock Monte {C}arlo methods for index computation ($\bmod\, p$).
+\newblock {\em Mathematics of Computation}, 32(143):918--924, 1978.
+
+\bibitem{schroeppel1981knapsack}
+Richard Schroeppel and Adi Shamir.
+\newblock A {$T = O(2^{n/2})$}, {$S = O(2^{n/4})$} algorithm for certain
+  {NP}-complete problems.
+\newblock {\em SIAM Journal on Computing}, 10(3):456--464, 1981.
+
+\bibitem{silverman2009arithmetic}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2nd edition, 2009.
+
+\end{thebibliography}

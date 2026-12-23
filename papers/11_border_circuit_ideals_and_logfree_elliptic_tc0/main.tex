@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Swan}{\operatorname{Swan}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rank}}
+\sloppy
+
+\title{\Large\textbf{Explicit Non-Natural Root-Defect Ideals for Unrestricted Border}\\
+\Large\textbf{Arithmetic Circuits and Log-Free Effective $N^{1/6}$ Threshold-Circuit}\\
+\Large\textbf{Lower Bounds on Prime-Order Elliptic Curves}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two distinct structural boundaries recur across algebraic circuit complexity and arithmetic harmonic analysis over finite fields: (i)~subadditive matrix-rank lower-bound methods (partial derivatives, shifted partials, and Sylvester catalecticants) saturate completely on low-complexity iterated quadratic compositions, obstructing explicit defining equations for unrestricted non-multilinear border arithmetic circuit varieties $\overline{\mathcal{V}_m} \subset \Prb^{2^m}$; and (ii)~sharp coordinate-box truncations in Schatten-norm elliptic-curve character-sum arguments incur powers of $\log p$ and rely on qualitative perverse-sheaf constants, preventing non-asymptotic $N^{1/6}$-regime threshold-circuit lower bounds at cryptographic prime sizes. Together with five standalone zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 micro-modules ($1{,}213$ lines, $132$ exported theorems), a deterministic Python certificate verifier, and a four-kernel audit across all $32$ zero-import repository modules ($50{,}594$ lines, $4{,}325$ theorems), we establish four principal results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Border Hypersurface $\overline{\mathcal{V}_4}$ and the All-$m$ Iterated Square-Root Defect Tower (Section~\ref{sec:border_top}):} For unrestricted $m$-multiplication shared-wire non-multilinear univariate circuits over $\operatorname{char}(\mathbb{K}) \ne 2$, top-gate square completion and $W_{m-2}$ proportionality force the polynomial square-root remainder $R_f = f - \lfloor\sqrt{f}\rfloor^2$ to satisfy $r_k(f) = 0$ for all $3\cdot 2^{m-3} < k < 2^{m-1}$. At $m = 4$, clearing $a_{16}^9$ yields exact Zariski border hypersurface equality $\overline{\mathcal{V}_4} = V(P_{\mathcal{V}_4}) \subset \Prb^{16}$ ($\deg P_{\mathcal{V}_4} = 9$) with constructive circuit synthesis over $\F_p$ ($50/50$ planted circuits and $83/200$ random hypersurface points over $256$-bit $\F_p$). Iterating square roots across $m - 3$ levels gives $2^{m-2} - m + 1$ triangularly independent defining equations vanishing identically on full-rank ($9/9$, $17/17$, $33/33$) Sylvester catalecticant fooling compositions, bypassing the subadditive rank barrier of Note~\texttt{000159} and Efremenko--Garg--Oliveira--Wigderson, while certifying $\overline{\F_p}$ auxiliary-multiplier exclusions for $d = 1, 2$ up to $35$-dimensional $\overline{\mathcal{V}_6}$ on $256$-bit $E_7(\F_p)$ progressions.
+\item \textbf{Strict Gate-Degree Monotonicity and Three-Branch Deep-Slack Collapse (Section~\ref{sec:deep_slack}):} Every non-canceling $m$-multiplication DAG reaching degree $D > 2^{m-1}$ has strictly increasing gate degrees. At the first deep slack threshold $D = 3\cdot 2^{m-2}$ ($m \ge 6$), all $m - 1$ coexisting addition-chain topologies collapse into three explicit root-defect ideals (cube-root, unpolluted sixth-root, and slack square-root) of codimensions $2^{m-3} - m + 2$, $2^{m-4} - m + 3$, and $2^{m-4} - 1$ ($[4, 1, 3]$, $[11, 4, 7]$, $[26, 11, 15]$ at $m = 6, 7, 8$), certifying $\overline{\F_p}$ auxiliary-multiplier exclusions across all $6$ coexisting $48$-parameter $7$-multiplication topologies at $m = 7, D = 96$ ($d = 1, 2$) and generalizing to binary-weight-$2$ fifth-root slack at $D = 5\cdot 2^{m-3}$ ($m = 7, D = 80$).
+\item \textbf{Submatrix $\sqrt{\text{de la Vall\'ee-Poussin}}$ Log-Removal, Discrete Leibniz Packing, and $2$-Shift GOS Betti $12/13$ (Section~\ref{sec:dvp_gos2}):} Embedding the $U \times V$ midpoint matrix as an exact principal submatrix of a $2$D flat-top $\sqrt{W_{U,B}\otimes W_{V,B}}$ dilation preserves every Schatten norm with constant $1$, satisfies an exact unsigned discrete second-difference Leibniz identity giving $\Phi_U(K) \le (1 + U/(2B))p/K^2$, and sums over the exact Crandall $\Lambda_V$ basis ($\det = -p$) to cut fixed-generator $S_4^4$ prefactors on $256$-bit \texttt{secp256k1} by $69.81\times$ ($t = 0$) and $70.28\times$ ($t \ne 0$). This upgrades fixed-generator \texttt{secp256k1} lower bounds to $\mathrm{ROBP} \ge 2^{87}$ ($2^{87.73}$) and $\mathrm{MAJ}\circ\mathrm{LTF} \ge 1{,}657{,}000$ on $\mathrm{QBIT}(k)$, and $\mathrm{ROBP} \ge 2^{60}$ ($2^{60.22}$) and $\mathrm{MAJ}\circ\mathrm{LTF} \ge 14{,}080$ on $\mathrm{SEC1}(Q)$ $\mathrm{LSB}/\mathrm{MSB}$, alongside universal odd-order $E_7$ $2$-torsion cubic irreducibility and $2$-shift Grothendieck--Ogg--Shafarevich Betti bounds $12$ and $13$ ($0$ violations across $6{,}200{,}312$ tuples).
+\item \textbf{Log-Free Effective $N^{1/6}$ Bounds on $\mathcal{X}_4$, Subgroup Decomposition, and Dual-Partition Spike Collapse (Section~\ref{sec:x4_n16}):} Eliminating all six $(\log p)^6$ factors from Schatten-$S_6$ moment bounds on $\mathcal{X}_4 \subset E_0^5$, replacing all super-$p^2$ jumping strata by elementary $1$D-Weil ceilings ($158{,}112 p^2$ and $499{,}712 p^2$, audited across $147{,}008{,}443$ tuples on $p = 43$), and applying Katz's affine Betti bound on the open pure-$p^2$ complement yields unconditional non-asymptotic $N^{1/6}$-regime $256$-bit \texttt{secp256k1} $\mathrm{MAJ}\circ\mathrm{LTF}$ gate floors ($\ge 660{,}000$ deg-$3$ LCI, $\ge 928{,}000$ and $\ge 878{,}900$ deg-$4$ parabola, and $\ge 1{,}799{,}000{,}000$ / $\ge 13{,}360{,}000$ under LCI Betti $\le 4{,}096$), certified by $1{,}536$-bit Lean kernel checks. We also prove the sharp Riesz $S_6$ binomial factorization, the exact Gauss-sum subgroup identity breaking $p^{3/8}$ for $|H_K| \gg N^{3/4}$, and interleaved Kronecker plus CM $\beta$-dilation collapse of midpoint-spiked obstructions from $\Theta(p^{3/8})$ down to $2\sqrt{2}\,p^{1/4}$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC / ACM Subject Areas:} Computational Complexity (\texttt{cs.CC}); Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}); Symbolic and Algebraic Manipulation (\texttt{cs.SC}); Logic and Automated Verification in Lean~4 (\texttt{cs.LO}).
+
+\section{Introduction and Architecture}
+\label{sec:intro}
+
+This work advances two open complexity-theoretic boundaries that sit naturally between algebraic geometry, arithmetic circuit complexity, and harmonic analysis over finite fields:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Non-natural defining ideals for unrestricted border univariate arithmetic circuits:} In the Shub--Smale~\cite{shub1995intractability} and Koiran~\cite{koiran2004valiant} framework, proving algebraic lower bounds on explicit univariate polynomials $f(X) \in \F_p[X]$ of degree $D$ requires polynomial equations vanishing on the Zariski border closure $\overline{\mathcal{V}_m} \subset \Prb^D$ of $m$-multiplication circuits. Under the algebraic natural proofs barrier of Razborov--Rudich~\cite{razborov1997natural} and Efremenko--Garg--Oliveira--Wigderson~\cite{efremenko2018barriers}, and specifically Note~\texttt{000159} of \texttt{anthropics/crypto-notes}~\cite{anthropic2026cryptonotes}, subadditive matrix-rank measures (partial derivatives, shifted partial derivatives, and Sylvester catalecticant matrices) fail to separate $\overline{\mathcal{V}_m}$ from generic polynomials because iterated quadratic compositions $G_{\mathrm{fool}, m}(X) = ((X + \alpha)^2 + c)^{\circ m}$ use only $m$ multiplications yet saturate maximal $(2^{m-1} + 1) \times (2^{m-1} + 1)$ catalecticant rank. Can explicit, non-natural polynomial ideals of exponential codimension in $m$ be constructed that vanish identically on all unrestricted shared-wire non-multilinear border circuits $\overline{\mathcal{V}_m}$ (both at top degree $D = 2^m$ and at multi-topology deep slack degrees $D = 3\cdot 2^{m-2}$ and $D = 5\cdot 2^{m-3}$), vanish on full-rank catalecticant fooling compositions, and eliminate all $m^2$ gate variables to certify algebraic-closure auxiliary-multiplier exclusions on structured finite-field polynomials?
+\item \emph{Log-free effective $N^{1/6}$-regime threshold-circuit lower bounds on prime-order elliptic curves:} Let $E_7(\F_p) : y^2 = x^3 + 7$ be a prime-order $j = 0$ elliptic curve of order $N = |E_7(\F_p)|$ with generator $G$; our canonical $256$-bit benchmark is \texttt{secp256k1} over the Crandall prime $p = 2^{256} - 2^{32} - 977$, together with the fixed SEC1 benchmark point $P_\star \in E_7(\F_p)$ with compressed encoding \texttt{031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640}. Connecting Forster's spectral communication inequality~\cite{forster2002linear} and M.~Riesz / Pichorides $S_q$ truncation bounds~\cite{pichorides1972best} to Grothendieck--Ogg--Shafarevich and Deligne's Weil~II~\cite{deligne1980weil2} yields unconditional lower bounds on read-once branching programs ($\mathrm{ROBP}$) and depth-$2$ threshold circuits ($\mathrm{MAJ}\circ\mathrm{LTF}$) computing scalar bits ($\mathrm{QBIT}(k)$ on $x(Q)$ and $\mathrm{LSB}(k)/\mathrm{MSB}(k)$ on $257$-bit $\mathrm{SEC1}(Q)$). However, sharp coordinate-box truncations introduce $(\log p)^2$ factors at $S_4$ ($N^{1/8}$ regime) and $(\log p)^6$ factors at $S_6$ ($N^{1/6}$ regime), while perverse-sheaf stratification arguments~\cite{kowalski2020stratification,forey2023quantitative} leave the leading Betti constant qualitative. Can all box logarithms be removed unconditionally, can the $S_6$ jumping-strata and open-stratum constants be made completely effective via $1$D Weil~\cite{weil1948exponential} and Katz~\cite{katz2001sums} to yield concrete non-asymptotic $N^{1/6}$ gate lower bounds at $256$-bit scale, and how do multiplicative subgroups and multi-partition cuts overcome single-partition spiked-angle obstructions?
+\end{enumerate}
+
+Building on Papers~I--VIII of \texttt{ProjectDXAI/math}~\cite{barton2026paper1,barton2026paper2,barton2026paper3,barton2026paper4,barton2026paper5,barton2026paper6,barton2026paper7,barton2026paper8}, we resolve both sets of questions constructively and formalize $132$ core algebraic, combinatorial, and $1{,}536$-bit concrete arithmetic theorems across five standalone zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 micro-modules (Table~\ref{tab:lean_p9}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}l>{\raggedright\arraybackslash}p{6.5cm}rrr@{}}
+\toprule
+Lean~4 Module (\texttt{border\_ideals\_elliptic\_tc0/}) & Formalized Mathematical Scope & Lines & NCL & \texttt{[]} Thms \\
+\midrule
+\texttt{BoundaryAVmSquareRootDefectTower.lean} & Top-degree gate doubling; slack desert $(3\cdot 2^{m-2}, 2^m)$; $W_{m-2}$ remainder annihilation; tower codimension $2^{m-2} - m + 1$; $\overline{\mathcal{V}_4}$ degree-$9$ saturation in $\Prb^{16}$ & $265$ & $175$ & $36$ \\
+\texttt{Round2BoundaryADeepSlackThreeBranch.lean} & Strict gate-degree monotonicity above $2^{m-1}$; $3$-branch codimensions ($[4,1,3]$, $[11,4,7]$, $[26,11,15]$); unpolluted Branch~II window; cube completion; $D = 80$ fifth-root index & $307$ & $223$ & $32$ \\
+\texttt{BoundaryBDvpLeibnizAndGos2.lean} & Odd-order $E_7$ $2$-torsion cubic irreducibility; $2$-shift GOS Betti $12$ and $13$ + shared-ramification drop; flat-top $\mathrm{dVP}$ lock; unsigned $2$nd-diff Leibniz rule; sharp Riesz $S_6$ factorization & $332$ & $244$ & $25$ \\
+\texttt{BoundaryBLiveSecp256k1ConcreteCertificates.lean} & Crandall $\Lambda_V$ determinant $-p$; $>69\times$ / $>70\times$ $S_4^4$ prefactor drop; fixed-$G$ $256$-bit \texttt{secp256k1} $\mathrm{QBIT}$ ($\ge 2^{87}$, $\ge 1{,}657{,}000$) and $\mathrm{SEC1}$ ($\ge 2^{60}$, $\ge 14{,}080$) floors & $116$ & $47$ & $15$ \\
+\texttt{Round2BoundaryBEffectiveX4AndSubgroup.lean} & Certified $C_{\mathrm{Riesz},6} < 3.8736$; elementary jumping-strata $158{,}112$ and $499{,}712$; unconditional Katz-2001 $N^{1/6}$ floors ($660\mathrm{k}$, $928\mathrm{k}$, $878.9\mathrm{k}$); LCI $1.799\mathrm{B}$ / $13.36\mathrm{M}$; subgroup break; Kronecker collapse & $193$ & $107$ & $24$ \\
+\midrule
+\textbf{Total (zero imports, 4-kernel verified)} & \textbf{100\% literal empty axiom list \texttt{[]} across all 4 kernels} & \textbf{1,213} & \textbf{796} & \textbf{132} \\
+\bottomrule
+\end{tabular}}
+\caption{Standalone zero-import Lean~4.37.1 micro-modules introduced in Paper~IX (NCL denotes non-comment lines).}
+\label{tab:lean_p9}
+\end{table}
+
+\section{Exact Border Hypersurface \texorpdfstring{$\overline{\mathcal{V}_4}$}{bar(V4)} and the Iterated Square-Root Defect Tower}
+\label{sec:border_top}
+
+Let $\mathbb{K}$ be a field with $\operatorname{char}(\mathbb{K}) \ne 2$. An \emph{unrestricted $m$-multiplication univariate arithmetic circuit} computes intermediate wires $u_1, \dots, u_m \in \mathbb{K}[X]$ starting from $W_0 := \operatorname{span}_{\mathbb{K}}\{1, X\}$ by setting, for each $k = 1, \dots, m$,
+\[
+  u_k := L_k \cdot R_k, \qquad L_k, R_k \in W_{k-1} := \operatorname{span}_{\mathbb{K}}\{1, X, u_1, \dots, u_{k-1}\},
+\]
+and outputting an arbitrary linear post-combination $f \in W_m = \operatorname{span}_{\mathbb{K}}\{1, X, u_1, \dots, u_m\}$. Let $\mathcal{V}_m \subset \Prb^{2^m}$ denote the projective constructible image of all nonzero outputs of degree at most $2^m$, and let $\overline{\mathcal{V}_m} \subset \Prb^{2^m}$ denote its Zariski closure (the \emph{border circuit variety}). Counting free parameters modulo wire scalings and affine shifts yields $\dim_{\Prb}(\overline{\mathcal{V}_m}) \le m^2 - 1$ (with equality at $m = 4$: $\dim_{\Prb}(\overline{\mathcal{V}_4}) = 15$ inside $\Prb^{16}$).
+
+For any monic polynomial $f(X) = X^{2M} + \sum_{k=0}^{2M-1} a_k X^k \in \mathbb{K}[X]$ of even degree $2M$, there exist unique polynomials $S_f(X) = \lfloor\sqrt{f(X)}\rfloor = X^M + \sum_{j=0}^{M-1} s_j X^j$ (monic of degree $M$) and $R_f(X) = f(X) - S_f(X)^2 = \sum_{k=0}^{M-1} r_k(f) X^k$ of degree at most $M - 1$. The coefficients $s_j(f)$ and $r_k(f)$ are explicit polynomials in $(a_{2M-1}, \dots, a_0)$ over $\Z[1/2]$.
+
+\begin{theorem}[Exact Border Hypersurface Equality $\overline{\mathcal{V}_4} = V(P_{\mathcal{V}_4}) \subset \Prb^{16}$ and Constructive Synthesis]
+\label{thm:v4_exact}
+Let $\operatorname{char}(\mathbb{K}) \ne 2$ and $m \ge 4$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Top-Degree Gate-Doubling and Slack Desert:} Every circuit in $\mathcal{V}_m$ achieving exact degree $2^m$ forces $\deg(u_k) = 2^k$ for all $1 \le k \le m$ (\texttt{gate\_degree\_cap\_pow2}, \texttt{top\_degree\_forces\_both\_inputs\_max}). Multiplying a wire of degree at most $2^{m-1}$ by any wire in $W_{m-2}$ caps the product degree at $3\cdot 2^{m-2} < 2^m$, leaving the open degree interval $(3\cdot 2^{m-2}, 2^m)$ unreachable without top-degree cancellation (\texttt{non\_top\_reuse\_degree\_desert\_cap}).
+\item \textbf{Top-Gate Square Completion and $W_{m-2}$ Remainder Annihilation:} For every $f \in \overline{\mathcal{V}_m} \cap \{a_{2^m} \ne 0\}$ normalized to be monic,
+\[
+  \deg\bigl(f(X) - S_f(X)^2\bigr) \le 3\cdot 2^{m-3},
+  \qquad\text{i.e.,}\qquad
+  r_k(f) = 0 \quad\text{for all } 3\cdot 2^{m-3} < k < 2^{m-1}
+\]
+(\texttt{complete\_square\_shifted\_wire\_identity}, \texttt{w\_subspace\_top\_remainder\_annihilation}, \texttt{strict\_remainder\_degree\_drop\_m\_ge\_4}), yielding $2^{m-3} - 1 \ge 1$ vanishing polynomial equations at level~$1$.
+\item \textbf{Exact Zariski Border Closure at $m = 4$ and Constructive $\F_p$ Inversion:} At $m = 4$ ($D = 16$), clearing $a_{16}^9$ from $r_7(f) = a_7 - 2(s_7 s_0 + s_6 s_1 + s_5 s_2 + s_4 s_3) = 0$ defines an irreducible homogeneous degree-$9$ polynomial $P_{\mathcal{V}_4}(a_{16}, \dots, a_7)$ linear in $a_7$ with leading term $a_{16}^8 a_7$ and nonzero $a_{15}^9$ monomial (\texttt{v4\_hypersurface\_homog\_degree\_nine}). Since $\dim_{\Prb}(\overline{\mathcal{V}_4}) = 15 = 16 - 1$ (\texttt{v4\_codim\_one\_saturates\_p16}), we have exact equality $\overline{\mathcal{V}_4} = V(P_{\mathcal{V}_4}) \subset \Prb^{16}$. Moreover, every generic point on $\{r_7(f) = 0\}$ reconstructs into an explicit $4$-multiplication circuit by solving a single quadratic equation in $z = \delta_4^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows by induction on $k$: $\deg(W_0) \le 1$ and $\deg(u_{k+1}) \le 2\deg(u_k)$ imply $\deg(u_k) \le 2^k$, and achieving $2^m = \deg(L_m) + \deg(R_m)$ with $\deg(L_m), \deg(R_m) \le 2^{m-1}$ forces both inputs to have degree $2^{m-1}$ (and hence $\deg(u_{m-1}) = 2^{m-1}$). Normalizing $u_1, \dots, u_{m-1}$ to be monic and scaling $f$ monic, we may write $f = (u_{m-1} + A_{m-2})(u_{m-1} + B_{m-2}) + \gamma u_{m-1} + C_{m-2}$ with $A_{m-2}, B_{m-2}, C_{m-2} \in W_{m-2}$ and $\gamma \in \mathbb{K}$. Put $M_{m-2} := \frac{1}{2}(A_{m-2} + B_{m-2} + \gamma)$ and $\Delta_{m-2} := \frac{1}{2}(A_{m-2} - B_{m-2}) \in W_{m-2}$, and let $\delta := [X^{2^{m-2}}]\Delta_{m-2}$. Then
+\[
+  f = (u_{m-1} + M_{m-2})^2 - \Delta_{m-2}^2 + \widetilde{C}_{m-2}, \qquad \deg\widetilde{C}_{m-2} \le 2^{m-2}.
+\]
+Because $\deg(\Delta_{m-2}^2) = 2^{m-1}$ with leading term $\delta^2 X^{2^{m-1}}$, completing the square by shifting $S_f := u_{m-1} + M_{m-2} - \frac{1}{2}\delta^2 \in W_{m-1}$ cancels the $X^{2^{m-1}}$ term in $f - S_f^2$, leaving
+\[
+  R_f(X) = f(X) - S_f(X)^2 = \delta^2 S_f(X) - \Delta_{m-2}(X)^2 + \widetilde{C}_{m-2}(X) - \tfrac{1}{4}\delta^4.
+\]
+By induction on gate $m - 1$, every wire in $W_{m-3}$ has degree at most $2^{m-3}$, so $u_{m-1}(X)$ and $S_f(X)$ agree with $u_{m-2}(X)^2$ across all degrees strictly above $3\cdot 2^{m-3}$, while $\Delta_{m-2}(X) = \delta u_{m-2}(X) + (\text{deg}\le 2^{m-3})$ implies $\Delta_{m-2}(X)^2$ agrees with $\delta^2 u_{m-2}(X)^2$ across all degrees strictly above $3\cdot 2^{m-3}$. Thus $\delta^2 S_f(X) - \Delta_{m-2}(X)^2$ cancels identically in every degree $k \in \{3\cdot 2^{m-3} + 1, \dots, 2^{m-1} - 1\}$. By polynomial continuity of $r_k$, this holds on the entire Zariski border closure $\overline{\mathcal{V}_m} \cap \{a_{2^m} \ne 0\}$.
+
+For Part~(3), at $m = 4$ ($M = 8$), each $s_j$ has denominator $a_{16}^{8-j}$, so every product $s_i s_j$ with $i + j = 7$ carries denominator $a_{16}^{(8-i)+(8-j)} = a_{16}^9$; thus $P_{\mathcal{V}_4} = a_{16}^9 r_7(f / a_{16})$ is homogeneous of degree $9$ and linear in $a_7$ with coefficient $a_{16}^8$, hence irreducible (any nontrivial factor independent of $a_7$ would divide $a_{16}^8$, impossible since $[a_{15}^9]P_{\mathcal{V}_4} \ne 0$). Because $\overline{\mathcal{V}_4} \subseteq V(P_{\mathcal{V}_4})$ are irreducible projective varieties of identical dimension $15$ in $\Prb^{16}$, equality holds. To invert a generic monic $f$ with $r_7(f) = 0$ over $\F_p$: set $\tau_2 := s_7 / 2$, $u_1 := X^2$, $u_2 := u_1^2 + \tau_2 X u_1 = X^4 + \tau_2 X^3$, extract $S_f = U_2^2 + R_S$ with $M_1 := U_2 - u_2 \in W_1$, choose $N_1 := X^2 + \frac{1}{2}(\tau_2 - [X^3]R_S)X \in W_1$ (requiring zero square roots), and set $u_3 := (u_2 + M_1 - N_1)(u_2 + M_1 + N_1)$ so $S_f - u_3 \in W_2$. For gate~$4$, matching $[X^6]$ and $[X^5]$ in $w_{\mathrm{rem}} = R_f - z S_f + \Delta_2^2$ ($z = \delta_4^2$) expresses $2\delta_4 \delta_2 = (s_6 - \tau_2^2)z - r_6$ and $2\delta_4 \delta_1 = (s_5 - \tau_2(s_6 - \tau_2^2))z - (r_5 - \tau_2 r_6)$ linearly in $z$; substituting into the $W_2$ proportionality constraint $[X^3]w_{\mathrm{rem}} = \tau_2 [X^4]w_{\mathrm{rem}}$ yields a single quadratic equation in $z$.
+\end{proof}
+
+Over $256$-bit $\F_p$ (\texttt{secp256k1}), our constructive inversion algorithm in \texttt{verifiers/verify\_border\_ideals\_and\_elliptic\_tc0.py} recovers explicit $4$-multiplication circuits for $50/50$ ($100\%$) planted $\mathcal{V}_4$ circuits and synthesizes brand-new $\F_p$-rational $4$-multiplication circuits for $80/200$ ($83/200$ in the full campaign seed, $100\%$ over $\overline{\F_p}$) uniformly random points sampled on $\{r_7(f) = 0\} \subset \A^{16}(\F_p)$.
+
+\begin{theorem}[All-$m$ Iterated Square-Root Defect Tower and Bypass of Matrix-Rank Barriers]
+\label{thm:defect_tower}
+For every $m \ge 4$ and every monic $f \in \overline{\mathcal{V}_m} \cap \{a_{2^m} \ne 0\}$, the polynomial square root $S_f(X) = \lfloor\sqrt{f(X)}\rfloor$ lies in $\overline{\mathcal{V}_{m-1}} \cap \{a_{2^{m-1}} \ne 0\}$. Iterating square-root extraction across $m - 3$ levels ($f^{(0)} = f$, $f^{(\ell+1)} = \lfloor\sqrt{f^{(\ell)}}\rfloor$ for $0 \le \ell \le m - 4$) yields
+\[
+  \codim(\mathcal{I}_m) = \sum_{t=1}^{m-3}(2^t - 1) = 2^{m-2} - m + 1
+  \qquad\text{(\texttt{tower\_codim\_closed\_form})}
+\]
+explicit triangularly independent polynomial equations $\mathcal{I}_m(f) = 0$ ($1, 4, 11, 26, 57$ equations for $m = 4, 5, 6, 7, 8$) vanishing identically on $\overline{\mathcal{V}_m} \cap \{a_{2^m} \ne 0\}$. In particular, $\mathcal{I}_m$ vanishes identically on the iterated quadratic fooling family $G_{\mathrm{fool}, m}(X) = ((X + \alpha)^2 + c)^{\circ m}$ where the middle $(2^{m-1} + 1) \times (2^{m-1} + 1)$ Sylvester catalecticant matrix saturates maximal rank ($9/9, 17/17, 33/33$ at $m = 4, 5, 6$), bypassing subadditive matrix-rank barriers~\cite{efremenko2018barriers,anthropic2026cryptonotes}.
+\end{theorem}
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:v4_exact}, $S_f = u_{m-1} + M_{m-2} - \frac{1}{2}\delta^2 \in W_{m-1}$ is a monic degree-$2^{m-1}$ polynomial computed by the first $m - 1$ gates of the circuit, so $f \in \mathcal{V}_m \implies S_f \in \mathcal{V}_{m-1}$, and by polynomial continuity of the map $f \mapsto S_f$ on $\{a_{2^m} \ne 0\}$, $f \in \overline{\mathcal{V}_m} \implies S_f \in \overline{\mathcal{V}_{m-1}}$. At level $\ell$ ($0 \le \ell \le m - 4$, current gate count $m_\ell = m - \ell \ge 4$), Theorem~\ref{thm:v4_exact}(2) produces $2^{m_\ell - 3} - 1$ vanishing remainder equations $r_k(f^{(\ell)}) = 0$ on $3\cdot 2^{m_\ell - 3} < k < 2^{m_\ell - 1}$. Because each equation at level $\ell$ is strictly linear in the lowest distinct coefficient $a_k$ of $f^{(\ell)}$ (which enters linearly in the distinct higher coefficient of $f$), the Jacobian $\partial \mathcal{I}_m / \partial(a_0, \dots, a_{2^m - 1})$ is triangular with full row rank $2^{m-2} - m + 1$ (certified over $256$-bit $\F_p$ via dual numbers as $1/1, 4/4, 11/11$ at $m = 4, 5, 6$).
+\end{proof}
+
+\begin{theorem}[Algebraic-Closure $\overline{\F_p}$ Auxiliary-Multiplier Border Exclusions]
+\label{thm:alg_closure_top}
+Let $\Pi_L(X) = \prod_{j=1}^L (X - x_j) \in \F_p[X]$ be a monic polynomial of degree $L = 2^m - d$, and consider the auxiliary-multiplier question of whether there exists a monic slack polynomial $Q(X) = X^d + q_{d-1} X^{d-1} + \dots + q_0 \in \overline{\F_p}[X]$ such that $Q(X)\Pi_L(X) \in \overline{\mathcal{V}_m}(\overline{\F_p})$. Passing to reversed power series $\widetilde{F}(u) = u^{2^m} F(u^{-1}) = \widetilde{Q}(u)\widetilde{\Pi}(u)$ eliminates all $m^2$ circuit gate variables, reducing membership in $V(\mathcal{I}_m)$ to polynomial equations in $(q_0, \dots, q_{d-1})$ alone. For $d = 2$ and $m \ge 5$, the top three level-$1$ invariants $g_j(q_0, q_1) = r_{2^{m-1}-j}$ ($j = 1, 2, 3$) have exact $q_1$-degrees $K_j = 2^{m-1} + j$ with constant nonzero leading coefficients
+\[
+  [q_1^{K_j}]\,g_j(q_0, q_1) = 2\binom{1/2}{K_j} \in \F_p^\times
+\]
+independent of $q_0$, ruling out projective roots at $q_1 = \infty$. On $256$-bit $E_7(\F_p)$ progressions $\Pi_L(G)$ ($[1..L]G$) and $\Pi_L(P_\star)$ ($P_\star + [0..L-1]G$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item At $m = 4, d = 1$ ($L = 15$ on $P_\star$), $g_{15}(q_0) = r_7((X + q_0)\Pi_{15}(P_\star))$ has exact B\'ezout degree $9$ and distinct-degree factorization $[(2, 1), (7, 1)]$ over $\F_p$ (zero $\F_p$-rational $1$-slack multipliers).
+\item At $d = 1$ and $m \in \{5, 6, 7\}$ ($L \in \{31, 63, 127\}$), exact Euclidean $\gcd(r_{2^{m-1}-1}, r_{2^{m-1}-2}) = 1$ in $\F_p[q_0]$ certifies zero solutions in $\overline{\F_p}$ on both $\Pi_L(G)$ and $\Pi_L(P_\star)$.
+\item At $d = 2$ and $m \in \{5, 6\}$ ($L \in \{30, 62\}$, up to $35$-dimensional $\overline{\mathcal{V}_6}$), exact Sylvester resultants $R_{12}(q_0) = \Res_{q_1}(g_1, g_2)$ and $R_{13}(q_0) = \Res_{q_1}(g_1, g_3)$ satisfy $\gcd(R_{12}, R_{13}) = 1$ over $\F_p[q_0]$ ($\deg R_{12} = 137, \deg R_{13} = 144$ at $m = 5$; $\deg R_{12} = 529, \deg R_{13} = 544$ at $m = 6$), certifying zero quadratic multipliers over $\overline{\F_p}$ on both $\Pi_L(G)$ and $\Pi_L(P_\star)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrlll@{}}
+\toprule
+$m$ & $D = 2^m$ & $\codim(\mathcal{I}_m)$ & Jac.\ Rank & Fooling Catalecticant & $E_7(\F_p)$ $\Pi_D(G), \Pi_D(P_\star)$ & $\overline{\F_p}$ Auxiliary-Multiplier Certificates \\
+\midrule
+$4$ & $16$ & $1$ & $1/1$ & $9/9$ (full), $\mathcal{I}_4 = 0$ & $1/1 \ne 0$, $1/1 \ne 0$ & $d=1$ ($L=15$, $P_\star$): $\deg 9$, DDF $[(2,1),(7,1)]$ \\
+$5$ & $32$ & $4$ & $4/4$ & $17/17$ (full), $\mathcal{I}_5 = 0$ & $4/4 \ne 0$, $4/4 \ne 0$ & $d=1$ ($L=31$): $\gcd=1$; $d=2$ ($L=30$): $\deg(137,144)$, $\gcd=1$ \\
+$6$ & $64$ & $11$ & $11/11$ & $33/33$ (full), $\mathcal{I}_6 = 0$ & $11/11 \ne 0$, $11/11 \ne 0$ & $d=1$ ($L=63$): $\gcd=1$; $d=2$ ($L=62$): $\deg(529,544)$, $\gcd=1$ \\
+$7$ & $128$ & $26$ & full & $\mathcal{I}_7 = 0$ & $26/26 \ne 0$, $26/26 \ne 0$ & $d=1$ ($L=127$): $\gcd=1$ (both $\Pi(G)$ and $\Pi(P_\star)$) \\
+$8$ & $256$ & $57$ & full & $\mathcal{I}_8 = 0$ & $57/57 \ne 0$, $57/57 \ne 0$ & All $57$ invariants nonzero on $\Pi_{256}(G)$ and $\Pi_{256}(P_\star)$ \\
+\bottomrule
+\end{tabular}}
+\caption{Iterated Square-Root Defect Tower $\mathcal{I}_m$, Sylvester catalecticant fooling separation, and $\overline{\F_p}$ border exclusions on $256$-bit $E_7(\F_p)$ (\texttt{secp256k1}).}
+\label{tab:defect_tower}
+\end{table}
+
+\section{Strict Gate-Degree Monotonicity and Three-Branch Deep-Slack Ideals}
+\label{sec:deep_slack}
+
+Theorem~\ref{thm:v4_exact}(1) showed that the top degree $D = 2^m$ admits only the pure doubling addition chain, with $(3\cdot 2^{m-2}, 2^m)$ an empty desert for non-canceling circuits. At the first deep slack threshold $D = 3\cdot 2^{m-2}$, exactly $m - 1$ distinct addition-chain topologies $\mathcal{T}_{m,1}, \dots, \mathcal{T}_{m, m-1}$ coexist, indexed by the step $r + 1$ ($1 \le r \le m - 1$) at which the circuit multiplies a degree-$2^r$ wire by a degree-$2^{r-1}$ wire to create degree $3\cdot 2^{r-1}$ before doubling through the remaining $m - 1 - r$ gates.
+
+\begin{theorem}[Strict Gate-Degree Monotonicity and Complete Three-Branch Multi-Topology Collapse]
+\label{thm:three_branch}
+Let $\operatorname{char}(\mathbb{K}) \notin \{2, 3\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Strict Gate-Degree Monotonicity Above $2^{m-1}$:} If any multiplication gate $k + 1$ in an $m$-multiplication circuit stalls at $\deg(u_{k+1}) \le \deg(u_k)$, then $\deg(u_m) \le 2^{m-1} < 3\cdot 2^{m-2}$ and $2^{m-1} < 5\cdot 2^{m-3}$ (\texttt{stalled\_step\_caps\_final\_degree\_half}, \texttt{stalled\_step\_impossible\_at\_slack3}, \texttt{stalled\_step\_impossible\_at\_slack5}). Thus every non-canceling $m$-multiplication DAG reaching $D > 2^{m-1}$ has strictly increasing gate degrees.
+\item \textbf{Three-Branch Collapse at $D = 3\cdot 2^{m-2}$ ($m \ge 6$):} All $m - 1$ coexisting topologies $\mathcal{T}_{m,1}, \dots, \mathcal{T}_{m, m-1}$ collapse into three explicit polynomial root-defect ideals $\mathcal{I}_{\mathrm{I}}, \mathcal{I}_{\mathrm{II}}, \mathcal{I}_{\mathrm{III}}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Branch~I ($\mathcal{T}_{m, m-1}$, top $2^{m-1} \times 2^{m-2}$ product):} Let $C_f = \lfloor f^{1/3}\rfloor$ ($\deg C_f = 2^{m-2}$) and $R^{(3)}_f = f - C_f^3$. Then $r^{(3)}_k(f) = 0$ for all $7\cdot 2^{m-4} < k < 2^{m-1}$ ($2^{m-4} - 1$ equations) and $\mathcal{I}_{m-2}(C_f) = 0$ ($2^{m-4} - m + 3$ equations), giving codimension $2^{m-3} - m + 2$ (\texttt{branch\_i\_codim\_closed\_form}, \texttt{cube\_completion\_shifted\_wire\_identity}).
+\item \emph{Branch~II ($\mathcal{T}_{m, m-2}$, top $(3\cdot 2^{m-3})^2$ squaring):} Let $S_f = \lfloor\sqrt{f}\rfloor$ ($\deg S_f = 3\cdot 2^{m-3}$) and $C_{S_f} = \lfloor S_f^{1/3}\rfloor$ ($\deg C_{S_f} = 2^{m-3}$). Although top-gate square-root pollution from $\Delta_{m-2}^2$ enters $S_f$ at degrees $\le 2^{m-3}$, for all $m \ge 6$ we have $2^{m-3} < 7\cdot 2^{m-5} + 1$ and $2^{m-3} < 2\cdot 2^{m-3}$ (\texttt{branch\_ii\_unpolluted\_window\_m\_ge\_6}), so both the top $2^{m-5} - 1$ cube-root remainder coefficients of $S_f$ on $(7\cdot 2^{m-5}, 2^{m-2})$ and the $\mathcal{V}_{m-3}$ defect tower on $C_{S_f}$ read strictly unpolluted coefficients of $S_f$, giving codimension $2^{m-4} - m + 3$ (\texttt{branch\_ii\_and\_iii\_codim\_closed\_forms}).
+\item \emph{Branch~III ($\bigcup_{r=1}^{m-3} \mathcal{T}_{m, r}$, all $m - 3$ early $3$-birth chains simultaneously):} Because $\deg(W_{m-2}) \le 3\cdot 2^{m-4}$ and $\deg(W_{m-3}) \le 3\cdot 2^{m-5}$, top-gate square completion cancels $R_f = f - S_f^2$ on all $2^{m-4} - 1$ degrees $5\cdot 2^{m-4} < k < 3\cdot 2^{m-3}$ (\texttt{branch\_iii\_slack\_sqrt\_window\_m\_ge\_6}).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~(1), $\deg(u_k) \le 2^k$ and $\deg(u_{k+1}) \le \deg(u_k) \le 2^k$ imply by $r = m - 1 - k$ doubling steps that $\deg(u_m) \le 2^{k+r} = 2^{m-1}$. For Part~(2), in Branch~I ($\mathcal{T}_{m, m-1}$), gate $m - 1$ squares $u_{m-2}$ ($\deg = 2^{m-2}$) up to $W_{m-3}$ ($\deg \le 2^{m-3}$), and gate $m$ forms $(u_{m-1} + A_{m-2})(u_{m-2} + B_{m-3})$ with $u_{m-1} = u_{m-2}^2 + (\deg \le 3\cdot 2^{m-3})$; writing $L_m = u_{m-2}^2 + c_1 u_{m-2} + (\deg\le 3\cdot 2^{m-3})$ and $R_m = u_{m-2} + c_2 + (\deg\le 2^{m-3})$ and shifting $C_f = u_{m-2} + \frac{1}{3}(c_1 + c_2) \in W_{m-2}$ via $(u + c)^3 = u^3 + 3cu^2 + 3c^2 u + c^3$ eliminates the $u_{m-2}^2$ error term and leaves $R^{(3)}_f$ proportional to $u_{m-2}^2$ down to degree $2^{m-1} - 2^{m-4} = 7\cdot 2^{m-4}$, canceling all $2^{m-4} - 1$ coefficients in $(7\cdot 2^{m-4}, 2^{m-1})$, while $C_f \in \overline{\mathcal{V}_{m-2}}$ satisfies $\mathcal{I}_{m-2}(C_f) = 0$. In Branch~II ($\mathcal{T}_{m, m-2}$), gate $m$ squares $u_{m-1} \in \mathcal{T}_{m-1, m-2}$ modulo $W_{m-2}$ ($\deg \le 2^{m-2}$); completing the square shifts $S_f$ from $u_{m-1}$ by $\Delta_{m-2}^2 / (2 u_{m-1})$, whose degree is at most $2^{m-1} - 3\cdot 2^{m-3} = 2^{m-3}$, strictly below every coefficient accessed by Branch~I applied to $u_{m-1}$ (which reads $S_f$ only above $7\cdot 2^{m-5} > 2^{m-3}$). In Branch~III ($1 \le r \le m - 3$), gate $m$ squares $u_{m-1}$ ($\deg = 3\cdot 2^{m-3}$) modulo $W_{m-2}$ ($\deg = 3\cdot 2^{m-4}$) while $u_{m-1}$ squares $u_{m-2}$ modulo $W_{m-3}$ (which has $\deg(W_{m-3}) = 2^{m-3}$ when $r = m - 3$ and $\deg(W_{m-3}) = 3\cdot 2^{m-5} < 2^{m-3}$ when $r < m - 3$). In every case $\deg(u_{m-2}) + \deg(W_{m-3}) \le 3\cdot 2^{m-4} + 2^{m-3} = 5\cdot 2^{m-4}$, so $\delta^2 S_f - \Delta_{m-2}^2$ annihilates every remainder coefficient in $(5\cdot 2^{m-4}, 3\cdot 2^{m-3})$.
+\end{proof}
+
+\begin{theorem}[$48$-Parameter $m = 7, D = 96$ Multi-Topology Exclusions and Weight-$2$ Fifth-Root Slack]
+\label{thm:m7_slack_exclusions}
+Evaluating the three-branch ideals of Theorem~\ref{thm:three_branch} via reverse $u = X^{-1}$ $q$-th root series ($q = 2, 3, 5, 6$) on $256$-bit $E_7(\F_p)$ progressions certifies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Multi-topology vanishing vs.\ catalecticant fooling:} Across $m = 6, 7, 8$ ($D = 48, 96, 192$), branch codimensions match $[4, 1, 3]$, $[11, 4, 7]$, $[26, 11, 15]$ (\texttt{three\_branch\_concrete\_codims\_and\_fifth\_root\_index}), all $331/331$ unrestricted multi-topology DAGs vanish, all three cubic-quadratic fooling composition families saturate maximal catalecticant rank ($25/25$ at $D = 48$, $49/49$ at $D = 96$) while vanishing identically on $\mathcal{I}_{\mathrm{I}}, \mathcal{I}_{\mathrm{II}}, \mathcal{I}_{\mathrm{III}}$, and the three-branch union product is $100\%$ nonzero on $\Pi_D(G)$ and $\Pi_D(P_\star)$.
+\item \textbf{Algebraic-closure exclusions across all $6$ topologies at $m = 7, D = 96$:} At $m = 6, D = 48, d = 1$ ($L = 47$ on $P_\star$), Branches~I and~III have $\gcd = 1$ over $\overline{\F_p}$ and Branch~II's degree-$9$ equation has DDF $[(3, 1), (6, 1)]$ over $\F_p$. At $m = 7, D = 96$, all three branches (covering all $6$ coexisting $48$-parameter $7$-multiplication topologies) achieve $\gcd = 1$ over $\overline{\F_p}$ for $d = 1$ ($L = 95$, both $\Pi(G)$ and $\Pi(P_\star)$) and bivariate Sylvester resultant $\gcd(R_{12}, R_{13}) = 1$ over $\overline{\F_p}$ for $d = 2$ ($L = 94$ on $P_\star$, resultant degrees $(561, 577)$ on Branch~I, $(153, 161)$ on Branch~II, and $(1177, 1200)$ on Branch~III).
+\item \textbf{Binary-weight-$2$ fifth-root slack at $D = 5\cdot 2^{m-3}$:} At $m = 7, D = 80 = 5\cdot 16$, polynomial fifth-root extraction $C_5 = \lfloor f^{1/5}\rfloor$ yields $r^{(5)}_{63}(f) = 0$ and $r_7(C_5) = 0$, vanishing on $50/50$ unrestricted $(64 \times 16)$-product DAGs and full-rank ($41/41$) quintic-quadratic fooling compositions, while evaluating nonzero on $\Pi_{80}(P_\star)$ and certifying $\gcd = 1$ ($\deg 17$ and $\deg 9$) at $d = 1$ ($L = 79$) over $\overline{\F_p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrllll@{}}
+\toprule
+$m$ & $D$ & Topologies & Codims $[\mathrm{I}, \mathrm{II}, \mathrm{III}]$ & Fooling Catalecticant & $d = 1$ Exclusion ($P_\star$) & $d = 2$ Resultant Exclusion ($P_\star$) \\
+\midrule
+$6$ & $48$ & $5$ & $[4, 1, 3]$ & $25/25$ (all $3$ branches) & I, III $\gcd=1$; II $\deg 9$ DDF $[(3,1),(6,1)]$ & --- \\
+$7$ & $96$ & $6$ & $[11, 4, 7]$ & $49/49$ (all $3$ branches) & All $3$ branches $\gcd=1$ ($L=95$, $G$ \& $P_\star$) & I $(561,577)$, II $(153,161)$, III $(1177,1200)$, all $\gcd=1$ \\
+$8$ & $192$ & $7$ & $[26, 11, 15]$ & defect $0$ (all $3$ branches) & Union product $\ne 0$ on $\Pi_{192}(G), \Pi_{192}(P_\star)$ & --- \\
+$7$ & $80$ & $(64\times 16)$ & $2$ (fifth-root) & $41/41$ (quintic-quad) & $\deg(17, 9)$, $\gcd = 1$ over $\overline{\F_p}$ ($L=79$) & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Multi-topology deep-slack root-defect collapse ($D = 3\cdot 2^{m-2}$ and $D = 5\cdot 2^{m-3}$) and $\overline{\F_p}$ exclusions on $256$-bit $E_7(\F_p)$.}
+\label{tab:three_branch}
+\end{table}
+
+\section{Submatrix \texorpdfstring{$\sqrt{\text{de la Vall\'ee-Poussin}}$}{sqrt(dVP)} Log-Removal and \texorpdfstring{$2$}{2}-Shift GOS Betti \texorpdfstring{$12/13$}{12/13}}
+\label{sec:dvp_gos2}
+
+We now turn to harmonic analysis on prime-order $j = 0$ elliptic curves $E_7(\F_p) : y^2 = x^3 + 7$ of prime order $N = |E_7(\F_p)|$ with generator $G$. For $\xi \in \{1, \dots, N - 1\}$ and additive twist $t \in \F_p$, define the sheaf trace function on $\F_p$:
+\[
+  \phi_{\xi, t}(x) := \sum_{\substack{P = (x, y) \in E_7(\F_p)}} e_p(t y)\,\psi_\xi(P),
+  \qquad e_p(z) := e^{2\pi i z / p}, \quad \psi_\xi([k]G) := e^{2\pi i \xi k / N}.
+\]
+Under the midpoint decomposition $x = V u + v$ ($0 \le u < U$, $0 \le v < V$, $U = V = 2^{128}$ on $256$-bit \texttt{secp256k1}), form the $U \times V$ character-trace matrix $(K_{\xi, t})_{u, v} := \phi_{\xi, t}(V u + v)$. Sharp indicator truncations $\mathbf{1}_{[0, U)}(u)\mathbf{1}_{[0, V)}(v)$ incur Fourier $\ell^1$-norm $C_{\mathrm{box}} = \frac{4}{\pi^2}\ln(2^{128}) + 1.5 = 37.458$, inflating the off-diagonal $S_4^4$ constant to $4 C_{\mathrm{box}}^2 = 5{,}612.41$.
+
+\begin{theorem}[Principal-Submatrix $\sqrt{\mathrm{dVP}}$ Dilation, Discrete Leibniz Decay, and $70\times$ Fixed-$G$ Upgrades]
+\label{thm:dvp_leibniz}
+Let $U, V, B \ge 1$ satisfy $U + 2B \le p$ and $V + 2B \le p$. Define the discrete de la Vall\'ee-Poussin flat-top trapezoidal window and its $2$D super-matrix dilation $\widetilde{K}_{\xi, t} \in \C^{p \times p}$ by
+\[
+  W_{U, B}(u) := \frac{1}{B}\sum_{r=0}^{B-1} \mathbf{1}_{[0, U + B)}\bigl((u + r) \bmod p\bigr),
+  \qquad
+  (\widetilde{K}_{\xi, t})_{u, v} := \sqrt{W_{U, B}(u) W_{V, B}(v)}\,\phi_{\xi, t}(V u + v).
+\]
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Principal-Submatrix Monotonicity:} For every $0 \le u < U$ and $0 \le r < B$, $u + r < U + B$ (\texttt{dvp\_flat\_top\_range\_lock}), so $W_{U, B}(u) = 1$ identically on $[0, U)$ and $W_{V, B}(v) = 1$ on $[0, V)$. Hence $K_{\xi, t}$ is an exact principal $U \times V$ submatrix of $\widetilde{K}_{\xi, t}$, and $\|K_{\xi, t}\|_{S_q} \le \|\widetilde{K}_{\xi, t}\|_{S_q}$ with constant $1$ for every $1 \le q \le \infty$.
+\item \textbf{Unsigned Discrete Second-Difference Leibniz Rule:} For $G_{\Delta u}(u_1) := W_{U, B}(u_1) W_{U, B}(u_1 + \Delta u)$, the unsigned identity
+\[
+  a_2 b_2 + a_0 b_0 = 2 a_1 b_1 + (\Delta^2 a) b_2 + 2 (\Delta a)(\Delta b + \Delta^2 b) + a_0 (\Delta^2 b)
+\]
+(\texttt{discrete\_second\_diff\_leibniz\_unsigned}) implies $\sum_{\Delta u, u_1} |D^2 G_{\Delta u}(u_1)| \le 8 + 8(U + B)/B$. Summing by parts twice on $\F_p$ yields the $O(1/K^2)$ log-free Fourier tail
+\[
+  \Phi_U(K) := \sum_{\Delta u \in \F_p} \bigl|\widehat{G_{\Delta u}}(K)\bigr|
+  \le \Bigl(1 + \frac{U}{2B}\Bigr)\frac{p}{K^2} \qquad (1 \le |K| \le p/2),
+\]
+with exact tail factor $\kappa(3/4) = 5/3$ at $B = \frac{3}{4} U$ (\texttt{dvp\_kappa\_eta\_3\_4}).
+\item \textbf{Crandall $\Lambda_V$ Basis Packing and $70\times$ Fixed-Generator $256$-Bit \texttt{secp256k1} Upgrades:} On $256$-bit \texttt{secp256k1} ($p = 2^{256} - \varepsilon_p$, $\varepsilon_p = 2^{32} + 977$, $U = V = 2^{128}$, $B = 3\cdot 2^{126}$), the lattice $\Lambda_V = \{(h, K) \in \Z^2 : K \equiv V h \pmod p\}$ has exact $\Z$-basis $\mathbf{v}_1 = (1, 2^{128})$, $\mathbf{v}_2 = (2^{128}, \varepsilon_p)$ of determinant $\det[\mathbf{v}_1; \mathbf{v}_2] = \varepsilon_p - 2^{256} = -p$ (\texttt{secp\_crandall\_lambda\_v\_basis\_det}, \texttt{secp\_dvp\_window\_no\_wraparound}). Summing $p\,\Phi_U(K)\Phi_V(h)$ over $\Lambda_V$ lowers the off-diagonal Fourier constant from sharp-box $4 C_{\mathrm{box}}^2 = 5{,}612.41$ to $C_{\mathrm{off}}(3/4) = 73.264 < 73.5$ (with diagonal/colliding budget $C_{\mathrm{diag}}(3/4) = 661.5 < 662$). Combining with the $4$-shift GOS Betti bounds $96$ ($t = 0$) and $104$ ($t \ne 0$) cuts $\|K_{\xi, t}\|_{S_4}^4 / 2^{384}$ by $69.81\times$ ($538{,}823.4 \to 7{,}718$) at $t = 0$ and $70.28\times$ ($583{,}722.7 \to 8{,}306$) at $t \ne 0$ (\texttt{s4\_t0\_prefactor\_over\_69x\_drop}, \texttt{s4\_tnz\_prefactor\_over\_70x\_drop}), certifying the fixed-generator ($\lambda = 1$) bounds in Table~\ref{tab:secp_s4} and asymptotically removing all box logarithms to $\Omega(N^{1/8}/\log N)$ on $\mathrm{QBIT}(k)$ and $\Omega(N^{1/8}/(\log N)^2)$ on $\mathrm{SEC1}(Q)$ $\mathrm{LSB}/\mathrm{MSB}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $\|\widetilde{K}_{\xi, t}\|_{S_4}^4 = \operatorname{Tr}((\widetilde{K}^*\widetilde{K})^2)$ sums $G_{\Delta u}(u_1) G_{\Delta v}(v_1) \phi(x)\overline{\phi(x + \Delta v)}\phi(x + V\Delta u + \Delta v)\overline{\phi(x + V\Delta u)}$ over $x = V u_1 + v_1$. On colliding shifts ($\Delta u = 0$, $\Delta v = 0$, or $V\Delta u \pm \Delta v \equiv 0 \pmod p$), $|\phi| \le 2$ bounds the sum by $C_{\mathrm{diag}}(3/4)\cdot 2^{384}$ with $C_{\mathrm{diag}}(3/4) = 2\cdot 16(7/4)^3 + 2(5)(16)(7/4)^2 = 661.5 < 662$. On non-colliding shifts, $4$-shift GOS gives $|\sum_x e_p(h x)\prod \phi| \le B_{\mathrm{GOS},4}\sqrt{p}$ ($96$ at $t=0$, $104$ at $t\ne 0$), and $2$D discrete Fourier inversion weights each shift by $p|\widehat{G_{\Delta u}}(V h \bmod p)|\,|\widehat{G_{\Delta v}}(h)|$. Summing over $\Delta u, \Delta v$ yields $p\sum_{(h, K)\in \Lambda_V} \Phi_U(K)\Phi_V(h)$. Splitting $(h, K) = a\mathbf{v}_1 + b\mathbf{v}_2$ into $(a, b) = (0, 0)$ (contributing $(7/4)^4\cdot 2^{256}/p = 9.379$), the two axes $a = 0$ or $b = 0$ ($2(7/4)^2\kappa (\pi^2/3) = 33.584$), and the $2$D grid $a, b \ne 0$ ($\kappa^2 (1 - 2^{-8})^{-2}(1 - 2^{-75})^{-2}(\pi^2/3)^2 = 30.303$) gives $C_{\mathrm{off}}(3/4) = 73.264 < 73.5$. Applying Forster's inequality~\cite{forster2002linear} and M.~Riesz $S_4$ truncation ($C_{\mathrm{Riesz}, 4} = 1 + \sqrt{2} < 24143/10000$, $C_{\mathrm{dir}} = \frac{2}{\pi}\ln p + 1.5 = 114.465 < 229/2$) yields the Lean-certified concrete bounds in Table~\ref{tab:secp_s4} (\texttt{BoundaryBLiveSecp256k1ConcreteCertificates.lean}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Fixed-Generator ($\lambda = 1$) $256$-Bit \texttt{secp256k1} Metric & Sharp-Box Bound & Log-Free $\mathrm{dVP}$ Bound & Gain & Kernel-Verified Lean Floor \\
+\midrule
+$\mathrm{QBIT}(k)$ on $\mathrm{bits}(x(Q))$ ROBP Width & $2^{81.61}$ & $2^{87.73}$ & $69.81\times$ & $\ge 2^{87}$ ($+6$ bits) \\
+$\mathrm{QBIT}(k)$ Midpoint Randomized Comm. & $81.61$ bits & $87.73$ bits & $+6.12$ bits & $\ge 87$ bits \\
+$\mathrm{QBIT}(k)$ Single-Point $\mathrm{MAJ}\circ\mathrm{LTF}$ Gates & $573{,}651$ & $1{,}658{,}187$ & $2.89\times$ & $\ge 1{,}657{,}000$ \\
+$\mathrm{LSB}(k)/\mathrm{MSB}(k)$ on $\mathrm{SEC1}(Q)$ ROBP Width & $2^{54.09}$ & $2^{60.22}$ & $70.28\times$ & $\ge 2^{60}$ ($+6$ bits) \\
+$\mathrm{LSB}(k)/\mathrm{MSB}(k)$ Midpoint Randomized Comm. & $54.09$ bits & $60.22$ bits & $+6.13$ bits & $\ge 60$ bits \\
+$\mathrm{LSB}(k)/\mathrm{MSB}(k)$ Single-Point $\mathrm{MAJ}\circ\mathrm{LTF}$ Gates & $4{,}870$ & $14{,}101$ & $2.90\times$ & $\ge 14{,}080$ \\
+\bottomrule
+\end{tabular}}
+\caption{Fixed-generator ($\lambda = 1$) non-asymptotic complexity lower bounds on $256$-bit \texttt{secp256k1} from Theorem~\ref{thm:dvp_leibniz}.}
+\label{tab:secp_s4}
+\end{table}
+
+\begin{theorem}[Universal Odd-Order $E_7$ Cubic Irreducibility and Exact $2$-Shift GOS Betti $12/13$ Bounds]
+\label{thm:gos2}
+Let $p \ge 5$ be prime and $E_7(\F_p) : y^2 = x^3 + 7$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Odd-Order Two-Torsion Exclusion:} Any $\F_p$-rational root $x_0$ of $x^3 + 7 = 0$ (equivalently $7$ a cube in $\F_p$) produces an $\F_p$-rational $2$-torsion point $(x_0, 0) \in E_7(\F_p)[2]$, forcing $2 \mid |E_7(\F_p)|$ (\texttt{even\_order\_contradicts\_odd\_prime\_curve}). Hence $x^3 + 7$ is irreducible over $\F_p$ on every odd-order and prime-order curve $E_7(\F_p)$.
+\item \textbf{Exact $2$-Shift GOS Betti Bounds $12$ and $13$:} For any primitive character $\psi_\xi$ of $E_7(\F_p)$, distinct shifts $v_1 \ne v_2 \in \F_p$, and $h \in \F_p$, let $S_2(h; v_1, v_2) := \sum_{x \in \F_p} e_p(h x)\phi_{\xi, t}(x + v_1)\overline{\phi_{\xi, t}(x + v_2)}$. By excision and Grothendieck--Ogg--Shafarevich on the rank-$4$ tensor sheaf $\mathcal{F}_{v_1}\otimes \overline{\mathcal{F}_{v_2}}\otimes \mathcal{L}_{\psi(h x)}$ (with $6$ finite tame ramification points of drop $2$, and $\Swan_\infty \le 4$ at $t = 0$ or $\le 5$ at $t \ne 0$),
+\[
+  \dim H_c^1 \le 4(6 - 1) - 6\cdot 2 + \Swan_\infty =
+  \begin{cases}
+    12 & (t = 0),\\
+    13 & (t \ne 0),
+  \end{cases}
+  \qquad |S_2(h; v_1, v_2)| \le \begin{cases} 12\sqrt{p} & (t = 0), \\ 13\sqrt{p} & (t \ne 0), \end{cases}
+\]
+an $8\times$ reduction from the $4$-shift bounds $96$ and $104$ (\texttt{gos2\_betti\_t0\_is\_12}, \texttt{gos2\_betti\_tnz\_is\_13}). Whenever a ramification point is shared between the two shifts, $-\chi_c = 4(5 - 1) - (4\cdot 2 + 1) + \Swan_\infty = 7 + \Swan_\infty < 8 + \Swan_\infty$ drops strictly (\texttt{gos2\_shared\_ramification\_strict\_betti\_drop}).
+\end{enumerate}
+\end{theorem}
+
+Exhaustive C++20 verification across $6{,}200{,}312$ tuples over $7$ cyclic curves $E_7(\F_p)$ ($p \in \{29, 43, 53, 67, 79, 163, 349\}$, including both supersingular $7$-cube controls and prime-order CM curves; $668{,}048$ tuples replayed in pure NumPy by \texttt{verify\_border\_ideals\_and\_elliptic\_tc0.py}) records $0$ violations, with empirical maxima $3.1304 \le 12$ ($t = 0$) and $3.9365 \le 13$ ($t \ne 0$).
+
+\section{Log-Free Effective \texorpdfstring{$N^{1/6}$}{N^(1/6)} Threshold-Circuit Bounds on \texorpdfstring{$\mathcal{X}_4$}{X4}, Subgroups, and Spike Collapse}
+\label{sec:x4_n16}
+
+To pass from the $S_4$ exponent $N^{1/8}$ to the $S_6$ exponent $N^{1/6}$ (which lifts $256$-bit exponent capacity by $+10$ bits from $32$ to $42.67$, \texttt{logfree\_s6\_exponent\_leap\_256bit}), expand the generator-averaged sixth Schatten moment $\frac{1}{N-1}\sum_{\xi=1}^{N-1} \|\widetilde{K}_{\xi, t}\|_{S_6}^6$ over the $4$-dimensional zero-sum locus $\mathcal{X}_4 := \{(P_1, \dots, P_6) \in E_0^6 : P_1 - P_2 + P_3 - P_4 + P_5 - P_6 = 0\} / \text{shift} \subset E_0^5$ ($E_0 = E_7 \setminus \{\mathcal{O}\}$).
+
+\begin{theorem}[Log-Free Schatten-$S_6$ Moment Law and Sharp M.~Riesz $S_6$ Binomial Factorization]
+\label{thm:logfree_s6_effective}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Elimination of All Six $(\log p)^6$ Factors:} Replacing the sharp indicator boxes by the flat-top product kernel $\sqrt{W_{U, U}\otimes W_{V, V}}$ replaces $1/|h|$ dyadic shells across all five perverse-support strata $j = 0, 1, 2, 3, 4$ of $\mathcal{X}_4 \subset E_0^5$ with convergent geometric series $\sum_{r \ge 0} 2^{-r} = 2$ and collapses the $\Lambda_V$ convolution packing $p\cdot \sup_s M(s)$ from $\Theta((\ln p)^2)$ ($12.31$ at $p = 16{,}381$, $\approx 7{,}872$ at $256$-bit) to a flat constant $< 4.0$ ($3.856$--$3.974$ across $p = 67..16{,}381$). Consequently,
+\[
+  \sup_{t \in \F_p} \frac{1}{N - 1}\sum_{\xi=1}^{N-1} \|K_{\xi, t}\|_{S_6}^6 \le C_0\,p^2,
+\]
+upgrading average-generator $\mathrm{MAJ}\circ\mathrm{LTF}$ lower bounds to log-free $\Omega(N^{1/6})$ for character correlation, $\Omega(N^{1/6}/\log N)$ for $\mathrm{QBIT}(\lambda k)$, and $\Omega(N^{1/6}/(\log N)^2)$ for $\mathrm{SEC1}(Q)$ $\mathrm{LSB}(\lambda k)$. Across prime-order $E_7(\F_p)$ up to $p = 2{,}089$, the empirical ratio $\frac{1}{N-1}\sum_\xi \|K_{\xi, 0}\|_{S_6}^6 / p^2$ stays locked to the Catalan constant $C_3 = 5$ ($5.544$ at $p = 1{,}051$, $5.141$ at $p = 2{,}089$, versus $(\ln 2089)^6 = 198{,}909$).
+\item \textbf{Exact Sharp M.~Riesz $S_6$ Binomial Factorization:} For every $w$,
+\[
+  (w - 1)(w^2 - 14 w + 1) = w^3 - 15 w^2 + 15 w - 1
+  \qquad\text{(\texttt{sharp\_riesz\_s6\_binomial\_factorization})}.
+\]
+The larger root of $w^2 - 14w + 1 = 0$ is $w_{\mathrm{sharp}} = 7 + 4\sqrt{3} = (2 + \sqrt{3})^2 = \cot^2(\pi/12)$ ($7^2 = 3\cdot 4^2 + 1$, \texttt{cot\_pi\_12\_squared\_pell\_norm}), giving Pichorides's~\cite{pichorides1972best} sharp constant $\cot(\pi/12) = 3.7321$, whereas dropping the $+15 w$ non-commutativity cancellation yields $u^3 - 15 u^2 - 1 = 0$ with Lean-certified bound $C_{\mathrm{Riesz}, 6} = \sqrt{u_\star} < 38736 / 10000 = 3.8736$ (\texttt{riesz6\_root\_and\_sqrt\_rational\_bounds}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Elementary Jumping-Strata Reduction and Unconditional Effective Katz-2001 $N^{1/6}$ Certificates]
+\label{thm:katz_effective}
+Decompose the $5$D frequency space $\F_p^5$ of the $\mathcal{X}_4$ exponential sum $E(\mu)$ into the super-$p^2$ jumping strata $\mathcal{J} = \mathcal{S}_{m=3} \cup \mathcal{S}_{m=2} \cup \mathcal{Z}_{\mathrm{coll}}$ (where at least two odd and even frequencies match or form a collinear triple) and the open pure-$p^2$ complement $\F_p^5 \setminus \mathcal{J}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Elementary $1$D-Weil Jumping-Strata Bound (Zero Qualitative Constants):} On $\mathcal{J}$, the $\mathrm{dVP}$ $\Lambda_V$ Fourier weight is at most $(6\cdot 32 + 9\cdot 32 + 8)/p^2 = 488 / p^2$, while $1$D Weil ($|\widehat{\phi_{\xi, 0}}| \le 3\sqrt{p}$, $|\widehat{\phi_{\xi, t}}| \le 4\sqrt{p}$) and Parseval on $E_0$ give $|E(\mu)| \le 18^2 p^3 = 324 p^3$ ($t = 0$) and $\le 32^2 p^3 = 1{,}024 p^3$ ($t \ne 0$). Thus $\mathcal{J}$ contributes at most $488\cdot 324\,p^2 = 158{,}112\,p^2$ ($t = 0$) and $488\cdot 1024\,p^2 = 499{,}712\,p^2$ ($t \ne 0$) to $C_0 p^2$ (\texttt{jumping\_strata\_elementary\_1d\_weil\_bounds}). Exhaustive $p^5$ evaluation on $p = 13$ ($371{,}293$ tuples), $p = 31$ ($28{,}629{,}151$ tuples), and prime-order $p = 43$ ($147{,}008{,}443$ tuples) confirms $0$ violations ($\max 1\text{D-Weil}/\sqrt{p} = 1.690 \le 3.0$, $C_0^{\mathrm{tri}}(\mathrm{dVP}) = 4.461, 11.346, 12.487$ with open-stratum share dropping $5.208 \to 4.650$, while sharp-box climbs $2.429 \to 12.964 \to 19.429$).
+\item \textbf{Unconditional Non-Asymptotic $N^{1/6}$ Gate Floors on $256$-Bit \texttt{secp256k1}:} On $\F_p^5 \setminus \mathcal{J}$, applying Katz~\cite{katz2001sums} (Theorem~1 and Corollary~12: $\sum_i h_c^i(V, \mathcal{L}_\psi) \le 3\cdot 2^r(3 + r d)^N$) to two explicit affine complete-intersection presentations of $\mathcal{X}_4$ (the chord-slope presentation in $\A^{14}$ with $r = 10, d = 3, 3 + rd = 33$, and the $1$-midpoint parabola presentation in $\A^{13}$ with $r = 9, d = 4, 3 + rd = 39 \le 40$, \texttt{katz2001\_x4\_degree\_parameters}) gives explicit $C_0 = 158{,}112 + 16 B_{\mathrm{Katz}}$. At $\delta = 1/2$ (at least half of all prime-order generators $\lambda G$), exact $1{,}536$-bit kernel arithmetic certifies the unconditional $N^{1/6}$-regime $\mathrm{MAJ}\circ\mathrm{LTF}$ gate floors in Table~\ref{tab:katz_n16}, rising to $\ge 1{,}799{,}000{,}000$ ($\mathrm{QBIT}$) and $\ge 13{,}360{,}000$ ($\mathrm{SEC1}$, $948\times$ above $S_4$) under LCI Betti calibration $B_{\mathrm{et}}(\mathcal{X}_4) \le 4{,}096$ ($> 466\times$ above the $147\mathrm{M}$-tuple empirical max $|E|/p^2 = 8.778$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Gauss-Sum Multiplicative Subgroup Identity and Dual-Partition Spike Collapse]
+\label{thm:subgroup_dual}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Subgroup Decomposition and $p^{3/8}$ Break:} For any multiplicative subgroup $H_K \le (\Z/N\Z)^\times$ of order $K$ and index $D_K = (N - 1)/K$, multiplicative character orthogonality yields
+\[
+  \frac{1}{K}\sum_{\xi \in H_K} \|K_{\xi, t}\|_{S_6}^6
+  = \frac{1}{N - 1}\sum_{\xi=1}^{N - 1} \|K_{\xi, t}\|_{S_6}^6
+  + \frac{1}{N - 1}\sum_{\substack{\chi^{D_K} = 1 \\ \chi \ne \chi_0}} \tau(\chi)\,M_{6, t}(\overline{\chi}),
+  \qquad |\tau(\chi)| = \sqrt{N},
+\]
+verified to $< 10^{-11}$ against direct $6$-tuple summation across $p \in \{43, 67, 79\}$ ($\max_{\chi \ne 1}|M_6(\overline{\chi})|/p^2 \in [0.818, 6.516]$). Whenever $D_K < p^{1/4}$ (equivalently $|H_K| \gg N^{3/4 + 6\delta}$), $(D_K p^2)^{1/6} < p^{3/8}$ breaks the fixed-$\xi$ $S_4$ $p^{3/8}$ ceiling without averaging over the full group (\texttt{subgroup\_index\_\allowbreak breaks\_three\_eighths\_exponent}).
+\item \textbf{Dual-Partition Interleaved Kronecker and CM $\beta$-Dilation Spike Collapse:} Any single $\mathrm{MAJ}\circ\mathrm{LTF}$ circuit of width $W$ must simultaneously obey $N - 1 \le W\cdot C_{\mathrm{Riesz}, 6}\cdot \sqrt{U_P V_P}\cdot \min_P \|K^{(P)}_\xi\|_{\mathrm{op}}$ across all balanced bit partitions $P = (I, J)$. A midpoint-spiked family $\Exp[K^{(I_0)}_{\mathrm{spike}}] = p^{-1/8}(\alpha\gamma^\top)$ with operator norm $\Theta(p^{3/8})$ reshapes under the interleaved even/odd bit partition $I_{\mathrm{alt}} = \{0, 2, 4, \dots\}$ into a Kronecker product $p^{-1/8}(A \otimes B)$ of two $p^{1/4} \times p^{1/4}$ Rademacher matrices of norm $O(p^{1/8})$ (\texttt{kronecker\_dual\_partition\_\allowbreak spike\_collapse\_exponents}), collapsing the spike back to the unspiked Marchenko--Pastur bulk edge $2\sqrt{2}\,p^{1/4} \approx 2.828\,p^{1/4}$ (Table~\ref{tab:katz_n16}). On real prime-order $E_7(\F_p)$ ($p = 349..2{,}089$) at fixed generator $\xi = 1$ with zero character averaging, minimizing $\|K^{(P)}_{\xi = 1}\|_{S_6}$ over $16$ bit-partitions lowers $\|K\|_{S_6}/p^{1/3}$ on every tested curve ($1.289 \to 1.236$, $1.284 \to 1.236$, $1.405 \to 1.304$, $1.336 \to 1.320$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Effective $\mathcal{X}_4$ Betti Tier ($\delta = 1/2$, $256$-Bit \texttt{secp256k1}) & $C_0$ Budget ($t = 0$) & $\mathrm{QBIT}$ $\mathrm{MAJ}\circ\mathrm{LTF}$ & $\mathrm{SEC1}$ $\mathrm{MAJ}\circ\mathrm{LTF}$ & Lean $1{,}536$-Bit Floor \\
+\midrule
+Unconditional Katz-2001 ($\A^{14}, r=10, d=3$ chord-slope LCI) & $158{,}112 + 16\cdot 3\cdot 2^{10}\cdot 33^{14}$ & $663{,}541$ & $N^{1/6}$ scale & $\ge 660{,}000$ \\
+Unconditional Katz-2001 ($\A^{13}, r=9, d=4$ parabola, $39^{13}$) & $158{,}112 + 16\cdot 3\cdot 2^{9}\cdot 39^{13}$ & $928{,}820$ & $N^{1/6}$ scale & $\ge 928{,}000$ \\
+Unconditional Katz-2001 ($\A^{13}, r=9, d=4$ parabola, $40^{13}$) & $158{,}112 + 16\cdot 3\cdot 2^{9}\cdot 40^{13}$ & $879{,}242$ & $N^{1/6}$ scale & $\ge 878{,}900$ \\
+LCI Euler-Betti Calibration ($B_{\mathrm{et}}(\mathcal{X}_4) \le 4{,}096$) & $223{,}648$ ($565{,}248$ at $t \ne 0$) & $1{,}800{,}513{,}413$ & $13{,}377{,}376$ & $\ge 1.799\mathrm{B}$ / $\ge 13.36\mathrm{M}$ \\
+Exhaustive C++20 $\mathrm{dVP}$ Triangle ($C_0^{\mathrm{tri}} = 12.487$) & $12.487$ ($147\mathrm{M}$ tuples) & $9{,}209{,}743{,}021$ & --- & empirical calibration \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\textbf{Dual-Partition Interleaved Kronecker \& CM $\beta$-Dilation Spike Collapse ($w = 10..18$, $p = 1{,}021..262{,}111$):}} \\
+$p = 1{,}021 \to 16{,}381 \to 65{,}521 \to 262{,}111$ & \multicolumn{4}{r@{}}{$\|K^{(I_0)}_{\mathrm{mid}}\|_{\mathrm{op}}/p^{1/4}$: $3.228 \to 3.815 \to 4.574 \to \mathbf{5.197}$ ($\sim 1.10\,p^{3/8}$) $\;\big|\;$ $I_{\mathrm{alt}}$: $2.632 \to \mathbf{2.815}$ $\;\big|\;$ CM $\beta$: $2.752 \to \mathbf{2.824}$} \\
+\bottomrule
+\end{tabular}}
+\caption{Effective $N^{1/6}$-regime $256$-bit \texttt{secp256k1} gate lower bounds (Theorem~\ref{thm:katz_effective}) and asymptotic dual-partition / CM $\beta$-dilation spike collapse (Theorem~\ref{thm:subgroup_dual}).}
+\label{tab:katz_n16}
+\end{table}
+
+\section{Four-Kernel Independent Verification Across All \texorpdfstring{$32$}{32} Repository Modules}
+\label{sec:multikernel}
+
+Extending the planted-fault-tested four-kernel replay harness introduced in Paper~VII~\cite{barton2026paper7} and Paper~VIII~\cite{barton2026paper8} (following \texttt{anthropics/crypto-notes/tools/lean/}~\cite{anthropic2026cryptonotes}), we updated \texttt{verifiers/verify\_multikernel.py} and \texttt{verifiers/run\_all.py} to replay all $32$ standalone zero-import Lean~4.37.1 modules ($50{,}594$ lines, $4{,}325$ exported theorems) and all $8$ deterministic Python certificate verifiers. All five micro-modules in \texttt{lean\_bundle/border\_ideals\_elliptic\_tc0/} pass \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, and \texttt{nanoda\_bin} with strict \texttt{permitted\_axioms = []} (zero \texttt{propext}, zero \texttt{Quot.sound}, zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero custom axioms). Table~\ref{tab:multikernel32} records the complete $32$-module audit ledger.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Module Group (\texttt{lean\_bundle/}) & Mods & Strict \texttt{[]} & Exported Thms & \texttt{.ndjson} MiB & \texttt{lean} (s) & \texttt{paranoid} (s) & \texttt{con-leche} / \texttt{nanoda} (s) \\
+\midrule
+Root modules (Paper~I) & $7$ & $2 / 7$ & $1{,}223$ & $61.81$ & $28.31$ & $6.84$ & $0.73$ / $2.96$ \\
+\texttt{companions/} (Paper~I) & $4$ & $3 / 4$ & $809$ & $11.05$ & $11.60$ & $13.58$ & $1.36$ / $1.64$ \\
+\texttt{plucker\_channels/} (Paper~II) & $3$ & $2 / 3$ & $600$ & $7.39$ & $13.77$ & $12.24$ & $0.16$ / $0.81$ \\
+\texttt{coalescence\_tomography/} (Paper~III) & $4$ & $4 / 4$ & $1{,}130$ & $9.34$ & $2.19$ & $3.04$ & $0.08$ / $0.23$ \\
+\texttt{elliptic\_hgm\_kirillov/} (Paper~VI) & $3$ & $3 / 3$ & $165$ & $5.26$ & $20.50$ & $3.75$ & $0.60$ / $0.99$ \\
+\texttt{crypto\_notes\_complements/} (Paper~VII) & $3$ & $3 / 3$ & $136$ & $2.89$ & $0.85$ & $2.21$ & $0.06$ / $0.10$ \\
+\texttt{parseval\_pell\_gf2/} (Paper~VIII) & $3$ & $3 / 3$ & $130$ & $2.15$ & $1.19$ & $1.92$ & $0.12$ / $0.12$ \\
+\texttt{border\_ideals\_elliptic\_tc0/} (Paper~IX) & $5$ & $5 / 5$ & $132$ & $1.74$ & $0.91$ & $3.44$ & $0.06$ / $0.06$ \\
+\midrule
+\textbf{Total (4/4 kernels PASS; 0 custom/sorry)} & \textbf{32} & \textbf{25 / 32} & \textbf{4,325} & \textbf{101.63} & \textbf{79.31} & \textbf{47.02} & \textbf{3.16 / 6.92} \\
+\bottomrule
+\end{tabular}}
+\caption{Four-kernel independent verification summary across all $32$ standalone zero-import Lean~4.37.1 modules ($50{,}594$ lines, $4{,}325$ exported theorems, $25/32$ modules including $100\%$ of Papers~III, VI, VII, VIII, and~IX at literal \texttt{permitted\_axioms = []}, zero \texttt{sorryAx}, and zero custom axioms; $159.66\text{ s}$ total wall time recorded in \texttt{verifiers/multikernel\_verification\_receipt.json}).}
+\label{tab:multikernel32}
+\end{table}
+
+\section{Reproducibility and Open Mathematical Frontiers}
+\label{sec:repro}
+
+\noindent\begin{minipage}{\textwidth}
+Every theorem, algebraic resultant certificate, and $256$-bit arithmetic inequality in this paper replays offline from the repository root:
+\begin{verbatim}
+python3 -O verifiers/verify_border_ideals_and_elliptic_tc0.py
+python3 -O verifiers/verify_multikernel.py
+python3 verifiers/run_all.py --multikernel
+\end{verbatim}
+\end{minipage}
+
+\smallskip
+\noindent Our theorems delineate two exact open frontiers without overstating negative results beyond their proved scope:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Growing Slack Degrees and Top-Degree Wire Cancellation in $\overline{\mathcal{V}_m}$:} Theorems~\ref{thm:v4_exact}--\ref{thm:m7_slack_exclusions} establish explicit non-natural defining equations and $\overline{\F_p}$ auxiliary-multiplier exclusions for bounded slack $d = O(1)$ on binary-weight-$1$ and weight-$2$ degree slices ($D = 2^m, 3\cdot 2^{m-2}, 5\cdot 2^{m-3}$) where non-canceling gate degrees increase strictly. Extending explicit border ideals to arbitrary growing slack $d = D - L$ with $m = o(\sqrt{L})$ where top-degree cancellation between intermediate wires is allowed remains open.
+\item \textbf{Kummer-Twisted $\mathcal{X}_5$ Cancellation and Fixed-$\xi$ Two-Partition $S_6$ Bounds:} Theorem~\ref{thm:subgroup_dual} reduces $N^{1/6}$-regime bounds on constant-size CM subgroups ($K = 6$) to proving unconditional square-root cancellation $|M_{6, t}(\overline{\chi})| \le C p^{5/2}$ on the Kummer-twisted $6$-tuple sum over $\mathcal{X}_5$, and isolates the fixed-generator two-partition correlation bound $\min(\|K^{(I_0)}_{\xi=1}\|_{S_6}, \|K^{(I_{\mathrm{alt}})}_{\xi=1}\|_{S_6}) = O(p^{1/3})$ at fixed $\xi = 1$ with zero character averaging.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

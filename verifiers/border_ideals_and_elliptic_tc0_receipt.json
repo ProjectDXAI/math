@@ -1,0 +1,435 @@
+{
+  "paper": "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves",
+  "status": "PASS",
+  "elapsed_sec": 7.388,
+  "pillar1_top_degree_border_ideals": {
+    "v4_planted_inversions": "50/50",
+    "v4_random_hypersurface_fp_syntheses": "80/200",
+    "v4_d1_Pstar_ddf": [
+      [
+        2,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "iterated_sqrt_defect_tower": [
+      {
+        "m": 4,
+        "D": 16,
+        "codim": 1,
+        "dag_trials_zero": 40,
+        "fooling_catalecticant_rank": "9/9",
+        "Pi_G_nonzero": "1/1",
+        "Pi_Pstar_nonzero": "1/1"
+      },
+      {
+        "m": 5,
+        "D": 32,
+        "codim": 4,
+        "dag_trials_zero": 40,
+        "fooling_catalecticant_rank": "17/17",
+        "Pi_G_nonzero": "4/4",
+        "Pi_Pstar_nonzero": "4/4"
+      },
+      {
+        "m": 6,
+        "D": 64,
+        "codim": 11,
+        "dag_trials_zero": 25,
+        "fooling_catalecticant_rank": "33/33",
+        "Pi_G_nonzero": "11/11",
+        "Pi_Pstar_nonzero": "11/11"
+      },
+      {
+        "m": 7,
+        "D": 128,
+        "codim": 26,
+        "dag_trials_zero": 10,
+        "fooling_catalecticant_rank": "skipped_large",
+        "Pi_G_nonzero": "26/26",
+        "Pi_Pstar_nonzero": "26/26"
+      },
+      {
+        "m": 8,
+        "D": 256,
+        "codim": 57,
+        "dag_trials_zero": 10,
+        "fooling_catalecticant_rank": "skipped_large",
+        "Pi_G_nonzero": "57/57",
+        "Pi_Pstar_nonzero": "57/57"
+      }
+    ],
+    "jacobian_full_ranks": {
+      "m_4": "1/1",
+      "m_5": "4/4",
+      "m_6": "11/11"
+    },
+    "d1_bar_Fp_exclusions": [
+      {
+        "m": 5,
+        "L": 31,
+        "window": "Pi_G",
+        "degs": [
+          17,
+          18
+        ],
+        "gcd": 1
+      },
+      {
+        "m": 5,
+        "L": 31,
+        "window": "Pi_Pstar",
+        "degs": [
+          17,
+          18
+        ],
+        "gcd": 1
+      },
+      {
+        "m": 6,
+        "L": 63,
+        "window": "Pi_G",
+        "degs": [
+          33,
+          34
+        ],
+        "gcd": 1
+      },
+      {
+        "m": 6,
+        "L": 63,
+        "window": "Pi_Pstar",
+        "degs": [
+          33,
+          34
+        ],
+        "gcd": 1
+      },
+      {
+        "m": 7,
+        "L": 127,
+        "window": "Pi_G",
+        "degs": [
+          65,
+          66
+        ],
+        "gcd": 1
+      },
+      {
+        "m": 7,
+        "L": 127,
+        "window": "Pi_Pstar",
+        "degs": [
+          65,
+          66
+        ],
+        "gcd": 1
+      }
+    ],
+    "d2_m5_bar_Fp_resultant_exclusions": [
+      {
+        "m": 5,
+        "D": 32,
+        "L": 30,
+        "window": "Pi_G",
+        "deg_R12": 137,
+        "deg_R13": 144,
+        "gcd": 1
+      },
+      {
+        "m": 5,
+        "D": 32,
+        "L": 30,
+        "window": "Pi_Pstar",
+        "deg_R12": 137,
+        "deg_R13": 144,
+        "gcd": 1
+      }
+    ]
+  },
+  "pillar2_deep_slack_three_branch": {
+    "three_branch_collapse": [
+      {
+        "m": 6,
+        "D": 48,
+        "coexisting_topologies": 5,
+        "branch_codims": [
+          4,
+          1,
+          3
+        ],
+        "fooling_catalecticant_ranks": [
+          "25/25",
+          "25/25",
+          "25/25"
+        ],
+        "all_branches_nonzero_on_E7": true
+      },
+      {
+        "m": 7,
+        "D": 96,
+        "coexisting_topologies": 6,
+        "branch_codims": [
+          11,
+          4,
+          7
+        ],
+        "fooling_catalecticant_ranks": [
+          "49/49",
+          "49/49",
+          "49/49"
+        ],
+        "all_branches_nonzero_on_E7": true
+      },
+      {
+        "m": 8,
+        "D": 192,
+        "coexisting_topologies": 7,
+        "branch_codims": [
+          26,
+          11,
+          15
+        ],
+        "fooling_catalecticant_ranks": [],
+        "all_branches_nonzero_on_E7": true
+      }
+    ],
+    "m6_D48_d1_branch2_ddf": [
+      [
+        3,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "m7_D96_d1_all_6_topologies_gcd": [
+      1,
+      1,
+      1
+    ],
+    "m7_D96_d2_branch2_resultant": {
+      "deg_R12": 153,
+      "deg_R13": 161,
+      "gcd": 1
+    },
+    "m7_D80_fifth_root_slack": {
+      "fooling_catalecticant_rank": "41/41",
+      "d1_degs": [
+        17,
+        9
+      ],
+      "d1_gcd": 1
+    }
+  },
+  "pillar3_dvp_leibniz_crandall_gos2": {
+    "dvp_leibniz_checks": [
+      {
+        "p": 139,
+        "double_d2": 25.0625,
+        "bound": 27.0,
+        "C_off_emp": 14.1392
+      },
+      {
+        "p": 349,
+        "double_d2": 25.8698,
+        "bound": 27.0769,
+        "C_off_emp": 14.5586
+      },
+      {
+        "p": 2089,
+        "double_d2": 26.4279,
+        "bound": 26.9091,
+        "C_off_emp": 15.126
+      }
+    ],
+    "s6_logfree_packing": [
+      {
+        "p": 67,
+        "p_sup_M_box": 4.073,
+        "p_sup_M_dvp": 3.8882
+      },
+      {
+        "p": 349,
+        "p_sup_M_box": 5.6497,
+        "p_sup_M_dvp": 3.8565
+      },
+      {
+        "p": 2089,
+        "p_sup_M_box": 8.0593,
+        "p_sup_M_dvp": 3.9416
+      },
+      {
+        "p": 8209,
+        "p_sup_M_box": 10.4285,
+        "p_sup_M_dvp": 3.9743
+      },
+      {
+        "p": 16381,
+        "p_sup_M_box": 12.3112,
+        "p_sup_M_dvp": 3.9732
+      }
+    ],
+    "secp256k1_fixed_G_upgrades": {
+      "C_off_dvp": 73.2638,
+      "C_diag_dvp": 661.5,
+      "s4_pow4_drop_t0": 69.814,
+      "s4_pow4_drop_tnz": 70.277,
+      "QBIT_robp_log2": 87.731,
+      "QBIT_maj_o_ltf": 1658187,
+      "SEC1_robp_log2": 60.221,
+      "SEC1_maj_o_ltf": 14101
+    },
+    "gos2_exhaustive_audit": [
+      {
+        "p": 29,
+        "N": 30,
+        "N_prime": false,
+        "seven_is_cube": true,
+        "tuples": 4640,
+        "max_t0": 2.0533,
+        "max_tnz": 2.8418
+      },
+      {
+        "p": 43,
+        "N": 31,
+        "N_prime": true,
+        "seven_is_cube": false,
+        "tuples": 38700,
+        "max_t0": 2.2936,
+        "max_tnz": 2.3677
+      },
+      {
+        "p": 53,
+        "N": 54,
+        "N_prime": false,
+        "seven_is_cube": true,
+        "tuples": 40068,
+        "max_t0": 2.6874,
+        "max_tnz": 2.8228
+      },
+      {
+        "p": 67,
+        "N": 79,
+        "N_prime": true,
+        "seven_is_cube": false,
+        "tuples": 292656,
+        "max_t0": 3.1304,
+        "max_tnz": 3.9365
+      },
+      {
+        "p": 79,
+        "N": 67,
+        "N_prime": true,
+        "seven_is_cube": false,
+        "tuples": 291984,
+        "max_t0": 2.8049,
+        "max_tnz": 2.4748
+      }
+    ]
+  },
+  "pillar4_effective_x4_subgroup_and_spike": {
+    "p13_exhaustive_x4_5d_audit": {
+      "tuples": 371293,
+      "max_1d_weil_over_sqrt_p": 0.9243,
+      "C0_tri_dvp": 4.4611,
+      "C0_tri_box": 2.4294
+    },
+    "effective_secp256k1_n16_gates_delta_half": {
+      "katz_slope_deg3_QBIT": 663541,
+      "katz_parabola_39_QBIT": 928820,
+      "katz_parabola_40_QBIT": 879242,
+      "lci4096_QBIT": 1800513413,
+      "lci4096_SEC1_LSB": 13377376,
+      "exact_1536bit_integer_certificates_verified": true
+    },
+    "gauss_sum_subgroup_mu6_checks": [
+      {
+        "p": 43,
+        "N": 31,
+        "lhs_mu6": 1171.4972,
+        "err": 2.27e-13,
+        "max_M6_over_p2": 0.8176
+      },
+      {
+        "p": 67,
+        "N": 79,
+        "lhs_mu6": 33069.5209,
+        "err": 2.91e-11,
+        "max_M6_over_p2": 6.5156
+      },
+      {
+        "p": 79,
+        "N": 67,
+        "lhs_mu6": 15086.644,
+        "err": 7.28e-12,
+        "max_M6_over_p2": 2.0322
+      }
+    ],
+    "dual_partition_and_cm_spike_collapse": [
+      {
+        "p": 1021,
+        "w": 10,
+        "beta_cm": 652,
+        "mid_over_p14": 3.1042,
+        "mid_over_p38": 1.3056,
+        "alt_over_p14": 2.5816,
+        "cm_over_p14": 2.7345
+      },
+      {
+        "p": 4093,
+        "w": 12,
+        "beta_cm": 902,
+        "mid_over_p14": 3.655,
+        "mid_over_p38": 1.2924,
+        "alt_over_p14": 2.6098,
+        "cm_over_p14": 2.7208
+      },
+      {
+        "p": 16381,
+        "w": 14,
+        "beta_cm": 3393,
+        "mid_over_p14": 3.9547,
+        "mid_over_p38": 1.1758,
+        "alt_over_p14": 2.7203,
+        "cm_over_p14": 2.8033
+      },
+      {
+        "p": 65521,
+        "w": 16,
+        "beta_cm": 16673,
+        "mid_over_p14": 4.4882,
+        "mid_over_p38": 1.1221,
+        "alt_over_p14": 2.8396,
+        "cm_over_p14": 2.7721
+      }
+    ],
+    "real_e7_fixed_xi1_multipartition_s6": [
+      {
+        "p": 349,
+        "N": 313,
+        "mid_S6_p13": 1.2889,
+        "alt_S6_p13": 1.2819,
+        "best16_S6_p13": 1.2385
+      },
+      {
+        "p": 733,
+        "N": 691,
+        "mid_S6_p13": 1.2835,
+        "alt_S6_p13": 1.2462,
+        "best16_S6_p13": 1.2342
+      },
+      {
+        "p": 1051,
+        "N": 1093,
+        "mid_S6_p13": 1.405,
+        "alt_S6_p13": 1.3342,
+        "best16_S6_p13": 1.3209
+      }
+    ]
+  }
+}

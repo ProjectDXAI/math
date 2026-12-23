@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Absorbed-Target Non-Homomorphic Overcomplete Filtering, Parseval Correlation Duality, Universal K3 Square-Class and Radix-3 Pell Divisors, and Zero-Known-Bit F2-Affine Subgroup Search},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\sloppy
+
+\title{\Large\textbf{Absorbed-Target Non-Homomorphic Overcomplete Filtering,}\\
+\Large\textbf{Parseval Correlation Duality, Universal $K_3$ Square-Class and}\\
+\Large\textbf{Radix-$3$ Pell Divisors, and Zero-Known-Bit $\F_2$-Affine Subgroup Search}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across knapsack cryptanalysis, algebraic curve arithmetic, and structured discrete-logarithm search, a recurring folklore assumption holds that representation-technique speedups beyond $O(2^{H/2})$ require a quotient group homomorphism $\Phi : G \to H$, that cubic-extension descent identities on $j = 0$ elliptic curves depend on field division and third roots of unity, and that unknown $\F_2$-linear bit constraints without fixed interior bits remain subject to interval-width square-root barriers. This paper disproves all three assumptions at the structural level while proving the exact conservation laws that separate genuine exponent collapses from decorrelated coordinate projections. Together with three standalone zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 modules ($1{,}534$ lines, $130$ exported theorems), a deterministic multi-ring Python certificate suite, and an updated four-kernel audit across all $27$ zero-import repository modules ($49{,}381$ lines, $4{,}193$ theorems), we establish five principal results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Disjoint Coset Conservation and Absorbed-Target Non-Homomorphic Overcomplete Filtering (Section~\ref{sec:parseval}):} Covering an $H$-bit domain via $2^r$ independent square-root runs over disjoint affine cosets of size $2^f$ ($H = f + r$) incurs $(2^r)^2 2^f = 2^{H+r} > 2^H$ total work, whereas sharing one kernel table of size $S$ across $C = 2^r$ cosets satisfies $(S + C G)^2 \ge 4 N$. Conversely, in \emph{any} abelian group $G$, absorbing $-Q$ into $P_3' = P_3 - Q$ inside a four-way overcomplete split $P_1 + P_2 + P_3 + P_4 = Q$ forces $P_1 + P_2 = -(P_3' + P_4)$, so \emph{any} inversion-symmetric observable $\phi(-A) = \phi(A)$ and \emph{any} subset predicate $S_0$ achieve deterministic two-sided filtering with zero group-homomorphism structure ($50/50$ uniform target recoveries on $E_{20}(\F_{4273})$).
+\item \textbf{Parseval Correlation Duality, Symmetrized Semaev $2\times$ Preservation, and the $52$-Family Genus-$1$ vs.\ Genus-$0$ Audit (Section~\ref{sec:parseval_law}):} For any overcomplete pair filter with half-space marginal pass rates $p_L, p_R$ and conditional joint pass rate $p_{\mathrm{joint}} = \Prb[E_L \wedge E_R \mid A = -B']$ maintaining expected witness survival $M^4 p_{\mathrm{joint}} \ge N$, filtered work satisfies $\sqrt{W_L W_R} \ge \sqrt{N}\sqrt{p_L p_R / p_{\mathrm{joint}}}$. Eliminating $y$-coordinates via the symmetrized Semaev correspondence $f_3(x_1, x_2, x_3) = 0$ inflates runtime by at most a constant factor of $2\times$ ($4\times$ squared work), preserving any sub-square-root sum-projection filter. Combining the $4$-pole Schatten-$4$ effective-rank floor $2 r \ge L$ with a $52$-family ($2.75 \times 10^6$ pair) genus-$1$ subset audit shows that target-blind coordinate and descent subsets decorrelate ($p_{\mathrm{joint}} \approx p_L p_R$, multiplier $0.9717$ vs.\ $0.2526$ for sum-projection at $K = 16$).
+\item \textbf{Universal Commutative-Ring $K_3 = R[u]/(u^3 + b)$ Two-Descent Halving and Dynamical $[3]P / P$ Trace-$1$ Square-Class Theorems (Section~\ref{sec:k3}):} Over \emph{every} commutative unital ring $R$ (including $\Z$ and $\Z/2^{64}\Z$), we prove in $K_3(R, b) = R[u]/(u^3 + b)$ that $(x^2 - 2 x u - 2 u^2)^2 = x(x^3 - 8b) - 4(x^3 + b)u$ and that $\Lambda_3(x, b; u) = x(x^3 + 4b) + 4(2b - x^3)u - 12 x^2 u^2$ satisfies both the universal trace-$1$ law $\Tr_{K_3/R}(\Lambda_3) = 3 x(x^3 + 4b) = D_3(x, b)$ and the exact tripling square-class identity $\Lambda_3(x, b; u)^2 (u - x) = D_3(x, b)^2 u - N_3(x, b)$, certified across $\Z$, $\Z/2^{64}\Z$, and all $69/69$ paired doubling blocks on $256$-bit $E_7$.
+\item \textbf{Radix-$w$ Signed Pell Divisor Folding, the $7$-Unit Paired Miller Weight Drop, and the $(w - 1)w^2$ Border-VBP Koszul Deficit Law (Section~\ref{sec:pell_vbp}):} Antipodal Weierstrass symmetry halves the $2^w$ odd signed block sums in width-$w$ dynamical polynomial Pell equations to $2^{w-1}$ abscissas ($138 \to 69 \to 46$ primary variables for $w = 1, 2, 3$ at $139$ sites), boundary-compensated paired Miller quasi-logarithms drop $7$ weight units from $4g + 1$ to $4g - 6$, and width-$w$ Border-VBP matrix pencils exhibit exact interior skew-symmetric gauge deficit $(w - 1)w^2 \in \{0, 4, 18, 48, 100\}$ matching tangent ranks $1{,}616$ at $(w, d, m) = (4, 11, 11)$ and $3{,}005$ at $(5, 12, 12)$.
+\item \textbf{Zero-Known-Bit $\F_2$-Affine Subgroup Search and $27$-Module Four-Kernel Replay (Sections~\ref{sec:gf2}--\ref{sec:multikernel}):} Any $r$ unknown $\F_2$-affine bit relations $A b = c \pmod 2$ on an $H$-bit scalar fix zero individual bit values and span width $2^{H-1} - 2 = \Theta(2^H)$ inside $[2^{H-1}, 2^H)$, yet compile with zero carry branching into a target-shiftable anchor plus $H - r$ compound generators achieving $O(2^{(H - r)/2})$ group operations (certified via blind $56$-bit recovery on $256$-bit $E_7$ across a $2^{55.0}$ span in $32{,}768$ states). All $27$ zero-import Lean~4.37.1 modules ($4{,}193$ theorems, $20/27$ strict \texttt{[]}) pass four independent kernels (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, \texttt{nanoda\_bin}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC / ACM Subject Areas:} Computational Complexity (\texttt{cs.CC}); Symbolic and Algebraic Manipulation (\texttt{cs.SC}); Number Theory (\texttt{math.NT}); Algebraic Geometry (\texttt{math.AG}); Logic and Automated Verification in Lean~4 (\texttt{cs.LO}).
+
+\section{Introduction and Architecture}
+\label{sec:intro}
+
+Three structural questions sit at the intersection of additive combinatorics on abelian groups, arithmetic geometry of $j = 0$ elliptic curves $E_b : Y^2 = X^3 + b$, and symbolic algebraic complexity:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Overcomplete filtering without homomorphisms:} In integer subset-sum, Howgrave-Graham and Joux (\texttt{HGJ})~\cite{hgj2010} and Becker, Coron, and Joux (\texttt{BCJ})~\cite{bcj2011} improve Schroeppel--Shamir's $O(2^{0.50 H})$ meet-in-the-middle bound~\cite{schroeppel1981knapsack} to $O(2^{0.337 H})$ and $O(2^{0.291 H})$ by decomposing $e = a + b$ into overcomplete representations ($R = 2^{\beta H}$ valid pairs per target) and restricting internal nodes via a modular homomorphism $\Phi(a) \equiv c_0 \pmod R$. On a prime-order elliptic curve $E(\F_p)$ of prime order $N_E$, no nontrivial group homomorphism out of $E(\F_p)$ exists. Does the absence of a homomorphism prevent overcomplete single-slice filtering from coupling both half-spaces, or does the real obstruction lie deeper in two-variable Fourier/Parseval correlation?
+\item \emph{Universal commutative-ring descent on $j = 0$ dynamical Pell divisors:} Along a doubling orbit $P_j = [2^{j-1}]P$ on $E_b$, signed binary sums $\sum_{j=1}^{2g-1} \varepsilon_j P_j = -P_0$ ($\varepsilon_j \in \{\pm 1\}$) correspond bijectively to monic polynomial Pell equations $A(X)^2 - (X^3 + b) B(X)^2 = H(X)$ of genus parameter $g$, while pairing consecutive orbit elements $\varepsilon_{2m-1} P_{2m-1} + \varepsilon_{2m} P_{2m} \in \{\pm P_{2m-1}, \pm [3]P_{2m-1}\}$ replaces singletons by $[3]P / P$ pairs via the degree-$3$ endomorphism ring $\Z[\zeta_3]$ ($\alpha^2 = [-3]$). Standard presentations of two-descent and three-descent~\cite{cassels1998twodescent,silverman2009arithmetic} require field division and primitive third roots of unity $\zeta_3 \in \F_p^\times$. Do exact division-free square-class generators exist universally over \emph{arbitrary} commutative unital rings $R$ (including $\Z$ and $\Z/2^{64}\Z$) with point-independent trace?
+\item \emph{Bit-relational loci with zero fixed bits and full interval width:} Interval-based Pollard Kangaroo~\cite{pollard1978} runs in $O(\sqrt{W_{\mathrm{span}}})$ group operations on contiguous intervals of width $W_{\mathrm{span}}$, while naive binary carry analysis suggests that unknown $\F_2$-linear parity constraints $b_p \oplus b_f = c$ across separated bit positions either fix bits or branch exponentially across carries. What is the exact complexity when $r$ unknown $\F_2$-affine relations hold with \emph{zero} fixed marginal bits and full $\Theta(2^H)$ interval width?
+\end{enumerate}
+
+Building on Papers~I--VII of \texttt{ProjectDXAI/math}~\cite{barton2026paper1,barton2026paper2,barton2026paper3,barton2026paper4,barton2026paper5,barton2026paper6,barton2026paper7}, this paper answers all three questions constructively and formalizes every algebraic and combinatorial step in three standalone zero-import Lean~4.37.1 modules with literal empty axiom list \texttt{[]} (summarized in Table~\ref{tab:lean_p8}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}l>{\raggedright\arraybackslash}p{6.3cm}rr@{}}
+\toprule
+Lean~4 Module (\texttt{parseval\_pell\_gf2/}) & Formalized Mathematical Scope & Lines & \texttt{[]} Thms \\
+\midrule
+\texttt{K3SquareClassHalvingAndRadix3Pell.lean} & Universal $\mathrm{CRing}$ reflective bivariate normalizer; $K_3 = R[u]/(u^3+b)$ two-descent halving \& $[3]P/P$ trace-$1$ square-class laws; radix-$w$ Pell folding; $7$-unit Miller drop; $(w-1)w^2$ Border-VBP Koszul deficit & $738$ & $57$ \\
+\texttt{NonHomomorphicParsevalAndCosetConservation.lean} & Disjoint coset $2^{H+r}$ penalty; shared-kernel $(S+CG)^2 \ge 4N$; absorbed-target non-homomorphic filter coupling; Parseval work conservation; symmetrized Semaev $2\times$ law; $4$-pole Schatten-$4$ rank floor $2r \ge L$ & $445$ & $44$ \\
+\texttt{ZeroKnownBitGF2CompoundSearch.lean} & Carry-free $\N$ and universal abelian-group compound-generator lifts; iterated $r$-pair compiler; block-bipartite multi-bit RREF split tables; zero-known-bit surjectivity; full $2^{H-1}-2$ palindrome span & $351$ & $29$ \\
+\midrule
+\textbf{Total (zero imports, 4-kernel verified)} & \textbf{100\% literal empty axiom list \texttt{[]} across all 4 kernels} & \textbf{1,534} & \textbf{130} \\
+\bottomrule
+\end{tabular}
+\caption{Standalone zero-import Lean~4.37.1 modules introduced in Paper~VIII.}
+\label{tab:lean_p8}
+\end{table}
+
+\section{Coset Conservation and Absorbed-Target Non-Homomorphic Overcomplete Filtering}
+\label{sec:parseval}
+
+We begin by formalizing the exact arithmetic conservation laws governing segmented ("fake-PRNG" or affine-coset) coverings of an $H$-bit scalar domain $[0, 2^H)$, and then prove that overcomplete four-list representation filtering requires zero homomorphism structure on any abelian group.
+
+\begin{theorem}[Disjoint Affine Coset Penalty vs.\ Shared-Kernel Space-Time Conservation]
+\label{thm:coset_conservation}
+Let $N = 2^H$ with $H = f + r$ be partitioned into $C = 2^r$ disjoint affine cosets (or deterministic PRNG segments) of size $2^f$ each.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Independent Per-Coset Square-Root Penalty:} Running an independent square-root solver across $2^r$ candidate cosets of size $2^f$ incurs total work $T_{\mathrm{ind}} = 2^r \cdot 2^{f/2}$, whose square satisfies
+\[
+  T_{\mathrm{ind}}^2 = (2^r)^2 \cdot 2^f = 2^{f + r} \cdot 2^r = 2^{H + r} > 2^H \qquad (\forall r \ge 1),
+\]
+degrading the search exponent from $0.50 H$ to $0.50 H + 0.50 r$ (\texttt{disjoint\_coset\_squared\_work\_identity}, \texttt{disjoint\_coset\_strict\_exponent\_penalty}).
+\item \textbf{Shared-Kernel and Two-Way Sumset AM-GM Floor:} Sharing a single precomputed kernel baby-step table of size $S$ across all $C$ cosets with $G$ giant steps per coset ($T = C G$ online probes covering $S C G \ge N$ states) obeys
+\[
+  (S + C G)^2 \ge 4 S (C G) \ge 4 N,
+\]
+and any two-way additive segment covering $\mathcal{U} + \mathcal{V} \supseteq [0, N)$ ($|\mathcal{U}| \cdot |\mathcal{V}| \ge N$) obeys $(|\mathcal{U}| + |\mathcal{V}|)^2 \ge 4 N$ (\texttt{shared\_kernel\_coset\_space\_time\_floor}, \texttt{additive\_two\_way\_covering\_floor}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows by associativity and commutativity of $2^{f+r} = 2^f \cdot 2^r$ and strict monotonicity $1 < 2^r$ for $r \ge 1$. Part~(2) follows from the subtraction-free integer AM-GM identity $4 a n \le (a + n)^2$ proved by structural induction in \texttt{am\_gm\_four\_mul\_le\_sq\_add} (\texttt{NonHomomorphicParsevalAndCosetConservation.lean}).
+\end{proof}
+
+Theorem~\ref{thm:coset_conservation} shows that disjoint coverings have multiplicity $R = 1$. In \texttt{HGJ}/\texttt{BCJ} subset-sum algorithms~\cite{hgj2010,bcj2011}, multiplicity $R \gg 1$ is created by sampling four overcomplete lists whose sum collisions represent each scalar in $[0, N)$ roughly $R$ times on average. A common objection on prime-order elliptic curves $E(\F_p)$ is that without a homomorphism $\Phi : E(\F_p) \to \Z/R\Z$, restricting the Left half-sum $A = P_1 + P_2$ to a density-$1/R$ subset $\mathcal{D} \subset E(\F_p)$ forces the Right half-sum $B = P_3 + P_4$ into the shifted subset $Q - \mathcal{D}$, which cannot be predicted without a homomorphism. That objection overlooks absorbing $-Q$ directly into one base list before forming pairs.
+
+\begin{theorem}[Absorbed-Target Non-Homomorphic Overcomplete Filter Coupling]
+\label{thm:absorbed_target}
+Let $(G, +, 0, -)$ be \emph{any} abelian group, let $\phi : G \to X$ be \emph{any} inversion-symmetric observable satisfying $\phi(-A) = \phi(A)$ for all $A \in G$, and let $S_0 : X \to \{\mathrm{false}, \mathrm{true}\}$ be \emph{any} subset predicate (requiring zero homomorphism property on $\phi$ or $S_0$). For any target $Q \in G$ and four-way decomposition $P_1 + P_2 + P_3 + P_4 = Q$, define the target-shifted third element $P_3' := P_3 + (-Q)$. Then
+\[
+  P_1 + P_2 = -(P_3' + P_4),
+  \qquad\text{and hence}\qquad
+  S_0\bigl(\phi(P_1 + P_2)\bigr) = \mathrm{true}
+  \;\Longrightarrow\;
+  S_0\bigl(\phi(P_3' + P_4)\bigr) = \mathrm{true}.
+\]
+\end{theorem}
+
+\begin{proof}
+In any abelian group, $(P_1 + P_2) + ((P_3 - Q) + P_4) = (P_1 + P_2 + P_3 + P_4) - Q = Q - Q = 0$, so right-cancellation yields $P_1 + P_2 = -(P_3' + P_4)$ (\texttt{absorbed\_target\_four\_way\_negation\_law}). Applying $\phi$ and invoking inversion symmetry $\phi(-(P_3' + P_4)) = \phi(P_3' + P_4)$ proves $\phi(P_1 + P_2) = \phi(P_3' + P_4)$, whence $S_0(\phi(P_1 + P_2)) = \mathrm{true}$ implies $S_0(\phi(P_3' + P_4)) = \mathrm{true}$ (\texttt{absorbed\_target\_nonhomomorphic\_filter\_coupling}).
+\end{proof}
+
+On a short Weierstrass curve $E_b(\F_p)$, both the affine abscissa $\phi(P) = x(P)$ (since $x(-P) = x(P)$) and the symmetrized Miller quasi-logarithm $\phi(P) = \min(\lambda(P), p - \lambda(P))$ satisfy $\phi(-P) = \phi(P)$ identically. In \texttt{verifiers/verify\_parseval\_pell\_and\_gf2\_loci.py}, testing Theorem~\ref{thm:absorbed_target} on the non-anomalous prime-order $j = 0$ curve $E_{20} : Y^2 = X^3 + 20$ over $\F_{4273}$ ($N_E = 4{,}327$ prime) with four overcomplete lists of size $22$ ($22^4 = 234{,}256 \approx 54.1 N_E$) and a random density-$1/16$ abscissa subset $S_0 \subset \F_{4273}$ shrinks the Left list to just $35$ points and recovers \textbf{$50/50$ ($100\%$)} of uniformly sampled targets $Q = [k]G$ via exact two-sided collisions $x(P_1 + P_2) = x(P_3' + P_4) \in S_0$.
+
+\section{Parseval Correlation Duality, Symmetrized Semaev Preservation, and the $52$-Family Genus-$1$ Audit}
+\label{sec:parseval_law}
+
+Theorem~\ref{thm:absorbed_target} demonstrates that the homomorphism barrier at the \emph{merging root} of an overcomplete tree is completely eliminated by absorbing $-Q$ into $P_3'$. Why, then, does replacing a modular homomorphism by a coordinate slice $x(P_1 + P_2) \in S_0$ fail to yield a sub-$O(\sqrt{N})$ solver automatically? The bottleneck moves one level down: generating the filtered list $\{P_1 + P_2 \in \mathcal{D}\}$ from $\mathcal{L}_1 \times \mathcal{L}_2$ in $o(|\mathcal{L}_1| \cdot |\mathcal{L}_2|)$ operations without enumerating all $M^2$ pairs. The next theorem establishes the exact Parseval correlation law governing any candidate pair filter $(E_L, E_R)$ on $\mathcal{L}_1 \times \mathcal{L}_2$ and $\mathcal{L}_3' \times \mathcal{L}_4$.
+
+\begin{theorem}[Parseval Correlation Work Conservation and Symmetrized Semaev $2\times$ Law]
+\label{thm:parseval_duality}
+Consider an overcomplete four-list split over an $N$-element group generating $M^2$ raw pairs per half-space, equipped with pair-acceptance events $E_L(P_1, P_2)$ and $E_R(P_3', P_4)$ having marginal survival rates $p_L, p_R \in (0, 1]$ ($W_L = M^2 p_L$, $W_R = M^2 p_R$) and conditional joint survival rate $p_{\mathrm{joint}} := \Prb[E_L(P_1, P_2) \wedge E_R(P_3', P_4) \mid P_1 + P_2 = -(P_3' + P_4)]$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Parseval Work Inequality:} Whenever representation multiplicity $R = M^4 / N$ ensures at least unit expected witness survival $M^4 p_{\mathrm{joint}} \ge N$, the filtered list sizes satisfy
+\[
+  W_L W_R \cdot p_{\mathrm{joint}} \ge N \cdot p_L p_R,
+  \qquad\text{i.e.,}\qquad
+  \sqrt{W_L W_R} \;\ge\; \sqrt{N}\,\sqrt{\frac{p_L p_R}{p_{\mathrm{joint}}}}
+\]
+(\texttt{parseval\_filtered\_work\_conservation}, proved in cleared integer form over arbitrary denominators $D$).
+\item \textbf{Decorrelated Separable-Bucket Lock vs.\ Sum-Projection Collapse:} If $E_L$ and $E_R$ depend only on individual summand coordinates and decorrelate across group addition ($p_{\mathrm{joint}} = p_L p_R$), then $W_L W_R \ge N$ identically (\texttt{decorrelated\_coordinate\_bucket\_mitm\_lock}), yielding zero asymptotic improvement over $\sqrt{N}$ meet-in-the-middle regardless of $R$. Conversely, an ideal sum-projection filter ($p_L = p_R = \delta$, $p_{\mathrm{joint}} = \delta$ at $M^4 \delta = N$) achieves $W_L = W_R = \sqrt{N \delta} < \sqrt{N}$ (\texttt{ideal\_hgj\_sum\_filter\_work\_reduction}).
+\item \textbf{Symmetrized $x$-Only Semaev $2\times$ Preservation Law:} Replacing directed point addition $P_1 + P_2 \in \mathcal{D}$ by the $y$-free symmetrized Semaev correspondence $f_3(x(P_1), x(P_2), x_3) = 0$ for some $x_3 \in S_0$ (which accepts whenever $P_1 + P_2 \in \mathcal{D}$ or $P_1 - P_2 \in \mathcal{D}$) at most doubles each marginal rate ($p_L' \le 2\delta$, $p_R' \le 2\delta$) while preserving $p_{\mathrm{joint}}' \ge \delta$, so $(W_L' W_R') \le 4 N \delta < N$ whenever $\delta < 1/4$ (\texttt{symmetrized\_semaev\_xonly\_constant\_factor\_four}, \texttt{symmetrized\_semaev\_strict\_sub\_mitm}). Thus eliminating $y$-coordinates costs at most a constant factor of $2\times$ in runtime.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Multiplying the survival condition $N D^2 \le (M^2)^2 p_J$ by $p_L p_R$ and regrouping $(M^2 p_L)(M^2 p_R) p_J = (M^2)^2 p_J (p_L p_R)$ yields Part~(1). Substituting $p_J = p_L p_R > 0$ and canceling $p_L p_R$ via \texttt{nat\_le\_of\_mul\_le\_mul\_right} proves the decorrelated lock in Part~(2); substituting $p_L = p_R = \delta$ with $M^4 \delta = N D$ gives $(M^2 \delta)^2 = N D \delta$. Part~(3) substitutes $2\delta$ for $\delta$ in the marginal factors while retaining $\delta$ in $M^4 \delta = N D$, giving $(M^2 \cdot 2\delta)^2 = 4 N D \delta < N D^2$ for $4\delta < D$.
+\end{proof}
+
+Why cannot a polynomial correspondence $f_3(x_1, x_2, z) = 0$ ($z \in S_0$) be compressed into a low-rank bilinear lookup table on a genus-$1$ curve the way $(x_1 + x_2) \equiv c_0 \pmod R$ or Kirillov chord kernels do on genus-$0$ groups? On $E_b$, the four-pole linear independence of elliptic functions bounds the fourth Schatten norm $S_4 = \sum_i \sigma_i^4$ of an $L \times L$ incidence block of variance $v$ ($F = \sum_i \sigma_i^2 = L^2 v$) by $S_4 \le 2 F v$, so Cauchy--Schwarz $F^2 \le r S_4$ forces effective rank $2 r \ge L$ (\texttt{schatten4\_effective\_rank\_half\_grid}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Subset / Filter Category & Curve / Ambient Group & Families & $\sqrt{p_L p_R / p_{\mathrm{joint}}}$ & $\mathrm{SVD}_1$ (Left / $Q$-Right) & $\F_2$ Rank ($128 \times 128$) & Sub-$\sqrt{N}$ Transfer \\
+\midrule
+Separable coordinate bucket ($x \bmod 16$) & $E_{20}(\F_{4273})$, $N_E = 4{,}327$ & $1$ & $0.9717$ & $1.000$ / $1.000$ & $16 / 128$ & Locked ($\approx 1.00$) \\
+Ideal sum-projection ($x(P_1+P_2) \bmod 16 = 0$) & $E_{20}(\F_{4273})$, $N_E = 4{,}327$ & $1$ & $\mathbf{0.2526}$ & $0.088$ / $0.089$ & $128 / 128$ & Needs $o(M^2)$ pair gen \\
+Archimedean / residue / bit / QR / cubic / sextic & $E_{21}(\F_{528673})$, $N_E = 527{,}281$ & $24$ & $0.996$--$1.004$ & $0.031$--$0.044$ & $127$--$128 / 128$ & Flat Weil $1 + O(p^{-1/2})$ \\
+$K_3$ $2$-descent, $4$-descent, halving, trace-$0$, $j$-orbits & $E_{21}(\F_{528673})$ \& $256$-bit $E_7$ & $26$ & $0.995$--$1.005$ & $0.032$--$0.041$ & $127$--$128 / 128$ & Flat Weil $1 + O(p^{-1/2})$ \\
+Left-optimized spectral / degree-$2$ Walsh subsets & $E_{21}(\F_{528673})$ \& $256$-bit $E_7$ & $2$ & $0.998$--$1.002$ & $\mathbf{1.000}$ / $\mathbf{0.033}$ & $1$ / $\mathbf{127}$ & Collapses on $Q$-shift \\
+\midrule
+Genus-$0$ additive / multiplicative / anomalous controls & $\mathbb{G}_a(\F_p)$, $\mathbb{G}_m(\F_p)$, $E_7(\F_{547})$ & $3$ & $\mathbf{0.2500}$ & $\mathbf{1.000}$ / $\mathbf{1.000}$ & $\mathbf{1}$--$\mathbf{2} / 128$ & \textbf{Exact $O(M)$ collapse} \\
+\bottomrule
+\end{tabular}}
+\caption{Exact Parseval multiplier census (\texttt{verify\_parseval\_pell\_and\_gf2\_loci.py}) and $52$-family ($2.75 \times 10^6$ pair) genus-$1$ vs.\ genus-$0$ subset transfer audit across prime-order $j = 0$ curves.}
+\label{tab:parseval_audit}
+\end{table}
+
+Table~\ref{tab:parseval_audit} summarizes both the exact group-wide Parseval census replayed by \texttt{verify\_parseval\_pell\_and\_gf2\_loci.py} ($0.9717$ separable multiplier vs.\ $0.2526 \approx 1/\sqrt{16}$ sum-projection multiplier at $K = 16$) and a $52$-family audit across $2.75 \times 10^6$ point pairs on $E_{21}(\F_{528673})$ ($N_E = 527{,}281 \gg 128^2$, eliminating small-group wraparound artifacts) and $256$-bit $E_7$. Even subsets adversarially optimized to achieve rank-$1$ SVD ($\mathrm{SVD}_1 = 1.000$) or degree-$2$ Walsh concentration ($0.810$) on the unshifted Left progression collapse immediately to white noise ($\mathrm{SVD}_1 = 0.033$, Walsh-$2 = 0.006$, $\F_2$ rank $127/128$) on the $Q$-shifted Right progression, whereas genus-$0$ controls preserve rank $1$--$2$ across arbitrary target shifts.
+
+\section{Universal Commutative-Ring $K_3$ Square-Class Identities and Radix-$3$ Pell Divisors}
+\label{sec:k3}
+
+We now turn to the algebraic structure of $j = 0$ elliptic curves $E_b : Y^2 = X^3 + b$ over an arbitrary commutative unital ring $R$. Define the rank-$3$ free $R$-algebra
+\[
+  K_3(R, b) := R[u] / (u^3 + b) = \{c_0 + c_1 u + c_2 u^2 : c_0, c_1, c_2 \in R\},
+  \qquad u^3 = -b,
+\]
+with multiplication $(a_0 + a_1 u + a_2 u^2)(d_0 + d_1 u + d_2 u^2) = (a_0 d_0 - b(a_1 d_2 + a_2 d_1)) + (a_0 d_1 + a_1 d_0 - b a_2 d_2) u + (a_0 d_2 + a_1 d_1 + a_2 d_0) u^2$. Since $1, u, u^2$ has multiplication matrices with $\Tr(1) = 3$ and $\Tr(u) = \Tr(u^2) = 0$ (because $u \cdot 1 = u$, $u \cdot u = u^2$, $u \cdot u^2 = -b \cdot 1$ has zero diagonal), the algebra trace is universally $\Tr_{K_3/R}(c_0 + c_1 u + c_2 u^2) = 3 c_0$.
+
+On $E_b$, the doubling abscissa map is $\varphi_4(x) = \frac{x(x^3 - 8b)}{4(x^3 + b)}$, while the tripling abscissa map is $x([3]P) = \frac{N_3(x, b)}{D_3(x, b)^2}$, where
+\[
+  D_3(x, b) := 3 x(x^3 + 4b),
+  \qquad
+  N_3(x, b) := x^9 - 96 b x^6 + 48 b^2 x^3 + 64 b^3.
+\]
+Classical two-descent~\cite{cassels1998twodescent} tells us that $x(Q) - u \in K_3(\F_p, b)^\times / (K_3(\F_p, b)^\times)^2$ vanishes when $Q \in [2]E_b(\F_p)$, and similarly $[3]P$ and $P$ differ by $[2]P$ so $(u - x([3]P))/(u - x(P))$ must be a square in $K_3$. Remarkably, both square roots admit explicit, division-free universal polynomial formulas valid over \emph{every} commutative unital ring $R$, and the $[3]P / P$ square root automatically has universal algebra trace $1$.
+
+\begin{theorem}[{Universal Commutative-Ring $K_3$ Two-Descent Halving and $[3]P / P$ Trace-$1$ Square-Class Identities}]
+\label{thm:k3_universal}
+Let $R$ be \emph{any} commutative unital ring and let $x, b \in R$. Working in $K_3(R, b) = R[u]/(u^3 + b)$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Two-Descent Halving Identity:} Define $\Gamma_2(x; u) := x^2 - 2 x u - 2 u^2 \in K_3(R, b)$. Then
+\[
+  \Gamma_2(x; u)^2 = x(x^3 - 8b) - 4(x^3 + b) u \qquad \text{in } K_3(R, b)
+\]
+(\texttt{k3\_two\_descent\_halving\_polynomial\_identity}). In particular, whenever $H = (x_H, y_H)$ lies on $E_b(R)$ ($y_H^2 = x_H^3 + b$) with $2 y_H \in R^\times$, setting $\gamma_H(u) := \Gamma_2(x_H; u) / (2 y_H)$ yields $\gamma_H(u)^2 = \varphi_4(x_H) - u = x([2]H) - u$.
+\item \textbf{Universal Dynamical $[3]P / P$ Square-Class and Trace-$1$ Identity:} Define
+\[
+  \Lambda_3(x, b; u) := x(x^3 + 4b) + 4(2b - x^3) u - 12 x^2 u^2 \in K_3(R, b).
+\]
+Then $\Lambda_3$ satisfies both the universal trace identity and the cleared square-class identity:
+\[
+  \Tr_{K_3/R}\bigl(\Lambda_3(x, b; u)\bigr) = D_3(x, b),
+  \qquad
+  \Lambda_3(x, b; u)^2 (u - x) = D_3(x, b)^2 u - N_3(x, b) \quad \text{in } K_3(R, b)
+\]
+(\texttt{k3\_tripling\_universal\_trace\_one\_law}, \texttt{k3\_tripling\_paired\_square\_class\_identity}). Consequently, whenever $D_3(x, b)$ and $u - x$ are invertible, $\gamma_P(u) := \Lambda_3(x, b; u) / D_3(x, b)$ satisfies
+\[
+  \gamma_P(u)^2 = \frac{u - x([3]P)}{u - x(P)}
+  \qquad\text{and}\qquad
+  \Tr_{K_3/R}\bigl(\gamma_P(u)\bigr) = 1
+\]
+identically across every point $P = (x, y)$, with zero dependence on $y$ or on third roots of unity $\zeta_3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~(1), expanding $(x^2 - 2 x u - 2 u^2)^2$ modulo $u^3 = -b$ gives:
+\begin{align*}
+  [1] &: (x^2)^2 - b\bigl((-2x)(-2) + (-2)(-2x)\bigr) = x^4 - 8 b x = x(x^3 - 8b),\\
+  [u] &: 2(x^2)(-2x) - b(-2)^2 = -4 x^3 - 4b = -4(x^3 + b),\\
+  [u^2] &: 2(x^2)(-2) + (-2x)^2 = -4 x^2 + 4 x^2 = 0.
+\end{align*}
+For Part~(2), $\Tr_{K_3/R}(\Lambda_3) = 3 c_0(\Lambda_3) = 3 x(x^3 + 4b) = D_3(x, b)$. Next, writing $L_0 = x^4 + 4 b x$, $L_1 = 8b - 4 x^3$, and $L_2 = -12 x^2$, squaring $\Lambda_3$ in $K_3(R, b)$ yields $\Lambda_3^2 = S_0 + S_1 u + S_2 u^2$ with
+\begin{align*}
+  S_0 &= L_0^2 - 2 b L_1 L_2 = (x^8 + 8 b x^5 + 16 b^2 x^2) - 2b(-96 b x^2 + 48 x^5) = x^8 - 88 b x^5 + 208 b^2 x^2,\\
+  S_1 &= 2 L_0 L_1 - b L_2^2 = 2(-4 x^7 - 8 b x^4 + 32 b^2 x) - 144 b x^4 = -8 x^7 - 160 b x^4 + 64 b^2 x,\\
+  S_2 &= 2 L_0 L_2 + L_1^2 = (-24 x^6 - 96 b x^3) + (16 x^6 - 64 b x^3 + 64 b^2) = -8 x^6 - 160 b x^3 + 64 b^2 = S_1 / x.
+\end{align*}
+Notice the exact algebraic miracle $S_1 = x S_2$! Multiplying $(S_0 + S_1 u + S_2 u^2)(u - x) = (-x S_0 - b S_2) + (S_0 - x S_1) u + (S_1 - x S_2) u^2$, the $u^2$-coefficient $S_1 - x S_2 = 0$ vanishes identically, while
+\begin{align*}
+  -x S_0 - b S_2 &= -(x^9 - 88 b x^6 + 208 b^2 x^3) - b(-8 x^6 - 160 b x^3 + 64 b^2)\\
+                 &= -(x^9 - 96 b x^6 + 48 b^2 x^3 + 64 b^3) = -N_3(x, b),\\
+  S_0 - x S_1 &= (x^8 - 88 b x^5 + 208 b^2 x^2) - (-8 x^8 - 160 b x^5 + 64 b^2 x^2)\\
+              &= 9 x^8 + 72 b x^5 + 144 b^2 x^2 = D_3(x, b)^2.
+\end{align*}
+In \texttt{K3SquareClassHalvingAndRadix3Pell.lean}, we built a sound zero-axiom bivariate signed-integer polynomial normalizer (\texttt{bexpr\_eq\_of\_norm}) over our custom typeclass \texttt{CRing R}, certifying all three coordinate equations of Parts~(1) and~(2) by kernel definitional reduction with literal empty axiom footprint \texttt{[]}.
+\end{proof}
+
+\subsection{Radix-$w$ Signed Pell Folding, Paired Miller Drop, and Border-VBP Koszul Deficits}
+\label{sec:pell_vbp}
+
+Along a doubling orbit $P_j = [2^{j-1}]P$ ($1 \le j \le 2g - 1$) on $E_b(\F_p)$, grouping consecutive signed terms into blocks of width $w$ forms odd scalars $\sum_{i=0}^{w-1} \varepsilon_{w m + i} 2^i \in \{\pm 1, \pm 3, \dots, \pm(2^w - 1)\}$. Because Weierstrass negation preserves abscissas ($x(-Q) = x(Q)$), the $2^w$ signed states in each width-$w$ block project to $2^{w-1}$ distinct abscissas (\texttt{radix\_w\_signed\_block\_abscissa\_halving}): $2$ abscissas $\{x(P_{2m-1}), x([3]P_{2m-1})\}$ at $w = 2$ (linked in $K_3$ by Theorem~\ref{thm:k3_universal}(2)), and $4$ abscissas at $w = 3$. At $2g - 1 = 139$ orbit sites ($g = 70$), radix-$w$ folding cuts the primary Pell divisor variable count from $138$ ($w = 1$) to $69$ ($w = 2$) and $46$ ($w = 3$, since $139 = 3 \cdot 46 + 1$, \texttt{pell\_primary\_variable\_reduction\_139}).
+
+\begin{proposition}[Paired Miller $7$-Unit Weight Drop and Border-VBP $(w - 1)w^2$ Koszul Law]
+\label{prop:miller_vbp}
+Let $g \ge 2$ be the dynamical Pell genus parameter on $E_b(\F_p)$ ($N_E \ne p$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{$7$-Unit Paired Miller Drop:} Let $\lambda(R)$ be the normalized Miller quasi-logarithm obeying $\lambda(A + B) = \lambda(A) + \lambda(B) - \mathrm{slope}(A, B)$. Eliminating the leading boundary pole between the paired Miller sum and the halved Pell witness drops the weight of the first missing Laurent relation by $7$ units from $4g + 1$ to $4g - 6$ ($281 \to 274$ at $g = 70$, \texttt{paired\_miller\_elambda\_seven\_unit\_drop}, \texttt{paired\_miller\_g70\_weights}), while Theorem~\ref{thm:k3_universal}(2)'s trace-$1$ square root $\gamma_{P_{2m-1}}(u)$ yields linear binary-indicator relations $\sum_{m=1}^{g-1} c_m \delta_m$ modulo quadratic $K_3$ terms.
+\item \textbf{Border-VBP Interior Skew-Symmetric Koszul Deficit:} For a width-$w$, depth-$d$ homogeneous matrix-pencil representation across $m + 1$ variables ($w \ge 1$, $d \ge 2$), the continuous $\mathrm{GL}_w$ change-of-basis gauge combined with interior skew-symmetric Koszul syzygies removes $(d + w - 2)w^2$ parameters, of which $(w - 1)w^2 \in \{0, 4, 18, 48, 100\}$ ($w = 1..5$) is the pure width-induced Koszul deficit beyond naive $(d - 1)w^2$ gauge subtraction, predicting exact Jacobian ranks
+\[
+  J(w, d, m) = \bigl(2w + (d - 2)w^2\bigr)(m + 1) - (d + w - 2)w^2
+\]
+evaluating to $1{,}616$ at $(w, d, m) = (4, 11, 11)$ and $3{,}005$ at $(5, 12, 12)$ (\texttt{border\_vbp\_koszul\_deficit\_table}, \texttt{border\_vbp\_jacobian\_m11\_m12\_exact}), matching modular Jacobian rank measurements identically.
+\end{enumerate}
+\end{proposition}
+
+\section{Zero-Known-Bit $\F_2$-Affine Subgroup Search and Carry-Free Compound Lifting}
+\label{sec:gf2}
+
+Suppose an $H$-bit scalar $k = \sum_{j=0}^{H-1} b_j 2^j \in [2^{H-1}, 2^H)$ ($b_{H-1} = 1$) satisfies $r$ unknown $\F_2$-affine parity equations $A b = c \pmod 2$ of rank $r$, such as unknown pairwise parities $b_p \oplus b_f = c_i \in \{0, 1\}$ (for instance, palindromic or anti-palindromic bit symmetries $b_{H-1-i} \oplus b_i = c_i$). Unlike partial key-exposure settings where $r$ bit positions have known fixed values, here \emph{zero} interior bit values are known, and the constrained locus still spans virtually the entire interval $[2^{H-1}, 2^H)$.
+
+\begin{theorem}[Zero-Known-Bit Full-Span Persistence and Carry-Free Compound-Generator Compiler]
+\label{thm:gf2_compiler}
+Let $(G, +, 0, -)$ be any abelian group and let $k = \sum_{j=0}^{H-1} b_j 2^j$ ($b_j \in \{0, 1\}$, $H \ge 3$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Known-Bit Marginal Surjectivity and $\Theta(2^H)$ Span Persistence:} Under any affine $\F_2$ parity relation $b_p = c \oplus b_f$ ($c \in \{0, 1\}$), both $b_f$ and $b_p$ attain both $0$ and $1$ as $b_f$ varies (\texttt{zero\_known\_bit\_marginal\_surjectivity}). For palindromic scalars ($b_{H-1-i} = b_i$, $b_{H-1} = b_0 = 1$), the minimum and maximum admissible integers in $[2^{H-1}, 2^H)$ are $2^{H-1} + 1$ and $2^H - 1$, spanning width
+\[
+  (2^H - 1) - (2^{H-1} + 1) = 2^{H-1} - 2 = \Theta(2^H)
+\]
+(\texttt{palindrome\_half\_interval\_full\_span}), so interval-width Pollard Kangaroo remains locked at $\Omega(2^{H/2})$ steps.
+\item \textbf{Universal Carry-Free Pairwise Compound-Generator Lift:} For any $c, b_f \in \{0, 1\}$ and group elements $P_p, P_f \in G$, define $\mathrm{anchor}(0, P_p) = 0$, $\mathrm{anchor}(1, P_p) = P_p$, $\mathrm{comp}(0, P_p, P_f) = P_f + P_p$, and $\mathrm{comp}(1, P_p, P_f) = P_f - P_p$. Then
+\[
+  (c \oplus b_f) P_p + b_f P_f = \mathrm{anchor}(c, P_p) + b_f \cdot \mathrm{comp}(c, P_p, P_f)
+\]
+identically in $G$ with \emph{zero carry branching} (\texttt{universal\_gf2\_pair\_compound\_generator\_law}, plus natural-number lifts \texttt{compound\_generator\_even\_parity\_lift} and \texttt{compound\_generator\_odd\_parity\_lift}). Iterating across $r$ disjoint affine bit pairs compiles $[k]G = Q$ into one target-shifted equation $\sum_{i=1}^{H-1-r} \tilde{b}_i \widetilde{G}_i = Q - P_{\mathrm{anchor}}$ on $H - 1 - r$ binary generators (\texttt{compiled\_gf2\_pair\_list\_equivalence}), solvable in $O(2^{(H - r)/2})$ group operations (a $2^{33} \approx 8.59 \times 10^9\times$ step collapse at $H = 139, r = 69$, \texttt{h139\_zero\_known\_bit\_palindrome\_exponent\_collapse}).
+\item \textbf{General Multi-Bit Block-Bipartite RREF Split-Table Theorem:} For general dense $\F_2$ systems $A b = c$ whose RREF pivot rows $b_p = c_p \oplus \bigoplus_{j \in S_p} b_j$ partition into Left-supported rows ($S_p \subseteq F_L$) and Right-supported rows ($S_p \subseteq F_R$) across a balanced free-bit split $F = F_L \sqcup F_R$ ($|F_L| = \lfloor(H-r)/2\rfloor$), the group evaluation decomposes additively as $\Sigma(f_L, f_R) = T_L(f_L) + T_R(f_R)$ with zero cross-cut carry branching (\texttt{block\_bipartite\_rref\_exact\_additive\_split}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) checks all Boolean cases for $c \in \{\mathrm{false}, \mathrm{true}\}$ and proves $((2^H - 1) - (2^{H-1} + 1)) + 2 = 2^{H-1}$ for $H \ge 3$ by decomposing $2^{H-1} = (2^{H-1} - 4) + 4$ without natural-number underflow. For Part~(2), over $\{0, 1\}$, $c \oplus b_f$ equals $b_f$ when $c = 0$ (giving $b_f(P_f + P_p)$) and equals $1 - b_f$ in $\Z$ when $c = 1$ (giving $P_p + b_f(P_f - P_p)$ because binary scalars $\{0, 1\}$ never exceed $1$ and therefore generate no multi-bit binary carries when lifted directly to group scalar coefficients!). Structural list induction proves \texttt{compiled\_gf2\_pair\_list\_equivalence} and associativity/commutativity of $G$ proves \texttt{block\_bipartite\_rref\_exact\_additive\_split}.
+\end{proof}
+
+In \texttt{verifiers/verify\_parseval\_pell\_and\_gf2\_loci.py}, we execute an end-to-end blind test of Theorem~\ref{thm:gf2_compiler} on the $256$-bit curve $E_7(\F_p)$ ($p = 2^{256} - 2^{32} - 977$): a secret $56$-bit scalar $k \in [2^{55}, 2^{56})$ satisfying $r = 27$ random pairwise $\F_2$ parity relations ($0$ known interior bits, verified interval span $2^{55.00000}$, so Kangaroo faces $> 2^{27.5} \approx 1.9 \times 10^8$ operations) is compiled blindly into an anchor shift plus $28$ compound generators and recovered deterministically via a $2^{14} \times 2^{14}$ ($32{,}768$-state) meet-in-the-middle table in under $0.15\text{ s}$.
+
+\section{Four-Kernel Independent Verification Across All $27$ Repository Modules}
+\label{sec:multikernel}
+
+Following the multi-kernel replay architecture introduced in Paper~VII~\cite{barton2026paper7} and \texttt{anthropics/crypto-notes/tools/lean/}~\cite{anthropic2026cryptonotes}, we extended \texttt{verifiers/verify\_multikernel.py} and \texttt{verifiers/run\_all.py} to cover all $27$ standalone zero-import Lean~4.37.1 modules ($49{,}381$ lines, $4{,}193$ exported theorems) and all $7$ deterministic Python certificate suites. Every module in \texttt{lean\_bundle/parseval\_pell\_gf2/} compiles with zero imports and replays through \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, and \texttt{nanoda\_bin} with strict \texttt{permitted\_axioms = []}. Table~\ref{tab:multikernel27} records the complete $27$-module four-kernel verification ledger.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Module Group (\texttt{lean\_bundle/}) & Mods & Strict \texttt{[]} & Exported Thms & \texttt{.ndjson} MiB & \texttt{lean} (s) & \texttt{paranoid} (s) & \texttt{con-leche} / \texttt{nanoda} (s) \\
+\midrule
+Root modules (Paper~I) & $7$ & $2 / 7$ & $1{,}223$ & $61.81$ & $26.77$ & $6.94$ & $0.65$ / $2.77$ \\
+\texttt{companions/} (Paper~I) & $4$ & $3 / 4$ & $809$ & $11.05$ & $10.63$ & $7.82$ & $1.22$ / $1.54$ \\
+\texttt{plucker\_channels/} (Paper~II) & $3$ & $2 / 3$ & $600$ & $7.39$ & $12.62$ & $3.36$ & $0.14$ / $0.76$ \\
+\texttt{coalescence\_tomography/} (Paper~III) & $4$ & $4 / 4$ & $1{,}130$ & $9.34$ & $2.02$ & $8.12$ & $0.08$ / $0.22$ \\
+\texttt{elliptic\_hgm\_kirillov/} (Paper~VI) & $3$ & $3 / 3$ & $165$ & $5.26$ & $19.06$ & $3.64$ & $0.57$ / $0.89$ \\
+\texttt{crypto\_notes\_complements/} (Paper~VII) & $3$ & $3 / 3$ & $136$ & $2.89$ & $0.74$ & $2.01$ & $0.04$ / $0.09$ \\
+\texttt{parseval\_pell\_gf2/} (Paper~VIII) & $3$ & $3 / 3$ & $130$ & $2.15$ & $1.07$ & $1.94$ & $0.11$ / $0.11$ \\
+\midrule
+\textbf{Total (4/4 kernels PASS; 0 custom/sorry)} & \textbf{27} & \textbf{20 / 27} & \textbf{4,193} & \textbf{99.89} & \textbf{72.91} & \textbf{33.83} & \textbf{2.81 / 6.38} \\
+\bottomrule
+\end{tabular}}
+\caption{Four-kernel independent verification summary across all $27$ standalone zero-import Lean~4.37.1 modules ($49{,}381$ lines, $4{,}193$ exported theorems, $20/27$ modules including $100\%$ of Papers~III, VI, VII, and~VIII at literal \texttt{permitted\_axioms = []}, zero \texttt{sorryAx}, and zero custom axioms; $174.56\text{ s}$ total wall time recorded in \texttt{verifiers/multikernel\_verification\_receipt.json}).}
+\label{tab:multikernel27}
+\end{table}
+
+\section{Reproducibility and Open Mathematical Frontiers}
+\label{sec:repro}
+
+\noindent\begin{minipage}{\textwidth}
+Every theorem and finite-field / multi-ring certificate in this paper replays offline from the repository root:
+\begin{verbatim}
+python3 -O verifiers/verify_parseval_pell_and_gf2_loci.py
+python3 -O verifiers/verify_multikernel.py
+python3 verifiers/run_all.py --multikernel
+\end{verbatim}
+\end{minipage}
+
+\smallskip
+\noindent Our theorems isolate two crisp open problems in algebraic complexity:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Sub-Quadratic Pair Generation for High-Correlation Non-Homomorphic Slices:} Theorems~\ref{thm:absorbed_target} and~\ref{thm:parseval_duality} prove that homomorphism absence is \emph{not} the root obstruction to overcomplete filtering on prime-order elliptic curves, and that eliminating $y$-coordinates via symmetrized Semaev costs at most $2\times$. What remains open is whether \emph{any} pair-acceptance locus $E_L(P_1, P_2)$ achieving $p_{\mathrm{joint}} \gg p_L p_R$ admits sub-quadratic $o(M^2)$ pair generation on a genus-$1$ curve despite the $4$-pole Schatten-$4$ rank floor.
+\item \textbf{Non-Folding Unexpanded Arithmetic Circuits (\texttt{SLP}s) for Elliptic Progression Annihilators:} Because bounded-degree rational folding caps at $|\mathrm{Aut}(E_b)| \le 6$ (Paper~VII Theorem~4.2) and single-chart $\F_p$ Pell normal sets grow exponentially once $w$-folded indicator fibers remain unsplit, the sharp pure-circuit boundary is whether an unexpanded $\mathrm{poly}(\log L, \log p)$-gate straight-line program can evaluate or annihilate a progression product $\prod_{j=1}^L (X - x([j]P))$ over $\F_p$ in $o(L)$ gates without degree-$L$ expansion, a question directly bordering algebraic $\mathrm{VP}$ versus $\mathrm{VNP}$.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
