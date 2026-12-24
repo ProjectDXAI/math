@@ -52,9 +52,39 @@
       "r3_cm": 111,
       "r4": 211,
       "r4_cm": 224,
-      "r5_crossing_gt_256": true
+      "r5_crude_crossing_gt_256": true
     }
   },
-  "elapsed_sec": 0.286,
+  "part27_subspace_degeneration_and_r5_r6": {
+    "live_lambda_q0_adv_L1": [
+      {
+        "p": 31,
+        "N": 21,
+        "adv_L1_over_p2_adj": 1.1488
+      },
+      {
+        "p": 43,
+        "N": 31,
+        "adv_L1_over_p2_adj": 1.2321
+      },
+      {
+        "p": 67,
+        "N": 79,
+        "adv_L1_over_p2_adj": 1.2625
+      }
+    ],
+    "r5_8d_fiber_pred56_rank7": "56/56",
+    "universal_under_rank_cases": 2869,
+    "exact_hadamard_bits": {
+      "r5_raw": 143,
+      "r5_cm": 159,
+      "r5_2M_raw": 233,
+      "r5_2M_cm": 249,
+      "r6_raw": 229,
+      "r6_cm": 248,
+      "r7_crossing": 337
+    }
+  },
+  "elapsed_sec": 0.308,
   "status": "PASS"
 }
