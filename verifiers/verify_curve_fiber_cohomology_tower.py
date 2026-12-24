@@ -448,6 +448,83 @@ def main() -> int:
         },
     }
 
+    # --- 7. Part 28: Effective Mod-p Elimination (r=7..46), All-r Multi-Pinched Collisions & Over-Rank ---
+    # 7a. Blockwise p^{1/2} Rank Rigidity (r<=46 raw, r<=45 CM), All s>=2 impossible (r<=40), HKZ explicit (r<=14)
+    require(46 ** 46 < (1 << 255) < P_SECP, "Blockwise raw r=46 failed")
+    require(9 * (45 ** 45) < (1 << 255) < P_SECP, "Blockwise CM r=45 failed")
+    require(3 * ((2 * 40) ** 40) < (1 << 255) < P_SECP, "Joint covolume s>=2 r=40 CM failed")
+    hkz_checks = {}
+    for rr in [7, 8, 10, 12, 14]:
+        s_int = math.isqrt(2 * rr + 1) + 1
+        B_int = ((2 + s_int) ** 2) * (2 * rr)
+        lhs_cm = 9 * ((2 * rr) ** 2) * (B_int ** (2 * rr - 1))
+        rhs_sq = (4 ** (2 * rr - 1)) * (1 << 255)
+        require(lhs_cm < rhs_sq, f"Exact integer HKZ CM certificate failed at r={rr}")
+        hkz_checks[f"r{rr}"] = {"s": s_int, "B": B_int, "margin_bits": rhs_sq.bit_length() - lhs_cm.bit_length()}
+
+    # 7b. Counterexample disproving naive s_rel(G_red) <= d_col + Theorem P28-B1 all-r multi-pinched collision law
+    def rk_w0_formula(rr, uj, wj, cj):
+        return min(uj + wj - cj, rr + wj, rr + uj, 2 * rr + 1)
+    require(rk_w0_formula(4, 6, 1, 1) == 5 and (9 - 6) > 2, "w1=w3=w5 r=4 counterexample mismatch")
+    require(rk_w0_formula(5, 8, 2, 2) == 7 and (11 - 7) > 2, "w1=w3=w5 r=5 counterexample mismatch")
+
+    adv_collisions = [
+        (4, list(range(9)), [0, 1, 2, 1, 4, 1, 6, 7, 8], True),
+        (5, list(range(11)), [0, 1, 2, 1, 4, 1, 6, 7, 8, 9, 10], True),
+        (5, [0, 1, 2, 1, 4, 1, 6, 7, 8, 9, 10], [0, 1, 2, 3, 4, 5, 6, 7, 6, 9, 6], True),
+        (6, list(range(13)), [0, 1, 2, 1, 4, 1, 6, 1, 8, 9, 10, 11, 12], True),
+        (5, list(range(11)), [0, 1, 1, 3, 4, 5, 6, 7, 8, 9, 10], False),
+        (5, [0, 1, 1, 1, 4, 5, 4, 7, 8, 9, 10], [0, 1, 2, 2, 4, 5, 6, 5, 8, 9, 8], False),
+    ]
+    for rr, um, wm, del_even in adv_collisions:
+        mm = 2 * rr + 1
+        mult = {}
+        for kk in range(mm):
+            for edge in [(um[kk], wm[kk]), (um[(kk + 1) % mm], wm[kk])]:
+                mult[edge] = mult.get(edge, 0) + 1
+        du = mm - len(set(um))
+        dw = mm - len(set(wm))
+        E_act = []
+        dE = 0
+        for edge, me in mult.items():
+            if me % 2 == 1:
+                E_act.append(edge); dE += me - 1
+            elif del_even:
+                dE += me
+            else:
+                E_act.append(edge); dE += me - 1
+        u_act = set(e[0] for e in E_act); w_act = set(e[1] for e in E_act)
+        u_dead = len(set(um)) - len(u_act); w_dead = len(set(wm)) - len(w_act)
+        deg_u = {u: 0 for u in u_act}; deg_w = {w: 0 for w in w_act}
+        for u, w in E_act:
+            deg_u[u] += 1; deg_w[w] += 1
+        u1 = sum(1 for u in u_act if deg_u[u] == 1)
+        w1 = sum(1 for w in w_act if deg_w[w] == 1)
+        exU = sum(max(0, deg_u[u] - 2) for u in u_act)
+        exW = sum(max(0, deg_w[w] - 2) for w in w_act)
+        require(2 * (u_dead + w_dead) + u1 <= dE and 2 * (u_dead + w_dead) + w1 <= dE, "Parity bound failed")
+        jY2 = (2 * rr + 1 + exU // 2 + dw + w_dead) if len(w_act) <= rr + 1 else max(
+            (2 * rr + 1) + max(0, (rr + exU // 2) - (len(w_act) - rr - 1)), 2 * rr + 2 + exU)
+        jY1 = (2 * rr + 1 + exW // 2 + du + u_dead) if len(u_act) <= rr + 1 else max(
+            (2 * rr + 1) + max(0, (rr + exW // 2) - (len(u_act) - rr - 1)), 2 * rr + 2 + exW)
+        require(min(jY1, jY2) <= 2 * rr + 2 + du + dw, f"Theorem P28-B1 failed at r={rr}")
+
+    # 7c. Theorem P28-B2 (All-r over-rank Phi(delta) budget) & P28-B3 (exact duality checks)
+    or_cases = 0
+    for rr in range(2, 16):
+        for dd in range(1, rr):
+            for tt in range(rr + 1, 2 * rr + 1):
+                or_cases += 1
+                require(rr * max(0, tt - 2 * dd) <= tt * (rr - dd), f"Over-rank Phi failed at {rr},{tt},{dd}")
+    receipt["part28_minkowski_covolume_and_allr_matroids"] = {
+        "blockwise_max_r_raw": 46,
+        "blockwise_max_r_cm": 45,
+        "all_s_ge_2_impossible_max_r_cm": 40,
+        "hkz_s1_explicit_cm_checks": hkz_checks,
+        "adversarial_multi_pinched_collisions_passed": f"{len(adv_collisions)}/{len(adv_collisions)}",
+        "overrank_phi_cases_passed": or_cases,
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

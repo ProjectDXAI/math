@@ -2,7 +2,7 @@
 """Unified runner for the ProjectDXAI/math verification suite.
 
 Replays all twelve deterministic Python certificate verifiers and (unless --python-only
-is passed) all 40 standalone zero-import Lean 4.37.1 modules under bare `lean`.
+is passed) all 41 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the independent 4-kernel audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`) with
 planted-fault self-testing.
@@ -67,7 +67,7 @@ def find_lean_binary() -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
     parser.add_argument("--python-only", action="store_true", help="Run only the 12 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 40 zero-import Lean 4 modules.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 41 zero-import Lean 4 modules.")
     parser.add_argument("--multikernel", action="store_true", help="Also run the 4-kernel independent Lean audit.")
     args = parser.parse_args()
 
@@ -80,8 +80,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 40:
-            raise RuntimeError(f"Expected 40 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 41:
+            raise RuntimeError(f"Expected 41 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

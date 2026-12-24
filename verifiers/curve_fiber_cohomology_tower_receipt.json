@@ -85,6 +85,40 @@
       "r7_crossing": 337
     }
   },
-  "elapsed_sec": 0.308,
+  "part28_minkowski_covolume_and_allr_matroids": {
+    "blockwise_max_r_raw": 46,
+    "blockwise_max_r_cm": 45,
+    "all_s_ge_2_impossible_max_r_cm": 40,
+    "hkz_s1_explicit_cm_checks": {
+      "r7": {
+        "s": 4,
+        "B": 504,
+        "margin_bits": 154
+      },
+      "r8": {
+        "s": 5,
+        "B": 784,
+        "margin_bits": 130
+      },
+      "r10": {
+        "s": 5,
+        "B": 980,
+        "margin_bits": 93
+      },
+      "r12": {
+        "s": 6,
+        "B": 1536,
+        "margin_bits": 46
+      },
+      "r14": {
+        "s": 6,
+        "B": 1792,
+        "margin_bits": 5
+      }
+    },
+    "adversarial_multi_pinched_collisions_passed": "6/6",
+    "overrank_phi_cases_passed": 1120
+  },
+  "elapsed_sec": 0.201,
   "status": "PASS"
 }
