@@ -190,6 +190,20 @@
     },
     "paving_spine_collapse_annihilation_checked": 17710
   },
-  "elapsed_sec": 0.25,
+  "part32_unconditional_r7_and_circuit_fibration": {
+    "r": 7,
+    "op_norm_exponent": "4/15",
+    "tc0_exponent": "7/30",
+    "secp256k1_tc0_bits": 59.7333,
+    "M7_exact": 319557,
+    "gate1_r7_t12_hadamard_cm_ok": true,
+    "gate1_r7_delta1_t13_k_max_cm": 196,
+    "dual_lattice_flag_identities_checked": 291,
+    "r7_non_fam2_configs_checked": 747719,
+    "r7_non_fam2_failures": 0,
+    "r7_fam2_configs_checked": 157383,
+    "r7_sole_fam2_topologies_sealed": "182/182"
+  },
+  "elapsed_sec": 0.647,
   "status": "PASS"
 }

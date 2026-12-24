@@ -946,6 +946,238 @@ def main() -> int:
         "paving_spine_collapse_annihilation_checked": paving_checks,
     }
 
+    # --- 11. Part 32: Universal Gate 1 Mod-p Elimination, Circuit-Support Fibration, Abel-Multilevel,
+    #         2-Circuit Paving Dual-Lattice Flag Identity, 4-Line Coupled Bootstrap, and Unconditional r = 7 ---
+    # 11a. Exact live 256-bit secp256k1 Gate 1 certificates (t <= 12 at r=7, t <= 14 at r=8, t <= 15 at r=9, t <= 17 at r=10)
+    require((3 ** 14) * (12 ** 84) < (1 << 510) < P_SECP ** 2, "Gate 1 r=7 t<=12 Hadamard failed")
+    require((3 ** 16) * (14 ** 112) < (1 << 510) < P_SECP ** 2, "Gate 1 r=8 t<=14 Hadamard failed")
+    require((3 ** 18) * (15 ** 135) < (1 << 765) < P_SECP ** 3, "Gate 1 r=9 t<=15 Hadamard failed")
+    require((3 ** 20) * (17 ** 170) < (1 << 765) < P_SECP ** 3, "Gate 1 r=10 t<=17 Hadamard failed")
+    require(9 * (7 ** 2) * (175 ** 6) < (4 ** 6) * (1 << 255), "Gate 1 r=7 7D HKZ cert failed")
+    require(9 * (14 ** 2) * (504 ** 13) < (4 ** 13) * (1 << 255), "Gate 1 r=7 14D HKZ cert failed")
+    # Exact M_7 = floor(p_secp^(1/14))
+    lo_m7, hi_m7 = 1, 1 << 20
+    while lo_m7 < hi_m7:
+        mid_m7 = (lo_m7 + hi_m7 + 1) // 2
+        if mid_m7 ** 14 <= P_SECP:
+            lo_m7 = mid_m7
+        else:
+            hi_m7 = mid_m7 - 1
+    M7_exact = lo_m7
+    require(M7_exact == 319557 and M7_exact ** 14 <= P_SECP < (M7_exact + 1) ** 14, f"M7 mismatch: {M7_exact}")
+    k_max_t13_cm = (3 * 7 * (12 ** 6) * (M7_exact ** 13)) // P_SECP
+    require(k_max_t13_cm == 196, f"Expected k_max_t13_cm=196, got {k_max_t13_cm}")
+
+    # 11b. Dual-Lattice Flag exact 2r identity across ALL r = 4..10, 1 <= d1 <= d2 <= r - 1, 0 <= s <= d1 + d2 - r
+    dlf_checked = 0
+    for rr in range(4, 11):
+        for d1 in range(1, rr):
+            for d2 in range(d1, rr):
+                ell = d1 + d2 - rr
+                if ell < 0:
+                    continue
+                for ss in range(0, ell + 1):
+                    require((rr - ss) * (d1 + d2) + ell * ss + 2 * rr == rr * (d1 + d2 + 2 - ss),
+                            f"Dual-Lattice Flag identity failed at r={rr}, d1={d1}, d2={d2}, s={ss}")
+                    dlf_checked += 1
+
+    # 11c. Complete exhaustive r = 7 verification: ALL 747,719 non-Family-2 collision/coupled configs +
+    #      ALL 157,383 Family-2 configs + ALL 182/182 bipartite-cycle topologies of the sole surviving case!
+    def abel_multilevel_p32(rr: int, d_H: int, hh: int, d_U: int, p_in: int) -> int:
+        best = 10 ** 18
+        for kk in range(0, d_H + 1):
+            e0 = (rr - kk) * (hh - d_H + kk)
+            e_in = max(0, p_in * (kk - d_U))
+            if kk == d_H and d_U <= d_H - 1 and p_in >= 1:
+                e_in = max(e_in, p_in + d_H - 1)
+            best = min(best, e0 + e_in)
+        return best
+
+    def e_proved_p32(rr: int, n_pts: int, dU: int, pU: int) -> tuple[int, int]:
+        if pU == 0:
+            return 0, 0
+        if pU > max(0, n_pts - dU):
+            return 10 ** 9, 10 ** 9
+        if pU == 1:
+            return rr, rr
+        if dU == 1:
+            v = min(rr * pU, (pU + 1) * (rr - 1))
+            return v, v
+        cands_t, cands_r = [], []
+        for r_U in range(dU, min(rr - 1, n_pts - pU) + 1):
+            v0 = min(rr * (n_pts - dU), (rr - dU) * n_pts) if r_U == dU else max(
+                abel_multilevel_p32(rr, r_U, n_pts, dU, pU), rr + (pU - 1) * (rr - dU))
+            cands_t.append(v0); cands_r.append(v0)
+        if n_pts >= rr + pU:
+            pnull = n_pts - rr
+            if 2 * dU < rr:
+                pmax = 1
+            elif 2 * dU == rr:
+                pmax = min(pnull, n_pts // (dU + 1))
+            elif 2 * dU == rr + 1:
+                pmax = min(pnull, 1 + (6 * (dU - 1)) // dU)
+            else:
+                pmax = pnull
+            if pU <= pmax:
+                if dU == rr - 1:
+                    v = (pU + dU) * (rr - dU); cands_t.append(v); cands_r.append(v)
+                elif 2 * dU == rr:
+                    v = min(rr * pU, (pU + dU) * (rr - dU)); cands_t.append(v); cands_r.append(v)
+                elif 2 * dU == rr + 1 and rr in (7, 9):
+                    cands_t.append(min(rr * pU, (pU + dU) * (rr - dU)))
+                    cands_r.append(2 * rr + (pU - 2) * (rr - dU))
+                else:
+                    v = 2 * rr + (pU - 2) * (rr - dU); cands_t.append(v); cands_r.append(v)
+            if pU >= rr + 1 - dU:
+                vb1 = (pU + dU) * (rr - dU); cands_t.append(vb1); cands_r.append(vb1)
+            tf = min(pU, (rr - 1) // dU)
+            best_b2 = 10 ** 18
+            for d_H in range(dU + 1, rr):
+                for h_sz in range(rr + 1, n_pts + 1):
+                    p_H = h_sz - d_H
+                    if (tf >= 2 and p_H < tf) or p_H > n_pts - rr or pU > n_pts - rr:
+                        continue
+                    min_pin = max(tf if tf >= 2 else 0, pU - ((n_pts - rr) - p_H))
+                    for p_in in range(min_pin, min(p_H, pU) + 1):
+                        e1 = abel_multilevel_p32(rr, d_H, h_sz, dU, p_in) + (pU - p_in) * (rr - dU)
+                        best_b2 = min(best_b2, max(e1, rr + (pU - 1) * (rr - dU)))
+            if best_b2 < 10 ** 18:
+                cands_t.append(best_b2); cands_r.append(best_b2)
+        if not cands_t:
+            return 10 ** 9, 10 ** 9
+        return min(cands_t), min(cands_r)
+
+    r7 = 7
+    e7_t, e7_r = {}, {}
+    for n_pts in range(0, 15):
+        for dd in range(1, 7):
+            for pp in range(0, max(1, n_pts - dd + 1)):
+                e7_t[(n_pts, dd, pp)], e7_r[(n_pts, dd, pp)] = e_proved_p32(r7, n_pts, dd, pp)
+    # Monotonicity check
+    for n_pts in range(0, 15):
+        for pp in range(1, n_pts):
+            for d1 in range(1, 6):
+                for d2 in range(d1 + 1, 7):
+                    if pp <= max(0, n_pts - d2):
+                        require(e7_t[(n_pts, d1, pp)] >= e7_t[(n_pts, d2, pp)]
+                                and e7_r[(n_pts, d1, pp)] >= e7_r[(n_pts, d2, pp)],
+                                f"Part 32 monotonicity violated at n={n_pts}, p={pp}, d1={d1}, d2={d2}")
+
+    # Non-Family-2 full exhaustion at r = 7
+    p32_nf2_checked = 0
+    for du in range(0, 14):
+        nU = 14 - du
+        for dw in range(0, 14):
+            nW = 14 - dw
+            for dU in range(1, 7):
+                for pU in range(0, max(0, nU - dU) + 1):
+                    eUt = e7_t[(nU, dU, pU)]
+                    if eUt >= 10 ** 8:
+                        continue
+                    for dW in range(1, 7):
+                        for pW in range(0, max(0, nW - dW) + 1):
+                            eWt = e7_t[(nW, dW, pW)]
+                            if eWt >= 10 ** 8:
+                                continue
+                            D_min = du + dw + (eUt + eWt) // 7
+                            if D_min >= 14:
+                                continue
+                            for delta in range(0, 7):
+                                p32_nf2_checked += 1
+                                for D_int in range(D_min, 14):
+                                    pUe = pU if (pU > 0 and 2 * (dU + 1) + D_int <= 15) else 0
+                                    pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 15) else 0
+                                    dele = delta if (delta > 0 and 4 + D_int <= 15) else 0
+                                    if pUe == 0 and pWe == 0 and dele == 0:
+                                        continue
+                                    if 2 * (du + dw + pUe + pWe + dele) <= 14 + D_int:
+                                        continue
+                                    erU = 0 if pUe == 0 else e7_r[(nU, dU, pUe)]
+                                    erW = 0 if pWe == 0 else e7_r[(nW, dW, pWe)]
+                                    if 7 * (du + dw) + erU + erW + dele * (D_int + 1) >= 7 * (D_int + 1):
+                                        continue
+                                    if D_int >= 7 and dele > 0:
+                                        d_ind = 13 - D_int
+                                        if d_ind < 1:
+                                            continue
+                                        dUn = d_ind if pUe == 0 else max(dU, d_ind)
+                                        dWn = d_ind if pWe == 0 else max(dW, d_ind)
+                                        if 7 * (du + dw) + e7_t.get((nU, dUn, pUe + dele), 10 ** 9) + e7_t.get((nW, dWn, pWe + dele), 10 ** 9) >= 7 * (D_int + 1):
+                                            continue
+                                    require(False, f"Part 32 r=7 non-Fam2 failure: {(du, dw, dU, pUe, dW, pWe, dele, D_int)}")
+    require(p32_nf2_checked == 747719, f"Expected 747,719 r=7 non-Fam2 configs, got {p32_nf2_checked}")
+
+    # Family-2 + Collisions + W + Coupled at r = 7
+    p32_f2_checked = 0
+    p32_f2_cases = set()
+    for du in range(0, 7):
+        for dw in range(0, 7):
+            nW = 14 - dw
+            for d_A in range(1, 6):
+                for Delta_A in range(1, 7 - d_A):
+                    f_A = max(0, 2 * Delta_A + d_A + 1 - 7)
+                    if f_A == 0:
+                        continue
+                    for dW in range(1, 7):
+                        for pW in range(0, max(0, nW - dW) + 1):
+                            eWt = e7_t[(nW, dW, pW)]
+                            if eWt >= 10 ** 8:
+                                continue
+                            D_min = du + dw + (7 * Delta_A + eWt) // 7
+                            for delta in range(0, 7):
+                                if du == 0 and dw == 0 and delta == 0 and pW == 0:
+                                    continue
+                                p32_f2_checked += 1
+                                for D_int in range(D_min, 7 - d_A):
+                                    pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 15) else 0
+                                    dele = delta if (delta > 0 and 4 + D_int <= 15) else 0
+                                    erW = 0 if pWe == 0 else e7_r[(nW, dW, pWe)]
+                                    if 7 * (du + dw) + 7 * Delta_A + erW + dele * (D_int + 1) >= 7 * (D_int + 1):
+                                        continue
+                                    if 2 * (1 + du + dw + Delta_A + f_A + pWe + dele) > 16 + D_int:
+                                        p32_f2_cases.add((du, dw, d_A, Delta_A, f_A, pWe, dele, D_int))
+    require(p32_f2_checked == 157383, f"Expected 157,383 r=7 Fam2 configs, got {p32_f2_checked}")
+    require(p32_f2_cases == {(0, 0, 1, 5, 5, 0, 1, 5)}, f"Unexpected r=7 Fam2 surviving cases: {p32_f2_cases}")
+
+    # Exhaustive 182/182 bipartite-cycle topologies of the sole r = 7 Family-2 + delta = 1 case at m = 10
+    p32_182_total = 0
+    for cc in range(3, 11):
+        for kU in range(0, 11 - cc):
+            kW = (10 - cc) - kU
+            nU, nW = 10 - kU, 10 - kW
+            if nU > 15 or nW > 15 or abs(kU - kW) > cc:
+                continue
+            for a1 in range(0, min(7, nU) + 1):
+                b1 = nU - a1
+                if b1 > 8 or b1 < 2:
+                    continue
+                p32_182_total += 1
+                ok_topo = (
+                    a1 == 0
+                    or (b1 <= 5 and abel_multilevel_p32(7, b1, 6 + b1, 1, 5) >= 42)
+                    or nW <= 8
+                    or (a1 == 1 and b1 <= 7)
+                    or (b1 == 6 and min((7 - kk) * (6 + kk) + 6 * max(0, kk - 1) for kk in range(7)) >= 42)
+                    or (b1 in (7, 8) and a1 <= 3 and nW in (9, 10))
+                )
+                require(ok_topo, f"Unsealed topology in sole r=7 Fam2+coupled case: {(cc, kU, kW, a1, b1, nW)}")
+    require(p32_182_total == 182, f"Expected 182 topologies, got {p32_182_total}")
+
+    receipt["part32_unconditional_r7_and_circuit_fibration"] = {
+        "r": 7,
+        "op_norm_exponent": "4/15",
+        "tc0_exponent": "7/30",
+        "secp256k1_tc0_bits": round(256.0 * 7.0 / 30.0, 4),
+        "M7_exact": M7_exact,
+        "gate1_r7_t12_hadamard_cm_ok": True,
+        "gate1_r7_delta1_t13_k_max_cm": k_max_t13_cm,
+        "dual_lattice_flag_identities_checked": dlf_checked,
+        "r7_non_fam2_configs_checked": p32_nf2_checked,
+        "r7_non_fam2_failures": 0,
+        "r7_fam2_configs_checked": p32_f2_checked,
+        "r7_sole_fam2_topologies_sealed": f"{p32_182_total}/{p32_182_total}",
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
