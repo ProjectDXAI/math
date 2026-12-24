@@ -171,6 +171,25 @@
     "book_spine_self_sealing_checked": 1945,
     "r14_adversary_minus1_seal": "37 = 37"
   },
-  "elapsed_sec": 0.243,
+  "part31_general_matroid_schmidt_and_coupled_corners": {
+    "exact_faithful_r4_book_M2_count": 3983760,
+    "max_alpha_tuples_verified": 31668,
+    "family2_r7_to_r10_mixed_exceptions": 0,
+    "family2_r7_to_r10_pw0_exceptions": 39,
+    "r2_valid_022_over_M8": {
+      "M2": 22.0625,
+      "M3": 30.2515,
+      "M4": 33.0209,
+      "M5": 38.4325
+    },
+    "r2_invalid_031_collapse_over_M7": {
+      "M2": 18.75,
+      "M3": 20.759,
+      "M4": 19.9189,
+      "M5": 20.4856
+    },
+    "paving_spine_collapse_annihilation_checked": 17710
+  },
+  "elapsed_sec": 0.25,
   "status": "PASS"
 }

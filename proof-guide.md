@@ -1,16 +1,16 @@
 # Proof and Audit Guide (`ProjectDXAI/math`)
 
-This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`35` modules, `54,511` lines, `4,562` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
+This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`44` modules, `62,647` lines, `5,182` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
 
 ## 1. One-Command Bare-Kernel and Four-Kernel Verification
 
 Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.1`) and `python3` (`sympy`, `numpy`) can replay the entire repository offline, and toolchains carrying `leanchecker-paranoid`, `con-leche`, and `nanoda_bin` can additionally run the planted-fault-tested 4-kernel replay:
 
 ```bash
-# Run all 35 zero-import Lean 4 modules + all 11 Python verifiers
+# Run all 44 zero-import Lean 4 modules + all 12 Python verifiers
 python3 verifiers/run_all.py
 
-# Run independent 4-kernel audit across all 35 Lean 4 modules
+# Run independent 4-kernel audit across all 44 Lean 4 modules
 python3 -O verifiers/verify_multikernel.py
 ```
 
@@ -29,7 +29,8 @@ for f in \
   lean_bundle/variational_kangaroo_jump_oracle/*.lean \
   lean_bundle/parseval_pell_gf2/*.lean \
   lean_bundle/border_ideals_elliptic_tc0/*.lean \
-  lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean; do
+  lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean \
+  lean_bundle/curve_fiber_cohomology_tower/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -44,6 +45,7 @@ python3 -O verifiers/verify_variational_kangaroo_and_jump_oracle.py
 python3 -O verifiers/verify_parseval_pell_and_gf2_loci.py
 python3 -O verifiers/verify_border_ideals_and_elliptic_tc0.py
 python3 -O verifiers/verify_zeta_cocycle_nonabelian_rigidity.py
+python3 -O verifiers/verify_curve_fiber_cohomology_tower.py
 ```
 
 ## 2. Exact Claim-to-Kernel Map (Where Formal Proofs End and Finite Certificates Begin)
@@ -65,6 +67,7 @@ python3 -O verifiers/verify_zeta_cocycle_nonabelian_rigidity.py
 | **Non-homomorphic overcomplete Parseval duality, universal $K _ 3$ Pell descent & zero-known-bit $\mathbb{F} _ 2$ subgroup search** | [`parseval_pell_gf2/NonHomomorphicParsevalAndCosetConservation.lean`](lean_bundle/parseval_pell_gf2/NonHomomorphicParsevalAndCosetConservation.lean) (`44` `[]` thms), [`K3SquareClassHalvingAndRadix3Pell.lean`](lean_bundle/parseval_pell_gf2/K3SquareClassHalvingAndRadix3Pell.lean) (`57` `[]` thms), [`ZeroKnownBitGF2CompoundSearch.lean`](lean_bundle/parseval_pell_gf2/ZeroKnownBitGF2CompoundSearch.lean) (`29` `[]` thms) | [Paper X](papers/10_nonhomomorphic_parseval_pell_and_gf2_loci/main.pdf) & [`verifiers/verify_parseval_pell_and_gf2_loci.py`](verifiers/verify_parseval_pell_and_gf2_loci.py): `50/50` absorbed-target uniform recoveries without homomorphism, Parseval correlation census (`0.9717` vs `0.2526` at $K = 16$), universal `CRing` $K _ 3 = R[u]/(u^3+b)$ halving and $[3]P/P$ trace-1 square-class checks across $\mathbb{Z}$, $\mathbb{Z}/2^{64}\mathbb{Z}$, and `69/69` 256-bit blocks, Border-VBP `[1616, 3005]`, and blind 56-bit zero-known-bit $\mathbb{F} _ 2$ recovery in `32,768` states |
 | **Non-natural border circuit root-defect ideals ($\overline{\mathcal{V} _ m}$), 3-branch deep slack, 2D $\sqrt{\mathrm{dVP}}$ log-removal & effective Katz-2001 $N^{1/6}$ threshold bounds** | [`border_ideals_elliptic_tc0/BoundaryAVmSquareRootDefectTower.lean`](lean_bundle/border_ideals_elliptic_tc0/BoundaryAVmSquareRootDefectTower.lean) (`36` `[]` thms), [`Round2BoundaryADeepSlackThreeBranch.lean`](lean_bundle/border_ideals_elliptic_tc0/Round2BoundaryADeepSlackThreeBranch.lean) (`32` `[]` thms), [`BoundaryBDvpLeibnizAndGos2.lean`](lean_bundle/border_ideals_elliptic_tc0/BoundaryBDvpLeibnizAndGos2.lean) (`25` `[]` thms), [`BoundaryBLiveSecp256k1ConcreteCertificates.lean`](lean_bundle/border_ideals_elliptic_tc0/BoundaryBLiveSecp256k1ConcreteCertificates.lean) (`15` `[]` thms), [`Round2BoundaryBEffectiveX4AndSubgroup.lean`](lean_bundle/border_ideals_elliptic_tc0/Round2BoundaryBEffectiveX4AndSubgroup.lean) (`24` `[]` thms) | [Paper XI](papers/11_border_circuit_ideals_and_logfree_elliptic_tc0/main.pdf) & [`verifiers/verify_border_ideals_and_elliptic_tc0.py`](verifiers/verify_border_ideals_and_elliptic_tc0.py): constructive $\mathcal{V} _ 4$ inverse synthesis (`50/50` planted, `80/200` random), all-$m$ Iterated Square-Root Defect Tower (`1, 4, 11, 26, 57`) and full catalecticant fooling separation (`9/9, 17/17, 33/33`), 3-branch deep-slack collapse (`[4,1,3], [11,4,7], [26,11,15]`) + weight-2 $D=80$ fifth-root slack + $\overline{\mathbb{F} _ p}$ resultant exclusions, `70x` $S _ 4^4$ drop (`ROBP >= 2^87`, `MAJ o LTF >= 1,657,000`), 2-shift GOS Betti `12/13`, unconditional Katz-2001 & LCI `1,536`-bit 256-bit `secp256k1` $N^{1/6}$ floors (`>= 660,000`, `>= 928,000`, `>= 1.799B`), Gauss-sum $\mu _ 6$ identity (`< 10^{-10}`), and dual-partition Kronecker + CM $\beta$-dilation spike collapse |
 | **Zero-squaring `Zeta-Var-SOTA-F` / `Staged-Zeta`, non-abelian & Witt rigidity, and $S _ {2k}$ completion barrier** | [`zeta_cocycle_nonabelian_rigidity/ZetaCocycleNonAbelianCore.lean`](lean_bundle/zeta_cocycle_nonabelian_rigidity/ZetaCocycleNonAbelianCore.lean) (`69` `[]` thms): `sym_sum_cauchy_cancellation`, `sym_diff_cauchy_cancellation`, `sylvester_displacement_rank4`, `cocycle_associativity_telescoping`, `universal_zeta_dominance_identity`, `zeta_and_staged_rational_pareto_certs`, `secp256k1_odd_prime_and_order_cert`, `canon_even_involution_even_branch` / `_odd_branch`, `nonabelian_cocycle_conjugation_rigidity`, `heisenberg_conjugation_commutator`, `heisenberg_exponential_zeta_identity`, `coprime_order_homomorphism_trivial`, `isogeny_phi3_subtraction_free_nat`, `witt_carry_range_constructive`, `witt_p1_carry_coboundary_constructive`, `universal_s2k_completion_barrier`, `rectangular_reshaping_catalan_floor`, `s8_tc0_exponent_leap` | [Paper XII](papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity/main.pdf) & [`verifiers/verify_zeta_cocycle_nonabelian_rigidity.py`](verifiers/verify_zeta_cocycle_nonabelian_rigidity.py): live 256-bit `secp256k1` zeta cocycle, Cauchy/Sylvester collapse (`8 -> 4 -> 1`), 3-isogeny pullback, `GL_r` triviality ($r \le 500$) vs. supersingular `GL_2` (`169/169`), live 512/768-bit $W _ 2/W _ 3$ Witt carries vs. anomalous $p = 353$ Smart $p$-adic DLPs, rational Bellman certificates (`0.9380x` GPU / `0.9334x` CPU), `14,336/14,336` verified live keys (`0.9440x` `FieldM`), and exact $\#\mathcal{X} _ 6(\mathbb{F} _ {13}) = 26{,}802$ |
+| **Curve-fiber log-free $p^{5/16}$, all-$k$ $S _ {2k}$ M. Riesz, unconditional single-fixed-$\xi$ $r = 2..6$ (`2^{59.08}`), effective mod-$p$ elimination through $r = 14 / 40 / 45$, Partial/Block-Freeing, and General Matroid Schmidt bounds** | [`curve_fiber_cohomology_tower/*.lean`](lean_bundle/curve_fiber_cohomology_tower/) (`9` modules, `8,136` lines, `620` literal `[]` thms): `S8CurveFiberBreakthrough` (`31`), `MultiLimbFiberTower` (`78`), `UnconditionalCohomologyTower` (`74`), `UniversalAllRPeelingAndR4Core` (`45`), `SubspaceDegenerationAndR5R6Core` (`63`), `MinkowskiCovolumeAndAllRMatroidsCore` (`80`), `PartialFreeingAndMatroidNoGoCore` (`73`), `NestedAndCoupledBlockFreeingCore` (`87`), `GeneralMatroidSchmidtAndCoupledCornersCore` (`89`) | [Paper XIII](papers/13_curve_fiber_cohomology_tower/main.pdf) & [`verifiers/verify_curve_fiber_cohomology_tower.py`](verifiers/verify_curve_fiber_cohomology_tower.py): Crandall $K = 1$ bijection & log-free $p^{5/16}$ (`2^{48.00}`), all-$k$ $S _ {2k}$ M. Riesz ($C _ {\mathrm{rect}} < k + 3/5$), exact live $E _ 0(\mathbb{F} _ p)$ fiber/DFT checks ($p \le 823$), exact unshifted-difference Hadamard through $r = 6$ (`2^{59.08}`), three-tier mod-$p$ certificates through $r = 14 / 40 / 45$, exact $r \ge 7$ $c_{\mathrm{short}}$ falsification & $r = 15$ $Y_\Pi$ seal, exact faithful $r = 4, d_0 = 2, k = 3$ book count (`3,983,760` at $M = 2$), Max-$\alpha$ & Family-2 $r = 7..10$ exhaustion, and exact $r = 2$ 4-corner valid `(0,2,2)` vs invalid `(0,3,1)` collapse |
 
 ## 3. Explicit Cryptographic Scope Boundary (No Alarmism, No Galactic Claims)
 

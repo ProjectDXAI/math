@@ -6,7 +6,7 @@ authors:
     given-names: "T.J."
     alias: "poof"
   - name: "DX Research Group"
-date-released: "2026-12-23"
+date-released: "2026-12-24"
 url: "https://github.com/ProjectDXAI/math"
 repository-code: "https://github.com/ProjectDXAI/math"
 license: MIT
@@ -32,3 +32,6 @@ identifiers:
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity"
     description: "Paper XII: Zero-Squaring Weierstrass Zeta-Cocycle Kangaroo Walks, Unconditional Non-Abelian and Witt-Vector Cocycle Rigidity, and the Exact S_2k Completion-Triangle Barrier on secp256k1"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/13_curve_fiber_cohomology_tower"
+    description: "Paper XIII: Curve-Fiber Reduction, Tame Arrangement Cohomology Vanishing, and the Unconditional Multi-Limb Tower Beyond p^{5/16} on secp256k1"
