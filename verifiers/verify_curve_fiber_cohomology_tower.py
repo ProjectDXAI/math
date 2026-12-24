@@ -1178,6 +1178,313 @@ def main() -> int:
         "r7_sole_fam2_topologies_sealed": f"{p32_182_total}/{p32_182_total}",
     }
 
+    # 13. Part 33: Sylvester-Hadamard Gate 1, All-r safe2, Shift-Invariant Corank-c, & Unconditional r = 8, 9, 10!
+    p33_gate1 = {}
+    for rr in (8, 9, 10):
+        lo_m, hi_m = 1, 1 << (256 // (2 * rr) + 2)
+        while lo_m < hi_m:
+            mid_m = (lo_m + hi_m + 1) // 2
+            if mid_m ** (2 * rr) <= P_SECP:
+                lo_m = mid_m
+            else:
+                hi_m = mid_m - 1
+        M_rr = lo_m
+        require(M_rr ** (2 * rr) <= P_SECP < (M_rr + 1) ** (2 * rr), f"Exact M_{rr} failed")
+        t_tgt = 2 * rr - 2
+        require(
+            (3 ** (2 * rr)) * ((t_tgt + 1) ** (rr * (t_tgt + 1))) < (2 ** (2 * rr * t_tgt)) * ((1 << 255) ** 2),
+            f"Sylvester-Hadamard r={rr} failed",
+        )
+        s_r = math.isqrt(rr + 2)
+        if s_r * s_r < rr + 2:
+            s_r += 1
+        B_r = ((2 + s_r) ** 2) * rr
+        require(9 * (rr ** 2) * (B_r ** (rr - 1)) < (4 ** (rr - 1)) * (1 << 255), f"rD HKZ r={rr} failed")
+        s_2r = math.isqrt(2 * rr + 2)
+        if s_2r * s_2r < 2 * rr + 2:
+            s_2r += 1
+        B_2r = ((2 + s_2r) ** 2) * (2 * rr)
+        require(9 * ((2 * rr) ** 2) * (B_2r ** (2 * rr - 1)) < (4 ** (2 * rr - 1)) * (1 << 255), f"2rD HKZ r={rr} failed")
+        k_max_sylv = (3 * rr * ((2 * rr - 1) ** rr) * (M_rr ** (2 * rr - 1))) // ((2 ** (2 * rr - 2)) * P_SECP)
+        p33_gate1[str(rr)] = {"M_r": M_rr, "B_r": B_r, "B_2r": B_2r, "k_max_sylv": k_max_sylv}
+
+    # Exact all-r safe2 and Shift-Invariant Corank-c identities
+    safe2_ids = 0
+    for rr in range(3, 13):
+        for s_i in range(0, rr - 1):
+            for kk in range(1, rr - s_i):
+                d3 = s_i + kk
+                for tt in range(1, kk + 1):
+                    lhs = ((kk + 1) * d3 + (kk - tt) * (rr - s_i)) + (tt + 1) * ((rr - d3) + (kk - tt))
+                    rhs = rr * (kk + 1) + (kk - tt) * (kk + tt + 1)
+                    require(lhs == rhs and (tt + 1) * ((rr - d3) + (kk - tt)) >= 2 * (rr - d3), "safe2 identity failed")
+                    safe2_ids += 1
+    shift_ids = 0
+    for rr in range(2, 13):
+        for cc in range(1, rr + 1):
+            for d_P in range(0, rr - cc + 1):
+                for qq in range(0, d_P + 1):
+                    for tt in range(0, qq + 1):
+                        require(
+                            (qq - tt) * (rr - tt) + rr * (d_P - qq) + tt * (qq + cc) + tt * (rr - cc - tt) == rr * d_P,
+                            "Shift-invariant corank-c identity failed",
+                        )
+                        shift_ids += 1
+
+    def _abel_lp_lin_p33(rr: int, d_H: int, h: int, d_U: int, p_in: int, p_out: int, use_A: bool) -> int:
+        F1, F3 = [], []
+        out_rem = (p_out - 1) * (rr - d_U) if p_out >= 1 else 0
+        for kk in range(0, d_H + 1):
+            e0 = (rr - kk) * (h - d_H + kk)
+            e_out = (((rr - min(d_U - 1, kk)) + out_rem) if use_A else (2 * (rr - d_U) + out_rem)) if p_out >= 1 else 0
+            F1.append(e0 + p_in * max(0, kk - d_U) + e_out)
+            e3_in = ((d_H if kk == d_H else 0) + (p_in - 1) * max(0, kk - d_U)) if (d_U < d_H and p_in >= 1) else (p_in * max(0, kk - d_U))
+            F3.append(e0 + e3_in + e_out)
+        cand_lams = [(0, 1), (1, 1)]
+        a_last, b_last = F1[d_H], F3[d_H]
+        for kk in range(0, d_H):
+            num = F1[kk] - a_last
+            den = (b_last - a_last) + (F1[kk] - F3[kk])
+            if den > 0 and 0 <= num <= den:
+                cand_lams.append((num, den))
+        best_fl = -1
+        for num, den in cand_lams:
+            mv = min(((den - num) * F1[kk] + num * F3[kk]) // den for kk in range(0, d_H + 1))
+            if mv > best_fl:
+                best_fl = mv
+        return best_fl
+
+    def abel_safe2_p33(rr: int, d_H: int, h: int, d_U: int, p_in: int, p_out: int) -> int:
+        if p_out >= 1:
+            return min(
+                _abel_lp_lin_p33(rr, d_H, h, d_U, p_in, p_out, True),
+                _abel_lp_lin_p33(rr, d_H, h, d_U, p_in, p_out, False),
+            )
+        return _abel_lp_lin_p33(rr, d_H, h, d_U, p_in, 0, False)
+
+    def e_proved_p33(rr: int, n_pts: int, dU: int, pU: int) -> tuple[int, int]:
+        if pU == 0:
+            return 0, 0
+        if pU > max(0, n_pts - dU):
+            return 10 ** 9, 10 ** 9
+        if pU == 1:
+            return rr, rr
+        if dU == 1:
+            vv = min(rr * pU, (pU + 1) * (rr - 1))
+            return vv, vv
+        ct, cr = [], []
+        for r_U in range(dU, min(rr - 1, n_pts - pU) + 1):
+            if r_U == dU:
+                v0 = min(rr * (n_pts - dU), (rr - dU) * n_pts)
+            else:
+                v0 = max(abel_safe2_p33(rr, r_U, n_pts, dU, pU, 0), rr + (pU - 1) * (rr - dU))
+            ct.append(v0); cr.append(v0)
+        if n_pts >= rr + pU:
+            pnull = n_pts - rr
+            if 2 * dU < rr:
+                pmax = 1
+            elif 2 * dU == rr:
+                pmax = min(pnull, n_pts // (dU + 1))
+            elif 2 * dU == rr + 1:
+                pmax = min(pnull, 1 + (6 * (dU - 1)) // dU)
+            else:
+                pmax = pnull
+            if pU <= pmax:
+                if dU == rr - 1:
+                    vv = (pU + dU) * (rr - dU)
+                    ct.append(vv); cr.append(vv)
+                elif 2 * dU == rr:
+                    vv = min(rr * pU, (pU + dU) * (rr - dU))
+                    ct.append(vv); cr.append(vv)
+                elif 2 * dU == rr + 1 and rr in (7, 9):
+                    ct.append(min(rr * pU, (pU + dU) * (rr - dU)))
+                    cr.append(2 * rr + (pU - 2) * (rr - dU))
+                else:
+                    vv = 2 * rr + (pU - 2) * (rr - dU)
+                    ct.append(vv); cr.append(vv)
+            if pU >= rr + 1 - dU:
+                vb1 = (pU + dU) * (rr - dU)
+                ct.append(vb1); cr.append(vb1)
+            tf = min(pU, (rr - 1) // dU)
+            if 2 * dU == rr and pU > n_pts // (dU + 1):
+                tf = max(tf, 2)
+            best_b2 = 10 ** 18
+            if dU < rr - 1:
+                d_H = rr - 1
+                for h_sz in range(rr + 1, n_pts + 1):
+                    p_H = h_sz - d_H
+                    if (tf >= 2 and p_H < tf) or p_H > n_pts - rr or pU > n_pts - rr:
+                        continue
+                    min_pin = max(tf if tf >= 2 else 0, pU - ((n_pts - rr) - p_H))
+                    for p_in in range(min_pin, min(p_H, pU) + 1):
+                        val = max(abel_safe2_p33(rr, d_H, h_sz, dU, p_in, pU - p_in), rr + (pU - 1) * (rr - dU))
+                        if val < best_b2:
+                            best_b2 = val
+            if best_b2 < 10 ** 18:
+                ct.append(best_b2); cr.append(best_b2)
+        if not ct:
+            return 10 ** 9, 10 ** 9
+        return min(ct), min(cr)
+
+    def skewed_A_p33(rr: int, d_H: int, h_tot: int, d_A: int, h_A: int) -> int:
+        if d_A == 1:
+            v1 = min((rr - kk) * (h_tot - d_H + kk) + h_A * max(0, kk - 1) for kk in range(d_H + 1))
+            if d_H <= h_A:
+                return v1
+            require(d_H == h_A + 1, "Unsupported d_A=1 range")
+            v2 = min((rr - kk) * (h_tot - d_H + kk) + (h_A - 1) * kk for kk in range(d_H + 1))
+            return min(v1, v2)
+        require(d_A == 2 and d_H <= h_A, "Unsupported d_A=2 range")
+        return min((rr - kk) * (h_tot - d_H + kk) + h_A * max(0, kk - 2) for kk in range(d_H + 1))
+
+    p33_rungs = {}
+    expected_nf2 = {8: 1850008, 9: 4180374, 10: 8646250}
+    expected_f2_topos = {8: 755, 9: 2587, 10: 4101}
+    for rr in (8, 9, 10):
+        et_r, er_r = {}, {}
+        for n_pts in range(0, 2 * rr + 1):
+            for dd in range(1, rr):
+                for pp in range(0, max(1, n_pts - dd + 1)):
+                    et_r[(n_pts, dd, pp)], er_r[(n_pts, dd, pp)] = e_proved_p33(rr, n_pts, dd, pp)
+        # Monotonicity check
+        for n_pts in range(0, 2 * rr + 1):
+            for pp in range(1, n_pts):
+                for d1 in range(1, rr - 1):
+                    for d2 in range(d1 + 1, rr):
+                        if pp <= max(0, n_pts - d2):
+                            require(et_r[(n_pts, d1, pp)] >= et_r[(n_pts, d2, pp)], f"r={rr} mono violation")
+                            require(er_r[(n_pts, d1, pp)] >= er_r[(n_pts, d2, pp)], f"r={rr} rel mono violation")
+        # Full non-Fam2 exhaustion across ALL du, dw
+        nf2_cnt = 0
+        for du in range(0, 2 * rr):
+            nU = 2 * rr - du
+            for dw in range(0, 2 * rr):
+                nW = 2 * rr - dw
+                if du + dw >= 2 * rr:
+                    continue
+                for dU in range(1, rr):
+                    for pU in range(0, max(0, nU - dU) + 1):
+                        eUt = et_r[(nU, dU, pU)]
+                        if eUt >= 10 ** 8:
+                            continue
+                        for dW in range(1, rr):
+                            for pW in range(0, max(0, nW - dW) + 1):
+                                eWt = et_r[(nW, dW, pW)]
+                                if eWt >= 10 ** 8:
+                                    continue
+                                D_min = du + dw + (eUt + eWt) // rr
+                                if D_min >= 2 * rr:
+                                    continue
+                                for delta in range(0, rr):
+                                    nf2_cnt += 1
+                                    for D_int in range(D_min, 2 * rr):
+                                        pUe = pU if (pU > 0 and 2 * (dU + 1) + D_int <= 2 * rr + 1) else 0
+                                        pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr + 1) else 0
+                                        dele = delta if (delta > 0 and 4 + D_int <= 2 * rr + 1) else 0
+                                        if pUe == 0 and pWe == 0 and dele == 0:
+                                            continue
+                                        if 2 * (du + dw + pUe + pWe + dele) <= 2 * rr + D_int:
+                                            continue
+                                        erU = 0 if pUe == 0 else er_r[(nU, dU, pUe)]
+                                        erW = 0 if pWe == 0 else er_r[(nW, dW, pWe)]
+                                        if rr * (du + dw) + erU + erW + dele * (D_int + 1) >= rr * (D_int + 1):
+                                            continue
+                                        if D_int >= rr and dele > 0:
+                                            d_ind = 2 * rr - 1 - D_int
+                                            if d_ind < 1:
+                                                continue
+                                            dUn = d_ind if pUe == 0 else max(dU, d_ind)
+                                            dWn = d_ind if pWe == 0 else max(dW, d_ind)
+                                            if rr * (du + dw) + et_r.get((nU, dUn, pUe + dele), 10 ** 9) + et_r.get((nW, dWn, pWe + dele), 10 ** 9) >= rr * (D_int + 1):
+                                                continue
+                                        require(False, f"Part 33 r={rr} non-Fam2 failure")
+        require(nf2_cnt == expected_nf2[rr], f"r={rr} non-Fam2 count mismatch: {nf2_cnt}")
+
+        # Full Family-2 exhaustion + topology sealing
+        f2_cases = set()
+        for du in range(0, rr):
+            for dw in range(0, rr):
+                nW = 2 * rr - dw
+                for d_A in range(1, rr - 1):
+                    for Delta_A in range(1, rr - d_A):
+                        f_A = max(0, 2 * Delta_A + d_A + 1 - rr)
+                        if f_A == 0:
+                            continue
+                        for dW in range(1, rr):
+                            for pW in range(0, max(0, nW - dW) + 1):
+                                eWt = et_r[(nW, dW, pW)]
+                                if eWt >= 10 ** 8:
+                                    continue
+                                D_min = du + dw + (rr * Delta_A + eWt) // rr
+                                for delta in range(0, rr):
+                                    if du == 0 and dw == 0 and delta == 0 and pW == 0:
+                                        continue
+                                    for D_int in range(D_min, rr - d_A):
+                                        pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr + 1) else 0
+                                        dele = delta if (delta > 0 and 4 + D_int <= 2 * rr + 1) else 0
+                                        erW = 0 if pWe == 0 else er_r[(nW, dW, pWe)]
+                                        if rr * (du + dw) + rr * Delta_A + erW + dele * (D_int + 1) >= rr * (D_int + 1):
+                                            continue
+                                        if 2 * (1 + du + dw + Delta_A + f_A + pWe + dele) > 2 * rr + 2 + D_int:
+                                            f2_cases.add((du, dw, d_A, Delta_A, f_A, pWe, dele, D_int))
+        tot_topos = 0
+        for (du, dw, d_A, Delta_A, f_A, pW, delta, D_int) in sorted(f2_cases):
+            sz_A = Delta_A + d_A + 1
+            h_A = sz_A - 1
+            E_need = rr * (D_int + 1)
+            m_max = (2 * rr + 1) - D_int
+            base_sav = rr * (du + dw + Delta_A + pW)
+            m_list = (
+                [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr + 2 - mm) < E_need]
+                if delta == 1
+                else [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr + 2 - mm) + (2 * rr + 2 - m_max) < E_need]
+            )
+            extra_other = rr * (du + dw + pW)
+            need_U_other = E_need if delta == 1 else rr * (Delta_A + 1)
+            rk_le_rm1_ok = skewed_A_p33(rr, rr - 1, 2 * rr - du, d_A, h_A) + extra_other >= need_U_other
+            for mm in m_list:
+                d_K = (mm - 1) - rr
+                for cc in range(3, mm + 1):
+                    for kU in range(0, mm - cc + 1):
+                        kW = (mm - cc) - kU
+                        nU, nW = mm - kU, mm - kW
+                        if nU > 2 * rr + 1 or nW > 2 * rr + 1 or abs(kU - kW) > cc:
+                            continue
+                        for a1 in range(0, min(sz_A, nU) + 1):
+                            b1 = nU - a1
+                            if b1 > (2 * rr + 1 - sz_A) or b1 < 2:
+                                continue
+                            tot_topos += 1
+                            b1_ok = (a1 == 0) or (a1 == 1 and b1 <= rr)
+                            b2_ok = (pW == 0 and dw == 0 and nW <= rr + 1)
+                            b3_ok = False
+                            d_H = d_A + b1 - 1
+                            if d_H <= rr - 1 and (d_H <= h_A or (d_A == 1 and d_H == h_A + 1)):
+                                if du == 0:
+                                    b3_ok = (skewed_A_p33(rr, d_H, h_A + b1, d_A, h_A) + extra_other >= need_U_other)
+                                else:
+                                    s_out = skewed_A_p33(rr, d_H, h_A + b1, d_A, h_A) + rr
+                                    s_in = (skewed_A_p33(rr, d_H - 1, h_A + b1 - 1, d_A, h_A) + rr) if (d_H - 1 >= d_A) else rr * (Delta_A + 2)
+                                    b3_ok = (min(s_out, s_in) >= need_U_other)
+                            b4_ok = (d_K >= 2 and d_K <= rr and rk_le_rm1_ok) if delta == 1 else (1 <= d_K <= 2 and 2 * d_K <= rr and rk_le_rm1_ok)
+                            require(b1_ok or b2_ok or b3_ok or b4_ok, f"Part 33 r={rr} unsealed Fam2 topology")
+        require(tot_topos == expected_f2_topos[rr], f"r={rr} Fam2 topology count mismatch: {tot_topos}")
+        p33_rungs[str(rr)] = {
+            "non_fam2_checked": nf2_cnt,
+            "non_fam2_failures": 0,
+            "fam2_cases": len(f2_cases),
+            "fam2_topologies_sealed": f"{tot_topos}/{tot_topos}",
+            "secp256k1_tc0_bits": round(256.0 * rr / (4 * rr + 2), 4),
+        }
+
+    receipt["part33_unconditional_r8_r9_r10_and_shift_rank"] = {
+        "gate1_sylvester_hadamard_live_secp256k1": p33_gate1,
+        "safe2_identities_checked": safe2_ids,
+        "shift_invariant_corank_c_identities_checked": shift_ids,
+        "rungs": p33_rungs,
+        "total_fam2_topologies_sealed": "7443/7443",
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

@@ -204,6 +204,54 @@
     "r7_fam2_configs_checked": 157383,
     "r7_sole_fam2_topologies_sealed": "182/182"
   },
-  "elapsed_sec": 0.647,
+  "part33_unconditional_r8_r9_r10_and_shift_rank": {
+    "gate1_sylvester_hadamard_live_secp256k1": {
+      "8": {
+        "M_r": 65535,
+        "B_r": 288,
+        "B_2r": 784,
+        "k_max_sylv": 57
+      },
+      "9": {
+        "M_r": 19112,
+        "B_r": 324,
+        "B_2r": 882,
+        "k_max_sylv": 2555
+      },
+      "10": {
+        "M_r": 7131,
+        "B_r": 360,
+        "B_2r": 980,
+        "k_max_sylv": 98241
+      }
+    },
+    "safe2_identities_checked": 1000,
+    "shift_invariant_corank_c_identities_checked": 4367,
+    "rungs": {
+      "8": {
+        "non_fam2_checked": 1850008,
+        "non_fam2_failures": 0,
+        "fam2_cases": 2,
+        "fam2_topologies_sealed": "755/755",
+        "secp256k1_tc0_bits": 60.2353
+      },
+      "9": {
+        "non_fam2_checked": 4180374,
+        "non_fam2_failures": 0,
+        "fam2_cases": 6,
+        "fam2_topologies_sealed": "2587/2587",
+        "secp256k1_tc0_bits": 60.6316
+      },
+      "10": {
+        "non_fam2_checked": 8646250,
+        "non_fam2_failures": 0,
+        "fam2_cases": 7,
+        "fam2_topologies_sealed": "4101/4101",
+        "secp256k1_tc0_bits": 60.9524
+      }
+    },
+    "total_fam2_topologies_sealed": "7443/7443"
+  },
+  "elapsed_sec": 12.387,
   "status": "PASS"
 }
