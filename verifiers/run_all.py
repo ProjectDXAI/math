@@ -32,6 +32,7 @@ PYTHON_VERIFIERS = [
     "verify_parseval_pell_and_gf2_loci.py",
     "verify_border_ideals_and_elliptic_tc0.py",
     "verify_zeta_cocycle_nonabelian_rigidity.py",
+    "verify_curve_fiber_cohomology_tower.py",
 ]
 
 LEAN_PATTERNS = [
@@ -46,6 +47,7 @@ LEAN_PATTERNS = [
     "lean_bundle/parseval_pell_gf2/*.lean",
     "lean_bundle/border_ideals_elliptic_tc0/*.lean",
     "lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean",
+    "lean_bundle/curve_fiber_cohomology_tower/*.lean",
 ]
 
 
@@ -78,8 +80,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 35:
-            raise RuntimeError(f"Expected 35 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 39:
+            raise RuntimeError(f"Expected 39 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

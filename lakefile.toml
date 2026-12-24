@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.12.0"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, and Weierstrass zeta-cocycle rigidity (35 modules, 4,562 theorems)."
+version = "0.13.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, and curve-fiber tame cohomology vanishing (39 modules, 4,790 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -48,4 +48,8 @@ roots = [
   "border_ideals_elliptic_tc0.Round2BoundaryADeepSlackThreeBranch",
   "border_ideals_elliptic_tc0.Round2BoundaryBEffectiveX4AndSubgroup",
   "zeta_cocycle_nonabelian_rigidity.ZetaCocycleNonAbelianCore",
+  "curve_fiber_cohomology_tower.S8CurveFiberBreakthrough",
+  "curve_fiber_cohomology_tower.MultiLimbFiberTower",
+  "curve_fiber_cohomology_tower.UnconditionalCohomologyTower",
+  "curve_fiber_cohomology_tower.UniversalAllRPeelingAndR4Core",
 ]

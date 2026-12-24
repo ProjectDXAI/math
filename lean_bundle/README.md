@@ -1,6 +1,6 @@
 # Zero-Import Bare-Kernel Lean 4 Formalizations (`lean_bundle/`)
 
-Every `.lean` file in this directory tree contains zero `import` lines, zero Mathlib dependencies, zero `sorryAx`, zero custom axioms, and zero `native_decide` / `Lean.ofReduceBool`. All `35` modules (`54,511` lines, `4,562` exported theorems) replay independently across **four Lean 4.37.1 kernels** (`lean`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`) via [`../verifiers/verify_multikernel.py`](../verifiers/verify_multikernel.py).
+Every `.lean` file in this directory tree contains zero `import` lines, zero Mathlib dependencies, zero `sorryAx`, zero custom axioms, and zero `native_decide` / `Lean.ofReduceBool`. All `39` modules (`57,413` lines, `4,790` exported theorems) replay independently across **four Lean 4.37.1 kernels** (`lean`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`) via [`../verifiers/verify_multikernel.py`](../verifiers/verify_multikernel.py).
 
 ## Directory Layout (4-Kernel Transitive Axiom Audit)
 
@@ -17,7 +17,8 @@ Every `.lean` file in this directory tree contains zero `import` lines, zero Mat
 | [`parseval_pell_gf2/`](parseval_pell_gf2/) | [Paper X](../papers/10_nonhomomorphic_parseval_pell_and_gf2_loci/main.pdf) (Absorbed-target Parseval duality, universal `CRing` $K _ 3$ halving & radix-3 Pell, zero-known-bit $\mathbb{F} _ 2$ subgroup search) | 3 | `1,534` | `130` | **`100%` (`3/3` modules, `130/130`) literal empty `[]`** |
 | [`border_ideals_elliptic_tc0/`](border_ideals_elliptic_tc0/) | [Paper XI](../papers/11_border_circuit_ideals_and_logfree_elliptic_tc0/main.pdf) (Non-natural $\overline{\mathcal{V} _ m}$ root-defect ideals, 3-branch deep slack, 2D $\sqrt{\mathrm{dVP}}$ log-removal, effective Katz-2001 $N^{1/6}$ floors, Gauss-sum subgroup & Kronecker spike collapse) | 5 | `1,213` | `132` | **`100%` (`5/5` modules, `132/132`) literal empty `[]`** |
 | [`zeta_cocycle_nonabelian_rigidity/`](zeta_cocycle_nonabelian_rigidity/) | [Paper XII](../papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity/main.pdf) (Weierstrass zeta Cauchy/Sylvester, zero-squaring `Zeta-Var-SOTA-F`/`Staged-Zeta`, non-abelian conjugation/$H _ 3$/$\varphi _ 3$, $W _ 2/W _ 3$ Witt carries, $S _ {2k}$ completion barrier) | 1 | `815` | `69` | **`100%` (`1/1` module, `69/69`) literal empty `[]`** |
-| **Total** | | **35** | **`54,511`** | **`4,562`** | **`28/35` strict `[]` (`3,168` thms); `0` custom axioms, `0` `sorryAx` across `35/35`** |
+| [`curve_fiber_cohomology_tower/`](curve_fiber_cohomology_tower/) | [Paper XIII](../papers/13_curve_fiber_cohomology_tower/main.pdf) (1D curve-fiber log-free $p^{5/16}$, all-$k$ $S _ {2k}$ M. Riesz, Two-Step Tame Degeneration, Free-Edge Stratified Vanishing, all-$r$ Minkowski-Schmidt cofactor peeling, unconditional single-$\xi$ $r=2,3,4$ up to $p^{5/18}$ / `2^{56.89}`) | 4 | `2,902` | `228` | **`100%` (`4/4` modules, `228/228`) literal empty `[]`** |
+| **Total** | | **39** | **`57,413`** | **`4,790`** | **`32/39` strict `[]` (`3,396` thms); `0` custom axioms, `0` `sorryAx` across `39/39`** |
 
 ## Replay Commands
 
@@ -36,7 +37,8 @@ for f in \
   lean_bundle/variational_kangaroo_jump_oracle/*.lean \
   lean_bundle/parseval_pell_gf2/*.lean \
   lean_bundle/border_ideals_elliptic_tc0/*.lean \
-  lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean; do
+  lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean \
+  lean_bundle/curve_fiber_cohomology_tower/*.lean; do
   "$LEAN_BIN" "$f"
 done
 ```

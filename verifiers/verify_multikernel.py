@@ -40,6 +40,7 @@ LEAN_PATTERNS = [
     "lean_bundle/parseval_pell_gf2/*.lean",
     "lean_bundle/border_ideals_elliptic_tc0/*.lean",
     "lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean",
+    "lean_bundle/curve_fiber_cohomology_tower/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
