@@ -119,6 +119,43 @@
     "adversarial_multi_pinched_collisions_passed": "6/6",
     "overrank_phi_cases_passed": 1120
   },
-  "elapsed_sec": 0.201,
+  "part29_partial_freeing_and_matroid_nogo": {
+    "cshort_phase_transition_r5_to_r9": {
+      "r5": {
+        "c_short_lb": 7,
+        "2c_vs_3r": "14 vs 15",
+        "dim_YA": 13,
+        "rk_JA_in_YA": 7
+      },
+      "r6": {
+        "c_short_lb": 9,
+        "2c_vs_3r": "18 vs 18",
+        "dim_YA": 15,
+        "rk_JA_in_YA": 8
+      },
+      "r7": {
+        "c_short_lb": 11,
+        "2c_vs_3r": "22 vs 21",
+        "dim_YA": 17,
+        "rk_JA_in_YA": 9
+      },
+      "r8": {
+        "c_short_lb": 13,
+        "2c_vs_3r": "26 vs 24",
+        "dim_YA": 19,
+        "rk_JA_in_YA": 10
+      },
+      "r9": {
+        "c_short_lb": 15,
+        "2c_vs_3r": "30 vs 27",
+        "dim_YA": 21,
+        "rk_JA_in_YA": 11
+      }
+    },
+    "fourier_only_nogo_threshold_r": 9,
+    "coupled_collinear_deltaC2_threshold_r": 15,
+    "r15_super_adversary_dim_YPi": 33
+  },
+  "elapsed_sec": 0.202,
   "status": "PASS"
 }

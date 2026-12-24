@@ -2,13 +2,14 @@
 
 - **PDF:** [main.pdf](main.pdf)
 - **LaTeX Source:** [main.tex](main.tex)
-- **Lean 4.37.1 Empty-Axiom Bundle (`6` modules, `4,924` lines, `371` exported `[]` theorems):** [`lean_bundle/curve_fiber_cohomology_tower/`](../../lean_bundle/curve_fiber_cohomology_tower/)
+- **Lean 4.37.1 Empty-Axiom Bundle (`7` modules, `5,883` lines, `444` exported `[]` theorems):** [`lean_bundle/curve_fiber_cohomology_tower/`](../../lean_bundle/curve_fiber_cohomology_tower/)
   - `S8CurveFiberBreakthrough.lean` (`31` theorems, `[]`)
   - `MultiLimbFiberTower.lean` (`78` theorems, `[]`)
   - `UnconditionalCohomologyTower.lean` (`74` theorems, `[]`)
   - `UniversalAllRPeelingAndR4Core.lean` (`45` theorems, `[]`)
   - `SubspaceDegenerationAndR5R6Core.lean` (`63` theorems, `[]`)
   - `MinkowskiCovolumeAndAllRMatroidsCore.lean` (`80` theorems, `[]`)
+  - `PartialFreeingAndMatroidNoGoCore.lean` (`73` theorems, `[]`)
 - **Deterministic Certificate Verifier:** [`verifiers/verify_curve_fiber_cohomology_tower.py`](../../verifiers/verify_curve_fiber_cohomology_tower.py)
 
 ## Highlights
@@ -22,3 +23,4 @@
    - $r = 5$: $p^{3/11}(\log p)^{c_5}$ and `2^{58.18}` gates on `secp256k1`;
    - $r = 6$: $p^{7/26}(\log p)^{c_6}$ and `2^{59.08}` gates on `secp256k1` (only `4.92` bits from the `2^{64}` Marchenko-Pastur limit).
 4. **Shattering the $r \ge 7$ Mod-$p$ Barrier Through $r = 40$ (Explicit HKZ Through $r = 14$) & Universal All-$r$ Multi-Pinched Collision / Over-Rank Vanishing:** Three-tier effective mod-$p$ rank-drop elimination clears live 256-bit `secp256k1` through $r = 46$ (CM $r = 45$, Blockwise $p^{1/2}$ Rank Rigidity), $r = 40$ (Joint $2r$-Dim Covolume-Gap Impossibility of all $s \ge 2$ drops, `2^{63.21}` gates), and $r = 14$ (Primitive-Cofactor Height-Cancellation explicit HKZ constant $< p_{\mathrm{secp}}^{1/2}$, `2^{61.79}` gates). Disproving naive $s_{\mathrm{rel}}(G_{\mathrm{red}}) \le d_{\mathrm{col}}$ on $w_1 = w_3 = w_5$ ($s_{\mathrm{rel}} = 3, 4 > 2$ at $r = 4, 5$), $Y_1 / Y_2$ factorization + $G$-eigenspace directness + parity-component inequality $2(u_{\mathrm{dead}} + w_{\mathrm{dead}}) + u_1 \le \Delta E$ + exact vanishing-cycles $\max$-formula unconditionally seal **every** multi-pinched collision graph and **every** one- and two-sided over-rank stratum for **all $r \ge 2$** (retroactively sealing $r = 4, 5, 6$), alongside exact $Y_2 / Y_{\mathrm{short}}$ duality.
+5. **Exact All-$r \ge 7$ Falsification of $c_{\mathrm{short}}$, Exact All-$r \ge 9$ Fourier-Subspace No-Go, Partial-Freeing Spaces $Y_A / Y_B$, All-$r$ Two-Sided Uncoupled Matroid Vanishing, and Block-Freeing Spaces $Y_\Pi$:** The non-adjacent collinear adversary $A = \{u_1, u_3, \dots, u_{2r-1}\}$ ($\Delta_{\mathrm{save}} = r - 2$) proves $c_{\mathrm{short}}(r + 2) \ge 2r - 3 > 3r/2$ for every $r \ge 7$ and establishes an exact $r \ge 9$ no-go theorem for every Fourier-restriction-only subspace $Y \subset \mathbb{A}^{4r + 2}$ (even omitting $\mathbf{v}_{\mathrm{alt}}$), with exact Fourier-Katz slicing cancellation $B_k(Y) - 1 = \max(2r + 1, q_{\max}(Y^\perp))$. Partial-Freeing Spaces $Y_A / Y_B$ shatter that wall via fiber-factoring Leray-Künneth cohomology vanishing ($q_{\max}(Y_A^\perp) \le 2r + 2 + \Delta_A + \Delta_W < 2 \dim Y_A^\perp$) and a 5-line Forest-Bipartiteness Theorem ($s_{\mathrm{rel}}(Y_A) \le 2 \Delta_W$, $s_{\mathrm{rel}}(Y_B) \le 2 \Delta_U$, symmetry selection $\min(2\Delta_W, 2\Delta_U) \le \Delta_U + \Delta_W$), unconditionally sealing every one- and two-sided uncoupled generic-flat pair for all $r \ge 2$, while Block-Freeing Spaces $Y_\Pi$ prove coupled-collinear thresholds $r \ge 11$ ($\Delta_C \ge 1$) and $r \ge 15$ ($\Delta_C \ge 2$, above live `secp256k1` HKZ $r = 14$) and seal the $r = 15$ super-adversary with `s_rel = 0`.

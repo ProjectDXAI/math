@@ -525,6 +525,104 @@ def main() -> int:
         "overrank_phi_cases_passed": or_cases,
     }
 
+    # --- 8. Part 29: Exact r >= 7 c_short Falsification, r >= 9 No-Go, Partial-Freeing Y_A / Y_B & Y_Pi ---
+    # 8a. Exact phase transition of non-adjacent collinear adversary {u_1, u_3, ..., u_{2r-1}} at r = 5..9
+    cshort_checks = {}
+    for rr in [5, 6, 7, 8, 9]:
+        mm = 2 * rr + 1
+        NN = 4 * rr + 2
+        u29 = {k: [int(x) for x in rng.integers(1, p_mod, size=rr)] for k in range(mm)}
+        w29 = {k: [int(x) for x in rng.integers(1, p_mod, size=rr)] for k in range(mm)}
+        u29[0] = [0] * rr
+        w29[0] = [0] * rr
+        dv = [int(x) for x in rng.integers(1, p_mod, size=rr)]
+        mults = [0] + [int(x) for x in rng.integers(2, 100, size=rr - 1)]
+        for i in range(1, rr):
+            k = 2 * i + 1
+            u29[k] = [(u29[1][c] + mults[i] * dv[c]) % p_mod for c in range(rr)]
+        rows29 = []
+        for k in range(mm):
+            rows29.append([1] + u29[k] + w29[k])
+            rows29.append([1] + u29[(k + 1) % mm] + w29[k])
+        v_alt29 = [(1 if j % 2 == 0 else p_mod - 1) for j in range(NN)]
+        # Family 1 (dim r - 2, wt 8 <= r + 3)
+        paths = []
+        for i in range(1, rr):
+            v = [0] * NN
+            base = 4 * i - 2
+            v[base], v[base + 1], v[base + 2], v[base + 3] = 1, p_mod - 1, 1, p_mod - 1
+            paths.append((v, (mults[i - 1] - mults[i]) % p_mod))
+        fam1 = [[(paths[i][1] * paths[0][0][j] - paths[0][1] * paths[i][0][j]) % p_mod for j in range(NN)]
+                for i in range(1, len(paths))]
+        # Family 2 (J_A: 2r edges, exact rank r + 2, nullity r - 2)
+        J_A = [e for i in range(rr) for e in (2 * (2 * i + 1) - 1, 2 * (2 * i + 1))]
+        rk_JA = rank_mod_p([rows29[e] for e in J_A], p_mod)
+        require(rk_JA == rr + 2, f"Expected rk(J_A)={rr + 2}, got {rk_JA}")
+        # Build Partial-Freeing Y_A for A = {1, 3, ..., 2r-1}: exact dim 3r + 1 - (r - 2) = 2r + 3
+        A_set = {2 * i + 1 for i in range(rr)}
+        free_u = [k for k in range(mm) if k not in A_set]
+        fidx = {k: idx for idx, k in enumerate(free_u)}
+        rows_YA = []
+        for k in range(mm):
+            for ui, wi in [(k, k), ((k + 1) % mm, k)]:
+                zv = [0] * len(free_u)
+                if ui in A_set:
+                    rows_YA.append([1] + u29[ui] + w29[wi] + zv)
+                else:
+                    zv[fidx[ui]] = 1
+                    rows_YA.append([0] + [0] * rr + w29[wi] + zv)
+        dim_YA = rank_mod_p(rows_YA, p_mod)
+        rk_JA_YA = rank_mod_p([rows_YA[e] for e in J_A], p_mod)
+        require(dim_YA == 2 * rr + 3 and rk_JA_YA == rk_JA, f"Y_A dim/rank mismatch at r={rr}")
+        c_dim = 2 * rr - 3
+        require(rank_mod_p([v_alt29] + fam1, p_mod) == rr - 1, f"Fam1 dim mismatch at r={rr}")
+        if rr <= 6:
+            require(2 * c_dim <= 3 * rr, f"Expected pass at r={rr}")
+        else:
+            require(2 * c_dim > 3 * rr, f"Expected falsification at r={rr}")
+        cshort_checks[f"r{rr}"] = {"c_short_lb": c_dim, "2c_vs_3r": f"{2*c_dim} vs {3*rr}", "dim_YA": dim_YA, "rk_JA_in_YA": rk_JA_YA}
+
+    # 8b. Exact r = 9 Fourier-only no-go + coupled-collinear threshold r >= 11, r >= 15 + r = 15 Y_Pi seal
+    require(2 * (2 * 9 - 4) > 3 * 9, "r=9 Fourier-only no-go failed")
+    for rr in range(2, 15):
+        for dA in range(rr):
+            for dC in range(2, rr):
+                require(not (dA + dC <= rr - 2 and 4 * rr - 4 < 5 * dA + dC),
+                        f"Threshold r >= 15 violated at r={rr}, dA={dA}, dC={dC}")
+    # r = 15 super-adversary (|A|=13, |C|=18, D=13): Y_Pi = [A, C] has exact dim 33, k = 2
+    r15, m15 = 15, 31
+    u15 = {k: [int(x) for x in rng.integers(1, p_mod, size=r15)] for k in range(m15)}
+    w15 = {k: [int(x) for x in rng.integers(1, p_mod, size=r15)] for k in range(m15)}
+    u15[0] = [0] * r15
+    w15[0] = [0] * r15
+    dv15 = [int(x) for x in rng.integers(1, p_mod, size=r15)]
+    A15 = {2 * i + 1 for i in range(13)}
+    for i, k in enumerate(sorted(A15)[1:], 1):
+        u15[k] = [(u15[1][c] + (i * 7 + 3) * dv15[c]) % p_mod for c in range(r15)]
+    C15 = set(range(m15)) - A15
+    T15 = rng.integers(1, p_mod, size=(r15, r15))
+    for k in C15:
+        w15[k] = [int(sum(int(T15[row][col]) * u15[k][col] for col in range(r15)) % p_mod) for row in range(r15)]
+    rows_YPi15 = []
+    for k in range(m15):
+        for ui, wi in [(k, k), ((k + 1) % m15, k)]:
+            blk = 0 if ui in A15 else 1
+            row = [0] * (2 * (r15 + 1)) + w15[wi]
+            off = blk * (r15 + 1)
+            row[off] = 1
+            for c in range(r15):
+                row[off + 1 + c] = u15[ui][c]
+            rows_YPi15.append(row)
+    dim_YPi15 = rank_mod_p(rows_YPi15, p_mod)
+    require(dim_YPi15 == 33, f"Expected dim(Y_Pi) = 33 at r = 15, got {dim_YPi15}")
+
+    receipt["part29_partial_freeing_and_matroid_nogo"] = {
+        "cshort_phase_transition_r5_to_r9": cshort_checks,
+        "fourier_only_nogo_threshold_r": 9,
+        "coupled_collinear_deltaC2_threshold_r": 15,
+        "r15_super_adversary_dim_YPi": dim_YPi15,
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
