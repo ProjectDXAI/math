@@ -156,6 +156,21 @@
     "coupled_collinear_deltaC2_threshold_r": 15,
     "r15_super_adversary_dim_YPi": 33
   },
-  "elapsed_sec": 0.202,
+  "part30_nested_coupled_and_book_spine": {
+    "chebyshev_triples_checked": 9898,
+    "Z4_rank2_triples_over_M8": {
+      "M2": 5.9219,
+      "M3": 8.5501,
+      "M4": 8.8942
+    },
+    "live_E0_3D_nested_A4_over_p2": {
+      "p43": 0.4254,
+      "p67": 0.1074,
+      "p103": 0.5713
+    },
+    "book_spine_self_sealing_checked": 1945,
+    "r14_adversary_minus1_seal": "37 = 37"
+  },
+  "elapsed_sec": 0.243,
   "status": "PASS"
 }
