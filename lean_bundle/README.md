@@ -1,6 +1,6 @@
 # Zero-Import Bare-Kernel Lean 4 Formalizations (`lean_bundle/`)
 
-Every `.lean` file in this directory tree contains zero `import` lines, zero Mathlib dependencies, zero `sorryAx`, zero custom axioms, and zero `native_decide` / `Lean.ofReduceBool`. All `44` modules (`62,647` lines, `5,182` exported theorems) replay independently across **four Lean 4.37.1 kernels** (`lean`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`) via [`../verifiers/verify_multikernel.py`](../verifiers/verify_multikernel.py).
+Every `.lean` file in this directory tree contains zero `import` lines, zero Mathlib dependencies, zero `sorryAx`, zero custom axioms, and zero `native_decide` / `Lean.ofReduceBool`. All `47` modules (`65,439` lines, `5,450` exported theorems) replay independently across **four Lean 4.37.1 kernels** (`lean`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`) via [`../verifiers/verify_multikernel.py`](../verifiers/verify_multikernel.py).
 
 ## Directory Layout (4-Kernel Transitive Axiom Audit)
 
@@ -17,8 +17,9 @@ Every `.lean` file in this directory tree contains zero `import` lines, zero Mat
 | [`parseval_pell_gf2/`](parseval_pell_gf2/) | [Paper X](../papers/10_nonhomomorphic_parseval_pell_and_gf2_loci/main.pdf) (Absorbed-target Parseval duality, universal `CRing` $K _ 3$ halving & radix-3 Pell, zero-known-bit $\mathbb{F} _ 2$ subgroup search) | 3 | `1,534` | `130` | **`100%` (`3/3` modules, `130/130`) literal empty `[]`** |
 | [`border_ideals_elliptic_tc0/`](border_ideals_elliptic_tc0/) | [Paper XI](../papers/11_border_circuit_ideals_and_logfree_elliptic_tc0/main.pdf) (Non-natural $\overline{\mathcal{V} _ m}$ root-defect ideals, 3-branch deep slack, 2D $\sqrt{\mathrm{dVP}}$ log-removal, effective Katz-2001 $N^{1/6}$ floors, Gauss-sum subgroup & Kronecker spike collapse) | 5 | `1,213` | `132` | **`100%` (`5/5` modules, `132/132`) literal empty `[]`** |
 | [`zeta_cocycle_nonabelian_rigidity/`](zeta_cocycle_nonabelian_rigidity/) | [Paper XII](../papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity/main.pdf) (Weierstrass zeta Cauchy/Sylvester, zero-squaring `Zeta-Var-SOTA-F`/`Staged-Zeta`, non-abelian conjugation/$H _ 3$/$\varphi _ 3$, $W _ 2/W _ 3$ Witt carries, $S _ {2k}$ completion barrier) | 1 | `815` | `69` | **`100%` (`1/1` module, `69/69`) literal empty `[]`** |
-| [`curve_fiber_cohomology_tower/`](curve_fiber_cohomology_tower/) | [Paper XIII](../papers/13_curve_fiber_cohomology_tower/main.pdf) (1D curve-fiber log-free $p^{5/16}$, all-$k$ $S _ {2k}$ M. Riesz, Subspace-Restricted Two-Step Degeneration, $\Lambda _ {q _ 0}$ factorization, Free-Edge Stratified Vanishing, all-$r$ Minkowski-Schmidt peeling, three-tier mod-$p$ elimination through $r=14/40/45$, all-$r$ multi-pinched collision & over-rank vanishing, exact $r \ge 7$ $c_{\mathrm{short}}$ falsification & $r \ge 9$ Fourier-subspace no-go, Partial-Freeing $Y_A/Y_B$ & Block-Freeing $Y_\Pi$ Chebyshev disjoint multi-flats, 2D/3D nested flats, Thunder-Schmidt $\Delta_{\mathrm{coup}} = 2\delta$, double-neighbor $-1$ vanishing, Sunflower/Book-Spine self-sealing, universal all-matroid $Y_1/Y_2$ ceiling, zero-over-rank paving & spine-collapse weight cutoff, unbalanced relative block-step & Max-$\alpha$ proper-closure Schmidt bounds, weight-filtered self-sealing, 4-corner coupled saving & unconditional single-$\xi$ $r=2..6$ up to $p^{7/26}$ / `2^{59.08}`) | 9 | `8,136` | `620` | **`100%` (`9/9` modules, `620/620`) literal empty `[]`** |
-| **Total** | | **44** | **`62,647`** | **`5,182`** | **`37/44` strict `[]` (`3,788` thms); `0` custom axioms, `0` `sorryAx` across `44/44`** |
+| [`curve_fiber_cohomology_tower/`](curve_fiber_cohomology_tower/) | [Paper XIII](../papers/13_curve_fiber_cohomology_tower/main.pdf) (1D curve-fiber log-free $p^{5/16}$, all-$k$ $S _ {2k}$ M. Riesz, Subspace-Restricted Two-Step Degeneration, Free-Edge Stratified Vanishing, all-$r$ Minkowski-Schmidt peeling, Sylvester-Hadamard Gate 1 mod-$p$ elimination through $r=10$, all-$r$ multi-pinched collision & over-rank vanishing, Partial-Freeing $Y_A/Y_B$ & Block-Freeing $Y_\Pi$, Circuit-Support Fibration, Continuous-Simplex Abel-Multilevel LP + all-$r$ `safe2`, Universal Coupled Bootstrap, Shift-Invariant Corank-$c$ Matrix Rank, & unconditional single-$\xi$ $r=2..10$ up to $p^{11/42}$ / `2^{60.95}`) | 11 | `10,299` | `816` | **`100%` (`11/11` modules, `816/816`) literal empty `[]`** |
+| [`volterra_kangaroo_compacted_gpu/`](volterra_kangaroo_compacted_gpu/) | [Paper XIV](../papers/14_volterra_jensen_kangaroo_and_compacted_simt/main.pdf) (Exact $m=2$ conservation & Volterra-Jensen infimum $\sqrt{3\pi/8}$, mass self-consistency, list Cauchy-Schwarz, Archimedes brackets, SIMT warp-divergence vs. 3-pass compaction, diffusion-covering law) | 1 | `629` | `72` | **`100%` (`1/1` module, `72/72`) literal empty `[]`** |
+| **Total** | | **47** | **`65,439`** | **`5,450`** | **`40/47` strict `[]` (`4,056` thms); `0` custom axioms, `0` `sorryAx` across `47/47`** |
 
 ## Replay Commands
 
@@ -38,7 +39,8 @@ for f in \
   lean_bundle/parseval_pell_gf2/*.lean \
   lean_bundle/border_ideals_elliptic_tc0/*.lean \
   lean_bundle/zeta_cocycle_nonabelian_rigidity/*.lean \
-  lean_bundle/curve_fiber_cohomology_tower/*.lean; do
+  lean_bundle/curve_fiber_cohomology_tower/*.lean \
+  lean_bundle/volterra_kangaroo_compacted_gpu/*.lean; do
   "$LEAN_BIN" "$f"
 done
 ```

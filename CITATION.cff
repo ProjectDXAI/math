@@ -36,3 +36,6 @@ identifiers:
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/13_curve_fiber_cohomology_tower"
     description: "Paper XIII: Curve-Fiber Reduction, Tame Arrangement Cohomology Vanishing, and the Unconditional Multi-Limb Tower Beyond p^{5/16} on secp256k1"
+  - type: url
+    value: "https://github.com/ProjectDXAI/math/tree/main/papers/14_volterra_jensen_kangaroo_and_compacted_simt"
+    description: "Paper XIV: Exact Volterra-Jensen Kangaroo Infimum, Diffusion-Mixing Jump Scaling, and Zero-Divergence 3-Pass Stream-Compacted SIMT GPU Solver"

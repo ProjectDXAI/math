@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "paper": "Paper XIV: Exact Volterra-Jensen Kangaroo Infimum, Diffusion-Mixing Jump Scaling, and Zero-Divergence 3-Pass Stream-Compacted SIMT GPU Solver",
+  "elapsed_sec": 0.261,
+  "volterra_integral_equation": {
+    "grid_n": 400,
+    "newton_iters": 5,
+    "max_residual": 8.881784197001252e-16,
+    "mass_integral": 0.666666666667,
+    "f_star_0": 0.294101641,
+    "f_star_half": 0.6860561007,
+    "f_star_1": 1.0,
+    "slope_0_plus": 1.499894,
+    "slope_1_minus": 1.499769,
+    "slope_half_left": -0.271168,
+    "slope_half_right": -0.271292,
+    "K_inf_exact": 1.0854018818,
+    "K_avg_exact": 1.0854018818,
+    "K_max_exact": 1.0854018818,
+    "K_avg_256lut": 1.085474,
+    "K_max_256lut": 1.088563,
+    "baseline_dirac_unif_K_avg": 1.101262,
+    "baseline_dirac_unif_K_max": 1.32934,
+    "baseline_unif_unif_K_avg": 1.253315,
+    "baseline_unif_unif_K_max": 1.879971,
+    "edge_reduction_vs_dirac_unif_pct": 18.35,
+    "edge_reduction_vs_unif_unif_pct": 42.26
+  },
+  "conservation_and_simt_gpu_bounds": {
+    "m2_m1_identities_checked": 629,
+    "gpu_compacted_0632_fieldm_ratio": 0.937971,
+    "gpu_naive_divergent_0632_fieldm_ratio": 1.076688,
+    "gpu_compacted_050_fieldm_ratio": 0.948853,
+    "gpu_compaction_vs_naive_gain_pct": 12.88,
+    "combined_p140_fieldm_0632": 0.885283,
+    "combined_p140_fieldm_050": 0.895554,
+    "combined_p140_dp_ram_0632": 0.750328,
+    "combined_p140_dp_ram_050": 0.667387,
+    "classic_log2_dirac_coverage_p140": -22,
+    "volterra_log2_dirac_coverage_p140": 23
+  }
+}

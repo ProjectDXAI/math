@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.13.8"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, and curve-fiber subspace-restricted cohomology vanishing through unconditional r = 10 (46 modules, 5,378 theorems)."
+version = "0.14.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing through unconditional r = 10, and the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (47 modules, 5,450 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -59,4 +59,5 @@ roots = [
   "curve_fiber_cohomology_tower.GeneralMatroidSchmidtAndCoupledCornersCore",
   "curve_fiber_cohomology_tower.UnconditionalR7AndCircuitFibrationCore",
   "curve_fiber_cohomology_tower.UnconditionalR8ToR10AndShiftRankCore",
+  "volterra_kangaroo_compacted_gpu.VolterraKangarooAndCompactedGPUCore",
 ]
