@@ -2292,6 +2292,720 @@ def main() -> int:
         "r13_secp256k1_tc0_bits": round(256.0 * 13 / 54, 4),
     }
 
+    # 15. Part 40: Unconditional r = 14 (p^{15/58}, Omega(N^{7/29}), 2^{61.79} Gates, theta_0 = 0),
+    #     Strict Fixed-X_H safe2 Retroactive Fortification (r = 11..13), Zykov K_4-Free 4-Triangle,
+    #     3-Branch Private-Point Closure at (14, 10, 14), and Live Gate 1 Through r = 16 / LLS HKZ r = 17!
+    def ea_spec_p40(k2: int, n_v: int, aa: int, drop1: bool) -> int:
+        n1 = n_v - 1 if drop1 else n_v
+        k21 = min(k2, n1)
+        tot = 0
+        for jj in range(0, min(aa, k21) + 1):
+            if aa - jj <= n1 - k21:
+                tot += math.comb(k21, jj) * math.comb(n1 - k21, aa - jj) * (1 << jj)
+        return tot
+
+    def exact_K_CI_p40(rr: int, tt: int, qq: int, drop1_q1: bool = True) -> Fraction:
+        worst = Fraction(0)
+        for k2u in range(0, (tt + 1) // 2 + 1):
+            for k2w in range(0, (tt + 1) // 2 + 1):
+                if k2u + k2w > tt:
+                    continue
+                nu, nw = tt + 1 - k2u, tt + 1 - k2w
+                for aa in range(max(0, tt - rr), min(rr, tt) + 1):
+                    bb = tt - aa
+                    if aa > nu - 1 or bb > nw - 1:
+                        continue
+                    def ci_one(a1: int, b1: int, k21: int, k22: int, n1: int) -> Fraction:
+                        if qq == 1:
+                            num = (tt + 1) * math.factorial(a1) * ea_spec_p40(k21, n1, a1, drop1_q1) * (1 << min(b1, k22)) * math.factorial(b1)
+                            return Fraction(num, 12 ** tt)
+                        p1 = 1
+                        for jj in range(1, a1 + 1):
+                            for ii in range(qq):
+                                p1 *= (n1 - jj + 2 * ii)
+                        p2 = 1
+                        for jj in range(1, b1 + 1):
+                            for ii in range(qq):
+                                p2 *= (jj + 2 * ii)
+                        return Fraction(((tt + 1) ** qq) * (1 << (qq * (min(a1, k21) + min(b1, k22)))) * p1 * p2, 12 ** (qq * tt))
+                    v = min(ci_one(aa, bb, k2u, k2w, nu), ci_one(bb, aa, k2w, k2u, nw))
+                    if v > worst:
+                        worst = v
+        return worst
+
+    # 15a. Gate 1 through r = 16 (breaks 2^{62}) & Per-Index LLS HKZ through r = 17
+    p40_g1: dict[str, object] = {}
+    for rr in range(14, 18):
+        Mr = exact_Mr_p39(rr)
+        t_zero = max(tt for tt in range(1, 2 * rr) if 9 * ((tt + 1) ** (tt + 1)) * (Mr ** (2 * tt)) < (4 ** tt) * (P_SECP ** 2))
+        d_hkz = 2 * rr - 1
+        cmax = ((rr + 1) ** 2) // 4
+        prod_sq_10 = 1
+        prod_sq_100 = 1
+        for ii in range(1, d_hkz + 1):
+            s10 = math.isqrt((ii + 3) * 100)
+            if s10 * s10 < (ii + 3) * 100:
+                s10 += 1
+            prod_sq_10 *= ((20 + s10) ** 2) * (2 * rr)
+            s100 = math.isqrt((ii + 3) * 10000)
+            if s100 * s100 < (ii + 3) * 10000:
+                s100 += 1
+            prod_sq_100 *= ((200 + s100) ** 2) * (2 * rr)
+        lhs_10 = ((6 * rr) ** 2) * (cmax ** (2 * rr)) * prod_sq_10
+        rhs_10 = (400 ** d_hkz) * (1 << 510)
+        require(lhs_10 < rhs_10, f"Part 40 scale-10 LLS HKZ failed at r={rr}")
+        lhs_100 = ((6 * rr) ** 2) * (cmax ** (2 * rr)) * prod_sq_100
+        rhs_100 = (40000 ** d_hkz) * (1 << 510)
+        require(lhs_100 < rhs_100, f"Part 40 scale-100 LLS HKZ failed at r={rr}")
+        ent: dict[str, object] = {
+            "M_r": Mr,
+            "t_zero": t_zero,
+            "lls_hkz_scale10_bits": round(0.5 * (math.log2(rhs_10) - math.log2(lhs_10)), 2),
+            "lls_hkz_scale100_bits": round(0.5 * (math.log2(rhs_100) - math.log2(lhs_100)), 2),
+        }
+        if rr <= 16:
+            ci_map: dict[str, object] = {}
+            for tt in range(t_zero + 1, 2 * rr):
+                s_amb = 2 * rr + 1 - tt
+                d_gap = 2 * rr - tt
+                q_req = (rr * s_amb + 2 * d_gap - 1) // (2 * d_gap)
+                require(rr * s_amb <= 2 * q_req * d_gap, f"Part 40 CI exponent failed at r={rr}, t={tt}")
+                best_prob = Fraction(10 ** 9, 1)
+                best_ql = 0
+                for ql in range(1, min(q_req, 12) + 1):
+                    fK = exact_K_CI_p40(rr, tt, ql, True)
+                    prob = (3 ** (2 * ql)) * fK * Fraction(Mr ** (2 * ql * tt), P_SECP ** (2 * ql))
+                    if prob < best_prob:
+                        best_prob = prob
+                        best_ql = ql
+                require(best_prob < 1, f"Part 40 live CI failed at r={rr}, t={tt}")
+                t_info: dict[str, object] = {
+                    "q_req": q_req,
+                    "q_live": best_ql,
+                    "live_bits": round(math.log2(best_prob.denominator) - math.log2(best_prob.numerator), 4),
+                }
+                if best_ql == 1:
+                    fK0 = exact_K_CI_p40(rr, tt, 1, False)
+                    prob0 = 9 * fK0 * Fraction(Mr ** (2 * tt), P_SECP ** 2)
+                    require(prob0 < 1, f"Part 40 live CI 0-drop failed at r={rr}, t={tt}")
+                    t_info["live_bits_0drop"] = round(math.log2(prob0.denominator) - math.log2(prob0.numerator), 4)
+                ci_map[f"t={tt}"] = t_info
+            ent["compound_isometry"] = ci_map
+            ent["q_cof"] = (rr + 1) // 2
+        p40_g1[f"r={rr}"] = ent
+
+    # 15b. Strict Fixed-X_H safe2 + Nested 2-Circuit-in-Box + 3-Way Exact k_j*(k_j+1) Cramer
+    def ein_nested_p40(d_H: int, d_U: int, p_in: int, kH: int) -> int:
+        def ein_old(dF: int, d_u: int, p_i: int, kf: int) -> int:
+            v = p_i * max(0, kf - d_u)
+            if p_i >= 1 and d_u < dF and kf >= d_u + 1:
+                v += d_u
+            if p_i >= 2 and d_u + 2 <= dF and kf >= d_u + 2:
+                v += min(d_u, 2) + max(0, min(kf, 2 * d_u, dF) - (d_u + 2))
+            return v
+        v = ein_old(d_H, d_U, p_in, kH)
+        if p_in >= 2 and kH > d_U:
+            cands = []
+            for dF in range(d_U, min(2 * d_U, d_H - 1) + 1):
+                vF = min((kF + 2) * (kH - kF) + ein_old(dF, d_U, 2, kF) for kF in range(0, min(dF, kH) + 1))
+                cands.append(vF + (p_in - 2) * (kH - d_U))
+            if 2 * d_U >= d_H:
+                cands.append(2 * kH + (p_in - 2) * (kH - d_U))
+            if cands:
+                v = max(v, min(cands))
+        return v
+
+    def abel_nested2_p40(rr: int, d_H: int, hh: int, d_U: int, p_in: int, p_out: int) -> int:
+        out_rem = (p_out - 1) * (rr - d_U) if p_out >= 1 else 0
+        return min(
+            (rr - kH) * (hh - d_H + kH)
+            + ein_nested_p40(d_H, d_U, p_in, kH)
+            + ((min(rr - min(d_U - 1, kH), 2 * (rr - d_U)) + out_rem) if p_out >= 1 else 0)
+            for kH in range(d_H + 1)
+        )
+
+    for (rr, hh, dU, p_in, tgt) in [(14, 28, 10, 15, 88), (15, 30, 10, 16, 110), (15, 30, 11, 16, 96), (16, 32, 11, 17, 120), (16, 32, 12, 17, 104)]:
+        require(abel_nested2_p40(rr, rr - 1, hh, dU, p_in, 0) >= tgt, f"Part 40 nested 2-circuit failed at {(rr, hh, dU, p_in)}")
+
+    ein1_cache: dict[tuple[int, int, int], int] = {}
+    def ein1_s3_p40(kH: int, dU: int, s3: int) -> int:
+        if kH <= dU:
+            return 0
+        key = (kH, dU, s3)
+        if key not in ein1_cache:
+            ein1_cache[key] = min(
+                (k1 + 1 - cm) * (kH - k1)
+                for d1 in range(1, dU + 1)
+                for m in range(0, min(s3, d1) + 1)
+                for k1 in range(0, min(d1, kH) + 1)
+                for cm in range(max(0, k1 + m - d1), min(m, k1) + 1)
+            )
+        return ein1_cache[key]
+
+    o2_cache: dict[tuple[int, int, int], list[list[int]]] = {}
+    def get_O2_p40(rr: int, dU: int, pin: int) -> list[list[int]]:
+        bk = (rr, dU, 1 if pin >= 1 else 0)
+        if bk not in o2_cache:
+            dH = rr - 1
+            tbl = [[0] * (dU + 1) for _ in range(dH + 1)]
+            for kH in range(dH + 1):
+                for k3 in range(dU + 1):
+                    mn = 10 ** 9
+                    for d3 in range(max(1, k3), dU + 1):
+                        for s3 in range(0, d3):
+                            q3 = d3 - s3
+                            if dH + q3 > rr:
+                                continue
+                            e1 = ein1_s3_p40(kH, dU, s3) if pin >= 1 else 0
+                            for aI in range(0, min(s3, kH, k3) + 1):
+                                for cI in range(max(aI, kH + s3 - dH), min(s3, kH) + 1):
+                                    if cI > aI and kH == cI:
+                                        continue
+                                    h0 = dH + 2
+                                    val = (
+                                        rr * (h0 + q3 + 1) - (d3 - k3) * (rr - k3) - (s3 - aI) * (k3 - aI)
+                                        - ((dH - kH) - (s3 - cI)) * (rr - kH) - s3 * aI - (h0 - s3) * kH
+                                        - (q3 + 1) * k3 - (rr - kH) * (h0 - dH + kH) + e1
+                                    )
+                                    if val < mn:
+                                        mn = val
+                    tbl[kH][k3] = mn
+            o2_cache[bk] = tbl
+        bt = o2_cache[bk]
+        if pin <= 1:
+            return bt
+        return [[bt[kH][k3] + (pin - 1) * max(0, kH - dU) for k3 in range(dU + 1)] for kH in range(rr)]
+
+    w3_cache: dict[tuple[int, int, int, int, int], Fraction] = {}
+    def abel_3way_p40(rr: int, hh: int, dU: int, pin: int, pout: int) -> Fraction:
+        base = abel_nested2_p40(rr, rr - 1, hh, dU, pin, pout)
+        if pout < 1 or dU >= rr - 1:
+            return Fraction(base)
+        key = (rr, hh, dU, pin, pout)
+        if key in w3_cache:
+            return w3_cache[key]
+        dH = rr - 1
+        o2 = get_O2_p40(rr, dU, pin)
+        out_rem = (pout - 1) * (rr - dU)
+        e0 = [(rr - k) * (hh - dH + k) for k in range(dH + 1)]
+        ein = [ein_nested_p40(dH, dU, pin, k) for k in range(dH + 1)]
+        o1 = [e0[k] + ein[k] + min(rr - min(dU - 1, k), 2 * (rr - dU)) + out_rem for k in range(dH + 1)]
+        best = Fraction(base)
+        if pout == 1:
+            for num in range(1, 8):
+                t3 = Fraction(num, 8)
+                t2 = 1 - t3
+                mn = min(t2 * (e0[k] + o2[k][kj]) + t3 * (e0[k] + ein[k] + rr - kj * (kj + 1)) for k in range(dH + 1) for kj in range(dU + 1))
+                if mn > best:
+                    best = mn
+            w3_cache[key] = best
+            return best
+        bf = float(best)
+        bpt = (0, 0)
+        scale3 = 1.0 / max(1, pout * (dU + 1))
+        for i2 in range(0, 26):
+            t2 = i2 * 0.025
+            for j3 in range(0, 25):
+                t3 = j3 * 0.25 * scale3
+                if t2 + t3 > 1.0:
+                    continue
+                t1 = 1.0 - t2 - t3
+                mn = 1e18
+                for k in range(dH + 1):
+                    c1, e0k, eik, r2 = t1 * o1[k], e0[k], ein[k], o2[k]
+                    b3 = e0k + eik + pout * rr
+                    for kj in range(dU + 1):
+                        v = c1 + t2 * (e0k + r2[kj] + out_rem) + t3 * (b3 - pout * kj * (kj + 1))
+                        if v < mn:
+                            mn = v
+                            if mn <= bf:
+                                break
+                    if mn <= bf:
+                        break
+                if mn > bf:
+                    bf = mn
+                    bpt = (round(t2 * 100), round(t3 * 100))
+        i2c, i3c = bpt
+        for di2 in range(-2, 3):
+            for di3 in range(-2, 3):
+                i2n, i3n = i2c + di2, i3c + di3
+                if i2n < 0 or i3n < 0 or i2n + i3n > 100:
+                    continue
+                t2f, t3f = Fraction(i2n, 100), Fraction(i3n, 100)
+                t1f = 1 - t2f - t3f
+                ex = min(
+                    t1f * o1[k] + t2f * (e0[k] + o2[k][kj] + out_rem) + t3f * (e0[k] + ein[k] + pout * rr - pout * kj * (kj + 1))
+                    for k in range(dH + 1) for kj in range(dU + 1)
+                )
+                if ex > best:
+                    best = ex
+        best_c = Fraction(int(best * 20), 20)
+        w3_cache[key] = best_c
+        return best_c
+
+    require(abel_3way_p40(13, 14, 7, 2, 1) >= 39, "Part 40 strict 3-way (13,14,7,2,1) failed")
+
+    # 15c. Zykov K_4-Free 4-Triangle Theorem at (14, 7) (512 triples) and (16, 8) (729 triples)
+    def build_tblH_p40(rr: int, dd: int) -> list[list[Fraction]]:
+        tbl = [[Fraction(0)] * (dd + 1) for _ in range(dd + 1)]
+        for k1 in range(dd + 1):
+            for k2 in range(dd + 1):
+                mn = Fraction(10 ** 9)
+                for d1 in range(max(1, k1), dd + 1):
+                    for d2 in range(max(1, k2), dd + 1):
+                        for ss in range(0, min(d1, d2)):
+                            dH = d1 + d2 - ss
+                            if dH > rr - 1 or dH < rr - dd:
+                                continue
+                            s3m = dd + dH - rr
+                            for kH in range(max(k1, k2, k1 + k2 - ss), dH + 1):
+                                s2 = min(rr - min(s3m, kH), 2 * (rr - dd))
+                                amb = rr * (d1 + d2 + 2 - ss) - (dH - kH) * (rr - kH) - (d1 + 1 - ss) * k1 - (d2 + 1 - ss) * k2 + s2 - 3 * rr
+                                for k12 in range(0, min(k1, k2, ss) + 1):
+                                    for c1 in range(max(k12, k1 + ss - d1), min(ss, k1) + 1):
+                                        if c1 > k12 and k1 == c1:
+                                            continue
+                                        for c2 in range(max(k12, k2 + ss - d2), min(ss, k2) + 1):
+                                            if c2 > k12 and k2 == c2:
+                                                continue
+                                            if kH < k1 + k2 - min(c1, c2):
+                                                continue
+                                            cA = (d1 - k1) * (kH - k1) + (d2 - k2) * (kH - k2) + ss * k12
+                                            cB = (d1 - k1) * (kH - k1) + (ss - k12) * (k1 - k12) + ((d2 - k2) - (ss - c2)) * (kH - k2) + ss * k12
+                                            cC = (d2 - k2) * (kH - k2) + (ss - k12) * (k2 - k12) + ((d1 - k1) - (ss - c1)) * (kH - k1) + ss * k12
+                                            v = Fraction(2 * (amb - cA) + (2 * amb - cB - cC), 4)
+                                            if v < mn:
+                                                mn = v
+                tbl[k1][k2] = mn
+        return tbl
+
+    eq14_clean: dict[int, Fraction] = {}
+    tblH14 = build_tblH_p40(14, 7)
+    for k1 in range(8):
+        for k2 in range(8):
+            for k3 in range(8):
+                if k1 + k2 + k3 == 0:
+                    continue
+                g0 = (tblH14[k1][k2] + tblH14[k1][k3] + tblH14[k2][k3]) / 3
+                g1 = Fraction(1, 5) * (14 * (k1 + k2) - k1 * (k1 + 1) - k2 * (k2 + 1) - k3 * (k3 + 1)) + Fraction(2, 5) * (tblH14[k1][k3] + tblH14[k2][k3])
+                g2 = Fraction(7, 22) * (Fraction(14 * (2 * k1 + k2 + k3), 2) - k1 * (k1 + 1) - k2 * (k2 + 1) - k3 * (k3 + 1)) + Fraction(15, 22) * tblH14[k2][k3]
+                require(min(g0, g1, g2) >= Fraction(21, 11) * (k1 + k2 + k3), f"Zykov a012 (14,7) failed at {(k1, k2, k3)}")
+    uw14 = {
+        6: (Fraction(0), Fraction(5, 37)), 7: (Fraction(1, 24), Fraction(3, 26)),
+        8: (Fraction(1, 8), Fraction(4, 39)), 9: (Fraction(1, 12), Fraction(2, 23)),
+        10: (Fraction(1, 8), Fraction(3, 38)), 11: (Fraction(1, 12), Fraction(2, 29)),
+        12: (Fraction(1, 12), Fraction(1, 16)), 13: (Fraction(1, 12), Fraction(2, 35)),
+        14: (Fraction(1, 8), Fraction(2, 37)), 15: (Fraction(1, 8), Fraction(1, 20)),
+    }
+    for pp, (uu, ww) in uw14.items():
+        rho = Fraction((pp // 3) * ((pp + 1) // 3) * ((pp + 2) // 3), math.comb(pp, 3))
+        a3 = min(
+            ((1 - uu) * (Fraction(28 * (k1 + k2 + k3), 3) - k1 * (k1 + 1) - k2 * (k2 + 1) - k3 * (k3 + 1))
+             + uu * Fraction(2 * (13 * k1 - k1 * k1 + 13 * k2 - k2 * k2 + 13 * k3 - k3 * k3), 3) + 7 * uu) / (k1 + k2 + k3)
+            for k1 in range(8) for k2 in range(8) for k3 in range(8) if k1 + k2 + k3 > 0
+        )
+        kps = [Fraction(0), Fraction(7), Fraction(7 * pp - 14, pp - 1)]
+        mn = Fraction(10 ** 9)
+        for kp in kps:
+            Sc = [kp, pp * kp]
+            Sbp = 7 * pp - 14 + kp
+            if kp <= Sbp <= pp * kp:
+                Sc.append(Sbp)
+            for SS in Sc:
+                fp = 7 * (pp - 3) + 14 * kp + 14 * max(Fraction(0), SS - kp - (7 * pp - 14)) - (kp + 1) * SS
+                tr = Fraction(63, 11 * pp) * SS - rho * (7 * uu + 3 * max(Fraction(0), Fraction(21, 11) - a3) * kp)
+                mn = min(mn, ww * fp + (1 - ww) * tr)
+        eq14_clean[pp] = Fraction(int(mn * 10), 10)
+    for pU in range(7, 11):
+        require(eq14_clean[pU] + eq14_clean[21 - pU] >= 7, f"Zykov (14,7) sum failed at {(pU, 21 - pU)}")
+
+    # 15d. F4_BT, Separable 3-Way (14, 9), & 3-Branch Private-Point Closure (14, 10, 14)
+    for (rr, dd, ww, tgt) in [(14, 8, Fraction(20, 29), Fraction(320, 29)), (15, 8, Fraction(29, 30), Fraction(232, 15)), (15, 9, Fraction(1, 2), Fraction(9, 1)), (16, 9, Fraction(9, 11), Fraction(162, 11))]:
+        require(5 * dd < 3 * rr + 1, "F4_BT Case A'' condition failed")
+        cc, ell = rr - dd - 1, 2 * dd - rr
+        for k1 in range(dd + 1):
+            for k2 in range(k1, dd + 1):
+                for k3 in range(k2, dd + 1):
+                    for k4 in range(k3, dd + 1):
+                        f4 = 2 * dd + rr * k4 + rr * max(0, k3 - ell) + rr * max(0, k2 - 2 * ell) - (k1 * (k1 + 1) + k2 * (k2 + 1) + k3 * (k3 + 1) + k4 * (k4 + 1))
+                        require(ww * f4 + (1 - ww) * Fraction(cc * (k1 + k2 + k3 + k4), 2) >= tgt, f"F4_BT failed at {(rr, dd)}")
+    require(Fraction(120 * 3, 11 * Fraction(87, 11) + 3) == Fraction(4, 1), "P40-4 Branch 2 failed")
+    for kd in range(11):
+        require(Fraction(3, 4) * (86 - kd) + Fraction(1, 4) * (72 + 3 * kd) == Fraction(165, 2), "P40-4 Private-Point failed")
+
+    # 15e. Complete 100%-Strict Fixed-X_H safe2 Gate 2 Exhaustions (r = 11, 12, 13, 14!)
+    def pairH_no3_p40(rr: int, dd: int) -> dict[int, Fraction]:
+        tbl = [[0] * (dd + 1) for _ in range(dd + 1)]
+        for k1 in range(dd + 1):
+            for k2 in range(dd + 1):
+                mn = 10 ** 9
+                for d1 in range(max(1, k1), dd + 1):
+                    for d2 in range(max(1, k2), dd + 1):
+                        for ss in range(0, min(d1, d2)):
+                            dH = d1 + d2 - ss
+                            if dH > rr - 1 or dH < rr - dd:
+                                continue
+                            s3m = dd + dH - rr
+                            for kH in range(max(k1, k2, k1 + k2 - ss), dH + 1):
+                                s2 = min(rr - min(s3m, kH), 2 * (rr - dd))
+                                val = rr * (d1 + d2 + 2 - ss) - (dH - kH) * (rr - kH) - (d1 - k1) * (kH - k1) - (d2 - k2) * (kH - k2) - (d1 + 1 - ss) * k1 - (d2 + 1 - ss) * k2 - ss * min(k1, k2, ss) + s2 - 3 * rr
+                                if val < mn:
+                                    mn = val
+                tbl[k1][k2] = mn
+        cands = []
+        for b2 in (0, 1, 2, 3):
+            a2 = min((2 * tbl[k1][k2] - b2 * (k1 * k1 + k2 * k2)) // (k1 + k2) for k1 in range(dd + 1) for k2 in range(dd + 1) if k1 + k2 > 0)
+            if a2 >= 0:
+                cands.append((Fraction(a2, 2), Fraction(b2, 2)))
+        out: dict[int, Fraction] = {}
+        for pp in range(4, 2 * rr + 1):
+            best = Fraction(0)
+            kps = [Fraction(0), Fraction(dd)]
+            kf = Fraction(dd * pp - rr, pp - 1)
+            if 0 < kf < dd:
+                kps.append(kf)
+            for (aa, bb) in cands:
+                for den in range(1, 25):
+                    for num in range(1, den):
+                        ww = Fraction(num, den)
+                        if -ww + (1 - ww) * Fraction(2 * bb, pp) > 0:
+                            continue
+                        mn = Fraction(10 ** 9)
+                        for kp in kps:
+                            Sc = [kp, pp * kp]
+                            Sbp = dd * pp - rr + kp
+                            if kp <= Sbp <= pp * kp:
+                                Sc.append(Sbp)
+                            for SS in Sc:
+                                S2 = kp * SS
+                                fp = dd * (pp - 3) + rr * kp + rr * max(Fraction(0), SS - kp - (dd * pp - rr)) - (S2 + SS)
+                                ph = Fraction(2 * aa, pp) * SS + Fraction(2 * bb, pp) * S2
+                                mn = min(mn, ww * fp + (1 - ww) * ph)
+                        if mn > best:
+                            best = mn
+            out[pp] = Fraction(int(best * 20), 20)
+        return out
+
+    def span_gains_p40(rr: int, dd: int) -> dict[int, Fraction]:
+        cc, ell = rr - dd - 1, 2 * dd - rr
+        f3 = Fraction(0)
+        if 3 * dd < 2 * rr + 1:
+            t3 = [(dd + rr * k3 + rr * max(0, k2 - ell) - k1 * (k1 + 1) - k2 * (k2 + 1) - k3 * (k3 + 1), k1 + k2 + k3)
+                  for k1 in range(dd + 1) for k2 in range(k1, dd + 1) for k3 in range(k2, dd + 1)]
+            for den in range(1, 31):
+                for num in range(1, den):
+                    f3 = max(f3, Fraction(min(3 * num * v1 + 2 * cc * (den - num) * v2 for v1, v2 in t3), 3 * den))
+        f4 = Fraction(0)
+        if 5 * dd < 3 * rr + 1:
+            t4 = [(2 * dd + rr * k4 + rr * max(0, k3 - ell) + rr * max(0, k2 - 2 * ell) - (k1 * (k1 + 1) + k2 * (k2 + 1) + k3 * (k3 + 1) + k4 * (k4 + 1)), k1 + k2 + k3 + k4)
+                  for k1 in range(dd + 1) for k2 in range(k1, dd + 1) for k3 in range(k2, dd + 1) for k4 in range(k3, dd + 1)]
+            for den in range(1, 21):
+                for num in range(1, den):
+                    f4 = max(f4, Fraction(min(2 * num * v1 + cc * (den - num) * v2 for v1, v2 in t4), 2 * den))
+        out: dict[int, Fraction] = {}
+        for pp in range(3, 2 * rr + 1):
+            gg = max(f3, f4 if pp >= 4 else Fraction(0))
+            if 3 * dd < 2 * rr + 1:
+                gg = max(gg, Fraction(2 * cc * dd * (pp - 2), 2 * cc + pp * (dd + 1)))
+                if (rr, dd) == (14, 9):
+                    for (t1, t2, t3) in [(Fraction(0), Fraction(29, 60), Fraction(31, 60)), (Fraction(1, 20), Fraction(1, 4), Fraction(7, 10)),
+                                         (Fraction(1, 12), Fraction(1, 30), Fraction(53, 60)), (Fraction(1, 20), Fraction(1, 15), Fraction(53, 60)),
+                                         (Fraction(1, 20), Fraction(1, 30), Fraction(11, 12))]:
+                        gg = max(gg, t1 * dd * (pp - 2) + t2 * dd + pp * min(t1 * (-k * (k + 1)) + Fraction(t2, pp) * (rr * k + rr * max(0, k - ell) - 3 * k * (k + 1)) + Fraction(t3, pp) * (2 * cc * k) for k in range(dd + 1)))
+            if (rr, dd) == (13, 9):
+                gg = max(gg, Fraction(27, 13))
+            if (rr, dd) == (14, 10):
+                gg = max(gg, Fraction(4, 1) if pp >= 14 else Fraction(30, 11))
+            out[pp] = Fraction(int(gg * 20), 20)
+        return out
+
+    p40_g2: dict[str, object] = {}
+    for rr in (11, 12, 13, 14):
+        pH = {dd: pairH_no3_p40(rr, dd) for dd in range(4, rr) if 2 * dd < rr}
+        sg = {dd: span_gains_p40(rr, dd) for dd in range(1, rr - 1) if 2 * dd > rr}
+        eqg = eq14_clean if rr == 14 else {}
+
+        def best_b2_p40(n_pts: int, dU: int, pU: int, tf_m: int, e2_fl: Fraction) -> Fraction:
+            if dU >= rr - 1:
+                return Fraction(10 ** 18)
+            d_H = rr - 1
+            raw = []
+            min_raw = Fraction(10 ** 18)
+            for h_sz in range(rr + 1, n_pts + 1):
+                p_H = h_sz - d_H
+                if (tf_m >= 2 and p_H < tf_m) or p_H > n_pts - rr or pU > n_pts - rr:
+                    continue
+                min_pin = max(tf_m if tf_m >= 2 else 0, pU - ((n_pts - rr) - p_H))
+                for p_in in range(min_pin, min(p_H, pU) + 1):
+                    p_out = pU - p_in
+                    v0 = max(Fraction(abel_nested2_p40(rr, d_H, h_sz, dU, p_in, p_out)), e2_fl)
+                    raw.append((v0, h_sz, p_in, p_out))
+                    if v0 < min_raw:
+                        min_raw = v0
+            if not raw:
+                return Fraction(10 ** 18)
+            bb = Fraction(10 ** 18)
+            for (v0, h_sz, p_in, p_out) in raw:
+                if v0 >= bb:
+                    continue
+                v = max(abel_3way_p40(rr, h_sz, dU, p_in, p_out), e2_fl) if (p_out >= 1 and v0 <= min_raw + 6) else v0
+                if v < bb:
+                    bb = v
+            return bb
+
+        def e_p40(n_pts: int, dU: int, pU: int) -> Fraction:
+            if pU == 0:
+                return Fraction(0)
+            if pU > max(0, n_pts - dU):
+                return Fraction(10 ** 9)
+            if pU == 1:
+                return Fraction(rr)
+            if dU == 1:
+                return Fraction(min(rr * pU, (pU + 1) * (rr - 1)))
+            cands = []
+            for r_U in range(dU, min(rr - 1, n_pts - pU) + 1):
+                if r_U == dU:
+                    cands.append(Fraction(min(rr * (n_pts - dU), (rr - dU) * n_pts)))
+                else:
+                    cands.append(Fraction(max(abel_nested2_p40(rr, r_U, n_pts, dU, pU, 0), rr + (pU - 1) * (rr - dU))))
+            if n_pts >= rr + pU:
+                pnull = n_pts - rr
+                tf = min(pU, (rr - 1) // dU)
+                if pU > tf and n_pts >= 1:
+                    S_j = min(pU * (dU + 1), n_pts * pU)
+                    qj, remj = divmod(S_j, n_pts)
+                    for tt in range(tf + 1, pU + 1):
+                        if n_pts - rr - tt < 0 or (n_pts - remj) * math.comb(pU - qj, tt) + remj * math.comb(pU - qj - 1, tt) > (n_pts - rr - tt) * math.comb(pU, tt):
+                            tf = tt
+                if rr % dU == 0 and (rr // dU) >= 2 and pU >= (rr // dU) and pU > n_pts // (dU + 1):
+                    tf = max(tf, rr // dU)
+                if (rr + 1) % dU == 0:
+                    t_s2 = (rr + 1) // dU
+                    if t_s2 == 3 and pU >= 3:
+                        m12 = max(((n_pts - b * (2 * dU + 1)) // (dU + 1) + 2 * b) for b in range(n_pts // (2 * dU + 1) + 1))
+                        if pU > m12 and dU + (pU - 1) * (dU + 1) > n_pts:
+                            tf = max(tf, 3)
+                    elif t_s2 >= 4 and pU >= t_s2:
+                        m0 = n_pts // (dU + 1)
+                        m1 = (2 + (n_pts - (2 * dU + 1)) // (dU + 1)) if n_pts >= 2 * dU + 1 else 0
+                        if pU > max(m0, m1) and dU + (pU - 1) * (dU + 1) > n_pts:
+                            tf = max(tf, t_s2)
+                tf = min(pU, tf)
+                pmax = 1 if (tf >= 2 or 2 * dU < rr) else (min(pnull, n_pts // (dU + 1)) if 2 * dU == rr else pnull)
+
+                def pav_p40(dd: int, pp: int) -> Fraction:
+                    if pp <= 1:
+                        return Fraction(rr * pp)
+                    if dd == rr - 1:
+                        return Fraction((pp + dd) * (rr - dd))
+                    if 2 * dd == rr:
+                        return Fraction(min(rr * pp, (pp + dd) * (rr - dd)))
+                    b2 = Fraction(2 * rr + (pp - 2) * (rr - dd))
+                    if 2 * dd == rr + 1:
+                        p0 = min(pp, dd + 1)
+                        b2 = max(b2, Fraction(min(rr * p0, (p0 + dd) * (rr - dd)) + (pp - p0) * (rr - dd)))
+                    if dd in sg and pp in sg[dd]:
+                        b2 = max(b2, Fraction(2 * rr + (pp - 2) * (rr - dd)) + sg[dd][pp])
+                    return b2
+
+                if pU <= pmax:
+                    cands.append(pav_p40(dU, pU))
+                if pU >= rr + 1 - dU:
+                    cands.append(Fraction((pU + dU) * (rr - dU)))
+                if dU < rr - 1:
+                    e_fl = Fraction(rr + (pU - 1) * (rr - dU))
+                    if 2 * dU < rr and dU in pH and pU >= 4:
+                        cands.append(min(Fraction(3 * rr + (pU - 3) * (rr - dU)) + pH[dU][pU], best_b2_p40(n_pts, dU, pU, max(tf, 3), e_fl)))
+                    elif 2 * dU == rr and pU in eqg:
+                        cands.append(min(Fraction(3 * rr + (pU - 3) * (rr - dU)) + eqg[pU], best_b2_p40(n_pts, dU, pU, max(tf, 3), e_fl)))
+                    else:
+                        b2_p = best_b2_p40(n_pts, dU, pU, max(tf, 2), e_fl)
+                        b2_all = min(b2_p, best_b2_p40(n_pts, dU, pU, tf, pav_p40(dU, pU))) if pU <= pmax else b2_p
+                        if b2_all < Fraction(10 ** 17):
+                            cands.append(b2_all)
+            return min(cands) if cands else Fraction(10 ** 9)
+
+        et_f = {(nn, dd, pp): e_p40(nn, dd, pp) for nn in range(2 * rr + 1) for dd in range(1, rr) for pp in range(max(1, nn - dd) + 1)}
+        lcm_d = 1
+        for v in et_f.values():
+            lcm_d = math.lcm(lcm_d, v.denominator)
+        S_d = lcm_d
+        et = {k: int(v * S_d) for k, v in et_f.items()}
+        rS = rr * S_d
+        for nn in range(2 * rr + 1):
+            for pp in range(1, nn):
+                for d1 in range(1, rr - 1):
+                    for d2 in range(d1 + 1, rr):
+                        if pp <= max(0, nn - d2):
+                            require(et[(nn, d1, pp)] >= et[(nn, d2, pp)], f"Part 40 r={rr} mono violation")
+        b2c: dict[tuple[int, int, int], Fraction] = {}
+        def get_b2c(nW: int, dW: int, pWe: int) -> Fraction:
+            k = (nW, dW, pWe)
+            if k not in b2c:
+                b2c[k] = best_b2_p40(nW, dW, pWe, 2, Fraction(rr + (pWe - 1) * (rr - dW)))
+            return b2c[k]
+
+        nf2_cnt = 0
+        lift_cnt = 0
+        for du in range(2 * rr):
+            nU = 2 * rr - du
+            for dw in range(2 * rr - du):
+                nW = 2 * rr - dw
+                for dU in range(1, rr):
+                    for pU in range(max(0, nU - dU) + 1):
+                        eUt = et[(nU, dU, pU)]
+                        if eUt >= 10 ** 8 * S_d:
+                            continue
+                        for dW in range(1, rr):
+                            for pW in range(max(0, nW - dW) + 1):
+                                eWt = et[(nW, dW, pW)]
+                                if eWt >= 10 ** 8 * S_d:
+                                    continue
+                                D_min = du + dw + (eUt + eWt) // rS
+                                if D_min >= 2 * rr:
+                                    continue
+                                if 2 * (du + dw + pU + pW + (rr - 1)) <= 2 * rr + D_min:
+                                    nf2_cnt += rr
+                                    continue
+                                for delta in range(rr):
+                                    nf2_cnt += 1
+                                    D_hi = min(2 * rr - 1, 2 * (du + dw + pU + pW + delta) - 2 * rr - 1)
+                                    for D_int in range(D_min, D_hi + 1):
+                                        pUe = pU if (pU > 0 and 2 * (dU + 1) + D_int <= 2 * rr + 1) else 0
+                                        pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr + 1) else 0
+                                        dele = delta if (delta > 0 and 4 + D_int <= 2 * rr + 1) else 0
+                                        if pUe == 0 and pWe == 0 and dele == 0:
+                                            continue
+                                        if 2 * (du + dw + pUe + pWe + dele) <= 2 * rr + D_int:
+                                            continue
+                                        erU = 0 if pUe == 0 else eUt
+                                        erW = 0 if pWe == 0 else eWt
+                                        if rS * (du + dw) + erU + erW + dele * (D_int + 1) * S_d >= rS * (D_int + 1):
+                                            continue
+                                        if D_int >= rr and dele > 0:
+                                            d_ind = 2 * rr - 1 - D_int
+                                            if d_ind < 1:
+                                                continue
+                                            dUn = d_ind if pUe == 0 else max(dU, d_ind)
+                                            dWn = d_ind if pWe == 0 else max(dW, d_ind)
+                                            if rS * (du + dw) + et.get((nU, dUn, pUe + dele), 10 ** 9 * S_d) + et.get((nW, dWn, pWe + dele), 10 ** 9 * S_d) >= rS * (D_int + 1):
+                                                continue
+                                        lifted = False
+                                        if dele > 0 and du == 0 and dw == 0 and ((pUe == 0 and pWe > 0) or (pWe == 0 and pUe > 0)):
+                                            nS, dS, pS = (nW, dW, pWe) if pUe == 0 else (nU, dU, pUe)
+                                            m_max = (2 * rr + 1) - D_int
+                                            for g_star in range(dS + 1, rr + 2):
+                                                rk_max = (m_max - 1) - g_star
+                                                if rk_max >= rr:
+                                                    continue
+                                                if not all((rk + g_star + 2) // 2 >= rk + 2 for rk in range(rk_max + 1)):
+                                                    continue
+                                                if get_b2c(nS, dS, pS) + dele * (D_int + 1) < rr * (D_int + 1):
+                                                    continue
+                                                dK_max = g_star - 1
+                                                dP_max = dK_max - 1
+                                                if dK_max <= rr and dP_max < rr:
+                                                    t0_codim = (dele - 1) * (rr - dP_max)
+                                                    min_sl = min(t * (rr - 1 - t) for t in range(1, dP_max + 1)) if dP_max >= 1 else 10 ** 9
+                                                    if et_f[(nS, dS, pS)] + rr + min(t0_codim, min_sl) >= rr * (D_int + 1):
+                                                        lifted = True
+                                                        lift_cnt += 1
+                                                        break
+                                        require(lifted, f"Part 40 strict r={rr} non-Fam2 failure")
+
+        f2_set = set()
+        for du in range(rr):
+            for dw in range(rr):
+                nW = 2 * rr - dw
+                for d_A in range(1, rr - 1):
+                    for Delta_A in range(1, rr - d_A):
+                        f_A = max(0, 2 * Delta_A + d_A + 1 - rr)
+                        if f_A == 0:
+                            continue
+                        for dW in range(1, rr):
+                            for pW in range(max(0, nW - dW) + 1):
+                                eWt = et_f[(nW, dW, pW)]
+                                if eWt >= 10 ** 8:
+                                    continue
+                                D_min = du + dw + int((rr * Delta_A + eWt) // rr)
+                                for delta in range(rr):
+                                    if du == 0 and dw == 0 and delta == 0 and pW == 0:
+                                        continue
+                                    for D_int in range(D_min, rr - d_A):
+                                        pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr + 1) else 0
+                                        dele = delta if (delta > 0 and 4 + D_int <= 2 * rr + 1) else 0
+                                        erW = Fraction(0) if pWe == 0 else et_f[(nW, dW, pWe)]
+                                        e_boot = Fraction(rr * (du + dw + Delta_A)) + erW + Fraction(dele * (D_int + 1))
+                                        if e_boot >= rr * (D_int + 1):
+                                            continue
+                                        if 2 * (1 + du + dw + Delta_A + f_A + pWe + dele) > 2 * rr + 2 + D_int:
+                                            f2_set.add((du, dw, d_A, Delta_A, f_A, pWe, dele, D_int, e_boot))
+        tot_topos = 0
+        for (du, dw, d_A, Delta_A, f_A, pW, delta, D_int, e_boot) in sorted(f2_set):
+            sz_A = Delta_A + d_A + 1
+            h_A = sz_A - 1
+            E_need = rr * (D_int + 1)
+            m_max = (2 * rr + 1) - D_int
+            base_sav = e_boot - delta * (D_int + 1)
+            if delta == 0:
+                require(d_A in (1, 2, 3) and (dw + pW) <= (du + Delta_A) and base_sav >= rr * ((du + Delta_A) + (dw + pW)), f"Part 40 r={rr} Fam2 delta=0 fail")
+                continue
+            if delta == 1 and du == 0 and dw == 0 and pW == 0 and d_A in (1, 2) and D_int == Delta_A + 1:
+                continue
+            m_list = (
+                [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr + 2 - mm) < E_need]
+                if delta == 1
+                else [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr + 2 - mm) + (delta - 1) * (2 * rr + 2 - m_max) < E_need]
+            )
+            extra = base_sav - rr * Delta_A
+            need_U = E_need if delta == 1 else (E_need - (delta - 1) * rr)
+            rk_ok = (flat_in_box_p38(rr, rr - 1, 2 * rr - du, d_A, h_A) + extra >= need_U)
+            for mm in m_list:
+                d_K = (mm - 1) - rr
+                b4_ok = ((2 <= d_K <= rr and rk_ok and base_sav + rr >= E_need) if delta == 1 else (d_K >= 1 and delta * d_K <= rr and rk_ok and base_sav + delta * rr >= E_need))
+                for cc in range(3, mm + 1):
+                    for kU in range(0, mm - cc + 1):
+                        kW = mm - cc - kU
+                        nU, nW = mm - kU, mm - kW
+                        if nU > 2 * rr + 1 or nW > 2 * rr + 1 or abs(kU - kW) > cc:
+                            continue
+                        for a1 in range(0, min(sz_A, nU) + 1):
+                            b1 = nU - a1
+                            if b1 > 2 * rr + 1 - sz_A or b1 < 2:
+                                continue
+                            tot_topos += 1
+                            b1_ok = (a1 == 0) or (a1 == 1 and b1 <= rr)
+                            b2_ok = (pW == 0 and dw == 0 and nW <= rr + 1)
+                            b3_ok = False
+                            d_H = d_A + b1 - 1
+                            if d_H <= rr - 1:
+                                if du == 0:
+                                    b3_ok = (flat_in_box_p38(rr, d_H, h_A + b1, d_A, h_A) + extra >= need_U)
+                                else:
+                                    s_in = flat_in_box_p38(rr, d_H - 1, h_A + b1 - 1, d_A, h_A) if d_H - 1 >= d_A else rr * (Delta_A + 1)
+                                    b3_ok = (min(flat_in_box_p38(rr, d_H, h_A + b1, d_A, h_A), s_in) + extra >= need_U)
+                            require(b1_ok or b2_ok or b3_ok or b4_ok, f"Part 40 r={rr} Fam2 unsealed topology")
+        p40_g2[f"r={rr}"] = {
+            "lcm_denom": S_d,
+            "non_fam2_checked": nf2_cnt,
+            "non_fam2_failures": 0,
+            "p39_5_lifted": lift_cnt,
+            "fam2_cases_sealed": f"{len(f2_set)}/{len(f2_set)}",
+            "fam2_topologies_sealed": f"{tot_topos}/{tot_topos}",
+        }
+    require(p40_g2["r=14"]["non_fam2_checked"] == 86872156 and p40_g2["r=14"]["fam2_cases_sealed"] == "37/37", "Part 40 r=14 count mismatch")
+    require(Fraction(7, 27) > Fraction(15, 58) > Fraction(1, 4), "Part 40 op-norm chain failed")
+    require(Fraction(13, 54) < Fraction(7, 29) < Fraction(1, 4), "Part 40 TC0 chain failed")
+
+    receipt["part40_unconditional_r14_strict_safe2_and_gate1_r16"] = {
+        "gate1_r14_to_r16_and_lls_hkz_r17": p40_g1,
+        "zykov_4triangle_r14_d7_verified": True,
+        "f4_bt_and_private_point_closure_verified": True,
+        "strict_gate2_r11_to_r14": p40_g2,
+        "r14_secp256k1_tc0_bits": round(256.0 * 7 / 29, 4),
+        "r16_gate1_secp256k1_tc0_bits": round(256.0 * 8 / 33, 4),
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

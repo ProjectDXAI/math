@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.14.2"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing through unconditional r = 12 (2^{61.44} gates) and r = 13 (2^{61.63} gates) with zero-jump 2-circuit paving, block-triangular 3-circuit paving, and primal pair-in-H kernel projection, and the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (49 modules, 5,618 theorems)."
+version = "0.14.3"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing through unconditional r = 14 (2^{61.79} gates, strict fixed-X_H safe2, Zykov K_4-free 4-triangle, private-point spanning-pair closure, and live Gate 1 through r = 16 [2^{62.06} gates] and LLS HKZ r = 17), and the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (50 modules, 5,702 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -61,5 +61,6 @@ roots = [
   "curve_fiber_cohomology_tower.UnconditionalR8ToR10AndShiftRankCore",
   "curve_fiber_cohomology_tower.UnconditionalR11AndCompoundIsometryGate1Core",
   "curve_fiber_cohomology_tower.UnconditionalR12ToR13DualLatticeAndKernelProjectionCore",
+  "curve_fiber_cohomology_tower.UnconditionalR14StrictSafe2AndSpanningPavingCore",
   "volterra_kangaroo_compacted_gpu.VolterraKangarooAndCompactedGPUCore",
 ]

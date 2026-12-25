@@ -424,6 +424,144 @@
     "r12_secp256k1_tc0_bits": 61.44,
     "r13_secp256k1_tc0_bits": 61.6296
   },
-  "elapsed_sec": 89.002,
+  "part40_unconditional_r14_strict_safe2_and_gate1_r16": {
+    "gate1_r14_to_r16_and_lls_hkz_r17": {
+      "r=14": {
+        "M_r": 565,
+        "t_zero": 24,
+        "lls_hkz_scale10_bits": 59.99,
+        "lls_hkz_scale100_bits": 60.19,
+        "compound_isometry": {
+          "t=25": {
+            "q_req": 10,
+            "q_live": 9,
+            "live_bits": 176.2213
+          },
+          "t=26": {
+            "q_req": 11,
+            "q_live": 4,
+            "live_bits": 56.3394
+          },
+          "t=27": {
+            "q_req": 14,
+            "q_live": 1,
+            "live_bits": 9.9935,
+            "live_bits_0drop": 8.1977
+          }
+        },
+        "q_cof": 7
+      },
+      "r=15": {
+        "M_r": 370,
+        "t_zero": 25,
+        "lls_hkz_scale10_bits": 41.07,
+        "lls_hkz_scale100_bits": 41.29,
+        "compound_isometry": {
+          "t=26": {
+            "q_req": 10,
+            "q_live": 10,
+            "live_bits": 284.5601
+          },
+          "t=27": {
+            "q_req": 10,
+            "q_live": 6,
+            "live_bits": 122.1202
+          },
+          "t=28": {
+            "q_req": 12,
+            "q_live": 3,
+            "live_bits": 37.4934
+          },
+          "t=29": {
+            "q_req": 15,
+            "q_live": 1,
+            "live_bits": 5.9817,
+            "live_bits_0drop": 4.1813
+          }
+        },
+        "q_cof": 8
+      },
+      "r=16": {
+        "M_r": 255,
+        "t_zero": 26,
+        "lls_hkz_scale10_bits": 21.96,
+        "lls_hkz_scale100_bits": 22.2,
+        "compound_isometry": {
+          "t=27": {
+            "q_req": 10,
+            "q_live": 10,
+            "live_bits": 389.0223
+          },
+          "t=28": {
+            "q_req": 10,
+            "q_live": 9,
+            "live_bits": 206.8365
+          },
+          "t=29": {
+            "q_req": 11,
+            "q_live": 5,
+            "live_bits": 86.178
+          },
+          "t=30": {
+            "q_req": 12,
+            "q_live": 2,
+            "live_bits": 23.791
+          },
+          "t=31": {
+            "q_req": 16,
+            "q_live": 1,
+            "live_bits": 2.1115,
+            "live_bits_0drop": 0.302
+          }
+        },
+        "q_cof": 8
+      },
+      "r=17": {
+        "M_r": 184,
+        "t_zero": 28,
+        "lls_hkz_scale10_bits": 2.38,
+        "lls_hkz_scale100_bits": 2.62
+      }
+    },
+    "zykov_4triangle_r14_d7_verified": true,
+    "f4_bt_and_private_point_closure_verified": true,
+    "strict_gate2_r11_to_r14": {
+      "r=11": {
+        "lcm_denom": 20,
+        "non_fam2_checked": 16378736,
+        "non_fam2_failures": 0,
+        "p39_5_lifted": 0,
+        "fam2_cases_sealed": "12/12",
+        "fam2_topologies_sealed": "7138/7138"
+      },
+      "r=12": {
+        "lcm_denom": 20,
+        "non_fam2_checked": 29857092,
+        "non_fam2_failures": 0,
+        "p39_5_lifted": 0,
+        "fam2_cases_sealed": "16/16",
+        "fam2_topologies_sealed": "15109/15109"
+      },
+      "r=13": {
+        "lcm_denom": 20,
+        "non_fam2_checked": 52011128,
+        "non_fam2_failures": 0,
+        "p39_5_lifted": 38,
+        "fam2_cases_sealed": "28/28",
+        "fam2_topologies_sealed": "32347/32347"
+      },
+      "r=14": {
+        "lcm_denom": 20,
+        "non_fam2_checked": 86872156,
+        "non_fam2_failures": 0,
+        "p39_5_lifted": 40,
+        "fam2_cases_sealed": "37/37",
+        "fam2_topologies_sealed": "52123/52123"
+      }
+    },
+    "r14_secp256k1_tc0_bits": 61.7931,
+    "r16_gate1_secp256k1_tc0_bits": 62.0606
+  },
+  "elapsed_sec": 266.575,
   "status": "PASS"
 }
