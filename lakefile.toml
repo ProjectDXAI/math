@@ -1,5 +1,5 @@
 name = "projectdxai-math"
-version = "0.13.7"
+version = "0.13.8"
 description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, and curve-fiber subspace-restricted cohomology vanishing through unconditional r = 10 (46 modules, 5,378 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"

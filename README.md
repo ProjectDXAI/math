@@ -17,7 +17,12 @@
   <a href="papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity/main.pdf">Paper XII (Zeta-Cocycle Kangaroo, Non-Abelian/Witt Rigidity &amp; S2k Barrier)</a> ·
   <a href="papers/13_curve_fiber_cohomology_tower/main.pdf">Paper XIII (Curve-Fiber p^(5/16) &amp; Unconditional Single-xi Cohomology Tower)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (5,378 Theorems · 4 Kernels)</a>
+  <a href="lean_bundle/">Lean 4 (5,378 Theorems · 4 Kernels)</a><br>
+  <a href="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml"><img src="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml/badge.svg" alt="Verify Lean 4 and Certificates"></a>
+  <a href="https://arxiv.org/abs/2612.29654"><img src="https://img.shields.io/badge/arXiv-2612.29654-B31B1B?style=flat" alt="arXiv 2612.29654"></a>
+  <a href="https://arxiv.org/abs/2612.29781"><img src="https://img.shields.io/badge/arXiv-2612.29781-B31B1B?style=flat" alt="arXiv 2612.29781"></a>
+  <a href="https://huggingface.co/datasets/DXRG/amnesic-orchestration-and-lean4-math"><img src="https://img.shields.io/badge/HF%20Dataset-DXRG%2Famnesic--orchestration--and--lean4--math-06B6D4?style=flat" alt="Hugging Face Dataset"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat" alt="MIT License"></a>
 </p>
 
 ---

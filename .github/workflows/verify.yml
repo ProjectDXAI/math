@@ -1,0 +1,40 @@
+name: Verify Lean 4 and Certificates
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Zero-Import Lean 4.37.1 + Certificate Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python certificate dependencies
+        run: python -m pip install --upgrade pip numpy sympy
+
+      - name: Install elan toolchain manager
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build all zero-import Lean 4 modules with Lake
+        run: lake build
+
+      - name: Run deterministic Python certificate verifiers
+        run: python3 verifiers/run_all.py --python-only
