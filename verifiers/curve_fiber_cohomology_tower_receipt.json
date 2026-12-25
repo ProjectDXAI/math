@@ -328,6 +328,102 @@
     "r11_fam2_topologies_sealed": "7138/7138",
     "r11_secp256k1_tc0_bits": 61.2174
   },
-  "elapsed_sec": 23.845,
+  "part39_unconditional_r12_r13_dual_lattice_and_kernel_projection": {
+    "tightened_hkz_r11_to_r16": {
+      "r=11": {
+        "M_r": 3183,
+        "t_zero": 19,
+        "tight_margin_bits": 107.31
+      },
+      "r=12": {
+        "M_r": 1625,
+        "t_zero": 21,
+        "tight_margin_bits": 85.4
+      },
+      "r=13": {
+        "M_r": 920,
+        "t_zero": 22,
+        "tight_margin_bits": 66.97
+      },
+      "r=14": {
+        "M_r": 565,
+        "t_zero": 24,
+        "tight_margin_bits": 48.41
+      },
+      "r=15": {
+        "M_r": 370,
+        "t_zero": 25,
+        "tight_margin_bits": 29.36
+      },
+      "r=16": {
+        "M_r": 255,
+        "t_zero": 26,
+        "tight_margin_bits": 10.2
+      }
+    },
+    "compound_isometry_r12_r13": {
+      "r=12": {
+        "t=22": {
+          "q_req": 9,
+          "q_live": 7,
+          "live_bits": 124.85
+        },
+        "t=23": {
+          "q_req": 12,
+          "q_live": 2,
+          "live_bits": 22.83
+        }
+      },
+      "r=13": {
+        "t=23": {
+          "q_req": 9,
+          "q_live": 9,
+          "live_bits": 253.23
+        },
+        "t=24": {
+          "q_req": 10,
+          "q_live": 5,
+          "live_bits": 85.82
+        },
+        "t=25": {
+          "q_req": 13,
+          "q_live": 2,
+          "live_bits": 14.08
+        }
+      }
+    },
+    "p39_2_zero_jump_2circuit_paving_r7_to_r14": {
+      "r=7": 0,
+      "r=8": 0,
+      "r=9": 1,
+      "r=10": 2,
+      "r=11": 6,
+      "r=12": 11,
+      "r=13": 22,
+      "r=14": 37
+    },
+    "p39_3_three_circuit_paving_verified": true,
+    "p39_4_primal_pairH_49_and_p6_to_20_verified": true,
+    "p39_5_coupled_lift_r13_verified": true,
+    "gate2_r12_r13": {
+      "r=12": {
+        "non_fam2_checked": 29942112,
+        "non_fam2_failures": 0,
+        "p39_5_sealed": 0,
+        "fam2_cases_sealed": "16/16",
+        "fam2_topologies_sealed": "15109/15109"
+      },
+      "r=13": {
+        "non_fam2_checked": 52146159,
+        "non_fam2_failures": 0,
+        "p39_5_sealed": 38,
+        "fam2_cases_sealed": "28/28",
+        "fam2_topologies_sealed": "32347/32347"
+      }
+    },
+    "r12_secp256k1_tc0_bits": 61.44,
+    "r13_secp256k1_tc0_bits": 61.6296
+  },
+  "elapsed_sec": 89.002,
   "status": "PASS"
 }

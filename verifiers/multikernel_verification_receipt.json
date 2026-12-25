@@ -14,11 +14,11 @@
     "corrupted_proof_rejected_by_nanoda": true,
     "con_leche_sorry_exit": 2
   },
-  "modules_verified": 48,
-  "strict_empty_axiom_modules": 41,
-  "total_exported_theorems": 5529,
-  "total_ndjson_mb": 119.072,
-  "total_wall_sec": 147.05,
+  "modules_verified": 49,
+  "strict_empty_axiom_modules": 42,
+  "total_exported_theorems": 5618,
+  "total_ndjson_mb": 120.469,
+  "total_wall_sec": 159.36,
   "modules": [
     {
       "module": "lean_bundle/CurveSections.lean",
@@ -31,11 +31,11 @@
       "con_leche_decls": 993,
       "nanoda_decls": 1123,
       "times_sec": {
-        "lean": 7.382,
-        "leanchecker_paranoid": 1.057,
+        "lean": 7.476,
+        "leanchecker_paranoid": 1.093,
         "leanexport": 0.338,
-        "con_leche": 0.162,
-        "nanoda_bin": 0.329
+        "con_leche": 0.17,
+        "nanoda_bin": 0.336
       },
       "status": "PASS"
     },
@@ -48,10 +48,10 @@
       "con_leche_decls": 274,
       "nanoda_decls": 335,
       "times_sec": {
-        "lean": 0.992,
-        "leanchecker_paranoid": 0.513,
-        "leanexport": 0.25,
-        "con_leche": 0.074,
+        "lean": 1.063,
+        "leanchecker_paranoid": 0.523,
+        "leanexport": 0.249,
+        "con_leche": 0.075,
         "nanoda_bin": 0.113
       },
       "status": "PASS"
@@ -70,9 +70,9 @@
       "nanoda_decls": 2688,
       "times_sec": {
         "lean": 0.252,
-        "leanchecker_paranoid": 0.463,
-        "leanexport": 0.518,
-        "con_leche": 0.094,
+        "leanchecker_paranoid": 0.45,
+        "leanexport": 0.509,
+        "con_leche": 0.098,
         "nanoda_bin": 0.541
       },
       "status": "PASS"
@@ -86,11 +86,11 @@
       "con_leche_decls": 711,
       "nanoda_decls": 797,
       "times_sec": {
-        "lean": 1.667,
-        "leanchecker_paranoid": 0.534,
-        "leanexport": 0.329,
-        "con_leche": 0.029,
-        "nanoda_bin": 0.088
+        "lean": 1.605,
+        "leanchecker_paranoid": 0.54,
+        "leanexport": 0.332,
+        "con_leche": 0.027,
+        "nanoda_bin": 0.086
       },
       "status": "PASS"
     },
@@ -105,11 +105,11 @@
       "con_leche_decls": 2055,
       "nanoda_decls": 2271,
       "times_sec": {
-        "lean": 18.041,
-        "leanchecker_paranoid": 1.998,
-        "leanexport": 0.54,
-        "con_leche": 0.191,
-        "nanoda_bin": 0.749
+        "lean": 18.123,
+        "leanchecker_paranoid": 1.968,
+        "leanexport": 0.522,
+        "con_leche": 0.238,
+        "nanoda_bin": 0.735
       },
       "status": "PASS"
     },
@@ -126,11 +126,11 @@
       "con_leche_decls": 3013,
       "nanoda_decls": 3329,
       "times_sec": {
-        "lean": 0.213,
-        "leanchecker_paranoid": 0.432,
-        "leanexport": 0.612,
-        "con_leche": 0.117,
-        "nanoda_bin": 0.608
+        "lean": 0.212,
+        "leanchecker_paranoid": 0.426,
+        "leanexport": 0.608,
+        "con_leche": 0.114,
+        "nanoda_bin": 0.606
       },
       "status": "PASS"
     },
@@ -147,11 +147,11 @@
       "con_leche_decls": 2888,
       "nanoda_decls": 3204,
       "times_sec": {
-        "lean": 0.204,
-        "leanchecker_paranoid": 0.422,
-        "leanexport": 0.605,
-        "con_leche": 0.114,
-        "nanoda_bin": 0.611
+        "lean": 0.198,
+        "leanchecker_paranoid": 0.411,
+        "leanexport": 0.599,
+        "con_leche": 0.133,
+        "nanoda_bin": 0.591
       },
       "status": "PASS"
     },
@@ -164,11 +164,11 @@
       "con_leche_decls": 868,
       "nanoda_decls": 948,
       "times_sec": {
-        "lean": 5.063,
-        "leanchecker_paranoid": 4.849,
-        "leanexport": 0.304,
+        "lean": 5.14,
+        "leanchecker_paranoid": 4.817,
+        "leanexport": 0.278,
         "con_leche": 0.823,
-        "nanoda_bin": 1.067
+        "nanoda_bin": 1.058
       },
       "status": "PASS"
     },
@@ -183,11 +183,11 @@
       "con_leche_decls": 520,
       "nanoda_decls": 604,
       "times_sec": {
-        "lean": 0.995,
-        "leanchecker_paranoid": 1.262,
-        "leanexport": 0.295,
-        "con_leche": 0.578,
-        "nanoda_bin": 0.384
+        "lean": 0.958,
+        "leanchecker_paranoid": 1.168,
+        "leanexport": 0.281,
+        "con_leche": 0.583,
+        "nanoda_bin": 0.376
       },
       "status": "PASS"
     },
@@ -200,11 +200,11 @@
       "con_leche_decls": 860,
       "nanoda_decls": 950,
       "times_sec": {
-        "lean": 5.382,
-        "leanchecker_paranoid": 0.748,
-        "leanexport": 0.34,
-        "con_leche": 0.056,
-        "nanoda_bin": 0.185
+        "lean": 5.303,
+        "leanchecker_paranoid": 0.672,
+        "leanexport": 0.316,
+        "con_leche": 0.05,
+        "nanoda_bin": 0.183
       },
       "status": "PASS"
     },
@@ -217,10 +217,10 @@
       "con_leche_decls": 736,
       "nanoda_decls": 819,
       "times_sec": {
-        "lean": 0.54,
-        "leanchecker_paranoid": 0.47,
-        "leanexport": 0.277,
-        "con_leche": 0.02,
+        "lean": 0.505,
+        "leanchecker_paranoid": 0.451,
+        "leanexport": 0.279,
+        "con_leche": 0.021,
         "nanoda_bin": 0.055
       },
       "status": "PASS"
@@ -234,11 +234,11 @@
       "con_leche_decls": 90,
       "nanoda_decls": 106,
       "times_sec": {
-        "lean": 0.171,
-        "leanchecker_paranoid": 0.396,
-        "leanexport": 0.23,
-        "con_leche": 0.011,
-        "nanoda_bin": 0.01
+        "lean": 0.172,
+        "leanchecker_paranoid": 0.389,
+        "leanexport": 0.224,
+        "con_leche": 0.01,
+        "nanoda_bin": 0.012
       },
       "status": "PASS"
     },
@@ -251,11 +251,11 @@
       "con_leche_decls": 725,
       "nanoda_decls": 809,
       "times_sec": {
-        "lean": 7.643,
-        "leanchecker_paranoid": 0.638,
-        "leanexport": 0.305,
-        "con_leche": 0.042,
-        "nanoda_bin": 0.142
+        "lean": 7.755,
+        "leanchecker_paranoid": 0.628,
+        "leanexport": 0.303,
+        "con_leche": 0.038,
+        "nanoda_bin": 0.139
       },
       "status": "PASS"
     },
@@ -270,11 +270,11 @@
       "con_leche_decls": 897,
       "nanoda_decls": 1003,
       "times_sec": {
-        "lean": 6.097,
-        "leanchecker_paranoid": 1.669,
-        "leanexport": 0.337,
-        "con_leche": 0.114,
-        "nanoda_bin": 0.674
+        "lean": 6.034,
+        "leanchecker_paranoid": 1.639,
+        "leanexport": 0.312,
+        "con_leche": 0.118,
+        "nanoda_bin": 0.659
       },
       "status": "PASS"
     },
@@ -288,10 +288,10 @@
       "nanoda_decls": 772,
       "times_sec": {
         "lean": 0.601,
-        "leanchecker_paranoid": 0.455,
-        "leanexport": 0.29,
-        "con_leche": 0.02,
-        "nanoda_bin": 0.056
+        "leanchecker_paranoid": 0.44,
+        "leanexport": 0.279,
+        "con_leche": 0.024,
+        "nanoda_bin": 0.062
       },
       "status": "PASS"
     },
@@ -304,9 +304,9 @@
       "con_leche_decls": 120,
       "nanoda_decls": 155,
       "times_sec": {
-        "lean": 0.15,
-        "leanchecker_paranoid": 0.394,
-        "leanexport": 0.226,
+        "lean": 0.16,
+        "leanchecker_paranoid": 0.383,
+        "leanexport": 0.223,
         "con_leche": 0.012,
         "nanoda_bin": 0.012
       },
@@ -321,11 +321,11 @@
       "con_leche_decls": 911,
       "nanoda_decls": 972,
       "times_sec": {
-        "lean": 0.834,
-        "leanchecker_paranoid": 0.537,
-        "leanexport": 0.333,
-        "con_leche": 0.032,
-        "nanoda_bin": 0.109
+        "lean": 0.891,
+        "leanchecker_paranoid": 0.545,
+        "leanexport": 0.33,
+        "con_leche": 0.031,
+        "nanoda_bin": 0.108
       },
       "status": "PASS"
     },
@@ -338,11 +338,11 @@
       "con_leche_decls": 700,
       "nanoda_decls": 757,
       "times_sec": {
-        "lean": 0.679,
-        "leanchecker_paranoid": 0.449,
-        "leanexport": 0.282,
-        "con_leche": 0.02,
-        "nanoda_bin": 0.056
+        "lean": 0.67,
+        "leanchecker_paranoid": 0.481,
+        "leanexport": 0.272,
+        "con_leche": 0.021,
+        "nanoda_bin": 0.054
       },
       "status": "PASS"
     },
@@ -355,11 +355,11 @@
       "con_leche_decls": 464,
       "nanoda_decls": 550,
       "times_sec": {
-        "lean": 8.389,
-        "leanchecker_paranoid": 0.496,
-        "leanexport": 0.259,
+        "lean": 8.472,
+        "leanchecker_paranoid": 0.655,
+        "leanexport": 0.27,
         "con_leche": 0.027,
-        "nanoda_bin": 0.08
+        "nanoda_bin": 0.078
       },
       "status": "PASS"
     },
@@ -372,11 +372,11 @@
       "con_leche_decls": 474,
       "nanoda_decls": 562,
       "times_sec": {
-        "lean": 2.682,
-        "leanchecker_paranoid": 2.154,
-        "leanexport": 0.284,
-        "con_leche": 0.567,
-        "nanoda_bin": 0.847
+        "lean": 2.673,
+        "leanchecker_paranoid": 2.137,
+        "leanexport": 0.27,
+        "con_leche": 0.527,
+        "nanoda_bin": 0.779
       },
       "status": "PASS"
     },
@@ -389,11 +389,11 @@
       "con_leche_decls": 429,
       "nanoda_decls": 511,
       "times_sec": {
-        "lean": 9.334,
-        "leanchecker_paranoid": 0.522,
-        "leanexport": 0.263,
-        "con_leche": 0.039,
-        "nanoda_bin": 0.097
+        "lean": 9.351,
+        "leanchecker_paranoid": 0.52,
+        "leanexport": 0.237,
+        "con_leche": 0.038,
+        "nanoda_bin": 0.096
       },
       "status": "PASS"
     },
@@ -406,11 +406,11 @@
       "con_leche_decls": 450,
       "nanoda_decls": 525,
       "times_sec": {
-        "lean": 0.427,
-        "leanchecker_paranoid": 0.456,
-        "leanexport": 0.257,
-        "con_leche": 0.026,
-        "nanoda_bin": 0.055
+        "lean": 0.412,
+        "leanchecker_paranoid": 0.468,
+        "leanexport": 0.251,
+        "con_leche": 0.023,
+        "nanoda_bin": 0.053
       },
       "status": "PASS"
     },
@@ -423,11 +423,11 @@
       "con_leche_decls": 248,
       "nanoda_decls": 296,
       "times_sec": {
-        "lean": 0.263,
-        "leanchecker_paranoid": 0.415,
-        "leanexport": 0.248,
-        "con_leche": 0.018,
-        "nanoda_bin": 0.025
+        "lean": 0.227,
+        "leanchecker_paranoid": 0.393,
+        "leanexport": 0.224,
+        "con_leche": 0.017,
+        "nanoda_bin": 0.023
       },
       "status": "PASS"
     },
@@ -440,11 +440,11 @@
       "con_leche_decls": 221,
       "nanoda_decls": 267,
       "times_sec": {
-        "lean": 0.205,
-        "leanchecker_paranoid": 0.4,
-        "leanexport": 0.233,
+        "lean": 0.184,
+        "leanchecker_paranoid": 0.381,
+        "leanexport": 0.216,
         "con_leche": 0.012,
-        "nanoda_bin": 0.016
+        "nanoda_bin": 0.015
       },
       "status": "PASS"
     },
@@ -457,11 +457,11 @@
       "con_leche_decls": 584,
       "nanoda_decls": 673,
       "times_sec": {
-        "lean": 0.608,
-        "leanchecker_paranoid": 0.523,
-        "leanexport": 0.276,
-        "con_leche": 0.034,
-        "nanoda_bin": 0.088
+        "lean": 0.575,
+        "leanchecker_paranoid": 0.499,
+        "leanexport": 0.254,
+        "con_leche": 0.033,
+        "nanoda_bin": 0.084
       },
       "status": "PASS"
     },
@@ -474,11 +474,11 @@
       "con_leche_decls": 517,
       "nanoda_decls": 602,
       "times_sec": {
-        "lean": 0.615,
-        "leanchecker_paranoid": 0.583,
-        "leanexport": 0.278,
-        "con_leche": 0.071,
-        "nanoda_bin": 0.112
+        "lean": 0.54,
+        "leanchecker_paranoid": 0.54,
+        "leanexport": 0.259,
+        "con_leche": 0.063,
+        "nanoda_bin": 0.105
       },
       "status": "PASS"
     },
@@ -491,11 +491,11 @@
       "con_leche_decls": 302,
       "nanoda_decls": 367,
       "times_sec": {
-        "lean": 0.801,
-        "leanchecker_paranoid": 0.585,
-        "leanexport": 0.247,
-        "con_leche": 0.097,
-        "nanoda_bin": 0.085
+        "lean": 0.753,
+        "leanchecker_paranoid": 0.534,
+        "leanexport": 0.227,
+        "con_leche": 0.082,
+        "nanoda_bin": 0.079
       },
       "status": "PASS"
     },
@@ -508,11 +508,11 @@
       "con_leche_decls": 206,
       "nanoda_decls": 248,
       "times_sec": {
-        "lean": 0.218,
-        "leanchecker_paranoid": 0.398,
-        "leanexport": 0.237,
-        "con_leche": 0.013,
-        "nanoda_bin": 0.017
+        "lean": 0.217,
+        "leanchecker_paranoid": 0.383,
+        "leanexport": 0.218,
+        "con_leche": 0.012,
+        "nanoda_bin": 0.016
       },
       "status": "PASS"
     },
@@ -525,11 +525,11 @@
       "con_leche_decls": 275,
       "nanoda_decls": 335,
       "times_sec": {
-        "lean": 0.211,
-        "leanchecker_paranoid": 0.414,
-        "leanexport": 0.245,
-        "con_leche": 0.02,
-        "nanoda_bin": 0.021
+        "lean": 0.193,
+        "leanchecker_paranoid": 0.383,
+        "leanexport": 0.226,
+        "con_leche": 0.018,
+        "nanoda_bin": 0.019
       },
       "status": "PASS"
     },
@@ -542,11 +542,11 @@
       "con_leche_decls": 167,
       "nanoda_decls": 210,
       "times_sec": {
-        "lean": 0.181,
-        "leanchecker_paranoid": 0.401,
-        "leanexport": 0.23,
-        "con_leche": 0.012,
-        "nanoda_bin": 0.015
+        "lean": 0.178,
+        "leanchecker_paranoid": 0.377,
+        "leanexport": 0.208,
+        "con_leche": 0.011,
+        "nanoda_bin": 0.014
       },
       "status": "PASS"
     },
@@ -559,11 +559,11 @@
       "con_leche_decls": 136,
       "nanoda_decls": 179,
       "times_sec": {
-        "lean": 0.222,
-        "leanchecker_paranoid": 0.413,
-        "leanexport": 0.235,
-        "con_leche": 0.014,
-        "nanoda_bin": 0.015
+        "lean": 0.224,
+        "leanchecker_paranoid": 0.408,
+        "leanexport": 0.216,
+        "con_leche": 0.012,
+        "nanoda_bin": 0.014
       },
       "status": "PASS"
     },
@@ -576,11 +576,11 @@
       "con_leche_decls": 107,
       "nanoda_decls": 152,
       "times_sec": {
-        "lean": 0.156,
-        "leanchecker_paranoid": 0.393,
-        "leanexport": 0.226,
-        "con_leche": 0.011,
-        "nanoda_bin": 0.009
+        "lean": 0.152,
+        "leanchecker_paranoid": 0.378,
+        "leanexport": 0.209,
+        "con_leche": 0.01,
+        "nanoda_bin": 0.008
       },
       "status": "PASS"
     },
@@ -593,11 +593,11 @@
       "con_leche_decls": 152,
       "nanoda_decls": 191,
       "times_sec": {
-        "lean": 0.192,
-        "leanchecker_paranoid": 0.396,
-        "leanexport": 0.232,
-        "con_leche": 0.012,
-        "nanoda_bin": 0.015
+        "lean": 0.18,
+        "leanchecker_paranoid": 0.381,
+        "leanexport": 0.216,
+        "con_leche": 0.011,
+        "nanoda_bin": 0.014
       },
       "status": "PASS"
     },
@@ -610,11 +610,11 @@
       "con_leche_decls": 144,
       "nanoda_decls": 189,
       "times_sec": {
-        "lean": 0.187,
-        "leanchecker_paranoid": 0.396,
-        "leanexport": 0.229,
-        "con_leche": 0.011,
-        "nanoda_bin": 0.012
+        "lean": 0.174,
+        "leanchecker_paranoid": 0.402,
+        "leanexport": 0.21,
+        "con_leche": 0.01,
+        "nanoda_bin": 0.01
       },
       "status": "PASS"
     },
@@ -627,11 +627,11 @@
       "con_leche_decls": 373,
       "nanoda_decls": 437,
       "times_sec": {
-        "lean": 0.291,
-        "leanchecker_paranoid": 0.414,
-        "leanexport": 0.264,
-        "con_leche": 0.022,
-        "nanoda_bin": 0.029
+        "lean": 0.267,
+        "leanchecker_paranoid": 0.395,
+        "leanexport": 0.231,
+        "con_leche": 0.021,
+        "nanoda_bin": 0.027
       },
       "status": "PASS"
     },
@@ -644,11 +644,11 @@
       "con_leche_decls": 236,
       "nanoda_decls": 281,
       "times_sec": {
-        "lean": 0.33,
-        "leanchecker_paranoid": 0.421,
-        "leanexport": 0.249,
+        "lean": 0.31,
+        "leanchecker_paranoid": 0.403,
+        "leanexport": 0.226,
         "con_leche": 0.016,
-        "nanoda_bin": 0.026
+        "nanoda_bin": 0.025
       },
       "status": "PASS"
     },
@@ -661,11 +661,11 @@
       "con_leche_decls": 300,
       "nanoda_decls": 356,
       "times_sec": {
-        "lean": 0.322,
-        "leanchecker_paranoid": 0.415,
-        "leanexport": 0.25,
-        "con_leche": 0.015,
-        "nanoda_bin": 0.028
+        "lean": 0.311,
+        "leanchecker_paranoid": 0.396,
+        "leanexport": 0.225,
+        "con_leche": 0.014,
+        "nanoda_bin": 0.027
       },
       "status": "PASS"
     },
@@ -678,11 +678,11 @@
       "con_leche_decls": 342,
       "nanoda_decls": 396,
       "times_sec": {
-        "lean": 0.369,
-        "leanchecker_paranoid": 0.435,
-        "leanexport": 0.257,
-        "con_leche": 0.018,
-        "nanoda_bin": 0.035
+        "lean": 0.324,
+        "leanchecker_paranoid": 0.417,
+        "leanexport": 0.238,
+        "con_leche": 0.016,
+        "nanoda_bin": 0.034
       },
       "status": "PASS"
     },
@@ -695,10 +695,10 @@
       "con_leche_decls": 223,
       "nanoda_decls": 268,
       "times_sec": {
-        "lean": 0.31,
-        "leanchecker_paranoid": 0.412,
-        "leanexport": 0.243,
-        "con_leche": 0.014,
+        "lean": 0.289,
+        "leanchecker_paranoid": 0.402,
+        "leanexport": 0.223,
+        "con_leche": 0.013,
         "nanoda_bin": 0.021
       },
       "status": "PASS"
@@ -712,11 +712,11 @@
       "con_leche_decls": 260,
       "nanoda_decls": 310,
       "times_sec": {
-        "lean": 0.274,
-        "leanchecker_paranoid": 0.413,
-        "leanexport": 0.246,
-        "con_leche": 0.015,
-        "nanoda_bin": 0.023
+        "lean": 0.254,
+        "leanchecker_paranoid": 0.39,
+        "leanexport": 0.224,
+        "con_leche": 0.014,
+        "nanoda_bin": 0.022
       },
       "status": "PASS"
     },
@@ -729,11 +729,11 @@
       "con_leche_decls": 267,
       "nanoda_decls": 329,
       "times_sec": {
-        "lean": 0.311,
-        "leanchecker_paranoid": 0.406,
-        "leanexport": 0.246,
+        "lean": 0.291,
+        "leanchecker_paranoid": 0.39,
+        "leanexport": 0.227,
         "con_leche": 0.016,
-        "nanoda_bin": 0.021
+        "nanoda_bin": 0.023
       },
       "status": "PASS"
     },
@@ -746,11 +746,11 @@
       "con_leche_decls": 262,
       "nanoda_decls": 318,
       "times_sec": {
-        "lean": 0.282,
-        "leanchecker_paranoid": 0.411,
-        "leanexport": 0.244,
-        "con_leche": 0.015,
-        "nanoda_bin": 0.024
+        "lean": 0.296,
+        "leanchecker_paranoid": 0.402,
+        "leanexport": 0.225,
+        "con_leche": 0.014,
+        "nanoda_bin": 0.023
       },
       "status": "PASS"
     },
@@ -763,11 +763,11 @@
       "con_leche_decls": 270,
       "nanoda_decls": 323,
       "times_sec": {
-        "lean": 0.278,
-        "leanchecker_paranoid": 0.412,
-        "leanexport": 0.244,
-        "con_leche": 0.014,
-        "nanoda_bin": 0.022
+        "lean": 0.261,
+        "leanchecker_paranoid": 0.401,
+        "leanexport": 0.216,
+        "con_leche": 0.013,
+        "nanoda_bin": 0.021
       },
       "status": "PASS"
     },
@@ -780,11 +780,28 @@
       "con_leche_decls": 319,
       "nanoda_decls": 375,
       "times_sec": {
-        "lean": 0.407,
-        "leanchecker_paranoid": 0.414,
-        "leanexport": 0.246,
-        "con_leche": 0.015,
-        "nanoda_bin": 0.026
+        "lean": 0.402,
+        "leanchecker_paranoid": 0.405,
+        "leanexport": 0.228,
+        "con_leche": 0.014,
+        "nanoda_bin": 0.025
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/curve_fiber_cohomology_tower/UnconditionalR12ToR13DualLatticeAndKernelProjectionCore.lean",
+      "exported_theorems": 89,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 1465287,
+      "con_leche_decls": 323,
+      "nanoda_decls": 376,
+      "times_sec": {
+        "lean": 5.388,
+        "leanchecker_paranoid": 3.676,
+        "leanexport": 0.244,
+        "con_leche": 2.749,
+        "nanoda_bin": 1.819
       },
       "status": "PASS"
     },
@@ -797,11 +814,11 @@
       "con_leche_decls": 332,
       "nanoda_decls": 392,
       "times_sec": {
-        "lean": 0.36,
+        "lean": 0.344,
         "leanchecker_paranoid": 0.427,
-        "leanexport": 0.25,
+        "leanexport": 0.237,
         "con_leche": 0.021,
-        "nanoda_bin": 0.028
+        "nanoda_bin": 0.027
       },
       "status": "PASS"
     },
@@ -814,10 +831,10 @@
       "con_leche_decls": 293,
       "nanoda_decls": 349,
       "times_sec": {
-        "lean": 0.441,
-        "leanchecker_paranoid": 0.411,
-        "leanexport": 0.247,
-        "con_leche": 0.015,
+        "lean": 0.423,
+        "leanchecker_paranoid": 0.427,
+        "leanexport": 0.234,
+        "con_leche": 0.014,
         "nanoda_bin": 0.024
       },
       "status": "PASS"
@@ -832,10 +849,10 @@
       "nanoda_decls": 288,
       "times_sec": {
         "lean": 0.216,
-        "leanchecker_paranoid": 0.408,
-        "leanexport": 0.242,
-        "con_leche": 0.015,
-        "nanoda_bin": 0.021
+        "leanchecker_paranoid": 0.421,
+        "leanexport": 0.248,
+        "con_leche": 0.02,
+        "nanoda_bin": 0.022
       },
       "status": "PASS"
     },
@@ -849,10 +866,10 @@
       "nanoda_decls": 344,
       "times_sec": {
         "lean": 0.246,
-        "leanchecker_paranoid": 0.409,
-        "leanexport": 0.247,
+        "leanchecker_paranoid": 0.395,
+        "leanexport": 0.224,
         "con_leche": 0.015,
-        "nanoda_bin": 0.024
+        "nanoda_bin": 0.023
       },
       "status": "PASS"
     }

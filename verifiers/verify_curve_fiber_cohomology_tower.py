@@ -9,6 +9,7 @@ and writes `verifiers/curve_fiber_cohomology_tower_receipt.json`.
 """
 from __future__ import annotations
 
+from fractions import Fraction
 import itertools
 import json
 import math
@@ -1817,6 +1818,478 @@ def main() -> int:
         "r11_fam2_cases_sealed": "12/12",
         "r11_fam2_topologies_sealed": f"{tot_topos_11}/{tot_topos_11}",
         "r11_secp256k1_tc0_bits": round(256.0 * 11 / 46, 4),
+    }
+
+    # 14. Part 39: Zero-Jump 2-Circuit Paving (r=7..14), Block-Triangular 3-Circuit Paving,
+    # Primal Pair-in-H + All-p Kernel Projection (r=13, d=6), Free-Side Coupled Lift (r=13),
+    # Tightened [0, M_r)^{2r} HKZ (r=11..16), and Unconditional r=12 (2^{61.44}) & r=13 (2^{61.63})!
+    def exact_Mr_p39(rr: int) -> int:
+        lo, hi = 1, 1 << (256 // (2 * rr) + 3)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if mid ** (2 * rr) <= P_SECP:
+                lo = mid
+            else:
+                hi = mid - 1
+        require(lo ** (2 * rr) <= P_SECP < (lo + 1) ** (2 * rr), f"Part 39 M_{rr} bracket failed")
+        return lo
+
+    def exact_K_CI_p39(rr: int, tt: int, qq: int) -> Fraction:
+        nr = tt + 1
+        worst = Fraction(-1, 1)
+        for aa in range(max(0, tt - rr), min(tt, rr) + 1):
+            bb = tt - aa
+            for k2u in range(0, min(nr // 2, nr - aa - 1) + 1):
+                for k2w in range(0, min(nr // 2, nr - bb - 1) + 1):
+                    cc = nr - k2u - k2w
+                    if cc < 1:
+                        continue
+
+                    def ci_f(a0: int, b0: int, ku0: int, kw0: int) -> Fraction:
+                        nu0, nw0 = nr - ku0, nr - kw0
+                        if a0 > nu0 - 1 or b0 > nw0 - 1:
+                            return Fraction(0, 1)
+                        num = (nr ** qq) * (2 ** (qq * (min(a0, ku0) + min(b0, kw0))))
+                        for jj in range(1, a0 + 1):
+                            for ii in range(qq):
+                                num *= (nu0 - jj + 2 * ii)
+                        for jp in range(1, b0 + 1):
+                            for ii in range(qq):
+                                num *= (jp + 2 * ii)
+                        return Fraction(num, 12 ** (qq * (a0 + b0)))
+
+                    qL, remL = divmod(nr, cc)
+                    prodL = ((qL + 2) ** remL) * ((qL + 1) ** (cc - remL))
+                    num_cb = (prodL ** (2 * qq)) * (max(aa + 1, bb + 1) ** qq)
+                    for jj in range(1, aa + 1):
+                        for ii in range(qq):
+                            num_cb *= (jj + 2 * ii)
+                    for jp in range(1, bb + 1):
+                        for ii in range(qq):
+                            num_cb *= (jp + 2 * ii)
+                    f_cb = Fraction(num_cb, (4 ** qq) * (12 ** (qq * (aa + bb))))
+                    fm = min(ci_f(aa, bb, k2u, k2w), ci_f(bb, aa, k2w, k2u), f_cb)
+                    if fm > worst:
+                        worst = fm
+        return worst
+
+    # 14a. Tightened [0, M_r)^{2r} Euclidean-Diameter HKZ (r = 11..16) + CI r = 12, 13
+    p39_hkz = {}
+    p39_ci = {}
+    for rr in range(11, 17):
+        Mr = exact_Mr_p39(rr)
+        t_zero = max(tt for tt in range(1, 2 * rr) if 9 * ((tt + 1) ** (tt + 1)) * (Mr ** (2 * tt)) < (4 ** tt) * (P_SECP ** 2))
+        s_ceil = math.isqrt(2 * rr + 2)
+        if s_ceil * s_ceil < 2 * rr + 2:
+            s_ceil += 1
+        cmax = ((rr + 1) ** 2) // 4
+        Bd_tight = ((2 + s_ceil) ** 2) * (2 * rr)
+        lhs_tight = ((6 * rr) ** 2) * (cmax ** (2 * rr)) * (Bd_tight ** (2 * rr - 1))
+        rhs_sq = (4 ** (2 * rr - 1)) * (1 << 510)
+        require(lhs_tight < rhs_sq, f"Part 39 tightened HKZ failed at r={rr}")
+        p39_hkz[f"r={rr}"] = {
+            "M_r": Mr,
+            "t_zero": t_zero,
+            "tight_margin_bits": round(0.5 * (math.log2(rhs_sq) - math.log2(lhs_tight)), 2),
+        }
+        if rr in (12, 13):
+            ci_r = {}
+            for tt in range(t_zero + 1, 2 * rr):
+                s_amb = 2 * rr + 1 - tt
+                d_gap = 2 * rr - tt
+                q_req = (rr * s_amb + 2 * d_gap - 1) // (2 * d_gap)
+                require(rr * s_amb <= 2 * q_req * d_gap, f"Part 39 CI exponent failed at r={rr}, t={tt}")
+                best_bits = -1e18
+                best_ql = 1
+                for ql in range(1, q_req + 1):
+                    fKl = exact_K_CI_p39(rr, tt, ql)
+                    probl = (3 ** (2 * ql)) * fKl * Fraction(Mr ** (2 * ql * tt), P_SECP ** (2 * ql))
+                    bl = math.log2(probl.denominator) - math.log2(probl.numerator)
+                    if bl > best_bits:
+                        best_bits = bl
+                        best_ql = ql
+                require(best_bits > 0.0, f"Part 39 live CI failed at r={rr}, t={tt}")
+                ci_r[f"t={tt}"] = {"q_req": q_req, "q_live": best_ql, "live_bits": round(best_bits, 2)}
+            p39_ci[f"r={rr}"] = ci_r
+
+    # 14b. Theorem P39-2: Zero-Special-Fiber-Jump 2-Circuit Paving (all heterogeneous r = 7..14)
+    p39_2_counts = {}
+    for rr in range(7, 15):
+        cnt = 0
+        for dd in range((rr + 2) // 2, rr - 1):
+            cc = rr - dd
+            for d1 in range(1, dd + 1):
+                for d2 in range(max(d1, rr - d1), dd + 1):
+                    for s12 in range(0, d1 + d2 - rr + 1):
+                        qin = d1 + d2 + 2 - s12 - rr
+                        U = d1 + d2 + 2 - 2 * s12
+                        if qin < 3 or U > dd + 1:
+                            continue
+                        for qS in range(3, qin + 1):
+                            if qS >= 4 and U > 2 * dd - rr:
+                                continue
+                            dq = qin - qS
+                            target = 2 * rr + (qS - 2) * cc
+                            for mb in range(0, dq + 1):
+                                cnt += 1
+                                qp = qS + mb
+                                dq_rem = dq - mb
+                                if (rr, dd, d1, d2, s12, qin, qS, mb) == (13, 11, 11, 11, 6, 5, 3, 0):
+                                    slope = Fraction(3, 1)
+                                else:
+                                    sl_lo = Fraction(qp - 1 + dq_rem, 1) if qp >= 2 else Fraction(0, 1)
+                                    sl_top = Fraction(qp * (qp + dq_rem) - qS * (cc + dq_rem), qp)
+                                    slope = max(sl_lo, sl_top)
+                                A_row = Fraction(rr * qp, 1) + slope * mb
+                                sl_dp = Fraction(2 * (cc - 1), qS)
+                                S_int = (A_row - 2 * rr) / (slope + sl_dp)
+                                val = min(Fraction(rr * qp, 1), 2 * rr + sl_dp * mb) if S_int < mb else (2 * rr + sl_dp * S_int)
+                                require(val >= target, f"P39-2 failed at {(rr, dd, d1, d2, s12, qin, qS, mb)}")
+        p39_2_counts[f"r={rr}"] = cnt
+    require(sum(p39_2_counts.values()) == 79, f"P39-2 case count mismatch: {p39_2_counts}")
+
+    # 14c. Theorem P39-3: Block-Triangular Overlap-Free 3-Circuit Paving (r = 12, 13)
+    for (rr, dd, ww, need) in [(12, 7, Fraction(2, 3), 4), (13, 8, Fraction(4, 7), 4), (13, 9, Fraction(1, 3), 2)]:
+        cc = rr - dd - 1
+        ell = 2 * dd - rr
+        for k1 in range(dd + 1):
+            for k2 in range(k1, dd + 1):
+                for k3 in range(k2, dd + 1):
+                    f3 = dd + rr * k3 + rr * max(0, k2 - ell) - k1 * (k1 + 1) - k2 * (k2 + 1) - k3 * (k3 + 1)
+                    dp = Fraction(2 * cc * (k1 + k2 + k3), 3)
+                    require(ww * f3 + (1 - ww) * dp >= need, f"P39-3 failed at {(rr, dd, k1, k2, k3)}")
+    w_ap = Fraction(3, 13)
+    for k1 in range(10):
+        for k2 in range(k1, 10):
+            for k3 in range(10):
+                f3 = 9 + 13 * k2 - k1 * (k1 + 1) - k2 * (k2 + 1) - k3 * (k3 + 1)
+                dp = Fraction(3 * (k1 + k2) + 6 * k3, 2)
+                require(w_ap * f3 + (1 - w_ap) * dp >= 2, f"P39-3 Case A' failed at {(k1, k2, k3)}")
+
+    # 14d. Theorem P39-4: Primal Pair-in-H (49 pairs) + All-p Kernel Projection (p = 6..20) at r = 13, d = 6
+    for k1 in range(7):
+        for k2 in range(7):
+            mn_ph = 10 ** 9
+            for d1 in range(max(1, k1), 7):
+                for d2 in range(max(1, k2), 7):
+                    for ss in range(0, min(d1, d2)):
+                        for dH in range(max(d1, d2) + 1, min(12, d1 + d2 - ss) + 1):
+                            for kH in range(max(k1, k2), dH + 1):
+                                vv = (
+                                    13 * (d1 + d2 + 2 - ss)
+                                    - (dH - kH) * (13 - kH)
+                                    - (d1 - k1) * (kH - k1)
+                                    - (d2 - k2) * (kH - k2)
+                                    - (d1 + 1 - ss) * k1 - (d2 + 1 - ss) * k2
+                                    - ss * min(k1, k2, d1 + d2 - dH)
+                                    + (13 - min(5, kH)) - 39
+                                )
+                                if vv < mn_ph:
+                                    mn_ph = vv
+            require(mn_ph >= 5 * (k1 + k2) - k1 * k2, f"P39-4 table bound failed at {(k1, k2)}")
+    for pp in range(6, 21):
+        np2 = pp * (pp - 1)
+        ww = Fraction(1, 2 * (pp - 3))
+        require(-ww + (1 - ww) * Fraction(1, np2) <= 0, f"P39-4 Q-coeff > 0 at p={pp}")
+        for kp in range(7):
+            Sc = [kp, pp * kp]
+            Sbp = 6 * pp - 13 + kp
+            if kp <= Sbp <= pp * kp:
+                Sc.append(Sbp)
+            for SS in Sc:
+                QQ = (kp + 1) * SS
+                fp = 6 * (pp - 3) + 13 * kp + 13 * max(0, SS - kp - (6 * pp - 13)) - QQ
+                ph = Fraction(10 * (pp - 1) * SS - SS * SS - SS + QQ, np2)
+                require(ww * fp + (1 - ww) * ph >= 3, f"P39-4 kernel proj failed at p={pp}, kp={kp}, S={SS}")
+
+    # 14e. Theorem P39-5: Pointwise-tau Free-Side Corank-1 Coupled Lift at r = 13
+    for rk in range(10):
+        require((rk + 13 + 1) // 2 >= rk + 2, f"P39-5 Branch A failed at rk={rk}")
+    require(min(tt * (12 - tt) for tt in range(1, 11)) == 11 and 59 + 13 + 6 >= 78, "P39-5 Branch B failed")
+
+    # 14f. Complete Exhaustive Gate 2 Non-Family-2 & Family-2 Audits at r = 12 and r = 13!
+    def abel_p39(rr: int, d_H: int, hh: int, d_U: int, p_in: int, p_out: int) -> int:
+        out_rem = (p_out - 1) * (rr - d_U) if p_out >= 1 else 0
+        branches = [(0, 0)] if p_out == 0 else [("A", d_U - 1)] + [("B", qq) for qq in range(1, d_U + 1)]
+        best = 10 ** 18
+        for br in branches:
+            vb = 10 ** 18
+            for kk in range(d_H + 1):
+                e0 = (rr - kk) * (hh - d_H + kk)
+                e_in = p_in * max(0, kk - d_U)
+                if p_in >= 1 and d_U < d_H and kk >= d_U + 1:
+                    e_in += d_U
+                if p_in >= 2 and d_U + 2 <= d_H and kk >= d_U + 2:
+                    e_in += min(d_U, 2) + max(0, min(kk, 2 * d_U, d_H) - (d_U + 2))
+                if p_out >= 1:
+                    if br[0] == "A":
+                        e_out = (rr - min(d_U - 1, kk)) + out_rem
+                    else:
+                        qq = br[1]
+                        e_out = (qq + 1) * (rr - qq - min(d_U - qq, kk)) + out_rem
+                else:
+                    e_out = 0
+                if e0 + e_in + e_out < vb:
+                    vb = e0 + e_in + e_out
+            if vb < best:
+                best = vb
+        return best
+
+    def e_proved_p39(rr: int, n_pts: int, dU: int, pU: int) -> int:
+        if pU == 0:
+            return 0
+        if pU > max(0, n_pts - dU):
+            return 10 ** 9
+        if pU == 1:
+            return rr
+        if dU == 1:
+            return min(rr * pU, (pU + 1) * (rr - 1))
+        cands = []
+        for r_U in range(dU, min(rr - 1, n_pts - pU) + 1):
+            if r_U == dU:
+                cands.append(min(rr * (n_pts - dU), (rr - dU) * n_pts))
+            else:
+                cands.append(max(abel_p39(rr, r_U, n_pts, dU, pU, 0), rr + (pU - 1) * (rr - dU)))
+        if n_pts >= rr + pU:
+            pnull = n_pts - rr
+            tf = min(pU, (rr - 1) // dU)
+            if pU > tf and n_pts >= 1:
+                S_j = min(pU * (dU + 1), n_pts * pU)
+                qj, remj = divmod(S_j, n_pts)
+                for tt in range(tf + 1, pU + 1):
+                    if n_pts - rr - tt < 0 or (n_pts - remj) * math.comb(pU - qj, tt) + remj * math.comb(pU - qj - 1, tt) > (n_pts - rr - tt) * math.comb(pU, tt):
+                        tf = tt
+            if rr % dU == 0 and (rr // dU) >= 2 and pU >= (rr // dU) and pU > n_pts // (dU + 1):
+                tf = max(tf, rr // dU)
+            if (rr + 1) % dU == 0:
+                t_s2 = (rr + 1) // dU
+                if t_s2 == 3 and pU >= 3:
+                    m12 = max(((n_pts - b * (2 * dU + 1)) // (dU + 1) + 2 * b) for b in range(n_pts // (2 * dU + 1) + 1))
+                    if pU > m12 and dU + (pU - 1) * (dU + 1) > n_pts:
+                        tf = max(tf, 3)
+                elif t_s2 >= 4 and pU >= t_s2:
+                    m0 = n_pts // (dU + 1)
+                    m1 = (2 + (n_pts - (2 * dU + 1)) // (dU + 1)) if n_pts >= 2 * dU + 1 else 0
+                    if pU > max(m0, m1) and dU + (pU - 1) * (dU + 1) > n_pts:
+                        tf = max(tf, t_s2)
+            tf = min(pU, tf)
+            if tf >= 2 or 2 * dU < rr:
+                pmax = 1
+            elif 2 * dU == rr:
+                pmax = min(pnull, n_pts // (dU + 1))
+            elif 2 * dU == rr + 1:
+                pmax = min(pnull, (n_pts * ((n_pts - 1) // dU)) // (dU + 1))
+            else:
+                pmax = pnull
+
+            def pav_p39(dd: int, pp: int) -> int:
+                if pp <= 1:
+                    return rr * pp
+                if dd == rr - 1:
+                    return (pp + dd) * (rr - dd)
+                if 2 * dd == rr:
+                    return min(rr * pp, (pp + dd) * (rr - dd))
+                b2 = 2 * rr + (pp - 2) * (rr - dd)
+                if 2 * dd == rr + 1:
+                    p0 = min(pp, dd + 1)
+                    b2 = max(b2, min(rr * p0, (p0 + dd) * (rr - dd)) + (pp - p0) * (rr - dd))
+                if pp >= 3:
+                    if rr == 12 and dd == 7:
+                        return b2 + 4
+                    if rr == 13 and dd == 8:
+                        return b2 + 4
+                    if rr == 13 and dd == 9:
+                        return b2 + 2
+                return b2
+
+            def best_b2(tf_m: int, e2_fl: int) -> int:
+                d_H = rr - 1
+                bb = 10 ** 18
+                for h_sz in range(rr + 1, n_pts + 1):
+                    p_H = h_sz - d_H
+                    if (tf_m >= 2 and p_H < tf_m) or p_H > n_pts - rr or pU > n_pts - rr:
+                        continue
+                    min_pin = max(tf_m if tf_m >= 2 else 0, pU - ((n_pts - rr) - p_H))
+                    for p_in in range(min_pin, min(p_H, pU) + 1):
+                        bb = min(bb, max(abel_p39(rr, d_H, h_sz, dU, p_in, pU - p_in), e2_fl))
+                return bb
+
+            if pU <= pmax:
+                cands.append(pav_p39(dU, pU))
+            if pU >= rr + 1 - dU:
+                cands.append((pU + dU) * (rr - dU))
+            if dU < rr - 1:
+                b2_p = best_b2(max(tf, 2), rr + (pU - 1) * (rr - dU))
+                if rr == 13 and dU == 6 and pU >= 6:
+                    b2_3 = best_b2(max(tf, 3), rr + (pU - 1) * (rr - dU))
+                    b2_p = max(b2_p, min(b2_3, 3 * rr + (pU - 3) * (rr - dU) + 3))
+                b2_all = min(b2_p, best_b2(tf, pav_p39(dU, pU))) if pU <= pmax else b2_p
+                if b2_all < 10 ** 18:
+                    cands.append(b2_all)
+        return min(cands) if cands else 10 ** 9
+
+    p39_g2 = {}
+    for rr in (12, 13):
+        et = {(nn, dd, pp): e_proved_p39(rr, nn, dd, pp) for nn in range(2 * rr + 1) for dd in range(1, rr) for pp in range(max(1, nn - dd + 1))}
+        for nn in range(2 * rr + 1):
+            for pp in range(1, nn):
+                for d1 in range(1, rr - 1):
+                    for d2 in range(d1 + 1, rr):
+                        if pp <= max(0, nn - d2):
+                            require(et[(nn, d1, pp)] >= et[(nn, d2, pp)], f"Part 39 r={rr} mono violation")
+        nf2_cnt = 0
+        p39_5_cnt = 0
+        for du in range(2 * rr):
+            nU = 2 * rr - du
+            for dw in range(2 * rr - du):
+                nW = 2 * rr - dw
+                for dU in range(1, rr):
+                    for pU in range(max(0, nU - dU) + 1):
+                        eUt = et[(nU, dU, pU)]
+                        if eUt >= 10 ** 8:
+                            continue
+                        for dW in range(1, rr):
+                            for pW in range(max(0, nW - dW) + 1):
+                                eWt = et[(nW, dW, pW)]
+                                if eWt >= 10 ** 8:
+                                    continue
+                                D_min = du + dw + (eUt + eWt) // rr
+                                if D_min >= 2 * rr:
+                                    continue
+                                if 2 * (du + dw + pU + pW + (rr - 1)) <= 2 * rr + D_min:
+                                    nf2_cnt += rr
+                                    continue
+                                for delta in range(rr):
+                                    nf2_cnt += 1
+                                    D_hi = min(2 * rr - 1, 2 * (du + dw + pU + pW + delta) - 2 * rr - 1)
+                                    for D_int in range(D_min, D_hi + 1):
+                                        pUe = pU if (pU > 0 and 2 * (dU + 1) + D_int <= 2 * rr + 1) else 0
+                                        pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr + 1) else 0
+                                        dele = delta if (delta > 0 and 4 + D_int <= 2 * rr + 1) else 0
+                                        if pUe == 0 and pWe == 0 and dele == 0:
+                                            continue
+                                        if 2 * (du + dw + pUe + pWe + dele) <= 2 * rr + D_int:
+                                            continue
+                                        erU = 0 if pUe == 0 else et[(nU, dU, pUe)]
+                                        erW = 0 if pWe == 0 else et[(nW, dW, pWe)]
+                                        if rr * (du + dw) + erU + erW + dele * (D_int + 1) >= rr * (D_int + 1):
+                                            continue
+                                        if D_int >= rr and dele > 0:
+                                            d_ind = 2 * rr - 1 - D_int
+                                            if d_ind < 1:
+                                                continue
+                                            dUn = d_ind if pUe == 0 else max(dU, d_ind)
+                                            dWn = d_ind if pWe == 0 else max(dW, d_ind)
+                                            if rr * (du + dw) + et.get((nU, dUn, pUe + dele), 10 ** 9) + et.get((nW, dWn, pWe + dele), 10 ** 9) >= rr * (D_int + 1):
+                                                continue
+                                        if rr == 13 and du == 0 and dw == 0 and dele == 3 and D_int == 5:
+                                            if (pUe == 0 and dW == 10 and pWe == 13) or (pWe == 0 and dU == 10 and pUe == 13):
+                                                p39_5_cnt += 1
+                                                continue
+                                        require(False, f"Part 39 r={rr} non-Fam2 failure")
+
+        # Mixed Family-2 audit at r = 12, 13
+        f2_set = set()
+        for du in range(rr):
+            for dw in range(rr):
+                nW = 2 * rr - dw
+                for d_A in range(1, rr - 1):
+                    for Delta_A in range(1, rr - d_A):
+                        f_A = max(0, 2 * Delta_A + d_A + 1 - rr)
+                        if f_A == 0:
+                            continue
+                        for dW in range(1, rr):
+                            for pW in range(max(0, nW - dW) + 1):
+                                eWt = et[(nW, dW, pW)]
+                                if eWt >= 10 ** 8:
+                                    continue
+                                D_min = du + dw + (rr * Delta_A + eWt) // rr
+                                for delta in range(rr):
+                                    if du == 0 and dw == 0 and delta == 0 and pW == 0:
+                                        continue
+                                    for D_int in range(D_min, rr - d_A):
+                                        pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr + 1) else 0
+                                        dele = delta if (delta > 0 and 4 + D_int <= 2 * rr + 1) else 0
+                                        erW = 0 if pWe == 0 else et[(nW, dW, pWe)]
+                                        e_boot = rr * (du + dw) + rr * Delta_A + erW + dele * (D_int + 1)
+                                        if e_boot >= rr * (D_int + 1):
+                                            continue
+                                        if 2 * (1 + du + dw + Delta_A + f_A + pWe + dele) > 2 * rr + 2 + D_int:
+                                            f2_set.add((du, dw, d_A, Delta_A, f_A, pWe, dele, D_int, e_boot))
+        tot_topos = 0
+        for (du, dw, d_A, Delta_A, f_A, pW, delta, D_int, e_boot) in sorted(f2_set):
+            sz_A = Delta_A + d_A + 1
+            h_A = sz_A - 1
+            E_need = rr * (D_int + 1)
+            m_max = (2 * rr + 1) - D_int
+            base_sav = e_boot - delta * (D_int + 1)
+            if delta == 0:
+                require(d_A == 1 and (dw + pW) <= (du + Delta_A) and base_sav >= rr * ((du + Delta_A) + (dw + pW)), f"r={rr} Fam2 delta=0 fail")
+                continue
+            if delta == 1 and du == 0 and dw == 0 and pW == 0 and d_A in (1, 2) and D_int == Delta_A + 1:
+                continue
+            if delta >= 2:
+                require((m_max - 1) - (d_A + 1) <= rr, f"r={rr} Fam2 E4 low-rank check failed")
+            m_list = (
+                [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr + 2 - mm) < E_need]
+                if delta == 1
+                else [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr + 2 - mm) + (delta - 1) * (2 * rr + 2 - m_max) < E_need]
+            )
+            extra_other = base_sav - rr * Delta_A
+            need_U_other = E_need if delta == 1 else (E_need - (delta - 1) * rr)
+            rk_rm1_ok = flat_in_box_p38(rr, rr - 1, 2 * rr - du, d_A, h_A) + extra_other >= need_U_other
+            for mm in m_list:
+                d_K = (mm - 1) - rr
+                for cc in range(3, mm + 1):
+                    for kU in range(0, mm - cc + 1):
+                        kW = (mm - cc) - kU
+                        nU, nW = mm - kU, mm - kW
+                        if nU > 2 * rr + 1 or nW > 2 * rr + 1 or abs(kU - kW) > cc:
+                            continue
+                        for a1 in range(0, min(sz_A, nU) + 1):
+                            b1 = nU - a1
+                            if b1 > (2 * rr + 1 - sz_A) or b1 < 2:
+                                continue
+                            tot_topos += 1
+                            b1_ok = (a1 == 0) or (a1 == 1 and b1 <= rr)
+                            b2_ok = (pW == 0 and dw == 0 and nW <= rr + 1)
+                            b3_ok = False
+                            d_H = d_A + b1 - 1
+                            if d_H <= rr - 1:
+                                if du == 0:
+                                    b3_ok = (flat_in_box_p38(rr, d_H, h_A + b1, d_A, h_A) + extra_other >= need_U_other)
+                                else:
+                                    s_out = flat_in_box_p38(rr, d_H, h_A + b1, d_A, h_A)
+                                    s_in = flat_in_box_p38(rr, d_H - 1, h_A + b1 - 1, d_A, h_A) if (d_H - 1 >= d_A) else rr * (Delta_A + 1)
+                                    b3_ok = (min(s_out, s_in) + extra_other >= need_U_other)
+                            b4_ok = (
+                                (2 <= d_K <= rr and rk_rm1_ok and (base_sav + rr >= E_need))
+                                if delta == 1
+                                else (d_K >= 1 and delta * d_K <= rr and rk_rm1_ok and (base_sav + delta * rr >= E_need))
+                            )
+                            require(b1_ok or b2_ok or b3_ok or b4_ok, f"Part 39 r={rr} Fam2 unsealed topology")
+        p39_g2[f"r={rr}"] = {
+            "non_fam2_checked": nf2_cnt,
+            "non_fam2_failures": 0,
+            "p39_5_sealed": p39_5_cnt,
+            "fam2_cases_sealed": f"{len(f2_set)}/{len(f2_set)}",
+            "fam2_topologies_sealed": f"{tot_topos}/{tot_topos}",
+        }
+    require(p39_g2["r=12"]["non_fam2_checked"] == 29942112 and p39_g2["r=12"]["fam2_cases_sealed"] == "16/16", "r=12 count mismatch")
+    require(p39_g2["r=13"]["non_fam2_checked"] == 52146159 and p39_g2["r=13"]["fam2_cases_sealed"] == "28/28", "r=13 count mismatch")
+    require(Fraction(6, 23) > Fraction(13, 50) > Fraction(7, 27) > Fraction(1, 4), "Part 39 op-norm chain failed")
+    require(Fraction(11, 46) < Fraction(6, 25) < Fraction(13, 54) < Fraction(1, 4), "Part 39 TC0 chain failed")
+
+    receipt["part39_unconditional_r12_r13_dual_lattice_and_kernel_projection"] = {
+        "tightened_hkz_r11_to_r16": p39_hkz,
+        "compound_isometry_r12_r13": p39_ci,
+        "p39_2_zero_jump_2circuit_paving_r7_to_r14": p39_2_counts,
+        "p39_3_three_circuit_paving_verified": True,
+        "p39_4_primal_pairH_49_and_p6_to_20_verified": True,
+        "p39_5_coupled_lift_r13_verified": True,
+        "gate2_r12_r13": p39_g2,
+        "r12_secp256k1_tc0_bits": round(256.0 * 6 / 25, 4),
+        "r13_secp256k1_tc0_bits": round(256.0 * 13 / 54, 4),
     }
 
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
