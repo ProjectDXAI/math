@@ -252,6 +252,82 @@
     },
     "total_fam2_topologies_sealed": "7443/7443"
   },
-  "elapsed_sec": 12.387,
+  "part38_unconditional_r11_and_compound_isometry_gate1": {
+    "universal_exponent_checks_r2_to_r40": 1599,
+    "minkowski_tensor_hkz_certs_r7_to_r15": {
+      "7": {
+        "d": 14,
+        "s_d": 4,
+        "comp_max": 16,
+        "B_d": 896,
+        "margin_bits": 169.86
+      },
+      "8": {
+        "d": 16,
+        "s_d": 5,
+        "comp_max": 20,
+        "B_d": 1296,
+        "margin_bits": 151.29
+      },
+      "9": {
+        "d": 18,
+        "s_d": 5,
+        "comp_max": 25,
+        "B_d": 1458,
+        "margin_bits": 134.12
+      },
+      "10": {
+        "d": 20,
+        "s_d": 5,
+        "comp_max": 30,
+        "B_d": 1620,
+        "margin_bits": 116.74
+      },
+      "11": {
+        "d": 22,
+        "s_d": 5,
+        "comp_max": 36,
+        "B_d": 1782,
+        "margin_bits": 98.69
+      },
+      "12": {
+        "d": 24,
+        "s_d": 6,
+        "comp_max": 42,
+        "B_d": 2400,
+        "margin_bits": 76.99
+      },
+      "13": {
+        "d": 26,
+        "s_d": 6,
+        "comp_max": 49,
+        "B_d": 2600,
+        "margin_bits": 57.92
+      },
+      "14": {
+        "d": 28,
+        "s_d": 6,
+        "comp_max": 56,
+        "B_d": 2800,
+        "margin_bits": 38.71
+      },
+      "15": {
+        "d": 30,
+        "s_d": 6,
+        "comp_max": 64,
+        "B_d": 3000,
+        "margin_bits": 19.02
+      }
+    },
+    "r11_M11": 3183,
+    "r11_t20_live_bits": 190.07,
+    "r11_t21_live_bits": 35.0,
+    "r11_non_fam2_checked": 16573381,
+    "r11_non_fam2_failures": 0,
+    "r11_fam2_cases_sealed": "12/12",
+    "r11_fam2_topologies_sealed": "7138/7138",
+    "r11_secp256k1_tc0_bits": 61.2174
+  },
+  "elapsed_sec": 23.845,
   "status": "PASS"
 }

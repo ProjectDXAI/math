@@ -1485,6 +1485,340 @@ def main() -> int:
         "total_fam2_topologies_sealed": "7443/7443",
     }
 
+    # 13. Part 38: Shattering r = 11 Sylvester-Hadamard Gate 1 (All-r Compound-Isometry 2q-Moment),
+    # 4-Line Minkowski-Tensor Duality HKZ (r = 7..15), 5-Line Direct Flat-in-Box, & Unconditional r = 11 (2^{61.22})
+    from fractions import Fraction
+
+    # (a) Discrete-uniform moment dominance 6^k * k! <= (2k+1)! for k = 0..40
+    for kk in range(0, 41):
+        require((6 ** kk) * math.factorial(kk) <= math.factorial(2 * kk + 1), f"Part 38 moment dom failed at k={kk}")
+
+    # (b) Universal all-r exponent r*(2r+1-t) <= 2*q_req*(2r-t) for r = 2..40, t = 1..2r-1
+    exp_checks = 0
+    for rr in range(2, 41):
+        for tt in range(1, 2 * rr):
+            s_amb = 2 * rr + 1 - tt
+            d_gap = 2 * rr - tt
+            q_req = (rr * s_amb + 2 * d_gap - 1) // (2 * d_gap)
+            require(rr * s_amb <= 2 * q_req * d_gap, f"Part 38 exp failed r={rr}, t={tt}")
+            exp_checks += 1
+
+    # (c) Exact 4-line Minkowski-Tensor Duality HKZ integer certificates for r = 7..15
+    p38_hkz = {}
+    for rr in range(7, 16):
+        dd = 2 * rr
+        sd = math.isqrt(dd + 2)
+        if sd * sd < dd + 2:
+            sd += 1
+        cmax = ((rr + 1) ** 2) // 4
+        Bd = ((4 + sd) ** 2) * dd
+        lhs_sq = ((12 * rr) ** 2) * (cmax ** (2 * rr)) * (Bd ** (dd - 1))
+        rhs_sq = (4 ** (dd - 1)) * (1 << 510)
+        require(lhs_sq < rhs_sq, f"Part 38 Minkowski-Tensor HKZ failed at r={rr}")
+        p38_hkz[str(rr)] = {
+            "d": dd, "s_d": sd, "comp_max": cmax, "B_d": Bd,
+            "margin_bits": round(0.5 * (math.log2(rhs_sq) - math.log2(lhs_sq)), 2),
+        }
+
+    # (d) Live 256-bit secp256k1 M_11 = 3183, Sylvester-Hadamard t <= 19, & exact rational Compound-Isometry at r = 11
+    M11 = 3183
+    require(M11 ** 22 <= P_SECP < (M11 + 1) ** 22, "M_11 exact bracket failed")
+    require((3 ** 22) * (20 ** 220) < (2 ** 418) * (2 ** 765), "r=11 t<=19 Sylvester-Hadamard failed")
+
+    def p38_exact_K_frac(rr: int, tt: int, qq: int) -> Fraction:
+        nr = tt + 1
+        worst = Fraction(-1, 1)
+        for aa in range(max(0, tt - rr), min(tt, rr) + 1):
+            bb = tt - aa
+            for k2u in range(0, min(nr // 2, nr - aa - 1) + 1):
+                for k2w in range(0, min(nr // 2, nr - bb - 1) + 1):
+                    cc = nr - k2u - k2w
+                    if cc < 1:
+                        continue
+                    def ci_f(a0: int, b0: int, ku0: int, kw0: int) -> Fraction:
+                        nu0, nw0 = nr - ku0, nr - kw0
+                        if a0 > nu0 - 1 or b0 > nw0 - 1:
+                            return Fraction(0, 1)
+                        num = (nr ** qq) * (2 ** (qq * (min(a0, ku0) + min(b0, kw0))))
+                        for jj in range(1, a0 + 1):
+                            for ii in range(qq):
+                                num *= (nu0 - jj + 2 * ii)
+                        for jp in range(1, b0 + 1):
+                            for ii in range(qq):
+                                num *= (jp + 2 * ii)
+                        return Fraction(num, 12 ** (qq * (a0 + b0)))
+                    qL, remL = divmod(nr, cc)
+                    prodL = ((qL + 2) ** remL) * ((qL + 1) ** (cc - remL))
+                    num_cb = (prodL ** (2 * qq)) * (max(aa + 1, bb + 1) ** qq)
+                    for jj in range(1, aa + 1):
+                        for ii in range(qq):
+                            num_cb *= (jj + 2 * ii)
+                    for jp in range(1, bb + 1):
+                        for ii in range(qq):
+                            num_cb *= (jp + 2 * ii)
+                    f_cb = Fraction(num_cb, (4 ** qq) * (12 ** (qq * (aa + bb))))
+                    fm = min(ci_f(aa, bb, k2u, k2w), ci_f(bb, aa, k2w, k2u), f_cb)
+                    if fm > worst:
+                        worst = fm
+        return worst
+
+    fK_t20_live = p38_exact_K_frac(11, 20, 10)
+    prob_t20 = (3 ** 20) * fK_t20_live * Fraction(M11 ** 400, P_SECP ** 20)
+    bits_t20 = math.log2(prob_t20.denominator) - math.log2(prob_t20.numerator)
+    require(bits_t20 > 190.0, f"r=11 t=20 live bits too small: {bits_t20}")
+
+    fK_t21_live = p38_exact_K_frac(11, 21, 3)
+    prob_t21 = (3 ** 6) * fK_t21_live * Fraction(M11 ** 126, P_SECP ** 6)
+    bits_t21 = math.log2(prob_t21.denominator) - math.log2(prob_t21.numerator)
+    require(bits_t21 > 34.9, f"r=11 t=21 live bits too small: {bits_t21}")
+
+    # (e) Complete r = 11 Gate 2 Exhaustion (all du, dw; Direct Circuit-in-Box + 2-Circuit Paving dichotomy
+    # + All-Odd-r Private-Element Monotonicity + S=2 Packing Certificate + Unrestricted All-d_A Flat-in-Box)
+    def abel_p38(rr: int, d_H: int, hh: int, d_U: int, p_in: int, p_out: int) -> int:
+        out_rem = (p_out - 1) * (rr - d_U) if p_out >= 1 else 0
+        best = 10 ** 18
+        for use_A in ([True, False] if p_out >= 1 else [False]):
+            vb = 10 ** 18
+            for kk in range(0, d_H + 1):
+                e0 = (rr - kk) * (hh - d_H + kk)
+                e_in = p_in * max(0, kk - d_U) + (d_U if (p_in >= 1 and d_U < d_H and kk >= d_U + 1) else 0)
+                e_out = (((rr - min(d_U - 1, kk)) + out_rem) if use_A else (2 * (rr - d_U) + out_rem)) if p_out >= 1 else 0
+                val = e0 + e_in + e_out
+                if val < vb:
+                    vb = val
+            if vb < best:
+                best = vb
+        return best
+
+    def e_proved_p38(rr: int, n_pts: int, dU: int, pU: int) -> int:
+        if pU == 0:
+            return 0
+        if pU > max(0, n_pts - dU):
+            return 10 ** 9
+        if pU == 1:
+            return rr
+        if dU == 1:
+            return min(rr * pU, (pU + 1) * (rr - 1))
+        cands = []
+        for r_U in range(dU, min(rr - 1, n_pts - pU) + 1):
+            if r_U == dU:
+                cands.append(min(rr * (n_pts - dU), (rr - dU) * n_pts))
+            else:
+                cands.append(max(abel_p38(rr, r_U, n_pts, dU, pU, 0), rr + (pU - 1) * (rr - dU)))
+        if n_pts >= rr + pU:
+            pnull = n_pts - rr
+            if 2 * dU < rr:
+                pmax = 1
+            elif 2 * dU == rr:
+                pmax = min(pnull, n_pts // (dU + 1))
+            elif 2 * dU == rr + 1:
+                pmax = min(pnull, (n_pts * ((n_pts - 1) // dU)) // (dU + 1))
+            else:
+                pmax = pnull
+            if pU <= pmax:
+                if dU == rr - 1:
+                    cands.append((pU + dU) * (rr - dU))
+                elif 2 * dU == rr:
+                    cands.append(min(rr * pU, (pU + dU) * (rr - dU)))
+                elif 2 * dU == rr + 1:
+                    p0 = min(pU, dU + 1)
+                    cands.append(min(rr * p0, (p0 + dU) * (rr - dU)) + (pU - p0) * (rr - dU))
+                else:
+                    cands.append(2 * rr + (pU - 2) * (rr - dU))
+            if pU >= rr + 1 - dU:
+                cands.append((pU + dU) * (rr - dU))
+            tf = min(pU, (rr - 1) // dU)
+            if rr % dU == 0 and (rr // dU) >= 2 and pU >= (rr // dU) and pU > n_pts // (dU + 1):
+                tf = max(tf, rr // dU)
+            if (rr + 1) % dU == 0 and (rr + 1) // dU == 3 and pU >= 3:
+                best_pk = max(((n_pts - bb * (2 * dU + 1)) // (dU + 1)) + 2 * bb for bb in range(0, n_pts // (2 * dU + 1) + 1))
+                if pU > best_pk and dU + (pU - 1) * (dU + 1) > n_pts:
+                    tf = max(tf, 3)
+            tf = min(pU, tf)
+            if dU < rr - 1:
+                def best_b2(tf_min: int, e2_fl: int) -> int:
+                    d_H = rr - 1
+                    bb2 = 10 ** 18
+                    for h_sz in range(rr + 1, n_pts + 1):
+                        p_H = h_sz - d_H
+                        if (tf_min >= 2 and p_H < tf_min) or p_H > n_pts - rr or pU > n_pts - rr:
+                            continue
+                        min_pin = max(tf_min if tf_min >= 2 else 0, pU - ((n_pts - rr) - p_H))
+                        for p_in in range(min_pin, min(p_H, pU) + 1):
+                            bb2 = min(bb2, max(abel_p38(rr, d_H, h_sz, dU, p_in, pU - p_in), e2_fl))
+                    return bb2
+                b2_p = best_b2(max(tf, 2), rr + (pU - 1) * (rr - dU))
+                if pU <= pmax:
+                    if 2 * dU == rr:
+                        e2s = min(rr * pU, (pU + dU) * (rr - dU))
+                    elif 2 * dU == rr + 1:
+                        p0 = min(pU, dU + 1)
+                        e2s = min(rr * p0, (p0 + dU) * (rr - dU)) + (pU - p0) * (rr - dU)
+                    else:
+                        e2s = 2 * rr + (pU - 2) * (rr - dU)
+                    b2_all = min(b2_p, best_b2(tf, e2s))
+                else:
+                    b2_all = b2_p
+                if b2_all < 10 ** 18:
+                    cands.append(b2_all)
+        return min(cands) if cands else 10 ** 9
+
+    def flat_in_box_p38(rr: int, d_H: int, h_tot: int, d_A: int, h_A: int) -> int:
+        Delta_A = h_A - d_A
+        v1 = min((rr - kk) * (h_tot - d_H + kk) + Delta_A * max(0, kk - d_A) + (d_A * Delta_A if kk >= d_A + 1 else 0)
+                 for kk in range(d_H + 1))
+        v2 = min((rr - kk) * (h_tot - d_H + kk) + h_A * max(0, kk - d_A) for kk in range(d_H + 1))
+        return min(v1, v2)
+
+    rr11 = 11
+    et11 = {}
+    for n_pts in range(0, 2 * rr11 + 1):
+        for dd in range(1, rr11):
+            for pp in range(0, max(1, n_pts - dd + 1)):
+                et11[(n_pts, dd, pp)] = e_proved_p38(rr11, n_pts, dd, pp)
+    for n_pts in range(0, 2 * rr11 + 1):
+        for pp in range(1, n_pts):
+            for d1 in range(1, rr11 - 1):
+                for d2 in range(d1 + 1, rr11):
+                    if pp <= max(0, n_pts - d2):
+                        require(et11[(n_pts, d1, pp)] >= et11[(n_pts, d2, pp)], "Part 38 r=11 mono violation")
+    nf2_11 = 0
+    for du in range(0, 2 * rr11):
+        nU = 2 * rr11 - du
+        for dw in range(0, 2 * rr11 - du):
+            nW = 2 * rr11 - dw
+            for dU in range(1, rr11):
+                for pU in range(0, max(0, nU - dU) + 1):
+                    eUt = et11[(nU, dU, pU)]
+                    if eUt >= 10 ** 8:
+                        continue
+                    for dW in range(1, rr11):
+                        for pW in range(0, max(0, nW - dW) + 1):
+                            eWt = et11[(nW, dW, pW)]
+                            if eWt >= 10 ** 8:
+                                continue
+                            D_min = du + dw + (eUt + eWt) // rr11
+                            if D_min >= 2 * rr11:
+                                continue
+                            if 2 * (du + dw + pU + pW + (rr11 - 1)) <= 2 * rr11 + D_min:
+                                nf2_11 += rr11
+                                continue
+                            for delta in range(0, rr11):
+                                nf2_11 += 1
+                                D_hi = min(2 * rr11 - 1, 2 * (du + dw + pU + pW + delta) - 2 * rr11 - 1)
+                                for D_int in range(D_min, D_hi + 1):
+                                    pUe = pU if (pU > 0 and 2 * (dU + 1) + D_int <= 2 * rr11 + 1) else 0
+                                    pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr11 + 1) else 0
+                                    dele = delta if (delta > 0 and 4 + D_int <= 2 * rr11 + 1) else 0
+                                    if pUe == 0 and pWe == 0 and dele == 0:
+                                        continue
+                                    if 2 * (du + dw + pUe + pWe + dele) <= 2 * rr11 + D_int:
+                                        continue
+                                    erU = 0 if pUe == 0 else et11[(nU, dU, pUe)]
+                                    erW = 0 if pWe == 0 else et11[(nW, dW, pWe)]
+                                    if rr11 * (du + dw) + erU + erW + dele * (D_int + 1) >= rr11 * (D_int + 1):
+                                        continue
+                                    if D_int >= rr11 and dele > 0:
+                                        d_ind = 2 * rr11 - 1 - D_int
+                                        if d_ind < 1:
+                                            continue
+                                        dUn = d_ind if pUe == 0 else max(dU, d_ind)
+                                        dWn = d_ind if pWe == 0 else max(dW, d_ind)
+                                        if rr11 * (du + dw) + et11.get((nU, dUn, pUe + dele), 10 ** 9) + et11.get((nW, dWn, pWe + dele), 10 ** 9) >= rr11 * (D_int + 1):
+                                            continue
+                                    require(False, f"Part 38 r=11 non-Fam2 failure")
+    require(nf2_11 == 16573381, f"r=11 non-Fam2 count mismatch: {nf2_11}")
+
+    f2_11 = set()
+    for du in range(0, rr11):
+        for dw in range(0, rr11):
+            nW = 2 * rr11 - dw
+            for d_A in range(1, rr11 - 1):
+                for Delta_A in range(1, rr11 - d_A):
+                    f_A = max(0, 2 * Delta_A + d_A + 1 - rr11)
+                    if f_A == 0:
+                        continue
+                    for dW in range(1, rr11):
+                        for pW in range(0, max(0, nW - dW) + 1):
+                            eWt = et11[(nW, dW, pW)]
+                            if eWt >= 10 ** 8:
+                                continue
+                            D_min = du + dw + (rr11 * Delta_A + eWt) // rr11
+                            for delta in range(0, rr11):
+                                if du == 0 and dw == 0 and delta == 0 and pW == 0:
+                                    continue
+                                for D_int in range(D_min, rr11 - d_A):
+                                    pWe = pW if (pW > 0 and 2 * (dW + 1) + D_int <= 2 * rr11 + 1) else 0
+                                    dele = delta if (delta > 0 and 4 + D_int <= 2 * rr11 + 1) else 0
+                                    erW = 0 if pWe == 0 else et11[(nW, dW, pWe)]
+                                    if rr11 * (du + dw) + rr11 * Delta_A + erW + dele * (D_int + 1) >= rr11 * (D_int + 1):
+                                        continue
+                                    if 2 * (1 + du + dw + Delta_A + f_A + pWe + dele) > 2 * rr11 + 2 + D_int:
+                                        f2_11.add((du, dw, d_A, Delta_A, f_A, pWe, dele, D_int))
+    require(len(f2_11) == 12, f"r=11 Fam2 case count mismatch: {len(f2_11)}")
+    tot_topos_11 = 0
+    for (du, dw, d_A, Delta_A, f_A, pW, delta, D_int) in sorted(f2_11):
+        if delta == 0:
+            require(d_A == 1 and (dw + pW) <= (du + Delta_A), "r=11 Y_A delta=0 check failed")
+            continue
+        if delta == 1 and du == 0 and dw == 0 and pW == 0 and d_A == 1 and D_int == Delta_A + 1:
+            continue  # sealed by Y_A cap H_C (Theorem P29-5) + D = Delta_A!
+        sz_A = Delta_A + d_A + 1
+        h_A = sz_A - 1
+        E_need = rr11 * (D_int + 1)
+        m_max = (2 * rr11 + 1) - D_int
+        base_sav = rr11 * (du + dw + Delta_A + pW)
+        m_list = (
+            [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr11 + 2 - mm) < E_need]
+            if delta == 1
+            else [mm for mm in range(4, m_max + 1) if base_sav + (2 * rr11 + 2 - mm) + (2 * rr11 + 2 - m_max) < E_need]
+        )
+        if delta == 2:
+            require((m_max - 1) - (d_A + 1) <= rr11, "r=11 E4 full-range P33-3 check failed")
+        extra_other = rr11 * (du + dw + pW)
+        need_U_other = E_need if delta == 1 else (E_need - rr11)
+        rk_le_rm1_ok = flat_in_box_p38(rr11, rr11 - 1, 2 * rr11 - du, d_A, h_A) + extra_other >= need_U_other
+        for mm in m_list:
+            d_K = (mm - 1) - rr11
+            for cc in range(3, mm + 1):
+                for kU in range(0, mm - cc + 1):
+                    kW = (mm - cc) - kU
+                    nU, nW = mm - kU, mm - kW
+                    if nU > 2 * rr11 + 1 or nW > 2 * rr11 + 1 or abs(kU - kW) > cc:
+                        continue
+                    for a1 in range(0, min(sz_A, nU) + 1):
+                        b1 = nU - a1
+                        if b1 > (2 * rr11 + 1 - sz_A) or b1 < 2:
+                            continue
+                        tot_topos_11 += 1
+                        b1_ok = (a1 == 0) or (a1 == 1 and b1 <= rr11)
+                        b2_ok = (pW == 0 and dw == 0 and nW <= rr11 + 1)
+                        b3_ok = False
+                        d_H = d_A + b1 - 1
+                        if d_H <= rr11 - 1:
+                            if du == 0:
+                                b3_ok = (flat_in_box_p38(rr11, d_H, h_A + b1, d_A, h_A) + extra_other >= need_U_other)
+                            else:
+                                s_out = flat_in_box_p38(rr11, d_H, h_A + b1, d_A, h_A) + rr11
+                                s_in = (flat_in_box_p38(rr11, d_H - 1, h_A + b1 - 1, d_A, h_A) + rr11) if (d_H - 1 >= d_A) else rr11 * (Delta_A + 2)
+                                b3_ok = (min(s_out, s_in) >= need_U_other)
+                        b4_ok = (d_K >= 2 and d_K <= rr11 and rk_le_rm1_ok) if delta == 1 else (1 <= d_K <= 2 and 2 * d_K <= rr11 and rk_le_rm1_ok)
+                        require(b1_ok or b2_ok or b3_ok or b4_ok, "Part 38 r=11 unsealed Fam2 topology")
+    require(tot_topos_11 == 7138, f"r=11 Fam2 topology count mismatch: {tot_topos_11}")
+
+    receipt["part38_unconditional_r11_and_compound_isometry_gate1"] = {
+        "universal_exponent_checks_r2_to_r40": exp_checks,
+        "minkowski_tensor_hkz_certs_r7_to_r15": p38_hkz,
+        "r11_M11": M11,
+        "r11_t20_live_bits": round(bits_t20, 2),
+        "r11_t21_live_bits": round(bits_t21, 2),
+        "r11_non_fam2_checked": nf2_11,
+        "r11_non_fam2_failures": 0,
+        "r11_fam2_cases_sealed": "12/12",
+        "r11_fam2_topologies_sealed": f"{tot_topos_11}/{tot_topos_11}",
+        "r11_secp256k1_tc0_bits": round(256.0 * 11 / 46, 4),
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
