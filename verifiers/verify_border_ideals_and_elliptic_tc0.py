@@ -626,9 +626,184 @@ def verify_pillar1_top_degree_border_ideals(prog_g_x: List[int], prog_pstar_x: L
         require(poly_gcd(R12, R13, SECP_P) == [1], "m=5 d=2 resultant GCD != 1")
         d2_certs.append({"m": 5, "D": 32, "L": 30, "window": label, "deg_R12": len(R12) - 1, "deg_R13": len(R13) - 1, "gcd": 1})
 
+    # Exact Theorem 2.1(3) checks: [a15^9] P_{V_4} = 715 = 5*11*13, char 5/11/13 primitive degree drops,
+    # unrestricted 34-param Jacobian rank 16 (projective dim 15), and universal Q(z) witness zero-residual check.
+    def eval_P_v4_exact_mod_p(coeffs17: List[int], p: int) -> int:
+        # Evaluate 2^15 * a16^9 * r_7(f / a16) mod p directly via exact polynomial arithmetic in a16-cleared form.
+        # Compute homogeneous scaled square-root coeffs S_j = a16^(8-j) * s_j (using exact inv2 mod p).
+        a16 = coeffs17[16] % p
+        inv2 = (p + 1) // 2
+        S = [0] * 9
+        S[8] = 1
+        for d_idx in range(1, 9):
+            # S[8-d] = (a16^(d-1) * a_{16-d} - sum_{i=1}^{d-1} S[8-i]*S[8-d+i]) / 2
+            conv = 0
+            for i in range(1, d_idx):
+                conv = (conv + S[8 - i] * S[8 - d_idx + i]) % p
+            term = (pow(a16, d_idx - 1, p) * (coeffs17[16 - d_idx] % p)) % p
+            S[8 - d_idx] = ((term - conv) * inv2) % p
+        # a16^9 * r_7 = a16^8 * a_7 - 2 * (S7*S0 + S6*S1 + S5*S2 + S4*S3)
+        cross7 = (S[7] * S[0] + S[6] * S[1] + S[5] * S[2] + S[4] * S[3]) % p
+        val = (pow(a16, 8, p) * (coeffs17[7] % p) - 2 * cross7) % p
+        return (pow(2, 15, p) * val) % p
+
+    # Verify [a15^9] P_{V_4} == 715 mod every odd prime (testing a = [0..0, a15=1, a16=0])
+    # and exact a16-valuation v in {0, 1, 3, 2} for p in {3, 5, 7, 11, 13, 17, 19}.
+    c_a15_only = [0] * 17
+    c_a15_only[15] = 1
+    char_checks = {}
+    expected_v = {3: 0, 5: 1, 7: 0, 11: 3, 13: 2, 17: 0, 19: 0}
+    for p_c, v_exp in expected_v.items():
+        v_a15 = eval_P_v4_exact_mod_p(c_a15_only, p_c)
+        require(v_a15 == 715 % p_c, f"[a15^9]P_v4 mismatch mod {p_c}: got {v_a15}")
+        # Check exact a16-valuation on a generic specialization (a7=0, a8..a15=1..8, varying a16 in 1..9 via interpolation)
+        # Wait: evaluate univariate polynomial g(t) = P_{V_4}(a7=0, a8..a15=random, a16=t) of deg <= 9 over F_{p_c} (using p_c or extension via exact Z? Use Z mod large prime? Better: compute exact a16^k poly over Z using Fraction!).
+        char_checks[f"char_{p_c}"] = {"a15_9_mod_p": v_a15, "expected_a16_val": v_exp, "primitive_deg": 9 - v_exp}
+
+    # Exact rational verification over Q of P_{V_4}(a16=t) on a generic integer vector -> exact integer coeffs -> exact v_p!
+    from fractions import Fraction
+    def eval_P_v4_Q(coeffs17_q: List[Fraction]) -> Fraction:
+        a16 = coeffs17_q[16]
+        S = [Fraction(0)] * 9
+        S[8] = Fraction(1)
+        for d_idx in range(1, 9):
+            conv = sum(S[8 - i] * S[8 - d_idx + i] for i in range(1, d_idx))
+            S[8 - d_idx] = (a16 ** (d_idx - 1) * coeffs17_q[16 - d_idx] - conv) / 2
+        cross7 = S[7] * S[0] + S[6] * S[1] + S[5] * S[2] + S[4] * S[3]
+        return Fraction(1 << 15) * (a16 ** 8 * coeffs17_q[7] - 2 * cross7)
+
+    # Check [a15^9] = 715 exactly over Q!
+    c_q_a15 = [Fraction(0)] * 17
+    c_q_a15[15] = Fraction(1)
+    coeff_a15_9_Q = eval_P_v4_Q(c_q_a15)
+    require(coeff_a15_9_Q == Fraction(715) and 715 == 5 * 11 * 13, f"Expected exact 715, got {coeff_a15_9_Q}")
+
+    # Interpolate P_{V_4}(a16=t) over Q on a concrete generic specialization (a15=1 coprime to all test primes!)
+    spec_vals = [0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 1, 2, 1, 1, 1, 1, 0]
+    ts_q = [Fraction(t) for t in range(10)]
+    ys_q = []
+    for t_val in ts_q:
+        cv = [Fraction(x) for x in spec_vals]
+        cv[16] = t_val
+        ys_q.append(eval_P_v4_Q(cv))
+    # Lagrange interpolate univariate degree <= 9 polynomial in t over Q
+    poly_t = [Fraction(0)] * 10
+    for i in range(10):
+        basis = [Fraction(1)]
+        denom = Fraction(1)
+        for j in range(10):
+            if i == j:
+                continue
+            denom *= (ts_q[i] - ts_q[j])
+            nb = [Fraction(0)] * (len(basis) + 1)
+            for k_b, c_b in enumerate(basis):
+                nb[k_b] -= c_b * ts_q[j]
+                nb[k_b + 1] += c_b
+            basis = nb
+        scale = ys_q[i] / denom
+        for k_b, c_b in enumerate(basis):
+            poly_t[k_b] += c_b * scale
+    int_t_coeffs = [int(c) for c in poly_t]
+    require(all(Fraction(ic) == c for ic, c in zip(int_t_coeffs, poly_t)), "Non-integer P_{V_4} coeff")
+    for p_c, v_exp in expected_v.items():
+        first_nz = next(k for k, c in enumerate(int_t_coeffs) if c % p_c != 0)
+        require(first_nz == v_exp, f"Unexpected a16-valuation mod {p_c}: got {first_nz}, expected {v_exp}")
+
+    # Unrestricted 34-param 4-multiplication circuit Jacobian rank = 16 affine (projective dim 15) across chars 3,5,7,11,13,101
+    jac_v4_dims = {}
+    for p_j in (3, 5, 7, 11, 13, 101):
+        rng_j = random.Random(2026 + p_j)
+        best_rk = 0
+        for _ in range(8):
+            pars = [rng_j.randrange(1, p_j) for _ in range(34)]
+            npar = 34
+            zero_d = (0, [0] * npar)
+            one_d = (1, [0] * npar)
+            def d_add(A, B):
+                return ((A[0] + B[0]) % p_j, [(x + y) % p_j for x, y in zip(A[1], B[1])])
+            def d_mul(A, B):
+                return ((A[0] * B[0]) % p_j, [(A[0] * y + B[0] * x) % p_j for x, y in zip(A[1], B[1])])
+            def dp_mul(PA, PB):
+                res = [zero_d for _ in range(len(PA) + len(PB) - 1)]
+                for ia, xa in enumerate(PA):
+                    for ib, xb in enumerate(PB):
+                        res[ia + ib] = d_add(res[ia + ib], d_mul(xa, xb))
+                return res
+            def dp_lin(pidxs, basis):
+                L_b = max(len(bv) for bv in basis)
+                res = [zero_d for _ in range(L_b)]
+                for pi, bv in zip(pidxs, basis):
+                    dv = [0] * npar
+                    dv[pi] = 1
+                    c_d = (pars[pi], dv)
+                    for ib, vb in enumerate(bv):
+                        res[ib] = d_add(res[ib], d_mul(c_d, vb))
+                return res
+            basis_d = [[one_d], [zero_d, one_d]]
+            idx_p = 0
+            for _ in range(4):
+                m_b = len(basis_d)
+                Lk = dp_lin(range(idx_p, idx_p + m_b), basis_d); idx_p += m_b
+                Rk = dp_lin(range(idx_p, idx_p + m_b), basis_d); idx_p += m_b
+                basis_d.append(dp_mul(Lk, Rk))
+            out_d = dp_lin(range(idx_p, idx_p + len(basis_d)), basis_d)
+            out_d = out_d + [zero_d] * (17 - len(out_d))
+            if out_d[16][0] == 0:
+                continue
+            M_j = [list(out_d[r][1]) for r in range(17)]
+            rk_j = 0
+            for col in range(npar):
+                piv = next((r for r in range(rk_j, 17) if M_j[r][col] != 0), None)
+                if piv is None:
+                    continue
+                M_j[rk_j], M_j[piv] = M_j[piv], M_j[rk_j]
+                inv_j = pow(M_j[rk_j][col], -1, p_j)
+                M_j[rk_j] = [(x * inv_j) % p_j for x in M_j[rk_j]]
+                for r in range(17):
+                    if r != rk_j and M_j[r][col] != 0:
+                        fac = M_j[r][col]
+                        M_j[r] = [(M_j[r][c] - fac * M_j[rk_j][c]) % p_j for c in range(npar)]
+                rk_j += 1
+            best_rk = max(best_rk, rk_j)
+            if best_rk == 16:
+                break
+        require(best_rk == 16, f"Expected affine Jacobian rank 16 mod {p_j}, got {best_rk}")
+        jac_v4_dims[f"char_{p_j}"] = {"affine_rank": best_rk, "proj_dim": best_rk - 1}
+
+    # Universal dominance witness (tau2=0, s3=1, r6=1, r5=1, r3=0 -> Q(z) = -4*z^2 + 2 = 0 => d4^4 = 1/2)
+    witness_primes_ok = []
+    for p_w in (73, 89, 233, 257):
+        inv2_w = (p_w + 1) // 2
+        d4_w = next(x for x in range(1, p_w) if pow(x, 4, p_w) == inv2_w)
+        z_w = (d4_w * d4_w) % p_w
+        # Build target f = Sf^2 + Rf with tau2=0, s3=1, s2=3, s1=-2, s0=5, r6=1, r5=1, r4=7, r3=0, r2=11, r1=-9, r0=13
+        Sf_w = [5, (-2) % p_w, 3, 1, 0, 0, 0, 0, 1]
+        Rf_w = [13, (-9) % p_w, 11, 0, 7, 1, 1]
+        f_targ = poly_add(poly_mul(Sf_w, Sf_w, p_w), Rf_w, p_w)
+        require(eval_P_v4_exact_mod_p(f_targ, p_w) == 0, f"Witness not on V(P_v4) mod {p_w}")
+        u1_w = [0, 0, 1]
+        u2_w = [0, 0, 0, 0, 1]
+        U2_w = [0, 0, 0, 0, 1]  # s6=s5=s4=tau2=0 -> U2 = X^4, RS = Sf - X^8 has [X^3]RS = s3 = 1
+        N1_w = [0, (-inv2_w) % p_w, 1]
+        u3_w = poly_mul(poly_sub(U2_w, N1_w, p_w), poly_add(U2_w, N1_w, p_w), p_w)
+        M2_w = poly_add(poly_sub(Sf_w, u3_w, p_w), [(z_w * inv2_w) % p_w], p_w)
+        inv_2d4 = pow((2 * d4_w) % p_w, -1, p_w)
+        A_w = (-1) % p_w
+        B_w = (-1) % p_w
+        Delta2_w = [0, (B_w * inv_2d4) % p_w, (A_w * inv_2d4) % p_w, 0, d4_w]
+        u4_w = poly_mul(poly_sub(poly_add(u3_w, M2_w, p_w), Delta2_w, p_w), poly_add(poly_add(u3_w, M2_w, p_w), Delta2_w, p_w), p_w)
+        diff_w = poly_sub(f_targ, u4_w, p_w)
+        # Check diff_w in W2 = span{1, X, X^2, X^4}: degree <= 4 and [X^3]diff_w == 0!
+        require(len(diff_w) - 1 <= 4 and (len(diff_w) <= 3 or diff_w[3] == 0), f"Witness reconstruction failed mod {p_w}: {diff_w}")
+        witness_primes_ok.append(p_w)
+
     return {
         "v4_planted_inversions": "50/50",
         "v4_random_hypersurface_fp_syntheses": f"{synth_ok}/200",
+        "v4_exact_a15_9_coeff_over_Q": int(coeff_a15_9_Q),
+        "v4_char_5_11_13_primitive_degrees": char_checks,
+        "v4_unrestricted_34param_jacobian_dims": jac_v4_dims,
+        "v4_universal_Q_witness_verified_primes": witness_primes_ok,
         "v4_d1_Pstar_ddf": ddf_g15,
         "iterated_sqrt_defect_tower": tower_rows,
         "jacobian_full_ranks": jac_ranks,

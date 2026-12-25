@@ -3,6 +3,7 @@
 **Title:** *Breaking the Additive $p^{3/8}$ Bilinear Reshaping Wall to $p^{1/3}(\log p)^3$ and Unconditional Exponential Circuit Lower Bounds on Compressed Elliptic Curve Public Keys*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon Preprint:** [`hexagon:2612.07418`](https://hexagonmath.org/abs/2612.07418) (published)
 
 ## Summary of Contributions
 

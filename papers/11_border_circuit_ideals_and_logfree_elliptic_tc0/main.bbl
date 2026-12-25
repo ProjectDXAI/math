@@ -1,5 +1,10 @@
 \begin{thebibliography}{10}
 
+\bibitem{alonso2026systematic}
+Jos{\'e}~M. Alonso, Jorge Sastre, J.~Javier Ib{\'a}{\~n}ez, and Emilio Defez.
+\newblock A systematic framework for stable and cost-efficient matrix
+  polynomial evaluation, 2026.
+
 \bibitem{anthropic2026cryptonotes}
 {Anthropic Cryptography Research}.
 \newblock \texttt{crypto-notes}: Working notes and verification tools in
@@ -86,6 +91,17 @@ J{\"u}rgen Forster.
   communication complexity.
 \newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
 
+\bibitem{jarlebring2025polynomial}
+Elias Jarlebring and Gustaf Lorentzon.
+\newblock The polynomial set associated with a fixed number of matrix-matrix
+  multiplications, 2025.
+
+\bibitem{jarlebring2025logarithm}
+Elias Jarlebring, Jorge Sastre, and J.~Javier Ib{\'a}{\~n}ez~Gonz{\'a}lez.
+\newblock Polynomial approximations for the matrix logarithm with computation
+  graphs.
+\newblock {\em Linear Algebra and its Applications}, 721:692--714, 2025.
+
 \bibitem{katz2001sums}
 Nicholas~M. Katz.
 \newblock Sums of {B}etti numbers in arbitrary characteristic.
@@ -113,6 +129,17 @@ Stylianos~K. Pichorides.
 Alexander~A. Razborov and Steven Rudich.
 \newblock Natural proofs.
 \newblock {\em Journal of Computer and System Sciences}, 55(1):24--35, 1997.
+
+\bibitem{sastre2018efficient}
+Jorge Sastre.
+\newblock Efficient evaluation of matrix polynomials.
+\newblock {\em Linear Algebra and its Applications}, 539:229--250, 2018.
+
+\bibitem{sastre2021efficient}
+Jorge Sastre and Jacinto~Javier Ib{\'a}{\~n}ez.
+\newblock Efficient evaluation of matrix polynomials beyond the
+  {P}aterson--{S}tockmeyer method.
+\newblock {\em Mathematics}, 9(14):1600, 2021.
 
 \bibitem{shub1995intractability}
 Michael Shub and Steve Smale.

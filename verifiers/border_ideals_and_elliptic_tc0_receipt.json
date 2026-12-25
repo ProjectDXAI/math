@@ -1,10 +1,80 @@
 {
   "paper": "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves",
   "status": "PASS",
-  "elapsed_sec": 7.388,
+  "elapsed_sec": 7.419,
   "pillar1_top_degree_border_ideals": {
     "v4_planted_inversions": "50/50",
     "v4_random_hypersurface_fp_syntheses": "80/200",
+    "v4_exact_a15_9_coeff_over_Q": 715,
+    "v4_char_5_11_13_primitive_degrees": {
+      "char_3": {
+        "a15_9_mod_p": 1,
+        "expected_a16_val": 0,
+        "primitive_deg": 9
+      },
+      "char_5": {
+        "a15_9_mod_p": 0,
+        "expected_a16_val": 1,
+        "primitive_deg": 8
+      },
+      "char_7": {
+        "a15_9_mod_p": 1,
+        "expected_a16_val": 0,
+        "primitive_deg": 9
+      },
+      "char_11": {
+        "a15_9_mod_p": 0,
+        "expected_a16_val": 3,
+        "primitive_deg": 6
+      },
+      "char_13": {
+        "a15_9_mod_p": 0,
+        "expected_a16_val": 2,
+        "primitive_deg": 7
+      },
+      "char_17": {
+        "a15_9_mod_p": 1,
+        "expected_a16_val": 0,
+        "primitive_deg": 9
+      },
+      "char_19": {
+        "a15_9_mod_p": 12,
+        "expected_a16_val": 0,
+        "primitive_deg": 9
+      }
+    },
+    "v4_unrestricted_34param_jacobian_dims": {
+      "char_3": {
+        "affine_rank": 16,
+        "proj_dim": 15
+      },
+      "char_5": {
+        "affine_rank": 16,
+        "proj_dim": 15
+      },
+      "char_7": {
+        "affine_rank": 16,
+        "proj_dim": 15
+      },
+      "char_11": {
+        "affine_rank": 16,
+        "proj_dim": 15
+      },
+      "char_13": {
+        "affine_rank": 16,
+        "proj_dim": 15
+      },
+      "char_101": {
+        "affine_rank": 16,
+        "proj_dim": 15
+      }
+    },
+    "v4_universal_Q_witness_verified_primes": [
+      73,
+      89,
+      233,
+      257
+    ],
     "v4_d1_Pstar_ddf": [
       [
         2,
