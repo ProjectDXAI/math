@@ -1,7 +1,7 @@
 {
   "suite": "Paper_VI_G18_Elliptic_Characters_HGM_Crystalline_Kirillov",
   "status": "PASS",
-  "elapsed_sec": 0.635,
+  "elapsed_sec": 1.306,
   "symbolic_Z_ring": {
     "all_universal_Z_ring_identities_exact": true,
     "general_D_identities_verified": true
@@ -41,7 +41,11 @@
       }
     ],
     "katz_igusa_jacobian_entries_exact": 16,
-    "pure_char_p_anomalous_log_points_exact": 30
+    "pure_char_p_anomalous_log_points_exact": 30,
+    "supersingular_E14_p13_obstruction": {
+      "comp_x": "0",
+      "comp_z": "5*Z**13 + 5"
+    }
   },
   "affine_kirillov_and_catalecticant": {
     "general_D_pair_checks_exact": 9216,
@@ -76,6 +80,7 @@
       "p": 349,
       "D": 2,
       "L": 2048,
+      "distinct_x": 156,
       "op_reduction_factor": 5.8682,
       "max_err": 1.1013412404281553e-13
     },

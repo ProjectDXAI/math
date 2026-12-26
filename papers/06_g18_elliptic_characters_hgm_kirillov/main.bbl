@@ -14,6 +14,11 @@ T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
   population-scale record from two fleets.
 \newblock arXiv preprint arXiv:2609.05663, 2026.
 
+\bibitem{bolza1887binary}
+Oskar Bolza.
+\newblock On binary sextics with linear transformations into themselves.
+\newblock {\em American Journal of Mathematics}, 10(1):47--70, 1887.
+
 \bibitem{bostan2007linear}
 Alin Bostan, Pierrick Gaudry, and {\'E}ric Schost.
 \newblock Linear recurrences with polynomial coefficients and application to
@@ -30,6 +35,12 @@ Leonardo de~Moura and Sebastian Ullrich.
 Bernard Dwork.
 \newblock $p$-adic cycles.
 \newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 37:27--115, 1969.
+
+\bibitem{halphen1886traite}
+Georges-Henri Halphen.
+\newblock {\em Trait{\'e} des fonctions elliptiques et de leurs applications,
+  {P}remi{\`e}re partie}.
+\newblock Gauthier-Villars, Paris, 1886.
 
 \bibitem{iarrobino1999power}
 Anthony Iarrobino and Vassil Kanev.
@@ -66,6 +77,47 @@ Kiran~S. Kedlaya.
   Studies in Advanced Mathematics}.
 \newblock Cambridge University Press, 2010.
 
+\bibitem{kloosterman1926representation}
+Hendrik~Douwe Kloosterman.
+\newblock On the representation of numbers in the form $a x^2 + b y^2 + c z^2 +
+  d t^2$.
+\newblock {\em Acta Mathematica}, 49(3--4):407--464, 1926.
+
+\bibitem{manin1958algebraic}
+Yuri~I. Manin.
+\newblock Algebraic curves over fields with differentiation.
+\newblock {\em Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya},
+  22:737--756, 1958.
+
+\bibitem{mazur1974universal}
+Barry Mazur and William Messing.
+\newblock {\em Universal Extensions and One Dimensional Crystalline
+  Cohomology}, volume 370 of {\em Lecture Notes in Mathematics}.
+\newblock Springer, 1974.
+
+\bibitem{mazur1991padic}
+Barry Mazur and John Tate.
+\newblock The $p$-adic sigma function.
+\newblock {\em Duke Mathematical Journal}, 62(3):663--688, 1991.
+
+\bibitem{mestre1986methode}
+Jean-Fran{\c{c}}ois Mestre.
+\newblock La m{\'e}thode des graphes. {E}xemples et applications.
+\newblock In {\em Proceedings of the International Conference on Class Numbers
+  and Fundamental Units of Algebraic Number Fields (Katata, 1986)}, pages
+  217--242. Nagoya University, 1986.
+
+\bibitem{movasati2012quasimodular}
+Hossein Movasati.
+\newblock Quasi-modular forms attached to elliptic curves, {I}.
+\newblock {\em Annales Math{\'e}matiques Blaise Pascal}, 19(2):307--377, 2012.
+
+\bibitem{ruck1999discrete}
+Hans-Georg R{\"u}ck.
+\newblock On the discrete logarithm problem in the divisor class group of
+  curves.
+\newblock {\em Mathematics of Computation}, 68(226):805--806, 1999.
+
 \bibitem{satoh1998fermat}
 Takakazu Satoh and Kiyomichi Araki.
 \newblock Fermat quotients and the polynomial time discrete log algorithm for
@@ -78,6 +130,18 @@ Ren{\'e} Schoof.
 \newblock Counting points on elliptic curves over finite fields.
 \newblock {\em Journal de Th{\'e}orie des Nombres de Bordeaux}, 7(1):219--254,
   1995.
+
+\bibitem{semaev1998evaluation}
+Igor~A. Semaev.
+\newblock Evaluation of discrete logarithms in a group of $p$-torsion points of
+  an elliptic curve in characteristic $p$.
+\newblock {\em Mathematics of Computation}, 67(221):353--356, 1998.
+
+\bibitem{shanks1971class}
+Daniel Shanks.
+\newblock Class number, a theory of factorization, and genera.
+\newblock In {\em 1969 Number Theory Institute (Proc. Sympos. Pure Math., Vol.
+  XX)}, pages 415--440. American Mathematical Society, 1971.
 
 \bibitem{silverman2009arithmetic}
 Joseph~H. Silverman.

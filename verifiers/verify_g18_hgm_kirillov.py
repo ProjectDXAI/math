@@ -102,6 +102,20 @@ def verify_symbolic_identities() -> dict:
     e2_num = d0 * n1 * n2 + n0 * d1 * n2 + n0 * n1 * d2
     require(all(r == 0 for r in reduce_on_E(a * e1_num - (b + s) * e2_num)), "T3 orbit linear law failed")
 
+    # 1b2. Exact Z_0 Z_1 Z_2 = 1 identity: (b+s) * h_0^2 * h_1 * x(P)/x(P+Q) = 1
+    #      and dihedral relation h_Q(-P - Q) = h_Q(P - T_3) = h_2
+    require(
+        all(r == 0 for r in reduce_on_E((b + s) * n0**2 * n1 * x * (x - a) ** 2 - d0**2 * d1 * xPQ_num)),
+        "Z_0 Z_1 Z_2 = 1 chord product identity failed",
+    )
+    yPQ_num = (y - b) * (x * (x - a) ** 2 - xPQ_num) - y * (x - a) ** 3
+    n_tau = a**2 * xPQ_num - 2 * s * (s - b) * (x - a) ** 2
+    d_tau = a**2 * (-yPQ_num + s * (x - a) ** 3) - a * (s - b) * xPQ_num * (x - a)
+    require(
+        all(r == 0 for r in reduce_on_E(n_tau * (x - a) * d2 - d_tau * n2)),
+        "Dihedral involution relation h_Q(-P-Q) = h_Q(P - T_3) failed",
+    )
+
     # 1c. Newton Kani-Rosen curve E_UV(al) and 3-isogeny to universal X_1(3) curve E(u)
     Z2 = 1 / (Z0 * Z1)
     S1 = Z0 + Z1 + Z2
@@ -785,10 +799,65 @@ def verify_hgm_doublepole_and_anomalous() -> dict:
                 anom_checks += 1
             cur = ec_add_Fp(cur, G_a, A_a, p_a)
 
+    # 3d. Supersingular curve k = p - 1 obstruction check on E_{1,4}/F_{13} (H = 0, w_H = 6 != 0):
+    # First (x) component vanishes identically while second (z) component equals s_E*w_H*(-Z^p - S_{N-1}(P)) != 0.
+    p_ss, A_ss, B_ss = 13, 1, 4
+    P_ss = (2, 1)
+    x0_ss, y0_ss = P_ss
+    Z_sym = sp.Symbol("Z")
+    A_ser_ss = [A_ss % p_ss, 1] + [0] * (p_ss - 2)
+    def rmul_ss(u_l, v_l):
+        out = [0] * p_ss
+        for i in range(p_ss):
+            for j in range(p_ss - i):
+                out[i + j] = (out[i + j] + u_l[i] * v_l[j]) % p_ss
+        return out
+    A2_ss = rmul_ss(A_ser_ss, A_ser_ss)
+    A3_ss = rmul_ss(A2_ss, A_ser_ss)
+    D0_ss = [(4 * A3_ss[i] + (27 * B_ss * B_ss if i == 0 else 0)) % p_ss for i in range(p_ss)]
+    i0_ss = modinv(D0_ss[0], p_ss)
+    invD0_ss = [i0_ss] + [0] * (p_ss - 1)
+    for k in range(1, p_ss):
+        invD0_ss[k] = (-sum(D0_ss[j] * invD0_ss[k - j] for j in range(1, k + 1)) * i0_ss) % p_ss
+    inv2_ss = modinv(2, p_ss)
+    inv2y0_ss = modinv(2 * y0_ss, p_ss)
+    xs_ss = [sp.Integer(x0_ss)] + [sp.Integer(0)] * (p_ss - 1)
+    ys_ss = [sp.Integer(y0_ss)] + [sp.Integer(0)] * (p_ss - 1)
+    zs_ss = [Z_sym] + [sp.Integer(0)] * (p_ss - 1)
+    rx_ss, rz_ss = [sp.Integer(0)] * p_ss, [sp.Integer(0)] * p_ss
+    ss_comp_x, ss_comp_z = None, None
+    for k in range(p_ss):
+        x2_m = sum(xs_ss[j] * xs_ss[k - j] for j in range(k + 1))
+        yz_m = sum(ys_ss[j] * zs_ss[k - j] for j in range(k + 1))
+        a2x_m = sum(A2_ss[j] * xs_ss[k - j] for j in range(k + 1))
+        rx_ss[k] = sp.Poly(9 * B_ss * (x2_m + yz_m) + 6 * B_ss * A_ser_ss[k] + 2 * a2x_m, Z_sym, modulus=p_ss).as_expr()
+        xz_m = sum(xs_ss[j] * zs_ss[k - j] for j in range(k + 1))
+        a2z_m = sum(A2_ss[j] * zs_ss[k - j] for j in range(k + 1))
+        rz_ss[k] = sp.Poly((-9 * B_ss * inv2_ss) * (ys_ss[k] + xz_m) + a2z_m, Z_sym, modulus=p_ss).as_expr()
+        dx_k = sp.Poly(sum(invD0_ss[j] * rx_ss[k - j] for j in range(k + 1)), Z_sym, modulus=p_ss).as_expr()
+        dz_k = sp.Poly(sum(invD0_ss[j] * rz_ss[k - j] for j in range(k + 1)), Z_sym, modulus=p_ss).as_expr()
+        if k == p_ss - 1:
+            ss_comp_x = sp.Poly(dx_k * inv2y0_ss, Z_sym, modulus=p_ss).as_expr()
+            ss_comp_z = sp.Poly(dz_k + x0_ss * ss_comp_x, Z_sym, modulus=p_ss).as_expr()
+            break
+        inv_s = modinv(k + 1, p_ss)
+        xs_ss[k + 1] = sp.Poly(dx_k * inv_s, Z_sym, modulus=p_ss).as_expr()
+        zs_ss[k + 1] = sp.Poly(dz_k * inv_s, Z_sym, modulus=p_ss).as_expr()
+        x3_s = sum(xs_ss[i] * xs_ss[j] * xs_ss[k + 1 - i - j] for i in range(k + 2) for j in range(k + 2 - i))
+        ax_s = sum(A_ser_ss[j] * xs_ss[k + 1 - j] for j in range(k + 2))
+        y2o = sum(ys_ss[j] * ys_ss[k + 1 - j] for j in range(1, k + 1))
+        ys_ss[k + 1] = sp.Poly((x3_s + ax_s - y2o) * inv2y0_ss, Z_sym, modulus=p_ss).as_expr()
+    require(ss_comp_x == 0, f"Expected supersingular x-obstruction 0, got {ss_comp_x}")
+    require(
+        sp.Poly(ss_comp_z - (5 * Z_sym**13 + 5), Z_sym, modulus=p_ss).as_expr() == 0,
+        f"Unexpected supersingular z-obstruction: {ss_comp_z}",
+    )
+
     return {
         "double_pole_m4_curves": dp_rows,
         "katz_igusa_jacobian_entries_exact": jac_exact,
         "pure_char_p_anomalous_log_points_exact": anom_checks,
+        "supersingular_E14_p13_obstruction": {"comp_x": str(ss_comp_x), "comp_z": str(ss_comp_z)},
     }
 
 
@@ -978,6 +1047,7 @@ def verify_affine_kirillov_and_catalecticant() -> dict:
             "p": p_demo,
             "D": D_demo,
             "L": L_demo,
+            "distinct_x": len(set(col_x)),
             "op_reduction_factor": round(L_demo / p_demo, 4),
             "max_err": max_err,
         },
