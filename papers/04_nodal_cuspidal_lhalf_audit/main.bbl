@@ -14,6 +14,18 @@ T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
   population-scale record from two fleets.
 \newblock arXiv preprint arXiv:2609.05663, September 2026.
 
+\bibitem{bostan2003tellegen}
+Alin Bostan, Gr{\'e}goire Lecerf, and {\'E}ric Schost.
+\newblock Tellegen's principle into practice.
+\newblock In {\em Proceedings of the 2003 International Symposium on Symbolic
+  and Algebraic Computation (ISSAC '03)}, pages 37--44. ACM, 2003.
+
+\bibitem{diamond2005modular}
+Fred Diamond and Jerry Shurman.
+\newblock {\em A First Course in Modular Forms}, volume 228 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2005.
+
 \bibitem{gallant2001glv}
 Robert~P. Gallant, Robert~J. Lambert, and Scott~A. Vanstone.
 \newblock Faster point multiplication on elliptic curves with efficient
@@ -55,6 +67,12 @@ Joseph~H. Silverman.
 Katherine~E. Stange.
 \newblock Elliptic nets and elliptic curves.
 \newblock {\em Algebra \& Number Theory}, 5(2):197--229, 2011.
+
+\bibitem{vaaler1985extremal}
+Jeffrey~D. Vaaler.
+\newblock Some extremal functions in {F}ourier analysis.
+\newblock {\em Bulletin of the American Mathematical Society (New Series)},
+  12(2):183--216, 1985.
 
 \bibitem{zhang2026eclhalf}
 Kaiyi Zhang.

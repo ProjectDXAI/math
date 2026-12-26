@@ -445,7 +445,7 @@ def verify_shells_and_node_kernel() -> Dict[str, Any]:
                         out[i + j] += a * p2[j]
         return out
 
-    V5 = one_coord(2, 5, 66)
+    V5 = one_coord(2, 5, 100)
     for z1 in range(5):
         for z2 in range(5):
             r = conv(V5[z1], V5[z2], 66)
@@ -453,6 +453,14 @@ def verify_shells_and_node_kernel() -> Dict[str, Any]:
                 Fraction(1) * r[0] + Fraction(-15) * r[2] + Fraction(1, 3) * r[66] == Fraction(1),
                 "25-coset simultaneous residue identity failed at (B=5, h=2)",
             )
+
+    u5_h1 = list({tuple(V5[z][:34]) for z in range(5)})
+    u5_h2 = list({tuple(conv(V5[z1], V5[z2], 66)) for z1 in range(5) for z2 in range(5)})
+    u5_h3 = list({tuple(conv(conv(V5[z1], V5[z2], 100), V5[z3], 100)) for z1 in range(5) for z2 in range(5) for z3 in range(5)})
+    rk_5_1 = q_matrix_rank([[Fraction(x) for x in r] for r in u5_h1])
+    rk_5_2 = q_matrix_rank([[Fraction(x) for x in r] for r in u5_h2])
+    rk_5_3 = q_matrix_rank([[Fraction(x) for x in r] for r in u5_h3])
+    require((rk_5_1, rk_5_2, rk_5_3) == (2, 3, 4), f"Unexpected B=5 coset-theta ranks: {(rk_5_1, rk_5_2, rk_5_3)}")
 
     V17 = one_coord(4, 17, 60)
     u17 = list({tuple(V17[z]) for z in range(17)})
@@ -470,7 +478,12 @@ def verify_shells_and_node_kernel() -> Dict[str, Any]:
     ]
     rk_node = q_matrix_rank(K_mat)
     require(rk_node == 12, f"Expected rank 12 node-by-state kernel at ell=43, got {rk_node}")
-    return {"B5_h2_25_cosets_verified": True, "B17_theta_ranks_h1_h2": [rk_17_1, rk_17_2], "node_kernel_rank_ell43": rk_node}
+    return {
+        "B5_h2_25_cosets_verified": True,
+        "B5_theta_ranks_h1_h2_h3": [rk_5_1, rk_5_2, rk_5_3],
+        "B17_theta_ranks_h1_h2": [rk_17_1, rk_17_2],
+        "node_kernel_rank_ell43": rk_node,
+    }
 
 
 def verify_cuspidal_and_2d_torus() -> Dict[str, Any]:

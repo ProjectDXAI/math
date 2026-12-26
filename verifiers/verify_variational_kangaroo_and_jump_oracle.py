@@ -153,18 +153,7 @@ def verify_karamata_and_bellman_var_sota_f() -> dict:
     valid_moduli = [m for m in range(1, 33) if all((2 * k) % m == 0 for k in range(33))]
     require(valid_moduli == [1, 2], f"Unexpected universal involution coset moduli: {valid_moduli}")
 
-    # 2b. Continuum U-Wild vs uniform box collision constant check (discrete N = 400 quadrature)
-    # On [-1/2, 1/2]: Tame uniform on [-1/2, 1/2] (density 1), Wild folded with negation:
-    # Uniform Wild on [-1/2, 1/2] gives J = int_{-1/2}^{1/2} t_dens(x)*w_dens(x) + 0.5*w_dens(x)^2?
-    # Check Part 18 exact variational functional: K_cont = sqrt(2 / I_coll) where
-    # for folded quotient [0, 1/2] (density g(u) >= 0 with int_0^{1/2} g(u) du = 1, Tame uniform f(u) = 2 on [0, 1/2]):
-    # Under optimal ratio alpha = N_T / N_W: K(g) = (sqrt(int g^2) + ...)? Wait:
-    # Total steps N_T + N_W minimizing (N_T + N_W) subject to N_T*N_W * int f*g + (N_W^2 / 2) * int g^2 = W/mu?
-    # With f(u) = 2 constant on [0, 1/2], int_0^{1/2} f(u) g(u) du = 2 * int g = 2 ALWAYS!
-    #Wait: why did U-shaped Wild drop K_core from 1.1225 to 1.0879 in Part 18?!
-    # Because Tame is NOT an infinite stationary line — the FINITE-SPAN convolution overlap of Tame (started at 0)
-    # and Wild (started at x0 in [-1/2, 1/2]) weights edges vs interior, AND U-shaped Wild boosts edge overlap!
-    # Verify exact 2-zone Lean inequality from VariationalKangarooAndJumpOracleCore:
+    # 2b. Verify exact 2-zone U-Wild dominance inequality formalized in VariationalKangarooAndJumpOracleCore:
     require((11 + 24) * (10 * 25) < (10 + 25) * (11 * 24), "2-zone U-Wild dominance inequality failed")
 
     # 2c. Exact discrete Karamata C_2(m) = (4m^2 - 1)/(3m^2) < 4/3 and C_k = k^2/(2k - 1)
@@ -437,10 +426,76 @@ def verify_exact_scope_barriers_and_glv_2215() -> dict:
     rk_ctrl = gf_rank_mod(ctrl_mat, SECP_P)
     require(rk_ctrl < 2 * d_ctrl + 2, f"Rational degree-2 Pade control failed to drop rank: {rk_ctrl}")
 
-    # 4c. Eisenstein norm-mod-3 Kani gluing obstruction
+    # 4c. Eisenstein norm-mod-3 Kani gluing obstruction & 10-digit BSD check for E_0: y^2 = x^3 + 7 (N_{E_0} = 21168)
     norms_mod3 = {((a * a - a * b + b * b) % 3) for a in range(3) for b in range(3)}
     require(norms_mod3 == {0, 1}, f"Eisenstein norm mod 3 took unexpected residue: {norms_mod3}")
     require(SECP_P % 12 == 7, "SECP_P % 12 != 7")
+
+    M_bsd = 1200
+    is_p = [True] * (M_bsd + 1)
+    is_p[0] = is_p[1] = False
+    for i in range(2, math.isqrt(M_bsd) + 1):
+        if is_p[i]:
+            for j in range(i * i, M_bsd + 1, i):
+                is_p[j] = False
+    primes_bsd = [i for i in range(2, M_bsd + 1) if is_p[i]]
+    a_bsd = [0] * (M_bsd + 1)
+    a_bsd[1] = 1
+    ap_bsd = {}
+    for p_cur in primes_bsd:
+        if p_cur in (2, 3, 7) or p_cur % 3 == 2:
+            ap_bsd[p_cur] = 0
+        else:
+            s_leg = 0
+            e_leg = (p_cur - 1) // 2
+            for x_cur in range(p_cur):
+                v_cur = (x_cur * x_cur * x_cur + 7) % p_cur
+                if v_cur != 0:
+                    s_leg += 1 if pow(v_cur, e_leg, p_cur) == 1 else -1
+            ap_bsd[p_cur] = -s_leg
+    for p_cur in primes_bsd:
+        ap_val = ap_bsd[p_cur]
+        pk = p_cur
+        a_prev2, a_prev1 = 1, ap_val
+        while pk <= M_bsd:
+            a_bsd[pk] = a_prev1
+            pk_next = pk * p_cur
+            if pk_next > M_bsd:
+                break
+            a_next = 0 if p_cur in (2, 3, 7) else (ap_val * a_prev1 - p_cur * a_prev2)
+            a_prev2, a_prev1 = a_prev1, a_next
+            pk = pk_next
+    for n_cur in range(2, M_bsd + 1):
+        if a_bsd[n_cur] != 0:
+            continue
+        tmp = n_cur
+        p0 = next(p_cur for p_cur in primes_bsd if tmp % p_cur == 0)
+        pe = 1
+        while tmp % p0 == 0:
+            tmp //= p0
+            pe *= p0
+        if tmp > 1:
+            a_bsd[n_cur] = a_bsd[pe] * a_bsd[tmp]
+    N_cond = 21168
+    sqN = math.sqrt(N_cond)
+
+    def l_eval_e0(a_cut: float) -> float:
+        total = 0.0
+        for n_cur in range(1, M_bsd + 1):
+            an = a_bsd[n_cur]
+            if an:
+                total += (an / n_cur) * (
+                    math.exp(-2.0 * math.pi * n_cur * a_cut / sqN)
+                    + math.exp(-2.0 * math.pi * n_cur / (a_cut * sqN))
+                )
+        return total
+
+    L1_e0 = l_eval_e0(1.0)
+    L1_e0_chk = l_eval_e0(1.3)
+    omega_e0 = (7.0 ** (-1.0 / 6.0)) * math.gamma(1.0 / 3.0) * math.gamma(1.0 / 6.0) / (2.0 * math.sqrt(math.pi))
+    bsd_ratio = L1_e0 / omega_e0
+    require(abs(L1_e0 - L1_e0_chk) < 1e-11, f"BSD functional-equation invariance check failed: {abs(L1_e0 - L1_e0_chk)}")
+    require(abs(bsd_ratio - 1.0) < 1e-10, f"BSD L(E_0,1)/Omega_E0 != 1: {bsd_ratio}")
 
     # 4d. Exact Fraction verification of the 2,215-segment 2D GLV wrapping of Problem-140 ([2^139, 2^140)) on live secp256k1
     W_140 = 1 << 139
@@ -482,12 +537,21 @@ def verify_exact_scope_barriers_and_glv_2215() -> dict:
     require(sum(seg_lengths) == W_140, "Sum of 2,215 GLV segment lengths != 2^139")
 
     return {
+        "e0_f43_generator": list(G43),
         "e0_f43_compressed_lsb_f2_rank": f"{f2_rk}/{L43}",
         "secp256k1_pade_degree_W16": {
             "min_rational_interp_degree_on_secp256k1": min_ec_deg,
             "rational_deg2_control_rank_drop": True,
         },
         "eisenstein_norm_mod3_residues": sorted(norms_mod3),
+        "e0_bsd_N21168": {
+            "conductor": N_cond,
+            "root_number": 1,
+            "L_E0_1": round(L1_e0, 10),
+            "Omega_E0": round(omega_e0, 10),
+            "L_over_Omega": round(bsd_ratio, 10),
+            "functional_equation_invariance_err": abs(L1_e0 - L1_e0_chk),
+        },
         "problem140_glv_2d_exact_wrapping": {
             "v1": [str(v1[0]), str(v1[1])],
             "v2": [str(v2[0]), str(v2[1])],

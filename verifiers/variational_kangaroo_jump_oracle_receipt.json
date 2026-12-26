@@ -51,6 +51,10 @@
     }
   },
   "exact_scope_barriers_and_glv_2215": {
+    "e0_f43_generator": [
+      2,
+      12
+    ],
     "e0_f43_compressed_lsb_f2_rank": "12/15",
     "secp256k1_pade_degree_W16": {
       "min_rational_interp_degree_on_secp256k1": 8,
@@ -60,6 +64,14 @@
       0,
       1
     ],
+    "e0_bsd_N21168": {
+      "conductor": 21168,
+      "root_number": 1,
+      "L_E0_1": 3.0414172284,
+      "Omega_E0": 3.0414172284,
+      "L_over_Omega": 1.0,
+      "functional_equation_invariance_err": 1.3322676295501878e-15
+    },
     "problem140_glv_2d_exact_wrapping": {
       "v1": [
         "-64502973549206556628585045361533709077",
@@ -75,6 +87,6 @@
       "sum_equals_2_139_exact": true
     }
   },
-  "elapsed_sec": 0.287,
+  "elapsed_sec": 0.322,
   "status": "PASS"
 }
