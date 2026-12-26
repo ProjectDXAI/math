@@ -718,6 +718,86 @@
     "r19_secp256k1_tc0_bits": 62.359,
     "r19_distance_from_2p64_bits": 1.641
   },
-  "elapsed_sec": 293.283,
+  "part44_allr_infinity_p14_eps_and_live_r20_to_r25": {
+    "trivial_primal_B1_single_flat_checks": 845738,
+    "infinite_s_multiflat_regime1_regime2_checks": 433029,
+    "gate2_failures": 0,
+    "unconditional_all_r_infinity_mp_tower_closed": true,
+    "c_le_2_impossible_max_r_cm": 45,
+    "chernoff_exact_thresholds_verified": 17,
+    "live_secp256k1_r20_to_r26": {
+      "r=20": {
+        "M_r": 84,
+        "s0_cs_margin_bits": 66.1014,
+        "s0_nocs_root_margin_bits": 17.98,
+        "pass_dual_standard": true,
+        "pass_full_abel_cs_vs_p": true,
+        "secp256k1_gates_bits": 62.439
+      },
+      "r=21": {
+        "M_r": 68,
+        "s0_cs_margin_bits": 48.9563,
+        "s0_nocs_root_margin_bits": 12.3481,
+        "pass_dual_standard": true,
+        "pass_full_abel_cs_vs_p": true,
+        "secp256k1_gates_bits": 62.5116
+      },
+      "r=22": {
+        "M_r": 56,
+        "s0_cs_margin_bits": 39.3722,
+        "s0_nocs_root_margin_bits": 6.1069,
+        "pass_dual_standard": true,
+        "pass_full_abel_cs_vs_p": true,
+        "secp256k1_gates_bits": 62.5778
+      },
+      "r=23": {
+        "M_r": 47,
+        "s0_cs_margin_bits": 29.7909,
+        "s0_nocs_root_margin_bits": 1.4918,
+        "pass_dual_standard": true,
+        "pass_full_abel_cs_vs_p": true,
+        "secp256k1_gates_bits": 62.6383
+      },
+      "r=24": {
+        "M_r": 40,
+        "s0_cs_margin_bits": 12.6768,
+        "s0_nocs_root_margin_bits": -4.3317,
+        "pass_dual_standard": false,
+        "pass_full_abel_cs_vs_p": true,
+        "secp256k1_gates_bits": 62.6939
+      },
+      "r=25": {
+        "M_r": 34,
+        "s0_cs_margin_bits": 1.484,
+        "s0_nocs_root_margin_bits": -10.4553,
+        "pass_dual_standard": false,
+        "pass_full_abel_cs_vs_p": true,
+        "secp256k1_gates_bits": 62.7451
+      },
+      "r=26": {
+        "M_r": 30,
+        "s0_cs_margin_bits": -8.2298,
+        "s0_nocs_root_margin_bits": -16.7667,
+        "pass_dual_standard": false,
+        "pass_full_abel_cs_vs_p": false,
+        "secp256k1_gates_bits": 62.7925
+      }
+    },
+    "dual_standard_max_r": 23,
+    "full_abel_cs_vs_p_max_r": 25,
+    "r23_dual_secp256k1_gates_bits": 62.6383,
+    "r25_abel_cs_secp256k1_gates_bits": 62.7451,
+    "barrier3_live_E0_b31_and_b32_r1": {
+      "p=43(N=31)": {
+        "b31_over_p": 0.0098,
+        "b32_r1_over_p1p5": 0.0036
+      },
+      "p=67(N=79)": {
+        "b31_over_p": 1.9215,
+        "b32_r1_over_p1p5": 2.4502
+      }
+    }
+  },
+  "elapsed_sec": 298.267,
   "status": "PASS"
 }

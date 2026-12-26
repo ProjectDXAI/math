@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.16.0"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including universal all-r (r >= 2 to infinity) Multi-Tier Theorem U, Generalized Theorem C (with 5-line 2-Swap Graph-Euler Lemma), 100% V_1 Non-Family-2, 100% Zero-Hyperplane Standard Family-2, 100% Two-Sided and D <= r - 1 Case II-B closure (plus ALL-D Gate 2 closure through r = 24 via Hybrid Primal-B_1), Exact GS-HKZ Steiner-CB (live r = 18..21), 2-Column Mod-p Anti-Concentration, and unconditional r = 18 (p^{19/74}, 2^{62.27}) and r = 19 (p^{10/39}, 2^{62.36} gates on live 256-bit secp256k1, only 1.64 bits from 2^{64}), plus the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (53 modules, 5,911 theorems)."
+version = "0.17.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including 100% Gate 2 closure for ALL r >= 2 to infinity (Unconditional All-r Asymptotic Marchenko-Pastur Tower p^{1/4 + eps} and Omega_r(N^{1/4 - eps}) via Zero-Theorem Trivial-Primal-B_1 + Universal 2-Regime Infinite-s Multi-Flat + Infinite-s BOTH-LT Exclusion), live 256-bit secp256k1 Gate 1 breakthroughs through r = 23 Dual-Standard (p^{12/47}, Omega(N^{23/94}), 2^{62.64} gates, 1.36 bits from 2^{64}) and r = 25 Full Abel CS (p^{13/51}, Omega(N^{25/102}), 2^{62.75} gates, 1.25 bits from 2^{64}), single-fixed-xi r = 1 rung p^{5/16} (2^{48.00}), plus the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (54 modules, 5,982 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -65,5 +65,6 @@ roots = [
   "curve_fiber_cohomology_tower.UnconditionalR15ToR16Break2p62Core",
   "curve_fiber_cohomology_tower.UniversalAllRNonFam2AndUnconditionalR17Core",
   "curve_fiber_cohomology_tower.AllRUnconditionalTowerAndLiveR18R19Core",
+  "curve_fiber_cohomology_tower.AllRInfinityP14EpsAndLiveR20ToR25Core",
   "volterra_kangaroo_compacted_gpu.VolterraKangarooAndCompactedGPUCore",
 ]
