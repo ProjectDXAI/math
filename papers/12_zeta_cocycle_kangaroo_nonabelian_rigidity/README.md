@@ -3,6 +3,7 @@
 **Title:** *Zero-Squaring Weierstrass Zeta-Cocycle Kangaroo Walks, Unconditional Non-Abelian and Witt-Vector Cocycle Rigidity, and the Exact $S_{2k}$ Completion-Triangle Barrier on `secp256k1`*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon Preprint:** [`hexagon:2612.08041`](https://hexagonmath.org/abs/2612.08041) (published)
 
 ## Summary of Contributions
 

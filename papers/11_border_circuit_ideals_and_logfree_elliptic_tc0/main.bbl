@@ -12,12 +12,20 @@ Jos{\'e}~M. Alonso, Jorge Sastre, J.~Javier Ib{\'a}{\~n}ez, and Emilio Defez.
 \newblock GitHub repository, MIT / CC0~1.0 dual license, 223 notes
   (\texttt{000000}--\texttt{000222}) and 5 verification tools, 2026.
 
-\bibitem{barton2026paper8}
+\bibitem{barton2026paper10}
 T.J. Barton.
 \newblock Absorbed-target non-homomorphic overcomplete filtering, {P}arseval
   correlation duality, universal $k_3$ square-class and radix-$3$ {P}ell
   divisors, and zero-known-bit $\mathbb{F}_2$-affine subgroup search.
-\newblock DX Research Group Preprint VIII, \texttt{ProjectDXAI/math}, 2026.
+\newblock DX Research Group Preprint X, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper8}
+T.J. Barton.
+\newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
+  $p^{1/3}(\log p)^3$ and unconditional exponential circuit lower bounds on
+  compressed elliptic curve public keys.
+\newblock Hexagon Mathematics Preprint \texttt{hexagon:2612.07418} (DX Research
+  Group Preprint VIII), 2026.
 
 \bibitem{barton2026paper2}
 T.J. Barton.
@@ -79,17 +87,24 @@ Klim Efremenko, Ankit Garg, Rafael Oliveira, and Avi Wigderson.
   (ITCS 2018)}, volume~94 of {\em LIPIcs}, pages 1:1--1:19. Schloss Dagstuhl,
   2018.
 
-\bibitem{forey2023quantitative}
-Arthur Forey, Javier Fres{\'a}n, Emmanuel Kowalski, and Will Sawin.
-\newblock Quantitative sheaf theory.
-\newblock {\em Journal of the American Mathematical Society}, 36(3):653--726,
-  2023.
+\bibitem{forbes2018algebraic}
+Michael~A. Forbes, Amir Shpilka, and Ben~Lee Volk.
+\newblock Succinct hitting sets and barriers to proving lower bounds for
+  algebraic circuits.
+\newblock In {\em Proceedings of the 50th Annual ACM SIGACT Symposium on Theory
+  of Computing (STOC 2018)}, pages 653--664, 2018.
 
 \bibitem{forster2002linear}
 J{\"u}rgen Forster.
 \newblock A linear lower bound on the unbounded error probabilistic
   communication complexity.
 \newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{grochow2017towards}
+Joshua~A. Grochow, Mrinal Kumar, Michael Saks, and Shubhangi Saraf.
+\newblock Towards an algebraic natural proofs barrier via polynomial identity
+  testing.
+\newblock In {\em 32nd Computational Complexity Conference (CCC 2017)}, 2017.
 
 \bibitem{jarlebring2025polynomial}
 Elias Jarlebring and Gustaf Lorentzon.
@@ -119,6 +134,12 @@ Emmanuel Kowalski, Philippe Michel, and Will Sawin.
 \newblock {\em Annali della Scuola Normale Superiore di Pisa, Classe di
   Scienze}, 21:1453--1530, 2020.
 
+\bibitem{paterson1973number}
+Michael~S. Paterson and Larry~J. Stockmeyer.
+\newblock On the number of nonscalar multiplications necessary to evaluate
+  polynomials.
+\newblock {\em SIAM Journal on Computing}, 2(1):60--66, 1973.
+
 \bibitem{pichorides1972best}
 Stylianos~K. Pichorides.
 \newblock On the best values of the constants in the theorem of {M}.~{R}iesz,
@@ -140,6 +161,12 @@ Jorge Sastre and Jacinto~Javier Ib{\'a}{\~n}ez.
 \newblock Efficient evaluation of matrix polynomials beyond the
   {P}aterson--{S}tockmeyer method.
 \newblock {\em Mathematics}, 9(14):1600, 2021.
+
+\bibitem{forey2023quantitative}
+Will Sawin, Arthur Forey, Javier Fres{\'a}n, and Emmanuel Kowalski.
+\newblock Quantitative sheaf theory.
+\newblock {\em Journal of the American Mathematical Society}, 36(3):653--726,
+  2023.
 
 \bibitem{shub1995intractability}
 Michael Shub and Steve Smale.

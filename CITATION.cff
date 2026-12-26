@@ -7,7 +7,7 @@ authors:
     alias: "poof"
     orcid: "https://orcid.org/0009-0002-1182-9992"
   - name: "DX Research Group"
-date-released: "2026-12-25"
+date-released: "2026-12-26"
 url: "https://github.com/ProjectDXAI/math"
 repository-code: "https://github.com/ProjectDXAI/math"
 license: MIT
@@ -29,10 +29,10 @@ identifiers:
     description: "Paper X: Absorbed-Target Non-Homomorphic Overcomplete Filtering, Parseval Correlation Duality, Universal K_3 Square-Class and Radix-3 Pell Divisors, and Zero-Known-Bit F_2-Affine Subgroup Search"
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/11_border_circuit_ideals_and_logfree_elliptic_tc0"
-    description: "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^{1/6} Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves"
+    description: "Paper XI: Explicit Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^{1/6} Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves"
   - type: url
-    value: "https://github.com/ProjectDXAI/math/tree/main/papers/12_zeta_cocycle_kangaroo_nonabelian_rigidity"
-    description: "Paper XII: Zero-Squaring Weierstrass Zeta-Cocycle Kangaroo Walks, Unconditional Non-Abelian and Witt-Vector Cocycle Rigidity, and the Exact S_2k Completion-Triangle Barrier on secp256k1"
+    value: "https://hexagonmath.org/abs/2612.08041"
+    description: "Paper XII (hexagon:2612.08041): Zero-Squaring Weierstrass Zeta-Cocycle Kangaroo Walks, Unconditional Non-Abelian and Witt-Vector Cocycle Rigidity, and the Exact S_2k Completion-Triangle Barrier on secp256k1"
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/13_curve_fiber_cohomology_tower"
     description: "Paper XIII: Curve-Fiber Reduction, Tame Arrangement Cohomology Vanishing, and the Unconditional Multi-Limb Tower Beyond p^{5/16} on secp256k1"

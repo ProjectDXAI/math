@@ -1,7 +1,7 @@
 {
-  "paper": "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves",
+  "paper": "Paper XI: Explicit Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves",
   "status": "PASS",
-  "elapsed_sec": 7.419,
+  "elapsed_sec": 78.819,
   "pillar1_top_degree_border_ideals": {
     "v4_planted_inversions": "50/50",
     "v4_random_hypersurface_fp_syntheses": "80/200",
@@ -199,12 +199,18 @@
         "gcd": 1
       }
     ],
-    "d2_m5_bar_Fp_resultant_exclusions": [
+    "d2_m5_m6_bar_Fp_resultant_exclusions": [
       {
         "m": 5,
         "D": 32,
         "L": 30,
         "window": "Pi_G",
+        "q1_degs": [
+          17,
+          18,
+          19
+        ],
+        "exact_const_q1_lc_verified": true,
         "deg_R12": 137,
         "deg_R13": 144,
         "gcd": 1
@@ -214,8 +220,44 @@
         "D": 32,
         "L": 30,
         "window": "Pi_Pstar",
+        "q1_degs": [
+          17,
+          18,
+          19
+        ],
+        "exact_const_q1_lc_verified": true,
         "deg_R12": 137,
         "deg_R13": 144,
+        "gcd": 1
+      },
+      {
+        "m": 6,
+        "D": 64,
+        "L": 62,
+        "window": "Pi_G",
+        "q1_degs": [
+          33,
+          34,
+          35
+        ],
+        "exact_const_q1_lc_verified": true,
+        "deg_R12": 529,
+        "deg_R13": 544,
+        "gcd": 1
+      },
+      {
+        "m": 6,
+        "D": 64,
+        "L": 62,
+        "window": "Pi_Pstar",
+        "q1_degs": [
+          33,
+          34,
+          35
+        ],
+        "exact_const_q1_lc_verified": true,
+        "deg_R12": 529,
+        "deg_R13": 544,
         "gcd": 1
       }
     ]
@@ -267,28 +309,74 @@
         "all_branches_nonzero_on_E7": true
       }
     ],
-    "m6_D48_d1_branch2_ddf": [
-      [
-        3,
-        1
+    "m6_D48_d1_Pstar": {
+      "branch_I_gcd": 1,
+      "branch_II_ddf": [
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          1
+        ]
       ],
-      [
-        6,
-        1
-      ]
-    ],
-    "m7_D96_d1_all_6_topologies_gcd": [
-      1,
-      1,
-      1
-    ],
-    "m7_D96_d2_branch2_resultant": {
-      "deg_R12": 153,
-      "deg_R13": 161,
-      "gcd": 1
+      "branch_III_gcd": 1
+    },
+    "m7_D96_d1_all_6_topologies": {
+      "Pi_G": {
+        "branch_I_gcd": 1,
+        "branch_II_gcd": 1,
+        "branch_III_gcd": 1
+      },
+      "Pi_Pstar": {
+        "branch_I_gcd": 1,
+        "branch_II_gcd": 1,
+        "branch_III_gcd": 1
+      }
+    },
+    "m7_D96_d2_all_3_branches_Pstar": {
+      "branch_I": {
+        "window": "Pi_Pstar",
+        "q1_degs": [
+          33,
+          34,
+          35
+        ],
+        "exact_const_q1_lc_verified": true,
+        "deg_R12": 561,
+        "deg_R13": 577,
+        "gcd": 1
+      },
+      "branch_II": {
+        "window": "Pi_Pstar",
+        "q1_degs": [
+          17,
+          18,
+          19
+        ],
+        "exact_const_q1_lc_verified": true,
+        "deg_R12": 153,
+        "deg_R13": 161,
+        "gcd": 1
+      },
+      "branch_III": {
+        "window": "Pi_Pstar",
+        "q1_degs": [
+          49,
+          50,
+          51
+        ],
+        "exact_const_q1_lc_verified": true,
+        "deg_R12": 1177,
+        "deg_R13": 1200,
+        "gcd": 1
+      }
     },
     "m7_D80_fifth_root_slack": {
+      "dag_trials_zero": "50/50",
       "fooling_catalecticant_rank": "41/41",
+      "Pi_80_Pstar_nonzero": true,
       "d1_degs": [
         17,
         9

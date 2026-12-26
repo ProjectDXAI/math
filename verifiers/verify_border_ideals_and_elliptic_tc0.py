@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Deterministic standalone Python verifier for Paper XI:
-  1. Exact Zariski border hypersurface bar(V_4) = V(P_{V_4}) in P^16 (deg 9), constructive
-     circuit synthesis over 256-bit F_p, and the all-m Iterated Square-Root Defect Tower of
-     codimension 2^{m-2} - m + 1 bypassing subadditive Sylvester catalecticant rank saturation,
-     plus algebraic-closure auxiliary-multiplier exclusions (d = 1, 2) on E_7(F_p) progressions.
+  1. Exact Zariski border hypersurface bar(V_4) = V(tilde{P}_{V_4}) in P^16 (deg 9 - v),
+     constructive circuit synthesis over 256-bit F_p, and the all-m Iterated Square-Root Defect
+     Tower of codimension 2^{m-2} - m + 1 separating full-rank middle Sylvester catalecticant
+     witnesses, plus algebraic-closure auxiliary-multiplier exclusions (d = 1, 2) through m = 6
+     on E_7(F_p) progressions.
   2. Multi-topology deep slack-degree collapse at D = 3 * 2^{m-2} into three root-defect ideals
      (codimensions [4, 1, 3], [11, 4, 7], [26, 11, 15] for m = 6, 7, 8), algebraic-closure
-     exclusions across all 6 coexisting 7-multiplication topologies at m = 7, D = 96, and the
-     binary-weight-2 fifth-root slack law at m = 7, D = 80.
+     exclusions across all 6 coexisting 7-multiplication topologies at m = 7, D = 96 (d = 1 on
+     Pi_G and Pi_Pstar; d = 2 on Pi_Pstar across ALL THREE branches I, II, III), and the
+     specific (64 x 16)-top-product fifth-root slack law at m = 7, D = 80.
   3. 2D submatrix sqrt(de la Vallee-Poussin) dilation, discrete 2nd-difference Leibniz tail
      decay, Crandall Lambda_V basis packing (det = -p), 70x fixed-generator S_4^4 reduction
      (ROBP >= 2^87 & 2^60, MAJ o LTF >= 1,657,000 & 14,080 on 256-bit secp256k1), universal
@@ -41,7 +43,87 @@ P_STAR_SEC1_HEX = "031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860
 
 def require(cond: bool, msg: str) -> None:
     if not cond:
-        raise RuntimeError(f"PAPER IX VERIFIER FAILED: {msg}")
+        raise RuntimeError(f"PAPER XI VERIFIER FAILED: {msg}")
+
+
+def poly_resultant_mod_p(a: List[int], b: List[int], p: int) -> int:
+    """Exact univariate Sylvester resultant Res(a, b) mod p in O(deg^2) via Euclidean PRS."""
+    a = poly_trim(a, p)
+    b = poly_trim(b, p)
+    if not a or not b:
+        return 0
+    res = 1
+    while True:
+        da, db = len(a) - 1, len(b) - 1
+        if db == 0:
+            return (res * pow(b[0], da, p)) % p
+        if da == 0:
+            return (res * pow(a[0], db, p)) % p
+        _, r = poly_divmod(a, b, p)
+        if not r:
+            return 0
+        dr = len(r) - 1
+        if (da * db) & 1:
+            res = (-res) % p
+        res = (res * pow(b[-1], da - dr, p)) % p
+        a, b = b, r
+
+
+_NEWTON_CACHE: Dict[Tuple[int, int], Tuple[List[int], List[List[int]]]] = {}
+
+
+def newton_interp_0_to_d(vals: List[int], p: int) -> List[int]:
+    """Exact O(d^2) polynomial interpolation through x = 0, 1, ..., d over F_p."""
+    d = len(vals) - 1
+    key = (d, p)
+    cached = _NEWTON_CACHE.get(key)
+    if cached is None:
+        inv_fact = [1] * (d + 1)
+        f = 1
+        for k in range(1, d + 1):
+            f = (f * k) % p
+            inv_fact[k] = pow(f, p - 2, p)
+        bases: List[List[int]] = [[1]]
+        for k in range(d):
+            prev = bases[-1]
+            nb = [0] * (len(prev) + 1)
+            for i, b in enumerate(prev):
+                nb[i] = (nb[i] - k * b) % p
+                nb[i + 1] = (nb[i + 1] + b) % p
+            bases.append(nb)
+        cached = (inv_fact, bases)
+        _NEWTON_CACHE[key] = cached
+    inv_fact, bases = cached
+    diff = list(vals)
+    coeffs = [diff[0] % p]
+    for k in range(1, d + 1):
+        for i in range(d, k - 1, -1):
+            diff[i] = (diff[i] - diff[i - 1]) % p
+        coeffs.append(diff[k])
+    poly = [0] * (d + 1)
+    for k in range(d + 1):
+        c = (coeffs[k] * inv_fact[k]) % p
+        bk = bases[k]
+        for i in range(k + 1):
+            poly[i] = (poly[i] + c * bk[i]) % p
+    return poly_trim(poly, p)
+
+
+def exact_leading_q1_coeff_mod_p(n: int, t: int, a_num: int, a_den: int, j: int, p: int) -> int:
+    """Exact closed-form [q1^(n+j)] g_j = t * sum_{i=0}^{j-1} binom((t-1)a, i) * binom(a, n+j-i) mod p."""
+    from fractions import Fraction
+    a = Fraction(a_num, a_den)
+    def binom_q(alpha: Fraction, k: int) -> Fraction:
+        out = Fraction(1, 1)
+        for i in range(k):
+            out *= (alpha - i)
+            out /= (i + 1)
+        return out
+    tot = Fraction(0, 1)
+    for i in range(j):
+        tot += binom_q((t - 1) * a, i) * binom_q(a, n + j - i)
+    tot *= t
+    return (tot.numerator * pow(tot.denominator, p - 2, p)) % p
 
 
 # =============================================================================
@@ -581,50 +663,56 @@ def verify_pillar1_top_degree_border_ideals(prog_g_x: List[int], prog_pstar_x: L
             require(poly_gcd(p0, p1, SECP_P) == [1], f"d=1 GCD != 1 at m={m_u} {label}")
             d1_certs.append({"m": m_u, "L": L_u, "window": label, "degs": [len(p0) - 1, len(p1) - 1], "gcd": 1})
 
-    # d = 2 exact Sylvester resultant exclusion over bar(F_p) at m = 5 (L = 30) on both Pi_G and Pi_Pstar
+    # d = 2 exact Sylvester resultant exclusions over bar(F_p) at m = 5 (L = 30) and m = 6 (L = 62) on both Pi_G and Pi_Pstar
     d2_certs = []
-    for label, rts in (("Pi_G", prog_g_x[:30]), ("Pi_Pstar", prog_pstar_x[:30])):
-        Pi_p = poly_from_roots(rts, SECP_P)
-        tilde_Pi = [Pi_p[30 - k] for k in range(31)]
-        M, K1, K2, K3 = 16, 17, 18, 19
-        H = series_sqrt_1_plus(tilde_Pi, K3, SECP_P)
+    for m_d2, D_d2, L_d2, M_d2 in ((5, 32, 30, 16), (6, 64, 62, 32)):
+        K1, K2, K3 = M_d2 + 1, M_d2 + 2, M_d2 + 3
+        exp_lcs = [exact_leading_q1_coeff_mod_p(M_d2, 2, 1, 2, j, SECP_P) for j in (1, 2, 3)]
+        require(all(c != 0 for c in exp_lcs), f"m={m_d2} exact leading q1 coeff vanished")
+        for label, rts in (("Pi_G", prog_g_x[:L_d2]), ("Pi_Pstar", prog_pstar_x[:L_d2])):
+            Pi_p = poly_from_roots(rts, SECP_P)
+            tilde_Pi = [Pi_p[L_d2 - k] for k in range(L_d2 + 1)]
+            H = series_sqrt_1_plus(tilde_Pi, M_d2, SECP_P)
 
-        def eval_g123(q0_v: int, q1_v: int) -> Tuple[int, int, int]:
-            B = series_sqrt_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], K3, SECP_P)
-            Su = [sum(B[j] * H[i - j] for j in range(i + 1)) % SECP_P for i in range(M + 1)]
-            out = []
-            for ku in (K1, K2, K3):
-                fk = ((tilde_Pi[ku] if ku <= 30 else 0) + q1_v * tilde_Pi[ku - 1] + q0_v * tilde_Pi[ku - 2]) % SECP_P
-                sqk = sum(Su[i] * Su[ku - i] for i in range(ku - M, M + 1)) % SECP_P
-                out.append((fk - sqk) % SECP_P)
-            return (out[0], out[1], out[2])
+            def eval_g123(q0_v: int, q1_v: int) -> Tuple[int, int, int]:
+                B = series_sqrt_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], M_d2, SECP_P)
+                Su = [sum(B[j] * H[i - j] for j in range(i + 1)) % SECP_P for i in range(M_d2 + 1)]
+                out = []
+                for ku in (K1, K2, K3):
+                    fk = ((tilde_Pi[ku] if ku <= L_d2 else 0) + q1_v * tilde_Pi[ku - 1] + q0_v * tilde_Pi[ku - 2]) % SECP_P
+                    sqk = sum(Su[i] * Su[ku - i] for i in range(ku - M_d2, M_d2 + 1)) % SECP_P
+                    out.append((fk - sqk) % SECP_P)
+                return (out[0], out[1], out[2])
 
-        xs_q1 = list(range(K3 + 1))
+            def univ_q1(q0_v: int) -> Tuple[List[int], List[int], List[int]]:
+                vals = [eval_g123(q0_v, q1_v) for q1_v in range(K3 + 1)]
+                g1 = newton_interp_0_to_d([v[0] for v in vals[: K1 + 1]], SECP_P)
+                g2 = newton_interp_0_to_d([v[1] for v in vals[: K2 + 1]], SECP_P)
+                g3 = newton_interp_0_to_d([v[2] for v in vals], SECP_P)
+                return (g1, g2, g3)
 
-        def univ_q1(q0_v: int) -> Tuple[List[int], List[int], List[int]]:
-            vals = [eval_g123(q0_v, q1_v) for q1_v in xs_q1]
-            g1 = lagrange_interpolate(xs_q1[: K1 + 1], [v[0] for v in vals[: K1 + 1]], SECP_P)
-            g2 = lagrange_interpolate(xs_q1[: K2 + 1], [v[1] for v in vals[: K2 + 1]], SECP_P)
-            g3 = lagrange_interpolate(xs_q1, [v[2] for v in vals], SECP_P)
-            return (g1, g2, g3)
-
-        ga = univ_q1(0)
-        gb = univ_q1(1337)
-        require(all(ga[i][-1] == gb[i][-1] != 0 for i in range(3)), "Leading q1 coeff not constant")
-        xs_q0 = list(range((K1 * K3) // 2 + 1))
-        v12, v13 = [], []
-        for q0_v in xs_q0:
-            g1, g2, g3 = univ_q1(q0_v)
-            v12.append(sylvester_det_mod_p(g1, g2, K1, K2, SECP_P))
-            v13.append(sylvester_det_mod_p(g1, g3, K1, K3, SECP_P))
-        R12 = lagrange_interpolate(xs_q0[: (K1 * K2) // 2 + 1], v12[: (K1 * K2) // 2 + 1], SECP_P)
-        R13 = lagrange_interpolate(xs_q0, v13, SECP_P)
-        q0_sp = rng.randrange(10_000, SECP_P)
-        gs1, gs2, gs3 = univ_q1(q0_sp)
-        require(poly_eval(R12, q0_sp, SECP_P) == sylvester_det_mod_p(gs1, gs2, K1, K2, SECP_P), "R12 spot fail")
-        require(poly_eval(R13, q0_sp, SECP_P) == sylvester_det_mod_p(gs1, gs3, K1, K3, SECP_P), "R13 spot fail")
-        require(poly_gcd(R12, R13, SECP_P) == [1], "m=5 d=2 resultant GCD != 1")
-        d2_certs.append({"m": 5, "D": 32, "L": 30, "window": label, "deg_R12": len(R12) - 1, "deg_R13": len(R13) - 1, "gcd": 1})
+            for q0_chk in (0, 1337):
+                gc = univ_q1(q0_chk)
+                require([len(gc[i]) - 1 for i in range(3)] == [K1, K2, K3], f"m={m_d2} q1 deg mismatch")
+                require([gc[i][-1] for i in range(3)] == exp_lcs, f"m={m_d2} leading q1 coeff formula mismatch")
+            max_d12, max_d13 = (K1 * K2) // 2, (K1 * K3) // 2
+            v12, v13 = [], []
+            for q0_v in range(max_d13 + 1):
+                g1, g2, g3 = univ_q1(q0_v)
+                v12.append(poly_resultant_mod_p(g1, g2, SECP_P))
+                v13.append(poly_resultant_mod_p(g1, g3, SECP_P))
+            R12 = newton_interp_0_to_d(v12[: max_d12 + 1], SECP_P)
+            R13 = newton_interp_0_to_d(v13, SECP_P)
+            q0_sp = rng.randrange(10_000, SECP_P)
+            gs1, gs2, gs3 = univ_q1(q0_sp)
+            require(poly_eval(R12, q0_sp, SECP_P) == sylvester_det_mod_p(gs1, gs2, K1, K2, SECP_P), f"m={m_d2} R12 spot fail")
+            require(poly_eval(R13, q0_sp, SECP_P) == sylvester_det_mod_p(gs1, gs3, K1, K3, SECP_P), f"m={m_d2} R13 spot fail")
+            require(poly_gcd(R12, R13, SECP_P) == [1], f"m={m_d2} d=2 resultant GCD != 1")
+            d2_certs.append({
+                "m": m_d2, "D": D_d2, "L": L_d2, "window": label,
+                "q1_degs": [K1, K2, K3], "exact_const_q1_lc_verified": True,
+                "deg_R12": len(R12) - 1, "deg_R13": len(R13) - 1, "gcd": 1,
+            })
 
     # Exact Theorem 2.1(3) checks: [a15^9] P_{V_4} = 715 = 5*11*13, char 5/11/13 primitive degree drops,
     # unrestricted 34-param Jacobian rank 16 (projective dim 15), and universal Q(z) witness zero-residual check.
@@ -808,7 +896,7 @@ def verify_pillar1_top_degree_border_ideals(prog_g_x: List[int], prog_pstar_x: L
         "iterated_sqrt_defect_tower": tower_rows,
         "jacobian_full_ranks": jac_ranks,
         "d1_bar_Fp_exclusions": d1_certs,
-        "d2_m5_bar_Fp_resultant_exclusions": d2_certs,
+        "d2_m5_m6_bar_Fp_resultant_exclusions": d2_certs,
     }
 
 
@@ -932,6 +1020,7 @@ def verify_pillar2_deep_slack_three_branch(prog_g_x: List[int], prog_pstar_x: Li
 
     # m = 7, D = 96, d = 1 across all 3 branches (all 6 topologies) on Pi_G and Pi_Pstar
     xs96 = list(range(54))
+    m7_d1_records = {}
     for label, rts in (("Pi_G", prog_g_x[:95]), ("Pi_Pstar", prog_pstar_x[:95])):
         base95 = poly_from_roots(rts, SECP_P)
         e1a, e1b, e2a, e2b, e3a, e3b = [], [], [], [], [], []
@@ -942,54 +1031,116 @@ def verify_pillar2_deep_slack_three_branch(prog_g_x: List[int], prog_pstar_x: Li
         require(poly_gcd(lagrange_interpolate(xs96[:36], e1a[:36], SECP_P), lagrange_interpolate(xs96[:36], e1b[:36], SECP_P), SECP_P) == [1], f"m=7 B1 d=1 fail {label}")
         require(poly_gcd(lagrange_interpolate(xs96[:21], e2a[:21], SECP_P), lagrange_interpolate(xs96[:21], e2b[:21], SECP_P), SECP_P) == [1], f"m=7 B2 d=1 fail {label}")
         require(poly_gcd(lagrange_interpolate(xs96[:52], e3a[:52], SECP_P), lagrange_interpolate(xs96[:52], e3b[:52], SECP_P), SECP_P) == [1], f"m=7 B3 d=1 fail {label}")
+        m7_d1_records[label] = {"branch_I_gcd": 1, "branch_II_gcd": 1, "branch_III_gcd": 1}
 
-    # m = 7, D = 96, d = 2 (L = 94) on P_star: full bivariate Sylvester resultant on Branch II (deg 153, 161)
+    # m = 7, D = 96, d = 2 (L = 94) on P_star: full bivariate Sylvester resultants across ALL THREE branches (I, II, III)
     pi94 = poly_from_roots(prog_pstar_x[:94], SECP_P)
     tilde_pi94 = [pi94[94 - k] for k in range(95)]
-    M_cb, K1, K2, K3 = 16, 17, 18, 19
-    H_half = series_sqrt_1_plus(tilde_pi94, K3, SECP_P)
-    H_sixth = series_qth_root_1_plus(tilde_pi94, 6, M_cb, SECP_P)
+    m7_d2_branches = {}
 
-    def eval_b2(q0_v: int, q1_v: int) -> Tuple[int, int, int]:
-        Bh = series_sqrt_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], K3, SECP_P)
-        Bs = series_qth_root_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], 6, M_cb, SECP_P)
-        Cu = [sum(Bs[j] * H_sixth[i - j] for j in range(i + 1)) % SECP_P for i in range(M_cb + 1)]
-        C2 = [0] * (K3 + 1)
-        for i in range(M_cb + 1):
+    def run_branch_d2(bname: str, n_deg: int, t_pow: int, a_den: int, eval_fn, direct_fn) -> Dict[str, object]:
+        K1, K2, K3 = n_deg + 1, n_deg + 2, n_deg + 3
+        exp_lcs = [exact_leading_q1_coeff_mod_p(n_deg, t_pow, 1, a_den, j, SECP_P) for j in (1, 2, 3)]
+        require(all(c != 0 for c in exp_lcs), f"{bname} exact leading q1 coeff vanished")
+        q0_c, q1_c = rng.randrange(1, SECP_P), rng.randrange(1, SECP_P)
+        require(list(eval_fn(q0_c, q1_c)) == direct_fn(q0_c, q1_c), f"{bname} u-series mismatch")
+
+        def univ_b(q0_v: int) -> Tuple[List[int], List[int], List[int]]:
+            vals = [eval_fn(q0_v, q1_v) for q1_v in range(K3 + 1)]
+            return (
+                newton_interp_0_to_d([v[0] for v in vals[: K1 + 1]], SECP_P),
+                newton_interp_0_to_d([v[1] for v in vals[: K2 + 1]], SECP_P),
+                newton_interp_0_to_d([v[2] for v in vals], SECP_P),
+            )
+
+        for q0_chk in (0, 1337):
+            gc = univ_b(q0_chk)
+            require([len(gc[i]) - 1 for i in range(3)] == [K1, K2, K3], f"{bname} q1 deg mismatch")
+            require([gc[i][-1] for i in range(3)] == exp_lcs, f"{bname} leading q1 coeff formula mismatch")
+        max_d12, max_d13 = (K1 * K2) // 2, (K1 * K3) // 2
+        v12, v13 = [], []
+        for q0_v in range(max_d13 + 1):
+            g1, g2, g3 = univ_b(q0_v)
+            v12.append(poly_resultant_mod_p(g1, g2, SECP_P))
+            v13.append(poly_resultant_mod_p(g1, g3, SECP_P))
+        R12 = newton_interp_0_to_d(v12[: max_d12 + 1], SECP_P)
+        R13 = newton_interp_0_to_d(v13, SECP_P)
+        q0_sp = rng.randrange(10_000, SECP_P)
+        gs1, gs2, gs3 = univ_b(q0_sp)
+        require(poly_eval(R12, q0_sp, SECP_P) == sylvester_det_mod_p(gs1, gs2, K1, K2, SECP_P), f"{bname} R12 spot fail")
+        require(poly_eval(R13, q0_sp, SECP_P) == sylvester_det_mod_p(gs1, gs3, K1, K3, SECP_P), f"{bname} R13 spot fail")
+        require(poly_gcd(R12, R13, SECP_P) == [1], f"{bname} d=2 resultant GCD != 1")
+        return {
+            "window": "Pi_Pstar",
+            "q1_degs": [K1, K2, K3],
+            "exact_const_q1_lc_verified": True,
+            "deg_R12": len(R12) - 1,
+            "deg_R13": len(R13) - 1,
+            "gcd": 1,
+        }
+
+    # Branch I: cube-root defect (n=32, t=3, a=1/3)
+    H_cb = series_qth_root_1_plus(tilde_pi94, 3, 32, SECP_P)
+    def eval_b1(q0_v: int, q1_v: int) -> Tuple[int, int, int]:
+        Bc = series_qth_root_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], 3, 32, SECP_P)
+        Cu = [sum(Bc[j] * H_cb[i - j] for j in range(i + 1)) % SECP_P for i in range(33)]
+        C2 = [0] * 36
+        for i in range(33):
             ci = Cu[i]
-            for j in range(min(M_cb, K3 - i) + 1):
+            for j in range(min(32, 35 - i) + 1):
                 C2[i + j] = (C2[i + j] + ci * Cu[j]) % SECP_P
         out = []
-        for ku in (K1, K2, K3):
+        for ku in (33, 34, 35):
+            fk = (tilde_pi94[ku] + q1_v * tilde_pi94[ku - 1] + q0_v * tilde_pi94[ku - 2]) % SECP_P
+            c3k = sum(Cu[i] * C2[ku - i] for i in range(33)) % SECP_P
+            out.append((fk - c3k) % SECP_P)
+        return (out[0], out[1], out[2])
+    m7_d2_branches["branch_I"] = run_branch_d2(
+        "m=7 D=96 B1", 32, 3, 3, eval_b1,
+        lambda q0, q1: branch_i_vec(poly_mul([q0, q1, 1], pi94, SECP_P), 7, SECP_P)[:3],
+    )
+
+    # Branch II: sixth-root defect (n=16, t=3, a=1/6)
+    H_half = series_sqrt_1_plus(tilde_pi94, 19, SECP_P)
+    H_sixth = series_qth_root_1_plus(tilde_pi94, 6, 16, SECP_P)
+    def eval_b2(q0_v: int, q1_v: int) -> Tuple[int, int, int]:
+        Bh = series_sqrt_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], 19, SECP_P)
+        Bs = series_qth_root_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], 6, 16, SECP_P)
+        Cu = [sum(Bs[j] * H_sixth[i - j] for j in range(i + 1)) % SECP_P for i in range(17)]
+        C2 = [0] * 20
+        for i in range(17):
+            ci = Cu[i]
+            for j in range(min(16, 19 - i) + 1):
+                C2[i + j] = (C2[i + j] + ci * Cu[j]) % SECP_P
+        out = []
+        for ku in (17, 18, 19):
             sk = sum(Bh[j] * H_half[ku - j] for j in range(ku + 1)) % SECP_P
-            c3k = sum(Cu[i] * C2[ku - i] for i in range(M_cb + 1)) % SECP_P
+            c3k = sum(Cu[i] * C2[ku - i] for i in range(17)) % SECP_P
             out.append((sk - c3k) % SECP_P)
         return (out[0], out[1], out[2])
+    m7_d2_branches["branch_II"] = run_branch_d2(
+        "m=7 D=96 B2", 16, 3, 6, eval_b2,
+        lambda q0, q1: branch_ii_vec(poly_mul([q0, q1, 1], pi94, SECP_P), 7, SECP_P)[:3],
+    )
 
-    q0_chk, q1_chk = rng.randrange(1, SECP_P), rng.randrange(1, SECP_P)
-    require(list(eval_b2(q0_chk, q1_chk)) == branch_ii_vec(poly_mul([q0_chk, q1_chk, 1], pi94, SECP_P), 7, SECP_P)[:3], "m=7 B2 u-series mismatch")
-    xs_q1 = list(range(K3 + 1))
+    # Branch III: slack square-root defect (n=48, t=2, a=1/2)
+    H_sq48 = series_sqrt_1_plus(tilde_pi94, 48, SECP_P)
+    def eval_b3(q0_v: int, q1_v: int) -> Tuple[int, int, int]:
+        Bs = series_sqrt_1_plus([1, q1_v % SECP_P, q0_v % SECP_P], 48, SECP_P)
+        Su = [sum(Bs[j] * H_sq48[i - j] for j in range(i + 1)) % SECP_P for i in range(49)]
+        out = []
+        for ku in (49, 50, 51):
+            fk = (tilde_pi94[ku] + q1_v * tilde_pi94[ku - 1] + q0_v * tilde_pi94[ku - 2]) % SECP_P
+            sqk = sum(Su[i] * Su[ku - i] for i in range(ku - 48, 49)) % SECP_P
+            out.append((fk - sqk) % SECP_P)
+        return (out[0], out[1], out[2])
+    m7_d2_branches["branch_III"] = run_branch_d2(
+        "m=7 D=96 B3", 48, 2, 2, eval_b3,
+        lambda q0, q1: branch_iii_vec(poly_mul([q0, q1, 1], pi94, SECP_P), 7, SECP_P)[:3],
+    )
 
-    def univ_b2(q0_v: int) -> Tuple[List[int], List[int], List[int]]:
-        vals = [eval_b2(q0_v, q1_v) for q1_v in xs_q1]
-        return (
-            lagrange_interpolate(xs_q1[: K1 + 1], [v[0] for v in vals[: K1 + 1]], SECP_P),
-            lagrange_interpolate(xs_q1[: K2 + 1], [v[1] for v in vals[: K2 + 1]], SECP_P),
-            lagrange_interpolate(xs_q1, [v[2] for v in vals], SECP_P),
-        )
-
-    xs_q0 = list(range((K1 * K3) // 2 + 1))
-    v12, v13 = [], []
-    for q0_v in xs_q0:
-        g1, g2, g3 = univ_b2(q0_v)
-        v12.append(sylvester_det_mod_p(g1, g2, K1, K2, SECP_P))
-        v13.append(sylvester_det_mod_p(g1, g3, K1, K3, SECP_P))
-    R12_b2 = lagrange_interpolate(xs_q0[: (K1 * K2) // 2 + 1], v12[: (K1 * K2) // 2 + 1], SECP_P)
-    R13_b2 = lagrange_interpolate(xs_q0, v13, SECP_P)
-    require(poly_gcd(R12_b2, R13_b2, SECP_P) == [1], "m=7 D=96 B2 d=2 resultant GCD != 1")
-
-    # Deeper binary-weight-2 fifth-root slack D = 80 = 5 * 16 at m = 7
-    for _ in range(20):
+    # Specific (64 x 16)-top-product fifth-root slack at m = 7, D = 80 = 5 * 16
+    for _ in range(50):
         wires = [[1], [0, 1]]
         for _ in range(1, 7):
             Lw, Rw = [0], [0]
@@ -1021,6 +1172,10 @@ def verify_pillar2_deep_slack_three_branch(prog_g_x: List[int], prog_pstar_x: Li
     C5f, R5f = poly_qth_root_monic(f80_fool, 5, SECP_P)
     require(rk80 == dim80 == 41 and (R5f[63] if 63 < len(R5f) else 0) == 0 and iterated_sqrt_defect_vector(C5f, 4, SECP_P) == [0], "D=80 fool check failed")
 
+    pi80 = poly_from_roots(prog_pstar_x[:80], SECP_P)
+    c5_80, r5_80 = poly_qth_root_monic(pi80, 5, SECP_P)
+    require((r5_80[63] if 63 < len(r5_80) else 0) != 0 and iterated_sqrt_defect_vector(c5_80, 4, SECP_P)[0] != 0, "Pi_80(P_star) fifth-root defect vanished")
+
     pi79 = poly_from_roots(prog_pstar_x[:79], SECP_P)
     xs80 = list(range(20))
     y80a, y80b = [], []
@@ -1034,10 +1189,16 @@ def verify_pillar2_deep_slack_three_branch(prog_g_x: List[int], prog_pstar_x: Li
 
     return {
         "three_branch_collapse": three_branch_rows,
-        "m6_D48_d1_branch2_ddf": ddf_m6_b2,
-        "m7_D96_d1_all_6_topologies_gcd": [1, 1, 1],
-        "m7_D96_d2_branch2_resultant": {"deg_R12": len(R12_b2) - 1, "deg_R13": len(R13_b2) - 1, "gcd": 1},
-        "m7_D80_fifth_root_slack": {"fooling_catalecticant_rank": f"{rk80}/{dim80}", "d1_degs": [len(p80a) - 1, len(p80b) - 1], "d1_gcd": 1},
+        "m6_D48_d1_Pstar": {"branch_I_gcd": 1, "branch_II_ddf": ddf_m6_b2, "branch_III_gcd": 1},
+        "m7_D96_d1_all_6_topologies": m7_d1_records,
+        "m7_D96_d2_all_3_branches_Pstar": m7_d2_branches,
+        "m7_D80_fifth_root_slack": {
+            "dag_trials_zero": "50/50",
+            "fooling_catalecticant_rank": f"{rk80}/{dim80}",
+            "Pi_80_Pstar_nonzero": True,
+            "d1_degs": [len(p80a) - 1, len(p80b) - 1],
+            "d1_gcd": 1,
+        },
     }
 
 
@@ -1522,7 +1683,7 @@ def main() -> int:
 
     dt = round(time.perf_counter() - t0, 3)
     receipt = {
-        "paper": "Paper XI: Explicit Non-Natural Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves",
+        "paper": "Paper XI: Explicit Root-Defect Ideals for Unrestricted Border Arithmetic Circuits and Log-Free Effective N^(1/6) Threshold-Circuit Lower Bounds on Prime-Order Elliptic Curves",
         "status": "PASS",
         "elapsed_sec": dt,
         "pillar1_top_degree_border_ideals": p1,
