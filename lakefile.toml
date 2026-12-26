@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.15.0"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including universal all-r (r >= 2 to infinity) Multi-Tier Theorem U and 100% V_1 Non-Family-2 closure, live r = 8 D = 7 Case II-B counterexample and Y_B collapse, 4D nested-flat vanishing, 5-line TU Bipartite q = 1 and Half-Support Steiner-Cauchy-Binet HKZ, and unconditional r = 17 (p^{9/35}, 2^{62.17} gates on live 256-bit secp256k1, only 1.83 bits from 2^{64}), plus the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (52 modules, 5,838 theorems)."
+version = "0.16.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including universal all-r (r >= 2 to infinity) Multi-Tier Theorem U, Generalized Theorem C (with 5-line 2-Swap Graph-Euler Lemma), 100% V_1 Non-Family-2, 100% Zero-Hyperplane Standard Family-2, 100% Two-Sided and D <= r - 1 Case II-B closure (plus ALL-D Gate 2 closure through r = 24 via Hybrid Primal-B_1), Exact GS-HKZ Steiner-CB (live r = 18..21), 2-Column Mod-p Anti-Concentration, and unconditional r = 18 (p^{19/74}, 2^{62.27}) and r = 19 (p^{10/39}, 2^{62.36} gates on live 256-bit secp256k1, only 1.64 bits from 2^{64}), plus the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (53 modules, 5,911 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -64,5 +64,6 @@ roots = [
   "curve_fiber_cohomology_tower.UnconditionalR14StrictSafe2AndSpanningPavingCore",
   "curve_fiber_cohomology_tower.UnconditionalR15ToR16Break2p62Core",
   "curve_fiber_cohomology_tower.UniversalAllRNonFam2AndUnconditionalR17Core",
+  "curve_fiber_cohomology_tower.AllRUnconditionalTowerAndLiveR18R19Core",
   "volterra_kangaroo_compacted_gpu.VolterraKangarooAndCompactedGPUCore",
 ]

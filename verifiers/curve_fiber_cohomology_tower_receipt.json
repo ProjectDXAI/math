@@ -677,6 +677,47 @@
     "r17_secp256k1_tc0_bits": 62.1714,
     "distance_from_2p64_bits": 1.8286
   },
-  "elapsed_sec": 289.214,
+  "part43_allr_unconditional_tower_and_live_r18_r19": {
+    "generalized_theorem_C_r2_to_r14_checks": 92327,
+    "two_swap_graph_euler_2000_max_excess": 0,
+    "zero_hyperplane_std_fam2_r2_to_r14_checks": 157375,
+    "one_sided_case_iib_all_D_r3_to_r12_checks": 502376,
+    "live_r9_D9_case_iib_witness_sealed_by_hybrid_primal_B1": true,
+    "exact_gs_hkz_r18_to_r22": {
+      "r=18": {
+        "pass": true,
+        "root_margin_bits": 22.4743
+      },
+      "r=19": {
+        "pass": true,
+        "root_margin_bits": 15.7966
+      },
+      "r=20": {
+        "pass": true,
+        "root_margin_bits": 9.0583
+      },
+      "r=21": {
+        "pass": true,
+        "root_margin_bits": 2.2654
+      },
+      "r=22": {
+        "pass": false,
+        "root_margin_bits": -4.5813
+      }
+    },
+    "r18_2col_anticonc_cm_cons_pr": 0.065978,
+    "r18_2col_anticonc_cm_pigeon_pr": 0.063993,
+    "r19_2col_anticonc_cm_cons_pr": 0.981017,
+    "r19_2col_anticonc_cm_pigeon_pr": 0.968664,
+    "r20_honest_frontier_2col_pr": 22.634193,
+    "r18_op_norm_exponent": "19/74",
+    "r18_tc0_exponent": "9/37",
+    "r18_secp256k1_tc0_bits": 62.2703,
+    "r19_op_norm_exponent": "10/39",
+    "r19_tc0_exponent": "19/78",
+    "r19_secp256k1_tc0_bits": 62.359,
+    "r19_distance_from_2p64_bits": 1.641
+  },
+  "elapsed_sec": 293.283,
   "status": "PASS"
 }
