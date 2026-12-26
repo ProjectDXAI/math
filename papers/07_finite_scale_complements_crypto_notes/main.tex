@@ -11,7 +11,7 @@
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Finite-Scale Sub-Quadratic Modular Pair Filtering, Non-Natural Algebraic Folding and Border-VBP Obstructions, Secondary Complexity Exponents, and Four-Kernel Zero-Import Verification},
+  pdftitle={Finite-Scale Resultant Circuits, Modular Pair Filtering, Algebraic Identities, and Multi-Kernel Zero-Explicit-Import Verification: Quantitative Complements to anthropics/crypto-notes},
   pdfauthor={T.J. Barton}]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -33,9 +33,8 @@
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 \sloppy
 
-\title{\Large\textbf{Finite-Scale Sub-Quadratic Modular Pair Filtering,}\\
-\Large\textbf{Non-Natural Algebraic Folding and Border-VBP Obstructions,}\\
-\Large\textbf{Secondary Complexity Exponents, and Four-Kernel Zero-Import}\\
+\title{\Large\textbf{Finite-Scale Resultant Circuits, Modular Pair Filtering,}\\
+\Large\textbf{Algebraic Identities, and Multi-Kernel Zero-Explicit-Import}\\
 \Large\textbf{Verification: Quantitative Complements to \texttt{anthropics/crypto-notes}}}
 \author{T.J.\ Barton\\
 DX Research Group (DXRG Inc.)\\
@@ -46,13 +45,13 @@ DX Research Group (DXRG Inc.)\\
 \maketitle
 
 \begin{abstract}
-The public research repository \texttt{anthropics/crypto-notes}~\cite{anthropic2026cryptonotes} collects $223$ working notes and five verification tools spanning finite-field complexity, arithmetic-circuit rank barriers, Boolean multiplicative complexity, Gröbner degree-fall limits, quantum collision memory trade-offs, and multi-kernel Lean~4 replay. This paper synthesizes the complementary axis developed across \texttt{ProjectDXAI/math} (Papers~I--VI) and releases five previously unpublished finite-scale mathematical results, together with three standalone zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 modules ($1{,}533$ lines, $136$ exported theorems), a deterministic Python certificate suite, and an independent four-kernel audit across all $24$ zero-import Lean modules in the repository:
+The public research repository \texttt{anthropics/crypto-notes}~\cite{anthropic2026cryptonotes} collects $223$ working notes and five verification tools spanning finite-field complexity, arithmetic-circuit rank barriers, Boolean multiplicative complexity, Gröbner degree-fall limits, quantum collision memory trade-offs, and multi-kernel Lean~4 replay. This paper synthesizes the finite-scale constructive complements developed across \texttt{ProjectDXAI/math} (Papers~I--VI), together with three standalone zero-explicit-import (implicit \texttt{Init} only), literal empty-axiom (\texttt{[]}) Lean~4.37.1 modules ($1{,}533$ lines, $136$ exported declarations including $63$ arithmetic helper lemmas), a deterministic Python certificate suite, and a multi-kernel audit baseline across $24$ zero-explicit-import Lean modules:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Finite-Scale $\F_2$ Resultant Complexity and the Codimension-$2$ Obstruction to Note~\texttt{000144} (Section~\ref{sec:f2res}):} Using Frobenius idempotence $t^2 = t$ and mod-$2$ cancellation in Paper~I's universal $12$-multiplication monic cubic resultant, we construct an exact \textbf{$9$-AND-gate $\F_2$ circuit} for $\Res_{3,3}$ (certified exhaustively over all $64/64$ monic cubic pairs in Lean and Python) and verify Paper~II's square-free $26$-AND $\F_2$ circuit for $\Res_{4,4}$ ($256/256$ pairs). Conversely, we prove that $\Res_{d,d}$ vanishes identically on the codimension-$2$ linear subspace $\{a_0 = b_0 = 0\} \subset \F_2^{2d}$, proving that differential lucky-subspace lower bounds of the form in Note~\texttt{000144} saturate at $3d - (2d - 2) = d + 2$ ($5$ for $d = 3$ vs.\ upper bound $9$).
-\item \textbf{Continued-Fraction Local Rank-$3$ Block Collapse and Above-$W^2$ Chebyshev Poisson-Dual Screening (Section~\ref{sec:subquad}):} Reordering arithmetic-progression modular multiplication $(x_i y_j \bmod p) < T$ by a Dirichlet continued-fraction denominator $q \le L^{0.6}$ collapses local block drift to $|q \Delta \bmod p| \le p/q$ and reduces unwrapped block incidence to rank at most $3$ (at most $2$ cyclic wrap transitions), yielding exact $O(L^{1.60})$ pair filtering despite high global matrix rank, a dense $O(L^{4/3} p^{1/3}\log L)$ phase boundary sharp at $p = \Theta(L^2)$, and a Chebyshev Poisson-dual Legendre character-sum screener operating strictly above $p = W^2$ ($p/W^2 \in [3.81, 7.63]$, up to $10.67\times$ operation reduction and $861.81\times$ wall speedup).
-\item \textbf{Non-Natural Border-VBP Koszul Syzygies, Commutative Endomorphism Descent, and Proof-Complexity Locks (Section~\ref{sec:folding}):} Addressing Note~\texttt{000159} Section~8's non-rank escape boundary and Notes~\texttt{000212}, \texttt{000093}, \texttt{000174}, and~\texttt{000207}, we formalize unconditional Hilbert-series telescoping ($W^2 \ge M$), the pre-zero exponential rank gap $4B < 4^B$ ($B \ge 2$), Commutative Endomorphism Descent ($|G_f| \le 6$ globally on elliptic curves; $\le 3$ without antipodal negation), Step-$2$ M\"obius involution rigidity ($2/8$ pairs and $0$ raw $\psi_{16}$ zeros on prime-order $j=0$ curves vs.\ $8/8$ folding and $14/14$ annihilation on $2$-torsion order-$16$ controls), advice-to-SLP conservation $S \cdot T \ge M$, and linear-width Border-VBP Koszul--Pl\"ucker syzygies ($4m + 1 < m^2$ for all $m \ge 5$).
-\item \textbf{Sub-Half Secondary Complexity Exponents, Cauchy--Schur Central-Binomial Ranks, and Quantum Tensor-Network Floors (Section~\ref{sec:secondary}):} Complementing Notes~\texttt{000095}, \texttt{000100}, and~\texttt{000162}, we prove the strict sub-half secondary exponent hierarchy $\frac{1}{12} < \frac{1}{4} < \frac{1}{3} < \frac{6}{13} < \frac{1}{2}$ locked under single-target total-work conservation $(T_{\mathrm{pre}} + T_{\mathrm{on}})^2 \ge 4N$, give a subtraction-free empty-axiom proof of the universal Cauchy--Schur central-binomial floor $4^B \le (B+1)\binom{2B}{B}$ (realized at exact modular ranks $2, 6, 20, 70$ for $B = 1..4$), and formalize exact MPS Schmidt-rank ($\chi \ge \sqrt{M}$) and Clifford+$T$ stabilizer-rank magic floors.
-\item \textbf{Four-Kernel Independent Verification of $24$ Zero-Import Lean~4 Modules (Section~\ref{sec:multikernel}):} Adapting the independent replay discipline of \texttt{anthropics/crypto-notes/tools/lean/}, we replay all $24$ standalone zero-import Lean~4.37.1 modules ($47{,}847$ lines, $4{,}063$ exported theorems, $97.74\text{ MiB}$ export) across four independent kernels (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified} in $2.99\text{ s}$, and \texttt{nanoda\_bin} in $6.83\text{ s}$) after passing a planted-fault self-test. Full transitive export exposes standard prelude axioms (\texttt{Classical.choice}/\texttt{propext}/\texttt{Quot.sound}) in $7$ legacy Paper~I/II modules missed by selective spot-checks, while certifying $17/24$ modules (including $100\%$ of Papers~III, VI, and~VII, $1{,}431/1{,}431$ theorems) at literal \texttt{permitted\_axioms = []} with zero \texttt{sorryAx} and zero custom axioms repository-wide.
+\item \textbf{Characteristic-$2$ Transferred Resultant Circuits, ANF Degree, and Directional-Derivative Hyperplanes (Section~\ref{sec:f2res}):} Using Frobenius idempotence $t^2 = t$ and mod-$2$ cancellation in Paper~I's universal $12$-multiplication monic cubic resultant, we exhibit an explicit $9$-AND-gate characteristic-$2$ transfer for $\Res_{3,3}$ ($64/64$ exact in Lean and Python) and verify Paper~II's $26$-AND transfer for $\Res_{4,4}$ ($256/256$ exact, with no dedicated squaring gates). By \c{C}al{\i}k--Turan--Peralta's universal bound $\mathrm{MC} \le 6$ for $6$-variable Boolean functions~\cite{calik2019multiplicative}, neither transferred ring circuit is $\F_2$-minimal: the exact Algebraic Normal Form degree $5$ places $\Res_{3,3}$ in $4 \le \mathrm{MC}_{\F_2}(\Res_{3,3}) \le 6$, while cofactoring $(a_0, b_0)$ bounds $\mathrm{MC}_{\F_2}(\Res_{4,4}) \le 21$. We prove that $\Res_{d,d}$ vanishes on $\{a_0 = b_0 = 0\} \subset \F_2^{2d}$, has zero constant $5\mathrm{D}$ hyperplanes at $d=3$, and admits exactly $33$ $(5\mathrm{D}\text{ hyperplane, parallel direction})$ pairs with constant directional derivative (including $a_2 = b_2$ under simultaneous addition of $X^2 + X$), clarifying how Note~\texttt{000144}'s directional-derivative bounds behave on $\Res_{3,3}$.
+\item \textbf{Dirichlet Cross-Step $\widetilde{O}(L^{7/4})$ Progression Filtering and Certified Above-$W^2$ Poisson-Dual Legendre Screening (Section~\ref{sec:subquad}):} Applying Dirichlet's approximation theorem to the cross-step $w = \Delta_x \Delta_y \bmod p$ with block size $B = \lceil L^{1/4} \rceil$ and stride $q \le \lfloor L/B \rfloor$ splits $(x_i y_j \bmod p)$ into a separable sum $A(t_1) + B(t_2)$ plus perturbation $|t_1 t_2 \delta| \le E < (B^2/Q)p$, yielding exact circular two-pointer pair filtering in deterministic time $O(L^{7/4}\log L + K_{\mathrm{out}}([-2E, T+2E) \bmod p))$ ($O(L^{7/4}\log L + \mathbb{E}[K_{\mathrm{out}}])$ averaged over offsets, verified $100\%$ exact for $L \in \{64, 128, 256, 512\}$). For contiguous Legendre character-sum windows $S_W(b)$ ($p \equiv 1 \pmod 4$) above $p = W^2$, truncated Chebyshev Poisson-dual screening is certified across four primes up to $p = 4{,}000{,}037$ ($p/W^2 \in [3.81, 4.00]$, up to $5.33\times$ op reduction, matching Parseval correlation $\sqrt{E}$).
+\item \textbf{Elementary Counting Bounds, Automorphism Descent, M\"obius Controls, and Commutative-Ring Syzygies (Section~\ref{sec:folding}):} Complementing Notes~\texttt{000159}, \texttt{000212}, \texttt{000093}, \texttt{000174}, and~\texttt{000207}, we establish elementary degree-width and space-time inequalities, prove birational automorphism descent $|\Aut(E)| \le 6$ ($\operatorname{char} \neq 2, 3$; $\le 3$ modulo negation), certify Step-$2$ M\"obius involution rigidity ($2/8$ pairs and $0$ raw $\psi_{16}$ zeros on prime-order $E_7(\F_{97})$ vs.\ $8/8$ and $14/14$ on a $2$-torsion order-$16$ control), and formalize the classical $\mathrm{Gr}(2,4)$ Grassmann--Pl\"ucker syzygy and Cramer adjugate identities—explicitly noting that low-degree polynomial vanishing tests remain algebraically natural under Grochow--Kumar--Saks--Saraf~\cite{grochow2017towards} and Forbes--Shpilka--Volk~\cite{forbes2018succinct} while escaping linear matrix-rank flattenings~\cite{efremenko2018barriers}.
+\item \textbf{Cauchy--Schur Central-Binomial Compound Ranks and Quantum State/Stabilizer Resource Bounds (Section~\ref{sec:secondary}):} We give a subtraction-free empty-axiom proof of $4^B \le (B+1)\binom{2B}{B}$ paired with exact Cauchy--Binet compound-matrix invertibility ($\rk C_B(K) = \binom{2B}{B} = 2, 6, 20, 70$ for $B = 1..4$), prove exact orthogonal MPS Schmidt rank $\chi = \sqrt{M}$ on injective modular-exponentiation registers, and separate Qassim--Pashayan--Gosset's stabilizer-rank \emph{upper bound} $\chi(|T\rangle^{\otimes t}) \le O(2^{0.3963 t})$~\cite{qassim2021improved} from Bravyi et al.'s multiplicative stabilizer-extent bound $2^{0.2284 t}$~\cite{bravyi2019simulation} and quadratic lower bounds~\cite{mehraban2024quadratic}.
+\item \textbf{Four-Stage Multi-Kernel Verification Across Three Distinct Kernel Implementations (Section~\ref{sec:multikernel}):} Adapting \texttt{anthropics/crypto-notes/tools/lean/}, we replay the $24$-module Papers~I--III, VI--VII baseline ($47{,}847$ lines, $4{,}063$ exported theorems, $97.74\text{ MiB}$ export) across four verification stages built on three distinct kernel implementations (\texttt{lean} and its allocator-hardened \texttt{leanchecker-paranoid} mode, the Lean-implemented external checker \texttt{con-leche {-}{-}verified}, and the Rust checker \texttt{nanoda\_bin}) after a planted-fault self-test. Transitive export exposes standard prelude axioms in $7$ legacy Paper~I/II modules while certifying $17/24$ modules ($100\%$ of Papers~III, VI, and~VII, $1{,}431/1{,}431$ declarations) at literal \texttt{[]}.
 \end{enumerate}
 \end{abstract}
 
@@ -61,11 +60,9 @@ The public research repository \texttt{anthropics/crypto-notes}~\cite{anthropic2
 \section{Introduction and Program-Level Cross-Reference}
 \label{sec:intro}
 
-The \texttt{anthropics/crypto-notes} archive~\cite{anthropic2026cryptonotes} provides a wide-ranging technical snapshot of asymptotic lower bounds, algebraic barriers, cryptanalytic protocols, and multi-kernel Lean~4 verification tooling. Across $223$ notes (\texttt{000000}--\texttt{000222}), its mathematical contributions emphasize asymptotic theorems, including $3n/2 - O(\log n)$ Boolean multiplicative-complexity lower bounds (\texttt{000144}), natural rank-method barriers against arithmetic circuits (\texttt{000159}), homogeneous Fr\"oberg Hilbert-series lower bounds (\texttt{000212}), absence of early degree falls in random overdetermined $\F_2$ systems (\texttt{000093}), polynomial Gowers $U^4$ inverse and partition-vs-analytic rank theorems (\texttt{000210}, \texttt{000211}), Weil elliptic character-sum bounds (\texttt{000016}), RAM time-space compression $t \mapsto t^{2/3}$ (\texttt{000162}), and quantum collision memory lower bounds (\texttt{000095}, \texttt{000100}).
+The \texttt{anthropics/crypto-notes} archive~\cite{anthropic2026cryptonotes} provides a broad technical collection of asymptotic lower bounds, algebraic barriers, cryptanalytic constructions, and multi-kernel Lean~4~\cite{demoura2021lean4} verification tooling. Across $223$ notes (\texttt{000000}--\texttt{000222}), its mathematical contributions emphasize asymptotic bounds, including directional-derivative Boolean multiplicative-complexity lower bounds (\texttt{000144}, cf.~\cite{boyar2008tight,find2016multiplicative,li2024multiplicative,braulov2026multiplicative}), natural rank-method barriers against arithmetic circuits (\texttt{000159}, cf.~\cite{efremenko2018barriers,grochow2017towards,forbes2018succinct}), homogeneous Fr\"oberg Hilbert-series bounds (\texttt{000212}, cf.~\cite{froberg1985inequality}), absence of early degree falls in random overdetermined $\F_2$ systems (\texttt{000093}), polynomial Gowers $U^4$ inverse and partition-vs-analytic rank theorems (\texttt{000210}, \texttt{000211}), Weil elliptic character-sum bounds (\texttt{000016}, cf.~\cite{weil1948exponential}), RAM time-space compression (\texttt{000162}), and quantum collision memory lower bounds (\texttt{000095}, \texttt{000100}).
 
-In parallel, the \texttt{ProjectDXAI/math} corpus~\cite{barton2026paper1,barton2026paper2,barton2026paper3,barton2026paper4,barton2026paper5,barton2026paper6} has focused on the dual, finite-scale, constructive side of the same mathematical questions: exact commutative-ring identities valid over arbitrary unital rings (including $\F_2$ and zero-divisor rings $\Z/2^{64}\Z$), explicit non-generic algebraic collapses and sharp phase transitions at concrete finite parameters, and standalone zero-import bare-kernel Lean~4 formalizations that compile in seconds without Mathlib.
-
-Because \texttt{anthropics/crypto-notes} states explicitly that pull requests and issues are not accepted on its repository, the cleanest scientific contribution is a self-contained companion preprint with machine-checked Lean~4 proofs and deterministic Python receipts mapped directly against the exact note identifiers. Table~\ref{tab:crossref} gives the complete program-level cross-reference linking all seven \texttt{ProjectDXAI/math} releases (published Papers~I--VI plus the previously unpublished results released in this paper) to their corresponding notes in \texttt{anthropics/crypto-notes}. Table~\ref{tab:lean_p7} summarizes the three new zero-import Lean~4.37.1 modules introduced here.
+In parallel, the \texttt{ProjectDXAI/math} corpus~\cite{barton2026paper1,barton2026paper2,barton2026paper3,barton2026paper4,barton2026paper5,barton2026paper6} develops finite-scale commutative-ring identities valid over arbitrary unital rings (including $\F_2$ and zero-divisor rings $\Z/2^{64}\Z$), explicit concrete controls and finite-field certificates, and standalone zero-explicit-import Lean~4.37.1 modules that compile without Mathlib. Because \texttt{anthropics/crypto-notes} does not accept pull requests or issues, this companion preprint maps those quantitative complements directly to the corresponding note identifiers (Table~\ref{tab:crossref}) and documents the exact formal scope of the three standalone Lean~4.37.1 modules introduced here (Table~\ref{tab:lean_p7}).
 
 \begin{table}[htbp]
 \centering
@@ -75,18 +72,18 @@ Because \texttt{anthropics/crypto-notes} states explicitly that pull requests an
 \toprule
 \texttt{crypto-notes} & Scope in \texttt{anthropics/crypto-notes} & Quantitative Complement in \texttt{ProjectDXAI/math} \\
 \midrule
-\texttt{000144} & Explicit Boolean function needing $\ge 3n/2 - O(\log n)$ AND gates (lucky subspaces) & \textbf{Papers~I, II \& VII (Sec.~\ref{sec:f2res}):} Universal $12$-mul $\Res_{3,3}$, $26$-mul $\Res_{4,4}$, $30$-mul $\Res_{5,4}$; exact \textbf{$9$-AND $\F_2$ collapse} of $\Res_{3,3}$ ($64/64$) plus exact codim-$2$ zero-subspace cap $d+2$ on lucky-subspace lower bounds. \\
-\texttt{000159} & Natural low-degree rank-method barrier against arithmetic circuits and VBPs & \textbf{Papers~II, VI \& VII (Sec.~\ref{sec:folding}):} Concrete catalecticant/Kirillov rank separations plus non-natural Border-VBP Koszul--Pl\"ucker syzygies ($4m+1 < m^2$, $m \ge 5$) sitting on \texttt{000159} Sec.~8's escape boundary. \\
-\texttt{000212}, \texttt{000093}, \texttt{000058} & Homogeneous Fr\"oberg lower bound; no early $\F_2$ degree falls; MinRank $\Rightarrow$ LPN & \textbf{Papers~I \& VII (Sec.~\ref{sec:folding}):} Exact non-generic weighted Gr\"obner Hilbert stairs through depth~$5$ ($H_5(d)=1024d-10260$), Semaev $f_6$ rank drop $68<70$, unconditional $W^2 \ge M$ telescoping, and right-way \texttt{3-SAT}/subset-sum reductions into $I_{\mathrm{arb}}$. \\
-\texttt{000016}, \texttt{000002} & Lean Weil character-sum upper bounds via genus-$2$ covers; short Weierstrass formulas & \textbf{Paper~VI~\cite{barton2026paper6}:} Exact $G_{18}$ Kani--Rosen splitting of cubic abscissa autocorrelations on $E_D: Y^2 = X^3 + D$ to $X_1(3)$ ($7\times$ tighter $\mathrm{SU}(2)$ $2\sqrt{p}$ bound; $O(p^{1/4})$ BSGS / $\widetilde{O}(\log^4 p)$ SEA) plus norm-$1$ torus Clebsch genus-$2$ duality. \\
-\texttt{000210}, \texttt{000211}, \texttt{000182}, \texttt{000187} & Gowers $U^4$ inverse (entropic PFR); partition vs.\ analytic rank; GRH factoring; 3SUM worst-to-average & \textbf{Papers~III \& VII (Sec.~\ref{sec:subquad}):} Non-homomorphic entropic PFR fibring (even on non-abelian $S_4$); Forster sign-rank $\le 3$ vs.\ full rank $p$; Dirichlet CF local rank-$3$ $O(L^{1.60})$ mod-mul filter; dense $O(L^{4/3}p^{1/3}\log L)$ wall at $p=L^2$; above-$W^2$ Chebyshev Poisson-dual Legendre screener. \\
-\texttt{000146}, \texttt{000149}, \texttt{000157}, \texttt{000161}, \texttt{000174}, \texttt{000207} & $\mathrm{AC}^0[\oplus]$ 2-adic Fourier, depth-$2$ threshold, NP-oracle rigidity, shallow sums, $\mathrm{Res}(\oplus)$, mod-$2$/mod-$3$ & \textbf{Paper~VII (Sec.~\ref{sec:folding}):} Advice-to-SLP conservation $S \cdot T \ge M$, Crandall 3-way $W D M \ge N$ uncertainty lock, pre-zero $4B < 4^B$ rank gap, Commutative Endomorphism Descent ($|G_f| \le 6$), and Step-$2$ M\"obius / divpoly rigidity controls. \\
-\texttt{000066} & Public-key encryption from number partitioning & \textbf{Paper~I (\texttt{Round71.lean})~\cite{barton2026paper1}:} Stirling-free zero-import proof of all-density modular subset-sum in $< 2^{0.3400 n}$ time and $< 2^{0.2500 n}$ space across $\rho \in (0,\infty)$. \\
-\texttt{000095}, \texttt{000100}, \texttt{000162}, \texttt{000011} & Quantum collision memory; precomputation STB; RAM space $t^{2/3}$; cryptographic upgrade design & \textbf{Papers~IV \& VII (Sec.~\ref{sec:secondary}):} Exact 256-bit $L_q[1/2]$ audit ($337.11$--$670.77$ bits); strict sub-half secondary exponent hierarchy ($\frac{1}{12} < \frac{1}{4} < \frac{1}{3} < \frac{6}{13} < \frac{1}{2}$) under $W^2 \ge 4N$; Cauchy--Schur $\binom{2B}{B}$ ranks; Shor MPS $\chi \ge \sqrt{M}$ and Clifford+$T$ magic floors. \\
-\texttt{tools/lean/} & Independent replay via \texttt{con-leche} and \texttt{nanoda} plus statement-hash lock and mutation testing & \textbf{Papers~V \& VII (Sec.~\ref{sec:multikernel}):} Four-kernel replay (\texttt{lean}, \texttt{paranoid}, \texttt{con-leche}, \texttt{nanoda\_bin}) + planted-fault self-test across all $24$ zero-import modules ($4{,}063$ theorems, $142.39\text{ s}$ total). \\
+\texttt{000144} & Explicit Boolean function needing $\ge 3n/2 - O(\log n)$ AND gates via constant directional derivatives & \textbf{Papers~I, II \& VII (Sec.~\ref{sec:f2res}):} Universal ring circuits ($12$-mul $\Res_{3,3}$, $26$-mul $\Res_{4,4}$, $30$-mul $\Res_{5,4}$); transferred $9$-AND $\Res_{3,3}$ ($64/64$) and $26$-AND $\Res_{4,4}$ ($256/256$); exact ANF degree $5$, codim-$2$ zero subspace, and $33$ constant-derivative $5\mathrm{D}$ hyperplane pairs. \\
+\texttt{000159} & Rank-method barriers (including low-degree nonlinear matrix entries and relative-gap conditions) & \textbf{Papers~II, VI \& VII (Sec.~\ref{sec:folding}):} Concrete catalecticant/Kirillov rank separations plus classical $\mathrm{Gr}(2,4)$ Grassmann--Pl\"ucker polynomial syzygies (escaping linear rank tests while remaining algebraically natural under~\cite{grochow2017towards,forbes2018succinct}). \\
+\texttt{000212}, \texttt{000093}, \texttt{000058} & Homogeneous Fr\"oberg series~\cite{froberg1985inequality}; no early $\F_2$ degree falls; MinRank $\Rightarrow$ LPN & \textbf{Papers~I \& VII (Sec.~\ref{sec:folding}):} Non-generic weighted Gr\"obner Hilbert stairs through depth~$5$ (Paper~I Thm.~5.1), Semaev $f_6$ rank drop $68<70$, and elementary telescoping inequality $W^2 \ge M$. \\
+\texttt{000016}, \texttt{000002} & Lean Weil character-sum upper bounds~\cite{weil1948exponential}; short Weierstrass formulas & \textbf{Paper~VI~\cite{barton2026paper6}:} Exact $G_{18}$ Kani--Rosen splitting of cubic abscissa autocorrelations on $E_D: Y^2 = X^3 + D$ to $X_1(3)$ ($2\sqrt{p}$ bound) plus norm-$1$ torus Clebsch genus-$2$ duality. \\
+\texttt{000210}, \texttt{000211}, \texttt{000182}, \texttt{000187} & Gowers $U^4$ inverse (entropic PFR); partition vs.\ analytic rank; GRH factoring; 3SUM worst-to-average & \textbf{Papers~III \& VII (Sec.~\ref{sec:subquad}):} Non-homomorphic entropic fibring and Forster sign-rank $\le 3$ vs.\ full rank $p$~\cite{forster2002linear} (Paper~III); Dirichlet cross-step $\widetilde{O}(L^{7/4}) + O(K_{\mathrm{cand}})$ progression filtering; above-$W^2$ Chebyshev Poisson-dual Legendre screening. \\
+\texttt{000146}, \texttt{000149}, \texttt{000157}, \texttt{000161}, \texttt{000174}, \texttt{000207} & $\mathrm{AC}^0[\oplus]$ 2-adic Fourier, depth-$2$ threshold, NP-oracle rigidity, shallow sums, $\mathrm{Res}(\oplus)$, mod-$2$/mod-$3$ & \textbf{Paper~VII (Sec.~\ref{sec:folding}):} Elementary space-time and $4B < 4^B$ counting inequalities, elliptic birational automorphism descent ($|\Aut(E)| \le 6$ in $\operatorname{char} \neq 2, 3$), and Step-$2$ M\"obius / $\psi_{16}$ torsion controls. \\
+\texttt{000066} & Public-key encryption from number partitioning & \textbf{Paper~I (\texttt{Round71.lean})~\cite{barton2026paper1}:} Stirling-free combinatorial binomial bounds for average-case four-offset modular subset-sum decompositions. \\
+\texttt{000095}, \texttt{000100}, \texttt{000162}, \texttt{000011} & Quantum collision memory; precomputation STB; RAM space $t^{2/3}$; cryptographic upgrade design & \textbf{Papers~IV \& VII (Sec.~\ref{sec:secondary}):} Exact 256-bit $L_q[1/2]$ audit (Paper~IV); Cauchy--Schur compound-matrix ranks $\binom{2B}{B}$; exact MPS Schmidt rank $\chi = \sqrt{M}$; stabilizer-rank upper bound vs.\ stabilizer-extent scaling. \\
+\texttt{tools/lean/} & Independent replay via \texttt{con-leche} and \texttt{nanoda} plus statement-hash lock and mutation testing & \textbf{Papers~V \& VII (Sec.~\ref{sec:multikernel}):} Four-stage replay across three distinct kernel implementations (\texttt{lean}/\texttt{paranoid}, \texttt{con-leche}, \texttt{nanoda\_bin}) + planted-fault self-test on the $24$-module Papers~I--III, VI--VII baseline. \\
 \bottomrule
 \end{tabular}
-\caption{Program-level synthesis mapping all seven \texttt{ProjectDXAI/math} releases (Papers~I--VI and the previously unpublished results released in Paper~VII) against \texttt{anthropics/crypto-notes}.}
+\caption{Program-level cross-reference linking \texttt{ProjectDXAI/math} (Papers~I--VII) to \texttt{anthropics/crypto-notes}~\cite{anthropic2026cryptonotes}.}
 \label{tab:crossref}
 \end{table}
 
@@ -96,29 +93,29 @@ Because \texttt{anthropics/crypto-notes} states explicitly that pull requests an
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}l>{\raggedright\arraybackslash}p{6.8cm}rr@{}}
 \toprule
-Lean~4 Module (\texttt{crypto\_notes\_complements/}) & Formalized Mathematical Scope & Lines & \texttt{[]} Thms \\
+Lean~4 Module (\texttt{crypto\_notes\_complements/}) & Machine-Checked Formal Scope (\texttt{leanprover/lean4:v4.37.1}) & Lines & \texttt{[]} Decls \\
 \midrule
-\texttt{SubQuadraticModMulAndPoissonDual.lean} & Dirichlet CF drift, local rank-$3$ cyclic arcs, $L^{1.60}$ and $L^{4/3}p^{1/3}$ crossover, above-$W^2$ Poisson dual, $p \ge L^2$ wall & $330$ & $42$ \\
-\texttt{FoldingDescentVBPAndProofLocks.lean} & Hilbert telescoping, $4B < 4^B$ gap, advice-to-SLP, $|G_f|\le 6$ descent, Crandall lock, M\"obius / Koszul--Pl\"ucker / Cramer $\mathrm{CRing}$ laws & $781$ & $61$ \\
-\texttt{SecondaryExponentsAndQuantumFloors.lean} & Secondary exponent hierarchy, $W^2 \ge 4N$ lock, $4^B \le (B+1)\binom{2B}{B}$, MPS $\chi \ge \sqrt{M}$, Clifford+$T$ magic, $9$-AND $\F_2$ $\Res_{3,3}$ \& codim-$2$ cap & $422$ & $33$ \\
+\texttt{SubQuadraticModMulAndPoissonDual.lean} & Arithmetic drift, $U^7 + U^8 < U^{10}$ and $L^4 p < L^6$ scaling lemmas, trichotomy, \texttt{CRing} $3$-term prefix-sum / cyclic-arc identities & $330$ & $42$ \\
+\texttt{FoldingDescentVBPAndProofLocks.lean} & Elementary counting bounds ($W^2 \ge M$, $4B < 4^B$, $S T \ge M$, $W D M \ge N$), order bound $g \le a \le 6$, cleared M\"obius / $\mathrm{Gr}(2,4)$ Pl\"ucker / Cramer col.~1 & $781$ & $61$ \\
+\texttt{SecondaryExponentsAndQuantumFloors.lean} & Rational ordering, AM-GM $W^2 \ge 4N$, $4^B \le (B+1)\binom{2B}{B}$, $M \le \chi^2$, arithmetic $T$-count scaling, $64$-case Boolean B\'ezoutian equality \& $16$-case zero identity & $422$ & $33$ \\
 \midrule
-\textbf{Total (zero imports, 4-kernel verified)} & \textbf{100\% literal empty axiom list \texttt{[]} across all 4 kernels} & \textbf{1,533} & \textbf{136} \\
+\textbf{Total (zero explicit imports; implicit \texttt{Init})} & \textbf{$136$ exported decls ($63$ \texttt{nat\_} helpers, $73$ domain lemmas); all $136$ \texttt{[]}} & \textbf{1,533} & \textbf{136} \\
 \bottomrule
 \end{tabular}
-\caption{Standalone zero-import Lean~4.37.1 modules introduced in Paper~VII.}
+\caption{Standalone zero-explicit-import Lean~4.37.1 modules introduced in Paper~VII ($27$ embedded \texttt{\#print axioms} checks; all $136/136$ exported declarations verified at literal \texttt{[]} via transitive \texttt{leanexport} replay).}
 \label{tab:lean_p7}
 \end{table}
 
-\section{Finite-Scale $\F_2$ Resultant Complexity and the Codimension-$2$ Obstruction to Note~\texttt{000144}}
+\section{Characteristic-$2$ Transferred Resultant Circuits, ANF Degree, and Directional-Derivative Hyperplanes}
 \label{sec:f2res}
 
-In \texttt{anthropics/crypto-notes} Note~\texttt{000144}~\cite{anthropic2026cryptonotes} (building on~\cite{boyar2008tight,find2016multiplicative}), a differential lucky-subspace argument establishes an unconditional Boolean multiplicative-complexity (AND-gate) lower bound of $3n/2 - O(\log n)$ for an explicit $n$-bit function: any circuit with fewer than $3n/2 - k$ AND gates admits a linear subspace of inputs on which the final nonlinear gates freeze and the remaining circuit collapses to an affine map on a subspace of controlled codimension. A natural finite-scale test case is the monic univariate resultant $\Res_{d,d}(f, g) \in \F_2$ of two degree-$d$ monic polynomials $f(X) = X^d + \sum_{i=0}^{d-1} a_i X^i$ and $g(X) = X^d + \sum_{i=0}^{d-1} b_i X^i$ ($n = 2d$ input bits), which evaluates to $1$ if and only if $\gcd(f, g) = 1$ in $\F_2[X]$.
+In \texttt{anthropics/crypto-notes} Note~\texttt{000144}~\cite{anthropic2026cryptonotes} (building on Boolean multiplicative-complexity lower-bound techniques~\cite{boyar2008tight,li2024multiplicative,braulov2026multiplicative}; cf.~\cite{find2016multiplicative} for general circuit size), a differential-subspace argument establishes an unconditional Boolean multiplicative-complexity (AND-gate) lower bound of $3n/2 - O(\log n)$ for an explicit $n$-bit function by showing that a circuit with too few AND gates forces the function to have a **constant directional derivative** $D_v F(x) = F(x \oplus v) \oplus F(x)$ on a large affine subspace. A natural algebraic benchmark is the monic univariate resultant $\Res_{d,d}(f, g) \in \F_2$ of two degree-$d$ monic polynomials $f(X) = X^d + \sum_{i=0}^{d-1} a_i X^i$ and $g(X) = X^d + \sum_{i=0}^{d-1} b_i X^i$ ($n = 2d$ input bits), which evaluates to $1$ iff $\gcd(f, g) = 1$ in $\F_2[X]$.
 
-Papers~I and~II~\cite{barton2026paper1,barton2026paper2} established division-free universal commutative-ring circuits computing $\Res_{3,3}$ in $12$ multiplications and $\Res_{4,4}$ in $26$ multiplications over \emph{any} commutative ring $R$. Over $\F_2$, however, the Frobenius identity $t^2 = t$ turns every squaring gate into a zero-cost wire, while characteristic-$2$ parity cancels duplicated cross-terms.
+Papers~I and~II~\cite{barton2026paper1,barton2026paper2} constructed division-free universal commutative-ring circuits computing $\Res_{3,3}$ in $12$ multiplications and $\Res_{4,4}$ in $26$ multiplications over \emph{any} commutative unital ring $R$. Over $\F_2$, Frobenius idempotence $t^2 = t$ eliminates squaring gates and characteristic-$2$ parity cancels duplicated cross-terms.
 
-\begin{theorem}[Exact $9$-AND-Gate $\F_2$ Collapse of Monic $\Res_{3,3}$]
+\begin{theorem}[Characteristic-$2$ Transfer of Ring Resultant Circuits and Tight $\F_2$ MC Intervals]
 \label{thm:f2_9and}
-Let $f(X) = X^3 + a_2 X^2 + a_1 X + a_0$ and $g(X) = X^3 + b_2 X^2 + b_1 X + b_0$ be monic cubics over $\F_2$. Set $d_i = a_i \oplus b_i$ for $i \in \{0, 1, 2\}$ and form the five pivot-wedge AND gates
+Let $f(X) = X^3 + a_2 X^2 + a_1 X + a_0$ and $g(X) = X^3 + b_2 X^2 + b_1 X + b_0$ be monic cubics over $\F_2$. Set $d_i = a_i \oplus b_i$ ($i \in \{0, 1, 2\}$) and evaluate the five pivot-wedge AND gates
 \begin{align*}
   m_1 &= a_1 \wedge (d_0 \oplus d_1), & m_2 &= (a_0 \oplus a_1) \wedge d_1, & p &= m_1 \oplus m_2,\\
   m_3 &= a_2 \wedge (d_0 \oplus d_2), & m_4 &= (a_0 \oplus a_2) \wedge d_2, & q &= m_3 \oplus m_4,\\
@@ -128,161 +125,191 @@ followed by the four contraction AND gates
 \[
   w_1 = d_2 \wedge (r \oplus d_0),\quad w_2 = p \wedge (w_1 \oplus d_1),\quad w_3 = d_2 \wedge q,\quad w_4 = d_0 \wedge (r \oplus 1).
 \]
-Then $\Res_{3,3}(f, g) = w_2 \oplus w_3 \oplus w_4$ identically on all $2^6 = 64$ pairs $(a_0, a_1, a_2, b_0, b_1, b_2) \in \F_2^6$, achieving exact Boolean multiplicative complexity at most $9$ AND gates (down from $12$ universal ring multiplications). By contrast, Paper~II's compound Pl\"ucker circuit for $\Res_{4,4}$ is already square-free over $\Z$ and compiles verbatim to $26$ AND gates over all $2^8 = 256$ monic quartic pairs in $\F_2^8$.
-\end{theorem}
-
-\begin{proof}
-Expanding the $3 \times 3$ B\'ezoutian determinant of $(f, g)$ in terms of $d_i = b_i - a_i$ and the $2 \times 2$ minors $p = a_1 d_0 - a_0 d_1$, $q = a_2 d_0 - a_0 d_2$, and $r = a_2 d_1 - a_1 d_2$ gives
-\[
-  \Res_{3,3}(f, g) = d_2\bigl(p(r + d_0) - q^2\bigr) + d_1(q d_0 - p d_1) + d_0\bigl(q d_1 - (r + d_0) d_0\bigr).
-\]
-Over $\F_2$, the three squares collapse ($q^2 = q$, $d_1^2 = d_1$, $d_0^2 = d_0$) and the two cross-terms $d_1 q d_0$ and $d_0 q d_1$ cancel identically, yielding $p\bigl(d_2(r \oplus d_0) \oplus d_1\bigr) \oplus d_2 q \oplus d_0(r \oplus 1) = w_2 \oplus w_3 \oplus w_4$. Exhaustive kernel-verified evaluation across all $64$ inputs is proved with zero axioms in \texttt{f2\_monic\_cubic\_resultant\_nine\_and\_gates} (\texttt{SecondaryExponentsAndQuantumFloors.lean}), and both $\Res_{3,3}$ ($64/64$) and $\Res_{4,4}$ ($256/256$) are verified against exact $\F_2$ Sylvester determinants in \texttt{verifiers/verify\_crypto\_notes\_complements.py}.
-\end{proof}
-
-One might hope to apply Note~\texttt{000144}'s lucky-subspace machinery directly to prove a tight lower bound matching $9$ (or approaching $3n/2 = 9$ for $n = 6$) on $\Res_{d,d}$. The next result proves an exact algebraic obstruction showing why pure zero-subspace / lucky-subspace arguments necessarily lose nearly $2d$ dimensions on $\Res_{d,d}$.
-
-\begin{theorem}[Codimension-$2$ Zero-Subspace Obstruction to Lucky-Subspace Bounds]
-\label{thm:codim2}
-For every degree $d \ge 2$, the monic resultant $\Res_{d,d} : \F_2^{2d} \to \F_2$ vanishes identically on the $(2d - 2)$-dimensional linear subspace $Z_0 := \{a_0 = 0,\; b_0 = 0\} \subset \F_2^{2d}$ (as well as the translated codimension-$2$ affine subspace $\{f(1) = 0,\; g(1) = 0\}$). For $d = 3$, exhaustive verification over all $126$ affine hyperplanes of $\F_2^6$ confirms that no $5$-dimensional affine subspace makes $\Res_{3,3}$ constant, so the maximum constant-subspace dimension is exactly $2d - 2 = 4$. Consequently, any lower bound of the Note~\texttt{000144} form $\mathrm{MC}(F) \ge \frac{3}{2} n - \dim(Z_{\max})$ on $n = 2d$ variables is capped at $3d - (2d - 2) = d + 2$ ($5$ for $d = 3$, leaving a $4$-gate gap to the $9$-AND upper bound of Theorem~\ref{thm:f2_9and}).
-\end{theorem}
-
-\begin{proof}
-Whenever $a_0 = b_0 = 0$, both $f(X)$ and $g(X)$ vanish at $X = 0$, so $X \mid \gcd(f, g)$ and hence $\Res_{d,d}(f, g) = 0$ on all $2^{2d-2}$ points of $Z_0$. The $d = 3$ zero-subspace identity ($16/16$ points) is proved in \texttt{f2\_resultant\_codim2\_lucky\_subspace\_obstruction}; both $d = 3$ ($16/16$, zero $5$-dimensional constant hyperplanes across all $126$ hyperplanes) and $d = 4$ ($64/64$ zeros on the $6$-dimensional subspace $Z_0 \subset \F_2^8$) are certified in \texttt{verifiers/verify\_crypto\_notes\_complements.py}.
-\end{proof}
-
-\section{Sub-Quadratic Modular Pair Filtering and Above-$W^2$ Poisson-Dual Screening}
-\label{sec:subquad}
-
-A central theme across \texttt{anthropics/crypto-notes} Notes~\texttt{000182}, \texttt{000187}, \texttt{000210}, and~\texttt{000211}, as well as Papers~III and~VI of \texttt{ProjectDXAI/math}, is separating global matrix rank from structured algorithmic complexity. Paper~III~\cite{barton2026paper3} showed that modular threshold matrices can exhibit full $\F_p$-rank $p$ while maintaining Forster sign-rank~\cite{forster2002linear} at most $3$. Here we release three previously unpublished constructive results and sharp phase transitions for modular-multiplication pair filtering and Legendre-PRF character-sum screening~\cite{davenport1939character,damgard1990randomness,beullens2020legendre}.
-
-\begin{theorem}[Dirichlet Continued-Fraction Local Rank-$3$ Collapse and $O(L^{1.60})$ Filtering]
-\label{thm:cf_modmul}
-Let $p$ be an odd prime, let $x_i = (x_0 + i \Delta_x) \bmod p$ and $y_j = (y_0 + j \Delta_y) \bmod p$ ($0 \le i, j < L$) be arithmetic progressions modulo $p$, and consider the pair filter $\mathbf{1}[(x_i y_j \bmod p) < T]$.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Local Drift and Rank-$3$ Cyclic Arcs:} For any cutoff $q_{\max} \ge 1$, Dirichlet's approximation theorem supplies a stride $1 \le q \le q_{\max}$ with centered residue $|\delta_q| = |q \Delta_x \bmod p| \le p / q_{\max}$ (\texttt{dirichlet\_cf\_block\_drift\_bound}). Partitioning $i \in [0, L)$ into $q$ residue classes modulo $q$ and subdividing each class into blocks of length $B$ collapses every unwrapped block-column indicator along $y_j$ to a cyclic arc on $\Z/p\Z$ with at most $2$ wrap transitions, admitting a universal $3$-term commutative-ring matvec factorization (\texttt{local\_rank3\_block\_matvec\_factorization}, \texttt{cyclic\_arc\_three\_term\_decomposition}).
-\item \textbf{Sub-Quadratic Progression Exponent:} Balancing the $q \approx L^{0.6}$ stride classes against block filtering yields $O(L^{1.60})$ exact pair-filtering complexity, strictly beating $O(L^2)$ for every $L \ge 2$ (\texttt{subquadratic\_progression\_exponent\_beat}: $L^8 < L^{10}$ cleared of fifth roots).
-\item \textbf{Dense Crossover and Sharp $p = \Theta(L^2)$ Wall:} For unstructured dense sets $X, Y \subset \F_p$ of size $L$, the batched sub-quadratic filtering complexity $O(L^{4/3} p^{1/3} \log L)$ beats $O(L^2)$ if and only if $p < L^2$ (\texttt{dense\_modmul\_subquadratic\_iff\_below\_L2}: $L^4 p < L^6 \iff p < L^2$). Once $p \ge L^2$, the $L^2$ residues span at most $p$ buckets with no pigeonhole collision excess (\texttt{scaling\_entropy\_wall\_p\_ge\_L2}).
+\item \textbf{Transferred Ring Circuit Counts:} Over $\F_2$, $\Res_{3,3}(f, g) = w_2 \oplus w_3 \oplus w_4$ holds identically on all $2^6 = 64$ monic cubic pairs ($9$ AND gates, saving $3$ gates over Paper~I's $12$-multiplication universal ring circuit). Paper~II's compound Pl\"ucker circuit for $\Res_{4,4}$ contains no dedicated squaring gates and transfers directly to a $26$-AND-gate $\F_2$ circuit matching the Sylvester determinant on all $2^8 = 256$ monic quartic pairs.
+\item \textbf{Comparison with General $\F_2$ Multiplicative Complexity Bounds:} Neither transferred ring circuit is $\F_2$-minimal. By \c{C}al{\i}k--Turan--Peralta~\cite{calik2019multiplicative}, \emph{every} $6$-variable Boolean function satisfies $\mathrm{MC}(F) \le 6$. The exact Algebraic Normal Form (ANF) of $\Res_{3,3}$ over $\F_2^6$ has algebraic degree $5$ ($26$ nonzero monomials), yielding the degree lower bound $\mathrm{MC}_{\F_2}(\Res_{3,3}) \ge \deg(\Res_{3,3}) - 1 = 4$ and hence
+\[
+  4 \;\le\; \mathrm{MC}_{\F_2}(\Res_{3,3}) \;\le\; 6.
+\]
+For $d = 4$, fixing $(a_0, b_0) \in \F_2^2$ yields four $6$-variable restrictions, of which $(a_0, b_0) = (0, 0)$ vanishes identically; evaluating the three remaining $6$-variable restrictions in $\le 6$ AND gates each~\cite{calik2019multiplicative} and combining them with $3$ Boolean multiplexer AND gates gives $\mathrm{MC}_{\F_2}(\Res_{4,4}) \le 3 \cdot 6 + 3 = 21 < 26$.
 \end{enumerate}
 \end{theorem}
 
-Deterministic checks in \texttt{verifiers/verify\_crypto\_notes\_complements.py} confirm $100\%$ exact pair-filter agreement against $O(L^2)$ brute force across $L \in \{64, 128, 256\}$ ($p \in \{4099, 16411, 65537\}$; $142, 279, 519$ exact hits; $\le 2$ transitions per unwrapped block) and confirm the sharp $p = L^2$ crossover; earlier $256$-bit progression benchmarks achieved a $13.32\times$ live speedup on progression modular multiplication and verified $1.07 \times 10^9$ dense pairs below $p = L^2$.
+\begin{proof}
+In characteristic~$2$ (where signs drop; over $\Z$ the B\'ezoutian determinant equals $\Res_{3,3}$ up to a global sign convention), expanding the $3 \times 3$ B\'ezoutian determinant of $(f, g)$ in terms of $d_i = a_i \oplus b_i$ and the $2 \times 2$ minors $p = a_1 d_0 \oplus a_0 d_1$, $q = a_2 d_0 \oplus a_0 d_2$, $r = a_2 d_1 \oplus a_1 d_2$ gives
+\[
+  \Res_{3,3}(f, g) = d_2\bigl(p(r \oplus d_0) \oplus q^2\bigr) \oplus d_1(q d_0 \oplus p d_1) \oplus d_0\bigl(q d_1 \oplus (r \oplus d_0) d_0\bigr).
+\]
+Using $q^2 = q$, $d_1^2 = d_1$, $d_0^2 = d_0$ and canceling $d_1 q d_0 \oplus d_0 q d_1 = 0$ yields $p\bigl(d_2(r \oplus d_0) \oplus d_1\bigr) \oplus d_2 q \oplus d_0(r \oplus 1) = w_2 \oplus w_3 \oplus w_4$. Exhaustive $64$-input equality against the Boolean B\'ezoutian expression is verified in Lean (\texttt{f2\_monic\_cubic\_resultant\_nine\_and\_gates} in \texttt{SecondaryExponentsAndQuantumFloors.lean}), while exact Sylvester agreement ($64/64$ for $\Res_{3,3}$ and $256/256$ for $\Res_{4,4}$) and exact M\"obius-transform ANF degree $5$ are certified in \texttt{verifiers/verify\_crypto\_notes\_complements.py}. Part~(2) follows immediately from~\cite{calik2019multiplicative} and the standard degree bound $\deg(F) \le \mathrm{MC}(F) + 1$~\cite{boyar2008tight}.
+\end{proof}
 
-Whereas unstructured modular-multiplication pairs hit a hard phase wall at $p = L^2$, contiguous Legendre character-sum windows $S_W(b) = \sum_{j=0}^{W-1} \leg{b + j}{p}$ ($p \equiv 1 \pmod 4$) admit a constructive sub-$O(W)$ screener strictly \emph{above} $p = W^2$ by switching to the Gauss-sum Poisson dual.
+\begin{proposition}[Zero-Subspace Structure and Constant Directional-Derivative Hyperplanes of $\Res_{d,d}$]
+\label{thm:codim2}
+Over $\F_2^{2d}$ ($d \ge 2$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Codimension-$2$ Zero Subspaces:} $\Res_{d,d}(f, g)$ vanishes identically on the $(2d - 2)$-dimensional linear subspace $Z_0 := \{a_0 = 0,\; b_0 = 0\}$ (where $X \mid \gcd(f, g)$) and on the translated codimension-$2$ affine subspace $\{f(1) = 0,\; g(1) = 0\}$ (where $(X + 1) \mid \gcd(f, g)$). For $d = 3$, exhaustive checking of all $126$ affine $5$-dimensional hyperplanes in $\F_2^6$ confirms that \textbf{zero} hyperplanes make $\Res_{3,3}$ constant (so the largest constant affine subspace has dimension $4$).
+\item \textbf{Constant Directional Derivatives on $5\mathrm{D}$ Hyperplanes:} Unlike constant function values, Note~\texttt{000144}'s lower-bound framework~\cite{anthropic2026cryptonotes,braulov2026multiplicative} tracks affine subspaces on which a \emph{directional derivative} $D_v F(x) = F(x \oplus v) \oplus F(x)$ is constant. On the $5$-dimensional hyperplane $H = \{a_2 = b_2\} \subset \F_2^6$, translating both cubics along $v = (0, 1, 1, 0, 1, 1)$ sends $(f, g) \mapsto (f + X^2 + X, g + X^2 + X)$. Since $\gcd(f + X^2 + X, g + X^2 + X) = \gcd(f + X^2 + X, g - f)$ and $a_2 = b_2$ implies $\deg(g - f) \le 1$, any root $\alpha$ of $g - f$ lies in $\F_2$, where $\alpha^2 + \alpha = 0$; hence $\Res_{3,3}(f + X^2 + X, g + X^2 + X) = \Res_{3,3}(f, g)$ identically on $H$ ($D_v \Res_{3,3} \equiv 0$ on $H$). Exhaustive enumeration in \texttt{verify\_crypto\_notes\_complements.py} finds exactly \textbf{$33$} pairs $(H, v)$ of a $5\mathrm{D}$ affine hyperplane $H \subset \F_2^6$ and a nonzero parallel direction $v \parallel H$ on which $D_v \Res_{3,3}$ is constant.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $f(0) = g(0) = 0 \implies X \mid \gcd(f, g)$ (and $f(1) = g(1) = 0 \implies (X+1) \mid \gcd(f, g)$); the $16$-point $d = 3$ identity is kernel-verified in \texttt{f2\_resultant\_codim2\_lucky\_subspace\_obstruction}, and both the $126$-hyperplane scan for $d = 3$ and the $64/64$ check on $Z_0 \subset \F_2^8$ for $d = 4$ are verified in Python. Part~(2) follows from the $\F_2$-root invariance $\alpha^2 + \alpha = 0$ on $\deg(g - f) \le 1$ and exhaustive enumeration over all $126 \times 31 = 3{,}906$ $(H, v)$ pairs in Python.
+\end{proof}
+
+\section{Dirichlet Cross-Step Progression Pair Filtering and Above-\texorpdfstring{$W^2$}{W\^{}2} Poisson-Dual Screening}
+\label{sec:subquad}
+
+Separating global algebraic matrix rank from structured algorithmic complexity recurs across \texttt{anthropics/crypto-notes} Notes~\texttt{000182}, \texttt{000187}, \texttt{000210}, and~\texttt{000211}, as well as Papers~III and~VI of \texttt{ProjectDXAI/math} (where cyclic modular threshold matrices exhibit full rank $p$ alongside Forster sign-rank $\le 3$~\cite{forster2002linear,barton2026paper3}). Here we give a complete proof and exact implementation of a Dirichlet cross-step progression pair filter, state the dense crossover with exact logarithmic qualification, and certify the Chebyshev Poisson-dual Legendre character-sum screener~\cite{davenport1939character,damgard1990randomness,beullens2020legendre} on four verified primes strictly above $p = W^2$.
+
+\begin{theorem}[Dirichlet Cross-Step Bilinear Decomposition and Exact $\widetilde{O}(L^{7/4}) + O(K_{\mathrm{cand}})$ Pair Filtering]
+\label{thm:cf_modmul}
+Let $p$ be an odd prime, let $x_i = (x_0 + i \Delta_x) \bmod p$ and $y_j = (y_0 + j \Delta_y) \bmod p$ ($0 \le i, j < L$) be arithmetic progressions modulo $p$, and let $T \in [1, p)$. For any block size $1 \le B \le L$ and stride bound $Q = \lfloor L / B \rfloor \ge 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Cross-Step Dirichlet Decomposition:} Applying Dirichlet's pigeonhole theorem to the cross-step $w = \Delta_x \Delta_y \bmod p$ yields an integer $1 \le q \le Q$ with centered residue $|\delta| = |q \Delta_x \Delta_y \bmod^{\pm} p| \le p / Q$. Partitioning $i \in [0, L)$ into $\lceil L / B \rceil$ contiguous blocks of length $\le B$ and partitioning $j \in [0, L)$ into $q$ residue classes modulo $q$, each subdivided into stride-$q$ blocks of length $\le B$, decomposes every block pair $(i_0 + t_1,\; j_0 + t_2 q)$ ($0 \le t_1, t_2 < B$) as
+\[
+  x_{i_0 + t_1} y_{j_0 + t_2 q} \;\equiv\; A(t_1) + B(t_2) + t_1 t_2 \delta \pmod p,
+\]
+where $A(t_1) = (x_{i_0} y_{j_0} + t_1 \Delta_x y_{j_0}) \bmod p$, $B(t_2) = (t_2 q \Delta_y x_{i_0}) \bmod p$, and $|t_1 t_2 \delta| \le E := (B - 1)^2 |\delta| < (B^2 / Q) p$.
+\item \textbf{Deterministic Exactness and Expected Sub-Quadratic Complexity:} Sorting $A(t_1)$ and $B(t_2)$ per block pair and scanning the circular window $(A(t_1) + B(t_2)) \bmod p \in [-E, T + E) \bmod p$ with monotone two-pointers followed by exact verification $(x_i y_j \bmod p) < T$ outputs the exact hit set $\{(i, j) : (x_i y_j \bmod p) < T\}$ in deterministic time
+\[
+  O\!\left(\frac{L^2}{B} \log B + K_{\mathrm{out}}\bigl([-2E, T + 2E) \bmod p\bigr)\right),
+\]
+where $K_{\mathrm{out}}(I) := \#\{(i, j) \in [0, L)^2 : (x_i y_j \bmod p) \in I\}$. Choosing $B = \lceil L^{1/4} \rceil$ ($Q = \lfloor L / B \rfloor = \Theta(L^{3/4})$) gives $E/p = O(L^{-1/4})$, so averaged over uniform random offsets $(x_0, y_0) \in \F_p^2$ (for \emph{any} prime $p$, including $p \gg L^2$), expected runtime is $O(L^{7/4} \log L + \mathbb{E}[K_{\mathrm{out}}([0, T))])$.
+\item \textbf{Formalized Arithmetic Scaling Relations:} For unstructured dense sets of size $L$, a batched complexity of $O(L^{4/3} p^{1/3} \log L + K_{\mathrm{out}})$ is $o(L^2)$ when $p = o(L^2 / \log^3 L)$ and $K_{\mathrm{out}} = o(L^2)$. Module \texttt{SubQuadraticModMulAndPoissonDual.lean} formalizes the accompanying elementary arithmetic statements: cleared drift multiplication (\texttt{dirichlet\_cf\_block\_drift\_bound}, taking the Dirichlet residue identity as a hypothesis), the log-free algebraic ratio $L^4 p < L^6 \iff p < L^2$ (\texttt{dense\_modmul\_subquadratic\_iff\_below\_L2}), the pigeonhole occupancy bound $L^2 \le p \implies L^2 \le 1 \cdot p$ (\texttt{scaling\_entropy\_wall\_p\_ge\_L2}, an occupancy bound rather than a computational lower bound), the scaling inequality $U^7 + U^8 < U^{10}$ at $L = U^5, q = U^2, B = U^3$ (\texttt{subquadratic\_progression\_exponent\_beat}), and $3$-term prefix-sum / cyclic-arc summation identities over an arbitrary \texttt{CRing} (\texttt{local\_rank3\_block\_matvec\_factorization}, \texttt{cyclic\_arc\_three\_term\_decomposition}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $(x_{i_0} + t_1 \Delta_x)(y_{j_0} + t_2 q \Delta_y) \equiv A(t_1) + B(t_2) + t_1 t_2 (q \Delta_x \Delta_y) \pmod p$ yields Part~(1). By Dirichlet's pigeonhole theorem, dividing $[0, p)$ into $Q$ intervals among the $Q + 1$ points $\{k w \bmod p : 0 \le k \le Q\}$ yields distinct $k_1 < k_2$ whose difference $q = k_2 - k_1 \in [1, Q]$ satisfies $|q w \bmod^{\pm} p| \le p / Q$. Since $|t_1 t_2 \delta| \le E$, every true hit $(x_i y_j \bmod p) \in [0, T)$ satisfies $(A(t_1) + B(t_2)) \bmod p \in [-E, T + E)$, guaranteeing $100\%$ recall, while every candidate examined by the two-pointer scan satisfies $(x_i y_j \bmod p) \in [-2E, T + 2E) \bmod p$, bounding total candidate checks deterministically by $K_{\mathrm{out}}([-2E, T + 2E) \bmod p)$. There are at most $\lceil L / B \rceil$ blocks in $i$ and $\lceil L / B \rceil + q \le 2 L / B$ blocks in $j$, so sorting and two-pointer overhead across all block pairs is $O((L/B)^2 \cdot B \log B) = O((L^2 / B) \log B)$. For uniform $(x_0, y_0) \in \F_p^2$ (with $p \nmid \Delta_x \Delta_y$ or uniformly shifted $x_0 y_0$), each pair $(i, j)$ has $\Pr[(x_i y_j \bmod p) \in [-2E, T+2E)] \le (T + 4E)/p$, giving $\mathbb{E}[K_{\mathrm{out}}([-2E, T+2E))] \le \mathbb{E}[K_{\mathrm{out}}([0, T))] + 4 L^2 E / p = \mathbb{E}[K_{\mathrm{out}}([0, T))] + O(L B^3)$; setting $B = \lceil L^{1/4} \rceil$ balances $L^2/B$ and $L B^3$ at $L^{7/4}$.
+\end{proof}
+
+\begin{remark}[No Universal Rank-$3$ Matrix Collapse]
+Note that the $3$-term prefix-sum / cyclic-arc identities in \texttt{SubQuadraticModMulAndPoissonDual.lean} describe single-column cyclic-arc summations and do \emph{not} imply that unwrapped modular-multiplication incidence submatrices have matrix rank at most $3$: for example, at $p = 23, T = 10, X = (1, 2, 3, 4), Y = (2, 3, 4, 5)$, no modular wrap occurs yet the $4 \times 4$ incidence matrix $\mathbf{1}[x_i y_j < 10]$ is upper-left triangular with $\det = 1$ and rank $4$. Deterministic verification in \texttt{verifiers/verify\_crypto\_notes\_complements.py} executes Theorem~\ref{thm:cf_modmul}'s exact cross-step two-pointer algorithm across $L \in \{64, 128, 256, 512\}$ ($p \in \{4099, 16411, 65537, 262153\}$), certifying $100\%$ exact agreement against brute force ($142, 279, 519, 1032$ hits) while inspecting only $17.8\%, 7.3\%, 21.8\%, 19.9\%$ of the $L^2$ pairs.
+\end{remark}
+
+For contiguous Legendre character-sum windows $S_W(b) = \sum_{j=0}^{W-1} \leg{b + j}{p}$ ($p \equiv 1 \pmod 4$), switching to the Gauss-sum Fourier dual yields a sub-$O(W)$ correlation estimator strictly above $p = W^2$.
 
 \begin{theorem}[Chebyshev Poisson-Dual Legendre Screener Strictly Above $p = W^2$]
 \label{thm:poisson_dual}
-For any prime $p \equiv 1 \pmod 4$, window length $W$, and shift $b \in \Z/p\Z$, the quadratic Gauss sum $\tau(\chi_2) = \sqrt{p}$ yields the exact Fourier-dual representation
+Let $p \equiv 1 \pmod 4$ be prime, let $1 \le K < W < p$, and for any shift $b \in \Z/p\Z$ define $S_W(b) := \sum_{j=0}^{W-1} \leg{b + j}{p}$. We call $b$ a \emph{$\delta$-biased window} if $|S_W(b)| \ge \delta W$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Gauss-Sum Fourier Dual:} Because $p \equiv 1 \pmod 4$, the quadratic Gauss sum satisfies $\tau(\chi_2) = \sum_{u=1}^{p-1} \leg{u}{p} e^{2\pi i u/p} = \sqrt{p}$ and $\leg{-k}{p} = \leg{k}{p}$, yielding the exact identity
 \[
   S_W(b) = \frac{2}{\sqrt{p}} \sum_{k=1}^{(p-1)/2} \leg{k}{p} \operatorname{Re}\!\left( D_W\!\left(-\frac{2\pi k}{p}\right) e^{-2\pi i k b / p} \right),
   \qquad D_W(\theta) = \frac{e^{i W \theta} - 1}{e^{i\theta} - 1}.
 \]
-Truncating to $1 \le k \le K < W$ and evaluating $\cos(k\phi), \sin(k\phi)$ ($\phi = 2\pi b/p$) via the $2$-FMA Chebyshev recurrence $c_{k+1} = 2 c_1 c_k - c_{k-1}$ requires only $O(K)$ operations per shift (zero $O(p)$ lookup table) and captures energy fraction $E(K, W, p) = \frac{2}{pW}\sum_{k=1}^K |D_W(-2\pi k/p)|^2$, detecting $\delta$-biased windows strictly above $p = W^2$ whenever $p \ll \delta^2 W^3$ (\texttt{poisson\_dual\_above\_W2\_and\_three\_regimes}). At the central-limit scale $\delta = W^{-1/2}$, the bandwidth collapses back to $K = \Theta(p / W)$, recovering the exact three-regime phase boundary ($p < W^2$ exact compression; $W^2 < p \ll \delta^2 W^3$ noisy dual screening; $p \ge \delta^2 W^3$ flat spectrum).
+\item \textbf{Truncated Chebyshev Estimator and Parseval Energy Fraction:} Truncating to $1 \le k \le K < W$ and evaluating $\cos(k\phi), \sin(k\phi)$ ($\phi = 2\pi b/p$) via the $2$-FMA Chebyshev recurrence $c_{k+1} = 2 c_1 c_k - c_{k-1}$ uses $O(K)$ arithmetic operations per shift (requiring no $O(p)$ lookup table). Averaging over uniform $b \in \Z/p\Z$, Parseval's identity gives $\frac{1}{p}\sum_{b=0}^{p-1} S_W(b)^2 = W(1 - W/p)$ and captured squared-correlation energy fraction
+\[
+  E(K, W, p) = \frac{2}{p W}\sum_{k=1}^K \left|D_W\!\left(-\frac{2\pi k}{p}\right)\right|^2.
+\]
+\end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:poisson} reports both the five C++20 wall-clock rungs up to $p = 1.28 \times 10^8$ ($p/W^2 = 7.629$, up to $10.67\times$ op reduction and $861.81\times$ wall speedup) and the three deterministic Python verification rungs replayed by \texttt{verify\_crypto\_notes\_complements.py}.
+\begin{proof}
+Since $\leg{n}{p} = \frac{1}{\sqrt{p}} \sum_{k=1}^{p-1} \leg{k}{p} e^{-2\pi i k n / p}$ for $p \equiv 1 \pmod 4$ (by Gauss's evaluation $\tau(\chi_2) = \sqrt{p}$), summing over $n = b + j$ ($0 \le j < W$) yields $S_W(b) = \frac{1}{\sqrt{p}} \sum_{k=1}^{p-1} \leg{k}{p} D_W(-2\pi k/p) e^{-2\pi i k b / p}$. Pairing $k$ with $p - k$ (using $\leg{p - k}{p} = \leg{k}{p}$ and complex conjugation of $D_W(-2\pi(p-k)/p) e^{-2\pi i(p-k)b/p}$) gives Part~(1). By orthogonality of $\{e^{-2\pi i k b / p}\}$ over $b \in \Z/p\Z$, the mean square of the $K$-truncated estimator $\widehat{S}_{W,K}(b)$ equals $\frac{2}{p}\sum_{k=1}^K |D_W(-2\pi k/p)|^2$, which equals the covariance $\frac{1}{p}\sum_b S_W(b)\widehat{S}_{W,K}(b)$; dividing by the variance $W(1 - W/p) \approx W$ gives correlation $\approx \sqrt{E(K, W, p)}$. (In \texttt{SubQuadraticModMulAndPoissonDual.lean}, \texttt{poisson\_dual\_above\_W2\_and\_three\_regimes} formalizes the elementary threshold check $K < W \implies KW < W^2$ and the modulus trichotomy $p < L \lor (L \le p < L^2) \lor p \ge L^2$, while the full Fourier correlation check is verified in Python.)
+\end{proof}
+
+Table~\ref{tab:poisson} lists all four certified prime rungs ($p \equiv 1 \pmod 4$, primality checked via \texttt{sympy.isprime}) replayed deterministically by \texttt{verifiers/verify\_crypto\_notes\_complements.py}.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}rrrrrrrrr@{}}
+\begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
-Suite & Prime $p$ & $W$ & $K$ & $p / W^2$ & Op Ratio $W/K$ & Theory $\sqrt{E}$ & Emp.\ Corr.\ & Wall Speedup \\
+Prime $p \equiv 1 \pmod 4$ & $W$ & $K$ & $L$ & $p / W^2$ & Op Ratio $W/K$ & Theory $\sqrt{E}$ & Emp.\ Corr.\ \\
 \midrule
-C++20 ($L=2048$) & $1{,}000{,}033$ & $512$ & $128$ & $3.815$ & $4.00\times$ & $0.3612$ & $0.3225$ & $250.71\times$ \\
-C++20 ($L=2048$) & $4{,}000{,}037$ & $1024$ & $192$ & $3.815$ & $5.33\times$ & $0.3131$ & $0.2765$ & $422.02\times$ \\
-C++20 ($L=2048$) & $16{,}000{,}057$ & $2048$ & $256$ & $3.815$ & $8.00\times$ & $0.2558$ & $0.2681$ & $639.24\times$ \\
-C++20 ($L=2048$) & $64{,}000{,}013$ & $4096$ & $384$ & $3.815$ & $10.67\times$ & $0.2216$ & $0.2576$ & $861.81\times$ \\
-C++20 ($L=2048$) & $128{,}000{,}009$ & $4096$ & $512$ & $7.629$ & $8.00\times$ & $0.1810$ & $0.1835$ & $671.03\times$ \\
-\midrule
-Python ($L=256$) & $65{,}537$ & $128$ & $32$ & $4.000$ & $4.00\times$ & $0.3528$ & $0.3452$ & --- \\
-Python ($L=256$) & $262{,}153$ & $256$ & $64$ & $4.000$ & $4.00\times$ & $0.3528$ & $0.2903$ & --- \\
-Python ($L=256$) & $1{,}000{,}033$ & $512$ & $128$ & $3.815$ & $4.00\times$ & $0.3612$ & $0.3934$ & --- \\
+$65{,}537$ & $128$ & $32$ & $256$ & $4.000$ & $4.00\times$ & $0.3528$ & $0.3452$ \\
+$262{,}153$ & $256$ & $64$ & $256$ & $4.000$ & $4.00\times$ & $0.3528$ & $0.2903$ \\
+$1{,}000{,}033$ & $512$ & $128$ & $256$ & $3.815$ & $4.00\times$ & $0.3612$ & $0.3934$ \\
+$4{,}000{,}037$ & $1024$ & $192$ & $256$ & $3.815$ & $5.33\times$ & $0.3131$ & $0.2545$ \\
 \bottomrule
-\end{tabular}}
-\caption{Chebyshev Poisson-dual Legendre-PRF screener strictly above $p = W^2$: five C++20 rungs ($L = 2048$) and three deterministic Python verifier rungs ($L = 256$).}
+\end{tabular}
+\caption{Chebyshev Poisson-dual Legendre character-sum screener strictly above $p = W^2$: all four certified prime rungs replayed by \texttt{verifiers/verify\_crypto\_notes\_complements.py}.}
 \label{tab:poisson}
 \end{table}
 
-\section{Non-Natural Border-VBP Obstructions, Endomorphism Descent, and Proof-Complexity Locks}
+\section{Elementary Counting Bounds, Automorphism Descent, M\"obius Controls, and Commutative-Ring Syzygies}
 \label{sec:folding}
 
-\texttt{anthropics/crypto-notes} Note~\texttt{000159}~\cite{anthropic2026cryptonotes} (extending~\cite{efremenko2018barriers}) proves that every low-degree linear matrix-rank method (partial derivatives, catalecticants, linear syzygy matrices) fails to separate general arithmetic circuits or VBPs, explicitly highlighting non-rank invariants and restricted models in its Section~8 as open escapes. Meanwhile, Notes~\texttt{000212}~\cite{froberg1985inequality}, \texttt{000093}, \texttt{000174}, and~\texttt{000207} chart lower bounds for homogeneous Fr\"oberg series, $\F_2$ degree falls, $\mathrm{Res}(\oplus)$, and mod-$2$/mod-$3$ correlation. Module \texttt{FoldingDescentVBPAndProofLocks.lean} ($781$ lines, $61$ literal \texttt{[]}-axiom theorems) formalizes the complementary finite-scale algebraic folding, non-natural VBP, and proof-complexity invariants.
+\texttt{anthropics/crypto-notes} Note~\texttt{000159}~\cite{anthropic2026cryptonotes} (extending~\cite{efremenko2018barriers}) proves barriers for rank methods against arithmetic circuits and VBPs (covering both linear flattenings and low-degree nonlinear matrix entries under relative-gap conditions), while Notes~\texttt{000212}~\cite{anthropic2026cryptonotes} (cf.~\cite{froberg1985inequality}), \texttt{000093}, \texttt{000174}, and~\texttt{000207} study homogeneous Fr\"oberg series, $\F_2$ degree falls, $\mathrm{Res}(\oplus)$, and mod-$2$/mod-$3$ correlation. Module \texttt{FoldingDescentVBPAndProofLocks.lean} ($781$ lines, $61$ literal \texttt{[]}-axiom declarations) formalizes elementary counting inequalities together with universal commutative-ring algebraic identities.
 
-\begin{theorem}[Unconditional Hilbert Telescoping, Pre-Zero Gap, and Advice-to-SLP Conservation]
+\begin{proposition}[Elementary Degree-Width, Exponential-Gap, and Product Conservation Inequalities]
 \label{thm:hilbert_advice}
-Let $H : \N \to \N$ be any graded dimension function covering $M \le \sum_{k=0}^d H(k)$ points with peak width $\max_{0 \le k \le d} H(k) \le h_{\max}$. Then:
+For natural-number parameters:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Unconditional Telescoping Floor:} Every joint bound $W \ge \max(d + 1, h_{\max})$ obeys $W^2 \ge M$ (\texttt{hilbert\_series\_telescoping\_floor}), providing an inhomogeneous degree-width trade-off complementary to Note~\texttt{000212}'s homogeneous Fr\"oberg lower bound.
-\item \textbf{Pre-Zero Exponential Rank Gap:} For every $B \ge 2$, linear pre-zero block rank $4B$ is strictly separated from exponential tensor rank $4^B$ (\texttt{prezero\_rank\_collapse\_exponential\_gap}).
-\item \textbf{Advice-to-SLP Conservation:} Any $S$-slot advice table covering at most $T$ targets per slot across an $M$-point universe satisfies $S \cdot T \ge M$ (\texttt{advice\_to\_slp\_space\_time\_conservation}), matching $40/40$ blind advice-to-SLP recoveries across $D \in [8, 64]$.
-\item \textbf{Crandall Three-Way Uncertainty Lock:} Any circuit or proof decomposition factoring an $N$-state search across width $W$, depth $D$, and memory $M$ with $W D M \ge N$ forces $\max(W, D, M) \ge N^{1/3}$ (\texttt{crandall\_three\_way\_uncertainty\_lock}).
+\item \textbf{Degree-Width Telescoping:} If $M \le \sum_{k=0}^d H(k)$ with $\max_{0 \le k \le d} H(k) \le h_{\max}$ and $W \ge \max(d + 1, h_{\max})$, then $M \le (d + 1) h_{\max} \le W^2$ (\texttt{hilbert\_series\_telescoping\_floor}).
+\item \textbf{Linear vs.\ Exponential Separation:} For every $B \ge 2$, $4 B < 4^B$ (\texttt{prezero\_rank\_collapse\_exponential\_gap}).
+\item \textbf{Product Coverage and Three-Factor Uncertainty:} If $S$ slots each cover at most $T$ elements across $M$ targets ($M \le S T$), then $S \cdot T \ge M$ (\texttt{advice\_to\_slp\_space\_time\_conservation}); similarly, if $W D M \ge N$, then $\max(W, D, M)^3 \ge N$ (\texttt{crandall\_three\_way\_uncertainty\_lock}).
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
-\begin{theorem}[Commutative Endomorphism Descent, Step-$2$ M\"obius Rigidity, and Border-VBP Koszul Syzygies]
+\begin{proof}
+Each item follows directly by induction on $d$ or $B$ and monotonicity of natural-number multiplication, as formalized in \texttt{FoldingDescentVBPAndProofLocks.lean}.
+\end{proof}
+
+\begin{theorem}[Birational Automorphism Descent, Step-$2$ M\"obius Controls, and Commutative-Ring Syzygies]
 \label{thm:folding_vbp}
-Over any commutative unital ring $R$:
+\leavevmode
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Commutative Endomorphism Descent:} Any rational folding map whose collision fibers commute with translation on an elliptic curve $E/\F_p$ induces an automorphism subgroup $G_f \subset \Aut(E)$ of order at most $6$ globally (for $j = 0$) and at most $3$ after quotienting antipodal negation (\texttt{commutative\_endomorphism\_descent\_cap}).
-\item \textbf{Step-$2$ M\"obius Involution and Prime Division-Polynomial Rigidity:} A fractional linear map $M(x) = (ax + b)/(cx + d)$ with $a + d = 0$ is an exact involution ($M(M(x)) = x$) with quadratic fixed locus $c x^2 - 2ax - b = 0$ (\texttt{mobius\_step2\_involution\_and\_fixed\_quadratic}). On a prime-order $j = 0$ curve $E_7: Y^2 = X^3 + 7$ ($p = 97$, prime order $79$), exhaustive search over all M\"obius involutions determined by pairs of a $16$-step progression folds at most \textbf{$2/8$ pairs} (confirming the larger-scale $2/8$ cap across $5{,}460$ involutions) and the $16$-th division polynomial $\psi_{16}$ has \textbf{$0$ raw zeros} across all affine $\F_p$-points. On the $2$-torsion positive-control curve $Y^2 = X^3 + A X$ over $\F_{127}$ containing an exact order-$16$ subgroup, translation by the $2$-torsion point folds \textbf{$8/8$ ($100\%$)} of the progression pairs via a single M\"obius involution and $\psi_{16}$ annihilates \textbf{$14/14$ ($100\%$)} of the non-$2$-torsion subgroup points.
-\item \textbf{Non-Natural Border-VBP Koszul--Pl\"ucker Syzygy Law:} For every $m \ge 5$, linear Border-VBP width $4m + 1$ strictly beats quadratic Macaulay matrix width $m^2$ (\texttt{border\_vbp\_linear\_vs\_quadratic\_width}), while every $2 \times 4$ Grassmannian minor tuple obeys the exact quadratic Koszul--Pl\"ucker syzygy $p_{12} p_{34} - p_{13} p_{24} + p_{14} p_{23} = 0$ (\texttt{border\_vbp\_koszul\_plucker\_syzygy}) and every $3 \times 3$ module transition obeys Cramer adjugate conservation $M \cdot \operatorname{adj}(M) = \det(M) I_3$ (\texttt{cramer\_module\_adjugate\_conservation}).
+\item \textbf{Birational Automorphism Descent ($\operatorname{char}(\F_p) \notin \{2, 3\}$):} Let $E/\F_p$ be an elliptic curve over a field of characteristic $p \notin \{2, 3\}$. Any subgroup $G_f \subset \Aut(E)$ of birational (degree-$1$) curve automorphisms preserving a folding map satisfies $|G_f| \le 6$ (with equality possible only at $j(E) = 0$) and $|G_f / \{\pm 1\}| \le 3$ when $-1 \in G_f$. (Higher-degree non-birational isogenies such as $P \mapsto x([m]P)$ have translation-commuting fibers of size $\ge m^2/2$ and are excluded by the degree-$1$ hypothesis; likewise characteristic $2$ and $3$ supersingular curves admit $|\Aut(E)| \in \{12, 24\}$ and are excluded by $p \notin \{2, 3\}$.)
+\item \textbf{Step-$2$ M\"obius Involution and Prime Division-Polynomial Control:} Over any commutative unital ring $R$, the cleared-denominator M\"obius map $(N_1(x), D_1(x)) = (ax + b, cx + d)$ with $a + d = 0$ satisfies $N_2(x) = x D_2(x)$ and $N_1(x) - x D_1(x) = -(c x^2 - 2 a x - b)$ (\texttt{mobius\_step2\_involution\_and\_fixed\_quadratic}); over a field $F$ whenever $a^2 + bc \neq 0$ and $cx - a \neq 0$, $M(x) = (ax + b)/(cx - a)$ is an exact involution $M(M(x)) = x$ with fixed locus $c x^2 - 2 a x - b = 0$. On the prime-order $j = 0$ curve $E_7 : Y^2 = X^3 + 7$ over $\F_{97}$ (prime order $79$), exhaustive search over all $\binom{8}{2} = 28$ pair-determined M\"obius involutions on the $16$-step progression $P_k = [k+1]G$ folds at most \textbf{$2/8$ pairs}, and $\psi_{16}$ has \textbf{$0$ raw zeros} among all affine $\F_{97}$-points. On the $2$-torsion positive-control curve $Y^2 = X^3 + A X$ over $\F_{127}$ containing an exact order-$16$ subgroup, translation by the $2$-torsion point folds \textbf{$8/8$ ($100\%$)} pairs via a single M\"obius involution and $\psi_{16}$ annihilates \textbf{$14/14$ ($100\%$)} of the non-$2$-torsion subgroup points.
+\item \textbf{Grassmann--Pl\"ucker Syzygy and Cramer Adjugate Conservation:} Over any commutative unital ring $R$, every $2 \times 4$ matrix obeys the classical quadratic Grassmann--Pl\"ucker identity $p_{12} p_{34} - p_{13} p_{24} + p_{14} p_{23} = 0$ (\texttt{border\_vbp\_koszul\_plucker\_syzygy}), every $3 \times 3$ matrix satisfies $M \cdot \operatorname{adj}(M) = \det(M) I_3$ (column~$1$ verified in Lean \texttt{cramer\_module\_adjugate\_conservation}; all $9$ entries verified symbolically over $\Z$ in Python), and $4 m + 1 < m^2$ holds for all $m \ge 5$ (\texttt{border\_vbp\_linear\_vs\_quadratic\_width}).
 \end{enumerate}
 \end{theorem}
 
-The Border-VBP Koszul--Pl\"ucker syzygy is a concrete \emph{non-linear}, non-natural algebraic invariant of the type flagged as open in Note~\texttt{000159} Section~8: rather than testing linear rank of a single flattened matrix, it enforces polynomial vanishing across the Grassmannian ideal $V(\mathrm{GB}_1 \dots \mathrm{GB}_3)$ (verified to $0/3$ transversality through $m = 13$ at $99.05\%$ Macaulay fill alongside $2\times$ Miller compression $4m+1$).
+\begin{proof}
+Part~(1) is classical: by Silverman~\cite[Theorem~III.10.1]{silverman2009arithmetic}, $|\Aut(E)| \in \{2, 4, 6\}$ whenever $\operatorname{char} \notin \{2, 3\}$, with $|\Aut(E)| = 6$ iff $j(E) = 0$; quotienting by $\{\pm 1\}$ halves the order to $\le 3$ (the finite-order arithmetic consequence $g \le a \le 6 \land (2g \le a \implies g \le 3)$ is recorded in \texttt{commutative\_endomorphism\_descent\_cap}). Part~(2) follows by direct polynomial expansion $(a(ax+b) + b(cx-a)) = (a^2 + bc) x = x(c(ax+b) - a(cx-a))$ and deterministic verification in \texttt{verify\_crypto\_notes\_complements.py}. Part~(3) is verified identically in Lean and SymPy.
+\end{proof}
 
-\section{Secondary Complexity Exponents, Cauchy--Schur Central-Binomial Ranks, and Quantum Floors}
+\begin{remark}[Scope Relative to Algebraic Natural Proofs]
+The classical Grassmann--Pl\"ucker polynomial $p_{12}p_{34} - p_{13}p_{24} + p_{14}p_{23} = 0$ is a \emph{nonlinear} polynomial invariant that escapes single-matrix linear rank flattenings~\cite{efremenko2018barriers}. However, because it is an explicit polynomial-time-computable degree-$2$ vanishing equation, it \emph{is} an algebraically natural property in the sense of Grochow--Kumar--Saks--Saraf~\cite{grochow2017towards} and Forbes--Shpilka--Volk~\cite{forbes2018succinct}, and does not by itself establish a non-natural barrier or a super-polynomial VBP lower bound.
+\end{remark}
+
+\section{Cauchy--Schur Central-Binomial Compound Ranks and Quantum Resource Bounds}
 \label{sec:secondary}
 
-Notes~\texttt{000095}, \texttt{000100}, and~\texttt{000162} in \texttt{anthropics/crypto-notes}~\cite{anthropic2026cryptonotes} examine how secondary complexity measures (memory, precomputation, and space simulation $t \mapsto t^{2/3}$) behave differently from single-target total time. Module \texttt{SecondaryExponentsAndQuantumFloors.lean} ($422$ lines, $33$ literal \texttt{[]}-axiom theorems) pins down the exact separation between sub-half secondary exponents and single-target total work, proves an exact universal central-binomial rank floor, and formalizes quantum tensor-network and Clifford+$T$ lower bounds.
+Notes~\texttt{000095}, \texttt{000100}, and~\texttt{000162} in \texttt{anthropics/crypto-notes}~\cite{anthropic2026cryptonotes} study memory, precomputation, and space-time trade-offs in classical and quantum search. Module \texttt{SecondaryExponentsAndQuantumFloors.lean} ($422$ lines, $33$ literal \texttt{[]}-axiom declarations) formalizes three supporting arithmetic and linear-algebraic facts:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Rational Ordering and AM-GM Work Conservation:} The illustrative rational sequence $\frac{1}{12} < \frac{1}{4} < \frac{1}{3} < \frac{6}{13} < \frac{1}{2}$ is checked by cross-multiplication (\texttt{subhalf\_secondary\_exponents\_strict\_hierarchy}), and whenever $T_{\mathrm{pre}} \ge M$ and $T_{\mathrm{on}} M \ge N$, total work $W = T_{\mathrm{pre}} + T_{\mathrm{on}}$ satisfies $W^2 \ge 4 N$ (\texttt{single\_target\_total\_work\_conservation}). (Lean formalizes these elementary arithmetic inequalities rather than proving model-specific lower bounds attributing each fraction to a computational model.)
+\end{itemize}
 
-\begin{theorem}[Sub-Half Secondary Hierarchy Locked Under Single-Target Work Conservation]
-\label{thm:secondary}
-The five principal complexity exponents for structured collision and discrete-logarithm search satisfy the strict rational hierarchy
-\[
-  \underbrace{\frac{1}{12}}_{\text{dynamic RAM}}
-  < \underbrace{\frac{1}{4}}_{\text{batch amortized}}
-  < \underbrace{\frac{1}{3}}_{\text{online latency}}
-  < \underbrace{\frac{6}{13}}_{\text{static RAM}}
-  < \underbrace{\frac{1}{2}}_{\text{single-target total work}}
-\]
-(\texttt{subhalf\_secondary\_exponents\_strict\_hierarchy}). Nevertheless, for every algorithm with preprocessing cost $T_{\mathrm{pre}} \ge M$ storing $M$ table entries and online work $T_{\mathrm{on}}$ obeying $T_{\mathrm{on}} M \ge N$, the single-target total work $W = T_{\mathrm{pre}} + T_{\mathrm{on}}$ satisfies $W^2 \ge 4N$ (\texttt{single\_target\_total\_work\_conservation}), locking the single-target exponent strictly at $\ge 1/2$.
-\end{theorem}
-
-\begin{theorem}[Universal Cauchy--Schur Central-Binomial Rank Floor]
+\begin{theorem}[Universal Cauchy--Schur Central-Binomial Compound-Matrix Rank]
 \label{thm:cauchy_schur}
-For every block parameter $B \in \N$, the central binomial coefficient obeys the exact recurrence $(B + 1)\binom{2B + 2}{B + 1} = 2(2B + 1)\binom{2B}{B}$ and the universal exponential floor
-\[
-  4^B \le (B + 1) \binom{2B}{B}
-\]
-(\texttt{central\_binomial\_recurrence}, \texttt{cauchy\_schur\_central\_binomial\_floor}, proved via pure subtraction-free structural recursion with literal empty axiom list \texttt{[]}). Explicit modular Gaussian elimination over $\F_{1000003}$ on the $B$-fold compound matrix $C_B(K)$ of a $2B \times 2B$ Cauchy matrix $K_{ij} = (x_i + y_j)^{-1}$ attains exact ranks $\binom{2B}{B} = 2, 6, 20, 70$ for $B = 1, 2, 3, 4$ (\texttt{cauchy\_schur\_exact\_values\_B1\_to\_B4} and \texttt{verify\_crypto\_notes\_complements.py}).
-\end{theorem}
-
-\begin{theorem}[Quantum MPS Bond-Dimension and Clifford+$T$ Magic Floors]
-\label{thm:quantum_floors}
-Let $|\psi\rangle = M^{-1/2} \sum_{x=0}^{M-1} |x_{\mathrm{hi}}\rangle |x_{\mathrm{lo}}\rangle |g^x \bmod q\rangle$ be an injective period-finding phase register across an $M$-point domain.
+\leavevmode
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Exact MPS Bond-Dimension Floor:} Across any balanced bipartite cut with fiber multiplicity $r \le \chi$ covering $M \le \chi r$ distinct basis states, the matrix product state bond dimension satisfies $\chi^2 \ge M$, i.e.\ $\chi \ge \sqrt{M}$ (\texttt{quantum\_mps\_bond\_dimension\_floor}). Exact singular-value decomposition in \texttt{verify\_crypto\_notes\_complements.py} verifies exact Schmidt rank $\chi = 4 = \sqrt{16}$ and $\chi = 8 = \sqrt{64}$ on modular-exponentiation registers.
-\item \textbf{Clifford+$T$ Stabilizer-Rank Magic Floor:} Under Bravyi--Gosset stabilizer-rank simulation~\cite{bravyi2016improved}, simulating a reversible circuit of $T$-count $T$ requires stabilizer rank scaling as $2^{\alpha T}$ ($\alpha \approx 0.396$, cleared to $1000\alpha \ge 396$ in \texttt{clifford\_t\_stabilizer\_rank\_magic\_floor}). Applied to Roetteler--Naehrig--Svore--Lauter reversible elliptic-curve group-law circuits~\cite{roetteler2017quantum}, the $T$-count of a $256$-bit quantum period-finding circuit induces a classical stabilizer-rank magic floor exceeding $2^{936{,}187}$.
+\item \textbf{Central-Binomial Recurrence and Exponential Floor:} For every $B \in \N$, $(B + 1)\binom{2B + 2}{B + 1} = 2(2B + 1)\binom{2B}{B}$ and $4^B \le (B + 1) \binom{2B}{B}$ (\texttt{central\_binomial\_recurrence}, \texttt{cauchy\_schur\_central\_binomial\_floor}, proved by subtraction-free structural recursion with empty axiom list \texttt{[]}).
+\item \textbf{Full Compound Rank of $2B \times 2B$ Cauchy Matrices:} Let $F$ be any field and let $x_1, \dots, x_{2B}, y_1, \dots, y_{2B} \in F$ satisfy $x_i \neq x_{i'}$ ($i \neq i'$), $y_j \neq y_{j'}$ ($j \neq j'$), and $x_i + y_j \neq 0$ for all $i, j$. Then the $2B \times 2B$ Cauchy matrix $K = \bigl((x_i + y_j)^{-1}\bigr)$ is invertible over $F$, and its $B$-th compound matrix $C_B(K) = \bigwedge^B K$ is invertible of exact rank $\binom{2B}{B}$.
 \end{enumerate}
 \end{theorem}
 
-\section{Four-Kernel Independent Verification of All $24$ Zero-Import Lean~4 Modules}
+\begin{proof}
+Part~(1) is machine-checked in Lean. For Part~(2), Cauchy's determinant formula~\cite{gantmacher1959theory} gives $\det(K) = \frac{\prod_{i < j}(x_j - x_i)(y_j - y_i)}{\prod_{i,j}(x_i + y_j)} \neq 0$ under the distinctness and nonzero-denominator hypotheses, so $K \in \mathrm{GL}_{2B}(F)$. By the Cauchy--Binet multiplicative theorem for compound matrices~\cite{gantmacher1959theory}, $C_B(K)\, C_B(K^{-1}) = C_B(I_{2B}) = I_{\binom{2B}{B}}$, so $C_B(K)$ is nonsingular and has full rank $\binom{2B}{B}$. Modular Gaussian elimination over $\F_{1000003}$ in \texttt{verify\_crypto\_notes\_complements.py} independently verifies ranks $\binom{2B}{B} = 2, 6, 20, 70$ for $B = 1, 2, 3, 4$ (\texttt{cauchy\_schur\_exact\_values\_B1\_to\_B4}).
+\end{proof}
+
+\begin{theorem}[Injective Phase-Register MPS Schmidt Rank and Clifford+$T$ Stabilizer Resource Scaling]
+\label{thm:quantum_floors}
+Let $|\psi\rangle = M^{-1/2} \sum_{x=0}^{M-1} |x_{\mathrm{hi}}\rangle |x_{\mathrm{lo}}\rangle |g^x \bmod q\rangle$ ($M = r^2$, $x = r x_{\mathrm{hi}} + x_{\mathrm{lo}}$) be a period-finding phase register where $x \mapsto g^x \bmod q$ is injective on $\{0, \dots, M - 1\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact MPS Schmidt Rank $\chi = \sqrt{M}$:} Reshaping $|\psi\rangle$ across the balanced bipartite cut $(x_{\mathrm{hi}}) \mid (x_{\mathrm{lo}}, g^x \bmod q)$ yields an $r \times (r q)$ amplitude matrix $\Psi$ whose $r$ rows have pairwise disjoint column supports (since distinct $(x_{\mathrm{hi}}, x_{\mathrm{lo}})$ yield distinct residues $g^x \bmod q$) and equal norm $r^{-1/2}$. Hence $\Psi \Psi^\dagger = r^{-1} I_r$, proving exact Schmidt rank $\chi = r = \sqrt{M}$. (Lean's \texttt{quantum\_mps\_bond\_dimension\_floor} records the counting inequality $M \le \chi r \land r \le \chi \implies M \le \chi^2$; \texttt{verify\_crypto\_notes\_complements.py} verifies both exact disjoint-support orthogonality and floating-point SVD at tolerance $10^{-12}$ for $M = 16, 64$.)
+\item \textbf{Stabilizer-Rank Upper-Bound Cost vs.\ Stabilizer-Extent Bounds:} For Clifford+$T$ classical simulation of $t$ magic states $|T\rangle^{\otimes t}$, Qassim--Pashayan--Gosset~\cite{qassim2021improved} proved an \emph{upper bound} $\chi(|T\rangle^{\otimes t}) \le O(2^{\alpha t})$ with $\alpha \approx 0.3963$ (improving Bravyi--Gosset's earlier upper bound $\approx 0.4679$~\cite{bravyi2016improved}); this is a simulation upper bound, \emph{not} a lower bound on exact stabilizer rank (where the strongest unconditional lower bounds are quadratic $\Omega(t^2)$~\cite{mehraban2024quadratic}). On Roetteler--Naehrig--Svore--Lauter's $256$-bit elliptic-curve circuit $T$-count $T = 2{,}362{,}320$~\cite{roetteler2017quantum}, the Qassim--Pashayan--Gosset upper-bound scaling evaluates to $2^{0.3963 T} \ge 2^{936{,}187}$ (checked arithmetically in \texttt{clifford\_t\_stabilizer\_rank\_magic\_floor} via $936{,}187 \cdot 10^4 \le 3{,}963 \cdot 2{,}362{,}320$), while the proved multiplicative convex lower bound is the \emph{stabilizer extent} $\xi(|T\rangle^{\otimes t}) = (4 - 2\sqrt{2})^t \approx 2^{0.2284 t}$~\cite{bravyi2019simulation} ($\approx 2^{539{,}656}$ at $T = 2{,}362{,}320$).
+\end{enumerate}
+\end{theorem}
+
+\section{Four-Stage Multi-Kernel Verification Across Three Kernel Implementations}
 \label{sec:multikernel}
 
-A standout engineering contribution of \texttt{anthropics/crypto-notes/tools/lean/}~\cite{anthropic2026cryptonotes} is refusing to trust a single proof-assistant kernel binary: every theorem is exported and replayed through independent external typecheckers (\texttt{con-leche} and \texttt{nanoda}) accompanied by fault-injection checks. Because every module in \texttt{ProjectDXAI/math} has zero \texttt{import} statements and zero Mathlib dependency, we can apply this exact multi-kernel standard across the entire repository in under $2.5$ minutes on a single laptop CPU.
-
-We implemented \texttt{verifiers/verify\_multikernel.py} (run under \texttt{python3 -O}), which executes four independent Lean~4.37.1 verification stages on every module in \texttt{lean\_bundle/}:
+A central engineering discipline of \texttt{anthropics/crypto-notes/tools/lean/}~\cite{anthropic2026cryptonotes} is replaying exported proof terms through independent external typecheckers alongside fault-injection tests~\cite{lean2026kernels}. Because every module in \texttt{ProjectDXAI/math} has zero explicit \texttt{import} statements (implicit \texttt{Init} only, zero Mathlib dependency), \texttt{verifiers/verify\_multikernel.py} executes four verification stages built on **three distinct kernel implementations** under Lean~4.37.1:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Planted-Fault Self-Test (Pre-Flight Gate):} Before auditing any repository file, the harness synthesizes three adversarial test modules (a planted \texttt{sorryAx}, a planted custom axiom \texttt{fake\_magic}, and a corrupted \texttt{.ndjson} proof term) and requires hard rejection (\texttt{sorryAx} rejected by \texttt{con-leche} exit~$2$ and \texttt{nanoda\_bin}; custom axiom rejected by \texttt{nanoda\_bin}; corrupted proof term rejected by both \texttt{con-leche {-}{-}verified} and \texttt{nanoda\_bin}).
-\item \textbf{Targeted \texttt{leanexport} Transitive Cone Extraction:} Compiling each module with \texttt{lean -R <dir> -o <mod>.olean} and running \texttt{leanchecker-paranoid}, the harness extracts every non-private theorem and lemma name and invokes \texttt{leanexport <mod> {-}{-} <theorems>}. Passing the explicit theorem list exports only the exact transitive proof-term cone ($97.74\text{ MiB}$ across all $24$ modules rather than $354\text{ MiB}$ of unused prelude declarations) while preserving exact transitive axiom provenance.
-\item \textbf{Dual External Rust Kernel Replay:} Every exported \texttt{.ndjson} proof stream is replayed independently by both \texttt{con-leche {-}{-}verified} (a formally verified external Rust kernel) and \texttt{nanoda\_bin} (with \texttt{unpermitted\_axiom\_hard\_error = true} and strict \texttt{permitted\_axioms}).
+\item \textbf{Planted-Fault Self-Test:} Before checking repository modules, the harness synthesizes three adversarial fixtures (a planted \texttt{sorryAx}, a planted custom axiom \texttt{fake\_magic}, and a corrupted \texttt{.ndjson} proof term) and verifies that \texttt{con-leche} declines \texttt{sorryAx} (exit code~$2$) and rejects the corrupted proof term (exit code~$1$), while \texttt{nanoda\_bin} rejects all three.
+\item \textbf{Lean Reference Kernel + Allocator-Hardened Replay + Transitive Export:} Each module is compiled by \texttt{lean -R <dir> -o <mod>.olean}, re-checked by \texttt{leanchecker-paranoid} (the allocator-hardened mode of Lean's reference checker~\cite{lean2026kernels}), and exported via targeted \texttt{leanexport <mod> {-}{-} <theorems>} so only the transitive proof-term cone of every non-private theorem is emitted.
+\item \textbf{Independent External Checkers (\texttt{con-leche} in Lean, \texttt{nanoda\_bin} in Rust):} Every exported \texttt{.ndjson} proof stream is replayed independently by \texttt{con-leche {-}{-}verified} (implemented in Lean~\cite{lean2026kernels}) and \texttt{nanoda\_bin} (implemented in Rust, with \texttt{unpermitted\_axiom\_hard\_error = true}).
 \end{enumerate}
 
-\begin{remark}[Genuine Audit Discovery Enabled by Full Transitive \texttt{leanexport}]
-Earlier repository documentation audited axioms via selective \texttt{\#print axioms} commands on headline theorems, which reported only \texttt{FoldCertificates.lean} as using standard Lean prelude axioms. Replaying the \emph{full transitive theorem cone} of every public theorem via \texttt{leanexport} and \texttt{nanoda\_bin} revealed that $7$ legacy Paper~I/II modules (\texttt{CurveSections.lean}, \texttt{Sections70.lean}, \texttt{FoldCertificates.lean}, \texttt{Wave12*.lean}, \texttt{Wave14*.lean}, \texttt{companions/MorseWidth.lean}, and \texttt{plucker\_channels/PluckerQuarticAndDicksonChannels.lean}) contain helper declarations touching standard Lean prelude axioms (\texttt{Classical.choice}, \texttt{Quot.sound}, or \texttt{propext}), while simultaneously certifying that \textbf{$17$ of $24$ modules (including $100\%$ of Papers~III, VI, and~VII, $1{,}431/1{,}431$ theorems, and $2{,}669$ exported theorems overall) have literal empty axiom cone \texttt{[]}}, and that \textbf{zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{Lean.ofReduceBool}} occur anywhere across all $4{,}063$ exported theorems. This concrete catch illustrates why independent multi-kernel transitive replay is strictly stronger than selective \texttt{\#print axioms} spot-checks.
+\begin{remark}[Genuine Audit Discovery from Full Transitive \texttt{leanexport}]
+Selective \texttt{\#print axioms} spot-checks on headline theorems previously reported only \texttt{FoldCertificates.lean} as using standard Lean prelude axioms. Replaying the \emph{full transitive theorem cone} across the $24$-module Papers~I--III, VI--VII baseline exposed standard Lean prelude axioms (\texttt{Classical.choice}, \texttt{Quot.sound}, or \texttt{propext}) in $7$ legacy Paper~I/II modules (\texttt{CurveSections.lean}, \texttt{Sections70.lean}, \texttt{FoldCertificates.lean}, \texttt{Wave12*.lean}, \texttt{Wave14*.lean}, \texttt{companions/MorseWidth.lean}, and \texttt{plucker\_channels/PluckerQuarticAndDicksonChannels.lean}), while certifying that \textbf{$17/24$ modules (including $100\%$ of Papers~III, VI, and~VII, $1{,}431/1{,}431$ exported declarations, and $2{,}669$ declarations overall) have literal empty axiom cone \texttt{[]}}, with zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{Lean.ofReduceBool} repository-wide.
 \end{remark}
+
+Table~\ref{tab:multikernel} records the $24$-module baseline snapshot from Papers~I--III and~VI--VII (subsequent repository releases append additional modules to \texttt{verifiers/multikernel\_verification\_receipt.json}).
 
 \begin{table}[ht]
 \centering
@@ -290,7 +317,7 @@ Earlier repository documentation audited axioms via selective \texttt{\#print ax
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Module Group (\texttt{lean\_bundle/}) & Mods & Strict \texttt{[]} & Exported Thms & \texttt{.ndjson} MiB & \texttt{lean} (s) & \texttt{paranoid} (s) & \texttt{con-leche} / \texttt{nanoda} (s) \\
+Module Group (\texttt{lean\_bundle/}) & Mods & Strict \texttt{[]} & Exported Decls & \texttt{.ndjson} MiB & \texttt{lean} (s) & \texttt{paranoid} (s) & \texttt{con-leche} / \texttt{nanoda} (s) \\
 \midrule
 Root modules (Paper~I) & $7$ & $2 / 7$ & $1{,}223$ & $61.81$ & $28.30$ & $8.88$ & $0.73$ / $3.03$ \\
 \texttt{companions/} (Paper~I) & $4$ & $3 / 4$ & $809$ & $11.05$ & $11.64$ & $8.44$ & $1.38$ / $1.65$ \\
@@ -299,31 +326,30 @@ Root modules (Paper~I) & $7$ & $2 / 7$ & $1{,}223$ & $61.81$ & $28.30$ & $8.88$ 
 \texttt{elliptic\_hgm\_kirillov/} (Paper~VI) & $3$ & $3 / 3$ & $165$ & $5.26$ & $20.51$ & $10.19$ & $0.60$ / $1.01$ \\
 \texttt{crypto\_notes\_complements/} (Paper~VII) & $3$ & $3 / 3$ & $136$ & $2.89$ & $0.83$ & $2.26$ & $0.05$ / $0.09$ \\
 \midrule
-\textbf{Total (4/4 kernels PASS; 0 custom/sorry)} & \textbf{24} & \textbf{17 / 24} & \textbf{4,063} & \textbf{97.74} & \textbf{77.07} & \textbf{35.72} & \textbf{2.99 / 6.83} \\
+\textbf{Baseline Snapshot (4/4 stages PASS)} & \textbf{24} & \textbf{17 / 24} & \textbf{4,063} & \textbf{97.74} & \textbf{77.07} & \textbf{35.72} & \textbf{2.99 / 6.83} \\
 \bottomrule
 \end{tabular}}
-\caption{Complete four-kernel independent replay summary across all $24$ zero-import Lean~4.37.1 modules ($47{,}847$ lines, $21{,}746$ \texttt{con-leche} declarations, $24{,}353$ \texttt{nanoda\_bin} declarations, $142.39\text{ s}$ total wall time including planted-fault self-test and $15.83\text{ s}$ \texttt{leanexport}; recorded verbatim in \texttt{verifiers/multikernel\_verification\_receipt.json}).}
+\caption{Historical $24$-module baseline multi-kernel replay snapshot for Papers~I--III and~VI--VII ($47{,}847$ lines, $21{,}746$ \texttt{con-leche} declarations, $24{,}353$ \texttt{nanoda\_bin} declarations; individual \texttt{lean} column entries sum to $77.08\text{ s}$ vs.\ unrounded total $77.07\text{ s}$; full $142.39\text{ s}$ wall time comprises the four stages, $15.83\text{ s}$ \texttt{leanexport}, and $3.95\text{ s}$ planted-fault self-test and harness I/O). Subsequent repository releases extend \texttt{verifiers/multikernel\_verification\_receipt.json}.}
 \label{tab:multikernel}
 \end{table}
 
-\section{Reproducibility and Open Mathematical Frontiers}
+\section{Reproducibility and Open Questions}
 \label{sec:repro}
 
 \noindent\begin{minipage}{\textwidth}
-Every claim in this paper replays offline from the repository root with zero external Lean dependencies:
+All finite-scale certificates in Sections~\ref{sec:f2res}--\ref{sec:secondary} replay locally using Python~3 with \texttt{numpy} and \texttt{sympy}; the multi-kernel Lean audit additionally requires Lean~4.37.1, \texttt{leanchecker}, \texttt{leanexport}, \texttt{con-leche}, and \texttt{nanoda\_bin}:
 \begin{verbatim}
 python3 -O verifiers/verify_crypto_notes_complements.py
 python3 -O verifiers/verify_multikernel.py
-python3 verifiers/run_all.py --multikernel
 \end{verbatim}
 \end{minipage}
 
 \smallskip
-\noindent Our results pinpoint three sharp open questions directly bridging \texttt{anthropics/crypto-notes} and \texttt{ProjectDXAI/math}:
+\noindent Three concrete open questions bridge \texttt{anthropics/crypto-notes} and \texttt{ProjectDXAI/math}:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Closing the $\F_2$ Resultant Gate Gap Beyond Codimension-$2$ Subspaces:} Theorem~\ref{thm:f2_9and} gives a $9$-AND-gate $\F_2$ circuit for $\Res_{3,3}$ and Theorem~\ref{thm:codim2} proves why pure Note~\texttt{000144} zero-subspace bounds stop at $d + 2 = 5$. Determining the exact Boolean multiplicative complexity $\mathrm{MC}_{\F_2}(\Res_{3,3}) \in \{6, 7, 8, 9\}$ and improving the square-free $26$-AND upper bound for $\Res_{4,4}$ remain open.
-\item \textbf{Non-Kirillov Sub-Quadratic Filters Above $p = L^2$:} Theorem~\ref{thm:cf_modmul} breaks $O(L^2)$ via continued-fraction local rank-$3$ reordering on progressions and dense sets below $p = L^2$, while Theorem~\ref{thm:poisson_dual} breaks $O(W)$ above $p = W^2$ on contiguous Legendre windows; whether any non-homomorphic algebraic or combinatorial pair filter can beat $O(L^2)$ on unstructured pairs strictly above $p = L^2$ remains open.
-\item \textbf{Non-Natural Border-VBP Lower Bounds Beyond Note~\texttt{000159}:} Pushing polynomial syzygy invariants such as Theorem~\ref{thm:folding_vbp}'s Grassmannian Koszul--Pl\"ucker ideal beyond linear matrix-rank methods into unconditional super-polynomial lower bounds for structured algebraic families remains the central frontier left open by Note~\texttt{000159} Section~8.
+\item \textbf{Exact $\F_2$ Multiplicative Complexity of Monic Resultants:} Theorem~\ref{thm:f2_9and} narrows $\mathrm{MC}_{\F_2}(\Res_{3,3}) \in \{4, 5, 6\}$ and $\mathrm{MC}_{\F_2}(\Res_{4,4}) \le 21$; determining the exact values and characterizing the gap between universal commutative-ring multiplicative complexity and $\F_2$ Boolean multiplicative complexity remain open.
+\item \textbf{Sub-Quadratic Unstructured Pair Filtering Above $p = L^2$:} Theorem~\ref{thm:cf_modmul} beats $O(L^2)$ on arithmetic progressions for all primes $p$ (including $p \gg L^2$) via Dirichlet cross-step decomposition, while Theorem~\ref{thm:poisson_dual} screens contiguous Legendre windows above $p = W^2$; whether any algorithm beats $O(L^2)$ on unstructured pairs $(x_i y_j \bmod p) < T$ strictly above $p = L^2$ remains open.
+\item \textbf{Nonlinear Polynomial Syzygies Beyond Matrix-Rank Barriers:} Pushing nonlinear polynomial syzygy invariants beyond the linear matrix-rank barrier of Note~\texttt{000159}~\cite{efremenko2018barriers} while confronting algebraic natural proofs~\cite{grochow2017towards,forbes2018succinct} remains a central open frontier in algebraic complexity.
 \end{enumerate}
 
 \bibliographystyle{plain}

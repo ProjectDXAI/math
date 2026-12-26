@@ -35,7 +35,7 @@ G_256 = (
 
 def require(cond: bool, msg: str) -> None:
     if not cond:
-        raise RuntimeError(f"PAPER VIII VERIFIER FAILED: {msg}")
+        raise RuntimeError(f"PAPER X VERIFIER FAILED: {msg}")
 
 
 def ec_add(P, Q, p: int):
@@ -228,22 +228,128 @@ def verify_section3_k3_identities_and_pell() -> dict[str, object]:
     gh_norm = ((HG[0] * HG[0] * inv_2yh) % P_256, (-2 * HG[0] * inv_2yh) % P_256, (-2 * inv_2yh) % P_256)
     require(k3_mul_mod(gh_norm, gh_norm, 7, P_256) == (G_256[0], P_256 - 1, 0), "256-bit K_3 halving square root mismatch")
 
-    # 4. Border-VBP Koszul Jacobian law check
+    # 4. Border-VBP Koszul Jacobian law check:
+    # (a) Exact modular tangent-space Jacobian matrix rank computation over F_{1000003}
+    #     for homogeneous degree-d width-w VBPs in m+1 variables across d >= 4, w <= m + 1.
+    def gf_rank_mod(rows_mat: list[list[int]], mod_p: int) -> int:
+        A = [row[:] for row in rows_mat]
+        nrows = len(A)
+        ncols = len(A[0]) if nrows else 0
+        r = 0
+        for c in range(ncols):
+            piv = None
+            for i in range(r, nrows):
+                if A[i][c] % mod_p != 0:
+                    piv = i
+                    break
+            if piv is None:
+                continue
+            A[r], A[piv] = A[piv], A[r]
+            inv = pow(A[r][c], -1, mod_p)
+            A[r] = [(v * inv) % mod_p for v in A[r]]
+            for i in range(nrows):
+                if i != r and A[i][c] != 0:
+                    f = A[i][c]
+                    A[i] = [(A[i][j] - f * A[r][j]) % mod_p for j in range(ncols)]
+            r += 1
+        return r
+
+    def vbp_jacobian_rank_mod(w: int, d: int, m: int, mod_p: int = 1000003) -> int:
+        """Exact tangent-space Jacobian rank of a generic homogeneous width-w depth-d VBP in m+1 vars."""
+        v_cnt = m + 1
+        r_jac = random.Random(20261226 ^ (w << 16) ^ (d << 8) ^ m)
+        # Parameter matrices: L_0 (1 x w), M_1..M_{d-2} (w x w), R_{d-1} (w x 1), each linear in v_cnt vars
+        # Evaluate the polynomial map and its exact partial derivatives at N_pts random evaluation points
+        # over F_p (Schwartz-Zippel guarantees exact column rank equal to functional Jacobian rank).
+        n_params = (2 * w + (d - 2) * w * w) * v_cnt
+        n_mon = math.comb(m + d, d)
+        n_eval = min(n_mon, n_params) + 12
+        L0 = [[[r_jac.randrange(1, mod_p) for _ in range(v_cnt)] for _ in range(w)]]
+        mids = [
+            [[[r_jac.randrange(1, mod_p) for _ in range(v_cnt)] for _ in range(w)] for _ in range(w)]
+            for _ in range(d - 2)
+        ]
+        Rd = [[[r_jac.randrange(1, mod_p) for _ in range(v_cnt)] for _ in range(w)]]
+
+        def mat_mul(A, B):
+            ra, ca, cb = len(A), len(A[0]), len(B[0])
+            out = [[0] * cb for _ in range(ra)]
+            for i in range(ra):
+                for k in range(ca):
+                    aik = A[i][k]
+                    if aik:
+                        for j in range(cb):
+                            out[i][j] = (out[i][j] + aik * B[k][j]) % mod_p
+            return out
+
+        jac_rows = []
+        for _ in range(n_eval):
+            xv = [r_jac.randrange(1, mod_p) for _ in range(v_cnt)]
+            # Evaluate layer matrices at xv
+            A0 = [[sum(L0[0][j][t] * xv[t] for t in range(v_cnt)) % mod_p for j in range(w)]]
+            Ms = [
+                [[sum(mids[l][i][j][t] * xv[t] for t in range(v_cnt)) % mod_p for j in range(w)] for i in range(w)]
+                for l in range(d - 2)
+            ]
+            Ad = [[sum(Rd[0][i][t] * xv[t] for t in range(v_cnt)) % mod_p] for i in range(w)]
+            # Prefix products P[k] = A0 * M_0 * ... * M_{k-1} (1 x w)
+            pref = [A0]
+            for l in range(d - 2):
+                pref.append(mat_mul(pref[-1], Ms[l]))
+            # Suffix products S[k] = M_k * ... * M_{d-3} * Ad (w x 1)
+            suff = [None] * (d - 1)
+            suff[d - 2] = Ad
+            for l in range(d - 3, -1, -1):
+                suff[l] = mat_mul(Ms[l], suff[l + 1])
+            row = []
+            # d/d(L0[j, t]) = xv[t] * suff[0][j][0]
+            for j in range(w):
+                sj = suff[0][j][0]
+                for t in range(v_cnt):
+                    row.append((xv[t] * sj) % mod_p)
+            # d/d(mids[l][i, j, t]) = pref[l][0][i] * xv[t] * suff[l+1][j][0]
+            for l in range(d - 2):
+                p_vec = pref[l][0]
+                s_vec = suff[l + 1]
+                for i in range(w):
+                    pi = p_vec[i]
+                    for j in range(w):
+                        pij = (pi * s_vec[j][0]) % mod_p
+                        for t in range(v_cnt):
+                            row.append((pij * xv[t]) % mod_p)
+            # d/d(Rd[i, t]) = pref[d-2][0][i] * xv[t]
+            p_last = pref[d - 2][0]
+            for i in range(w):
+                pi = p_last[i]
+                for t in range(v_cnt):
+                    row.append((pi * xv[t]) % mod_p)
+            jac_rows.append(row)
+        return gf_rank_mod(jac_rows, mod_p)
+
+    vbp_live_ranks = {}
+    for w, d, m in [(2, 4, 3), (2, 5, 4), (3, 4, 4)]:
+        pred = min((2 * w + (d - 2) * w * w) * (m + 1) - (d + w - 2) * w * w, math.comb(m + d, d))
+        meas = vbp_jacobian_rank_mod(w, d, m)
+        require(meas == pred, f"Live VBP Jacobian rank mismatch at ({w},{d},{m}): {meas} != {pred}")
+        vbp_live_ranks[f"({w},{d},{m})"] = meas
+
+    # (b) Large-scale formula verification for (4,11,11) and (5,12,12)
     for w, d, m, expected in [(4, 11, 11, 1616), (5, 12, 12, 3005)]:
         val = (2 * w + (d - 2) * w * w) * (m + 1) - (d + w - 2) * w * w
-        require(val == expected, f"Border-VBP Koszul formula mismatch: {val} != {expected}")
+        require(val == expected and val <= math.comb(m + d, d), f"Border-VBP Koszul formula mismatch: {val} != {expected}")
 
     return {
         "universal_k3_rings_verified": ["Z", "Z/2^64Z", "F_p_256bit"],
         "paired_256bit_blocks_trace1_verified": 69,
         "halving_256bit_k3_sqrt_verified": True,
+        "border_vbp_live_jacobian_ranks": vbp_live_ranks,
         "border_vbp_koszul_m11_m12": [1616, 3005],
     }
 
 
 def verify_section4_zero_known_bit_gf2_solver() -> dict[str, object]:
     # Blind 256-bit recovery of a 28-bit effective locus inside a 56-bit interval [2^55, 2^56)
-    # with r = 27 unknown pairwise GF(2) parity constraints (0 known interior bits, full ~2^55 span!)
+    # with r = 27 known pairwise GF(2) parity constraints on unknown interior bits (full ~2^55 span!)
     rng = random.Random(2026122244)
     H = 56
     # Fix MSB b_55 = 1 so k in [2^55, 2^56); pair bits (1..27) with bits (28..54), leaving bit 0 free too -> 28 free bits!
@@ -318,7 +424,7 @@ def verify_section4_zero_known_bit_gf2_solver() -> dict[str, object]:
     require(recovered_k == k_true, f"Blind 56-bit zero-known-bit GF(2) recovery failed: {recovered_k} != {k_true}")
     return {
         "H_bits": H,
-        "unknown_gf2_relations_r": 27,
+        "known_gf2_relations_r": 27,
         "known_interior_bits": 0,
         "interval_span_log2": round(math.log2(span), 5),
         "mitm_states_evaluated": 2 * (1 << 14),

@@ -12,7 +12,7 @@ T.J. Barton.
 \newblock Compound {P}l{\"u}cker contraction for division-free resultants,
   bipartite separation rank of dynamical channels, and rank-2
   {C}auchy--{L}oewner complementarity.
-\newblock DX Research Group Preprint II, \texttt{ProjectDXAI/math}, 2026.
+\newblock Hexagon preprint hexagon:2612.08595, \texttt{ProjectDXAI/math}, 2026.
 
 \bibitem{barton2026paper1}
 T.J. Barton.
@@ -24,7 +24,7 @@ T.J. Barton.
 T.J. Barton.
 \newblock Exact finite-scale bounds and {1D/2D} algebraic-group obstructions
   for nodal and cuspidal {$L_q[1/2]$} elliptic-net algorithms.
-\newblock DX Research Group Preprint IV, \texttt{ProjectDXAI/math}, 2026.
+\newblock Hexagon preprint hexagon:2612.08561, \texttt{ProjectDXAI/math}, 2026.
 
 \bibitem{barton2026paper6}
 T.J. Barton.
@@ -32,20 +32,19 @@ T.J. Barton.
   {H}alphen--{G}auss--{M}anin $p$-curvature and double-pole crystalline
   stabilization, and affine {K}irillov factorization of elliptic chord-product
   kernels.
-\newblock DX Research Group Preprint VI, \texttt{ProjectDXAI/math}, 2026.
+\newblock Hexagon preprint hexagon:2612.08589, \texttt{ProjectDXAI/math}, 2026.
 
 \bibitem{barton2026paper7}
 T.J. Barton.
-\newblock Finite-scale sub-quadratic modular pair filtering, non-natural
-  algebraic folding and border-{VBP} obstructions, secondary complexity
-  exponents, and four-kernel zero-import verification: Quantitative complements
-  to \texttt{anthropics/crypto-notes}.
+\newblock Finite-scale resultant circuits, modular pair filtering, algebraic
+  identities, and multi-kernel zero-explicit-import verification: Quantitative
+  complements to \texttt{anthropics/crypto-notes}.
 \newblock DX Research Group Preprint VII, \texttt{ProjectDXAI/math}, 2026.
 
 \bibitem{barton2026paper3}
 T.J. Barton.
-\newblock Non-homomorphic entropic fibring, harmonic coalescence duality,
-  zero-collision frontier rings, and higher-moment matrix tomography.
+\newblock Non-homomorphic entropic fibring, zero-collision frontier rings,
+  difference-cover capacity bounds, and higher-moment matrix tomography.
 \newblock DX Research Group Preprint III, \texttt{ProjectDXAI/math}, 2026.
 
 \bibitem{barton2026paper5}
@@ -60,17 +59,47 @@ Anja Becker, Jean-S{\'e}bastien Coron, and Antoine Joux.
 \newblock In {\em Advances in Cryptology -- EUROCRYPT 2011}, volume 6632 of
   {\em Lecture Notes in Computer Science}, pages 364--385. Springer, 2011.
 
+\bibitem{burgisser1997algebraic}
+Peter B{\"u}rgisser, Michael Clausen, and M.~Amin Shokrollahi.
+\newblock {\em Algebraic Complexity Theory}, volume 315 of {\em Grundlehren der
+  mathematischen Wissenschaften}.
+\newblock Springer, 1997.
+
 \bibitem{cassels1998twodescent}
 J.~W.~S. Cassels.
 \newblock Second descents for elliptic curves.
 \newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
   494:101--127, 1998.
 
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{glv2001}
+Robert~P. Gallant, Robert~J. Lambert, and Scott~A. Vanstone.
+\newblock Faster point multiplication on elliptic curves with efficient
+  endomorphisms.
+\newblock In {\em Advances in Cryptology -- CRYPTO 2001}, volume 2139 of {\em
+  Lecture Notes in Computer Science}, pages 190--200. Springer, 2001.
+
 \bibitem{hgj2010}
 Nick Howgrave-Graham and Antoine Joux.
 \newblock New generic algorithms for hard knapsacks.
 \newblock In {\em Advances in Cryptology -- EUROCRYPT 2010}, volume 6110 of
   {\em Lecture Notes in Computer Science}, pages 235--256. Springer, 2010.
+
+\bibitem{miller2004weil}
+Victor~S. Miller.
+\newblock The {W}eil pairing, and its efficient calculation.
+\newblock {\em Journal of Cryptology}, 17(4):235--261, 2004.
+
+\bibitem{nisan1991lower}
+Noam Nisan.
+\newblock Lower bounds for non-commutative computation.
+\newblock In {\em Proceedings of the 23rd Annual ACM Symposium on Theory of
+  Computing (STOC 1991)}, pages 410--418. ACM, 1991.
 
 \bibitem{pollard1978}
 John~M. Pollard.
@@ -83,10 +112,28 @@ Richard Schroeppel and Adi Shamir.
   {NP}-complete problems.
 \newblock {\em SIAM Journal on Computing}, 10(3):456--464, 1981.
 
+\bibitem{semaev2004}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock IACR Cryptology ePrint Archive, Report 2004/031, 2004.
+
+\bibitem{semaev1998evaluation}
+Igor~A. Semaev.
+\newblock Evaluation of discrete logarithms in a group of $p$-torsion points of
+  an elliptic curve in characteristic $p$.
+\newblock {\em Mathematics of Computation}, 67(221):353--356, 1998.
+
 \bibitem{silverman2009arithmetic}
 Joseph~H. Silverman.
 \newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
   Texts in Mathematics}.
 \newblock Springer, 2nd edition, 2009.
+
+\bibitem{weil1948exponential}
+Andr{\'e} Weil.
+\newblock On some exponential sums.
+\newblock {\em Proceedings of the National Academy of Sciences of the United
+  States of America}, 34(5):204--207, 1948.
 
 \end{thebibliography}

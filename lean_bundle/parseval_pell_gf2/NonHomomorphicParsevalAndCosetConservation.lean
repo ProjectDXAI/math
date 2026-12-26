@@ -404,19 +404,22 @@ theorem symmetrized_semaev_strict_sub_mitm (N D delta : Nat)
   exact nat_mul_lt_mul_left hND h4
 
 /-- Schatten-4 / Cauchy-Schwarz Local Effective-Rank Lower Bound:
-    if a matrix `A` has squared Frobenius norm `F` (`F = sum sigma_i^2`) and 4th Schatten norm `S4`
-    (`S4 = sum sigma_i^4`) supported on `r` nonzero singular values, Cauchy-Schwarz `F^2 <= r * S4`
-    forces `r * S4 >= F * F`. When 4-pole genus-1 linear independence caps `S4 <= 2 * F * v` across
-    an `L x L` grid of variance `v` (`F = L * L * v`), `2 * r >= L` (`effective rank >= L / 2`). -/
+    if an `L x L` matrix `A` has squared Frobenius norm `F` (`F = L^2 * v`) and 4th Schatten norm `S4`
+    supported on `r` nonzero singular values, Cauchy-Schwarz gives `F^2 <= r * S4`.
+    When 4-pole / Weil fourth-moment bounds cap `S4 <= 2 * L * F * v = 2 * L^3 * v^2` (in cleared-denominator
+    integer form with `v = v_num > 0`), canceling `F * (L * v) > 0` yields `L <= 2 * r` (`r >= L / 2`)
+    with no vacuous weakening. -/
 theorem schatten4_effective_rank_half_grid (r L v S4 : Nat)
     (hpos_v : 0 < v) (hpos_L : 0 < L)
     (hcs : (L * L * v) * (L * L * v) ≤ r * S4)
-    (h4pole : S4 ≤ 2 * (L * L * v) * v) :
+    (h4pole : S4 ≤ 2 * L * (L * L * v) * v) :
     L ≤ 2 * r := by
-  have h1 : (L * L * v) * (L * L * v) ≤ r * (2 * (L * L * v) * v) :=
+  have h1 : (L * L * v) * (L * L * v) ≤ r * (2 * L * (L * L * v) * v) :=
     Nat.le_trans hcs (nat_mul_le_mul_left r h4pole)
-  -- Factor `K = L * (v * v) > 0` on both sides:
-  -- LHS = `L * (L * (L * (v * v))) * L`? Even cleaner: cancel `(L * L * v)` first, then cancel `v` and `L`!
+  have hLv_pos : 0 < L * v := by
+    have h0 : L * 1 ≤ L * v := nat_mul_le_mul_left L hpos_v
+    rw [nat_mul_succ, nat_mul_zero, nat_zero_add] at h0
+    exact Nat.lt_of_lt_of_le hpos_L h0
   have hLLv_pos : 0 < L * L * v := by
     have hL2 : 0 < L * L := by
       have h0 : L * 1 ≤ L * L := nat_mul_le_mul_left L hpos_L
@@ -425,21 +428,20 @@ theorem schatten4_effective_rank_half_grid (r L v S4 : Nat)
     have h0 : (L * L) * 1 ≤ (L * L) * v := nat_mul_le_mul_left (L * L) hpos_v
     rw [nat_mul_succ, nat_mul_zero, nat_zero_add] at h0
     exact Nat.lt_of_lt_of_le hL2 h0
-  have hrhs_eq : r * (2 * (L * L * v) * v) = ((2 * r) * v) * (L * L * v) := by
+  have hrhs_eq : r * (2 * L * (L * L * v) * v) = ((2 * r) * (L * v)) * (L * L * v) := by
     calc
-      r * (2 * (L * L * v) * v)
-        = r * ((2 * v) * (L * L * v)) := by
-            rw [nat_mul_assoc 2 (L * L * v) v, nat_mul_comm (L * L * v) v, ← nat_mul_assoc 2 v (L * L * v)]
-      _ = (r * (2 * v)) * (L * L * v) := (nat_mul_assoc r (2 * v) (L * L * v)).symm
-      _ = ((r * 2) * v) * (L * L * v) := by rw [← nat_mul_assoc r 2 v]
-      _ = ((2 * r) * v) * (L * L * v) := by rw [nat_mul_comm r 2]
+      r * (2 * L * (L * L * v) * v)
+        = r * ((2 * L) * ((L * L * v) * v)) := by rw [nat_mul_assoc (2 * L) (L * L * v) v]
+      _ = r * ((2 * L) * (v * (L * L * v))) := by rw [nat_mul_comm (L * L * v) v]
+      _ = r * (((2 * L) * v) * (L * L * v)) := by rw [← nat_mul_assoc (2 * L) v (L * L * v)]
+      _ = (r * ((2 * L) * v)) * (L * L * v) := (nat_mul_assoc r ((2 * L) * v) (L * L * v)).symm
+      _ = (r * (2 * (L * v))) * (L * L * v) := by rw [nat_mul_assoc 2 L v]
+      _ = ((r * 2) * (L * v)) * (L * L * v) := by rw [← nat_mul_assoc r 2 (L * v)]
+      _ = ((2 * r) * (L * v)) * (L * L * v) := by rw [nat_mul_comm r 2]
   rw [hrhs_eq] at h1
-  have h2 : L * L * v ≤ (2 * r) * v := nat_le_of_mul_le_mul_right hLLv_pos h1
-  have h3 : L * L ≤ 2 * r := nat_le_of_mul_le_mul_right hpos_v h2
-  have hL_le_L2 : L ≤ L * L := by
-    have h0 : L * 1 ≤ L * L := nat_mul_le_mul_left L hpos_L
-    rw [nat_mul_succ, nat_mul_zero, nat_zero_add] at h0
-    exact h0
-  exact Nat.le_trans hL_le_L2 h3
+  have h2 : L * L * v ≤ (2 * r) * (L * v) := nat_le_of_mul_le_mul_right hLLv_pos h1
+  have hlhs_eq : L * L * v = L * (L * v) := nat_mul_assoc L L v
+  rw [hlhs_eq] at h2
+  exact nat_le_of_mul_le_mul_right hLv_pos h2
 
 end NonHomomorphicParsevalDuality

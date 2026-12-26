@@ -1,13 +1,13 @@
 {
-  "scope": "multi_domain_zero_axiom_monograph_certificates_across_resultants_hilbert_semaev_thue_morse_and_pfr",
+  "scope": "multi_domain_zero_axiom_monograph_certificates_across_resultants_subset_sum_hilbert_semaev_thue_morse_and_pfr",
   "primes_tested": {
     "p31": 2147483587,
     "p_secp_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"
   },
   "division_free_resultants_and_thue_morse": {
     "cubic_resultant_12_muls_symbolic_Z": true,
-    "cubic_resultant_F2_exhaustive_pairs": 4096,
-    "cubic_resultant_Z2_64_checked": 100,
+    "cubic_resultant_F2_exhaustive_pairs": 64,
+    "cubic_resultant_Z2_64_checked": 200,
     "thue_morse_min_endpoints": {
       "W=2": 2,
       "W=4": 9,
@@ -15,6 +15,16 @@
       "W=16": 225
     },
     "thue_morse_W16_min_step_ge_15_verified": true
+  },
+  "round71_subset_sum_certificates": {
+    "stirling_free_exponent_5442_over_16008": 0.339955,
+    "level2_exponent_3592_over_16008": 0.224388,
+    "seven_fork_iff_28_pairs_checked": 500,
+    "four_offset_telescoping_and_two_arc_moduli": [
+      97,
+      1009,
+      65537
+    ]
   },
   "hilbert_doubling_towers": {
     "direct_point_evaluation_ranks": {

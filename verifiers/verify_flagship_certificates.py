@@ -713,23 +713,20 @@ def check_division_free_resultants_and_thue_morse() -> dict:
     syl_res = sp.resultant(p_cub, q_cub, t_var)
     require(sp.expand(sym_12 - syl_res) == 0, "12-mul cubic resultant failed symbolic Z identity")
 
-    # Test over F_2 (all 64 pairs of binary cubics = 4,096 pairs) and 200 random tuples over Z/2^64Z:
+    # Test over F_2 (all 2^6 = 64 distinct monic cubic pairs) and 200 random tuples over Z/2^64Z:
     f2_checked = 0
-    for mask in range(4096):
+    for mask in range(64):
         vals = [(mask >> bit) & 1 for bit in range(6)]
         c_val = cub_res_12_muls(*vals) & 1
-        # Sylvester 6x6 det mod 2 via integer substitution in syl_res:
-        # Pre-evaluate via characteristic-free polynomial mod 2:
         xv, yv, zv, uv, vv, wv = vals
-        # Over F_2, Res(P, Q) == 0 iff P and Q share a root in F_8!
-        # Check exact integer formula reduced mod 2:
         s_val = int(syl_res.subs({x: xv, y: yv, z: zv, u: uv, v: vv, w: wv})) & 1
         require(c_val == s_val, "F_2 cubic resultant mismatch")
         f2_checked += 1
+    require(f2_checked == 64, f"Expected 64 distinct F_2 monic cubic pairs, got {f2_checked}")
 
     mod64 = 1 << 64
     rng = random.Random(20261216)
-    for _ in range(100):
+    for _ in range(200):
         vals64 = [rng.randrange(0, mod64) for _ in range(6)]
         c64 = cub_res_12_muls(*vals64) % mod64
         s64 = int(syl_res.subs(dict(zip((x, y, z, u, v, w), vals64)))) % mod64
@@ -765,17 +762,68 @@ def check_division_free_resultants_and_thue_morse() -> dict:
     return {
         "cubic_resultant_12_muls_symbolic_Z": True,
         "cubic_resultant_F2_exhaustive_pairs": f2_checked,
-        "cubic_resultant_Z2_64_checked": 100,
+        "cubic_resultant_Z2_64_checked": 200,
         "thue_morse_min_endpoints": found_endpoints,
         "thue_morse_W16_min_step_ge_15_verified": True,
     }
 
 
+def check_round71_subset_sum_certificates() -> dict:
+    # 1. Exact Stirling-free integer exponent inequalities from Theorem 3.1 / Round71.lean:
+    require(2 * (16**16000) * (15**1000) < (2**5398) * (15**16000), "Round71 octant dictionary bound failed")
+    require((2**4) * (9**32000) < (2**5442) * (8**32000), "Round71 quarter-pair bound failed")
+    require(5442 * 10000 < 3400 * 16008, "Round71 5442/16008 < 0.3400 failed")
+    # Level-2 ratio check: M_0^4 / 2^{18k} where M_0 <= 2^{5398 m}, k = 1000 m, n = 16008 m:
+    # (4 * 5398 - 18000) / 16008 = 3592 / 16008 < 0.2244 < 0.2500
+    require((4 * 5398 - 18000) * 10000 < 2500 * 16008, "Round71 Level-2 exponent check failed")
+
+    # 2. Local 7-fork disjointness equivalence vs all 28 pairwise disjointness tests (500 random 8-tuples)
+    rng = random.Random(20261271)
+    for _ in range(500):
+        u = [rng.randrange(0, 1 << 16) for _ in range(8)]
+        seven_forks = (
+            ((u[0] & u[1]) == 0)
+            and ((u[2] & u[3]) == 0)
+            and ((u[4] & u[5]) == 0)
+            and ((u[6] & u[7]) == 0)
+            and (((u[0] | u[1]) & (u[2] | u[3])) == 0)
+            and (((u[4] | u[5]) & (u[6] | u[7])) == 0)
+            and (((u[0] | u[1] | u[2] | u[3]) & (u[4] | u[5] | u[6] | u[7])) == 0)
+        )
+        all_28 = all((u[i] & u[j]) == 0 for i in range(8) for j in range(i + 1, 8))
+        require(seven_forks == all_28, "7-fork vs 28-pair disjointness equivalence failed")
+
+    # 3. Four-offset modular telescoping & cyclic 2-arc preimage check across random moduli p
+    for p_mod in (97, 1009, 65537):
+        alpha, beta, gamma, delta = (rng.randrange(p_mod) for _ in range(4))
+        xs = [rng.randrange(p_mod) for _ in range(4)]
+        y1 = (xs[0] + alpha) % p_mod
+        y2 = (xs[1] + gamma - alpha) % p_mod
+        y3 = (xs[2] + beta) % p_mod
+        y4 = (xs[3] + delta - beta - gamma) % p_mod
+        require((y1 + y2 + y3 + y4) % p_mod == (sum(xs) + delta) % p_mod, "4-offset telescoping failed")
+        h_arc = rng.randrange(1, p_mod // 2)
+        k_arc = rng.randrange(1, p_mod // 2)
+        for _ in range(50):
+            x_v = rng.randrange(h_arc)
+            y_v = rng.randrange(k_arc)
+            t_v = (y_v - x_v) % p_mod
+            require((t_v < k_arc) or (p_mod < t_v + h_arc), "2-arc preimage split violated")
+
+    return {
+        "stirling_free_exponent_5442_over_16008": round(5442 / 16008, 6),
+        "level2_exponent_3592_over_16008": round((4 * 5398 - 18000) / 16008, 6),
+        "seven_fork_iff_28_pairs_checked": 500,
+        "four_offset_telescoping_and_two_arc_moduli": [97, 1009, 65537],
+    }
+
+
 def main() -> None:
     receipt = {
-        "scope": "multi_domain_zero_axiom_monograph_certificates_across_resultants_hilbert_semaev_thue_morse_and_pfr",
+        "scope": "multi_domain_zero_axiom_monograph_certificates_across_resultants_subset_sum_hilbert_semaev_thue_morse_and_pfr",
         "primes_tested": {"p31": P_31, "p_secp_hex": hex(P_SECP)},
         "division_free_resultants_and_thue_morse": check_division_free_resultants_and_thue_morse(),
+        "round71_subset_sum_certificates": check_round71_subset_sum_certificates(),
         "hilbert_doubling_towers": check_hilbert_towers_two_primes(),
         "unipotent_pole_spectrum": check_pole_spectrum_and_unramified_lattes(),
         "semaev_hierarchy_and_f6": check_semaev_hierarchy_and_f6_rank68(),

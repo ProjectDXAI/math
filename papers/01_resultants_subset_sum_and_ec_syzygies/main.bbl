@@ -10,6 +10,25 @@ Jean-Paul Allouche and Jeffrey Shallit.
 \newblock {\em Automatic Sequences: Theory, Applications, Generalizations}.
 \newblock Cambridge University Press, 2003.
 
+\bibitem{atkinson1980large}
+M.~D. Atkinson and S.~Lloyd.
+\newblock Large spaces of matrices of bounded rank.
+\newblock {\em Quarterly Journal of Mathematics}, 31(3):253--262, 1980.
+
+\bibitem{austrin2016dense}
+Per Austrin, Petteri Kaski, Mikko Koivisto, and Jesper Nederlof.
+\newblock Dense subset sum may be the hardest.
+\newblock In {\em 33rd Symposium on Theoretical Aspects of Computer Science
+  (STACS 2016)}, volume~47 of {\em LIPIcs}, pages 13:1--13:14. Schloss
+  Dagstuhl, 2016.
+
+\bibitem{barton2026paper2}
+T.J. Barton.
+\newblock Compound {P}l{\"u}cker contraction for division-free resultants,
+  bipartite separation rank of dynamical channels, and rank-2
+  {C}auchy--{L}oewner complementarity.
+\newblock Hexagon preprint hexagon:2612.08595, \texttt{ProjectDXAI/math}, 2026.
+
 \bibitem{barton2026operatinglayercontrols}
 T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
   Brian Bergeron, and Hunter Goodreau.
@@ -54,11 +73,21 @@ Arthur Cayley.
 \newblock {\em Journal f{\"u}r die reine und angewandte Mathematik}, 38:93--96,
   1848.
 
+\bibitem{chudnovsky1988algebraic}
+D.~V. Chudnovsky and G.~V. Chudnovsky.
+\newblock Algebraic complexities and algebraic curves over finite fields.
+\newblock {\em Journal of Complexity}, 4(4):285--316, 1988.
+
 \bibitem{demoura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {L}ean 4 theorem prover and programming language.
 \newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
   Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{derksen2013makam}
+Harm Derksen.
+\newblock On the nuclear norm and the singular value decomposition of tensors.
+\newblock {\em Foundations of Computational Mathematics}, 16:779--811, 2016.
 
 \bibitem{ducos2000optimizations}
 Lionel Ducos.
@@ -70,6 +99,14 @@ Liam Eagen.
 \newblock Zero knowledge proofs of elliptic curve inner products from principal
   divisors and {W}eil reciprocity.
 \newblock Cryptology ePrint Archive, Paper 2022/596, 2022.
+
+\bibitem{flaxman2005solving}
+Abraham~D. Flaxman and Bartosz Przydatek.
+\newblock Solving medium-density subset sum problems in expected polynomial
+  time.
+\newblock In {\em 22nd Annual Symposium on Theoretical Aspects of Computer
+  Science (STACS 2005)}, volume 3404 of {\em Lecture Notes in Computer
+  Science}, pages 305--314. Springer, 2005.
 
 \bibitem{forster2002signrank}
 J{\"u}rgen Forster.
@@ -106,17 +143,43 @@ Erich Kaltofen and Gilles Villard.
 \newblock In {\em Computer Mathematics (Proceedings of ASCM 2001)}, pages
   13--27. World Scientific, 2001.
 
+\bibitem{landsberg2012tensors}
+J.~M. Landsberg.
+\newblock {\em Tensors: Geometry and Applications}, volume 128 of {\em Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2012.
+
+\bibitem{landsberg2013equations}
+J.~M. Landsberg and Giorgio Ottaviani.
+\newblock Equations for secant varieties of {V}eronese and other varieties.
+\newblock {\em Annali di Matematica Pura ed Applicata}, 192(4):569--606, 2013.
+
 \bibitem{liu2026eprint3020}
 Shuchang Liu, Bingsheng Zhang, and Kui Ren.
 \newblock A deterministic subexponential-time algorithm for the discrete
   logarithm problem.
 \newblock Cryptology ePrint Archive, Paper 2026/3020, 2026.
 
+\bibitem{lyubashevsky2005parity}
+Vadim Lyubashevsky.
+\newblock The parity problem in the presence of noise, decoding random linear
+  codes, and the subset sum problem.
+\newblock In {\em Approximation, Randomization and Combinatorial Optimization
+  (RANDOM 2005)}, volume 3624 of {\em Lecture Notes in Computer Science}, pages
+  378--389. Springer, 2005.
+
 \bibitem{mahler1940functional}
 Kurt Mahler.
 \newblock On a special functional equation.
 \newblock {\em Journal of the London Mathematical Society}, s1-15(2):115--123,
   1940.
+
+\bibitem{nederlof2021improving}
+Jesper Nederlof and Karol W{\k{e}}grzycki.
+\newblock Improving {S}chroeppel and {S}hamir's algorithm for subset sum via
+  orthogonal vectors.
+\newblock In {\em Proceedings of the 53rd Annual ACM Symposium on Theory of
+  Computing (STOC 2021)}, pages 1670--1683. ACM, 2021.
 
 \bibitem{prouhet1851memoire}
 Eug{\`e}ne Prouhet.
@@ -158,5 +221,27 @@ Joseph~H. Silverman.
 Volker Strassen.
 \newblock Gaussian elimination is not optimal.
 \newblock {\em Numerische Mathematik}, 13(4):354--356, 1969.
+
+\bibitem{strassen1983rank}
+Volker Strassen.
+\newblock Rank and optimal computation of generic tensors.
+\newblock {\em Linear Algebra and its Applications}, 52--53:645--685, 1983.
+
+\bibitem{tao2010entropy}
+Terence Tao.
+\newblock Sumset and inverse sumset theory for {S}hannon entropy.
+\newblock {\em Combinatorics, Probability and Computing}, 19(4):603--639, 2010.
+
+\bibitem{wagner2002generalized}
+David Wagner.
+\newblock A generalized birthday problem.
+\newblock In {\em Advances in Cryptology -- CRYPTO 2002}, volume 2442 of {\em
+  Lecture Notes in Computer Science}, pages 288--304. Springer, 2002.
+
+\bibitem{winograd1977some}
+Shmuel Winograd.
+\newblock Some bilinear forms whose multiplicative complexity depends on the
+  field of constants.
+\newblock {\em Mathematical Systems Theory}, 10:169--180, 1977.
 
 \end{thebibliography}
