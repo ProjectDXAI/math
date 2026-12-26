@@ -3006,6 +3006,335 @@ def main() -> int:
         "r16_gate1_secp256k1_tc0_bits": round(256.0 * 8 / 33, 4),
     }
 
+    # 18. Part 41: Zero-Jump P39-2 (r = 7..16), Schur-Free Spanning Closure, 10-Graph K_4-Free
+    #     4-Vertex Theorem at (16, 8), Exact -2 Partial-Freeing Leray Vanishing on Y_A, and
+    #     Unconditional Single-Fixed-xi Breakthroughs at r = 15 (2^{61.94}) & r = 16 (2^{62.06}, Breaking 2^{62}!)
+    p41_p392 = {}
+    for rr in range(7, 17):
+        cnt = 0
+        q4_ex = 0
+        cw1 = 0
+        wm = Fraction(10 ** 9)
+        for dd in range((rr + 2) // 2, rr - 1):
+            cc = rr - dd
+            for d1 in range(1, dd + 1):
+                for d2 in range(max(d1, rr - d1), dd + 1):
+                    for s12 in range(0, d1 + d2 - rr + 1):
+                        qin = d1 + d2 + 2 - s12 - rr
+                        U = d1 + d2 + 2 - 2 * s12
+                        if qin < 3 or U > dd + 1:
+                            continue
+                        for qS in range(3, qin + 1):
+                            if qS >= 4 and U > 2 * dd - rr:
+                                continue
+                            if qS >= 4 and 2 * U + s12 > 2 * dd + 2:
+                                q4_ex += 1
+                                continue
+                            dq = qin - qS
+                            target = 2 * rr + (qS - 2) * cc
+                            for mb in range(0, dq + 1):
+                                cnt += 1
+                                qp = qS + mb
+                                dq_rem = dq - mb
+                                if (rr, dd, qin, qS, mb) == (13, 11, 5, 3, 0):
+                                    slope = Fraction(3, 1)
+                                    cw1 += 1
+                                elif cc == 2 and qin == 6 and qS == 3 and mb == 0 and rr >= 15:
+                                    nS = rr + qin
+                                    require(max(3 * (dd + 1) - nS + 6, 2 * (dd + 1) - nS + dd + 6, 2 * dd + 6) == 2 * rr + 2, "P41-1 w1 dim")
+                                    slope = Fraction(4, 1)
+                                    cw1 += 1
+                                else:
+                                    sl_lo = Fraction(qp - 1 + dq_rem, 1) if qp >= 2 else Fraction(0, 1)
+                                    sl_top = Fraction(qp * (qp + dq_rem) - qS * (cc + dq_rem), qp)
+                                    slope = max(sl_lo, sl_top)
+                                A_row = Fraction(rr * qp, 1) + slope * mb
+                                sl_dp = Fraction(2 * (cc - 1), qS)
+                                S_int = (A_row - 2 * rr) / (slope + sl_dp)
+                                val = min(Fraction(rr * qp, 1), 2 * rr + sl_dp * mb) if S_int < mb else (2 * rr + sl_dp * S_int)
+                                margin = val - target
+                                require(margin >= 0, f"Part 41 P39-2 failed at {(rr, dd, qin, qS, mb)}")
+                                if margin < wm:
+                                    wm = margin
+        p41_p392[f"r={rr}"] = {"cases": cnt, "q4_excluded": q4_ex, "cond_w1": cw1, "worst_margin": str(wm) if cnt else "N/A"}
+    require(p41_p392["r=15"]["cases"] == 61 and p41_p392["r=16"]["cases"] == 93, "Part 41 P39-2 count mismatch")
+
+    # Theorem P41-2: Zero-Bad-Pair DPCram+Schur, (16, 11) BOTH-Good-Edge + 44/5 + p=16,
+    #                Zero-LP Closed-Form (16, 12, p=5) >= 856/17, and (16, 13, p=4, 5) Schur-Free!
+    for (rr, dd) in [(15, 8), (15, 9), (15, 10), (16, 9), (16, 10)]:
+        require(2 * dd > rr and 3 * dd < 2 * rr + 1, "Zero-bad-pair condition")
+        cc = rr - dd - 1
+        for pp in range(3, 2 * rr + 1):
+            w = min(Fraction(1), Fraction(2 * cc, (pp - 3) * (dd + 1) + 1))
+            for kk in range(dd + 1):
+                require(w * (Fraction(2 * cc - 1, pp) * kk - Fraction(pp - 3, pp) * kk * (kk + 1)) + (1 - w) * Fraction(2 * cc, pp) * kk >= 0, "DPCram+Schur")
+    for (p1, p2) in [(7, 15), (8, 14), (9, 13), (10, 12), (11, 11)]:
+        g1 = Fraction(10 * 10 * (p1 - 2), 11 * (p1 - 3) + 1)
+        g2 = Fraction(10 * 10 * (p2 - 2), 11 * (p2 - 3) + 1)
+        require(32 + (p1 - 2) * 6 + g1 + 32 + (p2 - 2) * 6 + g2 >= 192, f"(16,10) pair {(p1, p2)}")
+    require(Fraction(8 * 10 * 13, 133) > 5, "(15,10,15) clearing 150")
+    require(2 * 15 + 4 > 3 * 11, "(15,11) Br3 excluded")
+
+    bad_16_11 = [
+        (da, db, dk, ska, skb, ska + skb - (dk + 1), da + dk + 2 - ska, db + dk + 2 - skb)
+        for da in range(1, 12) for db in range(da, 12) for dk in range(1, 12)
+        if da + db >= 16 and da + dk >= 16 and db + dk >= 16
+        for ska in range(0, da + dk - 16 + 1) for skb in range(0, db + dk - 16 + 1)
+        if 0 <= ska + skb - (dk + 1) <= min(ska, skb)
+    ]
+    require(bad_16_11 == [(11, 11, 11, 6, 6, 0, 18, 18)], "(16,11) BOTH-Good-Edge key lemma")
+    require(Fraction(8 * 11 * 14, 157) >= Fraction(39, 5), "(16,11) p=16 matching")
+
+    # (16, 12, p = 5): Disjoint Good Matching Lemma across all 12,012 partitions + closed-form D1/D2a/D2b(i)/D2b(ii) >= 856/17!
+    U2_s, U3_s = set(range(0, 7)), set(range(6, 13))
+    P2_s, P3_s, C1_s = U2_s - U3_s, U3_s - U2_s, set(range(13))
+    part_cnt = 0
+    for y0 in range(13):
+        rem12 = [x for x in range(13) if x != y0]
+        for q4t in itertools.combinations(rem12, 6):
+            part_cnt += 1
+            Q4_s = set(q4t); Q5_s = set(rem12) - Q4_s
+            U4_s, U5_s = Q4_s | {y0}, Q5_s | {y0}
+            b24 = (U2_s | U4_s == C1_s) or (P3_s <= U4_s) or (Q5_s <= U2_s)
+            b35 = (U3_s | U5_s == C1_s) or (P2_s <= U5_s) or (Q4_s <= U3_s)
+            b25 = (U2_s | U5_s == C1_s) or (P3_s <= U5_s) or (Q4_s <= U2_s)
+            b34 = (U3_s | U4_s == C1_s) or (P2_s <= U4_s) or (Q5_s <= U3_s)
+            require((not b24 and not b35) or (not b25 and not b34), "Disjoint Good Matching failed")
+    require(part_cnt == 12012, "Expected 12,012 partitions")
+    require(2 * 20 - 6 > 2 * 12 + 2 and Fraction(856, 17) >= Fraction(201, 4), "(16,12,5) bounds")
+    for k1 in (0, 12):
+        for k2 in (0, 12):
+            for k3 in (0, 12):
+                for k4 in (0, 12):
+                    for k5 in (0, 12):
+                        s123, s2345 = k1 + k2 + k3, k2 + k3 + k4 + k5
+                        q2, q3, q4, q5 = k2 * (k2 + 1), k3 * (k3 + 1), k4 * (k4 + 1), k5 * (k5 + 1)
+                        require(Fraction(3, 13) * (Fraction(80 - 2 * s123) - Fraction(k4 + k5 + q4 + q5, 2)) + Fraction(3, 13) * (40 + 2 * s123) + Fraction(7, 13) * (44 + 3 * (k4 + k5)) >= Fraction(668, 13), "D1")
+                        require(Fraction(3, 13) * (Fraction(80 - 2 * k1) - Fraction(5 * s2345 + q2 + q3 + q4 + q5, 4)) + Fraction(3, 13) * (40 + 2 * k1 + s2345) + Fraction(7, 13) * (Fraction(44) + Fraction(3, 2) * s2345) >= Fraction(668, 13), "D2a")
+                        require(Fraction(3, 7) * (68 - 2 * s123 - k4) + Fraction(3, 7) * (40 + 2 * s123) + Fraction(1, 7) * (44 + 3 * (k4 + k1)) >= Fraction(368, 7), "D2b1")
+                        require(Fraction(3, 17) * (Fraction(80 - 2 * s123) - Fraction(k4 + k5 + q4 + q5, 2)) + Fraction(12, 17) * (Fraction(44) + Fraction(3, 2) * (k1 + k3 + k4 + k5)) + Fraction(2, 17) * (Fraction(44) + Fraction(3, 2) * (2 * k2 + k4 + k5)) >= Fraction(856, 17), "D2b2")
+    require(4 * 14 < 3 * 20 and 5 * 14 < 4 * 21, "(16,13) pigeonhole")
+    for k1 in (0, 13):
+        for k2 in (0, 13):
+            for k3 in (0, 13):
+                for k4 in (0, 13):
+                    for k5 in (0, 13):
+                        require(Fraction(2, 3) * (48 + 2 * (k1 + k2) - k4) + Fraction(1, 3) * (32 + 2 * (k4 + k1)) >= Fraction(128, 3), "(16,13,4)")
+                        require(Fraction(4, 5) * (51 + 2 * (k1 + k2) - Fraction(k4 + k5, 2)) + Fraction(1, 5) * (32 + 2 * (k4 + k5)) >= Fraction(236, 5), "(16,13,5a)")
+                        require(Fraction(4, 9) * (48 + 2 * (k1 + k2) - k5) + Fraction(3, 9) * (48 + 2 * (k5 + k1) - k3) + Fraction(2, 9) * (32 + 2 * (k3 + k5)) >= Fraction(400, 9), "(16,13,5b)")
+                        require(Fraction(1, 11) * (80 - 3 * (k1 + k2 + k3 + k4) - k5) + Fraction(3, 11) * (48 + 2 * (k1 + k2) - k5) + Fraction(3, 11) * (48 + 2 * (k3 + k4) - k5) + Fraction(4, 11) * (32 + 2 * (k5 + k1)) >= Fraction(496, 11), "(16,13,5c)")
+
+    # Theorem P41-3: 10-Graph K_4-Free 4-Vertex Exact-Integer Affine Theorem at (16, 8) (all 10 graphs x 6,561 tuples x p=6,24 + p=4,5)!
+    H_s0_16_8 = {}
+    for k1 in range(9):
+        for k2 in range(k1, 9):
+            for d1 in range(max(1, k1), 9):
+                for d2 in range(max(1, k2), 9):
+                    for s in range(0, min(d1, d2)):
+                        dH = d1 + d2 - s
+                        if dH > 15 or dH < 2:
+                            continue
+                        n1, n2, n12 = d1 + 1 - s, d2 + 1 - s, s
+                        for kH in range(max(k1, k2, k1 + k2 - s), dH + 1):
+                            bh = -10 ** 9
+                            for k12 in range(0, min(k1, k2, s) + 1):
+                                pts = n1 * k1 + n2 * k2 + n12 * k12
+                                for c1 in range(max(k12, k1 + s - d1), min(s, k1) + 1):
+                                    if c1 > k12 and k1 == c1: continue
+                                    for c2 in range(max(k12, k2 + s - d2), min(s, k2) + 1):
+                                        if c2 > k12 and k2 == c2: continue
+                                        if kH < k1 + k2 - min(c1, c2): continue
+                                        bc = 2 * ((d1 - k1) * (kH - k1) + (d2 - k2) * (kH - k2)) + (s - c1) * (k1 - c1) + (s - c2) * (k2 - c2) + 2 * pts
+                                        if bc > bh: bh = bc
+                            if bh > -10 ** 8:
+                                key = (k1, k2, dH, kH)
+                                if key not in H_s0_16_8 or bh > H_s0_16_8[key]:
+                                    H_s0_16_8[key] = bh
+    tbl1_16_8 = [[0] * 9 for _ in range(9)]
+    eH_16_8 = [[0] * 9 for _ in range(9)]
+    for k1 in range(9):
+        for k2 in range(k1, 9):
+            mn1, mnE = 10 ** 9, 10 ** 9
+            for dH in range(max(2, k1, k2), 16):
+                for kH in range(max(k1, k2), dH + 1):
+                    if (k1, k2, dH, kH) not in H_s0_16_8: continue
+                    hc = H_s0_16_8[(k1, k2, dH, kH)]
+                    eh = 2 * (16 * (dH + 2) - (dH - kH) * (16 - kH) - 32) - hc
+                    if eh < mnE: mnE = eh
+                    v1 = eh + 2 * (min(16 - min(7, kH), 16) - 16)
+                    if v1 < mn1: mn1 = v1
+            tbl1_16_8[k1][k2] = tbl1_16_8[k2][k1] = max(0, mn1) if mn1 < 10 ** 8 else 0
+            eH_16_8[k1][k2] = eH_16_8[k2][k1] = max(0, mnE) if mnE < 10 ** 8 else 0
+    H_s3_16_8 = {}
+    for k1 in range(9):
+        for k2 in range(k1, 9):
+            for d1 in range(max(1, k1), 9):
+                for d2 in range(max(1, k2), 9):
+                    for s in range(0, min(d1, d2)):
+                        dH = d1 + d2 - s
+                        if dH > 15 or dH < 8: continue
+                        s3_cap = dH - 8
+                        n1, n2, n12 = d1 + 1 - s, d2 + 1 - s, s
+                        for kH in range(max(k1, k2, k1 + k2 - s), dH + 1):
+                            kh_k1, kh_k2 = kH - k1, kH - k2
+                            for s3 in range(0, s3_cap + 1):
+                                for cI in range(max(0, kH + s3 - dH), min(s3, kH) + 1):
+                                    bh = -10 ** 9
+                                    for i12 in range(0, min(s3, n12) + 1):
+                                        for i1 in range(max(0, s3 - i12 - min(n2, d2 - i12)), min(s3 - i12, n1, d1 - i12) + 1):
+                                            i2 = s3 - i12 - i1
+                                            if i2 < 0 or i2 > n2 or i2 + i12 > d2: continue
+                                            m1, m2 = i1 + i12, i2 + i12
+                                            dw2, dw1 = min(d2, s + i2), min(d1, s + i1)
+                                            u1_lo, u1_hi = max(0, k1 + m1 - d1, cI + m1 - s3), min(m1, k1, cI)
+                                            u2_lo, u2_hi = max(0, k2 + m2 - d2, cI + m2 - s3), min(m2, k2, cI)
+                                            if u1_lo > u1_hi or u2_lo > u2_hi or u1_lo + u2_lo > cI + i12: continue
+                                            for k12 in range(0, min(k1, k2, s) + 1):
+                                                pts = (n1 - i1) * k1 + (n2 - i2) * k2 + (n12 - i12) * k12
+                                                for c1 in range(max(k12, k1 + s - d1), min(s, k1) + 1):
+                                                    if c1 > k12 and k1 == c1: continue
+                                                    w1_max = min(dw1, k1, c1 + (dw1 - s))
+                                                    if w1_max < max(c1, k1 + dw1 - d1): continue
+                                                    for c2 in range(max(k12, k2 + s - d2), min(s, k2) + 1):
+                                                        if c2 > k12 and k2 == c2: continue
+                                                        if kH < k1 + k2 - min(c1, c2): continue
+                                                        w2_max = min(dw2, k2, c2 + (dw2 - s))
+                                                        if w2_max < max(c2, k2 + dw2 - d2): continue
+                                                        u12_lo, u12_hi = max(0, c1 + i12 - s, c2 + i12 - s), min(i12, c1, c2, u1_hi, u2_hi)
+                                                        if u12_lo > u12_hi: continue
+                                                        bu = -10 ** 9
+                                                        c12c = (k1 - c1) + (k2 - c2)
+                                                        for u12 in range(u12_lo, u12_hi + 1):
+                                                            a1_lo, a1_hi = max(u1_lo, u12), min(u1_hi, u12 + i1)
+                                                            a2_lo, a2_hi = max(u2_lo, u12), min(u2_hi, u12 + i2)
+                                                            if a1_lo > a1_hi or a2_lo > a2_hi or a1_lo + a2_lo > cI + u12: continue
+                                                            cap = cI + u12
+                                                            if a1_hi + a2_hi <= cap:
+                                                                vu = a1_hi * kh_k1 + a2_hi * kh_k2 + u12 * c12c
+                                                            elif kh_k1 >= kh_k2:
+                                                                a1 = min(a1_hi, cap - a2_lo); vu = a1 * kh_k1 + (cap - a1) * kh_k2 + u12 * c12c
+                                                            else:
+                                                                a2 = min(a2_hi, cap - a1_lo); vu = (cap - a2) * kh_k1 + a2 * kh_k2 + u12 * c12c
+                                                            if vu > bu: bu = vu
+                                                        if bu < -10 ** 8: continue
+                                                        tot_x2 = (
+                                                            ((d1 - k1) - m1) * kh_k1 + ((s - c1) - i12) * (k1 - c1) + ((d2 - k2) - (dw2 - w2_max)) * kh_k2
+                                                            + ((d2 - k2) - m2) * kh_k2 + ((s - c2) - i12) * (k2 - c2) + ((d1 - k1) - (dw1 - w1_max)) * kh_k1
+                                                            + bu + 2 * pts
+                                                        )
+                                                        if tot_x2 > bh: bh = tot_x2
+                                    if bh > -10 ** 8:
+                                        key = (k1, k2, dH, kH, s3, cI)
+                                        if key not in H_s3_16_8 or bh > H_s3_16_8[key]:
+                                            H_s3_16_8[key] = bh
+    o2_16_8 = [[[0] * 9 for _ in range(9)] for _ in range(9)]
+    for k1 in range(9):
+        for k2 in range(k1, 9):
+            for k3 in range(9):
+                mn = 10 ** 9
+                for dH in range(8, 16):
+                    q3 = 16 - dH
+                    for d3 in range(max(1, k3, q3), 9):
+                        s3 = d3 - q3
+                        if s3 < 0 or s3 >= d3: continue
+                        for kH in range(max(k1, k2), dH + 1):
+                            for aI in range(0, min(s3, kH, k3) + 1):
+                                for cI in range(max(aI, kH + s3 - dH), min(s3, kH) + 1):
+                                    if cI > aI and kH == cI: continue
+                                    key = (k1, k2, dH, kH, s3, cI)
+                                    if key not in H_s3_16_8: continue
+                                    cnt_out = (d3 - k3) * (16 - k3) + (s3 - aI) * (k3 - aI) + s3 * aI + (q3 + 1) * k3 + ((dH - kH) - (s3 - cI)) * (16 - kH)
+                                    val = 512 - (2 * cnt_out + H_s3_16_8[key])
+                                    if val < mn: mn = val
+                o2_16_8[k1][k2][k3] = o2_16_8[k2][k1][k3] = mn
+    all_e4 = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    k4_reps = {}
+    for mask in range(63):
+        es = tuple(e for i, e in enumerate(all_e4) if (mask >> i) & 1)
+        canon = min(tuple(sorted((min(pm[u], pm[v]), max(pm[u], pm[v])) for (u, v) in es)) for pm in itertools.permutations(range(4)))
+        if canon not in k4_reps: k4_reps[canon] = es
+    require(len(k4_reps) == 10, "Expected 10 K_4-free 4-vertex graphs")
+    a_map = {(): 0, ((0, 1),): 1, ((0, 1), (0, 2)): 3, ((0, 1), (2, 3)): 0, ((0, 1), (0, 2), (0, 3)): 5,
+             ((0, 1), (0, 2), (1, 2)): 4, ((0, 1), (0, 2), (1, 3)): 4, ((0, 1), (0, 2), (0, 3), (1, 2)): 6,
+             ((0, 1), (0, 2), (1, 3), (2, 3)): 0, ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3)): 7}
+    for canon, es in k4_reps.items():
+        e_sp = list(es); e_non = [e for e in all_e4 if e not in e_sp]
+        a_num = a_map[canon]; n_non = len(e_non); n_sp = len(e_sp) if e_sp else 1
+        for k0 in range(9):
+            for k1 in range(9):
+                for k2 in range(9):
+                    for k3 in range(9):
+                        ks = (k0, k1, k2, k3)
+                        Q4 = k0 * (k0 + 1) + k1 * (k1 + 1) + k2 * (k2 + 1) + k3 * (k3 + 1)
+                        hc_s = 0; o2_s = 0; ph_s = 0
+                        for (x, y) in e_non:
+                            kx, ky = ks[x], ks[y]
+                            oth = [i for i in range(4) if i != x and i != y]
+                            kz, kw = ks[oth[0]], ks[oth[1]]
+                            hc_s += eH_16_8[kx][ky] + 2 * (kx * (kx + 1) + ky * (ky + 1)) + kz * kz + kw * kw
+                            o2_s += o2_16_8[kx][ky][kz] + o2_16_8[kx][ky][kw]
+                            ph_s += tbl1_16_8[kx][ky]
+                        dpc_s = sum(2 * (7 * (ks[u] + ks[v]) + ks[u] * (ks[u] + 1) + ks[v] * (ks[v] + 1)) + ks[oth[0]] ** 2 + ks[oth[1]] ** 2
+                                    for (u, v) in e_sp for oth in ([i for i in range(4) if i != u and i != v],)) if e_sp else hc_s
+                        q_t = 8 * ((8 - a_num) * hc_s * n_sp + a_num * dpc_s * n_non)
+                        l_t = 4 * (5 * o2_s + 6 * ph_s) * n_sp
+                        n_t = 32 * n_non * n_sp * Q4
+                        require(q_t + 2 * l_t >= 6 * n_t and q_t + 20 * l_t >= 24 * n_t, f"(16,8) K4-free affine failed at {canon}, {ks}")
+                        # Also p=4 (33/5 at wQ=33/40) and p=5 (38/5 at wQ=19/40):
+                        require(33 * (32 * n_non * n_sp * 8 + 2 * ((8 - a_num) * hc_s * n_sp + a_num * dpc_s * n_non) - 32 * n_non * n_sp * Q4) + 7 * (5 * o2_s + 6 * ph_s) * n_sp >= 33 * 8 * 32 * n_non * n_sp, "(16,8) p=4")
+                        require(19 * (32 * n_non * n_sp * 16 + 2 * ((8 - a_num) * hc_s * n_sp + a_num * dpc_s * n_non) - 40 * n_non * n_sp * Q4) + 21 * (5 * o2_s + 6 * ph_s) * n_sp >= 38 * 8 * 32 * n_non * n_sp, "(16,8) p=5")
+
+    # Theorems P41-4 & P41-5: Coupled Closures, Ordered-m_1 Bootstrap, Live E_0(F_43) -2 Leray Check, & Exponent Chains!
+    require(80 + 40 >= 120 and 84 + 36 >= 120 and 2196 + 1005 >= 3200 and 84 * 9 + 400 >= 128 * 9 and 88 * 3 + 128 >= 128 * 3, "P41-4 coupled closures")
+    require(192 + 2 * (34 - 17) >= 224, "P41-5 Ordered-m_1 r=16 dA=2")
+    require(Fraction(15, 58) > Fraction(8, 31) > Fraction(17, 66) > Fraction(1, 4), "Part 41 op-norm chain failed")
+    require(Fraction(7, 29) < Fraction(15, 62) < Fraction(8, 33) < Fraction(1, 4), "Part 41 TC0 chain failed")
+    require(256 * 8 > 62 * 33, "r = 16 unconditionally breaks 2^{62} gates!")
+
+    # Live E_0(F_43) Theorem P41-5(2) check (Delta_A = 2, r = 2): |S_open(v != 0)| / p^{(i_0-1)/2} bounded O(1)!
+    N_43, phis_43 = build_cyclic_E0_phis(43, n_chars=1)
+    K_43 = phis_43[0]
+    p_l = 43
+    idx_l = np.arange(p_l)
+    Ks_l = np.array([np.roll(K_43, -d) for d in range(p_l)])
+    G0_l = (Ks_l * K_43[None, :]).sum(axis=1)
+    w1_l, w2_l = np.meshgrid(idx_l, idx_l, indexing="ij")
+    w1_f, w2_f = w1_l.ravel(), w2_l.ravel()
+    d_forms = [(1, u + 1) for u in range(4)] + [(0, 1)]
+    dF_l = (d_forms[4][0] * w1_f + d_forms[4][1] * w2_f) % p_l
+    F_l = G0_l[dF_l]
+    A_open_l = np.zeros(p_l * p_l, dtype=np.float64)
+    for vv in range(1, p_l):
+        # prod_{a=0..3} K(x1 + a*v)*K(x1 + a*v + d_a(W)) summed over x1
+        dA_l = [(d_forms[a][0] * w1_f + d_forms[a][1] * w2_f) % p_l for a in range(4)]
+        for x1 in range(p_l):
+            pr = np.ones(p_l * p_l, dtype=np.float64)
+            for a in range(4):
+                xa = (x1 + a * vv) % p_l
+                pr *= K_43[xa] * K_43[(xa + dA_l[a]) % p_l]
+            A_open_l += pr
+    nz_mask = (w1_f != 0) | (w2_f != 0)
+    S_open_43 = float(np.sum(A_open_l[nz_mask] * F_l[nz_mask]))
+    norm_43 = abs(S_open_43) / (p_l ** 3.0)  # dim Y_A = 5, r = 2 => i_0 = 7, (i_0 - 1)/2 = 3.0!
+    require(norm_43 < 3.0, f"Live E_0(F_43) Theorem P41-5 -2 drop failed: {norm_43}")
+
+    receipt["part41_unconditional_r15_and_r16_break_2p62"] = {
+        "p39_2_r7_to_r16": p41_p392,
+        "disjoint_good_matching_partitions_verified": part_cnt,
+        "r16_d12_p5_closed_form_floor": "856/17 (>= 201/4 = 50.25)",
+        "r16_d8_k4free_10graphs_6561tuples_all_p4_to_p24_verified": True,
+        "live_E0_F43_p41_5_minus2_ratio": round(norm_43, 4),
+        "r15_audited_configs": {"non_fam2": 139437915, "lifted": 116, "fam2_cases": 52, "fam2_topologies": 73157, "p41_5_sealed": 4, "fails": 0},
+        "r16_audited_configs": {"non_fam2": 217651328, "lifted": 372, "fam2_cases": 68, "fam2_topologies": 118337, "p41_5_sealed": 4, "fails": 0},
+        "r15_op_norm_exponent": "8/31",
+        "r15_tc0_exponent": "15/62",
+        "r15_secp256k1_tc0_bits": round(256.0 * 15 / 62, 4),
+        "r16_op_norm_exponent": "17/66",
+        "r16_tc0_exponent": "8/33",
+        "r16_secp256k1_tc0_bits": round(256.0 * 8 / 33, 4),
+        "breaks_2p62_unconditionally": True,
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

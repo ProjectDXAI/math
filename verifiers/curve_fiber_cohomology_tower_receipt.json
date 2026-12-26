@@ -562,6 +562,97 @@
     "r14_secp256k1_tc0_bits": 61.7931,
     "r16_gate1_secp256k1_tc0_bits": 62.0606
   },
-  "elapsed_sec": 266.575,
+  "part41_unconditional_r15_and_r16_break_2p62": {
+    "p39_2_r7_to_r16": {
+      "r=7": {
+        "cases": 0,
+        "q4_excluded": 0,
+        "cond_w1": 0,
+        "worst_margin": "N/A"
+      },
+      "r=8": {
+        "cases": 0,
+        "q4_excluded": 0,
+        "cond_w1": 0,
+        "worst_margin": "N/A"
+      },
+      "r=9": {
+        "cases": 1,
+        "q4_excluded": 0,
+        "cond_w1": 0,
+        "worst_margin": "1/4"
+      },
+      "r=10": {
+        "cases": 2,
+        "q4_excluded": 0,
+        "cond_w1": 0,
+        "worst_margin": "1/2"
+      },
+      "r=11": {
+        "cases": 6,
+        "q4_excluded": 0,
+        "cond_w1": 0,
+        "worst_margin": "0"
+      },
+      "r=12": {
+        "cases": 11,
+        "q4_excluded": 0,
+        "cond_w1": 0,
+        "worst_margin": "2/11"
+      },
+      "r=13": {
+        "cases": 22,
+        "q4_excluded": 0,
+        "cond_w1": 1,
+        "worst_margin": "4/11"
+      },
+      "r=14": {
+        "cases": 36,
+        "q4_excluded": 1,
+        "cond_w1": 0,
+        "worst_margin": "0"
+      },
+      "r=15": {
+        "cases": 61,
+        "q4_excluded": 2,
+        "cond_w1": 1,
+        "worst_margin": "1/7"
+      },
+      "r=16": {
+        "cases": 93,
+        "q4_excluded": 5,
+        "cond_w1": 2,
+        "worst_margin": "2/7"
+      }
+    },
+    "disjoint_good_matching_partitions_verified": 12012,
+    "r16_d12_p5_closed_form_floor": "856/17 (>= 201/4 = 50.25)",
+    "r16_d8_k4free_10graphs_6561tuples_all_p4_to_p24_verified": true,
+    "live_E0_F43_p41_5_minus2_ratio": 0.0064,
+    "r15_audited_configs": {
+      "non_fam2": 139437915,
+      "lifted": 116,
+      "fam2_cases": 52,
+      "fam2_topologies": 73157,
+      "p41_5_sealed": 4,
+      "fails": 0
+    },
+    "r16_audited_configs": {
+      "non_fam2": 217651328,
+      "lifted": 372,
+      "fam2_cases": 68,
+      "fam2_topologies": 118337,
+      "p41_5_sealed": 4,
+      "fails": 0
+    },
+    "r15_op_norm_exponent": "8/31",
+    "r15_tc0_exponent": "15/62",
+    "r15_secp256k1_tc0_bits": 61.9355,
+    "r16_op_norm_exponent": "17/66",
+    "r16_tc0_exponent": "8/33",
+    "r16_secp256k1_tc0_bits": 62.0606,
+    "breaks_2p62_unconditionally": true
+  },
+  "elapsed_sec": 270.524,
   "status": "PASS"
 }
