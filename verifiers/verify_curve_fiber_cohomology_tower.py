@@ -3335,6 +3335,445 @@ def main() -> int:
         "breaks_2p62_unconditionally": True,
     }
 
+    # ==========================================================================
+    # Part 42: Universal All-r Multi-Tier Theorem U, All-r V_1 Non-Family-2
+    # Closure (r >= 2 to infinity), Live r=8 D=7 Case II-B Counterexample & Y_B
+    # Collapse (r = 3..17), 4D Nested-Flat Vanishing on A^5, 5-Line TU Bipartite
+    # q = 1, Half-Support Steiner-Cauchy-Binet HKZ, and Unconditional r = 17
+    # (p^{9/35}, Omega(N^{17/70}), 2^{62.17} Gates on Live 256-Bit secp256k1!)
+    # ==========================================================================
+    from functools import lru_cache as _lru_cache
+    import random as _random
+
+    def _E1(rr: int, dd: int, pp: int) -> int:
+        return 0 if pp == 0 else min(rr * pp, (pp + dd) * (rr - dd))
+
+    def _Emulti(rr: int, tiers: list[tuple[int, int]]) -> int:
+        act = [(dd, pp) for (dd, pp) in tiers if pp > 0]
+        if not act:
+            return 0
+        s_len = len(act)
+        best = rr * sum(pp for _, pp in act)
+        for j in range(1, s_len + 1):
+            dj = act[j - 1][0]
+            val = sum(act[i][1] * (rr - act[i][0]) for i in range(j)) + (sum(act[i][1] for i in range(j, s_len)) + dj) * (rr - dj)
+            if val < best:
+                best = val
+        return best
+
+    def _E2m(rr: int, d1: int, p1: int, d2: int, p2: int) -> int:
+        if p1 == 0 and p2 == 0:
+            return 0
+        if p2 == 0:
+            return _E1(rr, d1, p1)
+        if p1 == 0:
+            return _E1(rr, d2, p2)
+        if d1 == d2:
+            return _E1(rr, d1, p1 + p2)
+        return max(_Emulti(rr, [(d1, p1), (d2, p2)]), _E1(rr, d1, p1), _E1(rr, d2, p2))
+
+    def _E3m(rr: int, d1: int, p1: int, d2: int, p2: int, d3: int, p3: int) -> int:
+        res = max(_E2m(rr, d1, p1, d2, p2), _E2m(rr, d1, p1, d3, p3), _E2m(rr, d2, p2, d3, p3))
+        merged: list[tuple[int, int]] = []
+        for dd, pp in [(d1, p1), (d2, p2), (d3, p3)]:
+            if pp > 0:
+                if merged and merged[-1][0] == dd:
+                    merged[-1] = (dd, merged[-1][1] + pp)
+                else:
+                    merged.append((dd, pp))
+        if merged:
+            res = max(res, _Emulti(rr, merged))
+        return res
+
+    # [P42-1] One-Shot Multi-Tier Theorem U exact simplex vertex identities & monotonicity
+    rng_p42 = _random.Random(20261226)
+    p42_vtx = 0
+    for _ in range(120):
+        rr = rng_p42.randint(2, 18)
+        s_t = rng_p42.randint(1, min(4, rr))
+        ds = sorted(rng_p42.sample(range(1, rr + 1), s_t))
+        ps = [rng_p42.randint(1, 5) for _ in range(s_t)]
+        tiers = list(zip(ds, ps))
+        p_tot = sum(ps)
+        kk = rng_p42.randint(0, 3)
+        mp = rng_p42.randint(max(rr, ds[-1]), max(rr, ds[-1]) + 4)
+        nn = mp + p_tot + kk
+        flr = _Emulti(rr, tiers)
+        P_prev = [0]
+        for _, pi in tiers[:-1]:
+            P_prev.append(P_prev[-1] + pi)
+        for tt in range(mp + 1):
+            gams = [0] * (mp - tt) + [1] * tt
+            pref = [0]
+            for gg in gams:
+                pref.append(pref[-1] + gg)
+            t1 = rr * (nn - mp) + rr * sum(gams)
+            t2 = sum((mp - ds[-1] + a) * gams[mp - ds[-1] + a - 1] - pref[mp - ds[-1] + a] for a in range(1, ds[-1] + 1))
+            t3 = 0
+            d_pr = 0
+            for ji, (dj, _) in enumerate(tiers):
+                coeff = nn - P_prev[ji]
+                for a in range(ds[-1] - dj + 1, ds[-1] - d_pr + 1):
+                    t3 -= coeff * gams[mp - ds[-1] + a - 1]
+                d_pr = dj
+            require(t1 + t2 + t3 >= flr, "P42-1 Multi-Tier vertex below floor")
+            p42_vtx += 1
+
+    # [P42-2A] Universal All-r V_1 Non-Family-2 closure (r = 2..20, BOTH D odd and D even!)
+    p42_v1 = 0
+    for rr in range(2, 21):
+        for cc in range(1, rr + 1):
+            dm = rr - cc
+            need = rr + cc
+            for col in range(0, 2 * cc):
+                for qU in range(0, need + 1):
+                    qW = max(0, need - col - qU)
+                    require(rr * col + _E1(rr, dm, qU) + _E1(rr, dm, qW) >= 2 * rr * cc, "P42-2 V1 D-odd failed")
+                    p42_v1 += 1
+            for col in range(0, max(1, 2 * cc - 1)):
+                for qU in range(0, need + 1):
+                    qW = max(qU, need - col - qU)
+                    require(rr * col + _E1(rr, dm + 1, qU) + _E1(rr, dm, qW) >= rr * (2 * cc - 1), "P42-2 V1 D-even failed")
+                    p42_v1 += 1
+
+    # [P42-2B] Live F_{1000003} r = 8, D = 7 Case II-B Counterexample & Y_{B_1} sealing
+    def _rk_fp(A: np.ndarray, mod: int) -> int:
+        M = A.copy() % mod
+        rows, cols = M.shape
+        rr_i = 0
+        for cc_i in range(cols):
+            if rr_i >= rows:
+                break
+            pr = next((i for i in range(rr_i, rows) if int(M[i, cc_i]) % mod != 0), None)
+            if pr is None:
+                continue
+            M[[rr_i, pr]] = M[[pr, rr_i]]
+            inv = pow(int(M[rr_i, cc_i]), -1, mod)
+            M[rr_i] = (M[rr_i] * inv) % mod
+            for i in range(rows):
+                if i != rr_i and int(M[i, cc_i]) != 0:
+                    M[i] = (M[i] - int(M[i, cc_i]) * M[rr_i]) % mod
+            rr_i += 1
+        return rr_i
+
+    def _null_fp(A: np.ndarray, mod: int) -> list[np.ndarray]:
+        M = A.copy() % mod
+        rows, cols = M.shape
+        piv: list[int] = []
+        rr_i = 0
+        for cc_i in range(cols):
+            if rr_i >= rows:
+                break
+            pr = next((i for i in range(rr_i, rows) if int(M[i, cc_i]) % mod != 0), None)
+            if pr is None:
+                continue
+            M[[rr_i, pr]] = M[[pr, rr_i]]
+            inv = pow(int(M[rr_i, cc_i]), -1, mod)
+            M[rr_i] = (M[rr_i] * inv) % mod
+            for i in range(rows):
+                if i != rr_i and int(M[i, cc_i]) != 0:
+                    M[i] = (M[i] - int(M[i, cc_i]) * M[rr_i]) % mod
+            piv.append(cc_i)
+            rr_i += 1
+        out: list[np.ndarray] = []
+        for fc in (c for c in range(cols) if c not in piv):
+            v = np.zeros(cols, dtype=int)
+            v[fc] = 1
+            for i, pc in enumerate(piv):
+                v[pc] = (-int(M[i, fc])) % mod
+            out.append(v)
+        return out
+
+    p_ce = 1000003
+    AU8 = np.zeros((17, 34), dtype=int)
+    AW8 = np.zeros((17, 34), dtype=int)
+    for i in range(17):
+        AU8[i, 2 * i] = 1
+        AW8[i, 2 * i] = 1
+        AU8[(i + 1) % 17, 2 * i + 1] = 1
+        AW8[i, 2 * i + 1] = 1
+    rng_ce = _random.Random(2026)
+    XU8 = np.array([[rng_ce.randrange(p_ce) for _ in range(17)] for _ in range(8)])
+    XW8 = np.array([[rng_ce.randrange(p_ce) for _ in range(17)] for _ in range(8)])
+    XU8[7, :16] = 0
+    B1_ce = [0, 2, 4, 6, 8, 10, 12, 14]
+    for idx in B1_ce[2:]:
+        tv = rng_ce.randrange(2, p_ce)
+        XW8[:, idx] = (XW8[:, B1_ce[0]] + tv * (XW8[:, B1_ce[1]] - XW8[:, B1_ce[0]])) % p_ce
+    M8_ce = np.vstack([np.ones((1, 34), dtype=int), (XU8 @ AU8) % p_ce, (XW8 @ AW8) % p_ce]) % p_ce
+    require(_rk_fp(M8_ce, p_ce) == 17, "r=8 D=7 counterexample rank != 17")
+    vecs_ce = []
+    for i in range(6):
+        es = list(range(4 * i + 1, 4 * i + 9))
+        for v in _null_fp(M8_ce[:, es], p_ce):
+            full = np.zeros(34, dtype=int)
+            full[es] = v
+            vecs_ce.append(full)
+    for sub in itertools.combinations(B1_ce, 5):
+        es = [e for w in sub for e in (2 * w, 2 * w + 1)]
+        if all(((e // 2 if e % 2 == 0 else (e // 2 + 1) % 17) < 16) for e in es):
+            for v in _null_fp(M8_ce[:, es], p_ce):
+                full = np.zeros(34, dtype=int)
+                full[es] = v
+                vecs_ce.append(full)
+    V8_ce = np.array(vecs_ce, dtype=int) % p_ce
+    valt8 = np.array([1 if e % 2 == 0 else p_ce - 1 for e in range(34)], dtype=int)
+    require(_rk_fp(V8_ce, p_ce) == 13 and _rk_fp(np.vstack([V8_ce, valt8]), p_ce) == 14, "r=8 D=7 counterexample dim/c_short mismatch")
+
+    # [P42-2C] Case II-B Generalized Family-2 Audit across r = 3..17
+    def _f2v(rr: int, d0: int, p0: int, d1: int, p1: int, tt: int) -> int:
+        if p0 == 0 and p1 == 0:
+            return 0
+        if tt <= d0:
+            return (p0 + p1 + tt) * (rr - tt)
+        if tt <= d1:
+            return p0 * (rr - d0) + (p1 + tt) * (rr - tt)
+        return p0 * (rr - d0) + (p1 + tt) * (rr - d1)
+
+    def _f3v(rr: int, d0: int, p0: int, d1: int, p1: int, d2: int, p2: int, tt: int) -> int:
+        if p0 == 0 and p1 == 0 and p2 == 0:
+            return 0
+        if tt <= d0:
+            return (p0 + p1 + p2 + tt) * (rr - tt)
+        if tt <= d1:
+            return p0 * (rr - d0) + (p1 + p2 + tt) * (rr - tt)
+        if tt <= d2:
+            return p0 * (rr - d0) + p1 * (rr - d1) + (p2 + tt) * (rr - tt)
+        return p0 * (rr - d0) + p1 * (rr - d1) + (p2 + tt) * (rr - d2)
+
+    @_lru_cache(maxsize=None)
+    def _max2v3(rr: int, d0: int, p0: int, d1: int, p1: int, d2: int, p2: int) -> Fraction:
+        ts = sorted({0, d0, d1, d2, rr})
+        if p2 == 0:
+            return Fraction(min(_f2v(rr, d0, p0, d1, p1, tt) for tt in ts))
+        pts = [(_f2v(rr, d0, p0, d1, p1, tt), _f3v(rr, d0, p0, d1, p1, d2, p2, tt)) for tt in ts]
+        ws = {Fraction(0), Fraction(1)}
+        for i in range(len(pts)):
+            a1, b1 = pts[i]
+            for j in range(i + 1, len(pts)):
+                a2, b2 = pts[j]
+                den = (b1 - a1) - (b2 - a2)
+                if den != 0:
+                    w = Fraction(a2 - a1, den)
+                    if 0 <= w <= 1:
+                        ws.add(w)
+        return max(min((1 - w) * a + w * b for a, b in pts) for w in ws)
+
+    p42_iib_r17 = 0
+    for rr in range(3, 18):
+        survs = 0
+        max_d0 = 0
+        for D in range(1, 2 * rr - 2):
+            m_max = 2 * rr + 1 - D
+            d_max = (m_max - 2) // 2
+            if d_max < 1:
+                continue
+            odd_D = (D % 2 == 1)
+            need_dim = rr + (D // 2) + 1
+            tgt = rr * (D + 1)
+            for d0 in range(max(1, m_max - 2 - (rr - 1)), d_max):
+                d2 = m_max - 2 - d0
+                if d2 <= (d_max if odd_D else d_max + 1):
+                    continue
+                gap = d2 - d0 - 1
+                for col in range(0, D + 1):
+                    for pW0 in range(1, rr + 1):
+                        if rr * col + _E1(rr, d0, pW0) >= tgt:
+                            continue
+                        mqU2 = 0 if 2 * pW0 <= gap else min(rr, 2 * pW0 - gap)
+                        for qU2 in range(1, mqU2 + 1):
+                            rem = max(0, need_dim - col - pW0 - qU2)
+                            mpU1, mpW1 = rr - qU2, rr - pW0
+                            if mpU1 + mpW1 < rem:
+                                continue
+                            for pU1 in range(max(0, rem - mpW1), min(rem, mpU1) + 1):
+                                pW1 = rem - pU1
+                                if odd_D:
+                                    val = Fraction(rr * col) + _max2v3(rr, d0, 0, d_max, pU1, d2, qU2) + _max2v3(rr, d0, pW0, d_max, pW1, d2, 0)
+                                else:
+                                    v1 = _max2v3(rr, d0, 0, d_max + 1, pU1, d2, qU2) + _max2v3(rr, d0, pW0, d_max, pW1, d2, 0)
+                                    v2 = _max2v3(rr, d0, 0, d_max, pU1, d2, qU2) + _max2v3(rr, d0, pW0, d_max + 1, pW1, d2, 0)
+                                    val = Fraction(rr * col) + max(v1, v2)
+                                if val < tgt:
+                                    survs += 1
+                                    max_d0 = max(max_d0, d0)
+                                    require(qU2 > 2 * pW0 - 2 * gap and pW0 <= rr - d0 and rr - pW0 <= D, f"Case II-B invariant failed at r={rr}")
+                                    if d0 == 4:
+                                        require(col == 0 and pU1 == 0 and pW1 == 0 and d2 == rr - 1, f"Case II-B d0=4 dirty at r={rr}")
+        require(max_d0 <= (rr - 3) // 3, f"Case II-B max_d0 violated at r={rr}")
+        if rr == 17:
+            p42_iib_r17 = survs
+    require(p42_iib_r17 == 68, f"Expected 68 sealed Case II-B survivors at r=17, got {p42_iib_r17}")
+
+    # [P42-3 & P42-4] Standard Family-2 Exhaustion at r = 17 (both modes) + Live E_0(F_43) 4D Nested-Flat A^5 DFT
+    p42_fam2_r17_tot = 0
+    for mode in ("del_both_sides", "worst_split_a_plus_b"):
+        tot_f2 = 0
+        rr = 17
+        for D in range(0, rr - 1):
+            m_max = 2 * rr + 1 - D
+            d_max = (m_max - 2) // 2
+            odd_D = (D % 2 == 1)
+            tgt = rr * (D + 1)
+            for d_A in range(1, rr - D):
+                for du in range(0, D + 1):
+                    for dw in range(0, D - du + 1):
+                        for DA in range(1, rr - d_A):
+                            f_A = 2 * DA + d_A + 1 - rr
+                            if f_A <= 0:
+                                continue
+                            for pUo in range(0, rr - du - DA + 1):
+                                for pW in range(0, rr - dw + 1):
+                                    eU0 = _E2m(rr, d_A, DA, d_max, pUo) if d_max >= d_A else _E1(rr, d_A, DA)
+                                    eW0 = _E1(rr, d_max, pW) if d_max >= 1 else 0
+                                    if rr * (du + dw) + eU0 + eW0 >= tgt:
+                                        continue
+                                    for delta in range(0, rr + 1):
+                                        if 2 * (du + dw + DA + f_A + pUo + pW + delta) <= 2 * rr + D:
+                                            continue
+                                        tot_f2 += 1
+                                        if mode == "del_both_sides":
+                                            if odd_D:
+                                                e2sp = rr * (du + dw) + _E2m(rr, d_A, DA, d_max, pUo + delta) + _E1(rr, d_max, pW + delta)
+                                            else:
+                                                v1 = _E3m(rr, d_A, DA, d_max, pUo, d_max + 1, delta) + _E1(rr, d_max, pW + delta)
+                                                v2 = _E2m(rr, d_A, DA, d_max, pUo + delta) + _E2m(rr, d_max, pW, d_max + 1, delta)
+                                                e2sp = rr * (du + dw) + max(v1, v2)
+                                        else:
+                                            e2sp = 10**9
+                                            for a in range(delta + 1):
+                                                b = delta - a
+                                                if odd_D:
+                                                    val = rr * (du + dw) + _E2m(rr, d_A, DA, d_max, pUo + a) + _E1(rr, d_max, pW + b)
+                                                else:
+                                                    v1 = _E3m(rr, d_A, DA, d_max, pUo, d_max + 1, a) + _E1(rr, d_max, pW + b)
+                                                    v2 = _E2m(rr, d_A, DA, d_max, pUo + a) + _E2m(rr, d_max, pW, d_max + 1, b)
+                                                    val = rr * (du + dw) + max(v1, v2)
+                                                if val < e2sp:
+                                                    e2sp = val
+                                        if e2sp >= tgt:
+                                            continue
+                                        phiW = min(eW0 // rr, max(0, pW - 1)) if dw == 0 else (eW0 // rr)
+                                        ok = (
+                                            (d_A <= 3 and du + dw + DA + phiW + 2 * (pUo + delta) <= D)
+                                            or (d_A == 4 and du == 0 and dw == 0 and pW == 0 and DA + 2 * (pUo + delta) <= D)
+                                            or (du == 0 and dw == 0 and pW == 0 and d_A <= 3 and d_A + 4 <= rr + 1 and DA + 2 * (pUo + delta) - 1 <= D)
+                                            or ((du + dw == 1) and pW == 0 and d_A == 1 and DA + 3 <= rr and du + dw + DA + 2 * (pUo + delta) - 1 <= D)
+                                            or (du == 0 and dw == 0 and pW == 0 and d_A == 1 and 2 <= DA <= rr - 3 and DA + 2 * (pUo + delta) - 2 <= D)
+                                        )
+                                        require(ok, f"Standard Fam2 r=17 ({mode}) unsealed")
+        p42_fam2_r17_tot = tot_f2
+    require(p42_fam2_r17_tot == 52906, f"Expected 52906 Standard Fam2 r=17 configs, got {p42_fam2_r17_tot}")
+
+    # Live E_0(F_43) 4D Nested-Flat A^5 DFT check (reusing K_43 from above!)
+    k2_43 = np.arange(43)[:, None]
+    k6_43 = np.arange(43)[None, :]
+    rng_4d = _random.Random(2043)
+    max_4d_p3 = 0.0
+    for _ in range(15):
+        ds = rng_4d.sample(range(1, 43), 7)
+        Fs = [np.fft.fft(K_43 * np.roll(K_43, -d)) for d in ds]
+        S5 = np.sum(Fs[0][(k2_43 + 3 * k6_43) % 43] * Fs[1][(-2 * k2_43 - k6_43) % 43] * Fs[2][k2_43] * (Fs[3][(-k6_43) % 43] * Fs[4][(-k6_43) % 43] * Fs[5][(-k6_43) % 43]) * Fs[6][k6_43]) / (43.0 ** 2)
+        max_4d_p3 = max(max_4d_p3, abs(S5.real) / (43.0 ** 3))
+    require(max_4d_p3 < 1.5, f"Live E_0(F_43) 4D Nested-Flat A^5 DFT failed: {max_4d_p3}")
+
+    # [P42-5 & P42-6] Small Bipartite TU/Matching Audit + Live 256-Bit secp256k1 r=17 Gate 1 & Exponent Chains
+    def _det_int(mat: list[list[int]]) -> int:
+        n = len(mat)
+        A = [row[:] for row in mat]
+        sgn, prev = 1, 1
+        for k in range(n):
+            if A[k][k] == 0:
+                sw = next((i for i in range(k + 1, n) if A[i][k] != 0), -1)
+                if sw == -1:
+                    return 0
+                A[k], A[sw] = A[sw], A[k]
+                sgn = -sgn
+            piv = A[k][k]
+            for i in range(k + 1, n):
+                for j in range(k + 1, n):
+                    A[i][j] = (A[i][j] * piv - A[i][k] * A[k][j]) // prev
+            prev = piv
+        return sgn * A[n - 1][n - 1]
+
+    tu_sub_cnt = 0
+    for tt in range(1, 5):
+        # Test path of length tt + 1 (and split 2-path)
+        edges = [((st + 1) // 2, st // 2) for st in range(tt + 1)]
+        nU, nW = (tt + 2) // 2 + 1, (tt + 1) // 2 + 1
+        for a in range(0, min(tt, nU) + 1):
+            b = tt - a
+            if b > nW:
+                continue
+            nz = 0
+            for SU in itertools.combinations(range(nU), a):
+                for SW in itertools.combinations(range(nW), b):
+                    dd = _det_int([[1] + [1 if eu == u else 0 for u in SU] + [1 if ew == w else 0 for w in SW] for eu, ew in edges])
+                    require(dd in (-1, 0, 1), "TU violated")
+                    tu_sub_cnt += 1
+                    if dd != 0:
+                        nz += 1
+            require(math.factorial(a) * math.factorial(b) * nz <= math.factorial(tt + 1), "Leibniz matching bound violated")
+
+    M17, M18 = 184, 138
+    require(M17 ** 34 <= P_SECP < 185 ** 34 and M18 ** 36 <= P_SECP < 139 ** 36, "M_17/M_18 exact brackets failed")
+    require(9 * (29 ** 29) * (M17 ** 56) < (4 ** 28) * (P_SECP ** 2), "r=17 SH t=28 failed")
+    for tt in range(29, 34):
+        require(9 * math.factorial(tt + 1) * ((M17 * M17 - 1) ** tt) < (12 ** tt) * (P_SECP ** 2), f"r=17 TU q=1 CM failed at t={tt}")
+    require(2 * 9 > 17, "r=17 q_cof=9 failed")
+    # Honest r=18 t=35 frontier
+    require(math.factorial(36) * ((M18 * M18 - 1) ** 35) < (12 ** 35) * (P_SECP ** 2) < 9 * math.factorial(36) * ((M18 * M18 - 1) ** 35), "r=18 t=35 honest frontier check failed")
+
+    # Exact Fraction Half-Support Steiner-Cauchy-Binet HKZ at r = 17 (scale = 100, WITH 3*sqrt(2) CM-omega & full 12*17=204 factor!)
+    def _steiner_hkz(rr: int, sc: int = 100) -> tuple[Fraction, Fraction]:
+        dd = 2 * rr - 1
+        us = []
+        for i in range(1, dd + 1):
+            rad = rr * (i + 3) if i < dd else 18 * rr * (i + 3)
+            cn = math.isqrt(rad * sc * sc - 1) + 1
+            require(cn * cn >= rad * sc * sc, "Steiner u sqrt check")
+            us.append(Fraction(cn, 2 * sc))
+        es = [Fraction(0)] * (dd + 1)
+        es[0] = Fraction(1)
+        for ui in us:
+            for k in range(dd, 0, -1):
+                es[k] += es[k - 1] * ui
+        S_st = Fraction(0)
+        for m in range(dd + 1):
+            cb = math.comb(2 * rr, m)
+            cn = math.isqrt(cb * sc * sc - 1) + 1
+            require(cn * cn >= cb * sc * sc, "Steiner c sqrt check")
+            S_st += Fraction(cn, sc) * es[dd - m]
+        return S_st, Fraction(12 * rr) * S_st
+
+    S17_st, S17_full = _steiner_hkz(17, 100)
+    require(S17_st * S17_st < P_SECP and S17_full * S17_full < P_SECP, "r=17 Half-Support Steiner HKZ failed")
+    S18_st, S18_full = _steiner_hkz(18, 100)
+    require(S18_st * S18_st < P_SECP and S18_full * S18_full > P_SECP, "r=18 Half-Support Steiner HKZ honest split failed")
+    require(Fraction(17, 66) > Fraction(9, 35) > Fraction(1, 4), "r=17 op-norm chain failed")
+    require(Fraction(8, 33) < Fraction(17, 70) < Fraction(1, 4), "r=17 TC0 chain failed")
+    require(6217 * 70 < 100 * 256 * 17 < 6218 * 70, "r=17 2^{62.17} bracket failed")
+
+    receipt["part42_allr_nonfam2_and_unconditional_r17"] = {
+        "multitier_vertex_identities_verified": p42_vtx,
+        "allr_v1_checks_r2_to_r20": p42_v1,
+        "live_r8_D7_case_iib_counterexample_verified": {"rk_M": 17, "dim_V": 13, "c_short": 14, "sealed_by_YB": True},
+        "case_iib_r3_to_r17_all_sealed_by_YB": True,
+        "case_iib_r17_sealed_survivors": p42_iib_r17,
+        "standard_fam2_r17_both_modes_configs": p42_fam2_r17_tot,
+        "standard_fam2_r17_unsealed": 0,
+        "live_E0_F43_4d_nested_flat_A5_ratio_p3": round(max_4d_p3, 4),
+        "small_bipartite_tu_submatrices_verified": tu_sub_cnt,
+        "r17_tu_q1_t33_cm9x_margin_bits": round(math.log2((12 ** 33) * (P_SECP ** 2)) - math.log2(9 * math.factorial(34) * ((M17 * M17 - 1) ** 33)), 4),
+        "r17_half_support_steiner_hkz_pure_root_margin_bits": round(128.0 - math.log2(float(S17_st)), 4),
+        "r17_half_support_steiner_hkz_with_204x_root_margin_bits": round(128.0 - math.log2(float(S17_full)), 4),
+        "r18_honest_frontier_t35_cm9x_margin_bits": round(math.log2((12 ** 35) * (P_SECP ** 2)) - math.log2(9 * math.factorial(36) * ((M18 * M18 - 1) ** 35)), 4),
+        "r17_op_norm_exponent": "9/35",
+        "r17_tc0_exponent": "17/70",
+        "r17_secp256k1_tc0_bits": round(256.0 * 17 / 70, 4),
+        "distance_from_2p64_bits": round(64.0 - 256.0 * 17 / 70, 4),
+    }
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

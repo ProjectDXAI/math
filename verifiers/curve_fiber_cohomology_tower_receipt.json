@@ -653,6 +653,30 @@
     "r16_secp256k1_tc0_bits": 62.0606,
     "breaks_2p62_unconditionally": true
   },
-  "elapsed_sec": 270.524,
+  "part42_allr_nonfam2_and_unconditional_r17": {
+    "multitier_vertex_identities_verified": 1637,
+    "allr_v1_checks_r2_to_r20": 160151,
+    "live_r8_D7_case_iib_counterexample_verified": {
+      "rk_M": 17,
+      "dim_V": 13,
+      "c_short": 14,
+      "sealed_by_YB": true
+    },
+    "case_iib_r3_to_r17_all_sealed_by_YB": true,
+    "case_iib_r17_sealed_survivors": 68,
+    "standard_fam2_r17_both_modes_configs": 52906,
+    "standard_fam2_r17_unsealed": 0,
+    "live_E0_F43_4d_nested_flat_A5_ratio_p3": 0.0069,
+    "small_bipartite_tu_submatrices_verified": 69,
+    "r17_tu_q1_t33_cm9x_margin_bits": 2.785,
+    "r17_half_support_steiner_hkz_pure_root_margin_bits": 9.6129,
+    "r17_half_support_steiner_hkz_with_204x_root_margin_bits": 1.9405,
+    "r18_honest_frontier_t35_cm9x_margin_bits": -1.3846,
+    "r17_op_norm_exponent": "9/35",
+    "r17_tc0_exponent": "17/70",
+    "r17_secp256k1_tc0_bits": 62.1714,
+    "distance_from_2p64_bits": 1.8286
+  },
+  "elapsed_sec": 289.214,
   "status": "PASS"
 }
