@@ -107,14 +107,34 @@ def verify_non_homomorphic_pfr_fibring() -> dict:
     require(H_C > 4.0, f"Expected large non-zero cocycle entropy on S_4, got {H_C}")
     require(residual_s4 < 1e-13, f"Non-homomorphic PFR seesaw residual too large: {residual_s4}")
 
-    # 2. Full matrix rank N vs constant Forster sign-rank <= 4 on cyclic modular window M_{a,b} = 1[(a+b) mod p < T]
+    # 2. Full matrix rank p vs constant Forster sign-rank <= 3 on cyclic modular window M_{a,b} = 1[(a+b) mod p < T]
     p_win, T_win = 37, 11
-    # Exact rank over Q/R of 37x37 circulant modular window matrix (gcd(T, p) = 1 => invertible over Q, full rank 37!)
-    # Check constant rank-4 trigonometric halfspace representation:
-    # (a + b) mod p in [0, T-1] <=> cos(2*pi*(a + b - (T-1)/2)/p) >= cos(2*pi*(T-1)/(2*p)) - eps
-    # = u(a) . v(b) > 0 in R^3 (rank 3 <= 4!)
+    # Exact determinant over Z of the 37x37 reverse-circulant window matrix M_{a,b} = 1[(a+b) mod 37 < 11]:
+    # eigenvalues are T_win and (zeta^{k T_win} - 1)/(zeta^k - 1), whose product has |det(M)| = T_win = 11 != 0!
+    M_win = [[1 if ((a + b) % p_win) < T_win else 0 for b in range(p_win)] for a in range(p_win)]
+    # Exact integer Gaussian elimination (Bareiss algorithm) for exact det(M_win) over Z:
+    B_mat = [row[:] for row in M_win]
+    prev_piv = 1
+    det_sign = 1
+    for k_idx in range(p_win):
+        piv = next((r for r in range(k_idx, p_win) if B_mat[r][k_idx] != 0), None)
+        require(piv is not None, "Cyclic modular window matrix unexpectedly singular over Q")
+        if piv != k_idx:
+            B_mat[k_idx], B_mat[piv] = B_mat[piv], B_mat[k_idx]
+            det_sign = -det_sign
+        pk = B_mat[k_idx][k_idx]
+        for r in range(k_idx + 1, p_win):
+            for c in range(k_idx + 1, p_win):
+                B_mat[r][c] = (B_mat[r][c] * pk - B_mat[r][k_idx] * B_mat[k_idx][c]) // prev_piv
+            B_mat[r][k_idx] = 0
+        prev_piv = pk
+    det_win = det_sign * B_mat[p_win - 1][p_win - 1]
+    require(abs(det_win) == T_win, f"Expected |det(M_win)| = {T_win}, got {det_win}")
+
+    # Check exact rank-3 trigonometric halfspace representation in R^3 with strictly nonzero margin:
     c_center = 0.5 * (T_win - 1)
     thresh = 0.5 * (math.cos(2.0 * math.pi * c_center / p_win) + math.cos(2.0 * math.pi * (c_center + 1) / p_win))
+    min_abs_margin = float("inf")
     for a in range(p_win):
         theta_a = 2.0 * math.pi * (a - c_center) / p_win
         ua = (math.cos(theta_a), -math.sin(theta_a), -thresh)
@@ -122,36 +142,44 @@ def verify_non_homomorphic_pfr_fibring() -> dict:
             theta_b = 2.0 * math.pi * b / p_win
             vb = (math.cos(theta_b), math.sin(theta_b), 1.0)
             dot = ua[0] * vb[0] + ua[1] * vb[1] + ua[2] * vb[2]
+            min_abs_margin = min(min_abs_margin, abs(dot))
             truth = 1 if ((a + b) % p_win) < T_win else -1
-            pred = 1 if dot > 0.0 else -1
-            require(pred == truth, f"Sign-rank-3 factorization mismatch at ({a}, {b})")
+            require(dot * truth > 1e-6, f"Sign-rank-3 factorization mismatch or zero margin at ({a}, {b}): dot={dot}")
 
     return {
         "non_abelian_S4_cocycle_entropy_bits": round(H_C, 6),
         "non_abelian_S4_seesaw_residual": residual_s4,
-        "cyclic_window_p37_full_rank_vs_sign_rank_3_verified": True,
+        "cyclic_window_p37_exact_abs_det": abs(det_win),
+        "cyclic_window_p37_full_rank_37_and_sign_rank_le_3_min_margin": round(min_abs_margin, 6),
     }
 
 
 def verify_frontier_ring_and_coalescence() -> dict:
-    # 1. Verify Zero-Collision Modulo-2j Circular Frontier Ring vs Dense O(L) Certification
+    # 1. Verify Zero-Collision Modulo-2j Circular Frontier Ring vs Dense O(L) Trajectory Union
     # Jump rule: x -> x + j + ((a * x + b) mod j) has step in [j, 2j - 1], so active min-heap
-    # frontier positions from entry [0, 2j - 2] always lie in [x_min, x_min + 2j - 2] (span <= 2j - 1 < 2j).
+    # frontier positions from entry [0, 2j - 2] always lie in [x_min, x_min + 2j - 2] (span <= 2j - 2 < 2j).
     total_collisions = 0
-    early_certs = 0
+    single_branch_fastpaths = 0
+    universal_merges = {}
     for j in (7, 19, 64, 127):
         L = j * j + 5 * j
         step_fn = lambda x, jj=j: x + jj + ((104729 * x + 7919) % jj)
 
-        # Dense ground-truth reachability from all entry branches s in [0, 2j - 2]
-        dense_seen = set(range(min(L, 2 * j - 1)))
-        for x in range(L):
-            if x in dense_seen:
-                nx = step_fn(x)
-                if nx < L:
-                    dense_seen.add(nx)
+        # Dense ground-truth union of all entry trajectories from s in [0, 2j - 2],
+        # plus independent check of whether all 2j - 1 entry paths share a common site inside [0, L).
+        dense_seen = set()
+        common_sites = None
+        for s in range(min(L, 2 * j - 1)):
+            path = set()
+            cur = s
+            while cur < L:
+                path.add(cur)
+                cur = step_fn(cur)
+            dense_seen |= path
+            common_sites = path if common_sites is None else (common_sites & path)
+        universal_merges[f"j={j}"] = min(common_sites) if common_sites else None
 
-        # Modulo-2j circular ring of size 2j with min-heap + single-branch early certification
+        # Modulo-2j circular ring of size 2j with min-heap + single-remaining-branch fast path
         ring_slot = [-1] * (2 * j)
         heap = []
         ring_seen = set()
@@ -161,7 +189,7 @@ def verify_frontier_ring_and_coalescence() -> dict:
             ring_slot[slot] = s
             heapq.heappush(heap, s)
 
-        coalesced_x = None
+        fastpath_x = None
         while heap:
             x = heapq.heappop(heap)
             slot = x % (2 * j)
@@ -169,9 +197,9 @@ def verify_frontier_ring_and_coalescence() -> dict:
             ring_slot[slot] = -1
             ring_seen.add(x)
             if not heap and x >= 2 * j - 2:
-                # Single-branch early certification: all 2j - 1 entry branches have merged!
-                coalesced_x = x
-                early_certs += 1
+                # At most one active trajectory remains inside [0, L): step directly with zero heap ops.
+                fastpath_x = x
+                single_branch_fastpaths += 1
                 break
             nx = step_fn(x)
             if nx < L:
@@ -182,8 +210,8 @@ def verify_frontier_ring_and_coalescence() -> dict:
                 elif ring_slot[nslot] != nx:
                     total_collisions += 1
 
-        if coalesced_x is not None:
-            curr = step_fn(coalesced_x)
+        if fastpath_x is not None:
+            curr = step_fn(fastpath_x)
             while curr < L:
                 ring_seen.add(curr)
                 curr = step_fn(curr)
@@ -191,7 +219,9 @@ def verify_frontier_ring_and_coalescence() -> dict:
         require(total_collisions == 0, f"Modulo-2j collision occurred at j={j}")
         require(ring_seen == dense_seen, f"Modulo-2j frontier ring diverged from dense set at j={j}")
 
-    # 2. Verify sharp 1D difference-cover ceiling 4*w <= (q + b)^2 across all 0 <= q, b <= 40
+    require(universal_merges == {"j=7": None, "j=19": None, "j=64": 761, "j=127": None}, f"Unexpected merge table: {universal_merges}")
+
+    # 2. Verify sharp 1D difference-cover ceiling 4*w <= (q + b)^2 on w = q*b for all 0 <= q, b <= 40
     for q in range(41):
         for b in range(41):
             w = q * b
@@ -202,8 +232,9 @@ def verify_frontier_ring_and_coalescence() -> dict:
     return {
         "tested_jumps_j": [7, 19, 64, 127],
         "mod_2j_ring_collisions": total_collisions,
-        "single_branch_early_certifications": early_certs,
-        "difference_cover_4w_le_q_plus_b_sq_verified": True,
+        "single_remaining_branch_fastpaths": single_branch_fastpaths,
+        "universal_merge_first_common_site_in_L": universal_merges,
+        "difference_cover_4qb_le_q_plus_b_sq_0_to_40_verified": True,
     }
 
 
@@ -213,7 +244,7 @@ def verify_prouhet_thue_morse_tomography() -> dict:
     # Disjoint complements (A + B = J) with identical row and column moments of orders 0, 1, ..., k - 1,
     # separated strictly at degree k! Matches MarginTomography.lean at k = 3 (8x8, moments (4, 14, 70)).
     verified_orders = {}
-    for k in (3, 4, 5):
+    for k in (3, 4, 5, 6):
         N = 1 << k
         tau = [bin(x).count("1") & 1 for x in range(N)]
         A = [[1 if tau[i] == tau[j] else 0 for j in range(N)] for i in range(N)]
@@ -231,15 +262,19 @@ def verify_prouhet_thue_morse_tomography() -> dict:
             if k == 3:
                 m012 = tuple(sum((j**d) * A[i][j] for j in range(N)) for d in (0, 1, 2))
                 require(m012 == (4, 14, 70), f"Expected Lean (4, 14, 70) triple at k=3, got {m012}")
-            ma_k = sum((j**k) * A[i][j] for j in range(N))
-            mb_k = sum((j**k) * B[i][j] for j in range(N))
-            gap = abs(ma_k - mb_k)
+            ma_k_row = sum((j**k) * A[i][j] for j in range(N))
+            mb_k_row = sum((j**k) * B[i][j] for j in range(N))
+            ma_k_col = sum((r**k) * A[r][i] for r in range(N))
+            mb_k_col = sum((r**k) * B[r][i] for r in range(N))
             expected_gap = (1 << (k * (k - 1) // 2)) * math.factorial(k)
-            require(gap == expected_gap, f"Degree-k Prouhet separation gap mismatch at k={k}: {gap} vs {expected_gap}")
+            require(
+                abs(ma_k_row - mb_k_row) == expected_gap and abs(ma_k_col - mb_k_col) == expected_gap,
+                f"Degree-k Prouhet separation gap mismatch at k={k}",
+            )
         verified_orders[f"{N}x{N}"] = {
             "matched_row_col_moments_up_to_degree": k - 1,
             "separating_degree_k": k,
-            "exact_degree_k_gap": (1 << (k * (k - 1) // 2)) * math.factorial(k),
+            "exact_degree_k_row_and_col_gap": (1 << (k * (k - 1) // 2)) * math.factorial(k),
         }
 
     return verified_orders

@@ -127,6 +127,90 @@ def verify_resultants() -> dict:
     n_terms_44 = len(sp.Poly(c26_expr, *a_sym, *b_sym).terms())
     require(n_terms_44 == 219, f"Expected 219 integer terms in monic Res_4,4, got {n_terms_44}")
 
+    # 1b. Verify exact expanded Z-term counts for all 6 monic degree pairs in Table 2
+    expected_terms = {(2, 2): 7, (3, 2): 13, (3, 3): 34, (4, 3): 76, (4, 4): 219, (5, 4): 549}
+    verified_table2_terms = {}
+    for (dm, dn), exp_t in expected_terms.items():
+        as_t = sp.symbols(f"ta0:{dm}")
+        bs_t = sp.symbols(f"tb0:{dn}")
+        Pm = X**dm + sum(as_t[i] * X**i for i in range(dm))
+        Qn = X**dn + sum(bs_t[i] * X**i for i in range(dn))
+        nt = len(sp.Poly(sp.expand(sp.resultant(Pm, Qn, X)), *as_t, *bs_t).terms())
+        require(nt == exp_t, f"Table 2 term count mismatch for ({dm},{dn}): got {nt} vs {exp_t}")
+        verified_table2_terms[f"({dm},{dn})"] = nt
+
+    # 1c. Exact F_2[a, b] formal-polynomial rank (43/45) & coset polar ranks (8, 8, 8, 6) on the 9-wire interface
+    vars8 = a_sym + b_sym
+    D_s = {(i, j): sp.expand(a_sym[i] * b_sym[j] - a_sym[j] * b_sym[i]) for i in range(4) for j in range(i)}
+    p_w, q_w, r_w, s_w, t_w, u_w = D_s[1, 0], D_s[2, 0], D_s[3, 0], D_s[2, 1], D_s[3, 1], D_s[3, 2]
+    x_w, y_w, z_w, w_w = [b_sym[i] - a_sym[i] for i in range(4)]
+    e_w, f_w, h_w = r_w + s_w, t_w + x_w, u_w + y_w
+    wires9 = [
+        sp.expand(p_w * f_w - q_w * r_w),
+        sp.expand(p_w * h_w - r_w * r_w),
+        sp.expand(p_w * z_w - x_w * r_w),
+        sp.expand(q_w * h_w - r_w * f_w),
+        sp.expand(q_w * z_w - x_w * f_w),
+        sp.expand(r_w * z_w - x_w * h_w),
+        sp.expand(e_w * z_w - f_w * y_w),
+        sp.expand(-(f_w * w_w - y_w * z_w)),
+        sp.expand(-(e_w * w_w - y_w * y_w)),
+    ]
+    pairs9 = [(i, j) for i in range(9) for j in range(i, 9)]
+    mon_sets = [
+        frozenset(mon for mon, c in sp.Poly(wires9[i] * wires9[j], *vars8, modulus=2).terms() if c % 2 == 1)
+        for i, j in pairs9
+    ]
+    all_mons = sorted(set().union(*mon_sets))
+    mon_idx = {m: idx for idx, m in enumerate(all_mons)}
+    f2_basis: dict[int, tuple[int, int]] = {}
+    f2_null: list[int] = []
+    for idx, ms in enumerate(mon_sets):
+        cur = 0
+        for m in ms:
+            cur |= 1 << mon_idx[m]
+        comb = 1 << idx
+        while cur:
+            lb = cur.bit_length() - 1
+            if lb in f2_basis:
+                bv, bc = f2_basis[lb]
+                cur ^= bv
+                comb ^= bc
+            else:
+                f2_basis[lb] = (cur, comb)
+                break
+        else:
+            f2_null.append(comb)
+    require(len(f2_basis) == 43 and len(f2_null) == 2, f"Expected F_2 9-wire rank 43/45, got {len(f2_basis)}/45")
+    pair9_idx = {pr: idx for idx, pr in enumerate(pairs9)}
+    c26_qmask = 0
+    # Wires ordered (B, H, E, L, S, G, I, J, K) -> indices 0..8
+    for wi, wj in [(0, 7), (0, 5), (2, 7), (2, 5), (1, 8), (1, 4), (4, 8), (4, 4), (5, 6), (5, 3), (2, 6), (2, 3)]:
+        pi, pj = (wi, wj) if wi <= wj else (wj, wi)
+        c26_qmask ^= 1 << pair9_idx[(pi, pj)]
+    polar_ranks = []
+    for b0 in (0, 1):
+        for b1 in (0, 1):
+            qm = c26_qmask ^ (f2_null[0] if b0 else 0) ^ (f2_null[1] if b1 else 0)
+            pmat = [0] * 9
+            for idx, (wi, wj) in enumerate(pairs9):
+                if ((qm >> idx) & 1) and wi != wj:
+                    pmat[wi] |= 1 << wj
+                    pmat[wj] |= 1 << wi
+            pb: dict[int, int] = {}
+            for row in pmat:
+                cur = row
+                while cur:
+                    lb = cur.bit_length() - 1
+                    if lb in pb:
+                        cur ^= pb[lb]
+                    else:
+                        pb[lb] = cur
+                        break
+            polar_ranks.append(len(pb))
+    polar_ranks.sort(reverse=True)
+    require(polar_ranks == [8, 8, 8, 6], f"Expected F_2 coset polar ranks [8, 8, 8, 6], got {polar_ranks}")
+
     # 2. Explicit 10-indeterminate degree-4 compound Plucker ideal syzygy:
     # det(M_Bez_signed_02) - C_26 == (G + J) * I012 + (I - L) * I023
     ps, qs, rs, ss, ts, us, xs, ys, zs, ws = sp.symbols("p q r s t u x y z w")
@@ -213,6 +297,9 @@ def verify_resultants() -> dict:
     return {
         "res44_nonscalar_muls": 26,
         "res44_symbolic_Z_terms": n_terms_44,
+        "table2_monic_Z_terms_verified": verified_table2_terms,
+        "f2_9wire_formal_poly_rank": f"{len(f2_basis)}/45",
+        "f2_9wire_coset_polar_ranks": polar_ranks,
         "compound_plucker_10var_syzygy_verified": True,
         "res44_F2_exhaustive_pairs": 256,
         "res44_F2_common_factor_pairs": f2_44_zeros,
@@ -322,36 +409,44 @@ def verify_dynamical_channels() -> dict:
         require(rk4 == 10, f"Expected 4-slot cycle rank 10 at w={w}, got {rk4}")
         require(rk_ctrl == 24, f"Expected full 24x24 sample rank on step-5 control, got {rk_ctrl}")
 
-    # 2. Ritt integrability separation: all 6 quadratic maps u_{t+1} = u_t^2 + c
-    # (integrable c in {0, -2} and generic c in {1, -1, 3, 5}) saturate full 2-slot right capacity
-    # (floor(w/2)*delta + 1)*(ceil(w/2)*delta + 1) at width w = 5, delta = 2 (capacity (4+1)*(6+1) = 35).
-    w_q, delta_q = 5, 2
-    right_cap = ((w_q // 2) * delta_q + 1) * (((w_q + 1) // 2) * delta_q + 1)
-    require(right_cap == 35, "Bad right capacity")
+    # 2. Ritt integrability separation: verify exact small-width exceptions at w in {3, 4}
+    #    ((3,3)=22/28, (4,2)=24/25, (4,3)=40/49) and full 2-slot capacity at w in {5, 6}, delta in {1, 2, 3}
+    #    across all six quadratic parameters c in {0, -2, 1, -1, 3, 5}.
     quad_ranks = {}
     rng = random.Random(777)
-    xs_q = [rng.randrange(2, p_bb - 2) for _ in range(50)]
-    ys_q = [(rng.randrange(1, p_bb), rng.randrange(1, p_bb)) for _ in range(50)]
-    for c_val in (0, -2, 1, -1, 3, 5):
-        mat_q = []
-        for x in xs_q:
-            u_seq = [x]
-            for _ in range(w_q - 1):
-                u_seq.append((u_seq[-1] * u_seq[-1] + c_val) % p_bb)
-            row = []
-            for y0, y1 in ys_q:
-                prod = 1
-                for t in range(w_q):
-                    yt = y0 if (t & 1) == 0 else y1
-                    term = (1 + u_seq[t] * yt) % p_bb
-                    prod = (prod * pow(term, delta_q, p_bb)) % p_bb
-                row.append(prod)
-            mat_q.append(row)
-        rk = mod_rank(mat_q, p_bb)
-        require(rk == right_cap, f"Quadratic map c={c_val} failed full 2-slot capacity 35: got {rk}")
-        quad_ranks[str(c_val)] = rk
+    expected_quad = {
+        (3, 1): 6, (3, 2): 15, (3, 3): 22,
+        (4, 1): 9, (4, 2): 24, (4, 3): 40,
+        (5, 1): 12, (5, 2): 35, (5, 3): 70,
+        (6, 1): 16, (6, 2): 49, (6, 3): 100,
+    }
+    for (w_q, delta_q), exp_rk in expected_quad.items():
+        m_samp = exp_rk + 12
+        xs_q = [rng.randrange(2, p_bb - 2) for _ in range(m_samp)]
+        ys_q = [(rng.randrange(1, p_bb), rng.randrange(1, p_bb)) for _ in range(m_samp)]
+        c_map = {}
+        for c_val in (0, -2, 1, -1, 3, 5):
+            mat_q = []
+            for x in xs_q:
+                u_seq = [x]
+                for _ in range(w_q - 1):
+                    u_seq.append((u_seq[-1] * u_seq[-1] + c_val) % p_bb)
+                row = []
+                for y0, y1 in ys_q:
+                    prod = 1
+                    for t in range(w_q):
+                        yt = y0 if (t & 1) == 0 else y1
+                        term = (1 + u_seq[t] * yt) % p_bb
+                        prod = (prod * pow(term, delta_q, p_bb)) % p_bb
+                    row.append(prod)
+                mat_q.append(row)
+            rk = mod_rank(mat_q, p_bb)
+            require(rk == exp_rk, f"Quadratic map c={c_val} at w={w_q}, d={delta_q}: got {rk}, expected {exp_rk}")
+            c_map[str(c_val)] = rk
+        quad_ranks[f"w={w_q},d={delta_q}"] = c_map
 
-    # 3. Four-slot Dickson channel partial-cycle loss formula at odd widths w in {3, 5, 7, 9, 11, 13, 15, 17}
+    # 3. Four-slot Dickson channel partial-cycle loss formula across ALL 24 BabyBear cases
+    #    (odd widths w in {3, 5, 7, 9, 11, 13, 15, 17}, powers d in {1, 2, 3}) + Eq. (11) 18-term Laurent relation!
     def euler_phi(n: int) -> int:
         res, m = n, n
         d = 2
@@ -380,39 +475,60 @@ def verify_dynamical_channels() -> dict:
                     extra += max(0, euler_phi(n) // 2 - 1 - d * ts)
         return bw + extra
 
-    # Verify exact width-17 non-constant loss (6, 5, 4) across powers d = 1, 2, 3!
     loss_w17 = [dickson_loss4_formula(17, d) for d in (1, 2, 3)]
     require(loss_w17 == [6, 5, 4], f"Expected width-17 4-slot losses [6, 5, 4], got {loss_w17}")
 
-    # Direct exact rank verification on Dickson polynomials D_i(x) for w in {3, 5, 7, 9, 11, 13, 15, 17}, d = 1
+    # Direct exact rank verification on Dickson polynomials D_i(x) across all 24 pairs (w <= 17, d in {1, 2, 3})
+    dickson_24_verified = 0
     for w in (3, 5, 7, 9, 11, 13, 15, 17):
-        n_deg = w * (w + 1) // 2
-        expected_rank = n_deg + 1 - dickson_loss4_formula(w, 1)
-        # Sample (n_deg + 12) distinct x values and 4-slot y tuples mod BabyBear-31
-        m_samp = n_deg + 12
-        xs_d = [(i + 3) % p_bb for i in range(m_samp)]
-        ys_d = [tuple(rng.randrange(1, p_bb) for _ in range(4)) for _ in range(m_samp)]
-        mat_d = []
-        for x in xs_d:
-            # D_0 = 2, D_1 = x, D_i = x * D_{i-1} - D_{i-2}
-            D = [2, x]
-            for i in range(2, w + 1):
-                D.append((x * D[-1] - D[-2]) % p_bb)
-            row = []
-            for yvec in ys_d:
-                prod = 1
-                for i in range(1, w + 1):
-                    prod = (prod * (1 + yvec[(i - 1) & 3] * D[i])) % p_bb
-                row.append(prod)
-            mat_d.append(row)
-        rk_d = mod_rank(mat_d, p_bb)
-        require(rk_d == expected_rank, f"Dickson 4-slot rank mismatch at w={w}, d=1: got {rk_d} vs {expected_rank}")
+        for d_pow in (1, 2, 3):
+            n_deg = d_pow * w * (w + 1) // 2
+            expected_rank = n_deg + 1 - dickson_loss4_formula(w, d_pow)
+            m_samp = n_deg + 4
+            xs_d = [(i + 3) % p_bb for i in range(m_samp)]
+            ys_d = [tuple(rng.randrange(1, p_bb) for _ in range(4)) for _ in range(m_samp)]
+            mat_d = []
+            for x in xs_d:
+                D = [2, x]
+                for i in range(2, w + 1):
+                    D.append((x * D[-1] - D[-2]) % p_bb)
+                row = []
+                for yvec in ys_d:
+                    prod = 1
+                    for i in range(1, w + 1):
+                        prod = (prod * pow(1 + yvec[(i - 1) & 3] * D[i], d_pow, p_bb)) % p_bb
+                    row.append(prod)
+                mat_d.append(row)
+            rk_d = mod_rank(mat_d, p_bb)
+            require(rk_d == expected_rank, f"Dickson 4-slot rank mismatch at w={w}, d={d_pow}: got {rk_d} vs {expected_rank}")
+            dickson_24_verified += 1
+
+    # Verify Eq. (11) 18-term Laurent obstruction at infinity over Z[y0, y1][q]/(q^36) for delta = 2, all odd w >= 35
+    y0_s, y1_s = sp.symbols("y0_l y1_l")
+    q_coeffs = [sp.Integer(1)] + [sp.Integer(0)] * 35
+    for i in range(1, 36):
+        yi_s = y0_s if (i - 1) % 2 == 0 else y1_s
+        for _ in range(2):
+            nxt_q = [sp.Integer(0)] * 36
+            for deg_k in range(36):
+                if q_coeffs[deg_k] == 0:
+                    continue
+                nxt_q[deg_k] = sp.expand(nxt_q[deg_k] + q_coeffs[deg_k])
+                if deg_k + i < 36:
+                    nxt_q[deg_k + i] = sp.expand(nxt_q[deg_k + i] + q_coeffs[deg_k] * yi_s)
+                if deg_k + 2 * i < 36:
+                    nxt_q[deg_k + 2 * i] = sp.expand(nxt_q[deg_k + 2 * i] + q_coeffs[deg_k])
+            q_coeffs = nxt_q
+    c_laurent = [-828, -632, 516, 384, -328, -252, 218, 128, -120, -51, 52, 32, -32, -14, 18, 0, -4, 1]
+    laurent_sum = sp.expand(sum(c_laurent[j] * q_coeffs[2 * j + 1] for j in range(18)))
+    require(laurent_sum == 0, "Eq. (11) 18-term Laurent obstruction failed over Z[y0, y1]")
 
     return {
         "cycle_rank_collapse_w65_w257": {"two_slot": 6, "four_slot": 10},
-        "ritt_quadratic_w5_d2_ranks": quad_ranks,
+        "ritt_quadratic_w3_to_w6_d1_to_d3_ranks": quad_ranks,
         "dickson_4slot_w17_losses_d1_d2_d3": loss_w17,
-        "dickson_4slot_exact_minor_widths_verified": [3, 5, 7, 9, 11, 13, 15, 17],
+        "dickson_4slot_24_cases_w3_to_w17_d1_to_d3_verified": dickson_24_verified,
+        "dickson_eq11_18term_laurent_Z_verified": True,
     }
 
 
@@ -454,50 +570,66 @@ def verify_cauchy_loewner_hlcp() -> dict:
                 M[i][j] = (num * pow(den, p_mod - 2, p_mod)) % p_mod
         return M
 
-    M_dense = materialize(alpha, beta, G, H)
     pivots = [0, 3, 7, 11, 2, 9, 14, 5, 7, 0]
-    for p_idx in pivots:
-        M_dense = dense_ppt(M_dense, p_idx, p_mod)
-        # O(n) Rank-2 Generator PPT update matching CauchyLoewnerHLCP.lean Blocks 1..4!
-        k_pp = ((G[p_idx][0] * H[p_idx][0] + G[p_idx][1] * H[p_idx][1])
-                * pow((alpha[p_idx] - beta[p_idx]) % p_mod, p_mod - 2, p_mod)) % p_mod
-        k_pp_inv = pow(k_pp, p_mod - 2, p_mod)
-        k_ip = [0] * n
-        k_pj = [0] * n
-        for i in range(n):
-            if i != p_idx:
-                num = (G[i][0] * H[p_idx][0] + G[i][1] * H[p_idx][1]) % p_mod
-                k_ip[i] = (num * pow((alpha[i] - beta[p_idx]) % p_mod, p_mod - 2, p_mod)) % p_mod
-        for j in range(n):
-            if j != p_idx:
-                num = (G[p_idx][0] * H[j][0] + G[p_idx][1] * H[j][1]) % p_mod
-                k_pj[j] = (num * pow((alpha[p_idx] - beta[j]) % p_mod, p_mod - 2, p_mod)) % p_mod
 
-        gp0, gp1 = G[p_idx]
-        hp0, hp1 = H[p_idx]
-        for i in range(n):
-            if i != p_idx:
-                G[i] = [
-                    (G[i][0] - k_ip[i] * k_pp_inv % p_mod * gp0) % p_mod,
-                    (G[i][1] - k_ip[i] * k_pp_inv % p_mod * gp1) % p_mod,
-                ]
-        for j in range(n):
-            if j != p_idx:
-                H[j] = [
-                    (H[j][0] - k_pj[j] * k_pp_inv % p_mod * hp0) % p_mod,
-                    (H[j][1] - k_pj[j] * k_pp_inv % p_mod * hp1) % p_mod,
-                ]
-        G[p_idx] = [(-gp0 * k_pp_inv) % p_mod, (-gp1 * k_pp_inv) % p_mod]
-        H[p_idx] = [hp0 * k_pp_inv % p_mod, hp1 * k_pp_inv % p_mod]
-        alpha[p_idx], beta[p_idx] = beta[p_idx], alpha[p_idx]
+    def run_chained_ppt(a_init, b_init, G_init, H_init, label):
+        a_v, b_v = list(a_init), list(b_init)
+        G_m, H_m = [r[:] for r in G_init], [r[:] for r in H_init]
+        M_d = materialize(a_v, b_v, G_m, H_m)
+        for p_idx in pivots:
+            M_d = dense_ppt(M_d, p_idx, p_mod)
+            k_pp = ((G_m[p_idx][0] * H_m[p_idx][0] + G_m[p_idx][1] * H_m[p_idx][1])
+                    * pow((a_v[p_idx] - b_v[p_idx]) % p_mod, p_mod - 2, p_mod)) % p_mod
+            k_pp_inv = pow(k_pp, p_mod - 2, p_mod)
+            k_ip = [0] * n
+            k_pj = [0] * n
+            for i in range(n):
+                if i != p_idx:
+                    num = (G_m[i][0] * H_m[p_idx][0] + G_m[i][1] * H_m[p_idx][1]) % p_mod
+                    k_ip[i] = (num * pow((a_v[i] - b_v[p_idx]) % p_mod, p_mod - 2, p_mod)) % p_mod
+            for j in range(n):
+                if j != p_idx:
+                    num = (G_m[p_idx][0] * H_m[j][0] + G_m[p_idx][1] * H_m[j][1]) % p_mod
+                    k_pj[j] = (num * pow((a_v[p_idx] - b_v[j]) % p_mod, p_mod - 2, p_mod)) % p_mod
+            gp0, gp1 = G_m[p_idx]
+            hp0, hp1 = H_m[p_idx]
+            for i in range(n):
+                if i != p_idx:
+                    G_m[i] = [
+                        (G_m[i][0] - k_ip[i] * k_pp_inv % p_mod * gp0) % p_mod,
+                        (G_m[i][1] - k_ip[i] * k_pp_inv % p_mod * gp1) % p_mod,
+                    ]
+            for j in range(n):
+                if j != p_idx:
+                    H_m[j] = [
+                        (H_m[j][0] - k_pj[j] * k_pp_inv % p_mod * hp0) % p_mod,
+                        (H_m[j][1] - k_pj[j] * k_pp_inv % p_mod * hp1) % p_mod,
+                    ]
+            G_m[p_idx] = [(-gp0 * k_pp_inv) % p_mod, (-gp1 * k_pp_inv) % p_mod]
+            H_m[p_idx] = [hp0 * k_pp_inv % p_mod, hp1 * k_pp_inv % p_mod]
+            a_v[p_idx], b_v[p_idx] = b_v[p_idx], a_v[p_idx]
+            M_g = materialize(a_v, b_v, G_m, H_m)
+            require(M_g == M_d, f"Rank-<=2 PPT generator mismatch ({label}) after pivot {p_idx}")
 
-        M_from_gen = materialize(alpha, beta, G, H)
-        require(M_from_gen == M_dense, f"Rank-2 PPT generator mismatch after pivot {p_idx}")
+    # 1. Ordinary regularized Cauchy: C_{ij} + 1 = ((1 + alpha_i)*1 + 1*(-beta_j)) / (alpha_i - beta_j)
+    run_chained_ppt(alpha, beta, G, H, "ordinary_cauchy")
+
+    # 2. Generalized Loewner + 1: (w_i - z_j)/(alpha_i - beta_j) + 1 = ((w_i + alpha_i)*1 + 1*(-z_j - beta_j)) / (alpha_i - beta_j)
+    w_vec = [17 + 7 * i for i in range(n)]
+    z_vec = [29 + 11 * j for j in range(n)]
+    G_loew = [[(w_vec[i] + alpha[i]) % p_mod, 1] for i in range(n)]
+    H_loew = [[1, (-z_vec[j] - beta[j]) % p_mod] for j in range(n)]
+    M_loew_init = materialize(alpha, beta, G_loew, H_loew)
+    for i in range(n):
+        for j in range(n):
+            exp_ij = (((w_vec[i] - z_vec[j]) * pow((alpha[i] - beta[j]) % p_mod, p_mod - 2, p_mod)) + 1) % p_mod
+            require(M_loew_init[i][j] == exp_ij, "Generalized Loewner + 1 generator check failed")
+    run_chained_ppt(alpha, beta, G_loew, H_loew, "generalized_loewner")
 
     return {
         "n": n,
-        "chained_ppt_pivots_verified": len(pivots),
-        "exact_rank2_displacement_preserved": True,
+        "chained_ppt_pivots_verified_ordinary_and_loewner": len(pivots),
+        "exact_rank_le_2_displacement_preserved": True,
     }
 
 

@@ -5,19 +5,16 @@ Jean-Paul Allouche and Jeffrey Shallit.
 \newblock {\em Automatic Sequences: Theory, Applications, Generalizations}.
 \newblock Cambridge University Press, 2003.
 
-\bibitem{barton2026operatinglayercontrols}
-T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
-  Brian Bergeron, and Hunter Goodreau.
-\newblock Operating-layer controls for onchain language-model agents under real
-  capital.
-\newblock arXiv preprint arXiv:2604.26091, 2026.
+\bibitem{borwein2002computational}
+Peter Borwein.
+\newblock {\em Computational Excursions in Analysis and Number Theory}.
+\newblock CMS Books in Mathematics. Springer, 2002.
 
-\bibitem{barton2026continuousrecord}
-T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
-  Brian Bergeron, and Hunter Goodreau.
-\newblock What {LLM} trading agents actually do in production: A six-month,
-  population-scale record from two fleets.
-\newblock arXiv preprint arXiv:2609.05663, 2026.
+\bibitem{byszewski2015some}
+Jakub Byszewski and Maciej Ulas.
+\newblock Some remarks on the {P}rouhet--{T}arry--{E}scott problem.
+\newblock {\em Journal of Number Theory}, 157:524--538, 2015.
+\newblock arXiv:1409.8118.
 
 \bibitem{colbourn2000quorum}
 Charles~J. Colbourn and Alan C.~H. Ling.
@@ -51,7 +48,12 @@ Richard~J. Gardner and Peter Gritzmann.
 \bibitem{gowers2025marton}
 W.~T. Gowers, Ben Green, Freddie Manners, and Terence Tao.
 \newblock On a conjecture of {M}arton.
-\newblock {\em Annals of Mathematics}, 201(2), 2025.
+\newblock {\em Annals of Mathematics}, 201(2):515--549, 2025.
+
+\bibitem{green2023pfr}
+Ben Green, Freddie Manners, and Terence Tao.
+\newblock Sumsets and entropy revisited.
+\newblock arXiv preprint arXiv:2306.13403, 2023.
 
 \bibitem{horowitz1974partitions}
 Ellis Horowitz and Sartaj Sahni.
@@ -69,16 +71,21 @@ Eyal Kushilevitz and Noam Nisan.
 \newblock {\em Communication Complexity}.
 \newblock Cambridge University Press, 1997.
 
+\bibitem{lehmer1947tarry}
+D.~H. Lehmer.
+\newblock The {T}arry--{E}scott problem.
+\newblock {\em Scripta Mathematica}, 13:37--41, 1947.
+
 \bibitem{madiman2012entropy}
 Mokshay Madiman, Adam~W. Marcus, and Prasad Tetali.
 \newblock Entropy and set cardinality inequalities for partition-determined
   functions.
 \newblock {\em Random Structures \& Algorithms}, 40(4):399--424, 2012.
 
-\bibitem{naslund2017upper}
-Eric Naslund and Will Sawin.
-\newblock Upper bounds for sunflower-free sets.
-\newblock {\em Forum of Mathematics, Sigma}, 5:e15, 2017.
+\bibitem{paturi1986probabilistic}
+Ramamohan Paturi and Janos Simon.
+\newblock Probabilistic communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 33(1):106--123, 1986.
 
 \bibitem{prouhet1851memoire}
 Eug{\`e}ne Prouhet.

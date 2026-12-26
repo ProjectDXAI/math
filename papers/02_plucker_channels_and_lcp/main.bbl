@@ -1,5 +1,13 @@
 \begin{thebibliography}{10}
 
+\bibitem{anderson2016deterministic}
+Matthew Anderson, Michael~A. Forbes, Ramprasad Saptharishi, Amir Shpilka, and
+  Ben~Lee Volk.
+\newblock Identity testing and lower bounds for read-$k$ oblivious algebraic
+  branching programs.
+\newblock In {\em 31st Conference on Computational Complexity (CCC 2016)},
+  volume~50 of {\em LIPIcs}, pages 30:1--30:25. Schloss Dagstuhl, 2016.
+
 \bibitem{barton2026operatinglayercontrols}
 T.J. Barton, Chris Constantakis, Patti Hauseman, Annie Mous, Alaska Hoffman,
   Brian Bergeron, and Hunter Goodreau.
@@ -36,6 +44,11 @@ Peter B{\"u}rgisser, Michael Clausen, and M.~Amin Shokrollahi.
   mathematischen Wissenschaften}.
 \newblock Springer-Verlag, Berlin, Heidelberg, 1997.
 
+\bibitem{carlitz1932arithmetic}
+Leonard Carlitz.
+\newblock The arithmetic of polynomials in a {G}alois field.
+\newblock {\em American Journal of Mathematics}, 54(1):39--50, 1932.
+
 \bibitem{cayley1848resultant}
 Arthur Cayley.
 \newblock Note sur les fonctions semblables de plusieurs racines d'une
@@ -64,6 +77,21 @@ Liam Eagen.
 \newblock Zero knowledge proofs of elliptic curve inner products from principal
   divisors and {W}eil reciprocity.
 \newblock Cryptology ePrint Archive, Paper 2022/596, 2022.
+
+\bibitem{fawzi2022discovering}
+Alhussein Fawzi, Matej Balog, Aja Huang, Thomas Hubert, Bernardino
+  Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Francisco~J.
+  R.~Ruiz, Julian Schrittwieser, Grzegorz Swirszcz, David Silver, Demis
+  Hassabis, and Pushmeet Kohli.
+\newblock Discovering faster matrix multiplication algorithms with
+  reinforcement learning.
+\newblock {\em Nature}, 610(7930):47--53, 2022.
+
+\bibitem{gohberg1995fast}
+Israel Gohberg, Thomas Kailath, and Vadim Olshevsky.
+\newblock Fast {G}aussian elimination with partial pivoting for matrices with
+  displacement structure.
+\newblock {\em Mathematics of Computation}, 64(212):1557--1576, 1995.
 
 \bibitem{gohberg1994fast}
 Israel Gohberg and Vadim Olshevsky.
@@ -99,17 +127,38 @@ Rudolf Lidl, Gary~L. Mullen, and Gerhard Turnwald.
   Surveys in Pure and Applied Mathematics}.
 \newblock Longman Scientific \& Technical, 1993.
 
+\bibitem{liu2026permanent}
+Yilin Liu.
+\newblock The tensor rank of the permanent.
+\newblock Hexagon preprint \texttt{hexagon:2611.01113v1}, November 2026.
+
 \bibitem{nisan1991lower}
 Noam Nisan.
 \newblock Lower bounds for non-commutative computation.
 \newblock In {\em Proceedings of the Twenty-Third Annual ACM Symposium on
   Theory of Computing (STOC '91)}, pages 410--418. ACM, 1991.
 
+\bibitem{pakovich2021commuting}
+Fedor Pakovich.
+\newblock Commuting rational functions revisited.
+\newblock {\em Ergodic Theory and Dynamical Systems}, 41(1):295--320, 2021.
+
+\bibitem{poloni2010algorithms}
+Federico Poloni.
+\newblock A note on the {S}chur complement of a {C}auchy-like matrix.
+\newblock {\em Linear Algebra and its Applications}, 433(7):1325--1330, 2010.
+
 \bibitem{ritt1922prime}
 J.~F. Ritt.
 \newblock Prime and composite polynomials.
 \newblock {\em Transactions of the American Mathematical Society},
   23(1):51--66, 1922.
+
+\bibitem{ritt1923permutable}
+J.~F. Ritt.
+\newblock Permutable rational functions.
+\newblock {\em Transactions of the American Mathematical Society},
+  25(3):399--448, 1923.
 
 \bibitem{strassen1969gaussian}
 Volker Strassen.

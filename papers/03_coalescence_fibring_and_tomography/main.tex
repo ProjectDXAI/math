@@ -11,7 +11,7 @@
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Non-Homomorphic Entropic Fibring, Harmonic Coalescence Duality, Zero-Collision Frontier Rings, and Higher-Moment Matrix Tomography},
+  pdftitle={Non-Homomorphic Entropic Fibring, Zero-Collision Frontier Rings, Difference-Cover Capacity Bounds, and Higher-Moment Matrix Tomography},
   pdfauthor={T.J. Barton}]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -28,7 +28,7 @@
 \newcommand{\rk}{\operatorname{rank}}
 \sloppy
 
-\title{\textbf{Non-Homomorphic Entropic Fibring, Harmonic Coalescence Duality, Zero-Collision Frontier Rings, and Higher-Moment Matrix Tomography}}
+\title{\textbf{Non-Homomorphic Entropic Fibring, Zero-Collision Frontier Rings, Difference-Cover Capacity Bounds, and Higher-Moment Matrix Tomography}}
 \author{T.J.\ Barton\\
 DX Research Group (DXRG Inc.)\\
 \texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
@@ -38,11 +38,11 @@ DX Research Group (DXRG Inc.)\\
 \maketitle
 
 \begin{abstract}
-Streaming search, subquadratic pair filtering on structured matrices, information-theoretic projections across nonlinear maps, and sketch-based verification of binary incidence matrices all confront the same algorithmic question: which structural invariants survive projection, coalescent jumping, or marginal aggregation? We establish four self-contained results across data structures, subquadratic algorithms, information theory, and discrete matrix tomography, backed by four standalone zero-import, empty-axiom (\texttt{[]}) Lean~4.37.0 proof modules ($1{,}130$ machine-checked theorems across $11{,}133$ lines) and a deterministic verification suite:
+Streaming search, subquadratic pair filtering on structured matrices, information-theoretic projections across nonlinear maps, and sketch-based verification of binary incidence matrices all confront the same algorithmic question: which structural invariants survive projection, coalescent jumping, or marginal aggregation? We establish four self-contained results across data structures, structured filtering, information theory, and discrete matrix tomography, paired with four standalone zero-explicit-import, empty-axiom (\texttt{[]}) Lean~4.37.1 proof modules ($1{,}130$ machine-checked declarations across $11{,}133$ lines) and a deterministic Python verification suite:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Zero-Collision Modulo-$2j$ Frontier Rings and Subquadratic Toeplitz--Harmonic Matrix Filtering:} When tracking coalescence of $2j - 1$ deterministic jump trajectories advancing by steps in $[j, 2j - 1]$ over a segment of length $L = \Theta(j^2)$, active min-heap frontier states always lie inside a moving window $[x_{\min}, x_{\min} + 2j - 2]$ of span $2j - 2 < 2j$. Indexing frontier elements modulo $2j$ therefore incurs \textbf{provably zero hash collisions}, compressing $O(j^2)$ dense certification tables ($45.16\text{ GiB}$ at $j = 9{,}175$) into $2j$ circular ring slots ($1.26\text{ MiB}$, a $36{,}702\times$ memory reduction) with exact single-branch early certification. Composing two-sided opposite-step Toeplitz anti-diagonal blocking ($W = M^\alpha$) with harmonic jump coalescence filters $M \times M$ structured matrices at mark density $M^{-\rho}$ ($\rho \ge \alpha$) in exponent $E(\alpha, \rho) = 2 - 2\alpha + \alpha\rho/2$ ($17/16 = 1.0625$ at $\alpha = 5/8, \rho = 3/4$).
-\item \textbf{Harmonic Jump Coalescence, Difference-Cover Optimality, and Shannon--Kingman Space-Time Duality:} We prove matching $\Theta(j \log j)$ upper and lower coalescence bounds for harmonic jump paths, establish the universal $1\mathrm{D}$ difference-cover capacity inequality $4 w \le (q + b)^2$ (forcing $\tilde{O}(M^{2 - \rho/2} + K_{\mathrm{out}})$ optimality for point-by-point $1\mathrm{D}$ orbit walks), and prove the Shannon--Kingman space-time pigeonhole conservation law $N_L \sqrt{\mu} \ge 2^{n/2}$, showing that $3$-zone contiguous bit-interval splits eliminate the $\frac{3}{4} - H_2(\tfrac{1}{4}) \approx 0.06128$-bit combinadic entropy loss per shared coordinate.
-\item \textbf{Non-Homomorphic Entropic Ruzsa Fibring and Communication-Rank Separations:} Generalizing the Gowers--Green--Manners--Tao Polynomial Freiman--Ruzsa (PFR) entropic fibring identity from group homomorphisms to \emph{arbitrary} deterministic maps $\Phi : G \to (H, +_H)$ from any discrete group $G$ (abelian or non-abelian) into an abelian group $H$, we prove that the marginal Shannon entropy $\HH(\mathcal{C}_\Phi)$ of the coboundary carry defect $\mathcal{C}_\Phi(X, Y) = \Phi(X Y^{-1}) -_H (\Phi(X) -_H \Phi(Y))$ cancels identically to zero. Complementarily, cyclic modular window matrices $\mathbf{1}[(a + b) \bmod p < T]$ simultaneously exhibit full $\mathbb{R}$-rank $p$, constant Forster sign-rank $\le 3$, and $\Omega(\sqrt{N})$ three-mode spanning-forest signed slice-rank.
+\item \textbf{Zero-Collision Modulo-$2j$ Frontier Rings and Window-Limited Toeplitz--Coalescent Exponents:} When tracking the exact union of $2j - 1$ deterministic jump trajectories advancing by steps in $[j, 2j - 1]$ over an interval $[0, L)$, active min-heap frontier states always lie inside a moving window $[x_{\min}, x_{\min} + 2j - 2]$ of span $2j - 2 < 2j$. Indexing frontier elements modulo $2j$ therefore incurs \textbf{provably zero hash collisions}, compressing an $O(j^2)$ dense window array ($673{,}463{,}348$ slots in $8 j^2 + 2 j - 2$ at $j = 9{,}175$, or $45.16\text{ GiB}$ at $72$ bytes/entry) into $2j = 18{,}350$ circular ring slots ($1.26\text{ MiB}$, a $36{,}701\times$ table-slot reduction plus $O(j)$ heap storage) with single-remaining-branch fast-path stepping. Under contiguous anti-diagonal trap chains of width $W = M^\alpha$ and density $M^{-\rho}$, capping coalescent stride by anti-diagonal width $j = \Theta(M^{\min(\alpha, \rho)/2})$ yields query exponent $E_{\mathrm{composed}}(\alpha, \rho) = \max(2 - \frac{3}{2}\alpha,\; 2 - \alpha - \frac{\rho}{2})$ ($17/16 = 1.0625$ at $\alpha = 5/8, \rho = 3/4$).
+\item \textbf{Difference-Cover Capacity, Deterministic Quadratic-Drift Coalescence, and Pigeonhole Space-Time Duality:} We establish the sharp $1\mathrm{D}$ difference-cover capacity inequality $4 w \le (q + b)^2$ (equality iff $w = q b, q = b$), prove a deterministic quadratic-drift cumulative frontier bound $\sum_{t < 2^e} f_t \le f_0 + 8 j e$ ($O(j \log j)$ active visits across $O(j)$ slabs), and prove the pigeonhole space-time conservation inequality $N_L / \sqrt{\bar{D}_{\mathrm{rep}}} \ge 2^{n/2}$, showing that $3$-zone contiguous bit-interval splits avoid the $H_2(\tfrac{1}{4}) - \tfrac{3}{4} \approx 0.061278$-bit carry-collision entropy loss per coordinate of disjoint $k$-of-$m$ combinadic splits.
+\item \textbf{Non-Homomorphic Entropic Ruzsa Fibring and Sign-Rank Separation:} Generalizing the Green--Manners--Tao / Gowers--Green--Manners--Tao entropic fibring identity from group homomorphisms to \emph{arbitrary} deterministic maps $\Phi : G \to (H, +_H)$ from any discrete group $G$ (abelian or non-abelian) into an abelian group $H$, we prove that the marginal entropy term $\HH(\mathcal{C}_\Phi)$ of the coboundary carry defect $\mathcal{C}_\Phi(X, Y) = \Phi(X Y^{-1}) -_H (\Phi(X) -_H \Phi(Y))$ cancels identically from $d_G[X; Y] - d_H[\Phi(X); \Phi(Y)]$. Complementarily, cyclic modular window matrices $\mathbf{1}[(a + b) \bmod p < T]$ simultaneously exhibit full $\mathbb{Q}$-rank $p$ ($|\det M| = T$) and constant Paturi--Simon / Forster sign-rank $\le 3$.
 \item \textbf{Higher-Moment Non-Uniqueness in Binary Matrix Tomography and Streaming Sketches:} Via Prouhet--Thue--Morse parity partitions, we construct pointwise complementary $2^k \times 2^k$ binary matrices $A + B = \mathbf{1}\mathbf{1}^\top$ ($\operatorname{supp}(A) \cap \operatorname{supp}(B) = \varnothing$) that share identical row and column polynomial moments of all degrees $0, 1, \dots, k - 1$ (identical counts, coordinate sums, and sums of squares for $k \ge 3$), separated strictly at degree $k$ by $2^{k(k-1)/2} k!$.
 \end{enumerate}
 \end{abstract}
@@ -54,17 +54,17 @@ Streaming search, subquadratic pair filtering on structured matrices, informatio
 
 \subsection{Space-Efficient Coalescence, Subquadratic Matrix Filtering, and Projection Invariants}
 
-Deterministic pseudo-random walks and distinguished-point collision searches~\cite{flajolet1990random,vanoorschot1999parallel} trade memory for parallel throughput by letting independent trajectories merge along state-dependent jump rules $x \mapsto x + j + \psi(x)$ ($\psi(x) \in \{0, \dots, j - 1\}$), mirroring Kingman's coalescent~\cite{kingman1982coalescent} in discrete state space. When such coalescent jumps are used as exact subquadratic filters over structured $M \times M$ query grids (where every marked entry inside an interval $[0, L)$ of length $L = \Theta(j^2)$ must be certified with zero missed pairs, rather than sampled heuristically), a practical data-structure barrier arises: certifying when all $2j - 1$ entry phases $\{0, 1, \dots, 2j - 2\}$ have merged into a single shared trunk naively allocates an $O(L) = O(j^2)$ visited table (consuming $45.16\text{ GiB}$ at jump stride $j = 9{,}175$) or incurs hash-table collision overhead. Furthermore, point-by-point $1\mathrm{D}$ difference-cover schedules~\cite{colbourn2000quorum} stall at exponent $2 - \rho/2$ on grids of mark density $M^{-\rho}$, raising the algorithmic question of how to compose $2\mathrm{D}$ block structure with $1\mathrm{D}$ coalescent skipping and how coalescent time trades against resident landmark space~\cite{horowitz1974partitions,schroeppel1981knapsack}.
+Deterministic pseudo-random walks and distinguished-point collision searches~\cite{flajolet1990random,vanoorschot1999parallel} trade memory for parallel throughput by letting independent trajectories merge along state-dependent jump rules $x \mapsto x + j + \psi(x)$ ($\psi(x) \in \{0, \dots, j - 1\}$), mirroring Kingman's coalescent~\cite{kingman1982coalescent} in discrete state space. When one tracks the exact union of all $2j - 1$ entry trajectories $\{0, 1, \dots, 2j - 2\}$ across a segment $[0, L)$ of length $L = \Theta(j^2)$ (for instance to detect entry into a contiguous landmark chain of length $\ge 2j - 1$ without missing any reachable state), a practical data-structure barrier arises: naive deduplication allocates an $O(L) = O(j^2)$ visited table (consuming $45.16\text{ GiB}$ at $72$ bytes/entry for $8 j^2 + 2j - 2$ slots at stride $j = 9{,}175$) or incurs hash-table collision overhead. Furthermore, point-by-point $1\mathrm{D}$ difference-cover schedules~\cite{colbourn2000quorum} face a quadratic capacity cap $4w \le (q + b)^2$, raising the algorithmic question of how to compose $2\mathrm{D}$ block structure with $1\mathrm{D}$ coalescent skipping and how frontier memory trades against resident landmark space~\cite{horowitz1974partitions,schroeppel1981knapsack}.
 
-At the same time, two foundational traps appear repeatedly when analyzing subquadratic search, communication protocols~\cite{kushilevitz1997communication,forster2002signrank}, and streaming matrix verification~\cite{ryser1957combinatorial,gardner1997discrete}:
+At the same time, two foundational traps appear repeatedly when analyzing subquadratic search, communication protocols~\cite{paturi1986probabilistic,kushilevitz1997communication,forster2002signrank}, and streaming matrix verification~\cite{ryser1957combinatorial,gardner1997discrete}:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Misinterpreting carry entropy and indicator matrix rank as algorithmic barriers:} In entropic sumset theory~\cite{tao2010entropy,madiman2012entropy,gowers2025marton}, projecting random group elements $X, Y \in G$ along an exact group homomorphism $\pi : G \to H$ decomposes Ruzsa entropic distance cleanly because $\pi(X Y^{-1}) = \pi(X)\pi(Y)^{-1}$. When $\Phi : G \to (H, +_H)$ is instead a nonlinear coordinate map, quantization bucket, or truncated binary window, the coboundary defect $\mathcal{C}_\Phi(X, Y) = \Phi(X Y^{-1}) -_H (\Phi(X) -_H \Phi(Y))$ exhibits near-maximal marginal Shannon entropy $\HH(\mathcal{C}_\Phi)$. Likewise, an $N \times N$ cyclic modular threshold indicator $\mathbf{1}[(a + b) \bmod p < T]$ has full algebraic rank $N$ over $\mathbb{Q}$ and $\mathbb{R}$. Treating either $\HH(\mathcal{C}_\Phi) \gg 0$ or $\rk(M) = N$ as an impossibility barrier is fallacious: we prove in Section~\ref{sec:pfr} that $\HH(\mathcal{C}_\Phi)$ \emph{cancels identically to zero} out of $d_G[X; Y] - d_H[\Phi(X); \Phi(Y)]$ for \emph{any} deterministic map $\Phi$ on \emph{any} discrete group $G$ (even non-abelian), and that cyclic modular windows have constant Forster sign-rank $\le 3$~\cite{forster2002signrank} in two modes despite full matrix rank $p$ and exponential three-mode slice-rank~\cite{naslund2017upper}.
-\item \textbf{Verifying pair-reporting engines via marginal moment sketches:} In large-scale subquadratic matrix filtering ($M^2 > 10^9$ cells) and discrete tomography~\cite{ryser1957combinatorial,gardner1997discrete}, implementations often validate reported incidence sets by comparing total hit count together with row and column counts ($0$-th moments), coordinate sums ($1$-st moments), and sums of squares ($2$-nd moments) against analytic expectations. Using Prouhet's binary-parity power-sum law~\cite{prouhet1851memoire} and the Thue--Morse sequence~\cite{allouche2003automatic}, we construct in Section~\ref{sec:tomography} pairs of $2^k \times 2^k$ binary matrices $A$ and $B = \mathbf{1}\mathbf{1}^\top - A$ with \emph{completely disjoint supports} ($0\%$ overlap!) whose row and column moments coincide identically across every degree $0, 1, \dots, k - 1$, separating only at degree $k$ by $2^{k(k-1)/2} k!$.
+\item \textbf{Misinterpreting carry entropy and indicator matrix rank as algorithmic barriers:} In entropic sumset theory~\cite{tao2010entropy,madiman2012entropy,green2023pfr,gowers2025marton}, projecting random group elements $X, Y \in G$ along an exact group homomorphism $\pi : G \to H$ decomposes Ruzsa entropic distance cleanly because $\pi(X Y^{-1}) = \pi(X)\pi(Y)^{-1}$. When $\Phi : G \to (H, +_H)$ is instead a nonlinear coordinate map, quantization bucket, or truncated binary window, the coboundary defect $\mathcal{C}_\Phi(X, Y) = \Phi(X Y^{-1}) -_H (\Phi(X) -_H \Phi(Y))$ can carry large marginal Shannon entropy $\HH(\mathcal{C}_\Phi)$. Likewise, an $N \times N$ cyclic modular threshold indicator $\mathbf{1}[(a + b) \bmod p < T]$ has full algebraic rank $N$ over $\mathbb{Q}$ and $\mathbb{R}$. Treating either $\HH(\mathcal{C}_\Phi) \gg 0$ or $\rk(M) = N$ as an impossibility barrier is fallacious: we prove in Section~\ref{sec:pfr} that the marginal term $\HH(\mathcal{C}_\Phi)$ \emph{cancels identically} out of $d_G[X; Y] - d_H[\Phi(X); \Phi(Y)]$ for \emph{any} deterministic map $\Phi$ on \emph{any} discrete group $G$ (even non-abelian), and that cyclic modular windows have constant Paturi--Simon / Forster sign-rank $\le 3$~\cite{paturi1986probabilistic,forster2002signrank} despite full matrix rank $p$.
+\item \textbf{Verifying pair-reporting engines via marginal moment sketches:} In large-scale subquadratic matrix filtering and discrete tomography~\cite{ryser1957combinatorial,gardner1997discrete}, implementations often validate reported incidence sets by comparing total hit count together with row and column counts ($0$-th moments), coordinate sums ($1$-st moments), and sums of squares ($2$-nd moments) against analytic expectations. Using Prouhet's binary-parity power-sum law~\cite{prouhet1851memoire,lehmer1947tarry,borwein2002computational,byszewski2015some} and the Thue--Morse sequence~\cite{allouche2003automatic}, we construct in Section~\ref{sec:tomography} pairs of $2^k \times 2^k$ binary matrices $A$ and $B = \mathbf{1}\mathbf{1}^\top - A$ with \emph{completely disjoint supports} ($0\%$ overlap) whose row and column moments coincide identically across every degree $0, 1, \dots, k - 1$, separating only at degree $k$ by $2^{k(k-1)/2} k!$.
 \end{enumerate}
 
-\subsection{Bare-Kernel Lean 4.37.0 Verification Inventory}
+\subsection{Bare-Kernel Lean 4.37.1 Verification Inventory}
 
-Following the invariant-gated verification architecture of~\cite{barton2026operatinglayercontrols,barton2026continuousrecord}, all discrete inequalities, data-structure invariants, space-time conservation laws, and tomography counterexamples in this paper are formalized in bare-kernel Lean~4.37.0~\cite{demoura2021lean4} with \textbf{zero \texttt{import} lines}, zero \texttt{sorry} placeholders, and $100\%$ empty axiom footprints (\texttt{[]}). Table~\ref{tab:lean_coalescence} summarizes the four standalone modules, which compile in under $18$ seconds combined on a standard laptop.
+The arithmetic inequalities, integer counting bounds, deterministic drift estimates, and concrete $8 \times 8$ tomography witness underlying Sections~\ref{sec:coalescence}--\ref{sec:tomography} are formalized in bare-kernel Lean~4.37.1~\cite{demoura2021lean4} with \textbf{zero explicit \texttt{import} lines} (implicit \texttt{Init} only), zero \texttt{sorry} placeholders, and $100\%$ empty axiom footprints (\texttt{[]}) on all $1{,}130$ exported declarations (while the information-theoretic proofs in Section~\ref{sec:pfr}, the min-heap induction of Theorem~\ref{thm:mod2j}, and the general-$k$ generating-function proof of Theorem~\ref{thm:tomography} are proved analytically in the text and checked numerically by \texttt{verifiers/verify\_coalescence\_fibring\_and\_tomography.py}). Table~\ref{tab:lean_coalescence} summarizes the four standalone modules.
 
 \begin{table}[ht]
 \centering
@@ -72,18 +72,18 @@ Following the invariant-gated verification architecture of~\cite{barton2026opera
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrr@{}}
 \toprule
-Lean~4 Module (\texttt{lean\_bundle/coalescence\_tomography/}) & Formalized Algorithmic \& Combinatorial Scope & Lines & \texttt{[]} Theorems \\
+Lean~4 Module (\texttt{lean\_bundle/coalescence\_tomography/}) & Machine-Checked Scope (\texttt{leanprover/lean4:v4.37.1}) & Lines & \texttt{[]} Thms \\
 \midrule
-\texttt{HarmonicCoalescence.lean} & $4w \le (q+b)^2$ cover ceiling, $\Theta(j \log j)$ coalescence & $2{,}528$ & $272$ \\
-\texttt{ShannonKingmanDuality.lean} & Shannon--Kingman $0.50 n$ duality, $3$-zone bit intervals & $4{,}731$ & $445$ \\
-\texttt{ToeplitzFrontierRing.lean} & Mod-$2j$ circular frontier ring, $b=0$ vs $b=1$, Toeplitz laws & $3{,}788$ & $405$ \\
-\texttt{MarginTomography.lean} & Disjoint $8 \times 8$ matrices with identical $(0,1,2)$ moments & $86$ & $8$ \\
+\texttt{HarmonicCoalescence.lean} & Difference-cover inequalities \& deterministic quadratic-drift sums & $2{,}528$ & $272$ \\
+\texttt{ShannonKingmanDuality.lean} & Integer counting, pigeonhole duality, and dyadic interval identities & $4{,}731$ & $445$ \\
+\texttt{ToeplitzFrontierRing.lean} & Window-size comparisons and arithmetic verification lemmas & $3{,}788$ & $405$ \\
+\texttt{MarginTomography.lean} & Concrete disjoint $8 \times 8$ witness with identical $(0,1,2)$ moments & $86$ & $8$ \\
 \midrule
-\textbf{Total Standalone Bare-Kernel Suite} & \textbf{Zero \texttt{import} lines; $100\%$ empty axiom list \texttt{[]}} & $\mathbf{11{,}133}$ & $\mathbf{1{,}130}$ \\
+\textbf{Total Standalone Bare-Kernel Suite} & \textbf{Zero explicit \texttt{import} lines; $100\%$ empty axiom list \texttt{[]}} & $\mathbf{11{,}133}$ & $\mathbf{1{,}130}$ \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Standalone zero-import Lean~4.37.0 modules accompanying this paper.}
+\caption{Standalone zero-explicit-import Lean~4.37.1 modules accompanying this paper.}
 \label{tab:lean_coalescence}
 \end{table}
 
@@ -92,12 +92,12 @@ Lean~4 Module (\texttt{lean\_bundle/coalescence\_tomography/}) & Formalized Algo
 
 \subsection{Exact Cancellation of Marginal Coboundary Carry Entropy on Arbitrary Groups}
 
-Let $(G, \cdot_G)$ be any discrete group (abelian or non-abelian), and let $X, Y$ be independent finitely supported $G$-valued random variables. Following Tao~\cite{tao2010entropy} and Gowers--Green--Manners--Tao~\cite{gowers2025marton}, the \emph{entropic Ruzsa distance} between $X$ and $Y$ is
+Let $(G, \cdot_G)$ be any discrete group (abelian or non-abelian), and let $X, Y$ be independent finitely supported $G$-valued random variables. Following Tao~\cite{tao2010entropy}, Green--Manners--Tao~\cite{green2023pfr}, and Gowers--Green--Manners--Tao~\cite{gowers2025marton}, the \emph{entropic Ruzsa distance} between $X$ and $Y$ is
 \begin{equation}
 \label{eq:ruzsa}
 d_G[X; Y] := \HH(X \cdot_G Y^{-1}) - \tfrac{1}{2}\HH(X) - \tfrac{1}{2}\HH(Y),
 \end{equation}
-where $\HH(U) = -\sum_{u} \Pr[U = u]\log_2 \Pr[U = u]$ denotes binary Shannon entropy. In~\cite{gowers2025marton}, the entropic fibring lemma relates $d_G[X; Y]$ to $d_H[\pi(X); \pi(Y)]$ when $\pi : G \to H$ is a \emph{group homomorphism}. We generalize entropic fibring to arbitrary deterministic maps $\Phi : G \to (H, +_H)$ into an abelian target group $H$.
+where $\HH(U) = -\sum_{u} \Pr[U = u]\log_2 \Pr[U = u]$ denotes binary Shannon entropy. In~\cite{green2023pfr,gowers2025marton}, the entropic fibring lemma relates $d_G[X; Y]$ to $d_H[\pi(X); \pi(Y)]$ when $\pi : G \to H$ is a \emph{group homomorphism}. We generalize entropic fibring to arbitrary deterministic maps $\Phi : G \to (H, +_H)$ into an abelian target group $H$.
 
 \begin{theorem}[Non-Homomorphic Entropic Ruzsa Fibring and Cocycle-Seesaw Identity]
 \label{thm:pfr_seesaw}
@@ -109,12 +109,12 @@ together with the conditional fiber-entropy discrepancy
 \[
 \delta_{\mathrm{fiber}}(\Phi) := \HH(Z \mid W) - \tfrac{1}{2}\HH(X \mid \Phi(X)) - \tfrac{1}{2}\HH(Y \mid \Phi(Y)).
 \]
-Then the marginal cocycle entropy $\HH(\mathcal{C}_\Phi)$ cancels identically, yielding
+Then the marginal cocycle entropy term $\HH(\mathcal{C}_\Phi)$ cancels identically from $d_G[X; Y] - d_H[\Phi(X); \Phi(Y)]$, yielding
 \begin{equation}
 \label{eq:seesaw}
 d_G[X; Y] - d_H\bigl[\Phi(X); \Phi(Y)\bigr] = \Bigl(I\bigl(\mathcal{C}_\Phi;\, \Phi(X \cdot_G Y^{-1})\bigr) - I\bigl(\mathcal{C}_\Phi;\, \Phi(X) -_H \Phi(Y)\bigr)\Bigr) + \delta_{\mathrm{fiber}}(\Phi).
 \end{equation}
-In particular, when $\Phi$ is injective on $\operatorname{supp}(X)$ and $\operatorname{supp}(Y)$ and $k$-to-$1$ with uniform fibers on $\operatorname{supp}(Z)$, $\delta_{\mathrm{fiber}}(\Phi) = \log_2 k$, and when $\Phi$ is a group homomorphism, $\mathcal{C}_\Phi \equiv 0$ so $I(\mathcal{C}_\Phi; W) = I(\mathcal{C}_\Phi; \Delta_H) = 0$, recovering classical homomorphic fibring.
+In particular, when $\Phi$ is injective on $\operatorname{supp}(X)$ and $\operatorname{supp}(Y)$ and the conditional law of $Z$ given $W = w$ is uniform on a $k$-element fiber for every $w \in \operatorname{supp}(W)$, $\delta_{\mathrm{fiber}}(\Phi) = \log_2 k$. When $\Phi$ is a group homomorphism, $\mathcal{C}_\Phi \equiv 0$ so $I(\mathcal{C}_\Phi; W) = I(\mathcal{C}_\Phi; \Delta_H) = 0$ and $\delta_{\mathrm{fiber}}(\Phi) = d_G[X \mid \Phi(X);\, Y \mid \Phi(Y)] + I(X \cdot_G Y^{-1};\, \Phi(X), \Phi(Y) \mid \Phi(X) -_H \Phi(Y))$, recovering classical homomorphic fibring~\cite[Prop.~1.4]{green2023pfr} and~\cite[Prop.~4.1]{gowers2025marton}.
 \end{theorem}
 
 \begin{proof}
@@ -137,134 +137,145 @@ Meanwhile, because $W = \Phi(Z)$, $\Phi(X)$, and $\Phi(Y)$ are deterministic fun
 which simplifies to $\HH(W) - \HH(\Delta_H) + \delta_{\mathrm{fiber}}(\Phi) = (I(\mathcal{C}_\Phi; W) - I(\mathcal{C}_\Phi; \Delta_H)) + \delta_{\mathrm{fiber}}(\Phi)$.
 \end{proof}
 
-\begin{remark}[Interpretation for Structured Progressions]
-If $X, Y$ are uniform over a length-$B$ progression $\{g^0, g^1, \dots, g^{B-1}\} \subset G$ ($\operatorname{ord}(g) > 2B$), then $Z = X Y^{-1}$ follows a discrete triangular law on $\{g^{-(B-1)}, \dots, g^{B-1}\}$, whose entropy excess over $\log_2 B$ converges as $B \to \infty$ to $\int_{-1}^1 -(1 - |t|)\log_2(1 - |t|)\,dt = \frac{1}{2\ln 2} \approx 0.721348$ bits ($d_G[X; Y] \to 0.721348$). If $\Phi : G \to \mathbb{Z}/p\ZZ$ behaves pseudorandomly across distinct powers of $g$, then $d_H[\Phi(X); \Phi(Y)] \approx \log_2 B$, and Theorem~\ref{thm:pfr_seesaw} proves that the $\approx \log_2 B - 0.7213$ bits of progression structure are not destroyed by $\HH(\mathcal{C}_\Phi) \approx 2\log_2 B$, but are conserved inside the mutual-information asymmetry $I(\mathcal{C}_\Phi; \Delta_H) - I(\mathcal{C}_\Phi; W)$.
+\begin{remark}[Heuristic Interpretation for Structured Progressions]
+If $X, Y$ are uniform over a length-$B$ progression $\{g^0, g^1, \dots, g^{B-1}\} \subset G$ ($\operatorname{ord}(g) > 2B$), then $Z = X Y^{-1}$ follows a discrete triangular law on $\{g^{-(B-1)}, \dots, g^{B-1}\}$, whose entropy excess over $\log_2 B$ converges as $B \to \infty$ to $\int_{-1}^1 -(1 - |t|)\log_2(1 - |t|)\,dt = \frac{1}{2\ln 2} \approx 0.721348$ bits ($d_G[X; Y] \to 0.721348$). Heuristically, in a sparse modulus regime $p \gg B^2$ where $\Phi : G \to \mathbb{Z}/p\ZZ$ maps distinct powers of $g$ nearly injectively with few collisions in $\Delta_H$, one expects $d_H[\Phi(X); \Phi(Y)] \approx \log_2 B$; Theorem~\ref{thm:pfr_seesaw} shows that the $\approx \log_2 B - 0.7213$ bits of progression structure are not erased by a large marginal $\HH(\mathcal{C}_\Phi) \approx 2\log_2 B$, but appear inside the mutual-information asymmetry $I(\mathcal{C}_\Phi; \Delta_H) - I(\mathcal{C}_\Phi; W)$.
 \end{remark}
 
-\subsection{Three-Way Separation of Matrix Rank, Forster Sign-Rank, and Slice-Rank}
+\subsection{Separation Between Full Linear Rank and Constant Sign-Rank}
 
-\begin{proposition}[Full Matrix Rank vs.\ Constant Sign-Rank vs.\ Exponential Slice-Rank]
+\begin{proposition}[Full Matrix Rank vs.\ Constant Sign-Rank on Cyclic Modular Windows]
 \label{prop:sign_slice}
 Let $p$ be an odd prime and $1 \le T < p$ an integer threshold, and define the $p \times p$ cyclic modular window matrix $M_{a,b} := \mathbf{1}[(a + b) \bmod p < T]$ and its $\pm 1$ sign matrix $S_{a,b} := 2 M_{a,b} - 1$ for $a, b \in \mathbb{Z}/p\ZZ$.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Full linear-algebraic rank $p$:} Over $\mathbb{Q}$ and $\mathbb{R}$, $\rk(M) = p$.
-\item \textbf{Constant Forster sign-rank $\le 3$:} Over $\mathbb{R}$, the sign-rank~\cite{forster2002signrank} of $S$ (the minimum dimension $r$ such that $S_{a,b} = \operatorname{sgn}\langle u(a), v(b)\rangle$ with $\langle u(a), v(b)\rangle \neq 0$) satisfies $\rk_{\pm}(S) \le 3$.
-\item \textbf{Exponential $3$-mode slice-rank:} For the $3$-mode cyclic modular window tensor $W_{a,b,c} = \mathbf{1}[(a + b + c) \bmod p \in I]$, any spanning-forest signed slice-rank decomposition~\cite{naslund2017upper} over an arbitrary field $F$ requires rank $\Omega(\sqrt{N})$ (\texttt{ProofSigned.lean}).
+\item \textbf{Full linear-algebraic rank $p$:} Over $\mathbb{Q}$ and $\mathbb{R}$, $|\det(M)| = T \neq 0$ and hence $\rk(M) = p$.
+\item \textbf{Constant Paturi--Simon / Forster sign-rank $\le 3$:} Over $\mathbb{R}$, the sign-rank~\cite{paturi1986probabilistic,forster2002signrank} of $S$ (the minimum dimension $r$ such that $S_{a,b} = \operatorname{sgn}\langle u(a), v(b)\rangle$ with $\langle u(a), v(b)\rangle \neq 0$) satisfies $\rk_{\pm}(S) \le 3$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-In~(1), $M$ is a reverse-circulant matrix; permuting columns by $b \mapsto (-b) \bmod p$ produces a circulant matrix whose eigenvalues at $p$-th roots of unity $\zeta_p^k$ are $\lambda_k = \sum_{r=0}^{T-1} \zeta_p^{k r}$. For $k = 0$, $\lambda_0 = T \neq 0$; for $1 \le k < p$, $\zeta_p^{k T} \neq 1$ since $p$ is prime and $1 \le T < p$, so $\lambda_k = (\zeta_p^{k T} - 1)/(\zeta_p^k - 1) \neq 0$. Hence $\det(M) \neq 0$ and $\rk(M) = p$.
+In~(1), $M$ is a reverse-circulant matrix; permuting columns by $b \mapsto (-b) \bmod p$ produces a circulant matrix whose eigenvalues at $p$-th roots of unity $\zeta_p^k$ are $\lambda_k = \sum_{r=0}^{T-1} \zeta_p^{k r}$. For $k = 0$, $\lambda_0 = T \neq 0$; for $1 \le k < p$, $\zeta_p^{k T} \neq 1$ since $p$ is prime and $1 \le T < p$, so $\lambda_k = (\zeta_p^{k T} - 1)/(\zeta_p^k - 1) \neq 0$, and multiplying across $k = 1, \dots, p - 1$ yields $\prod_{k=1}^{p-1} \lambda_k = 1$ (since $k \mapsto k T \bmod p$ permutes $\{1, \dots, p - 1\}$). Hence $|\det(M)| = T \neq 0$ and $\rk(M) = p$.
 
-In~(2), set $c := (T - 1)/2$ and $\tau := \frac{1}{2}\bigl(\cos\frac{2\pi c}{p} + \cos\frac{2\pi(c + 1)}{p}\bigr)$. Because $\cos(2\pi t / p)$ is strictly decreasing for $|t| \le p/2$ and $(a + b) \bmod p \in \{0, 1, \dots, T - 1\}$ if and only if the circular distance from $(a + b) \bmod p$ to $c$ is at most $c < c + 1/2$, the trigonometric addition formula gives
+In~(2), set $c := (T - 1)/2$ and $\tau := \frac{1}{2}\bigl(\cos\frac{2\pi c}{p} + \cos\frac{2\pi(c + 1)}{p}\bigr)$. Because $\cos(2\pi \delta / p)$ is strictly decreasing in the circular distance $\delta \in [0, p/2]$ and $(a + b) \bmod p \in \{0, 1, \dots, T - 1\}$ if and only if the circular distance modulo $p$ from $(a + b) \bmod p$ to $c$ is at most $c < c + 1/2$, the trigonometric addition formula gives
 \[
 \cos\!\left(\frac{2\pi(a + b - c)}{p}\right) - \tau = \cos\!\left(\frac{2\pi(a - c)}{p}\right)\cos\!\left(\frac{2\pi b}{p}\right) - \sin\!\left(\frac{2\pi(a - c)}{p}\right)\sin\!\left(\frac{2\pi b}{p}\right) - \tau,
 \]
-which is strictly positive iff $(a + b) \bmod p < T$ and strictly negative otherwise, realizing $S_{a,b} = \operatorname{sgn}\langle u(a), v(b)\rangle$ in $\mathbb{R}^3$. Part~(3) highlights why $2$-mode threshold sorting ($O(M \log M)$) and $3$-mode/multi-mode tensor contractions behave fundamentally differently.
+which is strictly positive iff $(a + b) \bmod p < T$ and strictly negative otherwise, realizing $S_{a,b} = \operatorname{sgn}\langle u(a), v(b)\rangle$ in $\mathbb{R}^3$.
 \end{proof}
 
-\section{Harmonic Jump Coalescence and Shannon--Kingman Space-Time Duality}
+\section{Difference-Cover Capacity, Drift Coalescence, and Pigeonhole Duality}
 \label{sec:coalescence}
 
-\subsection{Difference-Cover Capacity Ceiling and \texorpdfstring{$\Theta(j \log j)$}{Theta(j log j)} Coalescence}
+\subsection{Difference-Cover Capacity Ceiling and Deterministic Quadratic-Drift Coalescence}
 
-Suppose we scan a $1\mathrm{D}$ progression $[0, L)$ for marked states of density $M^{-\rho}$ ($0 < \rho < 1$) using deterministic state-dependent jumps $f(x) = x + j + \psi(x)$ with $\psi(x) \in \{0, 1, \dots, j - 1\}$.
+Consider a $1\mathrm{D}$ landmark-and-query walk comparing $q$ giant query steps against $b$ baby landmarks to cover $w$ distinct pairwise differences along an interval, and a deterministic frontier process tracking active trajectory counts $f_t \ge 0$ across successive slabs of width $\Theta(j)$.
 
-\begin{theorem}[Difference-Cover Ceiling and Harmonic Jump Coalescence]
+\begin{theorem}[Difference-Cover Ceiling and Deterministic Quadratic-Drift Coalescence]
 \label{thm:coalescence}
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Difference-cover inequality (\textnormal{\texttt{HarmonicCoalescence.lean}}, \textnormal{\texttt{CoverBalance72.sharpCover}}):} Any $1\mathrm{D}$ point-walk schedule comparing $q$ giant query steps against $b$ baby landmarks to cover $w \le q b$ distinct differences within an evaluation budget $q + b$ satisfies
+\item \textbf{Difference-cover capacity inequality (\textnormal{\texttt{HarmonicCoalescence.lean}}, \textnormal{\texttt{CoverBalance72.sharpCover}}, \textnormal{\texttt{Round72Target.\allowbreak difference\_cover\_orbit\_lower\_bound}}):} Any $1\mathrm{D}$ difference-cover schedule comparing $q$ query states against $b$ landmarks to cover $w \le q b$ distinct differences within evaluation budget $q + b$ satisfies
 \begin{equation}
 \label{eq:diff_cover}
 4 w \le (q + b)^2, \qquad \text{with equality iff } w = q b \text{ and } q = b.
 \end{equation}
-Consequently, $1\mathrm{D}$ point-by-point difference-cover walks over an $M \times M$ grid at mark density $M^{-\rho}$ require $\tilde{\Omega}(M^{2 - \rho/2} + K_{\mathrm{out}})$ point evaluations.
-\item \textbf{Matching $\Theta(j \log j)$ harmonic coalescence bounds (\textnormal{\texttt{HarmonicCoalescence.lean}}):} Under uniform arrow offsets $\psi(x) \in \{0, \dots, j - 1\}$, the $2j - 1$ entry branches starting in $\{0, 1, \dots, 2j - 2\}$ merge into a single trajectory in $\Theta(j \log j)$ expected distinct site visits, matching Kingman's harmonic $\sum_{r=2}^{2j-1} \binom{r}{2}^{-1}$-scaled discrete waiting time~\cite{kingman1982coalescent} up to constant factors.
+In particular, scanning a length-$M$ row in contiguous landmark blocks of width $w$ requires $q + b \ge 2\sqrt{w}$ probes per block, and at block capacity $w = \Theta(M^\rho)$ ($0 < \rho < 1$) scanning $M$ independent rows with $O(M/\sqrt{w})$ probes per row costs $\Theta(M^{2 - \rho/2})$ probes (plus output reporting $K_{\mathrm{out}}$).
+\item \textbf{Deterministic quadratic-drift cumulative frontier bound (\textnormal{\texttt{HarmonicCoalescence.lean}}, \textnormal{\texttt{HarmonicOrbit72}}):} Suppose a non-increasing sequence of active frontier counts $f_0 \ge f_1 \ge \cdots \ge 0$ across width-$j$ slabs obeys the quadratic merge-drift inequality $f_t^2 + 8 j f_{t+1} \le 8 j f_t$ (modeling a per-slab merge rate proportional to $f_t^2 / (8 j)$, i.e.\ per-visit collision probability $\Theta(f_t / j)$ across a moving window of width $< 2j$). Then for every $e \ge 0$, the cumulative active frontier work over $2^e$ slabs satisfies
+\begin{equation}
+\label{eq:drift_sum}
+\sum_{t=0}^{2^e - 1} f_t \;\le\; f_0 + 8 j e.
+\end{equation}
+At initial entry count $f_0 = 2j - 1$ and $2^e = \Theta(j)$ slabs,~\eqref{eq:drift_sum} yields $O(j \log j)$ cumulative active site visits (mirroring Kingman's harmonic coalescence scaling~\cite{kingman1982coalescent}; verifying the quadratic drift assumption for a specific deterministic hash $\psi(x)$ remains empirical).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In~(1), $(q + b)^2 - 4 q b = (q - b)^2 \ge 0$, so $4 w \le 4 q b \le (q + b)^2$, with equality forcing $w = q b$ and $q = b$ (proved purely over $\mathbb{N}$ without subtraction truncation via $(x + (x + t))^2 = 4 x(x + t) + t^2$ in \texttt{CoverBalance72.defect}). At mark density $M^{-\rho}$, a stride-$j$ walk inspects $M/j$ steps per row once $j \le M^{\rho/2}$ ($w = \Theta(j^2) \le M^\rho$), giving $M \cdot (M / M^{\rho/2}) = M^{2 - \rho/2}$. Part~(2) follows by coupling active frontier cardinality $k \in \{2, \dots, 2j - 1\}$ with per-step collision hazard $\Theta(k^2 / j^2)$ across window width $< 2j$, summing $\sum_{k=2}^{2j-1} j / k = \Theta(j \log j)$ (\texttt{HarmonicCoalescence.lean}).
+In~(1), $(q + b)^2 - 4 q b = (q - b)^2 \ge 0$, so $4 w \le 4 q b \le (q + b)^2$, with equality forcing $w = q b$ and $q = b$ (proved purely over $\mathbb{N}$ without subtraction truncation via $(x + (x + t))^2 = 4 x(x + t) + t^2$ in \texttt{CoverBalance72.defect}). In~(2), rearranging $f_t^2 \le 8 j (f_t - f_{t+1})$ and applying Cauchy--Schwarz across dyadic blocks $[2^{r-1}, 2^r)$ gives $\bigl(\sum_{t=2^{r-1}}^{2^r - 1} f_t\bigr)^2 \le 2^{r-1} \sum_{t=2^{r-1}}^{2^r - 1} f_t^2 \le 8 j \cdot 2^{r-1} f_{2^{r-1}}$; summing over dyadic scales $r = 1, \dots, e$ yields~\eqref{eq:drift_sum} (proved over $\mathbb{N}$ in \texttt{HarmonicCoalescence.lean}).
 \end{proof}
 
-\subsection{Shannon--Kingman Space-Time Conservation and Zero-Waste 3-Zone Splits}
+\subsection{Pigeonhole Space-Time Conservation and Zero-Waste 3-Zone Splits}
 
-Now suppose a search space of size $2^n$ is covered by $N_L = S_L W_L$ left elements (factored into $S_L$ outer core prefixes and $W_L$ contiguous progression steps) paired against right progressions of length $\mu$, where each core element $x \in \mathcal{C}_{\mathrm{dom}}$ has $D_{\mathrm{rep}}(x)$ representations across left-right prefix pairs.
+Now suppose a search space of size $2^n$ is covered by $N_L = S_L W_L$ left states (factored into $S_L$ outer core prefixes and $W_L$ contiguous progression steps) paired against right prefixes over a core domain $\mathcal{C}_{\mathrm{dom}}$ satisfying $|\mathcal{C}_{\mathrm{dom}}| W_L^2 = 2^n$, where each core element $x \in \mathcal{C}_{\mathrm{dom}}$ has $D_{\mathrm{rep}}(x)$ representations among at most $S_L^2$ ordered prefix pairs, with average multiplicity $\bar{D}_{\mathrm{rep}} := \frac{1}{|\mathcal{C}_{\mathrm{dom}}|}\sum_{x \in \mathcal{C}_{\mathrm{dom}}} D_{\mathrm{rep}}(x) > 0$.
 
-\begin{theorem}[Shannon--Kingman Pigeonhole Duality and $3$-Zone Interval Optimality]
+\begin{theorem}[Pigeonhole Space-Time Conservation and $3$-Zone Bit-Interval Splits]
 \label{thm:shannon_kingman}
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Space-time conservation at $c_{\mathrm{exp}} = 1/2$ (\textnormal{\texttt{ShannonKingmanDuality.lean}}):} Whenever $\sum_{x \in \mathcal{C}_{\mathrm{dom}}} D_{\mathrm{rep}}(x) \le S_L^2$ and $|\mathcal{C}_{\mathrm{dom}}| W_L^2 = 2^n$, any $1\mathrm{D}$ coalescent filter with work exponent $1 - c_{\mathrm{exp}} = 1/2$ satisfies
+\item \textbf{Pigeonhole space-time conservation (\textnormal{\texttt{ShannonKingmanDuality.lean}}, \textnormal{\texttt{Round73Target.\allowbreak shannon\_\allowbreak kingman\_\allowbreak pigeonhole\_\allowbreak duality}}):} Whenever $\sum_{x \in \mathcal{C}_{\mathrm{dom}}} D_{\mathrm{rep}}(x) \le S_L^2$ and $|\mathcal{C}_{\mathrm{dom}}| W_L^2 = 2^n$, the left state budget $N_L = S_L W_L$ and average representation multiplicity $\bar{D}_{\mathrm{rep}}$ obey
 \begin{equation}
 \label{eq:sk_duality}
-N_L \sqrt{\mu} = \frac{S_L W_L}{\sqrt{\bar{D}_{\mathrm{rep}}}} \ge \sqrt{|\mathcal{C}_{\mathrm{dom}}|} \, W_L = 2^{n/2}.
+\frac{N_L}{\sqrt{\bar{D}_{\mathrm{rep}}}} \;=\; \frac{S_L W_L}{\sqrt{\bar{D}_{\mathrm{rep}}}} \;\ge\; \sqrt{|\mathcal{C}_{\mathrm{dom}}|} \, W_L \;=\; 2^{n/2}.
 \end{equation}
-Furthermore, achieving total work strictly below $2^{0.5000 n}$ holds if and only if the pair-filtering exponent $2 - c_{\mathrm{exp}}\rho$ satisfies $c_{\mathrm{exp}} > 1/2$, which by Theorem~\ref{thm:coalescence}(1) requires simultaneous multi-point block evaluation rather than $1\mathrm{D}$ point-wise stepping.
-\item \textbf{Elimination of combinadic entropy waste:} Combinadic $k$-of-$m$ subset splits ($k = m/4$) place $\binom{m}{m/4}^2$ ordered pairs inside $2^m$ core states, losing $\frac{3}{4} - H_2(\tfrac{1}{4}) \approx 0.061278$ bits per core coordinate (certified algebraically via $2^3 \cdot 3^3 = 216 < 256 = 4^4$). Partitioning $[0, 2^n)$ instead into three contiguous bit zones (shared bottom $2\delta n$ bits, left-only middle $(0.50 - \delta)n$ bits, right-only top $(0.50 - \delta)n$ bits) achieves $D_{\mathrm{rep}}(x) = 2^{2\delta n}$ uniformly across $100\%$ of $[0, 2^n)$ with \textbf{zero boundary or combinadic entropy loss}, compressing resident landmark storage to $O(2^{(0.50 - \delta)n})$ at invariant $\tilde{O}(2^{0.5000 n})$ cycle-free parallel work.
+Equivalently, setting effective right walk span $W_R := W_L^2 / \bar{D}_{\mathrm{rep}}$ gives $S_L \sqrt{W_R} = N_L / \sqrt{\bar{D}_{\mathrm{rep}}} \ge 2^{n/2}$.
+\item \textbf{Elimination of combinadic carry-collision entropy loss:} Under symmetric $k$-of-$m$ subset splits ($k = m/4$, $4 \mid m$), there are $\binom{m}{m/4}^2 \asymp 2^{2 H_2(1/4) m}$ ordered subset pairs but only $\binom{m}{m/4,\, m/4,\, m/2} \asymp 2^{\frac{3}{2} m}$ disjoint (carry-free) pairs, incurring an asymptotic per-side entropy loss of
+\[
+H_2(\tfrac{1}{4}) - \tfrac{3}{4} \;=\; \tfrac{1}{4}\log_2\!\left(\frac{4^4}{2^3 \cdot 3^3}\right) \;=\; \tfrac{1}{4}\log_2\!\left(\frac{256}{216}\right) \;\approx\; 0.061278\text{ bits/coordinate}.
+\]
+Partitioning $n$-bit integers $x \in [0, 2^n)$ instead into three contiguous bit zones---a shared bottom $2\delta n$-bit overlap zone (split additively as $L_{\mathrm{low}} + R_{\mathrm{low}} \equiv x_{\mathrm{low}} \pmod{2^{2\delta n}}$, giving exact multiplicity $2^{2\delta n}$ for every $x$), a left-only middle $(0.50 - \delta)n$-bit zone, and a right-only top $(0.50 - \delta)n$-bit zone---achieves uniform representation multiplicity $D_{\mathrm{rep}}(x) = 2^{2\delta n}$ across $100\%$ of $[0, 2^n)$ with zero combinadic entropy loss and $O(2^{(0.50 - \delta)n})$ resident left-only table entries (whereas unique non-overlapping dyadic pairing is formalized in \texttt{Digits73.pairedDyadic}).
 \end{enumerate}
 \end{theorem}
 
-\section{Zero-Collision Modulo-\texorpdfstring{$2j$}{2j} Frontier Rings and Toeplitz--Harmonic Filtering}
+\begin{proof}
+In~(1), by definition $|\mathcal{C}_{\mathrm{dom}}|\bar{D}_{\mathrm{rep}} = \sum_{x \in \mathcal{C}_{\mathrm{dom}}} D_{\mathrm{rep}}(x) \le S_L^2$. Multiplying both sides by $W_L^2$ gives $2^n \bar{D}_{\mathrm{rep}} = (|\mathcal{C}_{\mathrm{dom}}| W_L^2)\bar{D}_{\mathrm{rep}} \le (S_L W_L)^2 = N_L^2$ (formalized in \texttt{Round73Target.shannon\_kingman\_pigeonhole\_duality}); taking square roots and dividing by $\sqrt{\bar{D}_{\mathrm{rep}}}$ yields~\eqref{eq:sk_duality}. In~(2), Stirling's approximation gives $\frac{1}{m}\log_2\binom{m}{m/4} \to H_2(1/4) = 2 - \frac{3}{4}\log_2 3 \approx 0.811278$ and $\frac{1}{m}\log_2\binom{m}{m/4, m/4, m/2} \to H_2(1/4) + \frac{3}{4} H_2(1/3) = \frac{3}{2}$, so $\frac{1}{2m}\log_2\bigl(\binom{m}{m/4}^2 / \binom{m}{m/4, m/4, m/2}\bigr) \to H_2(1/4) - \frac{3}{4} = \frac{1}{4}\log_2(256/216) \approx 0.061278$. For the $3$-zone bit partition ($0 \le \delta \le 1/2$, integer zone widths), writing $x = x_{\mathrm{top}} 2^{(0.50 + \delta)n} + x_{\mathrm{mid}} 2^{2\delta n} + x_{\mathrm{low}}$ fixes $x_{\mathrm{mid}}$ on the left and $x_{\mathrm{top}}$ on the right while allowing all $2^{2\delta n}$ choices of $L_{\mathrm{low}} \in [0, 2^{2\delta n})$ paired with $R_{\mathrm{low}} = (x_{\mathrm{low}} - L_{\mathrm{low}}) \bmod 2^{2\delta n}$, giving $D_{\mathrm{rep}}(x) = 2^{2\delta n}$ uniformly with $2^{(0.50 - \delta)n}$ left-only middle-zone states.
+\end{proof}
+
+\section{Zero-Collision Modulo-\texorpdfstring{$2j$}{2j} Frontier Rings and Toeplitz--Coalescent Filtering}
 \label{sec:frontier}
 
 \subsection{The Circular Min-Heap Frontier-Ring Data Structure}
 
-To certify exact mark detection across all entry phases $E_0 = \{0, 1, \dots, 2j - 2\}$ on $[0, L)$ without missing any marked cell, an algorithm must advance every unmerged entry branch until all branches coalesce. Naive deduplication maintains a dense array $\mathrm{visited}[0 \dots L - 1]$ of size $L = \Theta(j^2)$. Algorithm~1 below replaces $\mathrm{visited}[0 \dots L - 1]$ with a circular array $\mathrm{slot}[0 \dots 2j - 1]$ of length $2j$ paired with a min-heap $H$ of size at most $2j - 1$.
+To compute the exact union of all $2j - 1$ entry trajectories starting in $E_0 = \{0, 1, \dots, 2j - 2\}$ across $[0, L)$ under a deterministic jump rule $f(x) \in [x + j, x + 2j - 1]$ (which guarantees detection of any target mark lying on an entry trajectory, such as any contiguous landmark chain of length $\ge 2j - 1$), naive deduplication maintains a dense array $\mathrm{visited}[0 \dots L - 1]$ of size $L = \Theta(j^2)$. Algorithm~1 below replaces $\mathrm{visited}[0 \dots L - 1]$ with a circular array $\mathrm{slot}[0 \dots 2j - 1]$ of length $2j$ paired with a min-heap $H$ of size at most $2j - 1$.
 
 \begin{center}
 \fbox{\parbox{0.94\textwidth}{\small
-\textbf{Algorithm 1: Zero-Collision Modulo-$2j$ Circular Frontier-Ring Coalescence Certifier}\\[3pt]
+\textbf{Algorithm 1: Zero-Collision Modulo-$2j$ Circular Frontier-Ring Trajectory Deduplicator}\\[3pt]
 \textbf{Input:} Segment length $L$, stride $j \ge 1$, deterministic jump map $f(x) \in [x + j,\, x + 2j - 1]$.\\
 \textbf{State:} Circular array $\mathrm{slot}[0 \dots 2j - 1]$ initialized to $-1$; min-heap $H \leftarrow \varnothing$.
 \begin{enumerate}[leftmargin=2em,itemsep=1pt]
 \item For each initial phase $s \in \{0, 1, \dots, \min(L, 2j - 1) - 1\}$: set $\mathrm{slot}[s] \leftarrow s$ and $\mathrm{push}(H, s)$.
 \item While $H$ is nonempty:
   \begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
-  \item $x \leftarrow \mathrm{pop\_min}(H)$; clear $\mathrm{slot}[x \bmod 2j] \leftarrow -1$; inspect state $x$ for target mark.
-  \item \textbf{Single-branch early certification:} If $H = \varnothing$ and $x \ge 2j - 2$, jump directly along the single trunk $x \leftarrow f(x)$ while $x < L$ (zero heap operations!) and \textbf{terminate}.
-  \item Let $y \leftarrow f(x)$. If $y < L$ and $\mathrm{slot}[y \bmod 2j] = -1$: set $\mathrm{slot}[y \bmod 2j] \leftarrow y$ and $\mathrm{push}(H, y)$ (else $\mathrm{slot}[y \bmod 2j] = y$ is an exact trajectory merge!).
+  \item $x \leftarrow \mathrm{pop\_min}(H)$; clear $\mathrm{slot}[x \bmod 2j] \leftarrow -1$; emit/inspect state $x$.
+  \item \textbf{Single-remaining-branch fast path:} If $H = \varnothing$ and $x \ge 2j - 2$, step directly along the lone remaining active trajectory inside $[0, L)$ ($x \leftarrow f(x)$; while $x < L$: emit/inspect $x$, $x \leftarrow f(x)$) with zero heap operations, and \textbf{terminate}.
+  \item Let $y \leftarrow f(x)$. If $y \ge L$, discard $y$; otherwise if $\mathrm{slot}[y \bmod 2j] = -1$, set $\mathrm{slot}[y \bmod 2j] \leftarrow y$ and $\mathrm{push}(H, y)$ (else $\mathrm{slot}[y \bmod 2j] = y$ is an exact trajectory merge!).
   \end{enumerate}
 \end{enumerate}
 }}
 \end{center}
 
-\begin{theorem}[Zero-Collision Invariant, Exactness, and Combined Minimax Space Law]
+\begin{theorem}[Zero-Collision Invariant, Trajectory-Union Exactness, and Minimax Memory Exponent]
 \label{thm:mod2j}
 Let $f : \mathbb{N} \to \mathbb{N}$ satisfy $x + j \le f(x) \le x + 2j - 1$ for all $x \in \mathbb{N}$.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Moving-window span invariant and zero collisions (\textnormal{\texttt{ToeplitzFrontierRing.lean}}):} At the start of every iteration of Step~2 in Algorithm~1, let $x_{\min} = \min H$. Every active element $u \in H$ satisfies
+\item \textbf{Moving-window span invariant and zero collisions:} At the start of every iteration of Step~2 in Algorithm~1, let $x_{\min} = \min H$. Every active element $u \in H$ satisfies
 \begin{equation}
 \label{eq:span_inv}
 x_{\min} \le u \le x_{\min} + 2j - 2 < x_{\min} + 2j.
 \end{equation}
-Consequently, distinct elements $u_1 \neq u_2$ in $H$ satisfy $0 < |u_1 - u_2| \le 2j - 2 < 2j$, so $u_1 \bmod 2j \neq u_2 \bmod 2j$. Algorithm~1 therefore experiences \textbf{zero hash/slot collisions} and visits the exact same set of states in $[0, L)$ as an unbounded $O(L)$ dense visited array, using $O(j)$ words of memory ($18{,}350$ ring slots or $1.26\text{ MiB}$ versus $673{,}481{,}697$ dense slots or $45.16\text{ GiB}$ at $j = 9{,}175$, a $36{,}702\times$ reduction).
-\item \textbf{Minimax total working RAM $O(2^{0.25 n})$:} Coupling the $O(j) = O(2^{\delta n})$ modulo-$2j$ frontier ring with the $O(2^{(0.50 - \delta)n})$ $3$-zone landmark table of Theorem~\ref{thm:shannon_kingman}(2) yields total working memory $S_{\mathrm{total}} = \Theta(2^{(0.50 - \delta)n} + 2^{\delta n})$, uniquely minimized at $\delta = 0.25$ to $S_{\mathrm{total}} = O(2^{0.25 n})$ (improving dense-certifier $O(2^{0.3333 n})$ total RAM).
-\item \textbf{Dominance of $b = 0$ over $b = 1$ isolated lookahead:} By $q(1 - q) \le 1/4$ and the $(2j - 1)$ extra suffix evaluations per orientation, $b = 0$ single-branch certification strictly dominates $b = 1$ lookahead.
+Consequently, distinct elements $u_1 \neq u_2$ in $H$ satisfy $0 < |u_1 - u_2| \le 2j - 2 < 2j$, so $u_1 \bmod 2j \neq u_2 \bmod 2j$. Algorithm~1 therefore experiences \textbf{zero hash/slot collisions} and visits the exact same trajectory-union set in $[0, L)$ as an unbounded $O(L)$ dense visited array, using $2j$ ring slots plus a min-heap of size $\le 2j - 1$ (e.g.\ $18{,}350$ ring slots vs.\ $8 j^2 + 2j - 2 = 673{,}463{,}348$ dense window slots at $j = 9{,}175$---a $36{,}701\times$ slot reduction, or $1.26\text{ MiB}$ vs.\ $45.16\text{ GiB}$ at $72$ bytes/entry hash-table overhead; the size comparison $2j + 2 < 8 j^2 + 2j$ is formalized in \texttt{ToeplitzFrontierRing.lean}, \texttt{Round74Target.frontier\_ring\_linear\_sub\_coalescence\_window}).
+\item \textbf{Minimax working-memory exponent $n/4$:} Under the $3$-zone bit partition of Theorem~\ref{thm:shannon_kingman}(2) with $O(2^{(1/2 - \delta)n})$ landmark-table entries paired with a modulo-$2j$ frontier ring of stride $j = \Theta(2^{\delta n})$ ($O(2^{\delta n})$ ring and heap entries), the combined memory exponent $\max(\delta, \tfrac{1}{2} - \delta)$ is uniquely minimized at $\delta = 1/4$ to $O(2^{n/4})$ (improving the $O(2^{n/3})$ dense-window exponent $\max(2\delta, \tfrac{1}{2} - \delta)$ achieved at $\delta = 1/6$).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Initially $H = \{0, \dots, \min(L, 2j - 1) - 1\}$ satisfies $0 \le u \le 2j - 2$, so~\eqref{eq:span_inv} holds with $x_{\min} = 0$. Inductively, assume $H \subseteq [x_{\min}, x_{\min} + 2j - 2]$ when $x_{\min} = \min H$ is popped. Because $H$ contains no duplicates (by the $\mathrm{slot}$ check under the induction hypothesis), every remaining element $u \in H \setminus \{x_{\min}\}$ satisfies $x_{\min} + 1 \le u \le x_{\min} + 2j - 2$. Meanwhile, the newly generated successor $y = f(x_{\min})$ satisfies $x_{\min} + j \le y \le x_{\min} + 2j - 1$. If $H' = (H \setminus \{x_{\min}\}) \cup (\{y\} \cap [0, L))$ is nonempty, its new minimum $x'_{\min} = \min H'$ satisfies $x'_{\min} \ge \min(x_{\min} + 1, x_{\min} + j) = x_{\min} + 1$. Therefore every element $w \in H'$ satisfies
+In~(1), initially $H = \{0, \dots, \min(L, 2j - 1) - 1\}$ satisfies $0 \le u \le 2j - 2$, so~\eqref{eq:span_inv} holds with $x_{\min} = 0$. Inductively, assume $H \subseteq [x_{\min}, x_{\min} + 2j - 2]$ when $x_{\min} = \min H$ is popped. Because $H$ contains no duplicates (by the $\mathrm{slot}$ check under the induction hypothesis), every remaining element $u \in H \setminus \{x_{\min}\}$ satisfies $x_{\min} + 1 \le u \le x_{\min} + 2j - 2$. Meanwhile, the newly generated successor $y = f(x_{\min})$ satisfies $x_{\min} + j \le y \le x_{\min} + 2j - 1$. If $H' = (H \setminus \{x_{\min}\}) \cup (\{y\} \cap [0, L))$ is nonempty, its new minimum $x'_{\min} = \min H'$ satisfies $x'_{\min} \ge \min(x_{\min} + 1, x_{\min} + j) = x_{\min} + 1$. Therefore every element $w \in H'$ satisfies
 \[
 x'_{\min} \le w \le x_{\min} + 2j - 1 \le (x'_{\min} - 1) + 2j - 1 = x'_{\min} + 2j - 2,
 \]
-preserving~\eqref{eq:span_inv} across all steps! Injectivity of $u \mapsto u \bmod 2j$ on $[x'_{\min}, x'_{\min} + 2j - 2]$ is immediate, so $\mathrm{slot}[y \bmod 2j] \neq -1$ occurs if and only if $y$ is already present in $H \setminus \{x_{\min}\}$. Finally, once $H \setminus \{x_{\min}\} = \varnothing$ at $x_{\min} \ge 2j - 2$, all initial phases $0, \dots, 2j - 2$ have already been popped and merged into $x_{\min}$, validating Step~2(b).
+preserving~\eqref{eq:span_inv} across all steps. Injectivity of $u \mapsto u \bmod 2j$ on $[x'_{\min}, x'_{\min} + 2j - 2]$ is immediate, so $\mathrm{slot}[y \bmod 2j] \neq -1$ occurs if and only if $y$ is already present in $H \setminus \{x_{\min}\}$. Finally, once $H \setminus \{x_{\min}\} = \varnothing$ at $x_{\min} \ge 2j - 2$, all initial phases $0, \dots, 2j - 2$ have already been popped, so no other active trajectory remains inside $[0, L)$ (either all other entry trajectories merged into $x_{\min}$ or exited $[0, L)$ earlier), validating the heap-free fast path in Step~2(b). In~(2), the piecewise-linear exponent $\max(\delta, \tfrac{1}{2} - \delta)$ attains its unique minimum $1/4$ at $\delta = 1/4$, whereas $\max(2\delta, \tfrac{1}{2} - \delta)$ attains its minimum $1/3$ at $\delta = 1/6$.
 \end{proof}
 
-\subsection{Subquadratic Two-Sided Toeplitz + Harmonic Coalescence Filtering}
+\subsection{Window-Limited Toeplitz--Coalescent Matrix Filtering Exponent}
 
-\begin{theorem}[Composed Toeplitz--Harmonic Bilinear Matrix Filtering Exponent]
+\begin{theorem}[Window-Limited Composed Toeplitz--Coalescent Filtering Exponent]
 \label{thm:toeplitz_kingman}
-Let $U, V$ be two lists of size $M$ partitioned into $S = M / W$ contiguous progression segments of width $W = M^\alpha$ ($0 < \alpha < 1$), such that on each $W \times W$ block of an opposite-step kernel $(i, i') \mapsto \kappa(i + i')$, all $W^2$ cell evaluations collapse onto $2W - 1$ constant-sum Toeplitz anti-diagonals. Applying Algorithm~1 along the $S^2$ block-anchor progressions for each diagonal orientation at mark density $M^{-\rho}$ achieves expected query complexity
+Let $U, V$ be two lists of size $M$ partitioned into $S = M / W$ contiguous progression segments of width $W = M^\alpha$ ($0 < \alpha < 1$), such that on each $W \times W$ block of an opposite-step kernel $(i, i') \mapsto \kappa(i + i')$, all $W^2$ cell evaluations collapse onto $2W - 1 = \Theta(M^\alpha)$ constant-sum Toeplitz anti-diagonals. Suppose target events are contiguous anti-diagonal trap chains of density $M^{-\rho}$ ($0 < \rho < 1$) scanned by a coalescent jump walk whose stride $j = \Theta(M^{\min(\alpha, \rho)/2})$ is capped simultaneously by the trap-density limit $M^{\rho/2}$ and by the per-block anti-diagonal coalescence length $\Theta(W) = \Theta(M^\alpha)$ (requiring $j^2 \le O(W)$). Under the $O(j \log j)$ coalescence-overhead regime of Theorem~\ref{thm:coalescence}(2), the resulting per-anchor plus bulk query complexity is
 \begin{equation}
 \label{eq:composed_exp}
-\tilde{O}\!\left(M^{E_{\mathrm{composed}}(\alpha, \rho)} + K_{\mathrm{out}}\right), \qquad E_{\mathrm{composed}}(\alpha, \rho) = \max\!\Bigl(2 - 2\alpha + \frac{\alpha\rho}{2},\; 2 - \alpha - \frac{\rho}{2}\Bigr).
+\tilde{O}\!\left(M^{E_{\mathrm{composed}}(\alpha, \rho)} + K_{\mathrm{out}}\right), \qquad E_{\mathrm{composed}}(\alpha, \rho) = 2 - \alpha - \frac{1}{2}\min(\alpha, \rho) = \max\!\Bigl(2 - \frac{3}{2}\alpha,\; 2 - \alpha - \frac{\rho}{2}\Bigr).
 \end{equation}
-In the window-limited regime $\rho \ge \alpha$, $E_{\mathrm{composed}}(\alpha, \rho) = 2 - 2\alpha + \alpha\rho/2$. Specifically, at $(\alpha, \rho) = (5/8, 3/4)$, $E_{\mathrm{composed}} = 17/16 = \mathbf{1.0625}$ (beating unskipped $2$-sided Toeplitz $2 - \alpha = 1.375$ and pure $1\mathrm{D}$ harmonic coalescence $2 - \rho/2 = 1.625$; verified exhaustively across $5.73 \times 10^9$ cells up to $M = 32{,}768$ with $0$ missed pairs).
+In the window-limited regime $\rho \ge \alpha$, $E_{\mathrm{composed}}(\alpha, \rho) = 2 - \frac{3}{2}\alpha$. Specifically, at $(\alpha, \rho) = (5/8, 3/4)$, $E_{\mathrm{composed}} = 2 - \frac{15}{16} = \mathbf{17/16 = 1.0625}$, strictly improving both unskipped $2$-sided Toeplitz ($2 - \alpha = 11/8 = 1.375$) and pure $1\mathrm{D}$ coalescent skipping ($2 - \rho/2 = 13/8 = 1.625$; the integer product comparison $2\alpha < 3\alpha$ and $\rho < 3\alpha$ at equal denominators is formalized in \texttt{ToeplitzFrontierRing.lean}, \texttt{Round74Target.composed\_window\_limited\_reduction\_beats\_both}).
 \end{theorem}
 
 \begin{proof}
-Across $S = M^{1-\alpha}$ segments per side, there are $S^2 = M^{2 - 2\alpha}$ anchor block pairs, and within each $W \times W$ block ($W = M^\alpha$) the $W^2$ cells collapse onto $2W - 1 = \Theta(M^\alpha)$ constant-sum Toeplitz anti-diagonals. When mark density $M^{-\rho}$ allows stride $j = \Theta(M^{\rho/2})$ across concatenated diagonal progressions of total length $O(M^{2 - \alpha})$, the bulk scan performs $\tilde{O}(M^{2 - \alpha} / j) = \tilde{O}(M^{2 - \alpha - \rho/2})$ probes, while per-block coalescent frontier certification across the $S^2 = M^{2 - 2\alpha}$ anchor transitions incurs $\tilde{O}(S^2 \cdot W^{\rho/2}) = \tilde{O}(M^{2 - 2\alpha + \alpha\rho/2})$ probes by Theorem~\ref{thm:coalescence}(2) and Theorem~\ref{thm:mod2j}. Taking the maximum of the per-block coalescent overhead $2 - 2\alpha + \alpha\rho/2$ and the bulk scan exponent $2 - \alpha - \rho/2$ yields~\eqref{eq:composed_exp} (\texttt{ToeplitzFrontierRing.lean}).
+Across $S = M^{1-\alpha}$ segments per side, there are $S^2 = M^{2 - 2\alpha}$ anchor block pairs, and each $W \times W$ block ($W = M^\alpha$) collapses its $W^2$ entries onto $2W - 1 = \Theta(M^\alpha)$ constant-sum anti-diagonals, giving total distinct anti-diagonal count $S^2 \cdot (2W - 1) = \Theta(M^{2 - \alpha})$. Setting coalescent stride $j = \Theta(M^{\min(\alpha, \rho)/2})$ ensures both $j^2 = O(W)$ (so coalescence occurs within each block's $O(W)$-length anti-diagonal sweep) and $j^2 = O(M^\rho)$ (matching the trap spacing). Bulk stepping across $\Theta(M^{2 - \alpha})$ diagonal states at stride $j$ takes $\Theta(M^{2 - \alpha} / j) = \Theta(M^{2 - \alpha - \min(\alpha, \rho)/2})$ probes, while per-block frontier initialization/coalescence across $S^2 = M^{2 - 2\alpha}$ blocks under Theorem~\ref{thm:coalescence}(2) takes $\tilde{O}(S^2 \cdot j) = \tilde{O}(M^{2 - 2\alpha + \min(\alpha, \rho)/2})$ probes. Since $\min(\alpha, \rho) \le \alpha$ implies $2 - 2\alpha + \frac{1}{2}\min(\alpha, \rho) \le 2 - \alpha - \frac{1}{2}\min(\alpha, \rho)$, the bulk term dominates and equals~\eqref{eq:composed_exp} (plus $K_{\mathrm{out}}$ output hits).
 \end{proof}
 
 \section{Higher-Moment Non-Uniqueness in Binary Matrix Tomography}
@@ -287,8 +298,8 @@ Then:
 \label{eq:moment_match}
 \sum_{c=0}^{N-1} c^d A_{i,c} = \sum_{c=0}^{N-1} c^d B_{i,c}, \qquad \sum_{r=0}^{N-1} r^d A_{r,j} = \sum_{r=0}^{N-1} r^d B_{r,j}.
 \end{equation}
-At $k = 3$ ($8 \times 8$, formalized in \texttt{MarginTomography.lean}, \texttt{both\_margins\_insufficient}), every row and column of both $A$ and $B$ has identical $(0, 1, 2)$-moment triple $(4, 14, 70)$. Scaling by $2^9 \times 2^9$ block tiling yields $2{,}097{,}152$-entry disjoint pair reports with identical row and column counts, sums, and sums of squares.
-\item \textbf{Sharp degree-$k$ separation law:} At degree $d = k$, every row and column separates $A$ from $B$ by the exact gap
+At $k = 3$ ($8 \times 8$, formalized in \texttt{MarginTomography.lean}, \texttt{ToeplitzFrontier74.both\_margins\_insufficient} and \texttt{margin\_cubic\_separates}), every row and column of both $A$ and $B$ has identical $(0, 1, 2)$-moment triple $(4, 14, 70)$. Scaling by $2^8 \times 2^8$ block tiling ($2048 \times 2048$) yields $2{,}097{,}152$-entry disjoint pair reports ($2^9 \times 2^9$ yields $8{,}388{,}608$-entry disjoint pair reports) with identical row and column counts, sums, and sums of squares.
+\item \textbf{Sharp degree-$k$ separation law:} At degree $d = k$, every row and column separates $A$ from $B$ by the exact gap~\cite{lehmer1947tarry,borwein2002computational,byszewski2015some}
 \begin{equation}
 \label{eq:moment_gap}
 \left|\sum_{c=0}^{N-1} c^k A_{i,c} - \sum_{c=0}^{N-1} c^k B_{i,c}\right| = 2^{k(k-1)/2}\,k!.
@@ -330,15 +341,15 @@ $6$ & $64 \times 64$ & $0$ ($2{,}048$ vs.\ $2{,}048$ ones) & $d \in \{0, 1, 2, 3
 \section{Computational Verification and Reproducibility}
 \label{sec:repro}
 
-All Lean~4.37.0 proof files and Python verification suites are openly available at \url{https://github.com/ProjectDXAI/math}. Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak coalescence\_\allowbreak fibring\_\allowbreak and\_\allowbreak tomography.py} executes three independent deterministic audits:
+All Lean~4.37.1 proof files and Python verification suites are openly available at \url{https://github.com/ProjectDXAI/math}. Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak coalescence\_\allowbreak fibring\_\allowbreak and\_\allowbreak tomography.py} executes three independent deterministic audits:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Non-abelian entropic Ruzsa fibring on $G = S_4$:} Evaluates independent non-uniform distributions $X, Y$ on the non-abelian symmetric group $S_4$ ($|S_4| = 24$) projected via a nonlinear inversion-count and quadratic-displacement observable $\Phi : S_4 \to \mathbb{Z}/7\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z}$, verifying $\HH(\mathcal{C}_\Phi) = 4.987674$ bits while the seesaw residual $|d_{S_4}[X;Y] - d_H[\Phi(X);\Phi(Y)] - ((I(\mathcal{C}_\Phi; W) - I(\mathcal{C}_\Phi; \Delta_H)) + \delta_{\mathrm{fiber}}(\Phi))|$ equals $2.22 \times 10^{-16}$ (IEEE-754 machine epsilon), alongside exhaustive verification of the rank-$3$ trigonometric sign factorization on $(\mathbb{Z}/37\mathbb{Z})^2$.
-\item \textbf{Zero-collision modulo-$2j$ circular frontier ring:} Simulates Algorithm~1 across strides $j \in \{7, 19, 64, 127\}$ on intervals $L = j^2 + 5j$, confirming $0$ modulo-$2j$ slot collisions, $4/4$ single-branch early certifications, and bit-for-bit set equality against unbounded dense $O(L)$ visited arrays.
-\item \textbf{Higher-moment tomography ladder:} Verifies pointwise complementarity, exact row and column moment equality for $0 \le d \le k - 1$, and exact degree-$k$ separation $2^{k(k-1)/2} k!$ across $k \in \{3, 4, 5\}$.
+\item \textbf{Non-abelian entropic Ruzsa fibring on $G = S_4$ and exact $\mathbb{Q}$-determinant / sign-rank checks:} Evaluates independent non-uniform distributions $X, Y$ on the non-abelian symmetric group $S_4$ ($|S_4| = 24$) projected via a nonlinear inversion-count and quadratic-displacement observable $\Phi : S_4 \to \mathbb{Z}/7\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z}$, verifying $\HH(\mathcal{C}_\Phi) = 4.987674$ bits while the seesaw residual $|d_{S_4}[X;Y] - d_H[\Phi(X);\Phi(Y)] - ((I(\mathcal{C}_\Phi; W) - I(\mathcal{C}_\Phi; \Delta_H)) + \delta_{\mathrm{fiber}}(\Phi))|$ equals $2.22 \times 10^{-16}$ (IEEE-754 machine epsilon), alongside exact integer Bareiss determinant $|\det M| = 11$ (full rank $37$) and strictly nonzero-margin rank-$3$ trigonometric sign factorization on $(\mathbb{Z}/37\mathbb{Z})^2$.
+\item \textbf{Zero-collision modulo-$2j$ circular frontier ring and difference-cover grid:} Simulates Algorithm~1 across strides $j \in \{7, 19, 64, 127\}$ on intervals $L = j^2 + 5j$, confirming $0$ modulo-$2j$ slot collisions, $4/4$ single-remaining-branch fast paths ($1/4$ universal trajectory mergers inside $[0, L)$, at $j = 64$, common site $761$), bit-for-bit trajectory-union equality against unbounded dense $O(L)$ arrays, and $4 q b \le (q + b)^2$ across $0 \le q, b \le 40$.
+\item \textbf{Higher-moment tomography ladder:} Verifies pointwise complementarity, exact row and column moment equality for $0 \le d \le k - 1$, and exact row and column degree-$k$ separation $2^{k(k-1)/2} k!$ across all four Table~\ref{tab:tomography} orders $k \in \{3, 4, 5, 6\}$.
 \end{enumerate}
 
 \section*{Acknowledgments and Provenance}
-This research was directed by T.J.\ Barton at DX Research Group (\texttt{dxrg.ai}) using an internal multi-model discovery and formal-verification harness~\cite{barton2026operatinglayercontrols,barton2026continuousrecord} gated by deterministic Python falsifiers and bare-kernel Lean~4.37.0 proof replay.
+This research was directed by T.J.\ Barton at DX Research Group (\texttt{dxrg.ai}) using deterministic Python falsifiers and standalone bare-kernel Lean~4.37.1 proof replay.
 
 \bibliographystyle{plain}
 \bibliography{references}
