@@ -14,8 +14,10 @@
   },
   "part24_universal_all_k_riesz": {
     "k_checked": 25,
-    "sharp_S8_rect": 3.2991,
-    "sharp_S10_rect": 4.0504
+    "sharp_S8_sym": 3.2541,
+    "sharp_S8_rect": 3.5486,
+    "sharp_S10_sym": 4.015,
+    "sharp_S10_rect": 4.3032
   },
   "part25_combinatorial_audits": {
     "r2_generic_627": "0/627",
@@ -798,6 +800,6 @@
       }
     }
   },
-  "elapsed_sec": 298.267,
+  "elapsed_sec": 299.482,
   "status": "PASS"
 }
