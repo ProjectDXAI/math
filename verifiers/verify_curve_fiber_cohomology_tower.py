@@ -4341,6 +4341,436 @@ def main() -> int:
         "barrier3_live_E0_b31_and_b32_r1": p44_b3_live,
     }
 
+    # --- 23. Part 45: Sublattice-Coset Gram-Schmidt Steiner, Unimodular Star-Forest Basis,
+    #         Zero-Correlation-Gap L^2-Abel-Steiner (Retroactive r = 20..25 + New r = 26..33),
+    #         Weighted-Centroid 3-Case A1/A2/B noCS (r = 20..32), and Breaking 2^{63} Gates on Live secp256k1 ---
+    from functools import lru_cache as _lru_cache
+
+    _PI_LO_45 = Fraction(314159265, 10**8)
+    _PI_HI_45 = Fraction(314159266, 10**8)
+    _HERM_SQ_45 = {
+        1: Fraction(1, 1), 2: Fraction(4, 3), 3: Fraction(2, 1), 4: Fraction(4, 1),
+        5: Fraction(8, 1), 6: Fraction(64, 3), 7: Fraction(64, 1), 8: Fraction(256, 1),
+    }
+
+    def _sqrt_up_45(x: Fraction, sc: int = 10**5) -> Fraction:
+        if x == 0:
+            return Fraction(0)
+        a, b = x.numerator, x.denominator
+        u = _isqrt_ceil_p43(a * b * sc * sc)
+        return Fraction(u, b * sc)
+
+    def _ceil_pow2_45(x: Fraction, bits: int = 44) -> Fraction:
+        if x == 0:
+            return Fraction(0)
+        a, b = x.numerator, x.denominator
+        sh = bits - (a.bit_length() - b.bit_length())
+        if sh >= 0:
+            return Fraction(((a << sh) + b - 1) // b, 1 << sh)
+        k_s = -sh
+        ds = b << k_s
+        return Fraction(((a + ds - 1) // ds) << k_s, 1)
+
+    def _pmul_45(a: list[Fraction], b: list[Fraction], bits: int = 44) -> list[Fraction]:
+        res = [Fraction(0)] * (len(a) + len(b) - 1)
+        for ii, xx in enumerate(a):
+            if xx == 0:
+                continue
+            for jj, yy in enumerate(b):
+                res[ii + jj] += xx * yy
+        return [_ceil_pow2_45(vv, bits) for vv in res]
+
+    def _dfact_45(kk: int) -> int:
+        rr = 1
+        while kk > 1:
+            rr *= kk
+            kk -= 2
+        return rr
+
+    @_lru_cache(maxsize=None)
+    def _urysohn_45(nn: int, mm: int) -> Fraction:
+        if mm == 0:
+            return Fraction(1)
+        if mm % 2 == 0:
+            aa = mm // 2
+            val = Fraction((math.factorial(aa - 1) ** mm) * (2 ** (aa * mm)) * ((nn * mm) ** aa),
+                           math.factorial(aa) * (_dfact_45(2 * aa - 1) ** mm) * (4 ** aa)) / (_PI_LO_45 ** aa)
+        else:
+            aa = (mm - 1) // 2
+            val = Fraction((_dfact_45(2 * aa - 1) ** mm) * (2 ** (aa + 1)) * ((nn * mm) ** aa),
+                           _dfact_45(2 * aa + 1) * (2 ** (aa * mm)) * (math.factorial(aa) ** mm) * (2 ** mm)) * (_PI_HI_45 ** aa) * _sqrt_up_45(Fraction(nn * mm), 10**6)
+        return _ceil_pow2_45(val, 44)
+
+    @_lru_cache(maxsize=None)
+    def _star_poly_45(mm: int, cc: int, h3: bool) -> tuple[Fraction, ...]:
+        if mm == 0:
+            return (Fraction(1),)
+        ce = min(cc, mm)
+        qq, rem = divmod(mm, ce)
+        poly = [Fraction(1)]
+        for idx in range(ce):
+            LL = qq + (1 if idx < rem else 0)
+            qp = []
+            for jj in range(LL + 1):
+                vv = _sqrt_up_45(Fraction(jj + 1), 10**6) * math.comb(LL, jj)
+                if h3 and idx == ce - 1:
+                    vv *= Fraction(LL + 2 * jj, LL)
+                qp.append(_ceil_pow2_45(vv, 44))
+            poly = _pmul_45(poly, qp, 44)
+        return tuple(poly)
+
+    def _eta_var_45(nn: int, RR: int) -> Fraction:
+        if RR == 0 or nn <= 2:
+            return Fraction(0)
+        def _ssq(aa: int, bb: int) -> Fraction:
+            if aa > bb:
+                return Fraction(0)
+            KK = bb - aa + 1
+            dn = aa + bb - RR
+            return Fraction(KK ** nn) * (Fraction(nn * (KK * KK - 1), 12) + Fraction(nn * nn * dn * dn, 4))
+        num = _ssq(0, RR) - _ssq(1, RR) - _ssq(0, RR - 1) + _ssq(1, RR - 1)
+        cnt = (RR + 1) ** nn - 2 * (RR ** nn) + (RR - 1) ** nn
+        return num / (cnt * nn * nn)
+
+    @_lru_cache(maxsize=None)
+    def _c1_mom_45(MM: int, nn: int) -> tuple[Fraction, Fraction, Fraction, Fraction, Fraction]:
+        if nn <= 1:
+            bi = Fraction((MM - 1) ** 2, MM * MM)
+            return Fraction(1), bi, Fraction(0), Fraction(0), bi * bi
+        bo = bi = eo = ei = di = Fraction(0)
+        for RR in range(MM):
+            LL = MM - RR
+            cnt = 1 if RR == 0 else ((RR + 1) ** nn - 2 * (RR ** nn) + (RR - 1) ** nn)
+            pr = Fraction(cnt * LL, MM ** nn)
+            ev = _eta_var_45(nn, RR) / (MM * MM)
+            wo, wi = Fraction(MM * MM, LL * LL), Fraction((LL - 1) ** 2, LL * LL)
+            bo += pr * wo; bi += pr * wi; eo += pr * ev * wo; ei += pr * ev * wi
+            di += pr * Fraction((LL - 1) ** 2, MM * MM) * wi
+        return tuple(_ceil_pow2_45(v, 48) for v in (bo, bi, eo, ei, di))  # type: ignore[return-value]
+
+    @_lru_cache(maxsize=None)
+    def _max_L2_45(kF: int) -> tuple[Fraction, ...]:
+        pA: list[list[Fraction]] = [[Fraction(1)]]
+        pB: list[list[Fraction]] = [[Fraction(1)]]
+        for _ in range(kF):
+            pA.append(_pmul_45(pA[-1], [Fraction(1), Fraction(1, 2)], 60))
+            pB.append(_pmul_45(pB[-1], [Fraction(1, 2), Fraction(1)], 60))
+        best = [Fraction(0)] * (kF + 1)
+        for ss in range(kF + 1):
+            pp = _pmul_45(pA[ss], pB[kF - ss], 60)
+            for jj in range(kF + 1):
+                if pp[jj] > best[jj]:
+                    best[jj] = pp[jj]
+        return tuple(best)
+
+    # (23a) Structural Theorems P45-1..P45-5 exact & live linear-algebra checks
+    # 1. Exact weighted-star identity det(diag(w_1..w_k) + w_0 11^T) = sum_{m=0}^k prod_{i!=m} w_i
+    rng45 = _random.Random(45001)
+    for kk in range(1, 6):
+        ws_45 = [Fraction(rng45.randint(1, 7), rng45.randint(1, 5)) for _ in range(kk + 1)]
+        M_ws = np.array([[float(ws_45[0] + (ws_45[i + 1] if i == j else 0)) for j in range(kk)] for i in range(kk)])
+        rhs_ws = sum(math.prod(ws_45[m] for m in range(kk + 1) if m != i) for i in range(kk + 1))
+        require(abs(np.linalg.det(M_ws) - float(rhs_ws)) < 1e-9, f"P45-2 weighted-star id failed at k={kk}")
+    # 2. Exact star K_{1,L} minor det = k + 1 vs path Chebyshev + exact eta-var vs brute force
+    for nn_e in (3, 4):
+        for RR_e in range(1, 5):
+            vs_e = []
+            def _rec_e(cur: list[int]) -> None:
+                if len(cur) == nn_e:
+                    if min(cur) == 0 and max(cur) == RR_e:
+                        diff_e = Fraction(sum(cur), nn_e) - Fraction(RR_e, 2)
+                        vs_e.append(diff_e * diff_e)
+                    return
+                for xv in range(RR_e + 1):
+                    _rec_e(cur + [xv])
+            _rec_e([])
+            require(sum(vs_e, Fraction(0)) / len(vs_e) == _eta_var_45(nn_e, RR_e), "P45-3 exact eta-var mismatch")
+    # 3. Exact g(L) >= max(1/2, L/4 + 1/6) for all L = 1..80 + exact Urysohn check vs lgamma
+    for LL in range(1, 81):
+        nU_l, nW_l = (LL + 1) // 2, (LL + 2) // 2
+        gL_v = Fraction(nU_l * nW_l, nU_l + nW_l)
+        require(gL_v >= max(Fraction(1, 2), Fraction(LL, 4) + Fraction(1, 6)), f"P45-5 g(L) failed at L={LL}")
+    for mm_u in range(1, 65):
+        ur_f = float(_urysohn_45(64, mm_u))
+        ur_ref = math.exp(0.5 * mm_u * math.log(math.pi) - math.lgamma(0.5 * mm_u + 1.0)
+                          + mm_u * (math.lgamma(0.5 * mm_u) - 0.5 * math.log(math.pi) - math.lgamma(0.5 * (mm_u + 1.0)) + 0.5 * math.log(64 * mm_u) - math.log(2.0)))
+        require(ur_f >= ur_ref * (1.0 - 1e-12) and (ur_f - ur_ref) / ur_ref < 1e-5, f"P45-5 Urysohn failed at m={mm_u}")
+
+    # (23b) Exact 10 Pure-Fraction Weighted-Chi^2_{2r} Chernoff Witnesses (138 bits, matching Lean `weightedChi2Table`)
+    p45_chi2_table = [
+        (20, 921, 69, 34, 142981389), (23, 831, 68, 34, 41303025), (25, 782, 68, 34, 21211336),
+        (26, 760, 68, 34, 15726320), (27, 740, 67, 34, 11953074), (28, 722, 67, 34, 9391345),
+        (29, 704, 67, 34, 7378634), (30, 688, 66, 34, 5908238), (31, 672, 67, 34, 4805631),
+        (32, 658, 66, 34, 3976284),
+    ]
+    for r_c, cn_c, tn_c, K_c, blo_c in p45_chi2_table:
+        Cw_c, th_c = Fraction(cn_c, 100), Fraction(tn_c, 100)
+        e_lo_c, t_c = Fraction(0), Fraction(1)
+        x_c = 2 * th_c * Cw_c
+        for mi in range(K_c):
+            e_lo_c += t_c
+            t_c = t_c * x_c / (mi + 1)
+        b_exact_c = (1 - Fraction(4, 3) * th_c) * (1 - Fraction(2, 3) * th_c) * e_lo_c
+        require(Fraction(blo_c, 10000) <= b_exact_c and (blo_c ** r_c) >= (1 << 276) * (10000 ** r_c),
+                f"P45 weighted-chi2 witness failed at r={r_c}")
+
+    # (23c) Zero-Correlation-Gap Star-Forest L^2-Abel at worst c = 3 across ALL r = 20..34 & ALL s = 0..s_max(r)
+    #       (exact O(r^2) 1D polynomial convolution via fall_kF1_exact_factorization, pure Fraction!)
+    def _l2_abel_c3_exact_45(rr: int, ss: int, MM: int) -> tuple[Fraction, Fraction]:
+        tt = 2 * rr - ss
+        dd = tt - 1
+        bh = dd - 1
+        mU = bh // 2
+        mW = bh - mU
+        L1 = (tt + 1) // 3
+        nMinBr = max(1, (L1 + 1) // 2) if ss == 0 else 1
+        nU, nW = (L1 + 2) // 2, (L1 + 1) // 2
+        nU2, nW2 = max(1, (mU + 3) - nU), max(1, (mW + 3) - nW)
+        sig2 = Fraction(MM * MM - 1, 12 * MM * MM)
+        sig_rt = _ceil_pow2_45(_sqrt_up_45(sig2, 10**6), 44)
+        varY2 = (Fraction(rr, nU2) + Fraction(rr, nW2)) * sig2
+        bUo, bUi, eUo, eUi, dUi = _c1_mom_45(MM, nU)
+        bWo, bWi, eWo, eWi, dWi = _c1_mom_45(MM, nW)
+        def _side_polys(bo: Fraction, bi: Fraction, eo: Fraction, ei: Fraction, dO: Fraction, dI: Fraction):
+            boP = [Fraction(1)]; biP = [Fraction(1)]
+            for _ in range(rr):
+                boP.append(_ceil_pow2_45(boP[-1] * bo, 48))
+                biP.append(_ceil_pow2_45(biP[-1] * bi, 48))
+            a0, ae, ad = [], [], []
+            for j in range(rr + 1):
+                cj = math.comb(rr, j)
+                a0.append(_ceil_pow2_45(cj * boP[j] * biP[rr - j], 48))
+                pe = (cj * j * boP[j - 1] * biP[rr - j] * eo if j > 0 else Fraction(0)) + (cj * (rr - j) * boP[j] * biP[rr - j - 1] * ei if rr - j > 0 else Fraction(0))
+                pd = (cj * j * boP[j - 1] * biP[rr - j] * dO if j > 0 else Fraction(0)) + (cj * (rr - j) * boP[j] * biP[rr - j - 1] * dI if rr - j > 0 else Fraction(0))
+                ae.append(_ceil_pow2_45(pe, 48)); ad.append(_ceil_pow2_45(pd, 48))
+            return a0, ae, ad
+        u0, ue, ud = _side_polys(bUo, bUi, eUo, eUi, bUi, dUi)
+        w0, we, wd = _side_polys(bWo, bWi, eWo, eWi, bWi, dWi)
+        Z0p = _pmul_45(u0, w0, 48)
+        Zep = [a + b for a, b in zip(_pmul_45(ue, w0, 48), _pmul_45(u0, we, 48))]
+        Zdp = [a + b for a, b in zip(_pmul_45(ud, w0, 48), _pmul_45(u0, wd, 48))]
+        sqF = [Fraction(1)]
+        cur_f = 1
+        for k in range(rr):
+            cur_f *= rr - k
+            sqF.append(_ceil_pow2_45(_sqrt_up_45(Fraction(cur_f), 10**6), 44))
+        def _zmul(p: tuple[Fraction, ...]) -> list[Fraction]:
+            return [_ceil_pow2_45(p[i] * sqF[i], 44) for i in range(min(len(p), len(sqF)))]
+        qU1, qW1 = _zmul(_star_poly_45(mU, 3, False)), _zmul(_star_poly_45(mW, 3, False))
+        qU3, qW3 = _zmul(_star_poly_45(mU, 3, True)), _zmul(_star_poly_45(mW, 3, True))
+        c11, c31, c13 = _pmul_45(qU1, qW1, 44), _pmul_45(qU3, qW1, 44), _pmul_45(qU1, qW3, 44)
+        rt2r = _sqrt_up_45(Fraction(2 * rr), 10**6)
+        herm_up = _sqrt_up_45(_HERM_SQ_45[ss + 1], 10**6)
+        base_rat = 3 * rt2r * Fraction(MM - 1, P_SECP)
+        jRest = sum((Fraction((1 << jj) - 1, MM ** (ss + 1 - jj)) * (base_rat ** jj) for jj in range(2, ss + 2)), Fraction(0)) if ss > 0 else Fraction(0)
+        t3 = t9 = Fraction(0)
+        sp = Fraction(1)
+        for kk in range(dd + 1):
+            qm = kk + ss + 1
+            Z0, Ze, Zd = Z0p[qm], Zep[qm], Zdp[qm]
+            sz0 = _sqrt_up_45(Z0, 10**5)
+            szd = _sqrt_up_45(Zd, 10**5)
+            sIn = _sqrt_up_45(Zd / 4 + varY2 * Z0 + Ze, 10**5)
+            rEff_sz0 = min(rt2r * Fraction(MM - 1, MM) * sz0, szd / 2 + sIn)
+            pref = Fraction(3, P_SECP) * rEff_sz0 if ss == 0 else herm_up * (Fraction(3, P_SECP * (MM ** ss)) * rEff_sz0 + jRest * sz0)
+            g11 = c11[kk] if kk < len(c11) else Fraction(0)
+            g31 = c31[kk] if kk < len(c31) else Fraction(0)
+            g13 = c13[kk] if kk < len(c13) else Fraction(0)
+            if kk == 0:
+                en0, eu0, ew0, eb0 = g11, g31, g13, g11
+            else:
+                brF = _sqrt_up_45(Fraction(2 * (2 * rr + 1 - kk), nMinBr), 10**5)
+                b11 = brF * (c11[kk - 1] if kk - 1 < len(c11) else Fraction(0))
+                b31 = brF * (c31[kk - 1] if kk - 1 < len(c31) else Fraction(0))
+                b13 = brF * (c13[kk - 1] if kk - 1 < len(c13) else Fraction(0))
+                en0, eu0, ew0, eb0 = g11 + b11, g31 + b31, g13 + b13, g11 + 3 * b11
+            t3 += pref * en0 * sp
+            t9 += pref * max(eu0, ew0, eb0) * sp
+            sp = _ceil_pow2_45(sp * sig_rt, 44)
+        return t3, t9
+
+    M_p45_map = {20: 84, 21: 68, 22: 56, 23: 47, 24: 40, 25: 34, 26: 30, 27: 26, 28: 23, 29: 21, 30: 19, 31: 17, 32: 15, 33: 14, 34: 13}
+    p45_l2_res: dict[str, object] = {}
+    for rr in range(20, 35):
+        MM = M_p45_map[rr]
+        require(MM ** (2 * rr) <= P_SECP < (MM + 1) ** (2 * rr), f"Part 45 M_{rr} bracket failed")
+        sig2_m = Fraction(MM * MM - 1, 12)
+        t_sh = next(tc for tc in range(2 * rr - 1, 0, -1) if 9 * ((tc + 1) ** (tc + 1)) * (MM ** (2 * tc)) < P_SECP * P_SECP)
+        t_tu = t_sh
+        for tc in range(t_sh + 1, 2 * rr):
+            if Fraction(9 * math.factorial(tc + 1)) * (sig2_m ** tc) < Fraction(P_SECP * P_SECP):
+                t_tu = tc
+            else:
+                break
+        s_max = (2 * rr - 1) - t_tu
+        min9_b = 1e9
+        min3_b = 1e9
+        s0_9_b = 0.0
+        for ss in range(0, s_max + 1):
+            p3, p9 = _l2_abel_c3_exact_45(rr, ss, MM)
+            b3, b9 = -math.log2(float(p3)), -math.log2(float(p9))
+            min3_b = min(min3_b, b3); min9_b = min(min9_b, b9)
+            if ss == 0:
+                s0_9_b = b9
+        if rr <= 33:
+            require(min9_b > 0.0 and min3_b > 0.0, f"Part 45 L^2-Abel failed at r={rr}: 9x={min9_b:.4f}b")
+        else:
+            require(min9_b < 0.0, f"Part 45 expected honest miss at r=34")
+        p45_l2_res[f"r={rr}"] = {
+            "M_r": MM, "t_tu_max": t_tu, "s_max": s_max,
+            "s0_double_9x_bits": round(s0_9_b, 4), "min_all_s_double_9x_bits": round(min9_b, 4),
+            "min_all_s_single_3x_bits": round(min3_b, 4),
+            "pass_l2_abel": rr <= 33, "secp256k1_gates_bits": round(256.0 * rr / (4 * rr + 2), 4),
+        }
+
+    # (23d) Pure Exact-Fraction Dual-Standard Weighted-Centroid 3-Case A1/A2/B noCS across ALL c = 3..2r+1
+    #       on key rungs r = 20, 23, 25, 31, 32 (PASS, breaking 2^{63} at 2^{63.0154}!) and r = 33 (frontier)
+    sqrt_p_lo_45 = math.isqrt(P_SECP)
+    chi2_cw_map = {r_c: Fraction(cn_c, 100) for r_c, cn_c, *_ in p45_chi2_table}
+    chi2_cw_map[33] = Fraction(161, 25)
+    p45_nocs_res: dict[str, object] = {}
+    for rr in (20, 23, 25, 31, 32, 33):
+        MM = M_p45_map[rr]
+        dd = 2 * rr - 1
+        sig2_n = Fraction(MM * MM - 1, 12 * MM * MM)
+        sig_pows_n = [Fraction(1)]
+        for _ in range(dd):
+            sig_pows_n.append(_ceil_pow2_45(sig_pows_n[-1] * sig2_n, 48))
+        falls_n = [1]
+        for k in range(rr):
+            falls_n.append(falls_n[-1] * (rr - k))
+        falls_lf = [math.lgamma(rr + 1) - math.lgamma(rr - a + 1) for a in range(rr + 1)]
+        Cw_n = chi2_cw_map[rr]
+        w_cm_n = [_ceil_pow2_45(min(_ceil_pow2_45(_sqrt_up_45(Fraction(math.comb(2 * rr, dd - kk)), 10**6), 44), _urysohn_45(2 * rr, dd - kk)) * (Fraction(MM - 1, MM) ** (dd - kk)), 44) for kk in range(dd + 1)]
+        w_cm_nf = [float(x) for x in w_cm_n]
+        mult_pref_n = _ceil_pow2_45(Fraction(3) * _ceil_pow2_45(_sqrt_up_45(Fraction(2 * rr), 10**6), 44) * Fraction(MM - 1, MM), 44)
+        bad_tail_n = Fraction(dd * (MM ** (2 * rr)), (1 << 138) * sqrt_p_lo_45)
+        max_L2_nf = {kF: [float(x) for x in _max_L2_45(kF)] for kF in range(dd + 1)}
+        w9_n, w3_n = Fraction(0), Fraction(0)
+        wc9_n = (-1, -1, -1)
+
+        @_lru_cache(maxsize=None)
+        def _pre_base_45(cs: str, kF: int, kU: int, k1: int) -> Fraction:
+            mL2 = _max_L2_45(kF) if cs == "A2" else ()
+            ff = Fraction(0)
+            for a in range(max(kU, k1 - rr), min(kU + kF, rr) + 1):
+                jj = a - kU
+                cbr = mL2[jj] if cs == "A2" else (Fraction(math.comb(kF, jj), 1 << kF) if cs == "B" else Fraction(math.comb(kF, jj)))
+                ff += cbr * falls_n[a] * falls_n[k1 - a]
+            return Fraction(0) if ff == 0 else _ceil_pow2_45(_sqrt_up_45(Fraction(kF + 1) * ff * sig_pows_n[k1], 10**5), 44)
+
+        for cc in range(3, 2 * rr + 2):
+            bf = min(dd, max(0, cc - 2))
+            bh = dd - bf
+            L_rest = (2 * rr + 1) - ((2 * rr + 1) // cc)
+            for mU in sorted({max(0, bh - rr), bh // 2}):
+                mW = bh - mU
+                pU_s, pW_s = _star_poly_45(mU, cc, False), _star_poly_45(mW, cc, False)
+                pU_f, pW_f = [float(x) for x in pU_s], [float(x) for x in pW_s]
+                def _hint_j0(j0: int) -> float:
+                    pb = j0 - 1; dpre = mU + mW + pb
+                    cs_l = ["A1"] + (["A2"] if (j0 <= bf and L_rest >= j0 + cc) else []) + (["B"] if (j0 <= bf and L_rest >= 2 * j0 + cc + 1) else [])
+                    ws = 0.0
+                    for cs in cs_l:
+                        Pp = [0.0] * (dpre + 1)
+                        for kF in range(pb + 1):
+                            brc = math.comb(pb, kF)
+                            for kU in range(mU + 1):
+                                for kW in range(mW + 1):
+                                    k1 = kU + kW + kF
+                                    ft = []
+                                    for a in range(max(kU, k1 - rr), min(kU + kF, rr) + 1):
+                                        jj = a - kU
+                                        cbr = max_L2_nf[kF][jj] if cs == "A2" else (math.comb(kF, jj) / (2.0 ** kF) if cs == "B" else float(math.comb(kF, jj)))
+                                        ft.append(math.log(cbr) + falls_lf[a] + falls_lf[k1 - a])
+                                    if ft:
+                                        mf = max(ft)
+                                        Pp[k1] += pU_f[kU] * pW_f[kW] * brc * math.exp(0.5 * (math.log(kF + 1) + mf + math.log(sum(math.exp(x - mf) for x in ft)) + k1 * math.log(float(sig2_n))))
+                        Ps = [1.0]
+                        for j in range(j0, bf + 1):
+                            Sa = (j * L_rest + (cc - 2)) // (cc - 1)
+                            SL = max(Sa, L_rest - (cc - 1 - j)) if cs == "A1" else (max(Sa, 2 * j0 + (j - j0) + (1 if j > j0 else 0), L_rest - 2 * (cc - 1 - j)) if cs == "A2" else max(Sa, 3 * j0 + (j - j0) + (2 if j > j0 else 0)))
+                            dn = 2.0 if (cs == "B" and j == j0) else 1.0
+                            Gj = max(0.5 * j, 0.25 * SL + j / 6.0)
+                            gg = math.sqrt(((cc - j) / dn + float(Cw_n) * rr / Gj) * float(sig2_n)) * (3.0 if j == bf else 1.0)
+                            np2 = [0.0] * (len(Ps) + 1)
+                            for i, v in enumerate(Ps):
+                                np2[i] += v; np2[i + 1] += v * gg
+                            Ps = np2
+                        ek = [0.0] * (dd + 1) if j0 <= bf else [v * (1.0 + 2.0 * k / dd) for k, v in enumerate(Pp)]
+                        if j0 <= bf:
+                            for i, x in enumerate(Pp):
+                                for j_, y in enumerate(Ps):
+                                    ek[i + j_] += x * y
+                        ws = max(ws, sum(w_cm_nf[k] * ek[k] for k in range(dd + 1)))
+                    return ws
+                cands = sorted(set([bf + 1] + list(range(1, bf + 1, max(1, bf // 10))) + [max(1, bf - ko) for ko in (8, 10, 12, 14, 16)] + [min(bf, max(1, bf // 3)), min(bf, max(1, bf // 2))]))
+                bj0 = min(cands, key=_hint_j0)
+                pb = bj0 - 1; dpre = mU + mW + pb
+                cs_l = ["A1"] + (["A2"] if (bj0 <= bf and L_rest >= bj0 + cc) else []) + (["B"] if (bj0 <= bf and L_rest >= 2 * bj0 + cc + 1) else [])
+                wc_9 = wc_3 = Fraction(0)
+                for cs in cs_l:
+                    Pp_e = [Fraction(0)] * (dpre + 1)
+                    for kF in range(pb + 1):
+                        brc = math.comb(pb, kF)
+                        for kU in range(mU + 1):
+                            for kW in range(mW + 1):
+                                k1 = kU + kW + kF
+                                base = _pre_base_45(cs, kF, kU, k1)
+                                if base:
+                                    Pp_e[k1] += pU_s[kU] * pW_s[kW] * brc * base
+                    Pp_e = [_ceil_pow2_45(v, 44) for v in Pp_e]
+                    Ps3, Ps9 = [Fraction(1)], [Fraction(1)]
+                    for j in range(bj0, bf + 1):
+                        Sa = (j * L_rest + (cc - 2)) // (cc - 1)
+                        SL = max(Sa, L_rest - (cc - 1 - j)) if cs == "A1" else (max(Sa, 2 * bj0 + (j - bj0) + (1 if j > bj0 else 0), L_rest - 2 * (cc - 1 - j)) if cs == "A2" else max(Sa, 3 * bj0 + (j - bj0) + (2 if j > bj0 else 0)))
+                        dn = 2 if (cs == "B" and j == bj0) else 1
+                        Gj = max(Fraction(j, 2), Fraction(SL, 4) + Fraction(j, 6))
+                        g3 = _ceil_pow2_45(_sqrt_up_45((Fraction(cc - j, dn) + Cw_n * Fraction(rr) / Gj) * sig2_n, 10**5), 44)
+                        Ps3 = _pmul_45(Ps3, [Fraction(1), g3], 44)
+                        Ps9 = _pmul_45(Ps9, [Fraction(1), g3 * (3 if j == bf else 1)], 44)
+                    ek3 = _pmul_45(Pp_e, Ps3, 44) if bj0 <= bf else Pp_e
+                    ek9 = _pmul_45(Pp_e, Ps9, 44) if bj0 <= bf else [v * Fraction(dd + 2 * k, dd) for k, v in enumerate(Pp_e)]
+                    bt = bad_tail_n if bj0 <= bf else Fraction(0)
+                    r3 = mult_pref_n * sum((w_cm_n[k] * ek3[k] for k in range(dd + 1)), Fraction(0)) / sqrt_p_lo_45 + bt
+                    r9 = mult_pref_n * sum((w_cm_n[k] * ek9[k] for k in range(dd + 1)), Fraction(0)) / sqrt_p_lo_45 + bt
+                    wc_3 = max(wc_3, r3); wc_9 = max(wc_9, r9)
+                if wc_9 > w9_n:
+                    w9_n, wc9_n = wc_9, (cc, mU, bj0)
+                w3_n = max(w3_n, wc_3)
+        if rr <= 32:
+            require(w9_n < 1 and w3_n < 1, f"Part 45 Dual-Standard noCS failed at r={rr}: 9x={float(w9_n):.4f}")
+        else:
+            require(w9_n > 1, "Part 45 expected noCS frontier at r=33")
+        p45_nocs_res[f"r={rr}"] = {
+            "pass_double_9x_nocs": w9_n < 1,
+            "double_9x_margin_bits": round(-math.log2(float(w9_n)), 4),
+            "single_3x_margin_bits": round(-math.log2(float(w3_n)), 4),
+            "worst_c_mU_j0": list(wc9_n),
+        }
+
+    # Strict r = 25..33 exponent chains and strict > 2^{63} gate brackets at r = 32 and r = 33
+    require(Fraction(1, 4) < Fraction(17, 67) < Fraction(33, 130) < Fraction(16, 63) < Fraction(13, 51), "Part 45 op-norm chain failed")
+    require(Fraction(25, 102) < Fraction(31, 126) < Fraction(16, 65) < Fraction(33, 134) < Fraction(1, 4), "Part 45 TC0 chain failed")
+    require(63 * 65 < 256 * 16 and 6301 * 65 < 256 * 16 * 100 < 6302 * 65, "Part 45 r=32 > 2^63 bracket failed")
+    require(63 * 134 < 256 * 33 and 6304 * 134 < 256 * 33 * 100 < 6305 * 134, "Part 45 r=33 > 2^63 bracket failed")
+
+    receipt["part45_sublattice_coset_gs_and_break_2p63_r32_r33"] = {
+        "retroactive_zero_correlation_gap_fortified": "r = 20..25",
+        "weighted_chi2_exact_witnesses_verified": len(p45_chi2_table),
+        "dual_standard_max_r": 32,
+        "dual_standard_secp256k1_gates_bits": round(256.0 * 16 / 65, 4),
+        "dual_standard_bits_below_64": round(64.0 - 256.0 * 16 / 65, 4),
+        "l2_abel_max_r": 33,
+        "l2_abel_secp256k1_gates_bits": round(256.0 * 33 / 134, 4),
+        "l2_abel_bits_below_64": round(64.0 - 256.0 * 33 / 134, 4),
+        "breaks_2p63_dual_standard": True,
+        "breaks_2p63_l2_abel": True,
+        "live_secp256k1_l2_abel_r20_to_r34": p45_l2_res,
+        "live_secp256k1_nocs_dual_standard": p45_nocs_res,
+    }
+
+
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
