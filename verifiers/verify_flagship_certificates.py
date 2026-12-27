@@ -818,12 +818,43 @@ def check_round71_subset_sum_certificates() -> dict:
     }
 
 
+def check_two_coset_moment_certificates() -> dict:
+    # Verify Theorem 6.1 P_k = (1/2) H^k (2k)!/k!, B_0 = gcd(M, P_k), B_1 = gcd(M, 2*P_k):
+    # (a) Even-H boundary witness: H=2, d=k=1, p=7, N=2 => M=28, P_1=2, B_0=2, B_1=4;
+    #     nu = -delta_0 + 2*delta_1 - delta_2 satisfies mass=0, m_1=0 mod 28, Y=2=B_0 < B_1.
+    nu_even = [(0, -1), (1, 2), (2, -1)]
+    require(sum(c for _, c in nu_even) == 0, "Even-H boundary mass != 0")
+    require(sum(c * w for w, c in nu_even) % 28 == 0, "Even-H boundary m_1 != 0 mod 28")
+    Y_even = sum(c for w, c in nu_even if w % 2 == 1)
+    require(Y_even == 2 and math.gcd(28, 2) == 2 and math.gcd(28, 4) == 4, "Even-H boundary mismatch")
+
+    # (b) Odd-H exact equality B_0 == B_1 == B and explicit d=2 unit-weight 2B attainment for H in {3, 5, 105}:
+    odd_checks = {}
+    for H, p_m, N_m in [(3, 19, 2), (5, 37, 2), (105, 1009, 2)]:
+        M = p_m * (H**N_m)
+        for k in (1, 2, 3):
+            Pk = (H**k) * math.factorial(2 * k) // (2 * math.factorial(k))
+            B0 = math.gcd(M, Pk)
+            B1 = math.gcd(M, 2 * Pk)
+            require(B0 == B1, f"Expected B_0 == B_1 for odd H={H}, k={k}")
+        # Explicit d = 2 unit-weight attainment on 2H distinct sites:
+        sites_plus = [1] + [H * ((i - 1) * M) + 1 for i in range(2, H)] + [H * ((H - 1) * M + (H - 1) // 2) + 1]
+        sites_minus = [H] + [H * ((i - 1) * M) for i in range(2, H)] + [H * ((H - 1) * M + (H - 1) // 2)]
+        all_sites = sites_plus + sites_minus
+        require(len(set(all_sites)) == 2 * H, f"d=2 sites not distinct for H={H}")
+        require(sum(sites_plus) - sum(sites_minus) == 0, f"d=2 first moment failed for H={H}")
+        require((sum(w * w for w in sites_plus) - sum(w * w for w in sites_minus)) % M == 0, f"d=2 second moment failed for H={H}")
+        odd_checks[f"H={H}"] = {"M": M, "B_k1": math.gcd(M, H), "d2_unit_weight_2B": 2 * H}
+    return {"even_H2_M28_boundary_Y": Y_even, "odd_H_exact_lattice_and_d2_2B": odd_checks}
+
+
 def main() -> None:
     receipt = {
         "scope": "multi_domain_zero_axiom_monograph_certificates_across_resultants_subset_sum_hilbert_semaev_thue_morse_and_pfr",
         "primes_tested": {"p31": P_31, "p_secp_hex": hex(P_SECP)},
         "division_free_resultants_and_thue_morse": check_division_free_resultants_and_thue_morse(),
         "round71_subset_sum_certificates": check_round71_subset_sum_certificates(),
+        "two_coset_moment_certificates": check_two_coset_moment_certificates(),
         "hilbert_doubling_towers": check_hilbert_towers_two_primes(),
         "unipotent_pole_spectrum": check_pole_spectrum_and_unramified_lattes(),
         "semaev_hierarchy_and_f6": check_semaev_hierarchy_and_f6_rank68(),

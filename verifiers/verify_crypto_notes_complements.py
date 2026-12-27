@@ -282,7 +282,7 @@ def verify_poisson_dual_above_W2() -> dict:
         p, W, K, L = cfg["p"], cfg["W"], cfg["K"], cfg["L"]
         require(p % 4 == 1 and sp.isprime(p), f"p={p} must be prime == 1 mod 4")
         require(p > W * W, f"p={p} must satisfy p > W^2 ({W*W})")
-        require(K < W, f"K={K} must satisfy K < W ({W})")
+        require(1 <= K <= (p - 1) // 2 and K < W, f"K={K} must satisfy 1 <= K <= (p-1)/2 and K < W ({W})")
 
         rng = random.Random(p ^ (W << 17))
         shifts = [rng.randrange(p) for _ in range(L)]
@@ -336,7 +336,9 @@ def verify_poisson_dual_above_W2() -> dict:
             est_S[i] = acc
 
         emp_corr = float(np.corrcoef(exact_S, est_S)[0, 1])
-        energy_frac = energy_num * (2.0 / float(p)) / float(W)
+        # Exact Parseval squared Pearson correlation over uniform b in Z/pZ:
+        # Var(S_W) = W*(1 - W/p), Var(est_S) = Cov(S_W, est_S) = (2/p) * sum_{k=1}^K |D_W(-2*pi*k/p)|^2
+        energy_frac = energy_num * (2.0 / float(p)) / (float(W) * (1.0 - float(W) / float(p)))
         theory_corr = math.sqrt(min(energy_frac, 1.0))
         require(
             emp_corr > 0.20 and abs(emp_corr - theory_corr) < 0.15,

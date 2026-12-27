@@ -422,12 +422,52 @@ def verify_g18_cubic_and_genus2_autocorr() -> dict:
                 if tested >= 4:
                     break
 
+    # Verify reciprocal Hasse-Witt second-row identity row2(tau) == (c_{p-2}(tau^-1), c_{p-1}(tau^-1)),
+    # exact Cartier-Manin congruences a_1 = Tr(M_HW) mod p, a_2 = det(M_HW) mod p,
+    # and the p = 73, tau = 18 vs 30 row-1 collision / row-2 separation example.
+    u_hw = sp.Symbol("u")
+    def hw_mat_mod_p(p_h: int, tau_h: int) -> list[list[int]]:
+        inv_t = modinv(tau_h, p_h)
+        fp = sp.Poly(u_hw * (tau_h * u_hw**4 + 4 * u_hw**3 + 6 * u_hw**2 + 4 * u_hw + inv_t), u_hw, modulus=p_h) ** ((p_h - 1) // 2)
+        return [
+            [int(fp.nth(p_h - 1)) % p_h, int(fp.nth(p_h - 2)) % p_h],
+            [int(fp.nth(2 * p_h - 1)) % p_h, int(fp.nth(2 * p_h - 2)) % p_h],
+        ]
+
+    hw_recip_checks = 0
+    for p_h, taus_h in [(19, [2, 5]), (37, [2, 10]), (73, [18, 30])]:
+        for tau_h in taus_h:
+            M_t = hw_mat_mod_p(p_h, tau_h)
+            M_inv = hw_mat_mod_p(p_h, modinv(tau_h, p_h))
+            require(
+                M_t[1][0] == M_inv[0][1] and M_t[1][1] == M_inv[0][0],
+                f"Hasse-Witt reciprocal row-2 symmetry failed at p={p_h}, tau={tau_h}",
+            )
+            inv_t = modinv(tau_h, p_h)
+            S_h = sum(
+                legendre((uu * (tau_h * pow(uu, 4, p_h) + 4 * pow(uu, 3, p_h) + 6 * uu * uu + 4 * uu + inv_t)) % p_h, p_h)
+                for uu in range(p_h)
+            )
+            require((-S_h) % p_h == (M_t[0][0] + M_t[1][1]) % p_h, f"Cartier-Manin trace mismatch at p={p_h}, tau={tau_h}")
+            hw_recip_checks += 1
+    M_73_18 = hw_mat_mod_p(73, 18)
+    M_73_30 = hw_mat_mod_p(73, 30)
+    require(
+        M_73_18 == [[44, 21], [58, 21]] and M_73_30 == [[44, 21], [17, 25]],
+        f"p=73 Hasse-Witt separation mismatch: {M_73_18} vs {M_73_30}",
+    )
+    # Also verify p=7, D=1, Q=(1,3) irreducible cubic (0 roots in F_7 -> non-splitting over F_7)
+    cQ_7 = (2 + 4 * 1 * modinv(1, 7)) % 7
+    require([al for al in range(7) if (pow(al, 3, 7) - 3 * al - cQ_7) % 7 == 0] == [], "Expected 0 roots at p=7, D=1, Q=(1,3)")
+
     return {
         "cubic_A3_total_orbits_exact": total_orbits,
         "cubic_0_root_orbits": zero_root_orbits,
         "cubic_1_root_SU2_orbits": one_root_orbits,
         "cubic_3_root_orbits": three_root_orbits,
         "quadratic_A2_genus2_HQ_matches": quad_matches,
+        "hasse_witt_reciprocal_row2_checks": hw_recip_checks,
+        "p73_row1_shared_row2_distinct": {"tau18": M_73_18, "tau30": M_73_30},
     }
 
 
@@ -662,9 +702,15 @@ def verify_hgm_doublepole_and_anomalous() -> dict:
             all((xs4[k] - xs_gt[k]) % p == 0 and (zs4[k] - zs_gt[k]) % p == 0 for k in range(D)),
             f"m=4 mod-p mismatch at p={p}",
         )
+        # Verify proved numerator-error valuation >= m - 1 at double pole k = p^2 (p^2 * e_{p^2} == 0 mod p^{m-1})
+        require(
+            (p * p * (xs4[p * p] - xs_gt[p * p])) % (p**3) == 0
+            and (p * p * (zs4[p * p] - zs_gt[p * p])) % (p**3) == 0,
+            f"m=4 double-pole numerator-error valuation < m-1 at p={p}",
+        )
         require(verify_Ntorsion_mod_p(p, A0, B0, N, xs4, ys4, D), f"m=4 [N]P=O failed at p={p}")
         require(poles4[-1][2], f"Double pole p^2 divisibility failed at p={p}")
-        dp_rows.append({"p": p, "N": N, "D": D, "factorial_loss": p + 1, "m3_fail": first_bad_m3, "m4_exact": True})
+        dp_rows.append({"p": p, "N": N, "D": D, "factorial_loss": p + 1, "m3_fail": first_bad_m3, "m4_exact": True, "num_err_val_ge_m_minus_1": True})
 
     # 3b. Exact 16/16 Katz-Igusa perturbation Jacobian across 4 ordinary curves (incl. j=0 invariance)
     jac_exact = 0

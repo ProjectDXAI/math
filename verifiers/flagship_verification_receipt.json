@@ -26,6 +26,26 @@
       65537
     ]
   },
+  "two_coset_moment_certificates": {
+    "even_H2_M28_boundary_Y": 2,
+    "odd_H_exact_lattice_and_d2_2B": {
+      "H=3": {
+        "M": 171,
+        "B_k1": 3,
+        "d2_unit_weight_2B": 6
+      },
+      "H=5": {
+        "M": 925,
+        "B_k1": 5,
+        "d2_unit_weight_2B": 10
+      },
+      "H=105": {
+        "M": 11124225,
+        "B_k1": 105,
+        "d2_unit_weight_2B": 210
+      }
+    }
+  },
   "hilbert_doubling_towers": {
     "direct_point_evaluation_ranks": {
       "H1_0_to_10": [

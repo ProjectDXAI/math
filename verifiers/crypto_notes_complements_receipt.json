@@ -86,9 +86,9 @@
         "L": 256,
         "p_over_W2": 4.0001,
         "op_ratio_W_over_K": 4.0,
-        "energy_frac": 0.1244,
+        "energy_frac": 0.1247,
         "emp_corr": 0.3452,
-        "theory_corr": 0.3528
+        "theory_corr": 0.3531
       },
       {
         "p": 262153,
@@ -97,9 +97,9 @@
         "L": 256,
         "p_over_W2": 4.0001,
         "op_ratio_W_over_K": 4.0,
-        "energy_frac": 0.1244,
+        "energy_frac": 0.1246,
         "emp_corr": 0.2903,
-        "theory_corr": 0.3528
+        "theory_corr": 0.3529
       },
       {
         "p": 1000033,
@@ -108,9 +108,9 @@
         "L": 256,
         "p_over_W2": 3.8148,
         "op_ratio_W_over_K": 4.0,
-        "energy_frac": 0.1304,
+        "energy_frac": 0.1305,
         "emp_corr": 0.3934,
-        "theory_corr": 0.3612
+        "theory_corr": 0.3613
       },
       {
         "p": 4000037,
@@ -119,9 +119,9 @@
         "L": 256,
         "p_over_W2": 3.8147,
         "op_ratio_W_over_K": 5.33,
-        "energy_frac": 0.098,
+        "energy_frac": 0.0981,
         "emp_corr": 0.2545,
-        "theory_corr": 0.3131
+        "theory_corr": 0.3132
       }
     ]
   },
@@ -188,6 +188,6 @@
     "res44_f2_exhaustive_matches": "256/256",
     "res44_codim2_zero_subspace": "64/64 (dim 6 in F_2^8)"
   },
-  "elapsed_sec": 0.622,
+  "elapsed_sec": 0.602,
   "status": "PASS"
 }

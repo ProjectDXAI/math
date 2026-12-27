@@ -333,17 +333,27 @@ def verify_section3_k3_identities_and_pell() -> dict[str, object]:
         require(meas == pred, f"Live VBP Jacobian rank mismatch at ({w},{d},{m}): {meas} != {pred}")
         vbp_live_ranks[f"({w},{d},{m})"] = meas
 
-    # (b) Large-scale formula verification for (4,11,11) and (5,12,12)
+    # (b) Large-scale closed-form upper-bound evaluations for (4,11,11) and (5,12,12)
+    #     (distinguished from the three directly computed modular Jacobian ranks above),
+    #     plus algebraic witness showing strict inequality at (w,d,m) = (8,4,10):
+    #     U*S_2 commutativity caps rank <= 66*16 - 16*15/2 = 936 < J(8,4,10) = 944 < C(14,4) = 1001.
     for w, d, m, expected in [(4, 11, 11, 1616), (5, 12, 12, 3005)]:
         val = (2 * w + (d - 2) * w * w) * (m + 1) - (d + w - 2) * w * w
-        require(val == expected and val <= math.comb(m + d, d), f"Border-VBP Koszul formula mismatch: {val} != {expected}")
+        require(val == expected and val <= math.comb(m + d, d), f"Border-VBP Koszul upper-bound formula mismatch: {val} != {expected}")
+    j_8_4_10 = (2 * 8 + (4 - 2) * 64) * 11 - (4 + 8 - 2) * 64
+    u_s2_cap = math.comb(12, 2) * 16 - math.comb(16, 2)
+    require(
+        u_s2_cap == 936 and j_8_4_10 == 944 and j_8_4_10 < math.comb(14, 4) == 1001,
+        f"Strict-inequality (8,4,10) witness failed: {u_s2_cap}, {j_8_4_10}, {math.comb(14, 4)}",
+    )
 
     return {
         "universal_k3_rings_verified": ["Z", "Z/2^64Z", "F_p_256bit"],
         "paired_256bit_blocks_trace1_verified": 69,
         "halving_256bit_k3_sqrt_verified": True,
         "border_vbp_live_jacobian_ranks": vbp_live_ranks,
-        "border_vbp_koszul_m11_m12": [1616, 3005],
+        "border_vbp_upper_bound_formula_m11_m12": [1616, 3005],
+        "border_vbp_strict_inequality_8_4_10": {"us2_commutativity_cap": u_s2_cap, "J_bound": j_8_4_10, "ambient": math.comb(14, 4)},
     }
 
 
