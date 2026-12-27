@@ -1,0 +1,1865 @@
+{
+  "engine": "antipodal_bl_quotient_towers_v1_ffp_strict",
+  "rungs": [
+    {
+      "r": 13,
+      "M": 920,
+      "R0_zs": 10,
+      "R0_as": 7,
+      "branches": {
+        "classical": {
+          "G_exist_bits": 54.438926,
+          "G_exist_Q": 24.4202,
+          "G_99_bits": 54.183393,
+          "G_99_Q": 20.4563,
+          "G_xi_bits": 53.977008,
+          "G_xi_Q": 17.7296,
+          "G_ideal_bits": 54.438926,
+          "gap_bits": 0.0,
+          "dom_d": 13,
+          "dom_sU": 6,
+          "dom_sW": 6,
+          "dom_excess": -39.8961,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 1,
+              "Th": 434.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 18.437418
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 2,
+              "Th": 600.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 30.30255
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 3,
+              "Th": 560.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 37.063136
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 4,
+              "Th": 459.0,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 42.654919
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 5,
+              "Th": 431.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 47.325292
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 6,
+              "Th": 352.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 50.679402
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 7,
+              "Th": 284.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 44.273242
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 8,
+              "Th": 205.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 35.890766
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 9,
+              "Th": 179.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 27.808705
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 10,
+              "Th": 94.4,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 24.066737
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 0,
+              "s": 11,
+              "Th": 39.2,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 11.640911
+            }
+          ]
+        },
+        "elementary": {
+          "G_exist_bits": 54.438926,
+          "G_exist_Q": 24.4202,
+          "G_99_bits": 54.183393,
+          "G_99_Q": 20.4563,
+          "G_xi_bits": 53.977008,
+          "G_xi_Q": 17.7296,
+          "G_ideal_bits": 54.438926,
+          "gap_bits": 0.0,
+          "dom_d": 13,
+          "dom_sU": 6,
+          "dom_sW": 6,
+          "dom_excess": -38.5029,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 1,
+              "Th": 434.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 18.437418
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 2,
+              "Th": 600.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 30.30255
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 3,
+              "Th": 560.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 37.063181
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 4,
+              "Th": 459.0,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 42.65771
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 5,
+              "Th": 431.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 47.620795
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 6,
+              "Th": 302.4,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 51.375972
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 7,
+              "Th": 324.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 45.647784
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 8,
+              "Th": 205.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 36.435823
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 9,
+              "Th": 137.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 28.307438
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 10,
+              "Th": 94.4,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 24.628698
+            },
+            {
+              "cert_rec": 1,
+              "r": 13,
+              "mode": 1,
+              "s": 11,
+              "Th": 39.2,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 11.941794
+            }
+          ]
+        }
+      }
+    },
+    {
+      "r": 14,
+      "M": 565,
+      "R0_zs": 10,
+      "R0_as": 7,
+      "branches": {
+        "classical": {
+          "G_exist_bits": 54.662111,
+          "G_exist_Q": 28.5059,
+          "G_99_bits": 54.42483,
+          "G_99_Q": 24.1828,
+          "G_xi_bits": 54.207288,
+          "G_xi_Q": 20.7979,
+          "G_ideal_bits": 54.662111,
+          "gap_bits": 0.0,
+          "dom_d": 14,
+          "dom_sU": 6,
+          "dom_sW": 7,
+          "dom_excess": -28.1472,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 1,
+              "Th": 287.7,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 20.638575
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 2,
+              "Th": 411.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 34.05103
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 3,
+              "Th": 362.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 41.968841
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 4,
+              "Th": 307.8,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 47.956597
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 5,
+              "Th": 284.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 52.389083
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 6,
+              "Th": 268.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 57.990322
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 7,
+              "Th": 205.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 56.855766
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 8,
+              "Th": 187.04,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 48.796732
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 9,
+              "Th": 133.28,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 41.120901
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 10,
+              "Th": 100.8,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 45.840243
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 11,
+              "Th": 54.6,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 38.049366
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 0,
+              "s": 12,
+              "Th": 25.2,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 19.868127
+            }
+          ]
+        },
+        "elementary": {
+          "G_exist_bits": 54.662111,
+          "G_exist_Q": 28.5059,
+          "G_99_bits": 54.42483,
+          "G_99_Q": 24.1828,
+          "G_xi_bits": 54.207255,
+          "G_xi_Q": 20.7974,
+          "G_ideal_bits": 54.662111,
+          "gap_bits": 0.0,
+          "dom_d": 14,
+          "dom_sU": 6,
+          "dom_sW": 7,
+          "dom_excess": -25.4742,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 1,
+              "Th": 287.7,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 20.638575
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 2,
+              "Th": 411.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 34.05103
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 3,
+              "Th": 362.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 41.969468
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 4,
+              "Th": 307.8,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 47.961278
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 5,
+              "Th": 284.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 52.728024
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 6,
+              "Th": 268.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 58.877225
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 7,
+              "Th": 205.8,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 58.641859
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 8,
+              "Th": 163.66,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 50.012755
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 9,
+              "Th": 116.62,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 44.67039
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 10,
+              "Th": 84.96,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 54.102497
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 11,
+              "Th": 54.6,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 38.564242
+            },
+            {
+              "cert_rec": 1,
+              "r": 14,
+              "mode": 1,
+              "s": 12,
+              "Th": 25.2,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 20.670983
+            }
+          ]
+        }
+      }
+    },
+    {
+      "r": 15,
+      "M": 370,
+      "R0_zs": 9,
+      "R0_as": 6,
+      "branches": {
+        "classical": {
+          "G_exist_bits": 54.839804,
+          "G_exist_Q": 32.2423,
+          "G_99_bits": 54.618342,
+          "G_99_Q": 27.6541,
+          "G_xi_bits": 54.144346,
+          "G_xi_Q": 19.91,
+          "G_ideal_bits": 54.840046,
+          "gap_bits": 0.000242,
+          "dom_d": 15,
+          "dom_sU": 7,
+          "dom_sW": 7,
+          "dom_excess": -7.6584,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 1,
+              "Th": 279.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 21.97802
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 2,
+              "Th": 279.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 37.828467
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 3,
+              "Th": 264.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 48.5742
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 4,
+              "Th": 228.6,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 55.265439
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 5,
+              "Th": 211.14,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 60.761227
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 6,
+              "Th": 178.5375,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 65.139097
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 7,
+              "Th": 161.16,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 68.545472
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 8,
+              "Th": 162.84,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 64.11756
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 9,
+              "Th": 143.1,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 58.921552
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 10,
+              "Th": 85.68,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 53.411112
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 11,
+              "Th": 96.6,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 48.637551
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 12,
+              "Th": 60.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 37.095032
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 0,
+              "s": 13,
+              "Th": 40.48,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 25.046859
+            }
+          ]
+        },
+        "elementary": {
+          "G_exist_bits": 54.83317,
+          "G_exist_Q": 32.0944,
+          "G_99_bits": 54.611708,
+          "G_99_Q": 27.5272,
+          "G_xi_bits": 53.980326,
+          "G_xi_Q": 17.7704,
+          "G_ideal_bits": 54.840046,
+          "gap_bits": 0.006876,
+          "dom_d": 15,
+          "dom_sU": 7,
+          "dom_sW": 7,
+          "dom_excess": -2.7103,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 1,
+              "Th": 279.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 21.97802
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 2,
+              "Th": 279.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 37.828467
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 3,
+              "Th": 264.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 48.575054
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 4,
+              "Th": 228.6,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 55.276485
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 5,
+              "Th": 211.14,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 60.937772
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 6,
+              "Th": 172.48,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 65.922842
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 7,
+              "Th": 158.1,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 71.019526
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 8,
+              "Th": 147.645,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 65.570431
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 9,
+              "Th": 125.08,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 60.815974
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 10,
+              "Th": 85.68,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 54.590989
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 11,
+              "Th": 96.6,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 50.009288
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 12,
+              "Th": 60.9,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 38.547713
+            },
+            {
+              "cert_rec": 1,
+              "r": 15,
+              "mode": 1,
+              "s": 13,
+              "Th": 33.12,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 26.803288
+            }
+          ]
+        }
+      }
+    },
+    {
+      "r": 16,
+      "M": 256,
+      "R0_zs": 9,
+      "R0_as": 6,
+      "branches": {
+        "classical": {
+          "G_exist_bits": 54.463868,
+          "G_exist_Q": 24.8461,
+          "G_99_bits": 54.256248,
+          "G_99_Q": 21.5158,
+          "G_xi_bits": 53.519531,
+          "G_xi_Q": 12.9117,
+          "G_ideal_bits": 55.010585,
+          "gap_bits": 0.546717,
+          "dom_d": 16,
+          "dom_sU": 7,
+          "dom_sW": 8,
+          "dom_excess": 16.3814,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 1,
+              "Th": 203.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 24.313191
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 2,
+              "Th": 203.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 41.901418
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 3,
+              "Th": 192.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 54.493968
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 4,
+              "Th": 169.2,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 63.584318
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 5,
+              "Th": 152.057,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 71.198057
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 6,
+              "Th": 136.7,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 76.997364
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 7,
+              "Th": 121.4,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 81.206208
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 8,
+              "Th": 110.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 81.696106
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 9,
+              "Th": 110.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 78.338994
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 10,
+              "Th": 77.5,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 74.527949
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 11,
+              "Th": 79.8,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 70.961465
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 12,
+              "Th": 65.1,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 64.317152
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 13,
+              "Th": 38.7,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 49.511977
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 0,
+              "s": 14,
+              "Th": 42.0,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 33.681794
+            }
+          ]
+        },
+        "elementary": {
+          "G_exist_bits": 54.388176,
+          "G_exist_Q": 23.5761,
+          "G_99_bits": 54.180555,
+          "G_99_Q": 20.4161,
+          "G_xi_bits": 53.443927,
+          "G_xi_Q": 12.2525,
+          "G_ideal_bits": 55.010585,
+          "gap_bits": 0.62241,
+          "dom_d": 16,
+          "dom_sU": 7,
+          "dom_sW": 8,
+          "dom_excess": 18.7602,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 1,
+              "Th": 203.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 24.313191
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 2,
+              "Th": 203.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 41.901418
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 3,
+              "Th": 192.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 54.495347
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 4,
+              "Th": 169.2,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 63.588513
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 5,
+              "Th": 145.9,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 71.328577
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 6,
+              "Th": 136.7,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 77.185598
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 7,
+              "Th": 121.1036,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 82.123413
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 8,
+              "Th": 111.0,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 83.157717
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 9,
+              "Th": 95.0,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 80.226086
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 10,
+              "Th": 77.5,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 75.876981
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 11,
+              "Th": 79.8,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 72.439172
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 12,
+              "Th": 54.56,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 65.781124
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 13,
+              "Th": 38.72,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 51.236895
+            },
+            {
+              "cert_rec": 1,
+              "r": 16,
+              "mode": 1,
+              "s": 14,
+              "Th": 42.0,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 34.66473
+            }
+          ]
+        }
+      }
+    },
+    {
+      "r": 17,
+      "M": 184,
+      "R0_zs": 8,
+      "R0_as": 6,
+      "branches": {
+        "classical": {
+          "G_exist_bits": 53.59268,
+          "G_exist_Q": 13.5833,
+          "G_99_bits": 53.397272,
+          "G_99_Q": 11.8626,
+          "G_xi_bits": 52.653296,
+          "G_xi_Q": 7.0831,
+          "G_ideal_bits": 55.096489,
+          "gap_bits": 1.503809,
+          "dom_d": 17,
+          "dom_sU": 8,
+          "dom_sW": 8,
+          "dom_excess": 51.0128,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 1,
+              "Th": 151.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 26.581812
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 2,
+              "Th": 146.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 46.087432
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 3,
+              "Th": 138.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 60.496895
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 4,
+              "Th": 132.0,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 72.182373
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 5,
+              "Th": 112.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 81.643925
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 6,
+              "Th": 108.0,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 89.664298
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 7,
+              "Th": 100.188,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 95.74043
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 8,
+              "Th": 84.456,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 99.659476
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 9,
+              "Th": 82.764,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 97.809141
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 10,
+              "Th": 66.9,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 95.899804
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 11,
+              "Th": 66.88,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 95.834098
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 12,
+              "Th": 60.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 89.726411
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 13,
+              "Th": 40.48,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 77.757046
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 14,
+              "Th": 28.16,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 61.91512
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 0,
+              "s": 15,
+              "Th": 30.0,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 45.509899
+            }
+          ]
+        },
+        "elementary": {
+          "G_exist_bits": 53.508296,
+          "G_exist_Q": 12.8116,
+          "G_99_bits": 53.312889,
+          "G_99_Q": 11.1887,
+          "G_xi_bits": 52.568959,
+          "G_xi_Q": 6.6809,
+          "G_ideal_bits": 55.096489,
+          "gap_bits": 1.588192,
+          "dom_d": 17,
+          "dom_sU": 8,
+          "dom_sW": 8,
+          "dom_excess": 53.838,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 1,
+              "Th": 151.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 26.581812
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 2,
+              "Th": 146.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 46.087432
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 3,
+              "Th": 138.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 60.498921
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 4,
+              "Th": 132.0,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 72.189024
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 5,
+              "Th": 112.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 81.692978
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 6,
+              "Th": 110.2,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 90.134611
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 7,
+              "Th": 100.188,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 96.431518
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 8,
+              "Th": 88.587,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 101.072054
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 9,
+              "Th": 75.636,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 99.988722
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 10,
+              "Th": 89.7,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 97.334932
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 11,
+              "Th": 66.88,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 96.618674
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 12,
+              "Th": 60.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 91.189714
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 13,
+              "Th": 40.48,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 78.881211
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 14,
+              "Th": 28.16,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 63.642153
+            },
+            {
+              "cert_rec": 1,
+              "r": 17,
+              "mode": 1,
+              "s": 15,
+              "Th": 21.6,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 46.263731
+            }
+          ]
+        }
+      }
+    },
+    {
+      "r": 18,
+      "M": 138,
+      "R0_zs": 8,
+      "R0_as": 6,
+      "branches": {
+        "classical": {
+          "G_exist_bits": 52.84373,
+          "G_exist_Q": 8.0825,
+          "G_99_bits": 52.659179,
+          "G_99_Q": 7.112,
+          "G_xi_bits": 51.908795,
+          "G_xi_Q": 4.2277,
+          "G_ideal_bits": 55.234205,
+          "gap_bits": 2.390474,
+          "dom_d": 18,
+          "dom_sU": 8,
+          "dom_sW": 9,
+          "dom_excess": 84.7357,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 1,
+              "Th": 114.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 28.987785
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 2,
+              "Th": 110.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 50.307024
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 3,
+              "Th": 104.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 66.940512
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 4,
+              "Th": 101.2,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 80.185007
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 5,
+              "Th": 85.7,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 91.88829
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 6,
+              "Th": 83.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 101.445544
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 7,
+              "Th": 83.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 109.857843
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 8,
+              "Th": 67.528,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 116.187961
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 9,
+              "Th": 61.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 118.651116
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 10,
+              "Th": 54.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 116.533957
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 11,
+              "Th": 60.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 118.689544
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 12,
+              "Th": 50.4,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 112.313321
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 13,
+              "Th": 39.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 104.869953
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 14,
+              "Th": 35.0,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 94.586857
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 15,
+              "Th": 23.1,
+              "depth": 2,
+              "first1": 1,
+              "K_bits": 75.524318
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 0,
+              "s": 16,
+              "Th": 14.08,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 54.228925
+            }
+          ]
+        },
+        "elementary": {
+          "G_exist_bits": 52.742682,
+          "G_exist_Q": 7.5358,
+          "G_99_bits": 52.55813,
+          "G_99_Q": 6.6309,
+          "G_xi_bits": 51.807838,
+          "G_xi_Q": 3.942,
+          "G_ideal_bits": 55.234205,
+          "gap_bits": 2.491523,
+          "dom_d": 18,
+          "dom_sU": 8,
+          "dom_sW": 9,
+          "dom_excess": 88.1779,
+          "certs": [
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 1,
+              "Th": 114.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 28.987785
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 2,
+              "Th": 110.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 50.307024
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 3,
+              "Th": 104.0,
+              "depth": 0,
+              "first1": 0,
+              "K_bits": 66.941641
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 4,
+              "Th": 101.2,
+              "depth": 1,
+              "first1": 0,
+              "K_bits": 80.192135
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 5,
+              "Th": 85.7,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 92.014415
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 6,
+              "Th": 83.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 101.716428
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 7,
+              "Th": 83.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 110.641012
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 8,
+              "Th": 70.831,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 117.497549
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 9,
+              "Th": 78.54,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 120.783822
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 10,
+              "Th": 54.6,
+              "depth": 2,
+              "first1": 0,
+              "K_bits": 119.16866
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 11,
+              "Th": 60.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 118.842397
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 12,
+              "Th": 50.4,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 112.886957
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 13,
+              "Th": 39.9,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 105.768622
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 14,
+              "Th": 29.4,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 95.849094
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 15,
+              "Th": 23.1,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 77.409112
+            },
+            {
+              "cert_rec": 1,
+              "r": 18,
+              "mode": 1,
+              "s": 16,
+              "Th": 16.8,
+              "depth": 1,
+              "first1": 1,
+              "K_bits": 56.848735
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

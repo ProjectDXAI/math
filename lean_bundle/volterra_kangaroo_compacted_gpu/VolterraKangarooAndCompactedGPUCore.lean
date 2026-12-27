@@ -1,5 +1,5 @@
 /-
-  Part 34: Exact Volterra-Jensen Global Kangaroo Infimum,
+  Paper XIV: Exact Volterra-Jensen Global Kangaroo Infimum,
   Volterra Mass Conservation & Diffusion-Mixing Scaling Law,
   and 3-Pass Stream-Compacted SIMT GPU Zeta-Var-SOTA-F Dominance.
   ==============================================================
@@ -567,13 +567,13 @@ theorem volterra_K_upper_bracket :
 
 theorem kangaroo_K_dominance_chain :
     1085402 < 1086100 ∧ 1086100 < 1101300 ∧ 1101300 < 1150000 ∧
-    1150000 < 1253200 ∧ 1253200 < 1329300 ∧ 1329300 < 1879500 := by decide
+    1150000 < 1253314 ∧ 1253314 < 1329340 ∧ 1329340 < 1879971 := by decide
 
 theorem volterra_edge_kmax_savings_over_dirac_unif :
     1085402 * 1000 < 817 * 1329340 := by decide
 
 theorem volterra_edge_kmax_savings_over_unif_tame :
-    1085402 * 1000 < 578 * 1879500 := by decide
+    1085402 * 1000 < 578 * 1879971 := by decide
 
 /-! ### 5. Exact GPU SIMT Warp-Divergence Chasm & 3-Pass Stream Compaction Theorem -/
 
@@ -624,6 +624,6 @@ theorem diffusion_covering_law {W B L mu : Nat} (hcov : W * W ≤ B * B * (mu * 
   exact hcov
 
 theorem problem140_classic_small_jump_deficit_vs_volterra :
-    (28 + 68 + 21 + 22 = 139) ∧ (113 + 20 + 6 = 139) := by decide
+    (28 + 68 + 21 + 22 = 139) ∧ (112 + 21 + 6 = 139) := by decide
 
 end PrimeFieldPart34

@@ -1,0 +1,403 @@
+{
+  "status": "PASS",
+  "paper": "Paper XV: Polynomial-Time Holonomic Annihilators for Multiplier-Augmented Power Sums, Paterson-Stockmeyer Compositions, Zero-Root Wronskian Lattes Linearization, and Elliptic Coordinate-Ring Pullbacks",
+  "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "elapsed_sec": 10.2,
+  "section1_holonomic_powersums_and_indicial": {
+    "single_term_indicial_cases": [
+      {
+        "case": "internal_cofactor_plus_1_over_q",
+        "matrix": "31x26",
+        "rank": 23,
+        "nullity": 3,
+        "true_sign_divisible_by_A": true,
+        "wrong_sign_coprime_to_A": true
+      },
+      {
+        "case": "external_multiplier_minus_1_over_q",
+        "matrix": "31x26",
+        "rank": 23,
+        "nullity": 3,
+        "true_sign_divisible_by_A": true,
+        "wrong_sign_coprime_to_A": true
+      }
+    ],
+    "multiterm_qfree": {
+      "t": 2,
+      "d": 3,
+      "R": 2,
+      "s": 3,
+      "B": 8,
+      "matrix": "45x42",
+      "pos_rank": 40,
+      "pos_nullity": 2,
+      "blind_QR_and_prodH_recovered": true,
+      "blind_256bit_exponents_recovered": true,
+      "rand_control_rank": "42/42"
+    }
+  },
+  "section2_paterson_stockmeyer_binomial": {
+    "threshold_3_minus_2sqrt2": 0.17157288,
+    "poly_cases": [
+      {
+        "r": 24,
+        "R": 2,
+        "s": 15,
+        "L": 358,
+        "m": 4,
+        "B": 5,
+        "matrix": "44x40",
+        "pos_rank": 38,
+        "pos_nullity": 2,
+        "blind_QR_h_P_recovered_exact": true,
+        "rand_control_rank": "40/40"
+      },
+      {
+        "r": 30,
+        "R": 3,
+        "s": 20,
+        "L": 597,
+        "m": 3,
+        "B": 11,
+        "matrix": "57x54",
+        "pos_rank": 51,
+        "pos_nullity": 3,
+        "blind_QR_h_P_recovered_exact": true,
+        "rand_control_rank": "54/54"
+      },
+      {
+        "r": 48,
+        "R": 5,
+        "s": 18,
+        "L": 859,
+        "m": 4,
+        "B": 14,
+        "matrix": "92x85",
+        "pos_rank": 83,
+        "pos_nullity": 2,
+        "blind_QR_h_P_recovered_exact": true,
+        "rand_control_rank": "85/85"
+      },
+      {
+        "r": 72,
+        "R": 8,
+        "s": 12,
+        "L": 856,
+        "m": 3,
+        "B": 30,
+        "matrix": "141x130",
+        "pos_rank": 127,
+        "pos_nullity": 3,
+        "blind_QR_h_P_recovered_exact": true,
+        "rand_control_rank": "130/130"
+      }
+    ],
+    "rational_case": {
+      "r": 45,
+      "r_v": 6,
+      "delta": 39,
+      "R": 3,
+      "matrix": "75x74",
+      "pos_nullity": 3,
+      "rand_rank": "74/74"
+    },
+    "block_case": {
+      "r": 45,
+      "rho": 5,
+      "delta": 40,
+      "R": 3,
+      "matrix": "77x74",
+      "pos_nullity": 3,
+      "rand_rank": "74/74"
+    },
+    "unknown_256bit_Q_recovered": true,
+    "newton_power_sum_bit_exact": true
+  },
+  "section3_wronskian_lattes_and_balanced_rational": {
+    "cases": 10,
+    "passed": 10,
+    "details": [
+      {
+        "case": "lattes_m2_s5",
+        "r": 4,
+        "r_v": 3,
+        "delta": 1,
+        "s": 5,
+        "matrix": "4x5",
+        "pos_rank": 4,
+        "pos_nullity": 1,
+        "ctrl_rank": 4,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "lattes_m3_s4",
+        "r": 9,
+        "r_v": 8,
+        "delta": 1,
+        "s": 4,
+        "matrix": "13x10",
+        "pos_rank": 9,
+        "pos_nullity": 1,
+        "ctrl_rank": 10,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "lattes_m3_s6",
+        "r": 9,
+        "r_v": 8,
+        "delta": 1,
+        "s": 6,
+        "matrix": "13x10",
+        "pos_rank": 9,
+        "pos_nullity": 1,
+        "ctrl_rank": 10,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "lattes_m4_s3",
+        "r": 16,
+        "r_v": 15,
+        "delta": 1,
+        "s": 3,
+        "matrix": "22x17",
+        "pos_rank": 16,
+        "pos_nullity": 1,
+        "ctrl_rank": 17,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "lattes_m5_s5",
+        "r": 25,
+        "r_v": 24,
+        "delta": 1,
+        "s": 5,
+        "matrix": "37x26",
+        "pos_rank": 25,
+        "pos_nullity": 1,
+        "ctrl_rank": 26,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "lattes_m6_s3",
+        "r": 36,
+        "r_v": 35,
+        "delta": 1,
+        "s": 3,
+        "matrix": "52x37",
+        "pos_rank": 36,
+        "pos_nullity": 1,
+        "ctrl_rank": 37,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "lattes_m7_s3",
+        "r": 49,
+        "r_v": 48,
+        "delta": 1,
+        "s": 3,
+        "matrix": "73x50",
+        "pos_rank": 49,
+        "pos_nullity": 1,
+        "ctrl_rank": 50,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "balanced_sqfree_r12_rv12_s6",
+        "r": 12,
+        "r_v": 12,
+        "delta": 0,
+        "s": 6,
+        "matrix": "12x13",
+        "pos_rank": 12,
+        "pos_nullity": 1,
+        "ctrl_rank": 12,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "balanced_sqfree_r16_rv12_s5",
+        "r": 16,
+        "r_v": 12,
+        "delta": 4,
+        "s": 5,
+        "matrix": "19x17",
+        "pos_rank": 16,
+        "pos_nullity": 1,
+        "ctrl_rank": 17,
+        "blind_recovered_and_ctrl_rejected": true
+      },
+      {
+        "case": "shifted_power_r14_rv10_s4",
+        "r": 14,
+        "r_v": 10,
+        "delta": 4,
+        "s": 4,
+        "matrix": "26x15",
+        "pos_rank": 14,
+        "pos_nullity": 1,
+        "ctrl_rank": 15,
+        "blind_recovered_and_ctrl_rejected": true
+      }
+    ]
+  },
+  "section4_dual_place_holonomic_Rpos": {
+    "cases": 5,
+    "passed": 5,
+    "details": [
+      {
+        "case": "dead_center_rv_half_r32_R3",
+        "r": 32,
+        "r_v": 16,
+        "delta": 16,
+        "R": 3,
+        "s": 12,
+        "m": 3,
+        "B": 12,
+        "matrix": "61x58",
+        "pos_rank": 54,
+        "pos_nullity": 4,
+        "ctrl_rank": "58/58",
+        "blind_QR_u_P_recovered": true
+      },
+      {
+        "case": "dead_center_rv_half_r48_R6",
+        "r": 48,
+        "r_v": 24,
+        "delta": 24,
+        "R": 6,
+        "s": 10,
+        "m": 3,
+        "B": 20,
+        "matrix": "93x90",
+        "pos_rank": 87,
+        "pos_nullity": 3,
+        "ctrl_rank": "90/90",
+        "blind_QR_u_P_recovered": true
+      },
+      {
+        "case": "beyond_half_rv36_r48_R6",
+        "r": 48,
+        "r_v": 36,
+        "delta": 12,
+        "R": 6,
+        "s": 10,
+        "m": 3,
+        "B": 20,
+        "matrix": "93x90",
+        "pos_rank": 87,
+        "pos_nullity": 3,
+        "ctrl_rank": "90/90",
+        "blind_QR_u_P_recovered": true
+      },
+      {
+        "case": "pure_finite_rv36_r36_R4",
+        "r": 36,
+        "r_v": 36,
+        "delta": 0,
+        "R": 4,
+        "s": 10,
+        "m": 3,
+        "B": 14,
+        "matrix": "69x66",
+        "pos_rank": 63,
+        "pos_nullity": 3,
+        "ctrl_rank": "66/66",
+        "blind_QR_u_P_recovered": true
+      },
+      {
+        "case": "dead_center_rv_half_r64_R8",
+        "r": 64,
+        "r_v": 32,
+        "delta": 32,
+        "R": 8,
+        "s": 8,
+        "m": 3,
+        "B": 27,
+        "matrix": "125x118",
+        "pos_rank": 116,
+        "pos_nullity": 2,
+        "ctrl_rank": "118/118",
+        "blind_QR_u_P_recovered": true
+      }
+    ]
+  },
+  "section5_elliptic_ring_E7_fuss_catalan": {
+    "fuss_catalan_t6_to_t24": [
+      7,
+      98,
+      2401,
+      72030
+    ],
+    "blind_cases": 4,
+    "details": [
+      {
+        "case": "ell_odd_r35_R3",
+        "r_ell": 35,
+        "R_ell": 3,
+        "s": 5,
+        "m": 3,
+        "B": 18,
+        "matrix": "67x66",
+        "pos_rank": 62,
+        "pos_nullity": 4,
+        "ctrl_rank": "66/66",
+        "blind_QR_h_P_recovered": true
+      },
+      {
+        "case": "ell_even_r42_R4",
+        "r_ell": 42,
+        "R_ell": 4,
+        "s": 6,
+        "m": 3,
+        "B": 21,
+        "matrix": "81x78",
+        "pos_rank": 75,
+        "pos_nullity": 3,
+        "ctrl_rank": "78/78",
+        "blind_QR_h_P_recovered": true
+      },
+      {
+        "case": "ell_odd_r51_R5",
+        "r_ell": 51,
+        "R_ell": 5,
+        "s": 7,
+        "m": 3,
+        "B": 25,
+        "matrix": "99x94",
+        "pos_rank": 91,
+        "pos_nullity": 3,
+        "ctrl_rank": "94/94",
+        "blind_QR_h_P_recovered": true
+      },
+      {
+        "case": "ell_even_r60_R7",
+        "r_ell": 60,
+        "R_ell": 7,
+        "s": 9,
+        "m": 3,
+        "B": 30,
+        "matrix": "117x114",
+        "pos_rank": 111,
+        "pos_nullity": 3,
+        "ctrl_rank": "114/114",
+        "blind_QR_h_P_recovered": true
+      }
+    ],
+    "live_secp256k1_asymmetric_F_S_N60_excluded_divisors": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      12,
+      15,
+      20,
+      30
+    ],
+    "live_secp256k1_asymmetric_F_S_N105_r36_R3": {
+      "matrix": "69x66",
+      "rank": "66/66",
+      "excluded": true
+    }
+  }
+}

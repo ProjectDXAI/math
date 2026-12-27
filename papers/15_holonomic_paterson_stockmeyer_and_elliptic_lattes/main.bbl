@@ -1,0 +1,79 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock {\em arXiv preprint arXiv:2612.29654}, 2026.
+\newblock hexagon:2612.08876, DXRG Paper I.
+
+\bibitem{barton2026paper11}
+T.J. Barton.
+\newblock Explicit root-defect ideals for unrestricted border arithmetic
+  circuits, log-free schatten-moment and character-correlation bounds, and
+  effective {$N^{1/6}$}-regime threshold-circuit lower bounds on prime-order
+  elliptic curves.
+\newblock {\em HexagonMath preprint}, 2026.
+\newblock hexagon:2612.07414, DXRG Paper XI.
+
+\bibitem{beckermann1994uniform}
+Bernhard Beckermann and George Labahn.
+\newblock A uniform approach for the fast computation of matrix-type {P}ad\'e
+  approximants.
+\newblock {\em SIAM Journal on Matrix Analysis and Applications},
+  15(3):804--823, 1994.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{giorgi2003complexity}
+Pascal Giorgi, Claude-Pierre Jeannerod, and Gilles Villard.
+\newblock On the complexity of polynomial matrix computations.
+\newblock In {\em Proceedings of the 2003 International Symposium on Symbolic
+  and Algebraic Computation (ISSAC)}, pages 135--142. ACM, 2003.
+
+\bibitem{kauers2011concrete}
+Manuel Kauers and Peter Paule.
+\newblock {\em The Concrete Tetrahedron: Symbolic Sums, Recurrence Equations,
+  Generating Functions, Asymptotic Estimates}.
+\newblock Springer, 2011.
+
+\bibitem{kozen1989polynomial}
+Dexter Kozen and Susan Landau.
+\newblock Polynomial decomposition algorithms.
+\newblock {\em Journal of Symbolic Computation}, 7(5):445--456, 1989.
+
+\bibitem{milnor2006lattes}
+John Milnor.
+\newblock On {L}att\`es maps.
+\newblock In Poul~G. Hjorth and Carsten~Lunde Petersen, editors, {\em Dynamics
+  on the Riemann Sphere: A Bodil Branner Festschrift}, pages 9--43. European
+  Mathematical Society, 2006.
+
+\bibitem{paterson1973number}
+Michael~S. Paterson and Larry~J. Stockmeyer.
+\newblock On the number of nonscalar multiplications necessary to evaluate
+  polynomials.
+\newblock {\em SIAM Journal on Computing}, 2(1):60--66, 1973.
+
+\bibitem{silverman2009arithmetic}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2nd edition, 2009.
+
+\bibitem{gathen1990functional}
+Joachim von~zur Gathen.
+\newblock Functional decomposition of polynomials: The tame case.
+\newblock {\em Journal of Symbolic Computation}, 9(3):281--299, 1990.
+
+\bibitem{zippel1991rational}
+Richard Zippel.
+\newblock Rational function decomposition.
+\newblock In {\em Proceedings of the 1991 International Symposium on Symbolic
+  and Algebraic Computation (ISSAC)}, pages 1--6. ACM, 1991.
+
+\end{thebibliography}

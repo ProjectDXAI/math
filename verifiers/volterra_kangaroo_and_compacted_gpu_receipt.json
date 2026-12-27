@@ -1,28 +1,62 @@
 {
   "status": "PASS",
   "paper": "Paper XIV: Exact Volterra-Jensen Kangaroo Infimum, Diffusion-Mixing Jump Scaling, and Zero-Divergence 3-Pass Stream-Compacted SIMT GPU Solver",
-  "elapsed_sec": 0.261,
+  "elapsed_sec": 0.278,
   "volterra_integral_equation": {
-    "grid_n": 400,
-    "newton_iters": 5,
-    "max_residual": 8.881784197001252e-16,
-    "mass_integral": 0.666666666667,
-    "f_star_0": 0.294101641,
-    "f_star_half": 0.6860561007,
+    "grid_n_coarse": 1000,
+    "grid_n_fine": 2000,
+    "newton_iters_1000": 5,
+    "newton_iters_2000": 5,
+    "max_residual_1000": 3.3306690738754696e-16,
+    "max_residual_2000": 2.220446049250313e-16,
+    "mass_integral_2000": 0.666666666667,
+    "f_star_0_richardson": 0.2941033027,
+    "f_star_half_richardson": 0.6860552827,
     "f_star_1": 1.0,
-    "slope_0_plus": 1.499894,
-    "slope_1_minus": 1.499769,
-    "slope_half_left": -0.271168,
-    "slope_half_right": -0.271292,
-    "K_inf_exact": 1.0854018818,
-    "K_avg_exact": 1.0854018818,
-    "K_max_exact": 1.0854018818,
-    "K_avg_256lut": 1.085474,
-    "K_max_256lut": 1.088563,
-    "baseline_dirac_unif_K_avg": 1.101262,
-    "baseline_dirac_unif_K_max": 1.32934,
-    "baseline_unif_unif_K_avg": 1.253315,
-    "baseline_unif_unif_K_max": 1.879971,
+    "slope_0_plus": 1.499995,
+    "slope_1_minus": 1.49999,
+    "slope_half_left": -0.271366,
+    "slope_half_right": -0.271371,
+    "d2_jump_at_half": 17.9992,
+    "kantorovich_inv_jac_inf": 2.112225,
+    "kantorovich_res_f0_inf": 1.3022353961833488e-06,
+    "kantorovich_h_K_ub": 0.00029878,
+    "K_inf_exact": 1.085401881837,
+    "K_avg_256lut": 1.0854024,
+    "K_max_256lut": 1.088547,
+    "lut_mass_exact": 0.66666666666667,
+    "table1_exact": {
+      "row1_unif_unif_a13": {
+        "K_avg": 1.253314,
+        "K_max": 1.879971,
+        "edge_90": 1.756838,
+        "K0": 0.939986
+      },
+      "row2_unif_unif_a12": {
+        "K_avg": 1.297526,
+        "K_max": 1.772454,
+        "edge_90": 1.691721,
+        "K0": 1.023327
+      },
+      "row3_unif_dirac_a13": {
+        "K_avg": 1.101262,
+        "K_max": 1.32934,
+        "edge_90": 1.297671,
+        "K0": 0.939986
+      },
+      "row4_linear_u_c11": {
+        "K_avg": 1.086073,
+        "K_max": 1.142069,
+        "edge_90": 1.12173,
+        "K0": 1.023438
+      },
+      "row5_volterra_exact": {
+        "K_avg": 1.085402,
+        "K_max": 1.085402,
+        "edge_90": 1.085402,
+        "K0": 1.085402
+      }
+    },
     "edge_reduction_vs_dirac_unif_pct": 18.35,
     "edge_reduction_vs_unif_unif_pct": 42.26
   },
@@ -31,12 +65,13 @@
     "gpu_compacted_0632_fieldm_ratio": 0.937971,
     "gpu_naive_divergent_0632_fieldm_ratio": 1.076688,
     "gpu_compacted_050_fieldm_ratio": 0.948853,
-    "gpu_compaction_vs_naive_gain_pct": 12.88,
+    "gpu_compaction_vs_naive_cost_reduction_pct": 12.88,
+    "gpu_naive_over_compacted_overhead_pct": 14.79,
     "combined_p140_fieldm_0632": 0.885283,
     "combined_p140_fieldm_050": 0.895554,
     "combined_p140_dp_ram_0632": 0.750328,
     "combined_p140_dp_ram_050": 0.667387,
     "classic_log2_dirac_coverage_p140": -22,
-    "volterra_log2_dirac_coverage_p140": 23
+    "volterra_log2_dirac_coverage_p140": 22
   }
 }

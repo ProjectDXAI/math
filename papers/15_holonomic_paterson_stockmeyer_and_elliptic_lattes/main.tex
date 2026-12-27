@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Polynomial-Time Holonomic Annihilators for Multiplier-Augmented Power Sums, Paterson-Stockmeyer Compositions, Zero-Root Wronskian Lattes Linearization, and Elliptic Coordinate-Ring Pullbacks},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\ord}{\operatorname{ord}}
+\emergencystretch=1.5em
+
+\title{\Large\textbf{Polynomial-Time Holonomic Annihilators for Multiplier-Augmented Power Sums,}\\
+\Large\textbf{Paterson--Stockmeyer Compositions, Zero-Root Wronskian Latt\`es Linearization,}\\
+\Large\textbf{and Elliptic Coordinate-Ring Pullbacks}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical polynomial and rational decomposition algorithms~\cite{kozen1989polynomial,gathen1990functional,zippel1991rational} require exact knowledge of the full polynomial $F(X) = P(h(X))$ and break down whenever $F$ is obscured by an unknown auxiliary multiplier $Q_R(X)$ ($Q_R \Pi_L = P(h)$), summed over multiple unknown-exponent powers ($Q_R F \equiv \sum_{i=1}^t A_i H_i^{q_i} \pmod{u^M}$), or lifted to the coordinate ring $\F_p[E]$ of an elliptic curve. Meanwhile, direct resultant elimination of an unknown degree-$R$ multiplier scales as $O(d^R)$ and becomes infeasible past $R = 2$. We replace exponential resultant elimination with five unified polynomial-time linear differential-operator constructions backed by a four-leaf standalone zero-explicit-import (implicit \texttt{Init}) Lean~4.37.1 formalization ($862$ comment-stripped active lines across leaves of $178$--$244$ lines, $25$ exported theorems, literal empty axiom footprint \texttt{[]}, verified across four stages and three distinct kernel implementations) and a pure-Python deterministic $256$-bit verifier over $\F_{p_{\mathrm{secp}}}$ ($p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{$q$-Free Over-Order Holonomic Annihilators and Single-Kernel Indicial Recovery (Section~\ref{sec:powersums}):} For $Q_R(u) F(u) \equiv \sum_{i=1}^t A_i(u) H_i(u)^{q_i} \pmod{u^M}$ ($H_i(0) = 1$) with arbitrary unknown exponents $(q_1, \dots, q_t)$, clearing $Q_R$ once saves $(t - 1)(s + 1) R$ constraints. At $r = 0$, setting over-order $s = 2t - 1$ cuts the classical Wronskian column count asymptotically by a factor of $\Theta(t)$ ($\sim t/4$ for large $t, d$) to $N_{\mathrm{var}} = (4t^2 - 2t)d - 2t^2 + 3t + 2t R$. Under $H_i \parallel U_s$ and $\beta \notin \{0, \dots, s - 2\}$, a single pullback kernel vector separates $Q_R$, $\prod H_i$, and every unknown $256$-bit exponent via $q_i \equiv (s - 1) - U_{s-1}/U_s' \pmod{H_i}$.
+\item \textbf{Binomial $t^{2r}$-Linearization and Sharp $R < r/6$ Integer-Order Threshold (Section~\ref{sec:ps}):} For monic $Q_R \Pi_L = P(h)$ with $\deg h = r$, $\deg Q_R = R$, $Q_R(0) \neq 0$, and arbitrary outer degree $s$ ($\gcd(s, p) = 1, p > 2r$), $y(t) = \Pi_L^{\rev}(t)^{1/s} \bmod t^{2r}$ annihilates all $s - 1$ lower outer coefficients identically. Order-$m$ holonomic matrices of size independent of $s$ and $L$ satisfy the exact sharp integer-order ceiling $R < r/6 \approx 0.16667 r$ (attained asymptotically at $m \in \{2, 3\}$ inside the continuous-order envelope $(3 - 2\sqrt{2}) r \approx 0.17157 r$), proving $Q_R^{\rev} \mid A_m$ and enabling blind recovery of $(Q_R, h, P)$. Rational ($v^s P(u/v)$, $\deg v = r_v$) and block Paterson--Stockmeyer compositions obey the unified continuous envelope $R < (\sqrt{2\delta} - \sqrt{r})^2$ ($\delta = r - r_v$ or $r - \rho$), whose positive-multiplier window closes at $\delta = r/2$.
+\item \textbf{Zero-Root Global Wronskian Linearization for Latt\`es and Balanced Rational Pullbacks (Section~\ref{sec:wronskian}):} Writing $F = W^s + v^2 G$ over any commutative differential ring satisfies the linear identity $L_{F,s}(W) = F' W - s F W' = v(2 v' W G + v(W G' - s W' G))$, requiring zero $s$-th roots and zero factorization of $v$, and divisible by $M_v = v \gcd(v, 2 v')$. For every odd $m \ge 3$ and even $m \ge 4$ Latt\`es denominator $v_m = \psi_m^2$ on $E_7: y^2 = x^3 + 7$ ($p \notin \{2, 3, 7\}, \gcd(m, p) = 1$), this yields $\ge r + 3$ (odd) and $\ge r + 6$ (even) linear equations for $r + 1$ unknowns, breaking the $\delta = r/2$ barrier across all $0 \le r_v \le r$ at $R = 0$.
+\item \textbf{Coupled Dual-Place $(z^{2 r_v}, t^{2\delta})$ Holonomic Annihilators at $R > 0$ (Section~\ref{sec:dualplace}):} Coupling finite-place derivatives at $z = X - a$ with the infinity Euler recursion $P_{\alpha, j+1}(f) = (\alpha - j) P_{\alpha, j}(f) - t \partial_t P_{\alpha, j}(f)$ (full $2\delta$ rows with zero valuation loss) yields $\max(0, 2 r_v - m) + 2\delta \ge 2r - m$ rows across all $0 \le r_v \le r$, restoring the sharp integer-order ceiling $R < r/6$ (continuous envelope $(3 - 2\sqrt{2}) r$).
+\item \textbf{Elliptic Coordinate-Ring $\F_p[E_7]$ Paterson--Stockmeyer Annihilators (Section~\ref{sec:elliptic}):} On smooth $E_7: y^2 = x^3 + 7$ ($p > 2 r_{\mathrm{ell}}, p \neq 7$), the division-free Fuss--Catalan uniformizer $w(1 - w)^2 = 7 t^6$ at $\calO \in E_7$ ($x = t^{-2}(1 - w), y = t^{-3}(1 - w)$) and invariant derivation $D(x) = 2y, D(y) = 3x^2$ ($D = (-1 + 21 t^6 (1 - w)^{-2}) \frac{d}{dt}$) paired with a genus-$1$ Riemann--Roch downward staircase $A_j \in H^0(E_7, \calO((B - j)\calO))$ conserve cleared pole order and restore $R_{\mathrm{ell}} < r_{\mathrm{ell}}/6$ with blind $256$-bit recovery via $x$-norm intersection.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Symbolic Computation (\texttt{cs.SC}); Computational Complexity (\texttt{cs.CC}); Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction and Explicit Mathematical Scope}
+\label{sec:intro}
+
+Testing whether a high-degree univariate polynomial $\Pi_L(X) \in \F_p[X]$ admits a compact Paterson--Stockmeyer functional composition~\cite{paterson1973number} or a multi-term power-sum decomposition arises in symbolic computation, algebraic circuit reconstruction, and structural exclusion tests for border arithmetic circuits and elliptic-curve syzygies~\cite{barton2026paper1,barton2026paper11}. When no auxiliary multiplier is present ($Q_R = 1$), univariate polynomial decomposition $F = P(h)$ in the tame regime $\gcd(\deg P, p) = 1$ reduces to exact $s$-th root extraction at infinity~\cite{kozen1989polynomial,gathen1990functional}, and rational decomposition $F(X) = v(X)^s P(u(X)/v(X))$ can be handled via L\"uroth's theorem~\cite{zippel1991rational}.
+
+As soon as an unknown auxiliary multiplier $Q_R(X)$ of degree $R \ge 1$ enters ($Q_R \Pi_L = P(h)$), or when multiple unknown-exponent powers are summed ($Q_R F \equiv \sum_{i=1}^t A_i H_i^{q_i} \pmod{u^M}$), direct algebraic elimination via Sylvester resultants scales exponentially in $R$ as $O(d^R)$. Even at $R = 0$, standard series-root composition tests fail once a rational denominator $v(X)$ reaches balanced degree $r_v \ge r/2$, which includes every elliptic-curve Latt\`es map~\cite{milnor2006lattes} ($r_v = r - 1$, $\delta = r - r_v = 1$) where the infinite-place degree gap is only $1$, and they do not apply to asymmetric coordinate-ring compositions $Q_R(x,y) F_0(x,y) = P(h(x,y))$ inside $\F_p[E_7] = \F_p[x,y]/(y^2 - x^3 - 7)$.
+
+We resolve all five regimes through linear holonomic differential operators~\cite{kauers2011concrete} whose matrix dimensions depend only on the small inner degree $r$ (or base degree $d$), completely independent of the outer degree $s$, the unknown exponents $q_i$, and the total degree $L$. In particular, we derive sharp integer-order degree ceilings and continuous-order envelopes, prove exact algebraic identities over arbitrary commutative differential rings, and verify blind $256$-bit recovery and matched random-control rejection over $\F_{p_{\mathrm{secp}}}$ ($p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$).
+
+\paragraph{Explicit Scope.}
+Every theorem proved here is a structural polynomial-time detection, divisibility, reconstruction, or exclusion result for multiplier-augmented power sums, Paterson--Stockmeyer compositions, rational/Latt\`es pullbacks, and elliptic coordinate-ring compositions under explicit parameter bounds ($R < r/6$ for integer-order operators in the multiplier regimes, known denominator $v$ at $R = 0$ in Theorem~\ref{thm:wronskian}, and fixed finite pole $a$ in Theorem~\ref{thm:dualplace}). Three regimes lie strictly outside our proved scope: simultaneously unknown squarefree $v(X)$ and unknown $Q_R(X)$ at $R > 0$; multipliers at or above the sharp integer-order ceiling $R \ge r/6$; and generic elliptic-curve discrete logarithm complexity, which remains unaffected by these structural composition algorithms.
+
+\section{\texorpdfstring{$q$}{q}-Free Over-Order Holonomic Annihilators and Indicial Witness Recovery}
+\label{sec:powersums}
+
+Let $k$ be a field of characteristic $0$ or prime characteristic $p > M$. Consider a formal power series $F(u) \in k[[u]]$ satisfying a $t$-term cofactor-power congruence with common unknown auxiliary multiplier $Q_R(u)$ ($\deg Q_R \le R$, $Q_R(0) \neq 0$), unknown cofactors $A_i(u)$ ($\deg A_i \le r_i$), normalized unknown base polynomials $H_i(u)$ ($\deg H_i \le d_i$, $H_i(0) = 1$, absorbing scalar constants into $A_i$), and completely arbitrary unknown exponents $q_1, \dots, q_t \in k$:
+\begin{equation}
+Q_R(u) \, F(u) \equiv \sum_{i=1}^{t} A_i(u) \, H_i(u)^{q_i} \pmod{u^M},
+\label{eq:multiterm}
+\end{equation}
+where $H_i(u)^{q_i} := \sum_{n=0}^{M-1} \binom{q_i}{n} (H_i(u) - 1)^n \bmod u^M$ is canonically defined for all $q_i \in k$ under $H_i(0) = 1$ and $\operatorname{char}(k) = 0$ or $p > M$. When $t \ge 2$, $F$ is generically squarefree and neither Hankel catalecticants nor single $q$-th roots $F^{1/q}$ reveal the terms. Instead, we apply a linear differential operator $\calL = \sum_{j=0}^{s} U_j(u) \partial_u^j$ with staircase degree bounds $\deg U_j \le B + j$ directly to $F$ without extracting any roots.
+
+\begin{theorem}[Over-Order Pullback Annihilators and Single-Kernel Indicial Recovery]
+\label{thm:powersums}
+Assume $F(u) \in k[[u]]$ satisfies~\eqref{eq:multiterm} with uniform bounds $d_i \le d$ ($d \ge 1$) and $r_i \le r$. Let $N_{\mathrm{var}}(B, s) = \sum_{j=0}^{s} (B + j + 1) = (s + 1)(B + 1) + \frac{s(s+1)}{2}$ be the unknown coefficient count of $\calL = \sum_{j=0}^s U_j \partial^j$ ($\deg U_j \le B + j$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $j$-cancellation and shared-multiplier pullback saving:} Assume $B \ge R$. Writing $\widetilde{F} = Q_R F$ and pulling back an operator $\widetilde{\calL} = \sum_{k=0}^{s} V_k \partial^k$ ($\deg V_k \le \widetilde{B} + k$ with $\widetilde{B} = B - R \ge 0$) via $\calL(F) = \widetilde{\calL}(Q_R F)$ maps $\deg U_j \le B + j$. For every term $i$ and every derivative order $0 \le j \le s$, the cleared polynomial summand $V_j H_i^{s-j} P_{i,j}$ (where $(A_i H_i^{q_i})^{(j)} = H_i^{q_i - j} P_{i,j}$ and $\deg P_{i,j} \le r + j(d - 1)$) obeys exact $j$-cancellation:
+\[
+(\widetilde{B} + j) + (s - j) d + \bigl(r + j(d - 1)\bigr) = \widetilde{B} + r + s d.
+\]
+Consequently, whenever $t \le s + 1$, the number of linear constraints forcing $\widetilde{\calL}(A_i H_i^{q_i}) = 0$ for all $i = 1, \dots, t$ is at most
+\[
+N_{\mathrm{cons}}(t, d, r, R, s, B) = t(B + 1) + t r + s t d + (s + 1 - t) R,
+\]
+saving exactly $(t - 1)(s + 1) R$ constraints relative to clearing $Q_R$ separately per term.
+\item \emph{Over-order $s = 2t - 1$ closed form:} For $r = 0$, setting $s = 2t - 1$ and $B = s(d - 1) + R$ guarantees a pullback kernel of dimension at least $t$ with exact column count
+\[
+N_{\mathrm{var}}(B, 2t - 1) = (4 t^2 - 2 t) d - 2 t^2 + 3 t + 2 t R = N_{\mathrm{cons}}(t, d, 0, R, 2t - 1, B) + t,
+\]
+growing linearly in $t R$ and saving asymptotically a factor of $\Theta(t)$ ($\sim t/4$ for large $t, d$) over classical order-$t$ Wronskian annihilators (which scale as $\Theta(t^3 d)$).
+\item \emph{Single-term order-$5$ breakthrough and sharp $1/72$ corridor at $M = \lfloor 5d/4 \rfloor$:} For a single-term root-extracted series $G = F^{1/q} \equiv A_r^{\pm 1/q} H_d \pmod{u^M}$ with $M = \lfloor 5d/4 \rfloor$, orders $s \in \{0, 1, 2, 3, 4\}$ cannot simultaneously yield a nontrivial kernel ($B + d + s r + 1 < N_{\mathrm{var}}$) and an overdetermined matrix ($4(N_{\mathrm{var}} + s) \le 5d$). Order $s = 5$ breaks the barrier (e.g.\ $d = 400, r = 1, B = 79$ gives $N_{\mathrm{cons}} = 485 < N_{\mathrm{var}} = 495$ and $4(N_{\mathrm{var}} + 5) = 2000 \le 5 \cdot 400$). Over integer orders $s \ge 5$, the asymptotic admissible ratio $r/d < \frac{s - 4}{4 s(s + 1)}$ decays as $O(1/s) \to 0$ for large $s$ and attains its sharp maximum at intermediate orders $s \in \{8, 9\}$, yielding the exact sharp integer-order ceiling $r / d < 1/72 \approx 0.013889$ (bounded above by the continuous real relaxation $(9 - 4\sqrt{5})/4 \approx 0.013932$ at $s^* = 4 + 2\sqrt{5} \approx 8.472$, certified by $5 \cdot 72^2 < 161^2$).
+\item \emph{Single-kernel indicial witness recovery:} Let $(U_0, \dots, U_s)$ be any nonzero operator in the shared-multiplier pullback kernel annihilating each summand $Q_R^{-1} A_i H_i^{q_i}$ individually (automatically satisfied for $t = 1$, and for $t \ge 2$ whenever the truncated matrix nullity matches the pullback kernel). Let $H \in \{Q_R, H_1, \dots, H_t\}$ (or $A_r$ for $G = A_r^\alpha H_d$) be a separable polynomial ($\gcd(H, H') = 1$) coprime to the remaining singular factors and to the corresponding numerator factor ($\gcd(H_i, A_i) = 1$, or $\sum_i A_i H_i^{q_i}$ nonzero modulo every irreducible factor of $Q_R$ when $H = Q_R$), and let $\beta \in k$ be its formal exponent ($\beta = -1$ for $Q_R$, $\beta = q_i$ for $H_i$, $\beta = \alpha \in \{\pm 1/q\}$ for $A_r$). Assume $\beta \notin \{0, 1, \dots, s - 2\}$ in $k$ and $H \parallel U_s$ ($H \mid U_s$ and $H^2 \nmid U_s$). Then in $k[u]/(H)$, the leading cleared singular term cancels if and only if
+\begin{equation}
+U_{s-1}(u) \equiv (s - 1 - \beta) \, U_s'(u) \pmod{H(u)}.
+\label{eq:indicial}
+\end{equation}
+In particular, $Q_R \mid \gcd(U_s, U_{s-1} - s U_s')$, each unknown exponent is recovered via $q_i \equiv (s - 1) - U_{s-1}/U_s' \pmod{H_i}$, and internal cofactors ($\alpha = +1/q$) separate from external multipliers ($\alpha = -1/q$) whenever $2/q \not\equiv 0 \pmod p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(3) By induction on $j$, $(A_i H_i^{q_i})^{(j)} = H_i^{q_i - j} P_{i, j}$ with $\deg P_{i, j} \le r + j(d - 1)$ because differentiating $H_i^{q_i - j}$ lowers the exponent by $1$ and multiplies by $H_i'$ of degree at most $d - 1$, while differentiating $P_{i, j}$ lowers degree by $1$ and multiplies by $H_i$ of degree $d$. Thus $V_j H_i^{s-j} P_{i, j}$ has degree at most $(\widetilde{B} + j) + (s - j)d + r + j(d - 1) = \widetilde{B} + r + s d$, independent of $j$ and $q_i$. Each term $i$ imposes $\widetilde{B} + r + s d + 1$ homogeneous linear conditions on $\widetilde{\calL}$. Substituting $\widetilde{B} = B - R \ge 0$ and noting $N_{\mathrm{var}}(B - R, s) = N_{\mathrm{var}}(B, s) - (s + 1) R$ gives total effective constraints $N_{\mathrm{cons}} = t(B - R + 1 + r + s d) + (s + 1) R = t(B + 1) + t r + s t d + (s + 1 - t) R$. Setting $s = 2t - 1, r = 0, B = s(d - 1) + R$ gives $N_{\mathrm{var}} = N_{\mathrm{cons}} + t$. For (3), combining $B + d + 2 \le N_{\mathrm{var}}$ and $4(N_{\mathrm{var}} + s) \le 5d$ yields $N_{\mathrm{var}} < 4s + 5B + 10$ for every $s \le 4$, contradicting $5 N_{\mathrm{var}} \ge 4(N_{\mathrm{var}} + s) + 5B + 10$; for $s \ge 5$, eliminating $B$ gives $r/d < \frac{s - 4}{4 s(s + 1)}$, and $(s - 8)(s - 9) \ge 0 \iff 72(s - 4) \le 4 s(s + 1)$ proves sharp integer maximality of $1/72$ at $s \in \{8, 9\}$. All algebraic parts of (1)--(3) are formalized in Lean~4 (\texttt{multiterm\_\allowbreak j\_\allowbreak cancellation}, \texttt{shared\_\allowbreak multiplier\_\allowbreak pullback\_\allowbreak saving}, \texttt{overorder\_\allowbreak 2t\_\allowbreak minus\_\allowbreak 1\_\allowbreak closed\_\allowbreak form}, \texttt{overorder\_\allowbreak pullback\_\allowbreak linear\_\allowbreak in\_\allowbreak R}, \texttt{order5\_\allowbreak breakthrough\_\allowbreak and\_\allowbreak sharp\_\allowbreak 1\_\allowbreak over\_\allowbreak 72}, \texttt{low\_\allowbreak order\_\allowbreak le\_\allowbreak 4\_\allowbreak impossible\_\allowbreak at\_\allowbreak 5d\_\allowbreak over\_\allowbreak 4}).
+
+(4) Write the summand locally as $S \cdot H^\beta$ with $\gcd(S, H) = 1$, and clear $H^{\beta - s}$ to obtain the polynomial identity $\sum_{j=0}^{s} U_j H^{s - j} P_j \equiv 0$ in $k[u]$, where $P_s \equiv \beta(\beta - 1)\cdots(\beta - s + 1) S (H')^s \pmod{H}$ and $P_{s-1} \equiv \beta(\beta - 1)\cdots(\beta - s + 2) S (H')^{s-1} \pmod{H}$. Since $U_s = H \cdot C$ with $\gcd(C, H) = 1$, every term with $j \le s - 2$ is divisible by $H^2$, so reducing the cleared polynomial identity modulo $H^2$ leaves solely the $j = s$ and $j = s - 1$ terms:
+\[
+H \cdot \beta(\beta - 1)\cdots(\beta - s + 2) S (H')^{s-1}
+\Bigl[(\beta - s + 1) C H' + U_{s-1}\Bigr] \equiv 0 \pmod{H^2}.
+\]
+Since $\beta \notin \{0, \dots, s - 2\}$ and $\gcd(S H', H) = 1$, cancelling the unit factor modulo $H$ gives $(\beta - s + 1) C H' + U_{s-1} \equiv 0 \pmod{H}$. Because $U_s' = C H' + H C' \equiv C H' \pmod{H}$, this holds if and only if $U_{s-1} \equiv (s - 1 - \beta) U_s' \pmod{H}$. (The simple-root condition $H \parallel U_s$ is essential: if $H^2 \mid U_s$, then $H$ divides $U_s, U_s', U_{s-1}$ individually and~\eqref{eq:indicial} holds vacuously for every $\beta$.)
+\end{proof}
+
+\section{Binomial \texorpdfstring{$t^{2r}$}{t\^{}(2r)}-Linearization and Sharp \texorpdfstring{$R < r/6$}{R < r/6} Threshold}
+\label{sec:ps}
+
+Now consider a monic degree-$L$ polynomial $\Pi_L(X) \in \F_p[X]$ satisfying a multiplier-augmented Paterson--Stockmeyer composition
+\begin{equation}
+Q_R(X) \, \Pi_L(X) = P(h(X)),
+\label{eq:ps_comp}
+\end{equation}
+where $Q_R$ ($\deg Q_R = R$, $Q_R(0) \neq 0$) is an unknown monic auxiliary multiplier, $h$ ($\deg h = r$) is an unknown monic inner polynomial, and $P(Y) = Y^s + c_{s-1} Y^{s-1} + \dots + c_0$ is an arbitrary unknown monic outer polynomial of arbitrary degree $s \ge 1$ with $\gcd(s, p) = 1$ and $L + R = r s$. More generally, let $F = Q_R \Pi_L$ be either a rational composition $v(X)^s P(u(X)/v(X))$ (with monic $u$ of degree $r$, $\deg v = r_v$, $\delta = r - r_v$) or a block Paterson--Stockmeyer circuit $h(X)^s + \sum_{j=0}^{s-1} c_j(X) h(X)^j$ ($\deg c_j \le \rho$, $\delta = r - \rho$).
+
+\begin{theorem}[Binomial $t^{2\delta}$-Linearization, Sharp $R < r/6$ Ceiling, and Unknown-$Q$ Recovery]
+\label{thm:ps}
+Let $Q_R \Pi_L = F$ be a monic polynomial ($\delta = r$), rational ($\delta = r - r_v$), or block ($\delta = r - \rho$) Paterson--Stockmeyer composition of total degree $D = r s = L + R$ with $Q_R(0) \neq 0$, $\delta \ge 1$, $\gcd(s, p) = 1$, and $p > 2r$. Define $\Pi_L^{\rev}(t) = t^L \Pi_L(t^{-1}) \in 1 + t \F_p[[t]]$ and its unique $s$-th root $y(t) = \Pi_L^{\rev}(t)^{1/s} \bmod t^{2\delta}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact annihilation of all $s - 1$ lower outer coefficients:} Writing $Q_R^{\rev}(t) = t^R Q_R(t^{-1})$ and $A(t) = t^r h(t^{-1})$ (or $t^r u(t^{-1})$),
+\begin{equation}
+Q_R^{\rev}(t)^{1/s} \, y(t) \equiv H(t) \pmod{t^{2\delta}}, \qquad \deg H \le r,
+\label{eq:ps_t2delta}
+\end{equation}
+where $H(t) = A(t) + \frac{c_{s-1}}{s} t^r$ in the polynomial case (and $A(t) + \frac{c_{s-1}}{s} t^{\delta} v^{\rev}(t)$ or $A(t) + \frac{1}{s} t^\delta c_{s-1}^{\rev}(t)$ in the rational/block cases). All $s - 1$ lower terms $c_0, \dots, c_{s-2}$ vanish identically modulo $t^{2\delta}$.
+\item \emph{Uniqueness of $(s, R)$:} Whenever $R < r$, both $s = \lceil L / r \rceil$ and $R = r s - L$ are uniquely determined by $(L, r)$.
+\item \emph{Sharp integer-order ceiling $R < r/6$ and continuous envelope $(\sqrt{2\delta} - \sqrt{r})^2$:} Consider the order-$m$ holonomic operator matrix $M_{\mathrm{comp}}^{(m, B)}(y)$ of size $(2\delta - m) \times \bigl((m+1)B + \binom{m+2}{2}\bigr)$ solving $\sum_{j=0}^m A_j(t) y^{(j)}(t) \equiv 0 \pmod{t^{2\delta - m}}$ with $\deg A_j \le B + j$. For $R \ge 1$, every summand clears $(Q_R^{\rev})^{m + 1/s}$ to uniform degree $B + m R + r$. Eliminating $B$ from $B + m R + r + 1 < N_{\mathrm{col}} < 2\delta - m$ yields the exact finite-$m$ bound $m^2 R + m R + r + \binom{m}{2} < m(2\delta - r)$, implying the asymptotically sharp necessary condition
+\[
+m^2 R + m R + r + 1 \le m(2\delta - r).
+\]
+Hence a positive multiplier window ($R \ge 1$) exists only if $2\delta > r$ (equivalently $r_v < r/2$ or $\rho < r/2$), and is realized once $\max_{m \in \N_{\ge 2}} \frac{m(2\delta - r) - r}{m(m+1)}$ exceeds $1 + O(1/m)$. Optimizing over real $m > 0$ gives the closed-form continuous-order envelope $R < (\sqrt{2\delta} - \sqrt{r})^2$ (which touches the integer threshold whenever $\sqrt{r}/(\sqrt{2\delta} - \sqrt{r}) \in \N_{\ge 2}$, and equals $(3 - 2\sqrt{2}) r \approx 0.17157288 r$ at $\delta = r$). For polynomial compositions ($\delta = r$), integer quantization of the derivative order $m \in \N$ sharpens the ceiling strictly to
+\[
+6 R < r \qquad \Bigl(R < \frac{r}{6} \approx 0.166667 \, r\Bigr),
+\]
+attained asymptotically at $m \in \{2, 3\}$, with zero integer operators in $[r/6, (3 - 2\sqrt{2}) r)$.
+\item \emph{Divisibility witness and unknown-$256$-bit-exponent $Q$ extraction:} Assume $\gcd(Q_R^{\rev}, (Q_R^{\rev})') = 1$, $\gcd(Q_R^{\rev}, H) = 1$, and $1 + j s \not\equiv 0 \pmod p$ for all $0 \le j < m$. Then every kernel operator $(A_0, \dots, A_m)$ satisfies $Q_R^{\rev}(t) \mid A_m(t)$. Whenever a kernel basis of dimension $\ge 2$ has coprime cofactors $A_m^{(i)} / Q_R^{\rev}$, $\gcd_i A_m^{(i)}(t)$ equals $Q_R^{\rev}(t)$ and blindly recovers $Q_R(X)$, after which $(Q_R^{\rev} \Pi_L^{\rev})^{1/s} \bmod t^r$ recovers $h(X)$ up to constant shift and Euclidean division recovers $P(Y)$. At $R = 0$ with an arbitrary unknown scalar exponent $Q \in \F_p^*$ ($F^{\rev}(t) \equiv A(t)^Q (1 + c_1 t^r / A(t)) \pmod{t^{2r}}$), the univariate polynomials $C_k(\lambda) = [t^k] F^{\rev}(t)^\lambda \in \F_p[\lambda]$ satisfy $\lambda(\lambda - Q^{-1}) \mid C_k(\lambda)$ for all $k \in \{r + 1, \dots, 2r - 1\}$; whenever $r \ge 3$ and the reduced quotients $C_k(\lambda)/(\lambda(\lambda - Q^{-1}))$ ($k = r + 1, r + 2$) are coprime, $\gcd(C_{r+1}(\lambda), C_{r+2}(\lambda)) / \lambda = \lambda - Q^{-1}$ recovers $Q$ in polynomial time.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Reversing $F = h^s + c_{s-1} h^{s-1} + \sum_{j=0}^{s-2} c_j h^j$ multiplies by $t^{rs}$ to give
+\[
+F^{\rev}(t) = A(t)^s + c_{s-1} t^r A(t)^{s-1} + \sum_{k=2}^{s} c_{s-k} t^{kr} A(t)^{s-k} \equiv A(t)^s \Bigl(1 + c_{s-1} \frac{t^r}{A(t)}\Bigr) \pmod{t^{2r}},
+\]
+since $k r \ge 2r$ for all $k \ge 2$ (\texttt{composition\_\allowbreak t2r\_\allowbreak valuation\_\allowbreak gap}). Taking the $s$-th root modulo $t^{2r}$ (valid since $p > 2r$ and $\gcd(s, p) = 1$) expands $(1 + c_{s-1} t^r / A(t))^{1/s} \equiv 1 + \frac{c_{s-1}}{s} t^r / A(t) \pmod{t^{2r}}$, giving $F^{\rev}(t)^{1/s} \equiv A(t) + \frac{c_{s-1}}{s} t^r \pmod{t^{2r}}$ of degree at most $r$. In the rational case, the index-$(s-k)$ term carries valuation $t^{k\delta}$ ($k\delta \ge 2\delta$); in the block case, it carries valuation $t^{k r - \rho} = t^{(k-1)r + \delta} \ge t^{2\delta}$ while the quadratic Taylor term of $(1 + t^\delta c_{s-1}^{\rev}/A)^{1/s}$ enters at $t^{2\delta}$, yielding~\eqref{eq:ps_t2delta} in both cases (\texttt{unified\_\allowbreak rational\_\allowbreak and\_\allowbreak block\_\allowbreak valuation\_\allowbreak gap}).
+
+(2)--(3) Uniqueness of $(s, R)$ follows from $r(s_2 - s_1) = R_2 - R_1 \in (-r, r)$ (\texttt{unique\_\allowbreak s\_\allowbreak and\_\allowbreak R\_\allowbreak of\_\allowbreak lt\_\allowbreak r}). Since $y \equiv H (Q_R^{\rev})^{-1/s} \pmod{t^{2\delta}}$, differentiating inductively gives $y^{(j)} \equiv (Q_R^{\rev})^{-j - 1/s} P_j \pmod{t^{2\delta - j}}$ where $\deg P_j \le r + j(R - 1)$ for $R \ge 1$. Multiplying $\sum_{j=0}^m A_j y^{(j)}$ by $(Q_R^{\rev})^{m + 1/s}$ clears every summand $j$ to uniform degree $(B + j) + (m - j) R + (r + j(R - 1)) = B + m R + r$ (\texttt{holonomic\_\allowbreak cleared\_\allowbreak degree\_\allowbreak conservation}), imposing $N_{\mathrm{cons}} = B + m R + r + 1$ homogeneous linear conditions. Writing $N_{\mathrm{col}} = (m + 1) B + \binom{m+2}{2}$ and eliminating $B$ from $B + m R + r + 1 < N_{\mathrm{col}} < 2\delta - m$ gives $m^2 R + m R + r + \binom{m}{2} < m(2\delta - r)$, hence $m^2 R + m R + r + 1 \le m(2\delta - r)$. At $\delta = r$, $m \in \{0, 1\}$ is impossible immediately; for every integer $m \ge 2$, $(m - 2)(m - 3) \ge 0 \iff 6(m - 1) \le m(m + 1)$ yields
+\[
+6 m(m + 1) R + 6 \le 6(m - 1) r \le m(m + 1) r \implies 6 R < r,
+\]
+and hence $6 R r < r^2 + R^2$ (\texttt{sharp\_\allowbreak integer\_\allowbreak ceiling\_\allowbreak r\_\allowbreak over\_\allowbreak 6\_\allowbreak and\_\allowbreak envelope}, \texttt{rational\_\allowbreak block\_\allowbreak phase\_\allowbreak transition\_\allowbreak and\_\allowbreak brackets}). Conversely, $m = 2$ (for $R \le (r - 9)/6$) and $m = 3$ (for $R \le (r - 11)/6$) attain $R/r \to 1/6$ as $r \to \infty$.
+
+(4) Since $1 + j s \not\equiv 0 \pmod p$ for $0 \le j < m$, the falling-factorial coefficient $(-1/s)\cdots(-1/s - m + 1)$ is nonzero in $\F_p$; reducing the cleared polynomial identity modulo $Q_R^{\rev}$ leaves $(-1/s)\cdots(-1/s - m + 1) ((Q_R^{\rev})')^m H A_m \equiv 0 \pmod{Q_R^{\rev}}$, forcing $Q_R^{\rev} \mid A_m$. For unknown $Q$ at $R = 0$, $F^{\rev}(t)^{1/Q} \equiv A(t) + \frac{c_1}{Q} t^r \pmod{t^{2r}}$ has vanishing coefficients at $t^{r+1}, \dots, t^{2r-1}$, so both $\lambda = 0$ and $\lambda = Q^{-1}$ are roots of $C_k(\lambda)$ for all $r < k < 2r$.
+\end{proof}
+
+\begin{remark}[Newton Power-Sum Top-$2r$ Extractor]
+When $\Pi_L(X) = \prod_{k=0}^{L-1} (X - x_k)$ is given by its $L$ roots, computing $y(t) = \Pi_L^{\rev}(t)^{1/s} \bmod t^{2r}$ requires neither expanding $\Pi_L$ nor an $O(L \log^2 L)$ subproduct tree: the Newton power sums $p_j = \sum_{k=0}^{L-1} x_k^j \bmod p$ ($1 \le j < 2r$) yield $k y_k = -\frac{1}{s} \sum_{j=1}^k p_j y_{k-j}$ directly in $O(L r + r^2)$ field operations, verified bit-for-bit in Section~\ref{sec:verify}.
+\end{remark}
+
+\section{Zero-Root Global Wronskian Linearization for Latt\`es and Balanced Rational Pullbacks}
+\label{sec:wronskian}
+
+Theorem~\ref{thm:ps} hits a hard wall at $\delta = r/2$ ($r_v \ge r/2$), leaving balanced rational compositions and every elliptic Latt\`es map ($v_m = \psi_m^2$, $r = m^2$, $r_v = m^2 - 1$, $\delta = 1$) outside its reach. We now break the $\delta = r/2$ barrier completely at $R = 0$ for any known denominator $v(X)$ via a purely linear, zero-root Wronskian operator over an arbitrary differential commutative ring.
+
+\begin{theorem}[Zero-Root Global Wronskian Linearization and Latt\`es Overdeterminacy]
+\label{thm:wronskian}
+Let $(\mathcal{A}, +, \cdot, D)$ be any commutative unital ring equipped with a derivation $D$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal Wronskian factorization:} For any $W, v, G \in \mathcal{A}$ and $s \in \N$, setting $F = W^s + v^2 G$ and defining the $W$-linear operator $L_{F, s}(W) := D(F) W - s F D(W)$ gives the exact identity
+\begin{equation}
+L_{F, s}(W) = v \Bigl(2 D(v) W G + v \bigl(W D(G) - s D(W) G\bigr)\Bigr).
+\label{eq:wronskian}
+\end{equation}
+In particular, if $v = w^2$ is a square, then $w^3 \mid L_{F,s}(W)$ explicitly; if $v = z^{k+1}$ is a power, then $z^{2k+1} \mid L_{F,s}(W)$ explicitly.
+\item \emph{Uniqueness identity:} For any $F, W, \widetilde{W} \in \mathcal{A}$ and $s \in \N$,
+\begin{equation}
+s F \bigl(D(W)\widetilde{W} - W D(\widetilde{W})\bigr) = W L_{F,s}(\widetilde{W}) - \widetilde{W} L_{F,s}(W).
+\label{eq:wronskian_uniq}
+\end{equation}
+\item \emph{Universal linear system across all $0 \le r_v \le r$:} Let $P(Y) = Y^s + c_{s-1} Y^{s-1} + \dots + c_0 \in \F_p[Y]$ be monic of degree $s \ge 2$ with $\gcd(s, p) = 1$, and let $F(X) = v(X)^s P(u(X)/v(X)) \in \F_p[X]$ with $\deg u = r$, $\deg v = r_v \le r$, $\delta = r - r_v$, $\gcd(u, v) = 1$, and $\deg F = s r$ (automatic when $\delta \ge 1$). Setting the gauge-canonical numerator $W(X) = u(X) + \frac{c_{s-1}}{s} v(X)$ puts $F = W^s + v^2 G$ with $\deg G \le (s - 2) r$. Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $L_{F, s}(W) \equiv 0 \pmod{M_v}$, where $M_v := v \gcd(v, 2 v')$ (requiring zero factorization of $v$ and zero $s$-th roots);
+\item $\deg L_{F, s}(W) \le (s + 1) r - 2\delta - 1$ (contributing $2\delta - 1$ infinite-place linear equations when $\delta \ge 1$).
+\end{itemize}
+Across every $0 \le r_v \le r$, the combined linear system on the $(r + 1)$-dimensional space $\F_p[X]_{\le r}$ has at least $r$ equations ($\deg M_v + \max(0, 2\delta - 1) \ge r$) and kernel dimension at least $1$. For $p \notin \{2, 3, 7\}$ and $\gcd(m, p) = 1$, every odd $m = 2k + 3 \ge 3$ Latt\`es denominator $v_m = \psi_m^2$ on $E_7: y^2 = x^3 + 7$ ($\deg \psi_m = (m^2 - 1)/2$) gives $M_{v_m} = \psi_m^3$ and $3\deg \psi_m + 1 \ge r + 3$ equations for $r + 1$ unknowns; every even $m = 2k + 4 \ge 4$ gives $v_m = 4(x^3 + 7)\tilde{\psi}_m^2$, $M_{v_m} = (x^3 + 7)\tilde{\psi}_m^3$, and $\ge r + 6$ equations for $r + 1$ unknowns.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Expanding $D(W^s + v^2 G) = s W^{s-1} D(W) + 2 v D(v) G + v^2 D(G)$ cancels $s W^s D(W)$ identically against $-s (W^s + v^2 G) D(W)$, leaving~\eqref{eq:wronskian}. Substituting $v = w^2$ gives $D(v) = 2 w D(w)$ so $w^3$ factors out; substituting $v = z^{k+1}$ gives $D(v) = (k+1) z^k D(z)$ so $z^{2k+1}$ factors out. Identity~\eqref{eq:wronskian_uniq} follows directly by cancelling $D(F) W \widetilde{W}$. All four algebraic identities are formalized over an abstract \texttt{DiffCommRing} in \texttt{Wronskian\allowbreak Lattes\allowbreak DiffRing.lean} (\texttt{wronskian\_\allowbreak global\_\allowbreak factorization\_\allowbreak identity}, \texttt{wronskian\_\allowbreak square\_\allowbreak denominator\_\allowbreak cube\_\allowbreak divisibility}, \texttt{wronskian\_\allowbreak shifted\_\allowbreak power\_\allowbreak divisibility}, \texttt{wronskian\_\allowbreak uniqueness\_\allowbreak identity}).
+
+(3) Because $\gcd(v, 2v')$ divides both $2v'$ and $v$ in every characteristic, $M_v = v \gcd(v, 2v')$ divides both $2 v v'$ and $v^2$, hence $M_v \mid L_{F,s}(W)$ unconditionally by~\eqref{eq:wronskian}. Writing $F = W^s + \sum_{j=0}^{s-2} \tilde{c}_j W^j v^{s-j} = W^s + v^2 \sum_{j=0}^{s-2} \tilde{c}_j W^j v^{s-2-j}$ shows $\deg G \le (s - 2) r$ and $\deg(v^2 G) \le (s - 2)r + 2 r_v = s r - 2\delta$; therefore $\deg L_{F,s}(W) = \deg(D(v^2 G) W - s(v^2 G) D(W)) \le (s r - 2\delta) + r - 1 = (s + 1) r - 2\delta - 1$. Because a generic degree-$r$ polynomial $W$ cancels the degree-$(s+1)r - 1$ term of $L_{F,s}(W)$ automatically when $\deg F = s r$, forcing coefficients at degrees $(s+1)r - 2\delta$ through $(s+1)r - 2$ to vanish supplies $2\delta - 1$ linear equations when $\delta \ge 1$. For $p \notin \{2, 3, 7\}$ and $\gcd(m, p) = 1$, $E_7$ is smooth and $[m]$ is separable, so $\psi_m$ (odd) and $\tilde{\psi}_m$ (even, coprime to $x^3 + 7$) are squarefree of exact degree $(m^2 - 1)/2$ and $(m^2 - 4)/2$. Thus odd $m = 2k + 3$ gives $3\deg \psi_m + 1 \ge r + 4 > r + 3$ rows (finite plus $1$ infinite row) and even $m = 2k + 4$ gives $3\deg \tilde{\psi}_m + 4 \ge r + 6$ rows (\texttt{lattes\_\allowbreak m\_\allowbreak ge\_\allowbreak 3\_\allowbreak strict\_\allowbreak overdeterminacy}). While identity~\eqref{eq:wronskian_uniq} guarantees uniqueness for exact solutions $L_{F,s}(\widetilde{W}) = 0$, the truncated linear system has proven kernel dimension $\ge 1$ and generically 1D kernel (observed in all $10/10$ verified cases in Section~\ref{sec:verify}), from which $W$ is recovered up to scalar and $P$ is stripped sequentially modulo $v$.
+\end{proof}
+
+\section{Coupled Dual-Place \texorpdfstring{$(z^{2 r_v}, t^{2\delta})$}{(z\^{}(2 r\_v), t\^{}(2 delta))} Holonomic Annihilators at \texorpdfstring{$R > 0$}{R > 0}}
+\label{sec:dualplace}
+
+Theorem~\ref{thm:wronskian} breaks $\delta = r/2$ at $R = 0$, while Theorem~\ref{thm:ps} handles $R > 0$ only for $r_v < r/2$. We now unify both into a single global differential operator that restores the full sharp integer-order ceiling $R < r/6$ (continuous envelope $(3 - 2\sqrt{2}) r$) across \emph{every} denominator degree $0 \le r_v \le r$ (including balanced $r_v = r/2$ and pure-finite $r_v = r, \delta = 0$) whenever $v(X) = (X - a)^{r_v}$ has a known pole $a \in \F_p$.
+
+\begin{theorem}[Coupled Dual-Place Holonomic Annihilator Theorem]
+\label{thm:dualplace}
+Let $Q_R(X) \Pi_L(X) = (X - a)^{s r_v} P\bigl(u(X)/(X - a)^{r_v}\bigr)$ with monic $Q_R, \Pi_L, u, P$ (and $P(1) \neq 0$ when $\delta = 0$), $\deg u = r$, $0 \le r_v \le r$, $\delta = r - r_v$, $\deg Q_R = R \ge 1$, $u(a) \neq 0$, $Q_R(a) \neq 0$, $L + R = s r$, $\gcd(s, p) = 1$, $p > 2r$, and $1 + j s \not\equiv 0 \pmod p$ for $0 \le j < m$. Consider a single global order-$m$ differential operator $\calL = \sum_{j=0}^{m} A_j(X) \partial_X^j$ with $\deg A_j \le B + j$ ($N_{\mathrm{col}} = (m+1)B + \binom{m+2}{2}$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Finite place $z = X - a$ ($2 r_v - m$ rows):} Expanding $y_a(z) = (\Pi_L(a + z)/\Pi_L(a))^{1/s} \bmod z^{2 r_v}$ satisfies $Q_R(a + z)^{1/s} y_a(z) \equiv H_a(z) \pmod{z^{2 r_v}}$ ($\deg H_a \le r$), so $\calL(y_a) \equiv 0 \pmod{z^{2 r_v - m}}$ supplies $2 r_v - m$ linear rows whenever $2 r_v > m$.
+\item \emph{Infinity place $t = X^{-1}$ with zero valuation loss (full $2\delta$ rows):} Let $y_\infty(t) = \Pi_L^{\rev}(t)^{1/s} \bmod t^{2\delta}$ and $\alpha = L / s \in \F_p$. Define the recursive Euler operators on $\F_p[[t]]$:
+\begin{equation}
+P_{\alpha, 0}(f) = f, \qquad P_{\alpha, j+1}(f) = (\alpha - j) P_{\alpha, j}(f) - t \partial_t P_{\alpha, j}(f).
+\label{eq:euler_rec}
+\end{equation}
+Then $P_{\alpha, j}$ preserves $t$-adic valuation without loss ($\ord_t(f) \ge N \implies \ord_t(P_{\alpha, j}(f)) \ge N$ for all $j \ge 0$), and changing variables $X = t^{-1}$ transforms $\calL(X^\alpha y_\infty(t)) = 0$ into
+\[
+\sum_{j=0}^{m} t^{B+j} A_j(t^{-1}) P_{\alpha, j}(y_\infty)(t) \equiv 0 \pmod{t^{2\delta}},
+\]
+supplying a full $2\delta$ linear rows.
+\item \emph{Row conservation and universal $R < r/6$ restoration:} Across every $0 \le r_v \le r$, the coupled dual-place system supplies $\max(0, 2 r_v - m) + 2\delta \ge 2r - m$ rows (with exact equality $(2 r_v - m) + 2\delta = 2r - m$ whenever $2 r_v \ge m$, and $2\delta > 2r - m$ when $2 r_v < m$), while clearing $(Q_R)^{m + 1/s}$ yields uniform degree $B + m R + r$. Thus the sharp integer-order ceiling $R < r/6$ (and continuous envelope $(3 - 2\sqrt{2}) r$) is restored identically across every $0 \le r_v \le r$. Under $\gcd(Q_R, Q_R') = 1$ and $\gcd(Q_R, u + \frac{c_{s-1}}{s} v) = 1$, every kernel operator satisfies $Q_R \mid A_m$, and coprime kernel cofactors blindly recover $Q_R(X)$ via $\gcd_i A_m^{(i)}(X)$, after which Theorem~\ref{thm:wronskian} recovers $(W, P)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Writing $X = a + z$, the monomial $v(a + z) = z^{r_v}$ shifts the $k$-th lower outer term $u^{s-k} v^k$ to $z$-adic valuation $k r_v \ge 2 r_v$ for all $k \ge 2$, leaving $F(a + z) \equiv W(a + z)^s \pmod{z^{2 r_v}}$ where $W = u + \frac{c_{s-1}}{s} v$ has degree at most $r$. Extracting the $s$-th root modulo $z^{2 r_v}$ gives $Q_R(a + z)^{1/s} y_a(z) \equiv c \, W(a + z) \pmod{z^{2 r_v}}$, so applying $\calL$ loses $m$ derivatives and yields $2 r_v - m$ exact homogeneous linear constraints.
+
+(2) Under $X = t^{-1}$, $\partial_X = -t^2 \partial_t$. Inducting on $j$ gives
+\[
+\partial_X^j \bigl(X^\alpha f(t)\bigr) = X^{\alpha - j} P_{\alpha, j}(f)(t),
+\]
+because $\partial_X (X^{\alpha - j} g(t)) = (\alpha - j) X^{\alpha - j - 1} g(t) - X^{\alpha - j - 1} t \partial_t g(t)$. On coefficients, $[t^k] P_{\alpha, j+1}(f) = (\alpha - j - k) [t^k] P_{\alpha, j}(f)$, so zero coefficients for $k < N$ remain zero for all $j \ge 0$ (\texttt{dual\_\allowbreak place\_\allowbreak euler\_\allowbreak valuation\_\allowbreak preservation}). Multiplying $\sum_{j=0}^m A_j(t^{-1}) t^{j - \alpha} P_{\alpha, j}(y_\infty) = 0$ by $t^{B + \alpha}$ gives $\sum_{j=0}^m \bigl(t^{B+j} A_j(t^{-1})\bigr) P_{\alpha, j}(y_\infty) \equiv 0 \pmod{t^{2\delta}}$ with zero loss of $t$-adic precision.
+
+(3) When $2 r_v \ge m$, adding the two row counts gives $(2 r_v - m) + 2\delta = 2(r_v + \delta) - m = 2r - m$ (\texttt{dual\_\allowbreak place\_\allowbreak global\_\allowbreak operator\_\allowbreak row\_\allowbreak conservation}); when $2 r_v < m$, $2\delta = 2r - 2 r_v > 2r - m$. Because the same global polynomial $Q_R(X)$ clears $\calL(y)$ at both places to a global polynomial of degree at most $B + m R + r$, the exact constraint and column counts match Theorem~\ref{thm:ps} with $\delta$ replaced by $r$, restoring $6 R < r$ and $6 R r < r^2 + R^2$ across all $0 \le r_v \le r$ (\texttt{sharp\_\allowbreak integer\_\allowbreak ceiling\_\allowbreak r\_\allowbreak over\_\allowbreak 6\_\allowbreak and\_\allowbreak envelope}).
+\end{proof}
+
+\section{Elliptic Coordinate-Ring \texorpdfstring{$\F_p[E_7]$}{F\_p[E\_7]} Paterson--Stockmeyer Annihilators}
+\label{sec:elliptic}
+
+We finally lift holonomic composition recovery from $\F_p[X]$ to the Dedekind coordinate ring $\F_p[E_7] = \F_p[x, y] / (y^2 - x^3 - 7)$ of the smooth elliptic curve $E_7: y^2 = x^3 + 7$ ($\operatorname{char} \F_p = p \notin \{2, 3, 7\}$, e.g.\ \texttt{secp256k1}). Regular functions $f(x, y) = f_0(x) + y f_1(x) \in \F_p[E_7]$ are graded by pole order at the point at infinity $\calO$, with Riemann--Roch space $H^0(E_7, \calO(k\calO))$ having basis $\{1, x, y, x^2, xy, \dots\}$ of exact dimension $k$ for every $k \ge 1$ (reflecting the genus-$1$ Weierstrass gap at pole order $1$)~\cite{silverman2009arithmetic}.
+
+\begin{theorem}[Fuss--Catalan Uniformizer and Genus-$1$ Elliptic Holonomic Annihilators]
+\label{thm:elliptic}
+Let $p \notin \{2, 3, 7\}$ so that $E_7: y^2 = x^3 + 7$ is smooth over $\F_p$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Division-free Fuss--Catalan uniformizer and invariant derivation:} Setting the local uniformizer $t = x / y$ at $\calO$ defines a unique power series $w(t) = \sum_{k \ge 1} \frac{1}{k}\binom{3k-2}{k-1} 7^k t^{6k} = 7 t^6 + 98 t^{12} + 2401 t^{18} + 72030 t^{24} + \dots \in t^6 \Z[[t]]$ satisfying $w(1 - w)^2 = 7 t^6$, such that
+\begin{equation}
+x(t) = t^{-2}(1 - w(t)), \qquad y(t) = t^{-3}(1 - w(t)).
+\label{eq:fuss_catalan}
+\end{equation}
+The regular derivation $D(x) = 2y$, $D(y) = 3x^2$ annihilates $y^2 - x^3 - 7$ identically, raises $\calO$-adic pole order by at most $1$, and acts on $\F_p((t))$ via
+\begin{equation}
+D = \Bigl(-1 + \frac{21 t^6}{(1 - w(t))^2}\Bigr) \frac{d}{dt}.
+\label{eq:ell_D}
+\end{equation}
+\item \emph{Genus-$1$ downward Riemann--Roch staircase:} Let $Q_R(x, y) F_0(x, y) = P(h(x, y))$ in $\F_p[E_7]$, where $F_0, Q_R, h$ are $\calO$-adically monic regular functions of pole orders $L_{\mathrm{ell}}, R_{\mathrm{ell}}, r_{\mathrm{ell}}$ ($L_{\mathrm{ell}} + R_{\mathrm{ell}} = s r_{\mathrm{ell}}$, $r_{\mathrm{ell}} \ge 2$, $R_{\mathrm{ell}} \ge 1$, $P$ monic of degree $s$, $\gcd(s, p) = 1$, $p > 2 r_{\mathrm{ell}}$, and $1 + j s \not\equiv 0 \pmod p$ for $0 \le j < m$). Consider an order-$m$ differential operator $\calL_{\mathrm{ell}} = \sum_{j=0}^{m} A_j(x, y) D^j$ with downward pole-order profile $A_j \in H^0(E_7, \calO((B - j)\calO))$ ($B \ge m + 1$). Then:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item the unknown count is $N_{\mathrm{col}}^{\mathrm{ell}} = \sum_{j=0}^{m} (B - j) = (m + 1) B - \frac{m(m+1)}{2}$;
+\item clearing $(Q_R)^{m + 1/s}$ from $\calL_{\mathrm{ell}}(F_0^{1/s})$ produces a regular function in $H^0(E_7, \calO((B + m R_{\mathrm{ell}} + r_{\mathrm{ell}})\calO))$ with uniform cleared pole order across every $0 \le j \le m$:
+\[
+(B - j) + (m - j) R_{\mathrm{ell}} + \bigl(r_{\mathrm{ell}} + j(R_{\mathrm{ell}} + 1)\bigr) = B + m R_{\mathrm{ell}} + r_{\mathrm{ell}};
+\]
+\item evaluating $t^{B + L_{\mathrm{ell}}/s} \calL_{\mathrm{ell}}(F_0^{1/s}) \equiv 0 \pmod{t^{2 r_{\mathrm{ell}} - m}}$ yields a $(2 r_{\mathrm{ell}} - m) \times N_{\mathrm{col}}^{\mathrm{ell}}$ linear system (with exact Weierstrass-gap non-constant-kernel guard $2 r_{\mathrm{ell}} - m \ge B + m R_{\mathrm{ell}} + r_{\mathrm{ell}} + 1$) whose overdetermined kernel existence satisfies the exact finite-$m$ bound $m^2 R_{\mathrm{ell}} + m R_{\mathrm{ell}} + r_{\mathrm{ell}} + \frac{m(3m+1)}{2} < m r_{\mathrm{ell}}$ and restores the sharp integer-order ceiling $R_{\mathrm{ell}} < r_{\mathrm{ell}}/6$ (continuous envelope $(3 - 2\sqrt{2}) r_{\mathrm{ell}}$).
+\end{itemize}
+\item \emph{Divisibility and blind $x$-norm intersection recovery:} Assume $Q_R$ has simple finite zeros on $E_7(\overline{\F}_p)$ disjoint from those of $H = h + \frac{c_{s-1}}{s}$. Then every kernel operator annihilating the cleared function satisfies $Q_R \mid A_m$ in $\F_p[E_7]$. For any kernel basis yielding leading operators $A_m^{(1)}, \dots, A_m^{(d)} \in \F_p[E_7]$ whose cofactors $C^{(i)} = A_m^{(i)} / Q_R$ satisfy $\gcd_{1 \le i \le d} N_{E_7/\mathbb{P}^1}(C^{(i)}) = 1$ in $\F_p[x]$, the norm $g(x) = \gcd_i N_{E_7/\mathbb{P}^1}(A_m^{(i)})$ equals $(-1)^{R_{\mathrm{ell}}} N(Q_R)$ of degree $R_{\mathrm{ell}}$, and the unique monic cofactor $Q_R = q_0(x) + y q_1(x) \in H^0(E_7, \calO(R_{\mathrm{ell}}\calO))$ is recovered linearly as the 1D kernel of $A_m^{(i)} \cdot \overline{\widetilde{Q}} \equiv 0 \pmod{g(x)}$, where $\overline{\widetilde{Q}} = \tilde{q}_0 - y \tilde{q}_1$. Once $F = Q_R F_0$ is formed, $\calO$-adic $s$-th root projection onto $H^0(E_7, \calO(r_{\mathrm{ell}}\calO))$ recovers $h$ up to the additive constant $c_{s-1}/s$ and sequentially recovers $P$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $x = t y$ into $y^2 = x^3 + 7$ gives $y^2(1 - t^3 y) = 7$. Setting $1 - w = t^3 y$ yields $t^{-6}(1 - w)^2 w = 7$, i.e.\ $w(1 - w)^2 = 7 t^6$, whose unique formal power-series solution by Lagrange inversion has $[t^{6k}] w = \frac{1}{k}\binom{3k-2}{k-1} 7^k$. Then $y = t^{-3}(1 - w)$ and $x = t y = t^{-2}(1 - w)$. For $D(x) = 2y, D(y) = 3x^2$, $D(y^2 - x^3 - 7) = 2y(3x^2) - 3x^2(2y) = 0$ identically (\texttt{E7\_\allowbreak invariant\_\allowbreak derivation\_\allowbreak annihilates\_\allowbreak curve}), and
+\[
+D(t) = D(x/y) = \frac{y D(x) - x D(y)}{y^2} = \frac{2 y^2 - 3 x^3}{y^2} = \frac{21 - (x^3 + 7)}{y^2} = -1 + \frac{21 t^6}{(1 - w)^2},
+\]
+verified algebraically in \texttt{E7\_\allowbreak invariant\_\allowbreak derivation\_\allowbreak t\_\allowbreak formula} and \texttt{E7\_\allowbreak fuss\_\allowbreak catalan\_\allowbreak cubic\_\allowbreak uniformizer\_\allowbreak identity}.
+
+(2) Because $D(x) = 2y$ shifts pole order $2 \mapsto 3$ and $D(y) = 3x^2$ shifts $3 \mapsto 4$, $D$ raises pole order by at most $1$ on every regular function. Hence $D^j(Q_R^{-1/s} H) = Q_R^{-j - 1/s} P_j$ where $P_j \in \F_p[E_7]$ has pole order at most $r_{\mathrm{ell}} + j(R_{\mathrm{ell}} + 1)$. Unlike $\partial_X$ on $\mathbb{P}^1$ (which lowers degree by $1$ and matches an upward staircase $\deg A_j \le B + j$), $D$ on $E_7$ raises pole order by $1$ and matches a \emph{downward} staircase $A_j \in H^0(E_7, \calO((B - j)\calO))$, conserving $(B - j) + (m - j) R_{\mathrm{ell}} + (r_{\mathrm{ell}} + j(R_{\mathrm{ell}} + 1)) = B + m R_{\mathrm{ell}} + r_{\mathrm{ell}}$ identically (\texttt{elliptic\_\allowbreak ring\_\allowbreak rr\_\allowbreak pole\_\allowbreak and\_\allowbreak col\_\allowbreak conservation}). Because $B - j \ge 1$ and $B + m R_{\mathrm{ell}} + r_{\mathrm{ell}} \ge 1$, the Riemann--Roch dimension formula $\dim H^0(E_7, \calO(K\calO)) = K$ applies with zero off-by-one discrepancy. The shifted series $t^{B + L_{\mathrm{ell}}/s} \calL_{\mathrm{ell}}(F_0^{1/s})$ has $2 r_{\mathrm{ell}} - m$ valid Taylor coefficients (because $D(t)$ is a unit in $\F_p[[t]]$, all $2 r_{\mathrm{ell}}$ rows hold without precision loss; retaining $2 r_{\mathrm{ell}} - m$ aligns with Theorem~\ref{thm:ps}). The Weierstrass-gap condition $2 r_{\mathrm{ell}} - m \ge B + m R_{\mathrm{ell}} + r_{\mathrm{ell}} + 1$ ensures that only the zero regular function vanishes to order $2 r_{\mathrm{ell}} - m$ beyond its leading pole. Eliminating $B$ from $B + m R_{\mathrm{ell}} + r_{\mathrm{ell}} < N_{\mathrm{col}}^{\mathrm{ell}} < 2 r_{\mathrm{ell}} - m$ yields $m^2 R_{\mathrm{ell}} + m R_{\mathrm{ell}} + r_{\mathrm{ell}} + \frac{m(3m+1)}{2} < m r_{\mathrm{ell}}$, implying $6 R_{\mathrm{ell}} < r_{\mathrm{ell}}$ and $6 R_{\mathrm{ell}} r_{\mathrm{ell}} < r_{\mathrm{ell}}^2 + R_{\mathrm{ell}}^2$ by Theorem~\ref{thm:ps}(3).
+
+(3) At any simple finite zero $P_0 \in E_7(\overline{\F}_p)$ of $Q_R$, $D(Q_R)(P_0) \neq 0$ (since $D$ is a nonvanishing invariant derivation on smooth $E_7$) and $H(P_0) \neq 0$, while $1 + j s \not\equiv 0 \pmod p$ makes the leading pole prefactor nonzero, forcing $Q_R \mid A_m^{(i)}$ in the Dedekind domain $\F_p[E_7]$. Writing $A_m^{(i)} = Q_R C^{(i)}$, the hypothesis $\gcd_i N(C^{(i)}) = 1$ forces $g(x) = \gcd_i N(A_m^{(i)}) = (-1)^{R_{\mathrm{ell}}} N(Q_R)$ of degree $R_{\mathrm{ell}}$ and ensures the $C^{(i)}$ share no common zero on $E_7(\overline{\F}_p)$. Any $\widetilde{Q} \in H^0(E_7, \calO(R_{\mathrm{ell}}\calO))$ satisfying $A_m^{(i)} \overline{\widetilde{Q}} \equiv 0 \pmod{N(Q_R)}$ for all $i$ obeys $C^{(i)} \overline{\widetilde{Q}} \equiv 0 \pmod{\overline{Q_R}}$ in $\F_p[E_7]$, hence $\operatorname{div}_0(\widetilde{Q}) \ge \operatorname{div}_0(Q_R)$, forcing $\widetilde{Q} / Q_R \in H^0(E_7, \calO_{E_7}) = \F_p$.
+\end{proof}
+
+\section{Deterministic \texorpdfstring{$256$}{256}-Bit Verification over \texttt{secp256k1}}
+\label{sec:verify}
+
+All five theorems are replayed end-to-end offline using pure standard-library $256$-bit exact arithmetic over $\F_{p_{\mathrm{secp}}}$ ($p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$) in \texttt{verifiers/\allowbreak verify\_\allowbreak holonomic\_\allowbreak paterson\_\allowbreak stockmeyer\_\allowbreak lattes.py} (bundled in the submission archive as \texttt{anc/\allowbreak verify\_\allowbreak holonomic\_\allowbreak paterson\_\allowbreak stockmeyer\_\allowbreak lattes.py}, executed under \texttt{python3 -O} with explicit \texttt{RuntimeError} checks in $\approx 10\text{ s}$, writing \texttt{holonomic\_\allowbreak paterson\_\allowbreak stockmeyer\_\allowbreak lattes\_\allowbreak receipt.json}). Table~\ref{tab:verify_summary} summarizes the replayed $256$-bit blind recoveries, random controls, and live asymmetric \texttt{secp256k1} curve-ring exclusions.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Audit Family & Regime over $\F_{p_{\mathrm{secp}}}$ & Matrix & Blind Recovery & Control / Live Rank \\
+\midrule
+Thm~\ref{thm:powersums} (Indicial) & $\alpha \in \{\pm 1/7\}$, $d=12, r=2, s=3$ ($A \parallel U_s$) & $31 \times 26$ & $2/2$ sign-separated & wrong-sign coprime \\
+Thm~\ref{thm:powersums} ($q$-free) & $t=2, d=3, R=2, s=3$, $256$-bit $q_1, q_2$ & $45 \times 42$ & $Q_R, H_1 H_2, q_1, q_2$ exact & $42/42$ rand.\ full rank \\
+Thm~\ref{thm:ps} (Poly PS) & $4$ tuples $(r,R,s)$ ($r \in \{24,30,48,72\}$) & $44\times 40$--$141\times 130$ & $4/4$ exact $(Q_R, h, P)$ & $4/4$ rand.\ full rank \\
+Thm~\ref{thm:ps} (Rat./Block) & $r=45, R=3, s=10$ ($r_v=6$; $\rho=5$) & $75\times 74$, $77\times 74$ & $2/2$ exact $Q_R$ & $2/2$ $74/74$ full rank \\
+Thm~\ref{thm:ps} (Unknown $Q$) & $r=12$, random $Q \in \F_{p_{\mathrm{secp}}}^*$; Newton $L=256$ & $\deg 13, 14$ $\gcd$ & $Q$ exact; Newton exact & reduced $\gcd = 1$ \\
+Thm~\ref{thm:wronskian} (Wronskian) & Latt\`es $m \in \{2,\dots,7\}$, sqfree, power & $4\times 5$--$73\times 50$ & $10/10$ exact $(W, P)$ & $10/10$ rand.\ rejected \\
+Thm~\ref{thm:dualplace} (Dual-place) & $r_v=r/2$ ($r=32,48,64$), $3r/4$, $\delta=0$ & $61\times 58$--$125\times 118$ & $5/5$ exact $(Q_R, W, P)$ & $5/5$ rand.\ full rank \\
+Thm~\ref{thm:elliptic} ($\F_p[E_7]$) & $r_{\mathrm{ell}} \in \{35,42,51,60\}$, $R_{\mathrm{ell}} \in \{3,4,5,7\}$ & $67\times 66$--$117\times 114$ & $4/4$ exact $(Q_R, h, P)$ & $4/4$ rand.\ full rank \\
+Thm~\ref{thm:elliptic} (Live $E_7$) & $F_S(x,y)$ on $Q+[k]G$ ($N=60$ $10$ divs; $N=105$) & $69 \times 66$ ($R_{\mathrm{ell}}=3$) & $10/10$ divs excluded & $66/66$ live full rank \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Complete offline $256$-bit verification ledger replayed by \texttt{verifiers/\allowbreak verify\_\allowbreak holonomic\_\allowbreak paterson\_\allowbreak stockmeyer\_\allowbreak lattes.py} (\texttt{anc/} in the submission archive) in $\approx 10\text{ s}$ ($10.284\text{ s}$ recorded in receipt, \texttt{0} failures, \texttt{python3 -O}). Row~3 tuples are $(r,R,s) \in \{(24,2,15),(30,3,20),(48,5,18),(72,8,12)\}$; Row~6 tests Latt\`es $m \in \{2,3,4,5,6,7\}$ ($m=3$ at $s=4,6$), squarefree $\delta \in \{0,4\}$, and shifted power.}
+\label{tab:verify_summary}
+\end{table}
+
+\begin{remark}[Asymptotic Scaling via Newton Power Sums and PM-Basis Arithmetic]
+Because the linear differential-operator matrices have dimensions bounded by $O(r)$ independent of $s$ and $L$, pairing the $O(L r)$ Newton power-sum top-$2r$ extractor with fast Pad\'e--Hermite / PM-basis solvers~\cite{beckermann1994uniform,giorgi2003complexity} reduces the total field-operation complexity to $\widetilde{O}(L r + m^\omega r)$. All verified certificates reported in Table~\ref{tab:verify_summary} come exclusively from the self-contained pure-Python offline suite bundled in \texttt{anc/}.
+\end{remark}
+
+\section{Modular Zero-Explicit-Import Multi-Kernel Lean 4.37.1 Formalization}
+\label{sec:lean}
+
+The algebraic conservation identities, integer-order sharp thresholds ($R < r/6$ and $r/d < 1/72$), $s \le 4$ impossibility, universal differential-ring Wronskian factorizations and uniqueness identity, Latt\`es overdeterminacy bounds, coefficientwise Euler valuation preservation, dual-place row conservation, $E_7$ invariant-derivation/Fuss--Catalan algebraic identities, and genus-$1$ Riemann--Roch downward-staircase conservation are formalized in four modular standalone zero-explicit-import (implicit \texttt{Init} only) Lean~4.37.1~\cite{demoura2021lean4} leaves under \texttt{lean\_\allowbreak bundle/\allowbreak holonomic\_\allowbreak paterson\_\allowbreak stockmeyer\_\allowbreak lattes/}, while power-series root extraction, Lagrange inversion, and $\F_p$ matrix ranks are verified over $\F_{p_{\mathrm{secp}}}$ in Section~\ref{sec:verify}. Measuring active LOC strictly as comment-stripped, non-blank lines of Lean code, every leaf sits below $250$ active lines ($178$--$244$, total $862$). All $25$ exported theorems carry literal empty axiom footprint \texttt{[]}, and the repository audit script \texttt{verifiers/\allowbreak verify\_\allowbreak multikernel.py} checks every leaf across four independent verification stages and three distinct kernel implementations (\texttt{lean} 4.37.1, \texttt{lean4checker} paranoid mode, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}; Table~\ref{tab:lean_summary}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Lean 4.37.1 Leaf Module (\texttt{holonomic\_paterson\_stockmeyer\_lattes/}) & Active LOC & Exported Thms & Axioms \\
+\midrule
+\texttt{HolonomicPowerSumAndIndicial.lean} (Thm~\ref{thm:powersums}) & $244$ & $7$ & \texttt{[]} \\
+\texttt{PatersonStockmeyerThreshold.lean} (Thm~\ref{thm:ps}) & $178$ & $7$ & \texttt{[]} \\
+\texttt{WronskianLattesDiffRing.lean} (Thm~\ref{thm:wronskian}) & $208$ & $4$ & \texttt{[]} \\
+\texttt{DualPlaceAndEllipticFussCatalan.lean} (Thms~\ref{thm:wronskian}--\ref{thm:elliptic}) & $232$ & $7$ & \texttt{[]} \\
+\midrule
+\textbf{Total} & \textbf{$862$} & \textbf{$25$} & \textbf{\texttt{[]}} \\
+\bottomrule
+\end{tabular}
+\caption{Modular standalone zero-explicit-import Lean~4.37.1 formalization for Paper~XV (comment-stripped active LOC strictly $\le 250$ per leaf, $25$ exported theorems, $0$ warnings, $0$ \texttt{sorry}, literal \texttt{[]} axiom footprint across all four verification stages).}
+\label{tab:lean_summary}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "elapsed_sec": 0.7,
+  "elapsed_sec": 0.704,
   "live_secp256k1_zeta_checks": "8/8 exact (add, omega, sym_sum, sym_diff, H_3, conjugation, phi_3 pullback)",
   "live_secp256k1_sylvester_ranks": {
     "raw": 8,

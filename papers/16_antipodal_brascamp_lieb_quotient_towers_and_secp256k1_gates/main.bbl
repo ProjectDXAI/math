@@ -1,0 +1,172 @@
+\begin{thebibliography}{10}
+
+\bibitem{ball1989volumes}
+Keith Ball.
+\newblock Volumes of sections of cubes and related problems.
+\newblock In {\em Geometric Aspects of Functional Analysis (1987--88)}, volume
+  1376 of {\em Lecture Notes in Mathematics}, pages 251--260. Springer, 1989.
+
+\bibitem{barthe1998reverse}
+Franck Barthe.
+\newblock On a reverse form of the {Brascamp--Lieb} inequality.
+\newblock {\em Inventiones Mathematicae}, 134(2):335--361, 1998.
+
+\bibitem{barton2026paper8}
+T.~J. Barton.
+\newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
+  $p^{1/3}(\log p)^3$ and unconditional exponential circuit lower bounds on
+  compressed elliptic curve public keys.
+\newblock HexagonMath preprint \texttt{hexagon:2612.07418} (DXRG Paper VIII),
+  2026.
+
+\bibitem{barton2026paper13}
+T.~J. Barton.
+\newblock Curve-fiber reduction, tame arrangement cohomology vanishing, and the
+  unconditional multi-limb tower beyond $p^{5/16}$ on \texttt{secp256k1}.
+\newblock Manuscript under review, \texttt{hexagon:2612.08881} (DXRG Paper
+  XIII), 2026.
+
+\bibitem{barton2026paper11}
+T.~J. Barton.
+\newblock Explicit root-defect ideals for unrestricted border arithmetic
+  circuits, log-free schatten-moment and character-correlation bounds, and
+  effective $n^{1/6}$-regime threshold-circuit lower bounds on prime-order
+  elliptic curves.
+\newblock Manuscript under review, \texttt{hexagon:2612.07414} (DXRG Paper XI),
+  2026.
+
+\bibitem{blichfeldt1914new}
+Hans~F. Blichfeldt.
+\newblock A new principle in the geometry of numbers, with some applications.
+\newblock {\em Transactions of the American Mathematical Society},
+  15(3):227--235, 1914.
+
+\bibitem{brascamp1976best}
+Herm~Jan Brascamp and Elliott~H. Lieb.
+\newblock Best constants in {Young}'s inequality, its converse, and its
+  generalization to more than three functions.
+\newblock {\em Advances in Mathematics}, 20(2):151--173, 1976.
+
+\bibitem{carlen2010trace}
+Eric~A. Carlen.
+\newblock Trace inequalities and quantum entropy: an introductory course.
+\newblock In {\em Entropy and the Quantum}, volume 529 of {\em Contemporary
+  Mathematics}, pages 73--140. American Mathematical Society, 2010.
+
+\bibitem{sec2_2010}
+{Certicom Research}.
+\newblock {SEC 2}: Recommended elliptic curve domain parameters, version 2.0.
+\newblock Standards for Efficient Cryptography Group, January 27, 2010,
+  \url{https://www.secg.org/sec2-v2.pdf}, 2010.
+
+\bibitem{cohn2003new}
+Henry Cohn and Noam Elkies.
+\newblock New upper bounds on sphere packings {I}.
+\newblock {\em Annals of Mathematics}, 157(2):689--714, 2003.
+
+\bibitem{cohn2017sphere}
+Henry Cohn, Abhinav Kumar, Stephen~D. Miller, Danylo Radchenko, and Maryna
+  Viazovska.
+\newblock The sphere packing problem in dimension 24.
+\newblock {\em Annals of Mathematics}, 185(3):1017--1033, 2017.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{edmonds1965minimum}
+Jack Edmonds.
+\newblock Minimum partition of a matroid into independent subsets.
+\newblock {\em Journal of Research of the National Bureau of Standards, Section
+  B}, 69B(1--2):67--72, 1965.
+
+\bibitem{forster2002linear}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{fu2013weil}
+Lei Fu and Daqing Wan.
+\newblock A class of incomplete character sums.
+\newblock {\em Quarterly Journal of Mathematics}, 65(4):1195--1211, 2014.
+
+\bibitem{gohberg1970theory}
+Israel~C. Gohberg and Mark~G. Krein.
+\newblock {\em Theory and Applications of {Volterra} Operators in {Hilbert}
+  Space}.
+\newblock American Mathematical Society, 1970.
+
+\bibitem{goldmann1992majority}
+Mikael Goldmann, Johan H{\aa}stad, and Alexander Razborov.
+\newblock Majority gates vs.\ general weighted threshold gates.
+\newblock {\em Computational Complexity}, 2(4):277--300, 1992.
+
+\bibitem{hajnal1993threshold}
+Andr{\'a}s Hajnal, Wolfgang Maass, Pavel Pudl{\'a}k, M{\'a}ri{\'o} Szegedy, and
+  Gy{\"o}rgy Tur{\'a}n.
+\newblock Threshold circuits of bounded depth.
+\newblock {\em Journal of Computer and System Sciences}, 46(2):129--154, 1993.
+
+\bibitem{lagarias1990korkin}
+Jeffrey~C. Lagarias, Hendrik W.~Lenstra Jr., and Claus-Peter Schnorr.
+\newblock Korkin--{Zolotarev} bases and successive minima of a lattice and its
+  reciprocal lattice.
+\newblock {\em Combinatorica}, 10(4):333--348, 1990.
+
+\bibitem{lieb1990gaussian}
+Elliott~H. Lieb.
+\newblock Gaussian kernels have only {Gaussian} maximizers.
+\newblock {\em Inventiones Mathematicae}, 102(1):179--208, 1990.
+
+\bibitem{marchenko1967distribution}
+Vladimir~A. Marchenko and Leonid~A. Pastur.
+\newblock Distribution of eigenvalues for some sets of random matrices.
+\newblock {\em Mathematics of the USSR-Sbornik}, 1(4):457--483, 1967.
+
+\bibitem{martinet2003perfect}
+Jacques Martinet.
+\newblock {\em Perfect Lattices in {Euclidean} Spaces}.
+\newblock Springer, 2003.
+
+\bibitem{perelmuter1963}
+G.~I. Perel'muter.
+\newblock On certain character sums.
+\newblock {\em Uspekhi Matematicheskikh Nauk}, 18(2 (110)):145--149, 1963.
+
+\bibitem{pichorides1972best}
+Stylianos~K. Pichorides.
+\newblock On the best values of the constants in the theorem of {M. Riesz},
+  {Zygmund} and {Kolmogorov}.
+\newblock {\em Studia Mathematica}, 44(2):165--179, 1972.
+
+\bibitem{riesz1927fonctions}
+Marcel Riesz.
+\newblock Sur les fonctions conjugu{\'e}es.
+\newblock {\em Mathematische Zeitschrift}, 27(1):218--244, 1927.
+
+\bibitem{santalo2004integral}
+Luis~A. Santal{\'o}.
+\newblock {\em Integral Geometry and Geometric Probability}.
+\newblock Cambridge University Press, 2nd edition, 2004.
+
+\bibitem{schmidt1968asymptotic}
+Wolfgang~M. Schmidt.
+\newblock Asymptotic formulae for point lattices of bounded determinant and
+  subspaces of bounded height.
+\newblock {\em Duke Mathematical Journal}, 35(2):327--339, 1968.
+
+\bibitem{sherstov2008halfspace}
+Alexander~A. Sherstov.
+\newblock Halfspace matrices.
+\newblock {\em Computational Complexity}, 17(2):149--178, 2008.
+
+\bibitem{weil1948exponential}
+Andr{\'e} Weil.
+\newblock On some exponential sums.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  34(5):204--207, 1948.
+
+\end{thebibliography}

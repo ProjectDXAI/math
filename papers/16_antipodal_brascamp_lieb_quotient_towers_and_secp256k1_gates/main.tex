@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Log-Free Binary Schatten Bounds, Antipodal Brascamp-Lieb Symmetrization, Dual-Fourier Cube Slicing, and Concrete Multi-Quadrillion Depth-2 Threshold Lower Bounds on secp256k1},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MAJ}{\mathsf{MAJ}}
+\newcommand{\THR}{\mathsf{THR}}
+\newcommand{\TC}{\mathsf{TC}^0}
+
+\title{\Large\textbf{Log-Free Binary Schatten Bounds, Antipodal Brascamp--Lieb Symmetrization,}\\
+\Large\textbf{Dual-Fourier Cube Slicing, and Concrete Multi-Quadrillion Depth-2}\\
+\Large\textbf{Threshold Lower Bounds on \texttt{secp256k1}}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Explicit depth-$2$ threshold circuit ($\MAJ \circ \THR$, an unweighted top majority gate over $G$ real-weighted bottom linear threshold gates) lower bounds on prime-field elliptic-curve predicates previously split into two regimes: asymptotic multi-limb towers with non-explicit sheaf Betti constants, and concrete fixed-binary bounds degraded by P\'olya--Vinogradov and nuclear-norm logarithmic losses. We establish concrete, zero-hidden-constant $\MAJ \circ \THR$ gate lower bounds on live $256$-bit \texttt{secp256k1} ($E_0: Y^2 = X^3 + 7$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$) in two layers: an unconditional, self-contained, zero-parameter bound on standard $256$-bit binary coordinates, and multi-limb affine bounds across $r = 13, \dots, 18$ conditional on $162$ externally computed per-rank lattice-count upper bounds $K[s]$ archived in \texttt{anc/secp256k1\_k\_certificates.json}. The arguments are accompanied by six standalone zero-explicit-import (implicit \texttt{Init}) Lean~4.37.1 leaves~\cite{demoura2021lean4} verifying $37$ discrete arithmetic, combinatorial, and order-theoretic lemmas ($1{,}234$ active lines, $146$--$249$ lines per leaf, literal empty axiom footprint \texttt{[]}) and a pure-Python $50$-digit outward-rounded \texttt{Decimal} verifier (\texttt{anc/verify\_antipodal\_bl\_quotient\_towers.py}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Unconditional Zero-Parameter Log-Free Binary \texttt{secp256k1} Bounds (Section~\ref{sec:zeroparam}):} Embedding the standard binary matrix $K_0[u,v] = \chi_2((x_0 + 2^{128}u + v)^3 + 7 \bmod p_{\mathrm{secp}})$ on $\{0,1\}^{128} \times \{0,1\}^{128}$ inside a De la Vall\'ee Poussin trapezoid matrix $\widetilde{K}$ eliminates all random parameters and logarithmic losses. Proving signed-staircase Schatten-$p$ extremality ($\sigma_q(T_L^{\pm}) = \csc((2q-1)\pi/(2L))$, $C_{4/3}(2^{128}) \le 1.915505$) together with discrete second-difference variation bounds ($B_{\mathrm{tot}} \le 8/\alpha + 16$), zero off-diagonal Weil degeneracy, and a repaired $2\text{D}$ Solinas split ($|q|, |r| \le 2^{64}$) yields $S_4(K_0) \le 237.909116\, L^3$, $\|K_0\|_{S_4} \le 3.927379\, p_{\mathrm{secp}}^{3/8}$, deterministic literal gate bounds $G(\phi_0) > 570.91\text{M}$ ($> 2^{29.0887}$) for every $x_0 \in \F_{p_{\mathrm{secp}}}$, and $G(f_\xi) > 363.45\text{M}$ ($> 2^{28.4372}$) for every fixed nonzero $\xi \in \F_{p_{\mathrm{secp}}}^\times$.
+\item \textbf{Antipodal Symmetrized Brascamp--Lieb, Water-Filling, and Dual-Fourier Cube Slicing (Section~\ref{sec:antipodal_dfbl}):} Pairing antipodal shifts $(z, -z)$ on $[-H, H]^r$ proves $d_+^2 + d_-^2 \le z^2$ for $|z| \le 2H$, halving the Gaussian Brascamp--Lieb exponent ($\sigma \mapsto \sqrt{2}\sigma$) under a Cauchy--Schwarz shrink-radius guard on $\mathbf{1}^\perp$ paired with a greedy water-filling adaptive cap $W^\star \ge W_0$. For subspaces $V \ni \mathbf{1}$ ($c_i = \|P_V e_i\|_2^2 \ge 1/r$), combining the primal and dual-Fourier Brascamp--Lieb bounds with both-endpoint concave chord-gap padding ($4\min(s_1 x, s_2(w-x)) \le (s_1 + s_2)w$) certifies a continuous, zero-discretization-error cube-slicing envelope.
+\item \textbf{Primal--Dual Orbit Towers, Sub-$\sqrt{2}$ Fundamental Vectors, and Exact-Collar Ladders (Section~\ref{sec:towers}):} Fusing primitive sublattice counts of $A_{r-1}$ with their orthogonal complements in $A_{r-1}^*$ ($\det L^\perp = \det L / \sqrt{r}$), classifying $A_{r-1}$ primitive orbits through $S \le 6$, establishing exhaustive $4$-shell strict ordering of $A_{r-1}^*$ for all $r \ge 13$, proving $\|v\|_2^2 \ge 2$ for every non-fundamental vector of $A_{p-1}^*$ ($p \ge 2$) with quotient projection $\pi_{v^\perp}(A_{p-1}^*) \cong A_{k-1}^* \oplus A_{p-k-1}^*$, and combining indexed $1\text{D}$ half-$\gamma$ coset enclosures with exact-collar HKZ floors and nested $8$-rung geometric ladders supplies the geometric-analytic primitives underlying the $K[s]$ upper-bound engine.
+\item \textbf{Conditional Multi-Quadrillion \texttt{secp256k1} Certificates and Lieb--Crofton Anatomy (Section~\ref{sec:certificates}):} Conditional on the $162$ externally computed $K[s]$ inputs in \texttt{anc/\allowbreak secp256k1\_\allowbreak k\_\allowbreak certificates.json}, $50$-digit outward-rounded recomputation establishes concrete $\MAJ \circ \THR$ gate lower bounds exceeding $24.4202\text{Q}$ at $r = 13$ ($M = 920$), $28.5059\text{Q}$ at $r = 14$ ($M = 565$), $32.2423\text{Q}$ ($> 2^{54.83980}$, within $0.00025$ bits of the Catalan benchmark) at $r = 15$ ($M = 370$), $24.8460\text{Q}$ ($> 2^{54.46386}$) on the exact $8$-bit byte-aligned Boolean rung $r = 16$ ($256^{16} = 2^{128}$), $13.5832\text{Q}$ at $r = 17$ ($M = 184$), and $8.0825\text{Q}$ at $r = 18$ ($M = 138$). Finally, we isolate the $1.6071$-bit per-copy separation at $r = 16$ between Lieb's worst-case diagonal-pair maximizer ($4.0000$ bits) and the unconstrained Haar Crofton integral on $\mathrm{Gr}(8, 16)$ ($2.3929$ bits; $2.4338$ bits on $\mathbf{1}$-containing $\mathrm{Gr}(7, 15)$).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Computational Complexity (\texttt{cs.CC}); Number Theory (\texttt{math.NT}); Metric Geometry (\texttt{math.MG}); Combinatorics (\texttt{math.CO}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction, Circuit Model, and Signed-Staircase Extremality}
+\label{sec:intro}
+
+We study depth-$2$ threshold circuits of the class $\MAJ \circ \THR$~\cite{goldmann1992majority,hajnal1993threshold,forster2002linear,sherstov2008halfspace} computing Boolean matrices $F \in \{-1, +1\}^{L \times L}$ indexed by bipartitioned inputs $(u, v) \in [L] \times [L]$ (identifying $[L] = \{0, 1, \dots, L - 1\}$ with $\{0, 1\}^n$ when $L = 2^n$, or with the promise subset $[0, M)^r$ of a Boolean cube when $L = M^r$). Specifically, a $\MAJ \circ \THR$ circuit of size $G$ consists of:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item $G$ bottom linear threshold gates $T_1, \dots, T_G \in \{-1, +1\}^{L \times L}$, where each gate $T_j[u, v] = \sgn(\langle \alpha_j, \iota(u) \rangle + \langle \beta_j, \iota(v) \rangle - \theta_j)$ has arbitrary real weights $(\alpha_j, \beta_j, \theta_j)$ (taking $\sgn(0) = +1$, where $\iota$ is the input encoding), and
+\item a single \emph{unweighted} top majority gate $\MAJ_G$ (equivalently, an integer-weighted top majority gate counted with total weight $G = \sum_j |w_j|$), computing $F[u, v] = \sgn\bigl(\sum_{j=1}^G T_j[u, v]\bigr)$ with unit margin $F[u, v] \sum_{j=1}^G T_j[u, v] \ge 1$ everywhere.
+\end{itemize}
+If even $G$ with tie-breaking $\sum_{j=1}^G T_j[u, v] = 0 \mapsto +1$ (or $\{0, 1\}$-valued bottom gates under an unweighted median threshold $\lceil G/2 \rceil$) is permitted, appending one constant $+1$ gate $T_0 = J_L$ restores unit margin $F[u, v](1 + \sum_{j=1}^G T_j[u, v]) \ge 1$ at the cost of at most $+1$ gate ($G + 1$ in place of $G$ below, negligible relative to $10^8$--$10^{16}$ gates). Allowing arbitrary real weights at the \emph{top} gate instead defines $\THR \circ \THR$, to which the unweighted discriminator bound below does not apply~\cite{goldmann1992majority}.
+
+Throughout, for any complex matrix $K \in \C^{L \times L}$ and integer $r \ge 1$, we write $S_{2r}(K) := \Tr((K K^*)^r)$ and $\|K\|_{S_q} := (\sum_{j=1}^L \sigma_j(K)^q)^{1/q}$ for the Schatten-$q$ norm ($1 \le q < \infty$), where $\sigma_1(K) \ge \dots \ge \sigma_L(K) \ge 0$ are the singular values of $K$. For any prime $p$, we set $e_p(z) := \exp(2\pi i z / p)$.
+
+\begin{proposition}[Sign-Compatible Discriminator and Signed-Staircase Schatten-$p$ Extremality]
+\label{prop:staircase_extremality}
+Let $L \ge 2$, $r \in \Z_{\ge 1}$, and $p = 2r / (2r - 1) \in (1, 2]$. Define the signed lower-triangular staircase matrix $T_L^{\pm} \in \{-1, +1\}^{L \times L}$ by $T_L^{\pm}[i, j] = 2\mathbf{1}[i \ge j] - 1$ ($1 \le i, j \le L$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact signed-staircase spectrum:} The singular values of $T_L^{\pm}$ are identically
+\begin{equation}
+\label{eq:signed_staircase_sv}
+\sigma_q(T_L^{\pm}) \;=\; \csc\!\left(\frac{(2q - 1)\pi}{2L}\right), \qquad q = 1, 2, \dots, L.
+\end{equation}
+\item \emph{Extremality over all linear threshold matrices:} Every $\{-1, +1\}$ linear threshold matrix $T \in \{-1, +1\}^{L \times L}$ obeys $\|T\|_{S_p} \le \|T_L^{\pm}\|_{S_p} \le C_p(L)\, L$, where
+\begin{equation}
+\label{eq:cp_staircase}
+C_p(L) \;:=\; \left[2\!\left(\frac{2}{\pi}\right)^p (1 - 2^{-p})\zeta(p) \;+\; \left(1 - \left(\frac{2}{\pi}\right)^p\right) L^{1-p}\right]^{1/p}.
+\end{equation}
+In particular, $50$-digit outward-rounded evaluation yields $C_{4/3}(2^{128}) \le 1.915505$, $C_{4/3}(2) \le 2.128469$, and $C_{6/5}(2^{128}) \le 2.957206$.
+\item \emph{Sign-compatible Schatten discriminator:} For every $\MAJ \circ \THR$ circuit of size $G$ computing $F \in \{-1, +1\}^{L \times L}$ with unit margin and every nonzero real witness matrix $K \in \R^{L \times L}$ that is \emph{sign-compatible} with $F$ (meaning $F[u, v]\, K[u, v] \ge 0$ for all $(u, v) \in [L]^2$),
+\begin{equation}
+\label{eq:disc_schatten}
+G \;\ge\; \frac{\langle F, K \rangle}{C_p(L)\, L\, \|K\|_{S_{2r}}}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Direct matrix multiplication shows that $(T_L^{\pm})^{-1} = \frac{1}{2}(I_L - S_{\mathrm{anti}})$, where $S_{\mathrm{anti}}$ is the antiperiodic cyclic shift $(S_{\mathrm{anti}} w)_i = w_{i-1}$ for $2 \le i \le L$ and $(S_{\mathrm{anti}} w)_1 = -w_L$. Since $S_{\mathrm{anti}}$ is unitary with $S_{\mathrm{anti}}^L = -I_L$, the odd-frequency unitary discrete Fourier vectors $v_q[j] = L^{-1/2}\exp(i(2q - 1)\pi j / L)$ ($q = 1, \dots, L$) form an orthonormal eigenbasis of $S_{\mathrm{anti}}$ with eigenvalues $\zeta_q = \exp(-i(2q - 1)\pi / L)$. Hence $(T_L^{\pm})^{-1}$ is normal with eigenvalues $\frac{1}{2}(1 - \zeta_q)$ of modulus $|\sin((2q - 1)\pi / (2L))|$, giving $\sigma_q(T_L^{\pm}) = \csc((2q - 1)\pi / (2L))$~\cite{riesz1927fonctions,gohberg1970theory,pichorides1972best}.
+
+(2) Given any linear threshold matrix $T[u, v] = \sgn(a_u + b_v - \theta)$, sort the columns so $b_{v_1} \le \dots \le b_{v_L}$ (a right permutation preserves singular values). Every row is now monotone non-decreasing in $\{-1, +1\}$, hence equals either a row of $T_L^{\pm}$ or the all-$(-1)$ vector (negating any all-$(-1)$ row via a left diagonal sign matrix turns it into the all-$(+1)$ row of $T_L^{\pm}$ without changing singular values). Letting $m_i \in \Z_{\ge 0}$ ($\sum_{i=1}^L m_i = L$) denote the multiplicity of the $i$-th row of $T_L^{\pm}$ in this normalized matrix and $D = \operatorname{diag}(m_1, \dots, m_L)$, we have $T^\top T = (T_L^{\pm})^\top D T_L^{\pm}$, so $\|T\|_{S_p}^p = \Tr\bigl(((T_L^{\pm})^\top D T_L^{\pm})^{p/2}\bigr)$. Because $0 < p/2 \le 1$, the map $X \mapsto \Tr(X^{p/2})$ is concave on positive semidefinite matrices~\cite[Theorem~2.10]{carlen2010trace}, so $D \mapsto \Tr(((T_L^{\pm})^\top D T_L^{\pm})^{p/2})$ is concave on nonnegative diagonals. Moreover, $T_L^{\pm}$ is skew-circulant: conjugating $D$ by the cyclic shift $S_{\mathrm{anti}}$ satisfies $S_{\mathrm{anti}}^\top T_L^{\pm} S_{\mathrm{anti}} = T_L^{\pm}$ up to left/right signed permutations, so all $L$ cyclic shifts of $(m_1, \dots, m_L)$ yield the same Schatten-$p$ norm. Averaging these $L$ cyclic shifts gives $\frac{1}{L}\sum_{k=0}^{L-1} S_{\mathrm{anti}}^k D S_{\mathrm{anti}}^{-k} = I_L$, so Jensen's inequality gives $\|T\|_{S_p}^p \le \Tr(((T_L^{\pm})^\top T_L^{\pm})^{p/2}) = \|T_L^{\pm}\|_{S_p}^p$.
+
+To pass from~\eqref{eq:signed_staircase_sv} to~\eqref{eq:cp_staircase}, observe that for every $s \in [1, 2]$ and $\theta \in (0, \pi/2]$, the function $\psi_s(\theta) := \csc^s\theta - \theta^{-s}$ has derivative $\psi_s'(\theta) = s(\theta^{-(s+1)} - \csc^s\theta\cot\theta) \ge 0 \iff (\sin\theta/\theta)^{s+1} \ge \cos\theta$. Since $\sin\theta/\theta \in (0, 1]$ and $s + 1 \le 3$, this follows from the Cusa--Huygens inequality $(\sin\theta/\theta)^3 \ge \cos\theta$ on $(0, \pi/2]$: indeed, $u(\theta) := 3\log(\sin\theta/\theta) - \log\cos\theta$ satisfies $u(0^+) = 0$ and $u'(\theta) = 3\cot\theta - 3/\theta + \tan\theta = \frac{\theta(2 + \cos 2\theta) - \frac{3}{2}\sin 2\theta}{\theta\sin\theta\cos\theta} \ge 0$, because $g(x) := x(2 + \cos x) - 3\sin x$ on $(0, \pi]$ obeys $g(0) = g'(0) = g''(0) = 0$ and $g'''(x) = x\sin x \ge 0$. Hence $\csc^s\theta \le \theta^{-s} + (1 - (2/\pi)^s)$ on $(0, \pi/2]$ for all $s \in [1, 2]$. Grouping the $L$ symmetric angles $\theta_q = (2q - 1)\pi / (2L)$ around $\pi/2$ ($\sin(\pi - \theta) = \sin\theta$) yields
+\[
+\|T_L^{\pm}\|_{S_p}^p \;\le\; 2 \sum_{q=1}^{\lceil L/2 \rceil} \left(\frac{2L}{(2q - 1)\pi}\right)^p + L\left(1 - \left(\frac{2}{\pi}\right)^p\right) \;<\; 2\!\left(\frac{2L}{\pi}\right)^p (1 - 2^{-p})\zeta(p) + L\left(1 - \left(\frac{2}{\pi}\right)^p\right),
+\]
+and dividing by $L^p$ gives $\|T_L^{\pm}\|_{S_p} \le C_p(L)\, L$.
+
+(3) Write $A = \sum_{j=1}^G T_j$. By unit margin $F[u, v] A[u, v] \ge 1$ and sign-compatibility $F[u, v] K[u, v] = |K[u, v]| \ge 0$, we have $\langle F, K \rangle = \sum_{u,v} |K[u,v]| \le \sum_{u,v} |K[u,v]| F[u,v] A[u,v] = \langle A, K \rangle = \sum_{j=1}^G \langle T_j, K \rangle$. Applying Schatten H\"older's inequality ($1/p + 1/(2r) = 1$) to each term together with part (2) gives $\langle F, K \rangle \le \sum_{j=1}^G \|T_j\|_{S_p}\|K\|_{S_{2r}} \le G\, C_p(L)\, L\, \|K\|_{S_{2r}}$.
+\end{proof}
+
+\begin{remark}[Necessity of Sign-Compatibility]
+Omitting $F[u, v] K[u, v] \ge 0$ makes~\eqref{eq:disc_schatten} false: for $L = m^3$ and three threshold gates $T_1 = T_m^{\pm} \otimes J_m \otimes J_m$, $T_2 = J_m \otimes T_m^{\pm} \otimes J_m$, $T_3 = J_m \otimes J_m \otimes T_m^{\pm}$, the strict unweighted majority $F = \MAJ_3(T_1, T_2, T_3) = \frac{1}{2}(T_1 + T_2 + T_3 - (T_m^{\pm})^{\otimes 3})$ satisfies $\|F\|_{S_p}/L \ge \frac{1}{2}(a^3 - 3a)$ where $a = \|T_m^{\pm}\|_{S_p}/m$, which exceeds $3 C_p(L)$ for $p = 26/25, m = 2^{20}$. Every witness matrix used in this paper satisfies $F[u,v] K[u,v] = |K[u,v]| \ge 0$ everywhere.
+\end{remark}
+
+In Paper~XIII~\cite{barton2026paper13}, perverse-sheaf cohomology vanishing established an asymptotic multi-limb tower pushing single-character $\TC$ exponents toward $N^{1/4 - \varepsilon}$, but its sheaf Betti constants are non-explicit. Conversely, Paper~VIII~\cite{barton2026paper8} and Paper~XI~\cite{barton2026paper11} addressed concrete $256$-bit \texttt{secp256k1} ($E_0: Y^2 = X^3 + 7$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$, SEC~2~\cite{sec2_2010}) in the $S_6$ regime, while leaving two concrete problems open:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unconditional zero-parameter binary \texttt{secp256k1}:} Can we eliminate every random parameter, affine embedding, shift average, and logarithmic factor on standard $256$-bit binary coordinates $(u, v) \in \{0,1\}^{128} \times \{0,1\}^{128}$ to obtain unconditional deterministic literal gate counts on live \texttt{secp256k1}?
+\item \emph{Concrete multi-quadrillion multi-limb certificates:} On $2r$-limb affine encodings $x(\mathbf{a}, \mathbf{b}) \equiv x_0 + \mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \pmod{p_{\mathrm{secp}}}$ with $M^r \le 2^{128} < (M+1)^r$, how close can explicit geometry-of-numbers and Brascamp--Lieb certificates push concrete literal $\MAJ \circ \THR$ gate lower bounds to the Catalan $2r$-th moment benchmark across $r = 13, \dots, 18$ (including the byte-aligned $8$-bit Boolean rung $r = 16$, $M = 256$, $256^{16} = 2^{128}$)?
+\end{itemize}
+
+Section~\ref{sec:zeroparam} resolves the first problem unconditionally, proving deterministic lower bounds exceeding $570.91\text{M}$ gates for $\phi_0$ and $363.45\text{M}$ gates for every fixed nonzero additive frequency $\xi \in \F_{p_{\mathrm{secp}}}^\times$. Section~\ref{sec:moment_setup} gives the self-contained $2r$-th moment lattice-rank reduction (including both $\phi_0$ and fixed-frequency $f_\xi$). Sections~\ref{sec:antipodal_dfbl} and~\ref{sec:towers} prove the geometric-analytic and lattice-quotient primitives: Antipodal Symmetrized Gaussian Brascamp--Lieb with greedy water-filling, continuous Dual-Fourier Brascamp--Lieb cube slicing, primal--dual orthogonal-complement fusion, root/weight orbit towers, the universal sub-$\sqrt{2}$ fundamental vector theorem on $A_{p-1}^*$, indexed $1\text{D}$ half-$\gamma$ coset enclosures, and exact-collar HKZ geometric ladders. Section~\ref{sec:certificates} reports the concrete multi-quadrillion \texttt{secp256k1} gate bounds conditional on the $162$ externally computed $K[s]$ certificates across $r = 13, \dots, 18$ ($> 32.2423\text{Q}$ at $r = 15$ and $> 24.8460\text{Q}$ at $r = 16$) together with the Lieb--Crofton frontier anatomy, and Section~\ref{sec:verification} documents the exact scope of our six-leaf Lean~4.37.1 formalization and offline Python verification.
+
+\paragraph{Explicit Scope and Cryptographic Boundary.}
+Every theorem proved here is a lower bound for depth-$2$ threshold circuits ($\MAJ \circ \THR$) computing the quadratic-character point-existence predicate $\phi_0(x) = \chi_2(x^3 + 7)$ (and its frequency-modulated variants $f_\xi$) over $\F_{p_{\mathrm{secp}}}$ under standard binary (Section~\ref{sec:zeroparam}, unconditional) or $2r$-limb affine (Section~\ref{sec:certificates}, conditional on the $162$ input $K[s]$ upper bounds) input encodings. These defensive circuit lower bounds do not alter generic elliptic-curve discrete logarithm complexity: full $256$-bit \texttt{secp256k1} ECDLP remains $\Theta(2^{128})$ and $140$-bit bounded-interval targets remain $\Theta(2^{69.5})$. Breaking $\|K_0\|_{S_4} = O(p^{3/8})$ on the completely frozen single-instance binary matrix $(V = 2^{128}, c = 1, x_0 = 0)$ toward $p^{1/3}$ or $p^{1/4}$ remains open.
+
+\section{Unconditional Zero-Parameter Log-Free Binary Lower Bounds on \texttt{secp256k1}}
+\label{sec:zeroparam}
+
+Let $p$ be a prime with $p \equiv 1 \pmod 3$ such that $x^3 + 7$ is irreducible over $\F_p$, and define $\phi_0(x) = \chi_2(x^3 + 7 \bmod p) \in \{-1, +1\}$ (which never vanishes because $x^3 + 7$ has no $\F_p$-roots). On live $256$-bit \texttt{secp256k1}, $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977 = L^2 - \Delta$ with $L = 2^{128}$ and $\Delta = 2^{32} + 977$. Exact arithmetic verifies $p_{\mathrm{secp}} \equiv 7 \pmod{12}$ (both $p_{\mathrm{secp}} \equiv 1 \pmod 3$ and $p_{\mathrm{secp}} \equiv 3 \pmod 4$) and $(-7)^{(p_{\mathrm{secp}} - 1)/3} \not\equiv 1 \pmod{p_{\mathrm{secp}}}$, confirming irreducibility of $x^3 + 7$. For any fixed offset $x_0 \in \F_{p_{\mathrm{secp}}}$, define the zero-parameter standard binary matrix on $\{0,1\}^{128} \times \{0,1\}^{128}$:
+\[
+K_0[u, v] = \phi_0\bigl((x_0 + L u + v) \bmod p_{\mathrm{secp}}\bigr), \qquad u, v \in \{0, 1, \dots, L - 1\}.
+\]
+
+\begin{theorem}[De la Vall\'ee Poussin Principal-Submatrix Smoothing and Zero Off-Diagonal Degeneracy]
+\label{thm:zeroparam_smoothing}
+Let $p \equiv 1 \pmod 3$ be prime with $x^3 + 7$ irreducible over $\F_p$, $L \ge 16$, $R \in \Z_{\ge 1}$ with $\alpha := R/L \in (0, 1/2]$, and $L + 2R - 2 < p$. Define the discrete linear trapezoid $g_R : \Z \to [0, 1]$ by $g_R(u) = 1$ on $[0, L-1]$, $g_R(u) = 1 + u/R$ on $[-R, -1]$, $g_R(u) = 1 - (u - (L - 1))/R$ on $[L, L - 1 + R]$, and $0$ otherwise, with support $I_R = \{-R+1, \dots, L+R-2\}$. Set $\widetilde{K}[u,v] = \sqrt{g_R(u)}\sqrt{g_R(v)}\,\phi_0((x_0 + L u + v)\bmod p)$ on $I_R \times I_R$ and $W_d(u) = g_R(u) g_R(u + d)$. Using the Fourier convention $\widehat{f}(h) = \sum_{x \in \F_p} f(x) e_p(-h x)$ and $\widehat{W_d}(y) = \sum_{u \in \Z} W_d(u) e_p(-u y)$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Principal-submatrix domination and exact trapezoid norms:} $K_0$ is the $[0, L-1]^2$ principal submatrix of $\widetilde{K}$, so $\|K_0\|_{S_4} \le \|\widetilde{K}\|_{S_4}$, with exact norms $\|g_R\|_1 = L + R - 1$ and $\|g_R\|_2^2 = L + \frac{2}{3}R - 1 + \frac{1}{3R} < L + \frac{2}{3}R$. Moreover, $S_4(K_{0,\xi}) = S_4(K_0)$ identically for the phase-twisted matrix $K_{0,\xi}[u,v] = e_p(\xi(x_0 + Lu + v)) K_0[u,v]$.
+\item \emph{Zero off-diagonal Weil degeneracy:} Expanding $S_4(\widetilde{K}) = \Tr((\widetilde{K}\widetilde{K}^*)^2) = S_4^{\mathrm{diag}}(\widetilde{K}) + S_4^{\mathrm{off}}(\widetilde{K})$ cancels all square roots, with $S_4^{\mathrm{diag}}(\widetilde{K}) = 2\|g_R\|_2^2\|g_R\|_1^2 - \|g_R\|_2^4$ and
+\begin{equation}
+\label{eq:s4_fourier}
+S_4^{\mathrm{off}}(\widetilde{K}) \;=\; \sum_{d \neq 0}\sum_{e \neq 0} \frac{1}{p}\sum_{h \in \F_p} e_p(h x_0)\,\widehat{F_{d,e}}(h)\,\widehat{W_d}(-L h)\,\widehat{W_e}(-h),
+\end{equation}
+where $F_{d,e}(x) = \phi_0(x)\phi_0(x + Ld)\phi_0(x + Ld + e)\phi_0(x + e)$. For every $0 < |d|, |e| < p$ with $\gcd(2L, p) = 1$, no pairing of $\{0, Ld, Ld + e, e\} \bmod p$ splits into equal pairs, and distinct shifts $(x + s_i)^3 + 7$ are pairwise coprime in $\overline{\F_p}[x]$. By the Weil--Perel'muter--Fu--Wan character-sum bound~\cite{weil1948exponential,perelmuter1963,fu2013weil}, $|\widehat{F_{d,e}}(0)| \le 11\sqrt{p}$ and $|\widehat{F_{d,e}}(h)| \le 12\sqrt{p}$ for every $h \in \F_p^\times$ with zero exceptions.
+\item \emph{Monotone three-way decay and total second-difference variation:} For every $d \ge 1$ and $y \in \F_p^\times$ with $\theta = \pi \|y/p\| \in (0, \pi/2]$ ($\|z\| = \dist(z, \Z)$), summation by parts yields
+\begin{equation}
+\label{eq:wd_threeway}
+|\widehat{W_d}(y)| \;\le\; \min\!\left(L\, r(\alpha, d/L),\; \frac{M(\alpha, d/L)}{\sin\theta},\; \frac{L^{-1} D_2(\alpha, d/L)}{4\sin^2\theta}\right),
+\end{equation}
+where the three monotone non-increasing envelopes on $t \in [0, 1 + 2\alpha]$ are
+\begin{align*}
+r(\alpha, t) &= \begin{cases}
+1 + \frac{2}{3}\alpha - \frac{t^2}{\alpha} + \frac{t^3}{3\alpha^2}, & 0 \le t \le \alpha,\\
+1 + \alpha - t, & \alpha \le t \le 1,\\
+\frac{\alpha^3 - \alpha^2 t + \alpha^2 + \frac{1}{6}(t - 1)^3}{\alpha^2}, & 1 \le t \le 1 + \alpha,\\
+\frac{(1 + 2\alpha - t)^3}{6\alpha^2}, & 1 + \alpha \le t \le 1 + 2\alpha,
+\end{cases}\\
+M(\alpha, t) &= \begin{cases}
+1, & 0 \le t \le 1,\\
+\left(\frac{1 + 2\alpha - t}{2\alpha}\right)^2, & 1 \le t \le 1 + 2\alpha,
+\end{cases}
+\end{align*}
+and $D_2(\alpha, t) = (8\alpha - 4t)/\alpha^2$ on $[0, \alpha]$, $4/\alpha$ on $[\alpha, 1 + \alpha]$, and $4(1 + 2\alpha - t)/\alpha^2$ on $[1 + \alpha, 1 + 2\alpha]$, with exact total variation sum $B_{\mathrm{tot}} := \sum_{d \neq 0} \|\Delta^2 W_d\|_1 \le 8/\alpha + 16$. Setting $\Phi_R(y) := \sum_{d \neq 0} |\widehat{W_d}(y)|$, every left-endpoint Riemann sum on $[0, 1 + 2\alpha]$ gives a strict, zero-discretization-error upper bound on $\Phi_R(y)/L^2$:
+\begin{equation}
+\label{eq:phi_riemann}
+\frac{\Phi_R(y)}{L^2} \;=\; \frac{2}{L^2}\sum_{d=1}^{L+2R-3} |\widehat{W_d}(y)| \;\le\; 2\,\Delta t \sum_{i=0}^{N_{\mathrm{bins}}-1} \min\!\left(r(\alpha, t_i),\; \frac{M(\alpha, t_i)}{L\sin\theta},\; \frac{D_2(\alpha, t_i)}{4 L^2 \sin^2\theta}\right),
+\end{equation}
+with $\Delta t = (1 + 2\alpha)/N_{\mathrm{bins}}$ and $t_i = i\,\Delta t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Identifying $K_0$ with its zero-padded restriction $P_L \widetilde{K} P_L$ (where $P_L$ is orthogonal projection onto $[0, L-1]$), Schatten contractivity gives $\|K_0\|_{S_4} \le \|\widetilde{K}\|_{S_4}$. Two-sided unitary diagonal multiplication $K_{0,\xi} = D_1 K_0 D_2$ with $D_1[u, u] = e_p(\xi(x_0 + L u))$ and $D_2[v, v] = e_p(\xi v)$ preserves all singular values, so $S_4(K_{0,\xi}) = S_4(K_0)$. Summing the two symmetric ramps gives $\|g_R\|_1 = L + 2\sum_{j=1}^{R-1} j/R = L + R - 1$ and $\|g_R\|_2^2 = L + \frac{2}{R^2}\sum_{j=1}^{R-1} j^2 = L + \frac{(R-1)(2R-1)}{3R} < L + \frac{2}{3}R$.
+
+(2) Setting $u_2 = u_1 + d$ and $v_2 = v_1 + e$ in $\Tr((\widetilde{K}\widetilde{K}^*)^2)$ yields $\sum_{d, e} \sum_{u_1, v_1} W_d(u_1) W_e(v_1) F_{d,e}(x_0 + L u_1 + v_1)$. Separating $(d = 0 \text{ or } e = 0)$ gives $S_4^{\mathrm{diag}}(\widetilde{K}) = 2\|g_R\|_2^2\|g_R\|_1^2 - \|g_R\|_2^4$. Substituting the discrete Fourier inversion $F_{d,e}(x_0 + L u_1 + v_1) = \frac{1}{p}\sum_{h \in \F_p} \widehat{F_{d,e}}(h) e_p(h(x_0 + L u_1 + v_1))$ gives~\eqref{eq:s4_fourier} because $\sum_{u_1} W_d(u_1) e_p(h L u_1) = \widehat{W_d}(-L h)$ and $\sum_{v_1} W_e(v_1) e_p(h v_1) = \widehat{W_e}(-h)$. Since $p \equiv 1 \pmod 3$ and $x^3 + 7$ is irreducible over $\F_p$, its three roots in $\overline{\F_p}$ form $\{\alpha, \omega\alpha, \omega^2\alpha\}$ with $\omega \in \F_p^\times$; if $(x + a)^3 + 7$ and $(x + b)^3 + 7$ shared a root $\rho$, then $\rho + b = \omega^j(\rho + a)$ ($j \in \{1, 2\}$) would imply $\rho = (b - \omega^j a)/(\omega^j - 1) \in \F_p$, contradicting irreducibility (cf.~\cite{barton2026paper11}). Thus $\prod_{i=1}^4 ((x + s_i)^3 + 7)$ is a square only if $\{0, Ld, Ld + e, e\} \bmod p$ splits into two equal pairs. Pairing $\{0 = Ld, e = Ld + e\}$ forces $p \mid d$; $\{0 = e, Ld = Ld + e\}$ forces $p \mid e$; and $\{0 = Ld + e, Ld = e\}$ forces $p \mid 2Ld$, hence $p \mid d$ since $\gcd(2L, p) = 1$. None occurs for $0 < |d|, |e| < p$. In the generic case $Ld \not\equiv \pm e \pmod p$, the product is squarefree of degree $D = 12$; when $Ld \equiv \pm e \pmod p$, one cubic factor appears twice and cancels from $\chi_2$ everywhere on $\F_p$ (since $x^3 + 7$ has no $\F_p$-roots), leaving a squarefree product of degree $D = 6$. In both cases the squarefree representative has even degree $D \in \{6, 12\}$ and no $\F_p$-roots, so the Kummer sheaf is unramified at $\infty$, and the mixed-character Weil--Perel'muter--Fu--Wan bound~\cite{weil1948exponential,perelmuter1963,fu2013weil} gives $|\widehat{F_{d,e}}(0)| \le (D - 1)\sqrt{p} \le 11\sqrt{p}$ and $|\widehat{F_{d,e}}(h)| \le D\sqrt{p} \le 12\sqrt{p}$ for every $h \in \F_p^\times$.
+
+(3) Comparing the discrete autocorrelation $\sum_{u \in \Z} W_d(u) = \sum_{u \in \Z} g_R(u) g_R(u + d)$ term-by-term against the continuous autocorrelation $L\, r(\alpha, d/L) = \int_\R \tilde{g}(x)\tilde{g}(x + d)\,dx$ of the continuous trapezoid $\tilde{g}$ (equal to $1$ on $[0, L]$ with linear ramps of width $R$ on $[-R, 0]$ and $[L, L + R]$) yields $\sum_u W_d(u) \le L\, r(\alpha, d/L)$ in every regime, because $\sum_{j=1}^{k-1} j(k - j) = (k^3 - k)/6 < k^3/6$, $\sum_{j=1}^{k-1} j^2 = (k^3 - \frac{3}{2}k^2 + \frac{1}{2}k)/3 < k^3/3$, and the discrete flat-ramp overlap drops the zero endpoint. Thus $|\widehat{W_d}(y)| \le \sum_u W_d(u) \le L\, r(\alpha, d/L)$.
+
+For the second and third bounds in~\eqref{eq:wd_threeway}, once and twice summation by parts yields $|\widehat{W_d}(y)| \le \|\Delta W_d\|_1 / (2\sin\theta)$ and $|\widehat{W_d}(y)| \le \|\Delta^2 W_d\|_1 / (4\sin^2\theta)$. Because $W_d$ is symmetric and unimodal with peak value $\max_u W_d(u) \le M(\alpha, d/L)$, $\|\Delta W_d\|_1 = 2 \max_u W_d(u) \le 2 M(\alpha, d/L)$. Because $W_d$ has compact support, $\sum_u \Delta^2 W_d(u) = 0$, so $\|\Delta^2 W_d\|_1 = 2\sum_u (\Delta^2 W_d(u))_+$. Expanding the symmetric second difference $\Delta^2 W_d(u) = W_d(u + 1) - 2 W_d(u) + W_d(u - 1)$ via the product rule $\Delta^2(f h) = f\Delta^2 h + h\Delta^2 f + \Delta_+ f\Delta_+ h + \Delta_- f\Delta_- h$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item At the outer support boundary knees ($g_R$ jumps slope from $0$ to $+1/R$ or $-1/R$ to $0$), $\Delta^2 g_R = +1/R$ occurs at $u = -R$ and $u = L - 1 + R$, contributing $+2(R - d)/R^2$ when $1 \le d < R$ and $0$ for $d \ge R$ (the inner knees at $u = 0, L - 1$ have $\Delta^2 g_R = -1/R < 0$ and never contribute positively).
+\item In the interior overlap of two ramps of opposite sign ($\Delta_+ g_R \Delta_+ g_R(\cdot + d) = -1/R^2 < 0$) there is no positive contribution; in the overlap of two ramps of the \emph{same} sign (only when $1 \le d < R$, on $R - d - 1$ interior points per side plus boundary half-steps), $\Delta_+ f\Delta_+ h + \Delta_- f\Delta_- h = +2/R^2$ contributes at most $2(2R - 2d)/R^2$, and at the outer knees where a shifted ramp meets the plateau ($d \ge R$) the two positive boundary jumps contribute at most $2/R$ total for $R \le d < L + R$ and $2(L + 2R - d)/R^2$ for $L + R \le d < L + 2R$.
+\end{itemize}
+Doubling the positive sum gives $\|\Delta^2 W_d\|_1 \le (8R - 4d)/R^2$ for $1 \le d < R$, $\le 4/R$ for $R \le d < L + R$, and $\le 4(L + 2R - d)/R^2$ for $L + R \le d < L + 2R$, which equals $L^{-1} D_2(\alpha, d/L)$. Summing over $d \ge 1$ and doubling for $\pm d$ gives
+\[
+B_{\mathrm{tot}} \;=\; 2\sum_{d=1}^{L+2R-3} \|\Delta^2 W_d\|_1 \;\le\; 2\left(\frac{6 R^2}{R^2} + \frac{4 L}{R} + \frac{2 R^2}{R^2}\right) \;=\; \frac{8 L}{R} + 16 \;=\; \frac{8}{\alpha} + 16.
+\]
+Finally, since $r, M, D_2$ are monotone non-increasing in $t = d/L$ and $W_{-d}$ is a translate of $W_d$ ($|\widehat{W_{-d}}(y)| = |\widehat{W_d}(y)|$), each term $d \in [1, L + 2R - 3]$ lies in a unique bin $[t_i, t_{i+1}]$ (with at most $L\,\Delta t$ integers per bin, or directly $\frac{1}{L}\sum_{d=1}^{L+2R-3} \psi(d/L) \le \int_0^{1+2\alpha} \psi(t)\,dt \le \Delta t \sum_{i=0}^{N_{\mathrm{bins}}-1} \psi(t_i)$ for every nonnegative non-increasing $\psi$), proving~\eqref{eq:phi_riemann}.
+\end{proof}
+
+\paragraph{Repaired $2\text{D}$ Solinas Split and Generic-Prime Circle-Gap Separation.}
+To bound $\sum_{h \in \F_p^\times} \Phi_R(L h)\Phi_R(h)$ without logarithmic factors, represent each $h \in \F_p^\times$ by its unique centered integer in $(-p/2, p/2] \setminus \{0\}$, and divide by $L$ with centered remainder: $h = q L + r$, $r \in (-L/2, L/2]$. On \texttt{secp256k1} ($p_{\mathrm{secp}} = L^2 - \Delta$, $L = 2^{128}$, $\Delta = 2^{32} + 977$), the Solinas identity $L(q L + r) = q p_{\mathrm{secp}} + (r L + q \Delta)$ governs $L h \bmod p_{\mathrm{secp}}$. Partition $\F_{p_{\mathrm{secp}}}^\times$ into five disjoint regions using a symmetric $2\text{D}$ threshold $Q_0 = R_0 = 2^{64}$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Axis $q = 0, r \neq 0$:} $\|h/p\| = |r|/p$ while $\Phi_R(L h) \le \Phi_R(0) = \|g_R\|_1^2 \le (1 + \alpha)^2 L^2$ (with $2$ signs for $\pm r$), contributing at most $2 \Phi_0 S_k$ where $\Phi_0 = (1 + \alpha)^2$.
+\item \emph{Axis $r = 0, q \neq 0$:} $\|h/p\| = |q| L / p > |q|/L$ while $\Phi_R(L h) \le \Phi_0 L^2$ (with $2$ signs for $\pm q$), contributing at most $2 \Phi_0 S_k$ (matching $q = 0$ by symmetry, giving $2 S_{q0}$ in total).
+\item \emph{$2\text{D}$ main box $1 \le |q| \le 2^{64}$ and $1 \le |r| \le 2^{64}$ ($4$ sign quadrants):} Since $|r| \le 2^{64}$ and $|q|\Delta \le 2^{64}\Delta$, we have $\|h/p\| \ge (|q| - 2^{-64})/L$ and $\|L h / p\| \ge (|r| - \varepsilon_{\mathrm{shift}})/L$ with $\varepsilon_{\mathrm{shift}} := (2^{64} + 1)\Delta / L \approx 2.328307 \times 10^{-10}$, so the $4$ quadrants factor into $S_{qr}^{\mathrm{main}} \le 4 S_k^2$, where $S_k := \sum_{k=1}^{K_{\mathrm{cut}}} \Phi_{\mathrm{ub}}(k - \varepsilon_{\mathrm{shift}}) + \text{tail}_{K_{\mathrm{cut}}}$.
+\item \emph{Tail 1 ($1 \le |q| \le 2^{64}$, $2^{64} < |r| \le L/2$):} Here $\|h/p\| \ge (|q| - 1/2)/L$ and $\|L h / p\| \ge (|r| - 1)/L$ (including wrap-around at $r = +L/2$, where $r L + q \Delta = \frac{p + \Delta}{2} + q\Delta$ keeps distance $\ge (L/2 - 1)L$ from $p\Z$), giving $S_{qr}^{\mathrm{tail1}} \le 4 (\Phi_{\mathrm{ub}}(1/2) + S_k)\,\text{tail}_{2^{64}}$.
+\item \emph{Tail 2 ($2^{64} < |q| \le L/2$, arbitrary $r \in (-L/2, L/2] \setminus \{0\}$):} Here $\|h/p\| \ge (|q| - 1)/L$, while for each fixed $q$ the progression $\{r L + q\Delta \bmod p_{\mathrm{secp}}\}$ has circle spacing at least $L - \Delta$ on $\R/p_{\mathrm{secp}}\Z$, placing at most $1$ point in $(-\frac{L-\Delta}{2}, \frac{L-\Delta}{2}]$ and at most $2$ points in each shell $[(k - \frac{1}{2})(L - \Delta), (k + \frac{1}{2})(L - \Delta))$, giving $S_{qr}^{\mathrm{tail2}} \le 2\,\text{tail}_{2^{64}}\,(\Phi_0 + 2 S_{\mathrm{shell}})$.
+\end{enumerate}
+(Splitting only $|r| \le 2^{64}$ without also bounding $|q| \le 2^{64}$ would fail at $r = 1, q = -\lfloor L/\Delta \rfloor$, where $r L + q \Delta = L \bmod \Delta < 2^{30}$; the symmetric $2\text{D}$ split eliminates this resonance completely while keeping the combined normalized tail $S_{qr}^{\mathrm{tail1}} + S_{qr}^{\mathrm{tail2}} \le 1.484501 \times 10^{-18}$ at $\alpha = 1/4$.) In every region, the Cusa--Huygens lemma proved in Proposition~\ref{prop:staircase_extremality} at $s = 1, 2$ yields $1/\sin\theta \le 1/\theta + (1 - 2/\pi)$ and $1/(4\sin^2\theta) \le 1/(4\theta^2) + \frac{1}{4}(1 - 4/\pi^2)$ for $\theta \in (0, \pi/2]$.
+
+\begin{theorem}[Unconditional Zero-Parameter Concrete Binary Gate Lower Bounds on Live \texttt{secp256k1}]
+\label{thm:zeroparam_gates}
+Let $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$, $L = 2^{128}$, and exact dyadic ramp $\alpha = 1/4$ ($R = 2^{126} \in \Z$). Then unconditionally, with zero discretization error, zero random parameters, and zero logarithmic loss ($50$-digit outward-rounded \texttt{Decimal} certification at $N_{\mathrm{bins}} = 8{,}000$, $K_{\mathrm{cut}} = 400$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Standard binary point-existence $\phi_0$:} For every fixed offset $x_0 \in \F_{p_{\mathrm{secp}}}$,
+\[
+S_4(K_0) \;\le\; 237.909116\, L^3 \;<\; 237.91\, L^3, \qquad \|K_0\|_{S_4} \;\le\; 3.927379\, p_{\mathrm{secp}}^{3/8} \;<\; 3.9274\, p_{\mathrm{secp}}^{3/8},
+\]
+and every $\MAJ \circ \THR$ circuit computing $f_{\mathrm{secp}}(u, v) = \phi_0(x_0 + 2^{128}u + v)$ on $\{0,1\}^{128} \times \{0,1\}^{128}$ requires strictly more than $G(\phi_0) > 570.918\text{M}$ literal gates ($> 2^{29.0887}$, $G > 0.13292\, p_{\mathrm{secp}}^{1/8}$).
+\item \emph{Deterministic fixed nonzero additive frequency $\xi$:} For every $x_0 \in \F_{p_{\mathrm{secp}}}$ and every fixed nonzero $\xi \in \F_{p_{\mathrm{secp}}}^\times$, define $f_\xi(u, v) = \phi_0(x_0 + 2^{128}u + v)\sgn(\cos(2\pi\xi(x_0 + 2^{128}u + v)/p_{\mathrm{secp}}))$. Then every $\MAJ \circ \THR$ circuit computing $f_\xi$ requires strictly more than $G(f_\xi) > 363.457\text{M}$ literal gates ($> 2^{28.4372}$, $G > 0.08462\, p_{\mathrm{secp}}^{1/8}$).
+\item \emph{Universal all-prime log-free constant:} For every prime $p \equiv 1 \pmod 3$ with $x^3 + 7$ irreducible and $L = \lfloor \sqrt{p} \rfloor \ge 16$ ($p = L^2 + \Delta$, $0 < \Delta \le 2L$), setting the integer ramp $R = \lfloor L/4 \rfloor$ ($\alpha_{\mathrm{eff}} = R/L \in [4/19, 1/4]$) yields $\|K_0\|_{S_4} \le 8.2478\, p^{3/8}$ for every $L \ge 16$, and $\|K_0\|_{S_4} \le 4.4770\, p^{3/8}$ asymptotically as $L \to \infty$ ($G(\phi_0) > 0.10494\, p^{1/8}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Evaluating the monotone left-endpoint Riemann upper bound~\eqref{eq:phi_riemann} and the $2\text{D}$ Solinas split in $50$-digit outward-rounded \texttt{Decimal} arithmetic (\texttt{ROUND\_CEILING} for upper bounds, \texttt{ROUND\_FLOOR} for lower bounds) at exact dyadic $\alpha = 1/4$ ($N_{\mathrm{bins}} = 8{,}000$, $K_{\mathrm{cut}} = 400$) yields $S_4(K_0)/L^3 \le 3.645834 + 26.855469 + 207.407814 \le 237.909116 < 237.91$ (Table~\ref{tab:zeroparam_sweep}), giving $\|K_0\|_{S_4} \le 3.927379\, p_{\mathrm{secp}}^{3/8} < 3.9274\, p_{\mathrm{secp}}^{3/8}$. Because $f_{\mathrm{secp}} = K_0 \in \{-1, +1\}^{L \times L}$, $K_0$ is sign-compatible with $f_{\mathrm{secp}}$ and $\langle f_{\mathrm{secp}}, K_0 \rangle = L^2$. Proposition~\ref{prop:staircase_extremality}(3) with $r = 2$ and $C_{4/3}(2^{128}) \le 1.915505$ yields $G(\phi_0) \ge B_0 := L^{1/4}/(C_{4/3}(2^{128}) \cdot 237.909116^{1/4}) > 570.9181 \times 10^6 > 2^{29.088708}$.
+
+(2) Let $R_{0,\xi} = \frac{1}{2}(K_{0,\xi} + K_{0,-\xi}) \in \R^{L \times L}$ be the real part of $K_{0,\xi}$. Since $p_{\mathrm{secp}}$ is odd, $\cos(2\pi\xi x / p_{\mathrm{secp}}) \neq 0$ for all $x \in \F_{p_{\mathrm{secp}}}$, so $f_\xi[u, v] = \sgn(R_{0,\xi}[u, v])$ and $R_{0,\xi}$ is sign-compatible with $f_\xi$ everywhere. By Theorem~\ref{thm:zeroparam_smoothing}(1) and the triangle inequality, $\|R_{0,\xi}\|_{S_4} \le \|K_0\|_{S_4}$. Because $L^2 = p_{\mathrm{secp}} + \Delta > p_{\mathrm{secp}}$, $(u, v) \mapsto x_0 + L u + v \bmod p_{\mathrm{secp}}$ covers every residue in $\F_{p_{\mathrm{secp}}}$ at least once, and multiplication by $\xi \neq 0$ permutes $\F_{p_{\mathrm{secp}}}$. Since $p_{\mathrm{secp}}$ is odd (indeed $p_{\mathrm{secp}} \equiv 3 \pmod 4$), Dirichlet's exact cosine sum yields
+\[
+\langle f_\xi, R_{0,\xi} \rangle \;=\; \|R_{0,\xi}\|_{\ell_1} \;\ge\; \sum_{y=0}^{p_{\mathrm{secp}} - 1} \left|\cos\!\left(\frac{2\pi y}{p_{\mathrm{secp}}}\right)\right| \;=\; \frac{1}{\sin(\pi/(2 p_{\mathrm{secp}}))} \;>\; \frac{2}{\pi}\, p_{\mathrm{secp}}.
+\]
+Substituting into~\eqref{eq:disc_schatten} gives $G(f_\xi) > \frac{2}{\pi}\frac{p_{\mathrm{secp}}}{L^2} B_0 > 363.4577 \times 10^6 > 2^{28.437212}$. Conditional on the outward-rounded inputs $S_4/L^3 \le 237.91$ and $C_{4/3}(2^{128}) \le 1.915505$, exact integer brackets certifying $\|K_0\|_{S_4} < 3.9274\, p_{\mathrm{secp}}^{3/8}$, $G(\phi_0) > 570{,}910{,}000 > 2^{29}$, and $G(f_\xi) > 363{,}455{,}000 > 2^{28}$ are checked in \texttt{Secp256k1SolinasAndSchattenGates.lean}.
+
+(3) On generic primes $p = L^2 + \Delta$ ($0 < \Delta \le 2L$, $L \ge 16$), the integer ramp $R = \lfloor L/4 \rfloor$ satisfies $\alpha_{\mathrm{eff}} = R/L \in [4/19, 1/4]$. By the generic identity $L(q L + r) + q\Delta = q p + r L$, for each fixed $q \neq 0$ the residues $\{r L - q\Delta \bmod p\}$ have spacing at least $L$ on $\R/p\Z$ (at most $1$ point in $(-L/2, L/2]$ and at most $2$ points in each shell $[(k - \frac{1}{2})L, (k + \frac{1}{2})L)$), while $\|h/p\| \ge (|q| - \frac{1}{2}) / (L(1 + 2/L))$. Taking the outward-rounded envelope of $r, M, D_2$ across $\alpha \in [4/19, 1/4]$ yields $S_4(K_0) \le 4627.4691\, p^{3/2}$ ($\|K_0\|_{S_4} \le 8.2478\, p^{3/8}$) for every $L \ge 16$, and $S_4(K_0) \le 401.7161\, p^{3/2}$ ($\|K_0\|_{S_4} \le 4.4770\, p^{3/8}$, $G(\phi_0) > 0.10494\, p^{1/8}$) as $L \to \infty$.
+\end{proof}
+
+\begin{remark}[Short-Interval $S_6$ Crossover]
+If a future deterministic single-instance $S_6$ bound achieves $\|K_0\|_{S_6} \ll p^{1/2 - \eta/6}$ on a short-interval stride family, pairing it with the log-free constant $C_{6/5}(L)$ of~\eqref{eq:cp_staircase} yields $G \gg p^{\eta/6}$, which beats the $p^{1/8}$ exponent of Theorem~\ref{thm:zeroparam_gates} if and only if $\eta/6 > 1/8 \iff \eta > 3/4$ (checked arithmetically in \texttt{Secp256k1SolinasAndSchattenGates.lean}; note that the $S_6$ bounds of Paper~XI~\cite{barton2026paper11} are averaged over parameter families rather than single-instance deterministic).
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Ramp $\alpha$ & Cert.\ $S_4/L^3$ & Cert.\ $\|K_0\|_{S_4}/p^{3/8}$ & $G(\phi_0)$ & $\log_2 G(\phi_0)$ & $G(f_\xi)$ ($\forall \xi \neq 0$) & $\log_2 G(f_\xi)$ \\
+\midrule
+$3/20$ & $255.409457$ & $3.997692$ & $560.8766\text{M}$ & $29.063108$ & $357.0651\text{M}$ & $28.411612$ \\
+$1/5$ & $240.471115$ & $3.937910$ & $569.3914\text{M}$ & $29.084845$ & $362.4858\text{M}$ & $28.433349$ \\
+$\mathbf{1/4}$ & $\mathbf{237.909116}$ & $\mathbf{3.927379}$ & $\mathbf{570.9181\text{M}}$ & $\mathbf{29.088708}$ & $\mathbf{363.4577\text{M}}$ & $\mathbf{28.437212}$ \\
+$3/10$ & $243.540572$ & $3.950416$ & $567.5887\text{M}$ & $29.080270$ & $361.3382\text{M}$ & $28.428774$ \\
+$2/5$ & $244.285912$ & $3.953436$ & $567.1553\text{M}$ & $29.079168$ & $361.0623\text{M}$ & $28.427672$ \\
+$1/2$ & $255.372316$ & $3.997546$ & $560.8970\text{M}$ & $29.063160$ & $357.0781\text{M}$ & $28.411664$ \\
+\bottomrule
+\end{tabular}
+\caption{$50$-digit outward-rounded \texttt{Decimal} ramp sweep on live $256$-bit \texttt{secp256k1} replayed offline by \texttt{anc/verify\_antipodal\_bl\_quotient\_towers.py} ($N_{\mathrm{bins}} = 8{,}000$ at exact dyadic $\alpha = 1/4$, $N_{\mathrm{bins}} = 4{,}000$ elsewhere, $K_{\mathrm{cut}} = 400$, $C_{4/3}(2^{128}) \le 1.915505$; non-dyadic ramps use $R = \mathrm{round}(\alpha L)$ with outward interval padding). Upper bounds are rounded upward and gate lower bounds are rounded downward.}
+\label{tab:zeroparam_sweep}
+\end{table}
+
+\paragraph{Empirical Marchenko--Pastur Context.}
+The certified bound $\|K_0\|_{S_4} \le 3.927379\, p_{\mathrm{secp}}^{3/8}$ lies within approximately $3.303\times$ of the random-matrix Marchenko--Pastur constant $2^{1/4} \approx 1.1892$~\cite{marchenko1967distribution}. Our offline Python verifier checks Dirichlet's cosine identity directly at live curves $p = 991, 3{,}931$ (maximum relative error $< 2 \times 10^{-16}$) and checks the full three-matrix Schatten chain $\|R_{0,\xi}\|_{S_4} \le \|K_0\|_{S_4} \le \|\widetilde{K}\|_{S_4}$ at $p = 991$ ($L = 32$). As separate archived empirical evidence on an AMD EPYC~9655 node across $18$ live $E_7(\F_p)$ curves ($p \equiv 7 \pmod{12}$, $x^3 + 7$ irreducible) up to $p = 4{,}196{,}371$ ($L = 2{,}048$), the finite-scale spectral ratios of $K_0$ were closely consistent with i.i.d.\ Rademacher values ($\|K_0\|_{S_4}/p^{3/8} = 1.1891$ vs.\ $1.1892$, $\|K_0\|_{\mathrm{op}}/p^{1/4} = 1.9878$ vs.\ $2.0000$, $S_6/L^4 = 4.9943$ vs.\ $5.0000$).
+
+\section{Multi-Limb \texorpdfstring{$2r$}{2r}-th Moment Framework and Lattice-Rank Expansion}
+\label{sec:moment_setup}
+
+To climb from half-billion zero-parameter binary gates to tens of quadrillions of concrete gates on live $256$-bit \texttt{secp256k1}, we now pass to $2r$-limb affine encodings for $r \in \{13, 14, 15, 16, 17, 18\}$. For each rung $r$, choose the maximal alphabet size $M \in \Z_{\ge 2}$ satisfying the exact $128$-bit packing budget
+\begin{equation}
+\label{eq:packing_budget}
+M^r \;\le\; 2^{128} \;<\; (M + 1)^r, \qquad L = M^r \le 2^{128}.
+\end{equation}
+For $r = 13, 14, 15, 16, 17, 18$, the unique exact integers are $M = 920, 565, 370, 256, 184, 138$ (checked in \texttt{ExactCollarAndPrimalDual.lean}). At $r = 16$, $M = 256$ satisfies $256^{16} = 2^{128}$ identically, giving an exact $8$-bit byte-aligned Boolean encoding on $\{0, 1\}^{128} \times \{0, 1\}^{128}$; for non-power-of-$2$ alphabets $M$, any circuit on $\{0, 1\}^{\lceil r\log_2 M\rceil} \times \{0, 1\}^{\lceil r\log_2 M\rceil}$ restricts to the promise domain $[0, M)^r \times [0, M)^r$ without increasing gate count.
+
+Given a uniform $2r$-limb basis $(x_0, \mathbf{V}, \mathbf{W}) \in \F_{p_{\mathrm{secp}}}^{2r+1}$, define the affine evaluation form $\ell(\mathbf{a}, \mathbf{b}) := x_0 + \mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \bmod p_{\mathrm{secp}}$ on $[0, M)^r \times [0, M)^r$, the point-existence sign matrix $K[\mathbf{a}, \mathbf{b}] := \phi_0(\ell(\mathbf{a}, \mathbf{b}))$, and for any fixed nonzero $\xi \in \F_{p_{\mathrm{secp}}}^\times$ the frequency-modulated Boolean predicate and real sign-compatible witness
+\[
+f_\xi[\mathbf{a}, \mathbf{b}] \;:=\; \phi_0(\ell(\mathbf{a}, \mathbf{b}))\sgn\!\left(\cos\!\left(\frac{2\pi\xi\,\ell(\mathbf{a}, \mathbf{b})}{p_{\mathrm{secp}}}\right)\right), \qquad R_\xi[\mathbf{a}, \mathbf{b}] \;:=\; \phi_0(\ell(\mathbf{a}, \mathbf{b}))\cos\!\left(\frac{2\pi\xi\,\ell(\mathbf{a}, \mathbf{b})}{p_{\mathrm{secp}}}\right).
+\]
+Expanding $\E_{\mathbf{V}, \mathbf{W}, x_0}[S_{2r}(K)]$ sums over closed $2r$-cycles $(\mathbf{a}_1, \mathbf{b}_1, \dots, \mathbf{a}_r, \mathbf{b}_r) \in ([0, M)^r)^{2r}$. For the left $r$-tuple $(\mathbf{a}_1, \dots, \mathbf{a}_r)$, form the $r \times r$ \emph{cyclic difference matrix} $D_U$ with entries $(D_U)_{i, \ell} = a_{i+1, \ell} - a_{i, \ell}$ ($i \pmod r$, $\ell \in \{1, \dots, r\}$). Each \emph{column} of $D_U$ (the cyclic difference sequence for fixed limb $\ell$) has zero coordinate sum and therefore lies in the root lattice $A_{r-1} = \{\mathbf{z} \in \Z^r : \sum_{i=1}^r z_i = 0\} \subset \mathbf{1}^\perp \subset \R^r$ (dual to the weight lattice $A_{r-1}^* = \pi_{\mathbf{1}^\perp}(\Z^r)$). The affine rank $s_U := \mathrm{rank}_\Q(D_U) \in \{0, 1, \dots, r - 1\}$ equals the dimension of $\operatorname{span}_\Q\{\mathbf{a}_2 - \mathbf{a}_1, \dots, \mathbf{a}_r - \mathbf{a}_1\}$, with complementary corank $c_U = r - 1 - s_U$ (and symmetrically $D_W, s_W, c_W$ for $(\mathbf{b}_1, \dots, \mathbf{b}_r)$).
+
+For each affine rank $s \in \{0, 1, \dots, r - 1\}$, let $N_s(r, M)$ denote the number of $r$-tuples $(\mathbf{a}_1, \dots, \mathbf{a}_r) \in ([0, M)^r)^r$ of affine rank $s$, and let $2^{K[s]}$ be an upper bound on $N_s(r, M)/L^{s+1}$, with exact boundary values $K[0] := 0$ (since $N_0 = L$) and $K[r - 1] := 0$ (since $N_{r-1} \le L^r$). For every interior rank $s \in \{1, \dots, r - 2\}$, an elementary pivot count establishes $2^{K[s]} \le \binom{r-1}{s} M^{s(r-1-s)}$: fix $\mathbf{a}_1 \in [0, M)^r$ ($L$ choices), select $s$ affinely independent indices from $\{2, \dots, r\}$ ($\binom{r-1}{s}$ choices) and assign their full vectors ($L^s$ choices); then each of the remaining $r - 1 - s$ vectors lies in the $s$-dimensional affine span, so choosing its $s$ coordinates on a column basis ($M^s$ choices per vector) uniquely determines the entire vector in $[0, M)^r$.
+
+\begin{proposition}[Multi-Limb $2r$-th Moment Bounds for $\phi_0$ and Fixed-Frequency $f_\xi$]
+\label{prop:multilimb_moments}
+Let $r \in \{13, \dots, 18\}$ and $M$ satisfy~\eqref{eq:packing_budget} on $p = p_{\mathrm{secp}}$. Define the even-pairing upper bound
+\[
+E_{\mathrm{even}}^{\mathrm{ub}}(r, L) \;:=\; C_r L^{r+1} + E_{\mathrm{sub}}(r, L), \qquad E_{\mathrm{sub}}(r, L) \;:=\; \sum_{k=2}^r \left(\sum_{a=1}^{k-1} S_2(r, a) S_2(r, k - a)\right) L^k,
+\]
+where $C_r = \frac{1}{r+1}\binom{2r}{r}$ is the $r$-th Catalan number and $S_2(r, a)$ are Stirling numbers of the second kind. Set $W_{\phi_0}(r) := (6r - 2)p^{-1/2} + (2r^2 - r + 1)p^{-1}$, $W_\xi(r) := 6r p^{-1/2} + 2r^2 p^{-1}$, and
+\[
+e_3(d, r) \;:=\; \begin{cases}
+d - 2, & 2 \le d < r,\\
+\min(2(d - r),\, d - 2), & r \le d \le 2r - 2,\\
+2r - 2, & d = 2r - 1.
+\end{cases}
+\]
+For any valid upper-bound sequence $K[s] \ge \log_2(N_s(r, M)/L^{s+1})$ ($K[0] = K[r - 1] = 0$), writing $d = s_U + s_W + 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Point-existence moment bound:}
+\begin{equation}
+\label{eq:moment_sum}
+\begin{aligned}
+\E\!\left[S_{2r}(K)\right] \;\le\; E_{\phi_0}(r, L) \;:=\; &E_{\mathrm{even}}^{\mathrm{ub}}(r, L) \\
+&+ \sum_{\substack{0 \le s_U, s_W \le r-1 \\ d = s_U + s_W + 1 \ge 2}} 2^{K[s_U] + K[s_W]} L^{d+1} \min\!\left(W_{\phi_0}(r),\; 3^{e_3(d,r)} p^{r - d}\right).
+\end{aligned}
+\end{equation}
+Consequently, there exists a basis $(x_0, \mathbf{V}, \mathbf{W})$ with $\MAJ \circ \THR$ gate lower bound $G_{\mathrm{exist}} \ge L / (C_p(L) E_{\phi_0}^{1/(2r)})$ (and at least $99\%$ of bases satisfy $G_{99} \ge 100^{-1/(2r)} G_{\mathrm{exist}}$).
+\item \emph{Fixed-frequency moment bound:} For every fixed nonzero $\xi \in \F_p^\times$,
+\begin{equation}
+\label{eq:moment_sum_xi}
+\begin{aligned}
+\E\!\left[S_{2r}(R_\xi)\right] \;\le\; E_\xi(r, L) \;:=\; &2^{-r} C_r L^{r+1} + E_{\mathrm{sub}}(r, L) + \sum_{\substack{0 \le s_U, s_W \le r-1 \\ 2 \le d \le r - 1}} 2^{K[s_U] + K[s_W]} L^{d+1} \\
+&+ \sum_{\substack{0 \le s_U, s_W \le r-1 \\ d \ge r}} 2^{K[s_U] + K[s_W]} L^{d+1} \min\!\left(W_\xi(r),\; 3^{e_3(d,r)} p^{r - d}\right).
+\end{aligned}
+\end{equation}
+Moreover, there exists a basis $(x_0, \mathbf{V}, \mathbf{W})$ (depending on $\xi$) whose $\MAJ \circ \THR$ gate complexity for $f_\xi$ obeys $G_\xi \ge 0.55\, L / (C_p(L) (6 E_\xi)^{1/(2r)})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Separate the $2r$-cycles into even-paired cycles (where every edge $(\mathbf{a}_i, \mathbf{b}_i)$ and $(\mathbf{a}_{i+1}, \mathbf{b}_i)$ occurs with even multiplicity) and non-even-paired cycles. Viewing an even-paired cycle as a closed walk of length $2r$ on a connected bipartite multigraph with every edge traversed an even number of times, the underlying simple graph has at most $r$ distinct edges and hence at most $r + 1$ distinct vertices. Maximal $(r + 1)$-vertex graphs are doubled planar trees (counted by $C_r L^{r+1}$), while walks on $k \le r$ distinct vertices partition the $r$ left steps into $a \ge 1$ classes and the $r$ right steps into $k - a \ge 1$ classes, overcounted by $\sum_{a=1}^{k-1} S_2(r, a) S_2(r, k - a) L^k$. Thus even-paired cycles contribute at most $E_{\mathrm{even}}^{\mathrm{ub}}(r, L)$.
+
+For any non-even-paired cycle, let $\mathcal{E} \in \Z^{2r \times (2r+1)}$ be the evaluation matrix whose $2r$ rows are $(1, \mathbf{a}_i, \mathbf{b}_i)$ and $(1, \mathbf{a}_{i+1}, \mathbf{b}_i)$. Row reduction over $\Q$ shows $\mathrm{rank}_\Q(\mathcal{E}) = 1 + s_U + s_W = d$. Every $k \times k$ minor ($k \le r - 1 \le 17$) of the integer difference matrix has entries in $[-(M-1), M-1]$, so by Hadamard's inequality its magnitude is at most $(\sqrt{k}(M - 1))^k$, which across $r = 13, \dots, 18$ stays below $2^{139.64}, 2^{142.87}, 2^{146.04}, 2^{149.22}, 2^{152.25}, 2^{155.41} \ll p_{\mathrm{secp}}$. Hence $\mathrm{rank}_{\F_p}(\mathcal{E}) = \mathrm{rank}_\Q(\mathcal{E}) = d$ with zero mod-$p$ rank collapse.
+
+Averaging $\prod_{j=1}^{2r} \phi_0(\ell_j)$ over a $1\text{D}$ affine line in the image of $\mathcal{E}$ and excising at most $\binom{2r}{2}$ coincidences among non-identical forms (using the irreducibility of $x^3 + 7$ and Weil--Perel'muter--Fu--Wan~\cite{weil1948exponential,fu2013weil,barton2026paper11}) gives $|\E \prod_{j=1}^{2r} \phi_0(\ell_j)| \le W_{\phi_0}(r)$. On the Fourier side, orthogonality of characters over $(x_0, \mathbf{V}, \mathbf{W}) \in \F_p^{2r+1}$ yields
+\[
+\E\!\left[\prod_{j=1}^{2r} \phi_0(\ell_j)\right] \;=\; \frac{1}{p^{2r}} \sum_{\mathbf{h} \in \ker(\mathcal{E}^T)} \prod_{j=1}^{2r} \widehat{\phi_0}(h_j),
+\]
+where $\dim_{\F_p} \ker(\mathcal{E}^T) = 2r - d$ and $|\widehat{\phi_0}(h)| \le 3\sqrt{p}$ for every $h \in \F_p^\times$ ($|\widehat{\phi_0}(0)| \le 2\sqrt{p}$), while Parseval gives $\sum_{h \in \F_p} |\widehat{\phi_0}(h)|^2 = p^2$. Applying Edmonds' matroid partition theorem~\cite{edmonds1965minimum} to the dual linear matroid of $\mathcal{E}$ (rank $2r - d$ on $2r$ elements, with no odd-free circuit decomposition because the cycle is non-even-paired) partitions the $2r$ coordinates into $m$ pairs integrated by Cauchy--Schwarz + Parseval ($p^2$ each) and $2r - 2m$ singleton factors bounded pointwise by $3\sqrt{p}$ (with $m = 2r - d$ for $r \le d \le 2r - 2$ when $2(d - r) \le d - 2$, $m = 1$ at maximal rank $d = 2r - 1$ where $\ker(\mathcal{E}^T) = \F_p\cdot(1, -1, \dots, 1, -1)$ gives $p^{-2r}(3\sqrt{p})^{2r-2} p^2 = 3^{2r-2} p^{1-r}$, and $m$ capped at $r - (d - 2)/2$ in the remaining strata), yielding $|\E \prod_{j=1}^{2r} \phi_0(\ell_j)| \le 3^{e_3(d, r)} p^{r - d}$. Summing over $(s_U, s_W)$ yields~\eqref{eq:moment_sum}, and Markov's inequality plus Proposition~\ref{prop:staircase_extremality}(3) gives $G_{\mathrm{exist}}$ and $G_{99}$.
+
+(2) Expanding $S_{2r}(R_\xi)$ inserts $\prod_{j=1}^{2r} \cos(2\pi\xi \ell_j / p)$ inside the expectation. On maximal $(r + 1)$-vertex doubled Catalan trees, the $r$ distinct tree edges define $r$ linearly independent evaluation forms over $(x_0, \mathbf{V}, \mathbf{W})$, so their values are i.i.d.\ uniform in $\F_p$; since $p$ is odd and $\xi \neq 0$, $\E[\cos^2(2\pi\xi x / p)] = \frac{1}{2}$, multiplying the Catalan main term by $2^{-r}$. Lower-vertex even pairings contribute at most $E_{\mathrm{sub}}(r, L)$ since $|\cos| \le 1$. Non-even-paired strata with $2 \le d \le r - 1$ are charged conservatively with trivial weight $1$. On high-rank strata $d \ge r$, writing $\cos(2\pi\xi \ell_j / p) = \frac{1}{2}(e_p(\xi\ell_j) + e_p(-\xi\ell_j))$ averages $2^{2r}$ additive twists, each bounded by $\min(W_\xi(r), 3^{e_3(d, r)} p^{r - d})$ (the Fourier shift preserves the Parseval + matroid-partition bound since $|\widehat{\phi_0}(h \pm \xi)| \le 3\sqrt{p}$ uniformly), yielding~\eqref{eq:moment_sum_xi}.
+
+Finally, let $X := L^{-2}\langle f_\xi, R_\xi \rangle = L^{-2}\sum_{\mathbf{a},\mathbf{b}} |\cos(2\pi\xi \ell(\mathbf{a},\mathbf{b})/p)| \in [0, 1]$. By uniformity of $x_0$ and Dirichlet's cosine sum, $\E[X] = p^{-1}\csc(\pi/(2p)) > 2/\pi$. Applying Markov's inequality to $1 - X \ge 0$ gives $\Pr[X < 0.55] = \Pr[1 - X > 0.45] \le (1 - 2/\pi)/0.45 < 0.80752 < 5/6$, while Markov on $S_{2r}(R_\xi) \ge 0$ gives $\Pr[S_{2r}(R_\xi) > 6 E_\xi] \le 1/6$. Therefore the event $\{X \ge 0.55\} \cap \{S_{2r}(R_\xi) \le 6 E_\xi\}$ occurs with strictly positive probability ($> 0.0258$), and Proposition~\ref{prop:staircase_extremality}(3) on any such basis gives $G_\xi \ge 0.55\, L / (C_p(L)(6 E_\xi)^{1/(2r)})$.
+\end{proof}
+
+We also record the method's Catalan-ceiling benchmark $G_{\mathrm{ideal}} := L / (C_p(L) (C_r L^{r+1})^{1/(2r)})$ (the exact limit of~\eqref{eq:moment_sum} when non-even-paired strata vanish). Bounding $K[s]$ tightly across middle ranks $s \approx r/2$ is the central geometric-analytic problem solved by Sections~\ref{sec:antipodal_dfbl}--\ref{sec:towers}.
+
+\section{Antipodal Brascamp--Lieb Symmetrization, Water-Filling, and Dual-Fourier Cube Slicing}
+\label{sec:antipodal_dfbl}
+
+To bound the number of integer points inside $[-H, H]^r$ (where $H = (M - 1)/2$ in the unshifted discrete box, or $H = M/2$ in the shifted box) projected onto a primitive rank-$s$ sublattice $\Lambda \subset \Z^r$ via Gaussian-convolved Poisson summation and Brascamp--Lieb~\cite{brascamp1976best,lieb1990gaussian,ball1989volumes}, prior bounds evaluated $\exp(-\pi \dist(x + z, Q_H)^2 / \sigma^2)$ asymmetrically at a single corner $x \in Q_H$. Pairing antipodal lattice shifts $(z, -z)$ cuts the Gaussian exponent in half.
+
+\begin{theorem}[Antipodal Symmetrized Gaussian Brascamp--Lieb and Water-Filling Adaptive $L^2$ Cap]
+\label{thm:antipodal_waterfill}
+Let $Q_H = [-H, H]^r$ with $H > 0$, and for $a \in [-H, H]$ and $z \in \R$ write $d_{\pm}(a, z) := \dist(a \pm z, [-H, H])$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$1\text{D}$ antipodal excess symmetrization:} Whenever $|a| \le H$ and $|z| \le 2H$,
+\begin{equation}
+\label{eq:antipodal_1d}
+d_+(a, z) + d_-(a, z) \;\le\; |z|, \qquad d_+(a, z)^2 + d_-(a, z)^2 \;\le\; z^2.
+\end{equation}
+Consequently, for every $x \in Q_H$, every $z \in \R^r$ with $\|z\|_\infty \le 2H$, and every $\sigma > 0$, AM--GM yields
+\begin{equation}
+\label{eq:antipodal_amgm}
+\frac{1}{2}\!\left(e^{-\pi \dist(x + z, Q_H)^2/\sigma^2} + e^{-\pi \dist(x - z, Q_H)^2/\sigma^2}\right) \;\ge\; e^{-\pi \|z\|_2^2 / (2\sigma^2)},
+\end{equation}
+replacing $\sigma$ by $\sqrt{2}\sigma$ inside Gaussian Brascamp--Lieb and Blichfeldt~\cite{blichfeldt1914new} packing denominators. Moreover, $|z| \le 2H$ is sharp: for every $|z| > 2H$, taking the endpoint $a = H$ violates $d_+^2 + d_-^2 \le z^2$.
+\item \emph{Cauchy--Schwarz shrink-radius guard on $\mathbf{1}^\perp$:} Let $M \ge 2$ and $H = (M - 1)/2$ (so $2H = M - 1$; the conclusion holds \emph{a fortiori} for $H = M/2$). If $z_\perp \in \mathbf{1}^\perp \subset \R^r$ satisfies $\|z_\perp\|_2^2 \le B_{\mathrm{tot}}$ with $4(r - 1) B_{\mathrm{tot}} \le (2M - 3)^2 r$, then Cauchy--Schwarz against $e_i - \frac{1}{r}\mathbf{1}$ ($\|e_i - \frac{1}{r}\mathbf{1}\|_2^2 = (r - 1)/r$) guarantees $|z_{\perp, i}| \le M - \frac{3}{2}$ for every $i = 1, \dots, r$, so $|t_0 + z_{\perp, i}| \le M - 1 = 2H$ whenever $|t_0| \le 1/2$.
+\item \emph{Greedy water-filling adaptive $L^2$ cap:} Let $(u_1, \dots, u_s) \in \R_{\ge 0}^s$ be per-coordinate half-width bounds in orthonormal Babai coordinates on a subspace of $\mathbf{1}^\perp$, and let $B_{\mathrm{tot}} > 0$ with uniform split $W_0 := \sqrt{B_{\mathrm{tot}}/s}$. Define the finite water-filling cap $W^\star := \sqrt{B_{\mathrm{tot}}}$ in the inactive case $\sum_{j=1}^s u_j^2 \le B_{\mathrm{tot}}$, and otherwise ($B_{\mathrm{tot}} < \sum_{j=1}^s u_j^2$, active case) let $W^\star$ be the unique solution of $\sum_{j=1}^s \min(u_j, W^\star)^2 = B_{\mathrm{tot}}$. Then for every coordinate tuple $(x_1, \dots, x_s)$ with $|x_j| \le u_j$, the clipped vector $\tilde{x}_j := \mathrm{clip}(x_j, [-W^\star, W^\star])$ satisfies $\|\tilde{x}\|_2^2 = \sum_{j=1}^s \min(|x_j|, W^\star)^2 \le B_{\mathrm{tot}}$ (hence preserves the coordinate guard of part~(2)). Universally $W^\star \ge W_0$, and in the active case strict dominance $W^\star > W_0$ holds if and only if $\min_{1 \le j \le s} u_j < W_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By symmetry assume $0 \le a \le H$ and $0 \le z \le 2H$. Then $d_+(a, z) = (a + z - H)_+$ and $d_-(a, z) = (z - a - H)_+$. If $z \le a + H$, then $d_- = 0$ and $d_+ = (a + z - H)_+ \le z$. If $z > a + H$, then $a + z > H$ and $d_+ + d_- = 2z - 2H \le z$ since $z \le 2H$. Because $d_+, d_- \ge 0$, $d_+^2 + d_-^2 \le (d_+ + d_-)^2 \le z^2$. Summing over $i = 1, \dots, r$ gives $\dist(x + z, Q_H)^2 + \dist(x - z, Q_H)^2 \le \|z\|_2^2$, and AM--GM $\frac{1}{2}(e^{-A} + e^{-B}) \ge e^{-(A+B)/2}$ yields~\eqref{eq:antipodal_amgm}. At $a = H$ and any $z > 2H$, $d_+ = z$ and $d_- = z - 2H > 0$, so $d_+^2 + d_-^2 > z^2$.
+
+(2) For $z_\perp \in \mathbf{1}^\perp$, $z_{\perp,i} = \langle z_\perp, e_i - \frac{1}{r}\mathbf{1} \rangle$, so $r z_{\perp,i}^2 \le (r - 1)\|z_\perp\|_2^2 \le (r - 1) B_{\mathrm{tot}} \le \frac{1}{4}(2M - 3)^2 r$, yielding $2|z_{\perp,i}| \le 2M - 3$.
+
+(3) Monotonicity of $t \mapsto \min(t, W^\star)^2$ gives $\sum \min(|x_j|, W^\star)^2 \le \sum \min(u_j, W^\star)^2 \le B_{\mathrm{tot}}$. Because $\Phi(W) := \sum_{j=1}^s \min(u_j, W)^2$ is continuous and non-decreasing with $\Phi(W_0) = \sum_{j=1}^s \min(u_j, W_0)^2 \le s W_0^2 = B_{\mathrm{tot}}$, we have $W^\star \ge W_0$ universally (including the inactive case where $W^\star = \sqrt{B_{\mathrm{tot}}} \ge \sqrt{B_{\mathrm{tot}}/s}$). In the active case, $\Phi(W)$ is strictly increasing on $[0, \max_j u_j]$ and $W^\star \in [W_0, \max_j u_j)$, so $W^\star > W_0 \iff \Phi(W_0) < B_{\mathrm{tot}} \iff \min_j u_j < W_0$.
+\end{proof}
+
+Next, when bounding the Gaussian-smoothed slice volume $\int_V \prod_{i=1}^r f_\alpha(\langle v, e_i\rangle)\,dv$ of the unit cube $[-1/2, 1/2]^r$ by a $d$-dimensional subspace $V \subset \R^r$ containing the all-ones vector $\mathbf{1}$, Ball's classical bound $\min(\sqrt{2}^{r-d}, (r/d)^{d/2})$~\cite{ball1989volumes} ignores the floor $c_i = \|P_V e_i\|_2^2 \ge 1/r$ forced by $\mathbf{1}/\sqrt{r} \in V$. Combining the primal Brascamp--Lieb bound on $V$ with the dual-Fourier Brascamp--Lieb bound on $V^\perp$~\cite{brascamp1976best,barthe1998reverse} and certifying every grid interval with exact concave tangent-roof padding yields a continuous, zero-discretization-error envelope.
+
+\begin{theorem}[Dual-Fourier Brascamp--Lieb Cube Slicing and Zero-Discretization Continuous Envelope]
+\label{thm:dfbl}
+Let $V \subset \R^r$ be a $d$-dimensional subspace containing $\mathbf{1}$ ($1 \le d \le r$) with projection weights $c_i := \|P_V e_i\|_2^2$. For $\alpha > 0$, define $f_\alpha(t) := \exp(-\pi\max(0, |t| - 1/2)^2 / \alpha^2)$ with unitary Fourier transform $\widehat{f_\alpha}(\eta) := \int_\R f_\alpha(t) e^{-2\pi i t \eta}\,dt$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{All-ones floor and monotone spatial $\alpha$-lookup:} Every coordinate satisfies $c_i \in [1/r, 1]$ and $\sum_{i=1}^r c_i = d$. For any $\alpha_{\mathrm{grid}} \ge \alpha > 0$, $f_\alpha(t) \le f_{\alpha_{\mathrm{grid}}}(t)$ pointwise, so the positive spatial integral obeys $\int_V \prod_{i=1}^r f_\alpha(\langle v, e_i\rangle)\,dv \le \int_V \prod_{i=1}^r f_{\alpha_{\mathrm{grid}}}(\langle v, e_i\rangle)\,dv$ prior to dualization.
+\item \emph{Primal--dual Brascamp--Lieb convex/concave decomposition:} Set $P_\alpha(c) := c\log((1 + \sqrt{c}\alpha)/\sqrt{c})$ ($P_\alpha(1) = \log(1 + \alpha)$), $g_\alpha(c) := \log \|\widehat{f_\alpha}\|_{L^{1/(1-c)}}$ for $c \in [1/r, 1)$ ($g_\alpha(1) := \log\widehat{f_\alpha}(0) = \log(1 + \alpha)$), and $H_{\mathrm{ent}}(c) := -\frac{1}{2}(1 - c)\log(1 - c)$ ($H_{\mathrm{ent}}(1) := 0$). Then for every $\lambda \in [0, 1]$,
+\begin{equation}
+\label{eq:dfbl_main}
+\log \int_V \prod_{i=1}^r f_\alpha(\langle v, e_i\rangle)\,dv \;\le\; \sum_{i=1}^r \Bigl((1 - \lambda) P_\alpha(c_i) + \lambda\bigl(g_\alpha(c_i) + H_{\mathrm{ent}}(c_i)\bigr)\Bigr),
+\end{equation}
+where $g_\alpha$ is \emph{convex} on $[1/r, 1]$ while $P_\alpha$ and $H_{\mathrm{ent}}$ are \emph{concave} on $[1/r, 1]$.
+\item \emph{Exact concave tangent-roof chord-gap pad and both-endpoint affine lift:} Let $g : [a, b] \to \R$ ($w = b - a > 0$) be concave with finite one-sided supporting slopes $g'_+(a), g'_-(b)$, chord slope $m = (g(b) - g(a))/w$, and nonnegative gaps $s_1 = g'_+(a) - m \ge 0$, $s_2 = m - g'_-(b) \ge 0$. Then for every $x \in [0, w]$,
+\begin{equation}
+\label{eq:chord_gap}
+g(a + x) - \bigl(g(a) + m x\bigr) \;\le\; \min\!\bigl(s_1 x,\; s_2(w - x)\bigr) \;\le\; \frac{1}{4}(s_1 + s_2) w.
+\end{equation}
+Consequently, on any partition $1/r = x_0 < x_1 < \dots < x_n = 1$, if $h(x) \le \mathrm{lin}_k(x) + \delta_k$ on each subinterval $[x_k, x_{k+1}]$ (with $\delta_k$ summing the exact pads~\eqref{eq:chord_gap} for $(1 - \lambda)P_\alpha$ and $\lambda H_{\mathrm{ent}}$ on $[x_k, x_{k+1}]$, zero pad for convex $\lambda g_\alpha$, and $H_{\mathrm{ent}}(x_{n-1})$ on the terminal bin $[x_{n-1}, 1]$) and an affine function $L(x) = A x + B$ obeys the \emph{both-endpoint} constraints
+\begin{equation}
+\label{eq:both_endpoints}
+h(x_k) + \delta_k \;\le\; L(x_k) \qquad \text{and} \qquad h(x_{k+1}) + \delta_k \;\le\; L(x_{k+1}) \qquad (k = 0, \dots, n - 1),
+\end{equation}
+then $h(c) \le L(c)$ holds continuously for every $c \in [1/r, 1]$, certifying $\log\int_V \prod_{i=1}^r f_\alpha(\langle v, e_i\rangle)\,dv \le A d + r B$ with zero discretization error.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Writing $P_V e_i = \langle e_i, \mathbf{1}/\sqrt{r}\rangle (\mathbf{1}/\sqrt{r}) + P_{V \cap \mathbf{1}^\perp} e_i$ gives $c_i = 1/r + \|P_{V \cap \mathbf{1}^\perp} e_i\|_2^2 \ge 1/r$ and $\sum_{i=1}^r c_i = \Tr(P_V) = d$. Monotonicity of $f_\alpha$ in $\alpha$ follows from $-\pi d^2/\alpha_1^2 \le -\pi d^2/\alpha_2^2$ for $\alpha_1 \le \alpha_2$.
+
+(2) The primal rank-$1$ Brascamp--Lieb inequality on $V$ (since $\sum_{i=1}^r c_i u_i u_i^\top = I_V$ for $u_i = P_V e_i / \sqrt{c_i}$) gives $\int_V \prod_{i=1}^r f_\alpha(\langle v, e_i\rangle)\,dv \le \prod_{i=1}^r (\int_\R f_\alpha(\sqrt{c_i}\,t)^{1/c_i}\,dt)^{c_i} = \prod_{i=1}^r ((1 + \sqrt{c_i}\alpha)/\sqrt{c_i})^{c_i} = \exp(\sum_{i=1}^r P_\alpha(c_i))$ (using $\int_\R f_\alpha(s)^{1/c}\,ds = 1 + \sqrt{c}\alpha$). On the dual side, Parseval on $V \oplus V^\perp$ gives $\int_V \prod_{i=1}^r f_\alpha(\langle v, e_i\rangle)\,dv = \int_{V^\perp} \prod_{i=1}^r \widehat{f_\alpha}(\langle w, e_i\rangle)\,dw$. Coordinates with $c_i = 1$ satisfy $P_{V^\perp} e_i = 0$ and pull out identically as $\widehat{f_\alpha}(0) = \int_\R f_\alpha(t)\,dt = 1 + \alpha = \exp(g_\alpha(1) + H_{\mathrm{ent}}(1))$. On the remaining indices ($c_i < 1$, $\tilde{c}_i = 1 - c_i > 0$, $\sum \tilde{c}_i \tilde{u}_i \tilde{u}_i^\top = I_{V^\perp}$ for $\tilde{u}_i = P_{V^\perp} e_i / \sqrt{\tilde{c}_i}$), the rank-$1$ Brascamp--Lieb inequality on $V^\perp$ gives
+\[
+\int_{V^\perp} \prod_{i : c_i < 1} |\widehat{f_\alpha}(\langle w, e_i\rangle)|\,dw \;\le\; \prod_{i : c_i < 1} \left(\int_\R |\widehat{f_\alpha}(\sqrt{\tilde{c}_i}\, t)|^{1/\tilde{c}_i}\,dt\right)^{\tilde{c}_i} \;=\; \prod_{i : c_i < 1} \tilde{c}_i^{-\tilde{c}_i/2} \|\widehat{f_\alpha}\|_{L^{1/\tilde{c}_i}},
+\]
+whose logarithm is $\sum_{i : c_i < 1} (g_\alpha(c_i) + H_{\mathrm{ent}}(c_i))$. Taking a $(1 - \lambda, \lambda)$ convex combination gives~\eqref{eq:dfbl_main}. By H\"older's inequality, for $q^{-1} = \theta q_1^{-1} + (1 - \theta) q_2^{-1}$, $\|\widehat{f_\alpha}\|_{L^q} \le \|\widehat{f_\alpha}\|_{L^{q_1}}^\theta \|\widehat{f_\alpha}\|_{L^{q_2}}^{1-\theta}$, so $g_\alpha(c) = \log\|\widehat{f_\alpha}\|_{L^{1/(1-c)}}$ is convex in $c = 1 - q^{-1}$. Direct differentiation confirms $P_\alpha''(c) < 0$ and $H_{\mathrm{ent}}''(c) = -\frac{1}{2(1 - c)} < 0$, so both are strictly concave on $(0, 1)$.
+
+(3) Concavity yields $g(a + x) \le g(a) + g'_+(a) x$ and $g(a + x) \le g(b) - g'_-(b)(w - x)$, so subtracting $g(a) + m x$ gives $\min(s_1 x, s_2(w - x))$. If $s_1 + s_2 = 0$, both sides of~\eqref{eq:chord_gap} vanish; otherwise $(s_1 + s_2)\min(s_1 x, s_2(w - x)) \le s_1 s_2(w - x) + s_2 s_1 x = s_1 s_2 w \le \frac{1}{4}(s_1 + s_2)^2 w$, proving~\eqref{eq:chord_gap}. Taking convex combinations of~\eqref{eq:both_endpoints} across each interval $[x_k, x_{k+1}]$ yields $h(c) \le \mathrm{lin}_k(c) + \delta_k \le L(c)$ on all of $[1/r, 1]$.
+\end{proof}
+
+\section{Primal--Dual Orbit Towers, Sub-\texorpdfstring{$\sqrt{2}$}{sqrt(2)} Fundamental Vectors, and Exact-Collar Ladders}
+\label{sec:towers}
+
+Evaluating the lattice-rank budget $K[s]$ requires tight upper bounds on the number $N_{\mathrm{dual}}(r, c; D)$ of primitive rank-$c$ sublattices of the root lattice $A_{r-1}$ of determinant $\le D$ (and symmetrically $N_{\mathrm{prim}}(r, m; D_{\mathrm{pr}})$ in the dual weight lattice $A_{r-1}^*$). Generic spectral majorants lose $4$ to $7$ bits per level at small determinants $\log_2 D \in [3, 8]$. Four exact structural theorems eliminate this loss.
+
+\begin{theorem}[Primal--Dual Orthogonal-Complement Fusion and Exact Root/Weight Orbit Towers]
+\label{thm:orbit_towers}
+Let $A_{r-1} = \{\mathbf{z} \in \Z^r : \sum_{i=1}^r z_i = 0\}$ ($\det A_{r-1} = \sqrt{r}$) and $A_{r-1}^* = \pi_{\mathbf{1}^\perp}(\Z^r)$ ($\det A_{r-1}^* = 1/\sqrt{r}$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Orthogonal-complement bijection:} The map $L \mapsto L^\perp = \{\mathbf{w} \in A_{r-1}^* : \langle \mathbf{w}, L \rangle = 0\}$ is a bijection between primitive rank-$c$ sublattices of $A_{r-1}$ and primitive rank-$m$ sublattices of $A_{r-1}^*$ ($m = r - 1 - c$), satisfying the exact determinant scaling $\det(L^\perp) = \det(L)/\sqrt{r}$~\cite{martinet2003perfect}. Taking $\min(U_{\mathrm{dual}}(r, c; D), U_{\mathrm{prim}}(r, r - 1 - c; D/\sqrt{r}))$ closes the large-$c$ tail gap.
+\item \emph{Exact primitive orbit partition of $A_{r-1}$ through $S \le 6$:} For every $r \ge 6$, every primitive nonzero vector $\mathbf{w} \in A_{r-1}$ with $\|\mathbf{w}\|_2^2 \le 6$ falls into exactly four disjoint nonempty $S_r$-orbits of unordered $\pm$-pairs: $S = 2$ ($\binom{r}{2}$ roots $e_a - e_b$), $S = 4$ ($3\binom{r}{4}$ pairs of type $(1,1,-1,-1,0,\dots,0)$), $S = 6a$ ($3\binom{r}{3}$ pairs of type $(2,-1,-1,0,\dots,0)$), and $S = 6b$ ($10\binom{r}{6}$ pairs of type $(1,1,1,-1,-1,-1,0,\dots,0)$). Projecting $A_{r-1}$ orthogonally to the span of one representative from each class (and to the two rank-$2$ root configurations $A_2$ and $A_1 \oplus A_1$ when branching a second $S = 2$ root) produces the six exact projected quotient lattices $\Lambda_{A_1} = \pi_{(e_1-e_2)^\perp}(A_{r-1})$, $\Lambda_{A_2}$, $\Lambda_{A_1+A_1}$, $\Lambda_{(4)}$, $\Lambda_{(6a)}$, and $\Lambda_{(6b)}$.
+\item \emph{Exhaustive universal $4$-shell strict ordering of $A_{r-1}^*$ for all $r \ge 13$:} Identifying opposite vectors $\pm\mathbf{v}$, for every $r \ge 13$ the first four nonzero squared-norm shells of $A_{r-1}^*$ (scaled by $r$) are exhausted by the fundamental $k$-splits ($k = 1, 2, 3$) and the range-$2$ root class $e_a - e_b$, strictly ordered as
+\begin{equation}
+\label{eq:astar_4shells}
+r - 1 \;<\; 2(r - 2) \;<\; 2r \;<\; 3(r - 3) \;<\; \min(3r - 1,\; 4(r - 4)),
+\end{equation}
+with no intervening vector of $A_{r-1}^*$. Likewise, the first two nonzero shells of $A_{r-2}^*$ obey $r - 2 < 2(r - 3) < \min(2(r - 1), 3(r - 4))$, branching $A_{r-1}^*$ cleanly into exact projected quotients $A_{r-2}^*$, $A_1^* \oplus A_{r-3}^*$, $\pi_{(e_1 - e_2)^\perp}(A_{r-1}^*)$, and $A_2^* \oplus A_{r-4}^*$.
+\item \emph{Universal sub-$\sqrt{2}$ fundamental vector theorem:} For every $p \ge 2$ and every integer representative $\mathbf{x} \in \Z^p$ of $\mathbf{v} = \pi_{\mathbf{1}^\perp}(\mathbf{x}) \in A_{p-1}^*$ with $\max_i x_i - \min_i x_i \ge 2$,
+\begin{equation}
+\label{eq:sub_sqrt2}
+2p \|\mathbf{v}\|_2^2 \;=\; \sum_{i,j=1}^p (x_i - x_j)^2 \;\ge\; 4p, \qquad \text{so } \|\mathbf{v}\|_2^2 \;\ge\; 2.
+\end{equation}
+Contrapositively, every nonzero vector $\mathbf{v} \in A_{p-1}^* \setminus \{0\}$ with $\|\mathbf{v}\|_2 < \sqrt{2}$ is a pure fundamental $0/1$-split vector (up to sign, $k \in \{1, \dots, p - 1\}$ ones and $p - k$ zeros) whose \emph{orthogonal projection (quotient lattice)} splits isometrically as $\pi_{\mathbf{v}^\perp}(A_{p-1}^*) \cong A_{k-1}^* \oplus A_{p-k-1}^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Because $L$ is primitive in $A_{r-1}$, extend a $\Z$-basis $(b_1, \dots, b_c)$ of $L$ to a $\Z$-basis $(b_1, \dots, b_{r-1})$ of $A_{r-1}$ and let $(b_1^*, \dots, b_{r-1}^*)$ be the biorthogonal $\Z$-basis of $A_{r-1}^*$ ($\langle b_i, b_j^*\rangle = \delta_{ij}$). Then $L^\perp = \bigoplus_{j=c+1}^{r-1} \Z b_j^*$ is primitive in $A_{r-1}^*$, and its dual lattice is $(L^\perp)^* = \pi_{L^\perp}(A_{r-1})$. Therefore $\sqrt{r} = \det(A_{r-1}) = \det(L)\cdot\det(\pi_{L^\perp}(A_{r-1})) = \det(L)/\det(L^\perp)$, giving $\det(L^\perp) = \det(L)/\sqrt{r}$~\cite{martinet2003perfect}.
+
+(2) Any primitive zero-sum integer vector with $\sum w_i^2 \in \{2, 4, 6\}$ has $\max|w_i| \le 2$; if $\max|w_i| = 2$, zero sum and $\sum w_i^2 \le 6$ uniquely force $(2, -1, -1, 0, \dots, 0)$ (up to sign and permutation, giving $r\binom{r-1}{2} = 3\binom{r}{3}$ unordered $\pm$-pairs); if $\max|w_i| = 1$, equal numbers $k \in \{1, 2, 3\}$ of $+1$ and $-1$ give $\frac{1}{2}\binom{r}{2k}\binom{2k}{k}$ pairs, namely $\binom{r}{2}$, $3\binom{r}{4}$, and $10\binom{r}{6}$ (all four nonempty for $r \ge 6$).
+
+(3) Write $r = 13 + t$ ($t \ge 0$):~\eqref{eq:astar_4shells} becomes $12 + t < 22 + 2t < 26 + 2t < 30 + 3t < \min(38 + 3t, 36 + 4t)$, holding term-by-term for every $t \ge 0$ (reversing at $r = 6$ where $4(6 - 4) = 8 < 9 = 3(6 - 3)$, negative control NC5). To prove exhaustiveness, classify any nonzero $\mathbf{v} = \pi_{\mathbf{1}^\perp}(\mathbf{x}) \in A_{r-1}^*$ by the range $\rho := \max_i x_i - \min_i x_i \in \Z_{\ge 1}$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $\rho = 1$, shifting $\mathbf{x}$ gives $k \in \{1, \dots, r - 1\}$ ones and $r - k$ zeros with $r\|\mathbf{v}\|_2^2 = k(r - k)$; up to sign $1 \le k \le r/2$, giving $r - 1, 2(r - 2), 3(r - 3)$, and $\ge 4(r - 4)$ for $k \ge 4$.
+\item If $\rho = 2$, shifting $\mathbf{x}$ to entries in $\{-1, 0, 1\}$ with $a \ge 1$ ones and $b \ge 1$ minus-ones ($m = a + b \ge 2$) yields $\|\mathbf{v}\|_2^2 = m - (a - b)^2/r$. At $m = 2$ ($a = b = 1$), $r\|\mathbf{v}\|_2^2 = 2r$ (the root shell $e_a - e_b$). For $m \ge 3$, $|a - b| \le m - 2$, so $r\|\mathbf{v}\|_2^2 \ge m r - (m - 2)^2$; since $m \le r$, the quadratic $m \mapsto m r - (m - 2)^2$ achieves its minimum on $[3, r]$ at $m = 3$, giving $r\|\mathbf{v}\|_2^2 \ge 3r - 1$.
+\item If $\rho \ge 3$, pick $x_a \ge x_b + 3$; just as in part~(4), for every other index $m$, $(x_a - x_m)^2 + (x_m - x_b)^2 \ge \frac{9}{2}$, so $2r\|\mathbf{v}\|_2^2 \ge 18 + 9(r - 2) = 9r$, hence $r\|\mathbf{v}\|_2^2 \ge \frac{9}{2}r > 3r - 1$.
+\end{itemize}
+Thus no vector of $A_{r-1}^*$ can intervene below $\min(3r - 1, 4(r - 4))$.
+
+(4) Pick indices with $x_a \ge x_b + 2$. For every remaining index $m \notin \{a, b\}$, $(x_a - x_m)^2 + (x_m - x_b)^2 \ge \frac{1}{2}(|x_a - x_m| + |x_m - x_b|)^2 \ge 2$, so $\sum_{i,j=1}^p (x_i - x_j)^2 \ge 2(x_a - x_b)^2 + 2\sum_{m \notin \{a, b\}} 2 \ge 8 + 4(p - 2) = 4p$, giving $\|\mathbf{v}\|_2^2 \ge 2$. Conversely, any nonzero $\mathbf{v}$ with $\|\mathbf{v}\|_2 < \sqrt{2}$ has range $1$, hence $\mathbf{v} = \pm\pi_{\mathbf{1}^\perp}(\mathbf{1}_S)$ for a $k$-subset $S \subset [p]$ ($1 \le k \le p - 1$). Projecting $\Z^p$ orthogonally onto $\operatorname{span}\{\mathbf{1}, \mathbf{1}_S\}^\perp = \operatorname{span}\{\mathbf{1}_S, \mathbf{1}_{S^c}\}^\perp$ acts independently on the $S$-block and $S^c$-block, so the projected quotient lattice is $\pi_{\mathbf{v}^\perp}(A_{p-1}^*) = \pi_{\mathbf{1}_S^\perp}(\Z^S) \oplus \pi_{\mathbf{1}_{S^c}^\perp}(\Z^{S^c}) \cong A_{k-1}^* \oplus A_{p-k-1}^*$. (In contrast, the orthogonal-complement \emph{sublattice} $\mathbf{v}^\perp \cap A_{p-1}^*$ is strictly coarser whenever $p \ge 3$.)
+\end{proof}
+
+To extend exact primal shell enumeration past $\sqrt{2}$ (up to $R_{\mathrm{ex}} = 1.78$) along the $e_1 - e_2$ fiber while sharpening HKZ cylinder exclusion bounds, we establish the following structural inequalities.
+
+\begin{theorem}[Indexed $1\text{D}$ Half-$\gamma$ Coset Enclosures, Exact-Collar HKZ Floors, and Geometric Ladders]
+\label{thm:fiber_collar_ladder}
+\mbox{}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Indexed $1\text{D}$ half-$\gamma$ coset-fiber enclosure:} For any fiber spacing $\gamma = 2h > 0$ and any coset shift $t_0 \in [0, h]$, indexing the multiset of absolute values $|t|_{(k)}$ ($k = 0, 1, 2, \dots$) of $t_0 + \gamma\Z$ in non-decreasing order (retaining multiplicities at boundary shifts $t_0 \in \{0, h\}$) yields
+\begin{equation}
+\label{eq:half_gamma_enclosure}
+|t|_{(2m)} = 2mh + t_0 \in [2mh, (2m+1)h], \qquad |t|_{(2m+1)} = (2m+2)h - t_0 \in [(2m+1)h, (2m+2)h],
+\end{equation}
+so $k h \le |t|_{(k)} \le (k + 1) h$ holds uniformly for every $k \ge 0$ and every $t_0 \in [0, h]$. Moreover, for any $a > 0$ and $c \in \R$, the projected fiber spacing update $g_{\mathrm{new}}(g)^2 = a^2 g^2 / (a^2 + c^2 g^2)$ is non-decreasing in $g \ge 0$, certifying interval propagation $[g_{\mathrm{lo}}, g_{\mathrm{hi}}]$.
+\item \emph{Exact-collar HKZ cylinder floor and radial monotonicity:} Inside a Hermite--Korkine--Zolotarev (HKZ) reduced basis~\cite{lagarias1990korkin} with threshold $R > 0$, every projection component $|z| \le R/2$ obeys $4(R^2 - z^2) \ge 3 R^2$ (transverse radius ratio $\sqrt{1 - (z/R)^2} \ge \sqrt{3}/2$). For $0 \le a \le b$, $b > 0$, and $d \in \Z_{\ge 1}$, the collar ratio $1 - (a/b)^d$ is non-increasing in $a$ and non-decreasing in $b$. For any $p_z, p_y \in [0, 1]$, the product $p_z p_y$ weakly dominates the union floor $\max(0, p_z + p_y - 1)$. Whenever $\Delta y \ge 0$, $Q \ge 0$, and $R + \Delta y \ge \sqrt{Q}$, the radial shell-hit slack $u_1(Y) = \sqrt{(Y + \Delta y)^2 - Q} - Y$ is non-decreasing for all $Y \ge R$.
+\item \emph{Nested $8$-rung geometric ladder and Hermite prefix monotonicity:} Given strictly decreasing thresholds $T_0 > T_1 > \dots > T_{L-1} > 0$ (specifically $\{12.0, 5.5, 2.75, 2.10, 1.78, 1.70, 1.55, 1.38\}$) and any sequence $(x_1, \dots, x_m) \in \R_{\ge 0}^m$, define the $L + 1$ nested-box rungs $\mathcal{B}_0 := \{\max_i x_i > T_0\}$, $\mathcal{B}_j := \{T_j < \max_i x_i \le T_{j-1}\}$ ($1 \le j \le L - 1$), and the inner box $\mathcal{B}_L := \{\max_i x_i \le T_{L-1}\}$. Within each outer rung $\mathcal{B}_j$ ($0 \le j \le L - 1$), the first-exceed index $k = \min\{i : x_i > T_j\}$ partitions $\mathcal{B}_j$ disjointly and exhaustively into $m$ shells $\{x_1, \dots, x_{k-1} \le T_j \text{ and } x_k > T_j\}$. Threading a prefix lower bound $\mathrm{lb}_1 \ge n_{\min} \ge 0$ into rank $j \ge 1$ with Hermite constant $\gamma_j > 0$ preserves monotonicity $\gamma_j^{-j/2} \mathrm{lb}_1^j \ge \gamma_j^{-j/2} n_{\min}^j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $0 \le t_0 \le h$, $2mh \le 2mh + t_0 \le (2m + 1)h \le (2m + 2)h - t_0 \le (2m + 2)h$, so sorting the multiset $\{|t_0 + 2mh| : m \in \Z\}$ places $2mh + t_0$ at index $2m$ and $(2m + 2)h - t_0$ at index $2m + 1$ (including $t_0 = 0$, where $0$ sits at $k = 0$ and $\pm 2mh$ occupy indices $2m - 1, 2m$, and $t_0 = h$, where $\pm(2m + 1)h$ occupy indices $2m, 2m + 1$). Cross-multiplying $g_{\mathrm{new}}(g_1)^2 \le g_{\mathrm{new}}(g_2)^2$ for $a > 0$ cancels $a^2 c^2 g_1^2 g_2^2$ and reduces to $a^4 g_1^2 \le a^4 g_2^2$.
+
+(2) $2|z| \le R \implies 4(R^2 - z^2) \ge 3 R^2$; $p_z p_y - (p_z + p_y - 1) = (1 - p_z)(1 - p_y) \ge 0$. For $u_1(Y)$, since $Q \ge 0$ and $Y + \Delta y \ge R + \Delta y \ge \sqrt{Q}$, we have $u_1(Y) \le \Delta y$ and $u_1'(Y) = \frac{Y + \Delta y}{\sqrt{(Y + \Delta y)^2 - Q}} - 1 \ge 0$ (equivalently, writing $Y = R + \delta$ with $\delta \ge 0$ and $u = u_1(R) \le \Delta y$ gives $(Y + u)^2 + Q - (Y + \Delta y)^2 = -2(\Delta y - u)\delta \le 0$).
+
+(3) The $L + 1$ sets $\mathcal{B}_0, \dots, \mathcal{B}_L$ partition $\R_{\ge 0}^m$ by the unique interval containing $\max_i x_i$; inside each $\mathcal{B}_j$ ($j < L$), the set $\{i : x_i > T_j\}$ is nonempty and has a unique minimum $k$. Monotonicity of $x \mapsto x^j$ on $\R_{\ge 0}$ gives the prefix bound.
+\end{proof}
+
+\section{Conditional Multi-Quadrillion \texttt{secp256k1} Gate Bounds (\texorpdfstring{$r = 13..18$}{r = 13..18}) and Lieb--Crofton Anatomy}
+\label{sec:certificates}
+
+An external deterministic C++20 engine (\texttt{antipodal\_bl\_quotient\_engine.cpp}, compiled with \texttt{-O3 -ffp-contract=off}) integrates Theorems~\ref{thm:antipodal_waterfill}--\ref{thm:fiber_collar_ladder} with $6{,}052$ zero-root hybrid Cohn--Elkies--Theta spectral majorants~\cite{cohn2003new,cohn2017sphere} and an $87$-row monotone Dual-Fourier Brascamp--Lieb lookup table ($600$-point $\alpha$-grid) to produce $162$ numerical per-rank upper-bound inputs $K[s]$ across $r = 13, \dots, 18$ under both \emph{Classical} (Blichfeldt/Cohn--Elkies Hermite constants~\cite{blichfeldt1914new,cohn2003new}) and self-contained \emph{Elementary} Hermite branches. All $162$ input values are archived verbatim in \texttt{anc/secp256k1\_k\_certificates.json} (SHA-256 \texttt{7fab22f7...8b6cc58b}; note that the offline Python script replays the downstream gate derivations from these $162$ numerical inputs and audits their $+10^{-6}$-bit upward-rounding sensitivity, rather than regenerating the C++20 geometric search itself).
+
+\begin{theorem}[Conditional Concrete Multi-Quadrillion $\MAJ \circ \THR$ Lower Bounds on \texttt{secp256k1}]
+\label{thm:multiquad_gates}
+Conditional on the validity of the $162$ externally computed per-rank upper bounds $K[s]$ archived in \texttt{anc/secp256k1\_k\_certificates.json} (recomputed independently via Proposition~\ref{prop:multilimb_moments} and~\eqref{eq:cp_staircase} in $50$-digit outward-rounded \texttt{Decimal} arithmetic by \texttt{anc/verify\_antipodal\_bl\_quotient\_towers.py}, matching stored summary bits to $\le 4.98 \times 10^{-7}$ bits and shifting by $\le 6.25 \times 10^{-8}$ bits under a uniform $+10^{-6}$-bit upward pad on every $K[s]$ input), live $256$-bit \texttt{secp256k1} satisfies the concrete non-asymptotic $\MAJ \circ \THR$ gate lower bounds ($1\text{Q} = 10^{15}$ literal threshold gates, outward-floored to $4$ decimals) in Table~\ref{tab:multiquad_gates}. In particular:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item At $r = 15$ ($M = 370$), $G_{\mathrm{exist}} > 32.2423\text{Q}$ ($> 2^{54.83980}$ literal gates, gap $\approx 0.000242$ bits, within $0.00025$ bits of the $32.2477\text{Q}$ Catalan benchmark; $99\%$-basis bound $> 27.6541\text{Q}$; elementary branch $> 32.0943\text{Q}$).
+\item On the exact $8$-bit byte-aligned Boolean rung $r = 16$ ($M = 256$, $256^{16} = 2^{128}$), $G_{\mathrm{exist}} > 24.8460\text{Q}$ ($> 2^{54.46386}$ literal gates, gap $0.54672$ bits; $99\%$-basis bound $> 21.5158\text{Q}$; fixed-$\xi$ bound $> 12.9117\text{Q}$; elementary branch $> 23.5761\text{Q}$).
+\item At $r = 17$ ($M = 184$) and $r = 18$ ($M = 138$), $G_{\mathrm{exist}} > 13.5832\text{Q}$ ($> 12.8115\text{Q}$ elementary) and $G_{\mathrm{exist}} > 8.0825\text{Q}$ ($> 7.5357\text{Q}$ elementary), respectively.
+\end{itemize}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrlrrrrrrr@{}}
+\toprule
+$r$ & $M$ & Branch & $G_{\mathrm{exist}}$ (Q) & $\log_2 G_{\mathrm{exist}}$ & Gap (b) & $G_{99}$ (Q) & $G_\xi$ (Q) & Ideal (Q) & Dom.\ $(d; s_U, s_W)$ \\
+\midrule
+$13$ & $920$ & Classical & $24.4202$ & $54.43893$ & $< 10^{-8}$ & $20.4563$ & $17.7296$ & $24.4202$ & $(13; 6, 6)\,-39.90\text{b}$ \\
+$13$ & $920$ & Elementary & $24.4202$ & $54.43893$ & $< 10^{-8}$ & $20.4563$ & $17.7296$ & $24.4202$ & $(13; 6, 6)\,-38.50\text{b}$ \\
+$14$ & $565$ & Classical & $28.5059$ & $54.66211$ & $< 10^{-8}$ & $24.1828$ & $20.7979$ & $28.5059$ & $(14; 6, 7)\,-28.15\text{b}$ \\
+$14$ & $565$ & Elementary & $28.5059$ & $54.66211$ & $< 10^{-8}$ & $24.1828$ & $20.7974$ & $28.5059$ & $(14; 6, 7)\,-25.47\text{b}$ \\
+$15$ & $370$ & Classical & $\mathbf{32.2423}$ & $\mathbf{54.83980}$ & $0.00024$ & $27.6541$ & $19.9100$ & $32.2477$ & $(15; 7, 7)\,-7.66\text{b}$ \\
+$15$ & $370$ & Elementary & $32.0943$ & $54.83317$ & $0.00688$ & $27.5272$ & $17.7704$ & $32.2477$ & $(15; 7, 7)\,-2.71\text{b}$ \\
+$16$ & $256$ & Classical & $\mathbf{24.8460}$ & $\mathbf{54.46387}$ & $0.54672$ & $21.5158$ & $12.9117$ & $36.2941$ & $(16; 7, 8)\,+16.38\text{b}$ \\
+$16$ & $256$ & Elementary & $23.5761$ & $54.38818$ & $0.62241$ & $20.4161$ & $12.2525$ & $36.2941$ & $(16; 7, 8)\,+18.76\text{b}$ \\
+$17$ & $184$ & Classical & $13.5832$ & $53.59268$ & $1.50381$ & $11.8626$ & $7.0831$ & $38.5208$ & $(17; 8, 8)\,+51.01\text{b}$ \\
+$17$ & $184$ & Elementary & $12.8115$ & $53.50830$ & $1.58819$ & $11.1887$ & $6.6809$ & $38.5208$ & $(17; 8, 8)\,+53.84\text{b}$ \\
+$18$ & $138$ & Classical & $8.0825$ & $52.84373$ & $2.39047$ & $7.1120$ & $4.2277$ & $42.3792$ & $(18; 8, 9)\,+84.74\text{b}$ \\
+$18$ & $138$ & Elementary & $7.5357$ & $52.74268$ & $2.49152$ & $6.6309$ & $3.9420$ & $42.3792$ & $(18; 8, 9)\,+88.18\text{b}$ \\
+\bottomrule
+\end{tabular}
+\caption{Conditional concrete $\MAJ \circ \THR$ gate lower bounds ($1\text{Q} = 10^{15}$ gates) on live $256$-bit \texttt{secp256k1} across all $12$ rung-branches ($r = 13, \dots, 18$), recomputed in $50$-digit outward-rounded \texttt{Decimal} from the $162$ input $K[s]$ values in \texttt{anc/secp256k1\_k\_certificates.json} via \texttt{anc/verify\_antipodal\_bl\_quotient\_towers.py}. All $G_{\mathrm{exist}}$ entries are outward-floored (unchanged under a uniform $+10^{-6}$-bit pad on every $K[s]$ input); $r = 13, 14$ gaps are strictly positive ($5.5 \times 10^{-14}\text{b}$ to $2.3 \times 10^{-9}\text{b}$).}
+\label{tab:multiquad_gates}
+\end{table}
+
+\paragraph{Frontier Anatomy: Lieb Diagonal Attainment vs.\ Haar Crofton Integral.}
+Archived diagnostic comparisons on $r = 16$ isolate the principal remaining slack behind the $0.54672$-bit gap ($+16.38$ bits excess at $(s_U, s_W) = (7, 8)$) relative to the $r = 15$ saturation ($0.000242$ bits):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Lattice counting near Schmidt's constant:} After Theorem~\ref{thm:orbit_towers}(1) primal--dual fusion, our archived primitive sublattice count $N_{\mathrm{dual}}$ sits within $0.6751$ to $1.3141$ bits of Schmidt's~\cite{schmidt1968asymptotic} asymptotic constant across $r = 16$, $c \in \{6, 7, 8, 9\}$ (improving dual-only bounds by $+3.4000$ bits at $c = 9$, and $+5.2491$ bits at $r = 18, c = 10$).
+\item \emph{Antipodal corner saturation:} Archived Monte Carlo diagnostics at the cube corner $x = (H, \dots, H)$ show Theorem~\ref{thm:antipodal_waterfill} lies within $0.044$ bits of the exact corner Gaussian expectation at $r = 16, s = 8$.
+\item \emph{Lieb--Crofton slicing gap:} By integral geometry on the Grassmannian~\cite{santalo2004integral}, the unconstrained Haar-average central section integral of a separable profile $\prod_{i=1}^{16} f_\alpha(x_i)$ ($\alpha = \sigma / 256$) over $8$-planes $V \in \mathrm{Gr}(8, 16)$ equals
+\begin{align*}
+\E_{V \sim \mathrm{Haar}(\mathrm{Gr}(8,16))} \int_V \prod_{i=1}^{16} f_\alpha(x_i)\,dx
+&= \frac{|S^7|}{|S^{15}|} \int_{\R^{16}} \frac{\prod_{i=1}^{16} f_\alpha(x_i)}{\|x\|_2^8}\,dx \\
+&= \frac{140}{\pi^4} \int_0^\infty t^3 \left(\int_\R f_\alpha(x) e^{-t x^2}\,dx\right)^{16} dt.
+\end{align*}
+At $\sigma = 0$ (the unit cube $[-1/2, 1/2]^{16}$), the diagonal-pair subspace $V_{\mathrm{diag}} = \operatorname{span}\{(e_{2k} + e_{2k+1})/\sqrt{2}\}_{k=0}^7$ (which contains $\mathbf{1}_{16}$) attains Lieb's worst-case bound $(16/8)^4 = 16$ ($4.0000$ bits unsmoothed; $4.9188$ bits at $\sigma = 30$; $5.7699$ bits at $\sigma = 60$; $7.3040$ bits at $\sigma = 120$). By contrast, the unconstrained Haar Crofton integral evaluates to $5.2522$ ($2.3929$ bits unsmoothed; $3.6429$ at $\sigma = 30$; $4.7294$ at $\sigma = 60$; $6.5690$ at $\sigma = 120$), leaving a $1.6071$-bit per-copy separation ($1.2759, 1.0405, 0.7351$ bits at $\sigma = 30, 60, 120$). Restricting the Haar measure to $\mathbf{1}$-containing subspaces $\{V \in \mathrm{Gr}(8, 16) : \mathbf{1} \in V\} \cong \mathrm{Gr}(7, 15)$ raises the unsmoothed average slightly to $5.4030$ ($2.4338$ bits, gap $1.5662$ bits). Because decoupled worst-case slice bounds multiply this per-copy slack by the remaining block count inside $K[s]$, averaging slice volumes jointly with lattice determinants (via Blaschke--Petkantschin or Grassmannian-coupled Wishart techniques) is a promising direction to narrow the remaining slack at $r = 16, 17, 18$.
+\end{enumerate}
+
+\section{Lean 4.37.1 Formalization Scope and Verification Separation}
+\label{sec:verification}
+
+Six standalone zero-explicit-import (implicit \texttt{Init} prelude only) Lean~4.37.1~\cite{demoura2021lean4} leaves in \texttt{lean\_bundle/antipodal\_bl\_quotient\_towers/} (Table~\ref{tab:lean_p16}) verify $37$ discrete \texttt{Nat}/semiring arithmetic identities, combinatorial inequalities, order-theoretic partitions, the universal sub-$\sqrt{2}$ pairwise-difference inequality on $A_{p-1}^*$, and exact $256$-bit integer rational brackets used in Sections~\ref{sec:zeroparam}--\ref{sec:towers}. Every helper lemma is marked \texttt{private}, and all $37$ exported declarations compile with zero warnings, zero \texttt{sorry}, and literal empty axiom footprint \texttt{[]} (\texttt{\#print axioms}), checked across four verification stages and three distinct kernel implementations (\texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}, with planted-fault rejection).
+
+\paragraph{Honest Formalization Boundary.}
+The Lean leaves operate over \texttt{Nat} and do \emph{not} formalize the continuous or algebraic-geometric analytic steps: Schatten-norm projection and concavity (Proposition~\ref{prop:staircase_extremality}), cubic irreducibility $(-7)^{(p-1)/3} \not\equiv 1 \pmod p$ (checked in Python), Weil--Perel'muter--Fu--Wan character sums, summation by parts, Dirichlet's cosine sum, Gaussian/Dual-Fourier Brascamp--Lieb inequalities, concavity of $P_\alpha, H_{\mathrm{ent}}$, lattice determinant duality $\det L^\perp = \det L / \sqrt{r}$, or generation of the $162$ numerical $K[s]$ inputs. In particular, Theorem~13 in \texttt{Secp256k1SolinasAndSchattenGates.lean} certifies the integer rational arithmetic converting the $8{,}000$-bin outward-rounded inputs $S_4/L^3 \le 237.91$ and $C_{4/3}(2^{128}) \le 1.915505$ into $\|K_0\|_{S_4} < 3.9274\, p_{\mathrm{secp}}^{3/8}$, $G(\phi_0) > 570{,}910{,}000 > 2^{29}$, and $G(f_\xi) > 363{,}455{,}000 > 2^{28}$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Standalone Lean~4.37.1 leaf & Active LOC & Exported lemmas & Axioms \\
+\midrule
+\texttt{TrapezoidSmoothingAndZeroDegeneracy.lean} & $213$ & $7$ & \texttt{[]} \\
+\texttt{Secp256k1SolinasAndSchattenGates.lean} & $146$ & $6$ & \texttt{[]} \\
+\texttt{AntipodalGBLAndOrbitTowers.lean} & $249$ & $7$ & \texttt{[]} \\
+\texttt{ExactCollarAndPrimalDual.lean} & $172$ & $6$ & \texttt{[]} \\
+\texttt{WaterFillAndDualFourierBL.lean} & $207$ & $6$ & \texttt{[]} \\
+\texttt{FiberPartitionTowerAndLBSLadder.lean} & $247$ & $5$ & \texttt{[]} \\
+\midrule
+\textbf{Total} & $\mathbf{1{,}234}$ & $\mathbf{37}$ & \texttt{[]} \\
+\bottomrule
+\end{tabular}
+\caption{Standalone zero-explicit-import Lean~4.37.1 formalization summary for Paper~XVI (all leaves $\le 249$ active lines; $37$ exported discrete arithmetic, combinatorial, and order-theoretic lemmas with literal empty axiom footprint \texttt{[]}).}
+\label{tab:lean_p16}
+\end{table}
+
+\paragraph{Clear Separation of Offline Replay vs.\ Archived C++20 Audits.}
+We distinguish two verification layers:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Offline pure-Python verifier (\texttt{anc/verify\_antipodal\_bl\_quotient\_towers.py}, stdlib only, safe under \texttt{python3 -O}, $\approx 44\text{s}$):} Recomputes from scratch in $50$-digit outward-rounded \texttt{Decimal} arithmetic all Section~\ref{sec:zeroparam} zero-parameter \texttt{secp256k1} gate bounds (Table~\ref{tab:zeroparam_sweep}, including the repaired $2\text{D}$ Solinas split and universal all-prime bound) plus live small-curve checks ($p = 991, 3{,}931$); tests sampled and exhaustive instances of Theorems~\ref{thm:antipodal_waterfill}--\ref{thm:fiber_collar_ladder} across $50{,}000$ $1\text{D}$ antipodal trials, $10{,}000$ water-filling boxes (isolating active-clipping strict gains up to $1.7822\times$), $20{,}000$ chord-gap trials, $20{,}000$ half-$\gamma$ coset trials plus explicit boundary checks at $t_0 \in \{0, h\}$, $500$ Gram--Schmidt subspaces, $82$ exact rational $A_4 \leftrightarrow A_4^*$ orthogonal-complement dualities, exhaustive $A_4, A_5, A_6$ orbit counts, $A_4^*, A_5^*$ sub-$\sqrt{2}$ checks, $20{,}000$ independent-predicate geometric-ladder tuples, and $8$ concrete negative controls (NC1--NC8, including explicit $\mathbf{1}^\perp$ and non-$\mathbf{1}$ vectors); and independently recomputes every entry of Table~\ref{tab:multiquad_gates} in $50$-digit outward-rounded \texttt{Decimal} from \texttt{anc/secp256k1\_k\_certificates.json} (verified by SHA-256) with a $+10^{-6}$-bit input-padding sensitivity audit.
+\item \emph{Archived external C++20 / multi-hour compute audits (not replayed inside the offline Python script):} Generation and \texttt{--verify} checking of the $162$ raw $K[s]$ inputs inside \texttt{antipodal\_bl\_quotient\_engine.cpp} ($4{,}398.6\text{s}$ on x86\_64 EPYC~9655 and $5{,}348.9\text{s}$ on ARM64 with maximum cross-architecture discrepancy $4.95 \times 10^{-7}$ bits; $0$ ASan/UBSan errors; $4/4$ planted C++ faults caught; $12{,}104$ exact $\Z[x]$ Sturm chains on all $6{,}052$ hybrid spectral majorants; $80$-digit \texttt{Decimal} cross-check; and the $18$-curve EPYC~9655 spectral census up to $p = 4{,}196{,}371$).
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
