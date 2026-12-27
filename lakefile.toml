@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.18.0"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including 100% Gate 2 closure for ALL r >= 2 to infinity (Unconditional All-r Asymptotic Marchenko-Pastur Tower p^{1/4 + eps} and Omega_r(N^{1/4 - eps})), live 256-bit secp256k1 Gate 1 breakthroughs UNCONDITIONALLY BREAKING 2^{63} GATES ON BOTH STANDARDS at r = 32 Dual-Standard (p^{33/130}, Omega(N^{16/65}), 2^{63.0154} gates, 0.9846 bits from 2^{64}) and r = 33 Zero-Correlation-Gap Full L^2-Abel (p^{17/67}, Omega(N^{33/134}), 2^{63.0448} gates, 0.9552 bits from 2^{64}), single-fixed-xi r = 1 rung p^{5/16} (2^{48.00}), plus the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (55 modules, 6,050 theorems)."
+version = "0.19.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including 100% Gate 2 closure for ALL r >= 2 to infinity (Unconditional All-r Asymptotic Marchenko-Pastur Tower p^{1/4 + eps} and Omega_r(N^{1/4 - eps})), live 256-bit secp256k1 Gate 1 breakthroughs UNCONDITIONALLY REACHING r = 36 ON BOTH STANDARDS (Dual-Standard noCS AND Zero-Correlation-Gap Full L^2-Abel: p^{37/146}, Omega(N^{18/73}), 2^{63.1233} gates, only 0.8767 bits below 2^{64}), single-fixed-xi r = 1 rung p^{5/16} (2^{48.00}), plus the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction (59 modules, 6,148 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -67,5 +67,9 @@ roots = [
   "curve_fiber_cohomology_tower.AllRUnconditionalTowerAndLiveR18R19Core",
   "curve_fiber_cohomology_tower.AllRInfinityP14EpsAndLiveR20ToR25Core",
   "curve_fiber_cohomology_tower.SublatticeCosetGSAndBreak2p63R32R33Core",
+  "curve_fiber_cohomology_tower.Part46AntipodalGBLCore",
+  "curve_fiber_cohomology_tower.Part46SeqProjAndRCondCore",
+  "curve_fiber_cohomology_tower.Part46MordellAndNoCSCore",
+  "curve_fiber_cohomology_tower.Part46LiveSecp256k1R34ToR36Certs",
   "volterra_kangaroo_compacted_gpu.VolterraKangarooAndCompactedGPUCore",
 ]

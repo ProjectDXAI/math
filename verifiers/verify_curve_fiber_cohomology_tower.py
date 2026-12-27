@@ -4770,6 +4770,513 @@ def main() -> int:
         "live_secp256k1_nocs_dual_standard": p45_nocs_res,
     }
 
+    # --- 24. Part 46: Unclamped Matched-Isotropic Antipodal Gaussian Brascamp-Lieb,
+    #         Component-Sequential Orthogonal Projection with Odd-Parity Sign-Symmetry,
+    #         Zero-CS q = 1 R-Conditioned L^2-Abel (Mordell gamma_9^9 < 1249), and Breaking
+    #         2^{63.1233} (0.8767 Bits Below 2^{64}) at r = 36 on BOTH Standards ---
+    _PI_LO_46 = Fraction(314159265358979, 10**14)
+    _PI_HI_46 = Fraction(314159265358980, 10**14)
+    _U_TAN_46 = Fraction(1377088, 10**6)
+    _M_TAN_46 = Fraction(26628, 10**5)
+    _HERM_SQ_46 = {
+        1: Fraction(1), 2: Fraction(4, 3), 3: Fraction(2), 4: Fraction(4),
+        5: Fraction(8), 6: Fraction(64, 3), 7: Fraction(64), 8: Fraction(256),
+        9: Fraction(1249), 10: Fraction(7420), 11: Fraction(53762),
+    }
+
+    def _floor_pow2_46(q: Fraction, bits: int = 44) -> Fraction:
+        if q <= 0:
+            return Fraction(0)
+        n, d = q.numerator, q.denominator
+        k = max(0, d.bit_length() - n.bit_length() + bits)
+        return Fraction((n * (1 << k)) // d, 1 << k)
+
+    def _sqrt_up_46(q: Fraction, sc: int = 10**8) -> Fraction:
+        if q <= 0:
+            return Fraction(0)
+        n, d = q.numerator, q.denominator
+        scaled = n * sc * sc
+        t = scaled // d + (1 if scaled % d else 0)
+        s = math.isqrt(t)
+        if s * s < t:
+            s += 1
+        out = Fraction(s, sc)
+        require(out * out >= q, "P46 sqrt_up unsound")
+        return out
+
+    def _sqrt_dn_46(q: Fraction, sc: int = 10**8) -> Fraction:
+        if q <= 0:
+            return Fraction(0)
+        n, d = q.numerator, q.denominator
+        s = math.isqrt((n * sc * sc) // d)
+        out = Fraction(s, sc)
+        require(out * out <= q, "P46 sqrt_dn unsound")
+        return out
+
+    def _exp_dn_46(x: Fraction, terms: int = 24) -> Fraction:
+        s = Fraction(0); t = Fraction(1)
+        for k in range(terms):
+            s += t
+            t = _floor_pow2_46(t * x / (k + 1), 64)
+        return s
+
+    def _exp_up_46(x: Fraction, terms: int = 28) -> Fraction:
+        K = max(terms, int(x) + 8)
+        s = Fraction(0); t = Fraction(1)
+        for k in range(K):
+            s += t
+            t = _ceil_pow2_45(t * x / (k + 1), 64)
+        return _ceil_pow2_45(s + t / (1 - x / (K + 1)), 56)
+
+    def _erf_dn_46(x: Fraction) -> Fraction:
+        if x <= Fraction(3):
+            x2 = x * x; s = Fraction(0); p = x
+            for k in range(50):
+                term = p / (2 * k + 1)
+                s = (s + term) if (k % 2 == 0) else (s - term)
+                p = p * x2 / (k + 1)
+            return max(Fraction(0), _floor_pow2_46(Fraction(2) * s / _sqrt_up_46(_PI_HI_46, 10**10), 52))
+        erfc_hi = Fraction(1) / (_sqrt_dn_46(_PI_LO_46, 10**10) * x * _exp_dn_46(x * x, max(24, int(x * x) + 12)))
+        return max(Fraction(0), _floor_pow2_46(Fraction(1) - erfc_hi, 52))
+
+    def _tau_ant_up_46(a: Fraction) -> Fraction:
+        if a <= 0:
+            return Fraction(1, 2)
+        a2 = a * a
+        phi_hi = Fraction(1) / (_sqrt_dn_46(2 * _PI_LO_46, 10**10) * _exp_dn_46(a2 / 2, max(24, int(a2) + 12)))
+        b_mills = _ceil_pow2_45(phi_hi * (Fraction(2) / (a * a2) + Fraction(3) / (a * a2 * a2)), 52)
+        if a >= Fraction(7, 2):
+            return b_mills
+        z_dn = _floor_pow2_46(a / _sqrt_up_46(Fraction(2), 10**10), 52)
+        phi_bar_hi = (Fraction(1) - _erf_dn_46(z_dn)) / 2
+        phi_lo = Fraction(1) / (_sqrt_up_46(2 * _PI_HI_46, 10**10) * _exp_up_46(a2 / 2, max(24, int(a2) + 12)))
+        return min(b_mills, max(Fraction(0), _ceil_pow2_45((1 + a2) * phi_bar_hi - a * phi_lo, 52)))
+
+    @_lru_cache(maxsize=None)
+    def _h_conc_up_mil_46(u_mil: int) -> Fraction:
+        u = Fraction(u_mil, 1000)
+        if u <= 0:
+            return Fraction(1)
+        if u <= _U_TAN_46:
+            return _ceil_pow2_45(Fraction(1) + _M_TAN_46 * u, 48)
+        return _ceil_pow2_45(_sqrt_up_46(u, 10**8) / _erf_dn_46(_sqrt_dn_46(_PI_LO_46 * u, 10**8) / 2), 48)
+
+    def _h_conc_up_46(u: Fraction) -> Fraction:
+        if u <= 0:
+            return Fraction(1)
+        return _h_conc_up_mil_46((u.numerator * 1000 + u.denominator - 1) // u.denominator)
+
+    @_lru_cache(maxsize=None)
+    def _v_cond_46(n: int, R: int) -> Fraction:
+        if R == 0 or n <= 1:
+            return Fraction(0)
+        sb = lambda K: Fraction((K ** n) * (K * K - 1), 12) if K >= 1 else Fraction(0)
+        return (sb(R + 1) - 2 * sb(R) + sb(R - 1)) / ((R + 1) ** n - 2 * (R ** n) + (R - 1) ** n)
+
+    @_lru_cache(maxsize=None)
+    def _eta_var_46(n: int, R: int) -> Fraction:
+        if R == 0 or n <= 2:
+            return Fraction(0)
+        def ssq(a: int, b: int) -> Fraction:
+            if a > b:
+                return Fraction(0)
+            K = b - a + 1; dn = a + b - R
+            return Fraction(K ** n) * (Fraction(n * (K * K - 1), 12) + Fraction(n * n * dn * dn, 4))
+        cnt = (R + 1) ** n - 2 * (R ** n) + (R - 1) ** n
+        return (ssq(0, R) - ssq(1, R) - ssq(0, R - 1) + ssq(1, R - 1)) / (cnt * n * n)
+
+    def _star_pair_46(L: int, r_dim: int, sc: Fraction) -> tuple[Fraction, Fraction, Fraction]:
+        if L <= 0 or r_dim <= 0 or sc <= 0:
+            return Fraction(1), Fraction(1), Fraction(max(0, r_dim))
+        E_up = E_dn = R_up = Fraction(0)
+        fall = 1; sp_u = sp_d = Fraction(1)
+        for k in range(min(L, r_dim) + 1):
+            c = math.comb(L, k) * (k + 1) * fall
+            tu = _ceil_pow2_45(Fraction(c) * sp_u, 52)
+            td = _floor_pow2_46(Fraction(c) * sp_d, 52)
+            E_up += tu; E_dn += td; R_up += (r_dim - k) * tu
+            fall *= (r_dim - k)
+            sp_u = _ceil_pow2_45(sp_u * sc, 52)
+            sp_d = _floor_pow2_46(sp_d * sc, 52)
+        return _ceil_pow2_45(E_up, 52), _floor_pow2_46(E_dn, 52), _ceil_pow2_45(R_up, 52)
+
+    @_lru_cache(maxsize=None)
+    def _bal_star_46(m: int, nc: int) -> tuple[int, ...]:
+        if m <= 0 or nc <= 0:
+            return (1,)
+        ce = min(nc, m); q, rem = divmod(m, ce)
+        poly = [1]
+        for i in range(ce):
+            Ls = q + (1 if i < rem else 0)
+            qp = [(j + 1) * math.comb(Ls, j) for j in range(Ls + 1)]
+            np_ = [0] * (len(poly) + Ls)
+            for a, va in enumerate(poly):
+                for b, vb in enumerate(qp):
+                    np_[a + b] += va * vb
+            poly = np_
+        return tuple(poly)
+
+    @_lru_cache(maxsize=None)
+    def _pre_det_sq_46(rU: int, rW: int, mU: int, mW: int, b_pre: int, nc_pre: int, n_min_br: int, sc: Fraction) -> Fraction:
+        if mU + mW + b_pre <= 0 or sc <= 0:
+            return Fraction(1)
+        pU, pW = _bal_star_46(mU, nc_pre), _bal_star_46(mW, nc_pre)
+        fU = [1]; fW = [1]
+        for k in range(rU): fU.append(fU[-1] * (rU - k))
+        for k in range(rW): fW.append(fW[-1] * (rW - k))
+        sc_p = [Fraction(1)]
+        for _ in range(max(mU, mW, b_pre) + 1):
+            sc_p.append(_ceil_pow2_45(sc_p[-1] * sc, 52))
+        AU = [Fraction(0)] * (b_pre + 1)
+        for j in range(min(b_pre, rU) + 1):
+            AU[j] = _ceil_pow2_45(sum((pU[kU] * fU[kU + j] * sc_p[kU] for kU in range(min(mU, rU - j) + 1)), Fraction(0)), 52)
+        AW = [Fraction(0)] * (b_pre + 1)
+        for j in range(min(b_pre, rW) + 1):
+            AW[j] = _ceil_pow2_45(sum((pW[kW] * fW[kW + j] * sc_p[kW] for kW in range(min(mW, rW - j) + 1)), Fraction(0)), 52)
+        inv_n = Fraction(1, n_min_br); tot = Fraction(0); bp = Fraction(1)
+        for kF in range(b_pre + 1):
+            inn = sum((math.comb(kF, j) * AU[j] * AW[kF - j] for j in range(kF + 1) if AU[j] and AW[kF - j]), Fraction(0))
+            tot += _ceil_pow2_45(Fraction(math.comb(b_pre, kF) * (kF + 1)) * bp * inn, 52)
+            bp = _ceil_pow2_45(bp * sc * inv_n, 52)
+        return _ceil_pow2_45(tot, 52)
+
+    @_lru_cache(maxsize=None)
+    def _pre_det_rt_f_46(rU: int, rW: int, mU: int, mW: int, b_pre: int, nc_pre: int, n_min_br: int, sc_f: float) -> float:
+        if mU + mW + b_pre <= 0 or sc_f <= 0.0:
+            return 1.0
+        lpU = [math.log(x) for x in _bal_star_46(mU, nc_pre)]
+        lpW = [math.log(x) for x in _bal_star_46(mW, nc_pre)]
+        lsc = math.log(sc_f); lnmin = math.log(float(n_min_br))
+        lfU = [math.lgamma(rU + 1) - math.lgamma(rU - a + 1) for a in range(rU + 1)]
+        lfW = [math.lgamma(rW + 1) - math.lgamma(rW - a + 1) for a in range(rW + 1)]
+        lAU = [-1e300] * (b_pre + 1)
+        for j in range(min(b_pre, rU) + 1):
+            m0 = -1e300; s0 = 0.0
+            for kU in range(min(mU, rU - j) + 1):
+                v = lpU[kU] + lfU[kU + j] + kU * lsc
+                if v > m0: s0 = s0 * math.exp(m0 - v) + 1.0; m0 = v
+                elif v > m0 - 40.0: s0 += math.exp(v - m0)
+            if s0 > 0.0: lAU[j] = m0 + math.log(s0)
+        lAW = [-1e300] * (b_pre + 1)
+        for j in range(min(b_pre, rW) + 1):
+            m0 = -1e300; s0 = 0.0
+            for kW in range(min(mW, rW - j) + 1):
+                v = lpW[kW] + lfW[kW + j] + kW * lsc
+                if v > m0: s0 = s0 * math.exp(m0 - v) + 1.0; m0 = v
+                elif v > m0 - 40.0: s0 += math.exp(v - m0)
+            if s0 > 0.0: lAW[j] = m0 + math.log(s0)
+        ml = -1e300; tot = 0.0
+        for kF in range(b_pre + 1):
+            lbr = math.lgamma(b_pre + 1) - math.lgamma(kF + 1) - math.lgamma(b_pre - kF + 1) + math.log(kF + 1.0) + kF * (lsc - lnmin)
+            for j in range(kF + 1):
+                if lAU[j] < -1e290 or lAW[kF - j] < -1e290: continue
+                v = lbr + math.lgamma(kF + 1) - math.lgamma(j + 1) - math.lgamma(kF - j + 1) + lAU[j] + lAW[kF - j]
+                if v > ml: tot = tot * math.exp(ml - v) + 1.0; ml = v
+                elif v > ml - 40.0: tot += math.exp(v - ml)
+        return math.exp(0.5 * (ml + math.log(tot)))
+
+    # (24a) Live structural checks: 1D antipodal inequality, odd-parity grand-bridge MC, brute-force v_cond, Mordell, 140-bit chi^2
+    rng46 = _random.Random(464646)
+    max_ant_46 = max(
+        0.5 * (max(0.0, abs(x + z) - H) ** 2 + max(0.0, abs(x - z) - H) ** 2)
+        - ((1.0 - 0.5 * th) * z * z + 0.5 * th * (max(0.0, abs(z) - 2.0 * H) ** 2))
+        for _ in range(10000)
+        for H in (rng46.uniform(0.0, 15.0),)
+        for x in (rng46.uniform(-H, H),)
+        for z in (rng46.uniform(-45.0, 45.0),)
+        for th in (rng46.uniform(0.0, 1.0),)
+    )
+    require(max_ant_46 <= 1e-11, f"P46-1 global antipodal excess {max_ant_46}")
+
+    np_rng46 = np.random.default_rng(46002)
+    a_fix46 = np_rng46.normal(0.0, 1.5, size=(6,))
+    E_B46 = np.array([[-1,1,0,0,0,0],[-1,0,1,0,0,0],[0,0,0,-1,1,0],[0,0,0,-1,0,1],[-1/3,-1/3,-1/3,1/3,1/3,1/3]], dtype=float)
+    w_g46 = np.full(6, 1.0 / 6.0)
+    require(float(np.max(np.abs(E_B46 @ w_g46))) < 1e-14, "P46-2 grand centroid not orthogonal")
+    d_wa = d_yB = d_a = d_VB = 0.0
+    for _ in range(12000):
+        X46 = np_rng46.integers(0, 11, size=(6, 6)).astype(float) - 5.0
+        VB46 = E_B46 @ X46; yB46 = w_g46 @ X46
+        M_t = np.vstack([VB46, yB46 - a_fix46]); M_y = np.vstack([VB46, yB46]); M_a = np.vstack([VB46, a_fix46])
+        d_wa += np.linalg.det(np.eye(6) + 0.15 * (M_t @ M_t.T))
+        d_yB += np.linalg.det(np.eye(6) + 0.15 * (M_y @ M_y.T))
+        d_a += np.linalg.det(np.eye(6) + 0.15 * (M_a @ M_a.T))
+        d_VB += np.linalg.det(np.eye(5) + 0.15 * (VB46 @ VB46.T))
+    require(abs(d_wa - (d_yB + d_a - d_VB)) / d_wa < 0.025, "P46-2 odd-parity grand-bridge identity mismatch")
+
+    for nn46 in (2, 3, 4):
+        for RR46 in (1, 2, 3):
+            pts46 = [x for x in itertools.product(range(RR46 + 1), repeat=nn46) if min(x) == 0 and max(x) == RR46]
+            require(sum(Fraction((x[0] - x[1]) ** 2) for x in pts46) / (2 * len(pts46)) == _v_cond_46(nn46, RR46), "P46-3 v_cond mismatch")
+
+    require(1248**7 < (1 << 72) < 1249**7 and 7419**7 < (1 << 90) < 7420**7 and 53761**7 < (1 << 110) < 53762**7, "P46 Mordell bounds failed")
+    p46_chi2_table = [
+        (20, 931, 69, 36, 164139215), (21, 898, 69, 36, 104096150), (22, 867, 69, 36, 67864631),
+        (23, 840, 68, 36, 46680933),  (24, 814, 68, 36, 32777286),  (25, 790, 68, 36, 23649354),
+        (26, 768, 68, 36, 17533893),  (27, 748, 67, 36, 13305647),  (28, 729, 67, 36, 10314890),
+        (29, 711, 67, 36, 8104249),   (30, 694, 67, 36, 6453280),   (31, 679, 66, 36, 5246429),
+        (32, 664, 67, 36, 4317120),   (33, 651, 66, 36, 3625338),   (34, 637, 66, 36, 3013637),
+        (35, 625, 66, 36, 2572164),   (36, 613, 66, 36, 2195363),   (37, 602, 66, 36, 1898658),
+    ]
+    p46_cw_map: dict[int, Fraction] = {}
+    for r_c, cn_c, tn_c, K_c, blo_c in p46_chi2_table:
+        Cw_c, th_c = Fraction(cn_c, 100), Fraction(tn_c, 100)
+        elo_c, t_c = Fraction(0), Fraction(1); x_c = 2 * th_c * Cw_c
+        for mi in range(K_c):
+            elo_c += t_c; t_c = t_c * x_c / (mi + 1)
+        b_ex = (1 - Fraction(4, 3) * th_c) * (1 - Fraction(2, 3) * th_c) * elo_c
+        require(Fraction(blo_c, 10000) <= b_ex and (blo_c ** r_c) >= (1 << 280) * (10000 ** r_c), f"P46 140-bit chi2 failed at r={r_c}")
+        p46_cw_map[r_c] = Cw_c
+
+    # (24b) Pure Exact-Fraction Matched-Isotropic Antipodal GBL L^2-Abel across ALL r = 20..36 (PASS) & r = 37 (FRONTIER)
+    def _l2_abel_46(rr: int, ss: int, MM: int, sig_t: Fraction, nU_ov: int | None = None) -> tuple[Fraction, Fraction]:
+        tt = 2 * rr - ss; dd = tt - 1; bh = dd - 1; mU = bh // 2; mW = bh - mU
+        L1 = (tt + 1) // 3; nMinBr = max(1, (L1 + 1) // 2) if ss == 0 else 1
+        nU = nU_ov if nU_ov is not None else (L1 + 2) // 2; nW = L1 + 1 - nU
+        mU1 = min(mU, nU - 1); mW1 = min(mW, nW - 1)
+        mU2 = (mU - mU1 + 1) // 2; mU3 = (mU - mU1) - mU2
+        mW2 = (mW - mW1 + 1) // 2; mW3 = (mW - mW1) - mW2
+        rU2, rW2 = rr - mU1, rr - mW1
+        nU2, nW2 = max(1, (mU + 3) - nU), max(1, (mW + 3) - nW)
+        sig2_r = Fraction(MM * MM - 1, 12); varY2 = (Fraction(rr, nU2) + Fraction(rr, nW2)) * sig2_r
+        rt2pi_d = _sqrt_dn_46(2 * _PI_LO_46, 10**8)
+        w_opt: dict[int, Fraction] = {}; bmins = []
+        for L in range(1, MM + 1):
+            ta_h = _tau_ant_up_46(_floor_pow2_46(rt2pi_d * (L - 1) / sig_t, 44))
+            bw = bb = None
+            for ti in range(21):
+                th = Fraction(ti, 20)
+                sLu = _ceil_pow2_45(sig_t * _sqrt_up_46(1 - th / 2, 10**7), 44)
+                sLd = _floor_pow2_46(sig_t * _sqrt_dn_46(1 - th / 2, 10**7), 44)
+                wv = _ceil_pow2_45(Fraction(L - 1 + sLu, L) * _exp_up_46(_ceil_pow2_45((th / (2 - th)) * ta_h, 48), 16), 48)
+                if bw is None or wv < bw: bw = wv; bb = Fraction(L - 1) + sLd
+            assert bw is not None and bb is not None
+            w_opt[L] = bw; bmins.append(bb)
+        b_min_d = min(bmins)
+        def _sm(ns: int):
+            mw = mw_d = mwv = mwd = mwe = Fraction(0); mp = MM ** ns
+            for R in range(MM):
+                L = MM - R
+                cnt = 1 if R == 0 else ((R + 1) ** ns - 2 * (R ** ns) + (R - 1) ** ns)
+                pr = Fraction(cnt * L, mp); pw = _ceil_pow2_45(pr * w_opt[L], 52)
+                mw += pw; mw_d += pr * w_opt[L]
+                mwv += _ceil_pow2_45(pw * _v_cond_46(ns, R), 52)
+                mwd += _ceil_pow2_45(pw * (L - 1) * (L - 1), 52)
+                mwe += _ceil_pow2_45(pw * _eta_var_46(ns, R), 52)
+            return _ceil_pow2_45(mw, 52), _floor_pow2_46(mw_d, 52), _ceil_pow2_45(mwv, 52), _ceil_pow2_45(mwd, 52), _ceil_pow2_45(mwe, 52)
+        mwU, mwUd, mwvU, mwdU, mweU = _sm(nU); mwW, mwWd, mwvW, mwdW, mweW = _sm(nW)
+        EQ_Sd = _ceil_pow2_45(rr * (mwdU / mwUd) + rr * (mwdW / mwWd), 48)
+        EQ_Se = _ceil_pow2_45(rr * (mweU / mwUd) + rr * (mweW / mwWd), 48)
+        rt2r = _sqrt_up_46(Fraction(2 * rr), 10**7)
+        reff = min(rt2r * (MM - 1), _ceil_pow2_45(_sqrt_up_46(EQ_Sd, 10**6) / 2 + _sqrt_up_46(EQ_Sd / 4 + varY2 + EQ_Se, 10**6), 44))
+        sc = _ceil_pow2_45(sig2_r / (sig_t * sig_t), 48); scr = _ceil_pow2_45(Fraction(1) / (sig_t * sig_t), 48)
+        E1U, _, _ = _star_pair_46(mU1, rr, _ceil_pow2_45((mwvU / mwUd) * scr, 48))
+        E1W, _, _ = _star_pair_46(mW1, rr, _ceil_pow2_45((mwvW / mwWd) * scr, 48))
+        E2U, E2Ud, R2U = _star_pair_46(mU2, rU2, sc); E2W, E2Wd, R2W = _star_pair_46(mW2, rW2, sc)
+        E3U, E3Ud, R3U = _star_pair_46(mU3, rU2 - mU2, sc); E3W, E3Wd, R3W = _star_pair_46(mW3, rW2 - mW2, sc)
+        br_f = _ceil_pow2_45(Fraction(1) + (sc / nMinBr) * (R2U / E2Ud + R2W / E2Wd + R3U / E3Ud + R3W / E3Wd), 48)
+        prod_rt = _sqrt_up_46(_ceil_pow2_45((Fraction(2 * rr, dd) ** dd) * E1U * E1W * E2U * E2W * E3U * E3W * br_f * _HERM_SQ_46[ss + 1], 56), 10**6)
+        fac = _ceil_pow2_45((mwU ** rr) * (mwW ** rr) * prod_rt / (b_min_d ** (ss + 1)), 52)
+        if ss == 0:
+            p3 = _ceil_pow2_45(Fraction(3) * reff * fac / P_SECP, 48)
+            return p3, _ceil_pow2_45(Fraction(3) * p3, 48)
+        br_t = _ceil_pow2_45(Fraction(3) * rt2r * Fraction(MM - 1, P_SECP), 48)
+        jt = sum((Fraction((1 << jj) - 1, MM ** (ss + 1 - jj)) * (br_t ** jj) for jj in range(2, ss + 2)), Fraction(0))
+        p3 = _ceil_pow2_45((Fraction(3) * reff / (P_SECP * (MM ** ss)) + Fraction(3) * jt) * fac, 48)
+        p9 = _ceil_pow2_45((Fraction(9) * reff / (P_SECP * (MM ** ss)) + Fraction(3) * jt) * fac, 48)
+        return p3, p9
+
+    M_p46_map = {**M_p45_map, 35: 12, 36: 11, 37: 11}
+    sig_w46 = {
+        20: Fraction(7), 21: Fraction(7), 22: Fraction(7), 23: Fraction(7), 24: Fraction(7),
+        25: Fraction(7), 26: Fraction(7), 27: Fraction(7), 28: Fraction(7), 29: Fraction(7),
+        30: Fraction(61, 10), 31: Fraction(52, 10), 32: Fraction(44, 10), 33: Fraction(40, 10),
+        34: Fraction(36, 10), 35: Fraction(34, 10), 36: Fraction(30, 10), 37: Fraction(29, 10),
+    }
+    p46_l2_res: dict[str, object] = {}
+    for rr in range(20, 38):
+        MM = M_p46_map[rr]
+        require(MM ** (2 * rr) <= P_SECP < (MM + 1) ** (2 * rr), f"Part 46 M_{rr} bracket failed")
+        sig2_m = Fraction(MM * MM - 1, 12)
+        t_sh = next(tc for tc in range(2 * rr - 1, 0, -1) if 9 * ((tc + 1) ** (tc + 1)) * (MM ** (2 * tc)) < P_SECP * P_SECP)
+        t_tu = t_sh
+        for tc in range(t_sh + 1, 2 * rr):
+            if Fraction(9 * math.factorial(tc + 1)) * (sig2_m ** tc) < Fraction(P_SECP * P_SECP):
+                t_tu = tc
+            else:
+                break
+        s_max = (2 * rr - 1) - t_tu
+        min9_b = min3_b = 1e9; s0_9_b = s0_3_b = 0.0
+        for ss in range(0, s_max + 1):
+            p3, p9 = _l2_abel_46(rr, ss, MM, sig_w46[rr])
+            if ss >= 1 and rr >= 34:
+                p3u, p9u = _l2_abel_46(rr, ss, MM, sig_w46[rr], nU_ov=(2 * rr - ss + 1) // 3)
+                p3, p9 = max(p3, p3u), max(p9, p9u)
+            b3, b9 = -math.log2(float(p3)), -math.log2(float(p9))
+            min3_b = min(min3_b, b3); min9_b = min(min9_b, b9)
+            if ss == 0: s0_9_b, s0_3_b = b9, b3
+            if rr <= 36:
+                require(p9 < 1 and p3 < 1, f"Part 46 L^2-Abel failed at r={rr}, s={ss}")
+        if rr == 37:
+            require(s0_9_b < 0.0, "Part 46 expected honest L^2-Abel frontier at r=37")
+        p46_l2_res[f"r={rr}"] = {
+            "M_r": MM, "t_tu_max": t_tu, "s_max": s_max,
+            "s0_double_9x_bits": round(s0_9_b, 4), "s0_single_3x_bits": round(s0_3_b, 4),
+            "min_all_s_double_9x_bits": round(min9_b, 4), "pass_l2_abel": rr <= 36,
+            "secp256k1_gates_bits": round(256.0 * rr / (4 * rr + 2), 4),
+        }
+
+    # (24c) Pure Exact-Fraction 100%-Zero-Gap Component-by-Component noCS vs sqrt(p) across key rungs r = 32..36 (ALL PASS!)
+    p46_nocs_res: dict[str, object] = {}
+    sig_g46 = [Fraction(88, 100), Fraction(94, 100), Fraction(1)]
+    rtpi_d46 = _sqrt_dn_46(_PI_LO_46, 10**8)
+    for rr in (32, 33, 34, 35, 36):
+        MM = M_p46_map[rr]; dd = 2 * rr - 1; Cw = p46_cw_map[rr]
+        sig2_n = Fraction(MM * MM - 1, 12 * MM * MM)
+        c_rat = _ceil_pow2_45(_sqrt_up_46(Fraction(2 * rr, dd), 10**8) * Fraction(MM - 1, MM), 48)
+        m3_u = _ceil_pow2_45(Fraction(3) * _sqrt_up_46(Fraction(2 * rr), 10**7) * Fraction(MM - 1, MM), 48)
+        m9_u = _ceil_pow2_45(Fraction(3) * m3_u, 48)
+        bt_46 = _ceil_pow2_45(Fraction(dd * (MM ** (2 * rr)), (1 << 140) * sqrt_p_lo_45), 48)
+        smeta = []
+        for sn in sig_g46:
+            ba = _ceil_pow2_45(((c_rat + sn) ** dd) * _exp_up_46(_ceil_pow2_45(Fraction(2 * rr) * _tau_ant_up_46(_floor_pow2_46(rtpi_d46 * Fraction(MM - 1, MM) / sn, 44)), 48), 20), 52)
+            sc = _ceil_pow2_45(sig2_n / (2 * sn * sn), 48)
+            smeta.append((sn, ba, sc, float(ba), float(sc)))
+        w9 = w3 = Fraction(0); wc_t = ()
+        for cc in range(3, 2 * rr + 2):
+            bf = cc - 2; bh = dd - bf; L1_mx = (2 * rr + 1) // cc
+            for L1 in range(1, L1_mx + 1):
+                Lr = (2 * rr + 1) - L1; k3_mn = (cc - 1) if L1 >= 3 else 0; k1_mx = (cc - 1) if L1 == 1 else 0
+                bud = Lr - (cc - 1); k3_mx = min(cc - 1, bud // 2)
+                for k3 in range(k3_mn, k3_mx + 1):
+                    k2_mx = min((cc - 1) - k3, bud - 2 * k3); k2_mn = ((cc - 1) - k3) if L1 >= 2 else 0
+                    for k2 in range(k2_mn, k2_mx + 1):
+                        k1 = (cc - 1) - k3 - k2
+                        if k1 < 0 or k1 > k1_mx: continue
+                        bp0 = max(0, k3 - 1); ncp0 = 1 + max(1, k3)
+                        s2_0 = k2 if k3 >= 1 else max(0, k2 - 1)
+                        s1_0 = k1 if (k3 >= 1 or k2 >= 1) else max(0, k1 - 1)
+                        Sp0 = Lr - 2 * s2_0 - s1_0; np0 = max(1, k3)
+                        pc = [0]
+                        if np0 <= 12 and (s2_0 + s1_0) > 0:
+                            for pa in (4, 8, 12, 16, s2_0 + s1_0):
+                                if pa <= s2_0 + s1_0 and pa not in pc: pc.append(pa)
+                        mU_lo, mU_hi = max(0, bh - rr), bh // 2
+                        for mU_t in sorted({mU_lo, mU_hi}):
+                            mW_t = bh - mU_t
+                            s2U_lo, s2U_hi = max(0, s2_0 - mW_t), min(s2_0, mU_t)
+                            for s2U_0 in sorted({s2U_lo, (s2U_lo + s2U_hi) // 2, s2U_hi}):
+                                bp_w = None; bfv = 1e300
+                                for pa in pc:
+                                    a2 = min(s2_0, pa); a1 = min(s1_0, pa - a2)
+                                    s2, s1 = s2_0 - a2, s1_0 - a1; bp = bp0 + a2 + a1; ncp = ncp0 + a2 + a1
+                                    nm = 2 if (k3 >= 2 and a2 == 0 and a1 == 0) else 1
+                                    a2U = min(s2U_0, a2 // 2); a2W = a2 - a2U
+                                    if a2W > (s2_0 - s2U_0): a2W = s2_0 - s2U_0; a2U = a2 - a2W
+                                    s2U, s2W = s2U_0 - a2U, (s2_0 - s2U_0) - a2W
+                                    mUp, mWp = mU_t - s2U, mW_t - s2W
+                                    cD0 = 2 * rr - (mUp + mWp + bp); cS0 = Sp0 + 2 * a2 + a1; cj0 = np0 + a2 + a1
+                                    for si, (_, _, _, baf, scf) in enumerate(smeta):
+                                        prt = _pre_det_rt_f_46(rr, rr, mUp, mWp, bp, ncp, nm, scf)
+                                        sf = 1.0; cD, cS, cj = cD0, cS0, cj0; uu, wu, rU_, rW_ = mUp, mWp, s2U, s2W
+                                        for _ in range(s2):
+                                            Gj = max(0.5 * cj, 0.25 * cS + cj / 6.0)
+                                            if rU_ > 0 and (rW_ == 0 or (rr - uu) >= (rr - wu)): de = min(rr - uu, cD); uu += 1; rU_ -= 1
+                                            else: de = min(rr - wu, cD); wu += 1; rW_ -= 1
+                                            eD = min(rr, cD - 1) + 0.5 * max(0, (cD - 1) - rr)
+                                            u1, u2 = 2.0 * de * scf, (eD + float(Cw) * rr / Gj) * scf
+                                            sf *= ((1.0 + 0.26628 * u1) if u1 <= 1.377088 else (math.sqrt(u1) / math.erf(0.5 * math.sqrt(math.pi * u1)))) * ((1.0 + 0.26628 * u2) if u2 <= 1.377088 else (math.sqrt(u2) / math.erf(0.5 * math.sqrt(math.pi * u2))))
+                                            cD -= 2; cS += 2; cj += 1
+                                        for _ in range(s1):
+                                            Gj = max(0.5 * cj, 0.25 * cS + cj / 6.0); u1 = (cD + float(Cw) * rr / Gj) * scf
+                                            sf *= (1.0 + 0.26628 * u1) if u1 <= 1.377088 else (math.sqrt(u1) / math.erf(0.5 * math.sqrt(math.pi * u1)))
+                                            cD -= 1; cS += 1; cj += 1
+                                        if baf * prt * sf < bfv: bfv = baf * prt * sf; bp_w = (pa, si)
+                                assert bp_w is not None
+                                pa, si = bp_w; _, baf_q, sc_q, _, _ = smeta[si]
+                                a2 = min(s2_0, pa); a1 = min(s1_0, pa - a2); s2, s1 = s2_0 - a2, s1_0 - a1
+                                bp, ncp = bp0 + a2 + a1, ncp0 + a2 + a1
+                                nm = 2 if (k3 >= 2 and a2 == 0 and a1 == 0) else 1
+                                a2U = min(s2U_0, a2 // 2); a2W = a2 - a2U
+                                if a2W > (s2_0 - s2U_0): a2W = s2_0 - s2U_0; a2U = a2 - a2W
+                                s2U, s2W = s2U_0 - a2U, (s2_0 - s2U_0) - a2W
+                                mUp, mWp = mU_t - s2U, mW_t - s2W
+                                prt_q = _sqrt_up_46(_pre_det_sq_46(rr, rr, mUp, mWp, bp, ncp, nm, sc_q), 10**6)
+                                suf_q = Fraction(1); cD = 2 * rr - (mUp + mWp + bp); cS = Sp0 + 2 * a2 + a1; cj = np0 + a2 + a1
+                                uu, wu, rU_, rW_ = mUp, mWp, s2U, s2W
+                                for _ in range(s2):
+                                    Gj = max(Fraction(cj, 2), Fraction(cS, 4) + Fraction(cj, 6))
+                                    if rU_ > 0 and (rW_ == 0 or (rr - uu) >= (rr - wu)): de = min(rr - uu, cD); uu += 1; rU_ -= 1
+                                    else: de = min(rr - wu, cD); wu += 1; rW_ -= 1
+                                    eD = Fraction(min(rr, cD - 1)) + Fraction(max(0, (cD - 1) - rr), 2)
+                                    suf_q = _ceil_pow2_45(suf_q * _h_conc_up_46(2 * de * sc_q) * _h_conc_up_46((eD + Cw * rr / Gj) * sc_q), 48)
+                                    cD -= 2; cS += 2; cj += 1
+                                for _ in range(s1):
+                                    Gj = max(Fraction(cj, 2), Fraction(cS, 4) + Fraction(cj, 6))
+                                    suf_q = _ceil_pow2_45(suf_q * _h_conc_up_46((cD + Cw * rr / Gj) * sc_q), 48)
+                                    cD -= 1; cS += 1; cj += 1
+                                bq = _ceil_pow2_45(baf_q * prt_q * suf_q / sqrt_p_lo_45, 48)
+                                v9 = _ceil_pow2_45(m9_u * bq + bt_46, 48); v3 = _ceil_pow2_45(m3_u * bq + bt_46, 48)
+                                if v9 > Fraction(3, 4) and k3 >= 4:
+                                    mUp0, mWp0 = mU_t - s2U_0, mW_t - (s2_0 - s2U_0); mp0 = mUp0 + mWp0
+                                    h = k3 // 2; b2 = k3 - h; SA_mn = (h * Sp0 + k3 - 1) // k3
+                                    mA_mn = (L1 - 1) + (SA_mn - h); mA_mx = mp0 - 2 * b2
+                                    if mA_mn <= mA_mx and h >= 2 and b2 >= 2:
+                                        Gh = max(Fraction(h, 2), Fraction(SA_mn, 4) + Fraction(h, 6)); ncA = (1 + h) if L1 >= 2 else h
+                                        for _, baf2, sc2, _, _ in smeta:
+                                            sq2 = Fraction(1); cD2, cS2, cj2 = 2 * rr - (mp0 + k3 - 1), Sp0, k3
+                                            uu2, wu2, rU2_, rW2_ = mUp0, mWp0, s2U_0, s2_0 - s2U_0
+                                            for _ in range(s2_0):
+                                                Gj = max(Fraction(cj2, 2), Fraction(cS2, 4) + Fraction(cj2, 6))
+                                                if rU2_ > 0 and (rW2_ == 0 or (rr - uu2) >= (rr - wu2)): de = min(rr - uu2, cD2); uu2 += 1; rU2_ -= 1
+                                                else: de = min(rr - wu2, cD2); wu2 += 1; rW2_ -= 1
+                                                eD = Fraction(min(rr, cD2 - 1)) + Fraction(max(0, (cD2 - 1) - rr), 2)
+                                                sq2 = _ceil_pow2_45(sq2 * _h_conc_up_46(2 * de * sc2) * _h_conc_up_46((eD + Cw * rr / Gj) * sc2), 48)
+                                                cD2 -= 2; cS2 += 2; cj2 += 1
+                                            for _ in range(s1_0):
+                                                Gj = max(Fraction(cj2, 2), Fraction(cS2, 4) + Fraction(cj2, 6))
+                                                sq2 = _ceil_pow2_45(sq2 * _h_conc_up_46((cD2 + Cw * rr / Gj) * sc2), 48)
+                                                cD2 -= 1; cS2 += 1; cj2 += 1
+                                            wmA = Fraction(0)
+                                            for mA in range(mA_mn, mA_mx + 1):
+                                                for mUA in range(max(0, mA - mWp0), min(mA, mUp0) + 1):
+                                                    mWA = mA - mUA; mUB, mWB = mUp0 - mUA, mWp0 - mWA
+                                                    dA = _pre_det_sq_46(rr, rr, mUA, mWA, h - 1, ncA, 2, sc2)
+                                                    dB = _pre_det_sq_46(rr - mUA, rr - mWA, mUB, mWB, b2 - 1, b2, 2, sc2)
+                                                    ug = sc2 * (Fraction((rr - mUA) + (rr - mWA), 2 * b2) + Cw * rr / Gh)
+                                                    cand = _sqrt_up_46(_ceil_pow2_45(dA * dB * (1 + ug), 52), 10**6)
+                                                    if cand > wmA: wmA = cand
+                                            bq2 = _ceil_pow2_45(baf2 * wmA * sq2 / sqrt_p_lo_45, 48)
+                                            v9_2 = _ceil_pow2_45(m9_u * bq2 + bt_46, 48); v3_2 = _ceil_pow2_45(m3_u * bq2 + bt_46, 48)
+                                            if v9_2 < v9: v9, v3 = v9_2, v3_2
+                                if v9 > w9: w9, wc_t = v9, (cc, L1, k3, k2, k1, mU_t, s2U_0)
+                                if v3 > w3: w3 = v3
+        require(w9 < 1 and w3 < 1, f"Part 46 Dual-Standard noCS failed at r={rr}: 9x={-math.log2(float(w9)):.4f}b")
+        p46_nocs_res[f"r={rr}"] = {
+            "M_r": MM, "pass_double_9x_nocs": True,
+            "double_9x_margin_bits": round(-math.log2(float(w9)), 4),
+            "single_3x_margin_bits": round(-math.log2(float(w3)), 4),
+            "worst_topology": list(wc_t),
+            "secp256k1_gates_bits": round(256.0 * rr / (4 * rr + 2), 4),
+        }
+
+    # Strict r = 32..36 exponent chains and 2^{63.1233} (0.8767 bits below 2^{64}) brackets
+    require(Fraction(1, 4) < Fraction(37, 146) < Fraction(18, 71) < Fraction(35, 138) < Fraction(17, 67) < Fraction(33, 130), "Part 46 op-norm chain failed")
+    require(Fraction(16, 65) < Fraction(33, 134) < Fraction(17, 69) < Fraction(35, 142) < Fraction(18, 73) < Fraction(1, 4), "Part 46 TC0 chain failed")
+    require(631232 * 73 < 256 * 18 * 10000 < 631233 * 73 and 8767 * 73 < (64 * 73 - 256 * 18) * 10000 < 8768 * 73, "Part 46 r=36 gate bracket failed")
+
+    receipt["part46_antipodal_gbl_q1_rcond_and_dual_r36"] = {
+        "weighted_chi2_140bit_witnesses_verified": len(p46_chi2_table),
+        "dual_standard_max_r": 36,
+        "dual_standard_secp256k1_gates_bits": round(256.0 * 18 / 73, 4),
+        "dual_standard_bits_below_64": round(64.0 - 256.0 * 18 / 73, 4),
+        "l2_abel_max_r": 36,
+        "l2_abel_secp256k1_gates_bits": round(256.0 * 18 / 73, 4),
+        "l2_abel_bits_below_64": round(64.0 - 256.0 * 18 / 73, 4),
+        "live_secp256k1_l2_abel_r20_to_r37": p46_l2_res,
+        "live_secp256k1_nocs_dual_standard_r32_to_r36": p46_nocs_res,
+    }
+
 
     receipt["elapsed_sec"] = round(time.perf_counter() - t0, 3)
     receipt["status"] = "PASS"

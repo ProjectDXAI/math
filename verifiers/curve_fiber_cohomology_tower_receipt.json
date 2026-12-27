@@ -1026,6 +1026,279 @@
       }
     }
   },
-  "elapsed_sec": 371.094,
+  "part46_antipodal_gbl_q1_rcond_and_dual_r36": {
+    "weighted_chi2_140bit_witnesses_verified": 18,
+    "dual_standard_max_r": 36,
+    "dual_standard_secp256k1_gates_bits": 63.1233,
+    "dual_standard_bits_below_64": 0.8767,
+    "l2_abel_max_r": 36,
+    "l2_abel_secp256k1_gates_bits": 63.1233,
+    "l2_abel_bits_below_64": 0.8767,
+    "live_secp256k1_l2_abel_r20_to_r37": {
+      "r=20": {
+        "M_r": 84,
+        "t_tu_max": 38,
+        "s_max": 1,
+        "s0_double_9x_bits": 89.0398,
+        "s0_single_3x_bits": 90.6248,
+        "min_all_s_double_9x_bits": 89.0398,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.439
+      },
+      "r=21": {
+        "M_r": 68,
+        "t_tu_max": 40,
+        "s_max": 1,
+        "s0_double_9x_bits": 87.3198,
+        "s0_single_3x_bits": 88.9047,
+        "min_all_s_double_9x_bits": 87.3198,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.5116
+      },
+      "r=22": {
+        "M_r": 56,
+        "t_tu_max": 41,
+        "s_max": 2,
+        "s0_double_9x_bits": 84.5044,
+        "s0_single_3x_bits": 86.0894,
+        "min_all_s_double_9x_bits": 84.5044,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.5778
+      },
+      "r=23": {
+        "M_r": 47,
+        "t_tu_max": 43,
+        "s_max": 2,
+        "s0_double_9x_bits": 82.2169,
+        "s0_single_3x_bits": 83.8019,
+        "min_all_s_double_9x_bits": 82.2169,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.6383
+      },
+      "r=24": {
+        "M_r": 40,
+        "t_tu_max": 44,
+        "s_max": 3,
+        "s0_double_9x_bits": 77.228,
+        "s0_single_3x_bits": 78.813,
+        "min_all_s_double_9x_bits": 77.228,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.6939
+      },
+      "r=25": {
+        "M_r": 34,
+        "t_tu_max": 46,
+        "s_max": 3,
+        "s0_double_9x_bits": 71.6734,
+        "s0_single_3x_bits": 73.2584,
+        "min_all_s_double_9x_bits": 71.6734,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.7451
+      },
+      "r=26": {
+        "M_r": 30,
+        "t_tu_max": 48,
+        "s_max": 3,
+        "s0_double_9x_bits": 66.9464,
+        "s0_single_3x_bits": 68.5314,
+        "min_all_s_double_9x_bits": 66.9464,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.7925
+      },
+      "r=27": {
+        "M_r": 26,
+        "t_tu_max": 49,
+        "s_max": 4,
+        "s0_double_9x_bits": 60.0314,
+        "s0_single_3x_bits": 61.6164,
+        "min_all_s_double_9x_bits": 60.0314,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.8364
+      },
+      "r=28": {
+        "M_r": 23,
+        "t_tu_max": 51,
+        "s_max": 4,
+        "s0_double_9x_bits": 52.2704,
+        "s0_single_3x_bits": 53.8554,
+        "min_all_s_double_9x_bits": 52.2704,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.8772
+      },
+      "r=29": {
+        "M_r": 21,
+        "t_tu_max": 52,
+        "s_max": 5,
+        "s0_double_9x_bits": 46.2291,
+        "s0_single_3x_bits": 47.8141,
+        "min_all_s_double_9x_bits": 46.2291,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.9153
+      },
+      "r=30": {
+        "M_r": 19,
+        "t_tu_max": 54,
+        "s_max": 5,
+        "s0_double_9x_bits": 38.0326,
+        "s0_single_3x_bits": 39.6176,
+        "min_all_s_double_9x_bits": 38.0326,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.9508
+      },
+      "r=31": {
+        "M_r": 17,
+        "t_tu_max": 55,
+        "s_max": 6,
+        "s0_double_9x_bits": 30.669,
+        "s0_single_3x_bits": 32.254,
+        "min_all_s_double_9x_bits": 30.669,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 62.9841
+      },
+      "r=32": {
+        "M_r": 15,
+        "t_tu_max": 57,
+        "s_max": 6,
+        "s0_double_9x_bits": 26.7397,
+        "s0_single_3x_bits": 28.3247,
+        "min_all_s_double_9x_bits": 26.7397,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 63.0154
+      },
+      "r=33": {
+        "M_r": 14,
+        "t_tu_max": 58,
+        "s_max": 7,
+        "s0_double_9x_bits": 19.3437,
+        "s0_single_3x_bits": 20.9286,
+        "min_all_s_double_9x_bits": 19.3437,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 63.0448
+      },
+      "r=34": {
+        "M_r": 13,
+        "t_tu_max": 60,
+        "s_max": 7,
+        "s0_double_9x_bits": 12.5869,
+        "s0_single_3x_bits": 14.1719,
+        "min_all_s_double_9x_bits": 12.5869,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 63.0725
+      },
+      "r=35": {
+        "M_r": 12,
+        "t_tu_max": 61,
+        "s_max": 8,
+        "s0_double_9x_bits": 8.4059,
+        "s0_single_3x_bits": 9.9909,
+        "min_all_s_double_9x_bits": 8.4059,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 63.0986
+      },
+      "r=36": {
+        "M_r": 11,
+        "t_tu_max": 63,
+        "s_max": 8,
+        "s0_double_9x_bits": 3.4018,
+        "s0_single_3x_bits": 4.9867,
+        "min_all_s_double_9x_bits": 3.4018,
+        "pass_l2_abel": true,
+        "secp256k1_gates_bits": 63.1233
+      },
+      "r=37": {
+        "M_r": 11,
+        "t_tu_max": 63,
+        "s_max": 10,
+        "s0_double_9x_bits": -6.0868,
+        "s0_single_3x_bits": -4.5019,
+        "min_all_s_double_9x_bits": -6.0868,
+        "pass_l2_abel": false,
+        "secp256k1_gates_bits": 63.1467
+      }
+    },
+    "live_secp256k1_nocs_dual_standard_r32_to_r36": {
+      "r=32": {
+        "M_r": 15,
+        "pass_double_9x_nocs": true,
+        "double_9x_margin_bits": 11.8962,
+        "single_3x_margin_bits": 11.9526,
+        "worst_topology": [
+          13,
+          1,
+          12,
+          0,
+          0,
+          26,
+          0
+        ],
+        "secp256k1_gates_bits": 63.0154
+      },
+      "r=33": {
+        "M_r": 14,
+        "pass_double_9x_nocs": true,
+        "double_9x_margin_bits": 10.2438,
+        "single_3x_margin_bits": 10.5268,
+        "worst_topology": [
+          14,
+          1,
+          13,
+          0,
+          0,
+          26,
+          0
+        ],
+        "secp256k1_gates_bits": 63.0448
+      },
+      "r=34": {
+        "M_r": 13,
+        "pass_double_9x_nocs": true,
+        "double_9x_margin_bits": 7.9783,
+        "single_3x_margin_bits": 9.0789,
+        "worst_topology": [
+          14,
+          1,
+          13,
+          0,
+          0,
+          27,
+          0
+        ],
+        "secp256k1_gates_bits": 63.0725
+      },
+      "r=35": {
+        "M_r": 12,
+        "pass_double_9x_nocs": true,
+        "double_9x_margin_bits": 4.4777,
+        "single_3x_margin_bits": 6.0304,
+        "worst_topology": [
+          15,
+          1,
+          14,
+          0,
+          0,
+          28,
+          0
+        ],
+        "secp256k1_gates_bits": 63.0986
+      },
+      "r=36": {
+        "M_r": 11,
+        "pass_double_9x_nocs": true,
+        "double_9x_margin_bits": 0.7435,
+        "single_3x_margin_bits": 2.3277,
+        "worst_topology": [
+          15,
+          1,
+          14,
+          0,
+          0,
+          29,
+          0
+        ],
+        "secp256k1_gates_bits": 63.1233
+      }
+    }
+  },
+  "elapsed_sec": 484.793,
   "status": "PASS"
 }
