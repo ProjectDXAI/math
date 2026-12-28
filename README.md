@@ -19,8 +19,12 @@
   <a href="papers/14_volterra_jensen_kangaroo_and_compacted_simt/main.pdf">Paper XIV (Volterra-Jensen Kangaroo Infimum &amp; 3-Pass SIMT GPU Compaction)</a> ·
   <a href="papers/15_holonomic_paterson_stockmeyer_and_elliptic_lattes/main.pdf">Paper XV (Holonomic Power-Sum, Paterson-Stockmeyer &amp; Lattes Annihilators)</a> ·
   <a href="papers/16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/main.pdf">Paper XVI (Log-Free Binary Schatten, Antipodal BL &amp; Multi-Quadrillion secp256k1 Gates)</a> ·
+  <a href="papers/17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/main.pdf">Paper XVII (Nonlinear Bell-Jet, Sylvester-Schwarzian &amp; PM-Basis)</a> ·
+  <a href="papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.pdf">Paper XVIII (Galois-Cesaro-Parseval, ZFB Matroids &amp; Log-Free Elliptic Tower)</a> ·
+  <a href="papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.pdf">Paper XIX (Sharp Theta(log m) Doubling-Deficit Phase Transition &amp; Cofactor Ideals)</a> ·
+  <a href="papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.pdf">Paper XX (Sparse Carry-Coupled MQ, Projective-RNS &amp; Quotient Saturation)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (6,210 Theorems · 4 Kernels)</a><br>
+  <a href="lean_bundle/">Lean 4 (6,454 Theorems · 4 Stages)</a><br>
   <a href="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml"><img src="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml/badge.svg" alt="Verify Lean 4 and Certificates"></a>
   <a href="https://arxiv.org/abs/2612.29654"><img src="https://img.shields.io/badge/arXiv-2612.29654-B31B1B?style=flat" alt="arXiv 2612.29654"></a>
   <a href="https://arxiv.org/abs/2612.29781"><img src="https://img.shields.io/badge/arXiv-2612.29781-B31B1B?style=flat" alt="arXiv 2612.29781"></a>
@@ -50,6 +54,10 @@
 | **XIV. Exact Volterra-Jensen Kangaroo Infimum, Diffusion-Mixing Jump Scaling, and Zero-Divergence 3-Pass Stream-Compacted SIMT GPU Solver**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 10 pages (`cs.DS, math.NT, cs.CR, cs.MS, cs.LO`)<br>[PDF](papers/14_volterra_jensen_kangaroo_and_compacted_simt/main.pdf) · [Download](papers/14_volterra_jensen_kangaroo_and_compacted_simt/main.pdf?raw=1) · [TeX](papers/14_volterra_jensen_kangaroo_and_compacted_simt/main.tex) · [Summary](papers/14_volterra_jensen_kangaroo_and_compacted_simt/README.md) · [Verifier](verifiers/verify_volterra_kangaroo_and_compacted_gpu.py) · [4-Kernel Audit](verifiers/verify_multikernel.py) | **1 standalone zero-import Lean 4.37.1 module** (`629` lines, `72` theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/volterra_kangaroo_compacted_gpu/`](lean_bundle/volterra_kangaroo_compacted_gpu/)) + **4-kernel replay across all `69/69` repository modules** (`6,210` exported theorems, `62/69` strict `[]`): exact $m = 2$ conservation $3(d-a)(d+3a) + (3a-d)^2 = 4d^2$ proving global static and pre-collision adaptive infimum **$K_{\mathrm{avg}} \ge \sqrt{3\pi/8} = 1.085401882\dots$** in the continuum Poisson model, uniquely attained with zero edge penalty ($K_{\mathrm{avg}} = K_{\max}$, `-18.35%` vs. Dirac-Uniform and `-42.26%` vs. Uniform-Uniform) by the non-monotonic $C^1$ Volterra fixed point (certified Newton-Kantorovich bound $h_K < 3 \times 10^{-4}$, $f^\star(0) = 0.29410330$, $f'(0^+) = f'(1^-) = 3/2$, $f'(1/2) = -0.27137$, exact corner jump $\Delta f''(1/2) = +18$, automatic mass $M = 2/3$, `256`-entry `2 KiB` LUT attaining $K_{\mathrm{avg}} = 1.085402$ and $K_{\max} = 1.088547$); diffusion-mixing jump law $W^2 \le (B\mu)^2 L$ closing the discrete gap (`1.0973 ± 0.0094`, live $W = 2^{38}$ edge `1.0816 ± 0.0559`); and zero-divergence 3-pass indirect stream-compacted CPU and 40-core SIMT Metal GPU engines recovering `+25.6%` over naive divergent Zeta (`56.84 Meff/s`, beating low-register split 1-choice at `0.9803x` before Volterra's $K$ win), verified across `896/896` CPU keys (`0.8418x` wall, `0.6006x` edge wall, `0.6637x` DP RAM), `128/128` $W = 2^{46}$ GPU keys (`0.7865x` to `0.8464x` wall, `-30.0%` to `-33.1%` DP RAM), and a live $W = 2^{50}$ GPU solve in `2.632s` |
 | **XV. Polynomial-Time Holonomic Annihilators for Multiplier-Augmented Power Sums, Paterson-Stockmeyer Compositions, Zero-Root Wronskian Lattes Linearization, and Elliptic Coordinate-Ring Pullbacks**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 13 pages (`cs.SC, cs.CC, math.AG, math.NT, cs.LO`)<br>[PDF](papers/15_holonomic_paterson_stockmeyer_and_elliptic_lattes/main.pdf) · [Download](papers/15_holonomic_paterson_stockmeyer_and_elliptic_lattes/main.pdf?raw=1) · [TeX](papers/15_holonomic_paterson_stockmeyer_and_elliptic_lattes/main.tex) · [Summary](papers/15_holonomic_paterson_stockmeyer_and_elliptic_lattes/README.md) · [Verifier](verifiers/verify_holonomic_paterson_stockmeyer_lattes.py) · [4-Kernel Audit](verifiers/verify_multikernel.py) | **4 standalone zero-import Lean 4.37.1 leaves** (`1,004` lines / `862` active lines, `25` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/holonomic_paterson_stockmeyer_lattes/`](lean_bundle/holonomic_paterson_stockmeyer_lattes/)): $q$-free over-order holonomic annihilators ($s = 2t - 1$, cutting Wronskian width by $\Theta(t)$ and extracting $256$-bit unknown exponents via $q_i \equiv (s-1) - U_{s-1}/U_s' \pmod{H_i}$), binomial $t^{2r}$-linearization of multiplier-augmented Paterson-Stockmeyer compositions $Q_R \Pi_L = P(h)$ with sharp integer-order ceiling $R < r/6$ (continuous envelope $(3 - 2\sqrt{2}) r$, unified rational/block envelope $R < (\sqrt{2\delta}-\sqrt{r})^2$), zero-root global Wronskian linearization $L_{F,s}(W) = F'W - sFW'$ breaking the $\delta = r/2$ barrier for all odd/even Lattes denominators $v_m = \psi_m^2$ on $E_7$, coupled dual-place $(z^{2r_v}, t^{2\delta})$ annihilators restoring $R < r/6$ at $R > 0$, and division-free Fuss-Catalan uniformizer $w(1-w)^2 = 7t^6$ + genus-1 Riemann-Roch staircase on $\mathbb{F}_p[E_7]$ with blind $256$-bit recovery and `100%` random-control rejection |
 | **XVI. Log-Free Binary Schatten Bounds, Antipodal Brascamp-Lieb Symmetrization, Dual-Fourier Cube Slicing, and Concrete Multi-Quadrillion Depth-2 Threshold Lower Bounds on `secp256k1`**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 21 pages (`cs.CC, math.NT, math.MG, math.CO, cs.LO`)<br>[PDF](papers/16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/main.pdf) · [Download](papers/16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/main.pdf?raw=1) · [TeX](papers/16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/main.tex) · [Summary](papers/16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/README.md) · [Verifier](verifiers/verify_antipodal_bl_quotient_towers.py) · [4-Kernel Audit](verifiers/verify_multikernel.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,516` lines / `1,234` active lines, `37` exported discrete lemmas, `100%` empty axiom footprint `[]` in [`lean_bundle/antipodal_bl_quotient_towers/`](lean_bundle/antipodal_bl_quotient_towers/)) + $50$-digit outward-rounded `Decimal` verifier ([`verifiers/verify_antipodal_bl_quotient_towers.py`](verifiers/verify_antipodal_bl_quotient_towers.py)): signed-staircase Schatten-$p$ extremality ($C_{4/3}(2^{128}) \le 1.915505$), De la Vallee Poussin trapezoid smoothing + repaired 2D Solinas split yielding unconditional zero-parameter binary `secp256k1` gate bounds $G(\phi_0) > 570.918\text{M}$ ($> 2^{29.0887}$) and $G(f_\xi) > 363.457\text{M}$ ($> 2^{28.4372}$) for every $\xi \neq 0$; antipodal Gaussian Brascamp-Lieb + greedy water-filling + Dual-Fourier cube slicing; primal-dual $A_{r-1} \leftrightarrow A_{r-1}^*$ orbit towers, universal sub-$\sqrt{2}$ fundamental theorem, and indexed half-$\gamma$ coset / HKZ ladders; conditional on $162$ externally computed $K[s]$ inputs in [`verifiers/secp256k1_k_certificates.json`](verifiers/secp256k1_k_certificates.json), concrete multi-quadrillion $\mathsf{MAJ}\circ\mathsf{THR}$ bounds reaching $> 32.2423\text{Q}$ ($r = 15$, $M = 370$, gap $0.000242$b), $> 24.8460\text{Q}$ on byte-aligned $r = 16$ ($256^{16} = 2^{128}$), $> 13.5832\text{Q}$ ($r = 17$), and $> 8.0825\text{Q}$ ($r = 18$), plus the exact Lieb-Crofton $1.6071$-bit frontier anatomy |
+| **XVII. Nonlinear Bell-Jet and Sylvester-Schwarzian Differential-Algebraic Annihilators for Iterated Power Circuits and Sub-Quadratic Multi-Prime Order-Basis Reconstruction**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 18 pages (`cs.SC, cs.CC, math.AC, math.NT, cs.LO`)<br>[PDF](papers/17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/main.pdf) · [Download](papers/17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/main.pdf?raw=1) · [TeX](papers/17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/main.tex) · [Summary](papers/17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/README.md) · [Verifier](verifiers/verify_nonlinear_bell_jet_pmbasis.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,142` active lines, max `227 <= 250`, `54` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/nonlinear_bell_jet_pmbasis/`](lean_bundle/nonlinear_bell_jet_pmbasis/)) + deterministic $256$-bit Python + `SymPy` verifier: order-$t$ Euler-composition annihilators ($\theta_H = (H/H')\partial_u$) and Stirling indicial recovery; sharp Depth-4 linear order floor $s \ge Q + 1$ vs. fixed-dimension partition-indexed Bell-Jet annihilators $\vec{\mathcal{B}}_s(L)$ ($L = F'/F$); Depth-5 $23$-dim $1{,}216$-term stripped Sylvester resultant $\mathcal{R}_{2,2}$ ($806$-term quotient by $Q_1 + Q_2$) and $9$-dim additive-gauge-invariant Schwarzian quotient $S_9$; and weighted `PM-Basis` order-basis nullity conservation + zero-wraparound $9$-prime $62$-bit NTT (`> 2^{549}`) scaling to $L = 524{,}288$ |
+| **XVIII. Galois-Cesaro-Parseval Fixed-Character Vanishing, Zero-Free Basis Matroid Dichotomy, Semistable Chow-Trace Cancellation, and Log-Free Multi-Limb Elliptic Character Sums**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 25 pages (`math.AG, math.NT, math.CO, cs.CC, cs.LO`)<br>[PDF](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.pdf) · [Download](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.pdf?raw=1) · [TeX](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.tex) · [Summary](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/README.md) · [Verifier](verifiers/verify_galois_cesaro_zfb_logfree.py) | **11 standalone zero-import Lean 4.37.1 leaves** (`1,850` active lines, max `243 <= 250`, `90` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/galois_cesaro_zfb_logfree/`](lean_bundle/galois_cesaro_zfb_logfree/)) + pure-Python verifier (`~2.9s`): Lang-Herbrand trace surjectivity + Deligne Weil II Galois-conjugate Cesaro-Parseval vanishing removing the hyperoctahedral Landau ceiling $|Q| \le 2 g_{\mathrm{Landau}}(g_{\mathrm{eff}})$; Zero-Free Basis (`ZFB`) simplicial-coloop nerve cancellation $O(p^{d - d_{\mathrm{zfb}}/2})$ for arbitrary $\tau \ge 1$ + sharp $d = 5, m = 10$ $\Theta(p^3)$ counterexample; weight-$\ge 3$ vanishing on $2\text{D}$ incidence surfaces, smooth Rapoport-Zink surface invariants ($b_2 = 4k^2 - 6k + 4$), and Saito wild-vs-tame short boxes ($\theta > 3/4$ on $S_6$, $\theta > 11/12$ on $S_8$); and Zero-Hadamard affine Bezout box-counting proving completely log-free single-character bounds across $r = 2..5$ ($p^{3/10}, p^{2/7}, p^{5/18}, p^{3/11}$) and the all-$r$ product-separated tower $p^{1/4 + 1/(2r+1)}$ |
+| **XIX. The Sharp $\Theta(\log m)$ Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 20 pages (`cs.CC, cs.SC, math.AG, math.CO, cs.LO`)<br>[PDF](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.pdf) · [Download](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.pdf?raw=1) · [TeX](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.tex) · [Summary](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/README.md) · [Verifier](verifiers/verify_sharp_logm_doubling_deficit.py) | **7 standalone zero-import Lean 4.37.1 leaves** (`1,343` active lines, max `249 <= 250`, `65` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/sharp_logm_doubling_deficit/`](lean_bundle/sharp_logm_doubling_deficit/)) + deterministic $256$-bit Python verifier: universal $d/4 - 1$ cross-term depth law, commutative-ring wire-cancellation polarization, and exhaustive $c \in \{1, 2, 3\}$ censuses (`3,293,681` chains at $c = 3, m = 22$); integer Fibonacci potential $V = 34 e_i + 21 e_{i-1}$ ($3L < 10(c+1)$), binary Hamming odd-part locking, and AM-GM telescoping proving deterministic pure-$\{\Phi_q\}$ closure up to $c(m) \le (\log_2 m - 20)/14$; matching constructive Scholz-Brauer Fermat-product escape $X^{D-1}(X+1)$ at $c = \log_2(m - c)$ along $D = 2^{2^k}$; and shifted cofactor-power ideals $\Phi_{16,1}$ (closing prime $D = 2^{m-1} + 1$, incl. $257, 65{,}537$) plus polynomial-time order-$11$ holonomic closure for all $k \ge 5$ |
+| **XX. Sparse Carry-Coupled Boolean-Quadratic Systems over Finite Fields: Riemann-Roch Divisor Compression, Non-Ideal Slope-Window Lifts, Unreduced Projective-RNS Subcube Pruning, and Quotient-Saturation Laws**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 23 pages (`cs.SC, math.AG, math.NT, cs.CC, cs.LO`)<br>[PDF](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.pdf) · [Download](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.pdf?raw=1) · [TeX](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.tex) · [Summary](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/README.md) · [Verifier](verifiers/verify_sparse_carry_mq_projective_rns.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,262` active lines, max `243 <= 250`, `35` exported parametric theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/sparse_carry_mq_projective_rns/`](lean_bundle/sparse_carry_mq_projective_rns/)) + pure-Python verifier (`~8.2s`, incl. cubic Mutant-$F_4$): zero-pole Riemann-Roch multi-block carry compression (`688 -> 87` vars at $n = 139$), critical mean-1 Galton-Watson branching, four-block Kummer fiber crossover ($n/\log_2 p > 2/(1+\mu)$), and Smirnov Fast-MM threshold $\lambda_c = 1$; torsion-free height-2 Atkinson nilpotent histogram collapse and $48$-byte ramified Prony packets; unreduced projective-RNS `5.36x` TTN bond collapse (`193 -> 36`), Eisenstein $\mathbb{Z}[\omega]$ hexagonal 2D vs. 1D shadow separation, and split-prime $4$-product cubic spectral pencils; and etale `RTS-QSLP` / `Super-BLQ` linearization plus universal binomial quotient-saturation law $\frac{1}{2} + \frac{1}{2\log_2 c}$ |
 
 ---
 
@@ -57,7 +65,7 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (241 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (352 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
@@ -73,8 +81,12 @@ ProjectDXAI/math/
 │   ├── 13_curve_fiber_cohomology_tower/
 │   ├── 14_volterra_jensen_kangaroo_and_compacted_simt/
 │   ├── 15_holonomic_paterson_stockmeyer_and_elliptic_lattes/
-│   └── 16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/
-├── lean_bundle/                               # 69 zero-import Lean 4.37.x modules (78,374 lines, 6,210 theorems)
+│   ├── 16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates/
+│   ├── 17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/
+│   ├── 18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/
+│   ├── 19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/
+│   └── 20_sparse_carry_mq_projective_rns_and_quotient_saturation/
+├── lean_bundle/                               # 99 zero-import Lean 4.37.x modules (6,454 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
 │   ├── plucker_channels/                      # 3 modules: PluckerQuartic, DynamicalChannels, CauchyLoewnerHLCP
@@ -89,9 +101,13 @@ ProjectDXAI/math/
 │   ├── curve_fiber_cohomology_tower/          # 23 modules: S8CurveFiber..Part46LiveSecp256k1R34ToR36Certs (Paper XIII, 1,514 [] theorems)
 │   ├── volterra_kangaroo_compacted_gpu/       # 1 module: VolterraKangarooAndCompactedGPUCore (Paper XIV, 72 [] theorems)
 │   ├── holonomic_paterson_stockmeyer_lattes/  # 4 leaves: HolonomicPowerSum, PatersonStockmeyer, WronskianLattes, DualPlaceElliptic (Paper XV, 25 [] theorems)
-│   └── antipodal_bl_quotient_towers/          # 6 leaves: Trapezoid, SolinasGates, AntipodalOrbit, ExactCollar, WaterFillDFBL, FiberLadder (Paper XVI, 37 [] lemmas)
-├── verifiers/                                 # Deterministic multi-ring verifiers + 4-kernel Lean replay harness
-│   ├── run_all.py                             # Single-command runner for all 69 Lean modules and 15 Python verifiers
+│   ├── antipodal_bl_quotient_towers/          # 6 leaves: Trapezoid, SolinasGates, AntipodalOrbit, ExactCollar, WaterFillDFBL, FiberLadder (Paper XVI, 37 [] lemmas)
+│   ├── nonlinear_bell_jet_pmbasis/            # 6 leaves: ResidualMBasis, EulerComposition, BellJetDepth4, SylvesterResultant, Schwarzian, PMBasisNTT (Paper XVII, 54 [] theorems)
+│   ├── galois_cesaro_zfb_logfree/             # 11 leaves: Semistable..EdgeOrderingDropAndProductAllR (Paper XVIII, 90 [] theorems)
+│   ├── sharp_logm_doubling_deficit/           # 7 leaves: WireCancellation..FermatEscapeAndCofactorCorridor (Paper XIX, 65 [] theorems)
+│   └── sparse_carry_mq_projective_rns/        # 6 leaves: Atkinson..SuperBLQQuotientSaturation (Paper XX, 35 [] theorems)
+├── verifiers/                                 # Deterministic multi-ring verifiers + 4-stage multi-kernel Lean replay harness
+│   ├── run_all.py                             # Single-command runner for all 99 Lean modules and 19 Python verifiers
 │   ├── verify_multikernel.py                  # Independent 4-kernel audit (lean, paranoid, con-leche, nanoda_bin)
 │   └── verify_*.py                            # Individual paper certificate verifiers + JSON verification receipts
 ├── certificates/                              # Monic weight-graded Groebner staircase JSON bases (graph0..4.json)
@@ -126,13 +142,13 @@ ProjectDXAI/math/
 
 ## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `69` modules (`78,374` lines, `6,210` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three independent external checkers (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `99` modules (`6,454` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
 
 ```bash
-# Replay all 69 zero-import Lean 4 modules + all 15 Python verifiers in one command
+# Replay all 99 zero-import Lean 4 modules + all 19 Python verifiers in one command
 python3 verifiers/run_all.py
 
-# Also replay all 69 modules across 4 independent Lean kernels (planted-fault tested)
+# Also replay all 99 modules across 4 verification stages (planted-fault tested)
 python3 verifiers/verify_multikernel.py
 
 # Or run the deterministic Python certificate suite alone (requires sympy & numpy)
@@ -158,7 +174,11 @@ for f in \
   lean_bundle/curve_fiber_cohomology_tower/*.lean \
   lean_bundle/volterra_kangaroo_compacted_gpu/*.lean \
   lean_bundle/holonomic_paterson_stockmeyer_lattes/*.lean \
-  lean_bundle/antipodal_bl_quotient_towers/*.lean; do
+  lean_bundle/antipodal_bl_quotient_towers/*.lean \
+  lean_bundle/nonlinear_bell_jet_pmbasis/*.lean \
+  lean_bundle/galois_cesaro_zfb_logfree/*.lean \
+  lean_bundle/sharp_logm_doubling_deficit/*.lean \
+  lean_bundle/sparse_carry_mq_projective_rns/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -177,6 +197,10 @@ python3 -O verifiers/verify_curve_fiber_cohomology_tower.py
 python3 -O verifiers/verify_volterra_kangaroo_and_compacted_gpu.py
 python3 -O verifiers/verify_holonomic_paterson_stockmeyer_lattes.py
 python3 -O verifiers/verify_antipodal_bl_quotient_towers.py
+python3 -O verifiers/verify_nonlinear_bell_jet_pmbasis.py
+python3 -O verifiers/verify_galois_cesaro_zfb_logfree.py
+python3 -O verifiers/verify_sharp_logm_doubling_deficit.py
+python3 -O verifiers/verify_sparse_carry_mq_projective_rns.py
 ```
 
 ---

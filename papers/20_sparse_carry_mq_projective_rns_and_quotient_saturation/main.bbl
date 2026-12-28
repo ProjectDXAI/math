@@ -1,0 +1,117 @@
+\begin{thebibliography}{10}
+
+\bibitem{Atkinson1963}
+F.~V. Atkinson.
+\newblock Some aspects of {B}axter's functional equation.
+\newblock {\em Journal of Mathematical Analysis and Applications}, 7(1):1--30,
+  1963.
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock {\em arXiv preprint arXiv:2612.29654}, 2026.
+\newblock hexagon:2612.08876, DXRG Paper I.
+
+\bibitem{BeameSaksSunVee2003}
+Paul Beame, Michael Saks, Xiaodong Sun, and Erik Vee.
+\newblock Time-space trade-off lower bounds for randomized computation of
+  decision problems.
+\newblock {\em Journal of the ACM}, 50(2):154--195, 2003.
+
+\bibitem{BeckerCoronJoux2011}
+Anja Becker, Jean-S{\'e}bastien Coron, and Antoine Joux.
+\newblock Improved generic algorithms for hard knapsacks.
+\newblock In {\em Advances in Cryptology --- EUROCRYPT 2011}, volume 6632 of
+  {\em Lecture Notes in Computer Science}, pages 364--385. Springer, 2011.
+
+\bibitem{Velusqrt2020}
+Daniel~J. Bernstein, Luca De~Feo, Antonin Leroux, and Benjamin Smith.
+\newblock Faster computation of isogenies of large prime degree.
+\newblock {\em Open Book Series}, 4(1):39--55, 2020.
+
+\bibitem{CourtoisKlimovPatarinShamir2000}
+Nicolas Courtois, Alexander Klimov, Jacques Patarin, and Adi Shamir.
+\newblock Efficient algorithms for solving overdefined systems of multivariate
+  polynomial equations.
+\newblock In {\em Advances in Cryptology --- EUROCRYPT 2000}, volume 1807 of
+  {\em Lecture Notes in Computer Science}, pages 392--407. Springer, 2000.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction --- CADE 28}, volume 12699 of {\em
+  Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Faugere1999}
+Jean-Charles Faug{\`e}re.
+\newblock A new efficient algorithm for computing {G}r{\"o}bner bases
+  ({$F_4$}).
+\newblock {\em Journal of Pure and Applied Algebra}, 139(1--3):61--88, 1999.
+
+\bibitem{Greenberg1961}
+Marvin~J. Greenberg.
+\newblock Schemata over local rings.
+\newblock {\em Annals of Mathematics}, 73(3):624--648, 1961.
+
+\bibitem{JouxVitse2018}
+Antoine Joux and Vanessa Vitse.
+\newblock A crossbred algorithm for solving boolean polynomial systems.
+\newblock In {\em Number-Theoretic Methods in Cryptology}, volume 10737 of {\em
+  Lecture Notes in Computer Science}, pages 3--21. Springer, 2018.
+
+\bibitem{Kawamura2000}
+Shinichi Kawamura, Masanobu Koike, Fumihiko Sano, and Atsushi Shimbo.
+\newblock Cox-rower architecture for fast parallel {M}ontgomery multiplication.
+\newblock In {\em Advances in Cryptology --- EUROCRYPT 2000}, volume 1807 of
+  {\em Lecture Notes in Computer Science}, pages 523--538. Springer, 2000.
+
+\bibitem{KedlayaUmans2011}
+Kiran~S. Kedlaya and Christopher Umans.
+\newblock Fast polynomial factorization and modular composition.
+\newblock {\em SIAM Journal on Computing}, 40(6):1767--1802, 2011.
+
+\bibitem{LokshtanovPaturiTamakiWilliamsYu2017}
+Daniel Lokshtanov, Ramamohan Paturi, Suguru Tamaki, Ryan Williams, and Huacheng
+  Yu.
+\newblock Beating brute force for systems of polynomial equations over finite
+  fields.
+\newblock In {\em Proceedings of the Twenty-Eighth Annual ACM-SIAM Symposium on
+  Discrete Algorithms (SODA)}, pages 2190--2202. SIAM, 2017.
+
+\bibitem{Pollard1978}
+J.~M. Pollard.
+\newblock Monte {C}arlo methods for index computation ($\bmod\,p$).
+\newblock {\em Mathematics of Computation}, 32(143):918--924, 1978.
+
+\bibitem{Rota1969}
+Gian-Carlo Rota.
+\newblock Baxter algebras and combinatorial identities. {I}.
+\newblock {\em Bulletin of the American Mathematical Society}, 75(2):325--329,
+  1969.
+
+\bibitem{SchroeppelShamir1981}
+Richard Schroeppel and Adi Shamir.
+\newblock A {$T = O(2^{n/2})$}, {$S = O(2^{n/4})$} algorithm for certain
+  {NP}-complete problems.
+\newblock {\em SIAM Journal on Computing}, 10(3):456--464, 1981.
+
+\bibitem{Semaev2004}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock IACR Cryptology ePrint Archive, Report 2004/031, 2004.
+
+\bibitem{Smirnov2013}
+A.~V. Smirnov.
+\newblock The bilinear complexity and practical algorithms for matrix
+  multiplication.
+\newblock {\em Computational Mathematics and Mathematical Physics},
+  53(12):1781--1795, 2013.
+
+\bibitem{Stange2011}
+Katherine~E. Stange.
+\newblock Elliptic nets and elliptic curves.
+\newblock {\em Algebra \& Number Theory}, 5(2):197--229, 2011.
+
+\end{thebibliography}

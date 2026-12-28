@@ -1,6 +1,6 @@
 name = "projectdxai-math"
-version = "0.20.0"
-description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including 100% Gate 2 closure for ALL r >= 2 to infinity, live 256-bit secp256k1 Gate 1 through r = 36, the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction, holonomic Paterson-Stockmeyer / zero-root Wronskian Lattes / elliptic coordinate-ring annihilators, and log-free binary Schatten plus antipodal Brascamp-Lieb / dual-Fourier quotient-tower secp256k1 gate bounds (69 modules, 6,210 theorems)."
+version = "0.21.0"
+description = "Zero-import Lean 4 formalizations across division-free resultants, modular subset-sum, entropic fibring, elliptic-curve character sums, border arithmetic circuit ideals, threshold-circuit lower bounds, Weierstrass zeta-cocycle rigidity, curve-fiber subspace-restricted cohomology vanishing including 100% Gate 2 closure for ALL r >= 2 to infinity, live 256-bit secp256k1 Gate 1 through r = 36, the Volterra-Jensen Kangaroo infimum with zero-divergence SIMT compaction, holonomic Paterson-Stockmeyer / zero-root Wronskian Lattes / elliptic coordinate-ring annihilators, log-free binary Schatten plus antipodal Brascamp-Lieb / dual-Fourier quotient-tower secp256k1 gate bounds, nonlinear Bell-Jet and Sylvester-Schwarzian PM-Basis annihilators, Galois-Cesaro-Parseval fixed-character vanishing and log-free multi-limb elliptic cancellation, the sharp Theta(log m) doubling-deficit phase transition and cofactor-power ideals, and sparse carry-coupled Boolean-quadratic systems with projective-RNS pruning (99 modules, 6,454 theorems)."
 keywords = ["math", "formal-verification", "computer-algebra", "elliptic-curves", "circuit-complexity"]
 homepage = "https://github.com/ProjectDXAI/math"
 license = "MIT"
@@ -82,4 +82,34 @@ roots = [
   "antipodal_bl_quotient_towers.Secp256k1SolinasAndSchattenGates",
   "antipodal_bl_quotient_towers.TrapezoidSmoothingAndZeroDegeneracy",
   "antipodal_bl_quotient_towers.WaterFillAndDualFourierBL",
+  "nonlinear_bell_jet_pmbasis.Depth5SylvesterResultant",
+  "nonlinear_bell_jet_pmbasis.EulerCompositionIndicial",
+  "nonlinear_bell_jet_pmbasis.NonlinearBellJetDepth4",
+  "nonlinear_bell_jet_pmbasis.ResidualMBasisConservation",
+  "nonlinear_bell_jet_pmbasis.SchwarzianQuotientCollapse",
+  "nonlinear_bell_jet_pmbasis.SubquadraticPMBasisNTT",
+  "galois_cesaro_zfb_logfree.CycleForestAndAllDLefschetz",
+  "galois_cesaro_zfb_logfree.EdgeOrderingDropAndProductAllR",
+  "galois_cesaro_zfb_logfree.GaloisCesaroAndZFBDichotomy",
+  "galois_cesaro_zfb_logfree.GenericProjectionAndR2S10",
+  "galois_cesaro_zfb_logfree.GlobalRankDeficiencyAndR4R5",
+  "galois_cesaro_zfb_logfree.LiteralHFPAndRapoportZinkSurface",
+  "galois_cesaro_zfb_logfree.ParsevalVarianceAndS6ShortBox",
+  "galois_cesaro_zfb_logfree.PivotBreakingAndLandauR3S14",
+  "galois_cesaro_zfb_logfree.SemistableCurveConservation",
+  "galois_cesaro_zfb_logfree.ThreefoldS8AndWildSwan",
+  "galois_cesaro_zfb_logfree.ZeroHadamardAndJacobianSurplus",
+  "sharp_logm_doubling_deficit.BinaryHammingAndOddPartLocking",
+  "sharp_logm_doubling_deficit.CrossTermDepthAndTier3Closure",
+  "sharp_logm_doubling_deficit.EmptyBandTowerAndConstantDeficit",
+  "sharp_logm_doubling_deficit.FermatEscapeAndCofactorCorridor",
+  "sharp_logm_doubling_deficit.GoldenRatioChainPotential",
+  "sharp_logm_doubling_deficit.SingleExponentialAndPigeonholeBridge",
+  "sharp_logm_doubling_deficit.WireCancellationRingIdentities",
+  "sparse_carry_mq_projective_rns.AtkinsonNilpotentAndSensors",
+  "sparse_carry_mq_projective_rns.EisensteinHexagonalShadow",
+  "sparse_carry_mq_projective_rns.ProjectiveRNSAndSurjection",
+  "sparse_carry_mq_projective_rns.RTSQSLPTaylorAndEtale",
+  "sparse_carry_mq_projective_rns.SpectralPencilAndLeafGram",
+  "sparse_carry_mq_projective_rns.SuperBLQQuotientSaturation",
 ]

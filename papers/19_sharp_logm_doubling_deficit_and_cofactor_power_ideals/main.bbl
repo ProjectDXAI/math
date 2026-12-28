@@ -1,0 +1,152 @@
+\begin{thebibliography}{10}
+
+\bibitem{alonso2026systematic}
+Jos{\'e}~M. Alonso, Jorge Sastre, J.~Javier Ib{\'a}{\~n}ez, and Emilio Defez.
+\newblock A systematic framework for stable and cost-efficient matrix
+  polynomial evaluation, 2026.
+
+\bibitem{anthropic2026cryptonotes}
+{Anthropic Cryptography Research}.
+\newblock \texttt{crypto-notes}: Working notes and verification tools in
+  cryptography research.
+\newblock GitHub repository, MIT / CC0~1.0 dual license, 223 notes
+  (\texttt{000000}--\texttt{000222}) and 5 verification tools, 2026.
+
+\bibitem{barton2026paper11}
+T.J. Barton.
+\newblock Explicit root-defect ideals for unrestricted border arithmetic
+  circuits, log-free {S}chatten-moment and character-correlation bounds, and
+  effective {$N^{1/6}$}-regime threshold-circuit lower bounds on prime-order
+  elliptic curves.
+\newblock Hexagon Mathematics Preprint \texttt{hexagon:2612.07414} (DX Research
+  Group Preprint XI), 2026.
+
+\bibitem{barton2026paper7}
+T.J. Barton.
+\newblock Finite-scale sub-quadratic modular pair filtering, non-natural
+  algebraic folding and border-{VBP} obstructions, secondary complexity
+  exponents, and four-kernel zero-import verification: Quantitative complements
+  to \texttt{anthropics/crypto-notes}.
+\newblock DX Research Group Preprint VII, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper15}
+T.J. Barton.
+\newblock Polynomial-time holonomic annihilators for multiplier-augmented power
+  sums, {P}aterson--{S}tockmeyer compositions, zero-root {W}ronskian {L}att\`es
+  linearization, and elliptic coordinate-ring pullbacks.
+\newblock DX Research Group Preprint XV, \texttt{ProjectDXAI/math}, 2026.
+
+\bibitem{brauer1939addition}
+Alfred Brauer.
+\newblock On addition chains.
+\newblock {\em Bulletin of the American Mathematical Society}, 45(10):736--739,
+  1939.
+
+\bibitem{burgisser1997algebraic}
+Peter B{\"u}rgisser, Michael Clausen, and M.~Amin Shokrollahi.
+\newblock {\em Algebraic Complexity Theory}, volume 315 of {\em Grundlehren der
+  mathematischen Wissenschaften}.
+\newblock Springer, 1997.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{efremenko2018barriers}
+Klim Efremenko, Ankit Garg, Rafael Oliveira, and Avi Wigderson.
+\newblock Barriers for rank methods in arithmetic complexity.
+\newblock In {\em 9th Innovations in Theoretical Computer Science Conference
+  (ITCS 2018)}, volume~94 of {\em LIPIcs}, pages 1:1--1:19. Schloss Dagstuhl,
+  2018.
+
+\bibitem{forbes2018algebraic}
+Michael~A. Forbes, Amir Shpilka, and Ben~Lee Volk.
+\newblock Succinct hitting sets and barriers to proving lower bounds for
+  algebraic circuits.
+\newblock In {\em Proceedings of the 50th Annual ACM SIGACT Symposium on Theory
+  of Computing (STOC 2018)}, pages 653--664, 2018.
+
+\bibitem{grochow2017towards}
+Joshua~A. Grochow, Mrinal Kumar, Michael Saks, and Shubhangi Saraf.
+\newblock Towards an algebraic natural proofs barrier via polynomial identity
+  testing.
+\newblock In {\em 32nd Computational Complexity Conference (CCC 2017)}, 2017.
+
+\bibitem{jarlebring2025polynomial}
+Elias Jarlebring and Gustaf Lorentzon.
+\newblock The polynomial set associated with a fixed number of matrix-matrix
+  multiplications, 2025.
+
+\bibitem{kauers2011concrete}
+Manuel Kauers and Peter Paule.
+\newblock {\em The Concrete Tetrahedron: Symbolic Sums, Recurrence Equations,
+  Generating Functions, Asymptotic Estimates}.
+\newblock Springer, 2011.
+
+\bibitem{knuth1997art2}
+Donald~E. Knuth.
+\newblock {\em The Art of Computer Programming, Volume 2: Seminumerical
+  Algorithms}.
+\newblock Addison-Wesley, 3rd edition, 1997.
+
+\bibitem{koiran2004valiant}
+Pascal Koiran.
+\newblock Valiant's model and the cost of computing integers.
+\newblock {\em Computational Complexity}, 13(3--4):131--146, 2004.
+
+\bibitem{landsberg2017geometry}
+J.~M. Landsberg.
+\newblock {\em Geometry and Complexity Theory}, volume 169 of {\em Cambridge
+  Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, 2017.
+
+\bibitem{paterson1973number}
+Michael~S. Paterson and Larry~J. Stockmeyer.
+\newblock On the number of nonscalar multiplications necessary to evaluate
+  polynomials.
+\newblock {\em SIAM Journal on Computing}, 2(1):60--66, 1973.
+
+\bibitem{razborov1997natural}
+Alexander~A. Razborov and Steven Rudich.
+\newblock Natural proofs.
+\newblock {\em Journal of Computer and System Sciences}, 55(1):24--35, 1997.
+
+\bibitem{sastre2018efficient}
+Jorge Sastre.
+\newblock Efficient evaluation of matrix polynomials.
+\newblock {\em Linear Algebra and its Applications}, 539:229--250, 2018.
+
+\bibitem{sastre2021efficient}
+Jorge Sastre and Jacinto~Javier Ib{\'a}{\~n}ez.
+\newblock Efficient evaluation of matrix polynomials beyond the
+  {P}aterson--{S}tockmeyer method.
+\newblock {\em Mathematics}, 9(14):1600, 2021.
+
+\bibitem{scholz1937aufgaben}
+Arnold Scholz.
+\newblock Jahresbericht der {D}eutschen {M}athematiker-{V}ereinigung ({A}ufgabe
+  253).
+\newblock {\em Jahresbericht der Deutschen Mathematiker-Vereinigung},
+  47:41--42, 1937.
+
+\bibitem{schwartz1980fast}
+Jacob~T. Schwartz.
+\newblock Fast probabilistic algorithms for verification of polynomial
+  identities.
+\newblock {\em Journal of the ACM}, 27(4):701--717, 1980.
+
+\bibitem{shub1995intractability}
+Michael Shub and Steve Smale.
+\newblock On the intractability of {H}ilbert's {N}ullstellensatz and an
+  algebraic version of ``{NP $\neq$ P?}''.
+\newblock {\em Duke Mathematical Journal}, 81(1):47--54, 1995.
+
+\bibitem{zippel1979probabilistic}
+Richard Zippel.
+\newblock Probabilistic algorithms for sparse polynomials.
+\newblock In {\em Symbolic and Algebraic Computation (EUROSAM '79)}, volume~72
+  of {\em Lecture Notes in Computer Science}, pages 216--226. Springer, 1979.
+
+\end{thebibliography}

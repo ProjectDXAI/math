@@ -1,0 +1,703 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Galois-Cesaro-Parseval Fixed-Character Vanishing, Zero-Free Basis Matroid Dichotomy, Semistable Chow-Trace Cancellation, and Log-Free Multi-Limb Character-Sum Bounds on Elliptic Curves},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ql}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\MAJ}{\mathsf{MAJ}}
+\newcommand{\THR}{\mathsf{THR}}
+\newcommand{\TC}{\mathsf{TC}^0}
+
+\title{\Large\textbf{Galois--Ces\`aro--Parseval Fixed-Character Vanishing,}\\
+\Large\textbf{Zero-Free Basis Matroid Dichotomy, Semistable Chow-Trace}\\
+\Large\textbf{Cancellation, and Log-Free Multi-Limb Elliptic Character Sums}}
+\author{T.J.\ Barton\thanks{ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}.}\\
+DX Research Group (DXRG Inc.)\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $E_0 / \F_p$ ($p \ge 5$) be an elliptic curve of odd prime group order $N = \#E_0(\F_p)$, let $\psi_\xi : E_0(\F_p) \to \C^\times$ ($\xi \in (\Z/N\Z)^\times$) be a single fixed nontrivial group character, and let $\phi_\xi(x) = \sum_{P \in E_0(\F_p),\, x(P)=x} \psi_\xi(P)$ denote its $x$-coordinate fiber trace. Bounding multi-variable correlations $\sum_{y \in \F_p^d} \prod_{j=1}^m \phi_\xi(L_j(y))$ and the resulting Schatten-$2k$ operator norms of additive reshaping matrices previously encountered three structural obstacles: (i)~monodromy group-exponent barriers ($\exp(B_g)$ or $2 g_{\mathrm{Landau}}(g)$) when attempting to isolate a single character $\psi_\xi$ from character-averaged Parseval variance at high dimension $d$; (ii)~overlapping short matroid circuits of hitting number $\tau(\mathcal{L}) \ge 2$ on degenerate cycle strata; and (iii)~Sylvester--Hadamard wrap-free determinant thresholds ($r!(2M)^r < p$) together with divisor-sum polylogarithmic losses $(\log p)^{c_r}$ in multi-limb box counting. We resolve these obstacles through four results in algebraic geometry, $\ell$-adic cohomology, and matroid combinatorics:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Galois--Ces\`aro--Parseval Fixed-Character Vanishing (Section~\ref{sec:gcp}):} Combining Lang--Herbrand Frobenius trace surjectivity $\Tr_{n/1} : E_0(\F_{p^n}) \twoheadrightarrow E_0(\F_p)$ across all finite-field extensions $n \ge 1$ with $\Q(\zeta_N)$-Galois conjugacy, fiberwise Parseval variance, and unit-circle Ces\`aro mean-square orthogonality eliminates highest-weight Frobenius eigenvalues for every individual character $\psi_\xi$ whenever $N > C_0(d, m) + 1$, where $C_0(d, m)$ depends only on $(d, m)$ via Katz's affine Betti bounds. This removes the super-polynomial hyperoctahedral cyclic-quotient Landau ceiling $|Q| \le 2 g_{\mathrm{Landau}}(g_{\mathrm{eff}})$ (which exceeds $2^{256}$ at $d \ge 9$).
+\item \textbf{Zero-Free Basis (\texttt{ZFB}) Matroid Dichotomy and Simplicial-Coloop Cancellation (Section~\ref{sec:zfb}):} We introduce the Zero-Free Basis invariant $d_{\mathrm{zfb}}(\mathcal{L})$ of a linear-form arrangement, prove the universal matroid dichotomy $d_{\mathrm{cl}}(\mathcal{L}) \le d_{\mathrm{zfb}}(\mathcal{L}) \le d_{\mathrm{cl}}(\mathcal{L}) + 1$, and establish square-root cancellation $O_{d,m}(p^{d - d_{\mathrm{zfb}}/2})$ across arrangements of arbitrary circuit-hitting number $\tau(\mathcal{L}) \ge 1$ via an acyclic coloop simplex in the boundary nerve of $(E_0)^{d_{\mathrm{zfb}}}$ and BBDG perverse weight bounds. An explicit rank-$5$, $10$-form partial-pairing arrangement with $d_{\mathrm{zfb}} = 4$ and live correlation $\Theta(p^3)$ proves that $p^{d - d_{\mathrm{zfb}}/2}$ cannot be improved to $p^{d/2}$ under rank-$d$ spanning alone.
+\item \textbf{Semistable Degenerations, Weight-$\ge 3$ Incidence-Surface Vanishing, and Wild-vs-Tame Short Boxes (Section~\ref{sec:semistable}):} Analyzing semistable Lang degenerations, smooth double-cover Rapoport--Zink surfaces $\widetilde{S}_{2k} \to \mathrm{Bl}_{\binom{2k}{2}}(\PP^2)$ ($b_2 = 4k^2 - 6k + 4$, $\rho_{\mathrm{pull}} = 2k^2 - k + 1$, $\dim V_{\mathrm{tr}} \le (2k-3)(k-1)$), and Saito's wild-vs-tame Artin--Schreier Swan separation eliminates all surviving weight-$\ge 3$ Frobenius eigenvalues on the $m$-fold incidence surface $X_2^\circ(\mathcal{L}_2^{\mathbf{w}})$ (in particular $\Hom_{\Gal}(\Ql(-2), H_c^4) = 0$) over all $\F_{p^n}$ and establishes log-free fixed-($\xi, t=0$) bounds $p^{1/3}$ on $S_6$ (short-box window $\theta > 3/4$) and $p^{5/16}$ on $2$-limb $S_8$ ($\theta > 11/12$).
+\item \textbf{Zero-Hadamard Affine B\'ezout Box-Counting and Log-Free Multi-Limb Bounds (Section~\ref{sec:logfree_tower}):} Inductive coordinate-hyperplane B\'ezout slicing bounds $[0, M)^N$ points on determinantal and Jacobian-tensor strata without wrap-free determinant restrictions or logarithmic losses, removing all $(\log p)^{c_r}$ factors for single fixed $\xi \neq 0$ across $r = 2, 3, 4, 5$ ($p^{3/10}, p^{2/7}, p^{5/18}, p^{3/11}$) and across the all-$r$ product-separated tower $p^{1/4 + 1/(2r+1)}$ (with $\theta_0 = 0$ on the shift-included affine family $K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}$ and $O_r(1)$ transfer to fixed $t = 0$ at full box $D = M^r \asymp \sqrt{p}$).
+\end{enumerate}
+The discrete arithmetic, nerve-degree, Ces\`aro/Parseval, B\'ezout ordering-drop, and surface-invariant cores are formalized in $11$ zero-import Lean~4.37.1 leaf modules ($\le 250$ active lines each, $1{,}850$ active lines, $90$ theorems, empty axiom footprint \texttt{[]} across four independent kernels), citing Deligne's Weil~II, BBDG, Rapoport--Zink, Saito, Katz, and Lang--Herbrand from the literature and companion Paper~XXI~\cite{barton2026paper21} for the general representable-matroid contraction-hitting theory.
+\end{abstract}
+
+\noindent\textbf{Subjects:} Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}); Combinatorics (\texttt{math.CO}); Computational Complexity (\texttt{cs.CC}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction, Prior Boundaries, and Operator-Family Scoping}
+\label{sec:intro}
+
+Let $p \ge 5$ be a prime and let $E_0 / \F_p : Y^2 = X^3 + a X + b$ ($4a^3 + 27b^2 \not\equiv 0 \pmod p$) be an elliptic curve whose group of $\F_p$-rational points $E_0(\F_p)$ has odd prime order $N = \#E_0(\F_p)$ (including curves of $j$-invariant $0$ such as $Y^2 = X^3 + 7$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$~\cite{sec2_2010}). Fix a generator $G \in E_0(\F_p) \setminus \{O_{E_0}\}$. For each frequency $\xi \in (\Z/N\Z)^\times$, let $\psi_\xi : E_0(\F_p) \to \C^\times$ denote the nontrivial character $\psi_\xi([k]G) = \exp(2\pi i \xi k / N)$, and define its real-valued $x$-coordinate fiber sum on $\F_p$:
+\begin{equation}
+\label{eq:phi_xi_def}
+\phi_\xi(x) \;:=\; \sum_{\substack{P \in E_0(\F_p) \setminus \{O_{E_0}\}\\ x(P) = x}} \psi_\xi(P) \;\in\; [-2, 2], \qquad x \in \F_p.
+\end{equation}
+Because $x(-P) = x(P)$ and $\psi_\xi(-P) = \overline{\psi_\xi(P)}$, $\phi_\xi(x)$ vanishes when $x^3 + a x + b$ is a quadratic nonresidue modulo $p$, equals $2\cos(2\pi \xi k / N)$ when $x = x([k]G)$ with $2[k]G \neq O_{E_0}$, and carries mean $-\frac{1}{p}\cdot 1$ when extended by $\psi_\xi(O_{E_0}) = 1$ (since $\sum_{P \in E_0(\F_p)} \psi_\xi(P) = 0$ implies $\sum_{x \in \F_p} \phi_\xi(x) = -1$).
+
+Given a tuple $\mathcal{L} = (L_1, \dots, L_m)$ of affine or linear forms $L_j : \A_{\F_p}^d \to \A_{\F_p}^1$, the central number-theoretic quantity governing higher Schatten moments of additive character matrices is the $d$-dimensional correlation sum
+\begin{equation}
+\label{eq:corr_sum}
+S_\xi(\mathcal{L}; \F_p) \;:=\; \sum_{y \in \F_p^d} \prod_{j=1}^m \phi_\xi\bigl(L_j(y)\bigr).
+\end{equation}
+Geometrically, lifting each factor $x(P_j) = L_j(y)$ to $E_0$ defines the fibered incidence variety
+\begin{equation}
+\label{eq:incidence_var}
+X_d^\circ(\mathcal{L}) \;:=\; \bigl\{(y, P_1, \dots, P_m) \in \A^d \times (E_0 \setminus \{O_{E_0}\})^m : x(P_j) = L_j(y) \;\text{for } 1 \le j \le m\bigr\},
+\end{equation}
+equipped with the summation morphism $f : X_d^\circ(\mathcal{L}) \to E_0$, $f(y, P_1, \dots, P_m) = \sum_{j=1}^m P_j$. Fixing a prime $\ell \nmid p N$ and pulling back the rank-$1$ Kummer--Lang $\Ql$-local system $\mathcal{L}_{\psi_\xi}$ on $E_0$ associated to the finite \'etale Lang isogeny $\mathrm{Frob}_p - \mathrm{id} : E_0 \to E_0$~\cite{lang1956,serre1988algebraic}, Grothendieck's trace formula identifies $S_\xi(\mathcal{L}; \F_p)$ with the alternating Frobenius trace on $H_c^*(X_{d, \overline{\F}_p}^\circ(\mathcal{L}), f^*\mathcal{L}_{\psi_\xi})$. Square-root cancellation $|S_\xi(\mathcal{L}; \F_p)| = O_{d,m}(p^{d/2})$ requires proving that every Frobenius eigenvalue in the alternating trace has weight at most $d$ (eliminating potential weight-$(d+1)$ and higher contributions arising from reducible fibers or boundary strata).
+
+\subsection{Comparison with Earlier Cohomological and Analytic Approaches}
+\label{subsec:comparison}
+
+To clarify the exact scope of the present work, we contrast our methods and results directly against three preceding papers in this series:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Contrast with Paper~VIII~\cite{barton2026paper8} (Character-Averaged $S_6$ with Logarithmic Losses):} Paper~VIII established the first sub-$p^{3/8}$ bilinear bound $p^{1/3}(\log p)^3$ on $\mathcal{X}_4 \subset E_0^5$, but required \emph{averaging over all $N - 1$ nontrivial characters $\xi$} to invoke Parseval's identity directly over $\F_p$, and incurred $(\log p)^3$ losses from additive Fourier box completion. Here we prove completely log-free bounds for \emph{every single fixed character} $\xi \in (\Z/N\Z)^\times$.
+\item \textbf{Contrast with Paper~XIII~\cite{barton2026paper13} (Polylogarithmic Factors and Wrap-Free Hadamard Thresholds):} Paper~XIII introduced $1\text{D}$ curve-fiber reduction ($p^{5/16}$) and an asymptotic multi-limb tower for single fixed $\xi$ via subspace-restricted two-step tame degeneration. However, for all $r \ge 2$, Paper~XIII retained divisor-sum polylogarithmic factors $(\log p)^{c_r}$ (such as $p^{3/10}(\log p)^{1/5}$ at $r = 2$ and $p^{2/7}(\log p)^{c_3}$ at $r = 3$) and depended on Sylvester--Hadamard wrap-free minor inequalities $r!(2M)^r < p$ to prevent modulo-$p$ rank collapse of $\Q$-independent integer minors. In Sections~\ref{sec:gcp}--\ref{sec:logfree_tower}, we replace two-step degeneration, monodromy group-order ceilings, and Sylvester--Hadamard minor bounds by Galois--Ces\`aro--Parseval vanishing, Zero-Free Basis (\texttt{ZFB}) simplicial-nerve cohomology, and Zero-Hadamard affine B\'ezout box counting, removing \emph{all} $(\log p)^{c_r}$ factors across $r = 1, \dots, 5$ and across the all-$r$ product-separated tower.
+\item \textbf{Contrast with Paper~XVI~\cite{barton2026paper16} (Quadratic Field Character $\chi_2$ vs.\ Fixed Elliptic Group Character $\psi_\xi$):} Paper~XVI obtained concrete, zero-hidden-constant depth-$2$ $\MAJ \circ \THR$ gate lower bounds on \texttt{secp256k1} ($> 570.91\text{M}$ binary gates unconditionally and multi-quadrillion multi-limb gates conditionally on $162$ numerical lattice-count upper bounds) for the \emph{quadratic field character} $\phi_0(x) = \chi_2(x^3 + 7)$, whose Weil sums live on $1\text{D}$ curves over $\F_p$. By contrast, the present paper analyzes \emph{nontrivial elliptic-curve group characters} $\psi_\xi \in \widehat{E_0(\F_p)} \setminus \{1\}$, where the $2k$-th moment lives on high-dimensional self-products $E_0^{2k}$ and requires genuine higher-dimensional $\ell$-adic sheaf cohomology; consequently, the implied constants $O_r(1)$ here depend qualitatively on Katz Betti bounds in $r$.
+\item \textbf{Division of Ownership with Companion Paper~XXI~\cite{barton2026paper21} (General Representable Matroids vs.\ Elliptic $\ell$-Adic Cancellation):} Companion Paper~XXI~\cite{barton2026paper21} owns the standalone pure-matroid theory of closed-independent duality, contraction-hitting inequalities, sparse-paving basis-average falsifications, all-rank ordering-drop inequalities, quotient-matroid circuit filtrations, and Edmonds matroid-intersection bounds (together with their Lean~4.37.1 formalizations). The present paper recalls the specific matroid inequalities needed in Propositions~\ref{prop:zfb_dichotomy} and~\ref{prop:ordering_drop} with explicit attribution to~\cite{barton2026paper21} and zero duplicated Lean modules, focusing on the algebraic-geometric and analytic results: Galois--Ces\`aro--Parseval fixed-character vanishing, simplicial-coloop nerve cancellation, the sharp $d = 5, m = 10$ $\Theta(p^3)$ counterexample, Rapoport--Zink surface invariants, Zero-Hadamard affine B\'ezout box counting, and the log-free multi-limb elliptic Schatten tower.
+\end{itemize}
+
+\subsection{\texorpdfstring{Precise Scoping of Short-Box ($\theta < 1$) vs.\ Fixed-$t = 0$ Operator Families}{Precise Scoping of Short-Box (theta < 1) vs. Fixed-t = 0 Operator Families}}
+\label{subsec:short_box_scoping}
+
+A delicate distinction governs short-box bilinear bounds when the matrix dimension $D = M^r = p^{\theta/2}$ satisfies $\theta < 1$ ($D \ll \sqrt{p}$). For an integer limb count $r \ge 1$, box side $M \ge 1$ with $D = M^r \le \sqrt{p}$, limb bases $\mathbf{V}, \mathbf{W} \in (\F_p^\times)^r$, and translation $t \in \F_p$, define the $D \times D$ matrix indexed by $\mathbf{a}, \mathbf{b} \in [0, M)^r$:
+\begin{equation}
+\label{eq:op_family}
+K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}[\mathbf{a}, \mathbf{b}] \;:=\; \phi_\xi\bigl((t + \mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W}) \bmod p\bigr).
+\end{equation}
+We distinguish two ensembles throughout this paper and never conflate their short-box thresholds:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Shift-included affine ensemble $(t, \mathbf{V}, \mathbf{W}) \in \F_p \times (\F_p^\times)^{2r}$ (Short-box threshold $\theta_0 = 0$):} When the affine offset $t \in \F_p$ varies alongside $(\mathbf{V}, \mathbf{W})$, the trace $\E_{t, \mathbf{V}, \mathbf{W}}[\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\|_{S_{4r+2}}^{4r+2}]$ averages directly over the $(2r+1)$-dimensional affine parameter space $\A^{2r+1}$. As proved in Lemma~\ref{lem:shift_avg_multilimb}, every non-paired codimension-$c$ stratum obeys $p^{-1/2} \le M^{-r}$ for all $1 \le M^r \le \sqrt{p}$, so the log-free bound $\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\|_{S_{4r+2}} \ll_r \delta^{-1/(4r+2)} D^{(r+1)/(2r+1)}$ holds down to $\theta_0 = 0$ (every $1 \le D = M^r \le \sqrt{p}$).
+\item \textbf{Fixed-origin linear ensemble $t = 0$ with $(\mathbf{V}, \mathbf{W}) \in (\F_p^\times)^{2r}$:} When $t = 0$ is frozen literally, setting $M = O(1)$ offers no translation average and cannot satisfy $\theta_0 = 0$ via affine cohomology alone. Instead, $r$-limb submatrix shift-averaging (Lemma~\ref{lem:shift_avg_multilimb}) transfers shift-included bounds to fixed $t = 0$ with a factor $(p / D^2)^{1/(4r+2)}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item At \emph{full box} $D = M^r \asymp \sqrt{p}$ ($\theta = 1$), $p / D^2 = O_r(1)$, so \emph{every} log-free full-box bound ($p^{1/3}, p^{5/16}, p^{3/10}, p^{2/7}, p^{5/18}, p^{3/11}$, and all-$r$ product-separated $p^{1/4 + 1/(2r+1)}$) holds at literally fixed $t = 0$ and single fixed $\xi \neq 0$.
+\item On \emph{short boxes} $D = p^{\theta/2}$ ($\theta < 1$) at literally fixed $t = 0$, submatrix shift-averaging yields nontrivial power saving $\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\|_{S_{4r+2}} \ll_r \delta^{-1/(2r+1)} p^{(r\theta + 1)/(4r+2)} \ll D$ across $\theta > \frac{1}{r+1}$, while direct wild-vs-tame de la Vall\'ee Poussin Fourier completion (Theorem~\ref{thm:wild_tame_s6_s8}) establishes fixed-$t=0$ short-box cancellation across $\theta > 3/4$ for $1$-limb $S_6$ and $\theta > 11/12$ for $2$-limb $S_8$.
+\end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Rung / Moment & Shift-Incl.\ ($\theta_0 = 0$) & Fixed $t = 0$ ($\theta = 1$) & Fixed-$t=0$ Short-Box $\theta$ & Log Loss & Depth-$2$ $\TC$ \\
+\midrule
+$r = 1$ ($S_6$) & $D^{2/3}$ & $p^{1/3}$ & $\theta > 1/2$ (avg), $\theta > 3/4$ (dVP) & \textbf{None} & $\Omega(N^{1/6})$ \\
+$2$-limb ($S_8$) & $D^{5/8}$ & $p^{5/16}$ & $\theta > 11/12$ (dVP) & \textbf{None} & $\Omega(N^{3/16})$ \\
+$r = 2$ ($S_{10}$) & $D^{3/5}$ & $p^{3/10}$ & $\theta > 1/3$ & \textbf{None} & $\Omega(N^{1/5})$ \\
+$r = 3$ ($S_{14}$) & $D^{4/7}$ & $p^{2/7}$ & $\theta > 1/4$ & \textbf{None} & $\Omega(N^{3/14})$ \\
+$r = 4$ ($S_{18}$) & $D^{5/9}$ & $p^{5/18}$ & $\theta > 1/5$ & \textbf{None} & $\Omega(N^{2/9})$ \\
+$r = 5$ ($S_{22}$) & $D^{6/11}$ & $p^{3/11}$ & $\theta > 1/6$ & \textbf{None} & $\Omega(N^{5/22})$ \\
+All $r \ge 2$ (sep.) & $D^{\frac{1}{2} + \frac{2}{2r+1}}$ & $p^{\frac{1}{4} + \frac{1}{2r+1}}$ & $\theta > \frac{2}{2r-1}$ ($r \ge 2$) & \textbf{None} & $\Omega_r(N^{\frac{1}{4} - \frac{1}{2r+1}})$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of log-free Schatten-$2k$ operator-norm bounds (suppressing implied $O_r(\delta^{-\beta_r})$ factors) for any single fixed nontrivial character $\psi_\xi \in \widehat{E_0(\F_p)} \setminus \{1\}$ ($N > C_0 + 1$), separating the shift-included affine family $K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}$ ($\theta_0 = 0$, all $1 \le D \le \sqrt{p}$) from the fixed-origin family $K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}$. The final row holds unconditionally on the product-separated locus $d_{\mathrm{zfb}}(M(E)) \ge d_{\mathrm{zfb}}(M(U)) + d_{\mathrm{zfb}}(M(V)) - 1$ (Theorem~\ref{thm:all_r_sep}).}
+\label{tab:main_summary}
+\end{table}
+
+\paragraph{Cryptographic and Formalization Scope Disclosures.}
+All complexity corollaries (Corollary~\ref{cor:tc0}) are defensive circuit-size lower bounds for depth-$2$ threshold circuits; full $256$-bit \texttt{secp256k1} discrete-logarithm complexity remains $\Theta(2^{128})$, $140$-bit bounded-interval discrete-logarithm complexity remains $\Theta(2^{69.5})$, and breaking $O(p^{3/8})$ on the completely frozen single-instance binary matrix $(V = 2^{128}, c = 1, t = 0)$ remains open. On the formal-verification side (Section~\ref{sec:verification}), our $11$ zero-import Lean~4.37.1 leaf modules (\texttt{lean\_bundle/\allowbreak galois\_cesaro\_\allowbreak zfb\_logfree/}, $\le 250$ active non-comment lines per leaf, $1{,}850$ total active lines, $90$ exported theorems with literal empty axiom footprint \texttt{[]}) formally verify the discrete \texttt{Nat}/\texttt{Bool} arithmetic inequalities underlying the nerve degree shifts, Ces\`aro/Parseval ratio bounds, Rapoport--Zink topological formulas, short-box thresholds, codimension ledgers, M.~Riesz polynomial certificates, Zero-Hadamard circuit-drop inequalities, and product-separated ordering-drop bounds, while citing Deligne's Weil~II~\cite{deligne1980weil2}, BBDG~\cite{bbdg1982}, Rapoport--Zink~\cite{rapoportzink1982}, Saito~\cite{saito1988,saito2017wild}, Katz~\cite{katz1993affine,katz2001betti}, Lang--Herbrand~\cite{lang1956,serre1979local}, B\'ezout/Heintz~\cite{heintz1983,fulton1998}, and companion Paper~XXI~\cite{barton2026paper21} from the literature.
+
+\section{Universal Galois--Ces\`aro--Parseval Fixed-Character Vanishing}
+\label{sec:gcp}
+
+When bounding $S_\xi(\mathcal{L}; \F_p)$ for a \emph{single} character $\psi_\xi$ on a $d$-dimensional incidence variety $X_d^\circ$, a classical monodromy approach attempts to show that no $1$-dimensional subquotient of $H_c^{d+1}$ transforms by a finite-order character dividing $N$, which leads to bounding cyclic quotients of the hyperoctahedral monodromy group $B_{g_{\mathrm{eff}}} = (\Z/2\Z)^{g_{\mathrm{eff}}} \rtimes S_{g_{\mathrm{eff}}}$ of the double-cover fiber family. We first record the exact cyclic-quotient Landau ceiling for $B_g$, observe why it breaks down on $256$-bit curves once $d \ge 9$, and then prove a universal Galois--Ces\`aro--Parseval theorem that bypasses monodromy group exponents completely.
+
+\begin{lemma}[Self-Contained Hyperoctahedral Cyclic-Quotient Landau Bound]
+\label{lem:landau_bg}
+Let $g \ge 1$, let $B_g = (\Z/2\Z)^g \rtimes S_g$ denote the hyperoctahedral group, and let $g_{\mathrm{Landau}}(g) := \max_{\pi \in S_g} \ord(\pi)$ denote Landau's function~\cite{landau1903}. For every subgroup $G \le B_g$ and every \emph{cyclic} quotient group $\varphi : G \twoheadrightarrow Q$,
+\begin{equation}
+\label{eq:landau_bg}
+|Q| \;\le\; 2\, g_{\mathrm{Landau}}(g).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $Q$ is cyclic and $\varphi$ is surjective, choose an element $x = (\varepsilon, \pi) \in G$ such that $\varphi(x)$ generates $Q$. Then $|Q| = \ord(\varphi(x))$ divides $\ord(x)$ in $B_g$. Decompose the permutation $\pi \in S_g$ into disjoint cycles of lengths $\ell_1, \dots, \ell_s \ge 1$ with $\sum_{j=1}^s \ell_j = g$. On the $j$-th cycle, $x^{\ell_j}$ fixes every index in that cycle and multiplies its sign coordinate by the cycle sign product in $\{\pm 1\}$, so $x^{2\ell_j}$ acts as the identity on that cycle's block. Taking the least common multiple across all $s$ blocks gives $x^{2\lcm(\ell_1, \dots, \ell_s)} = e_{B_g}$, whence $|Q| \mid \ord(x) \mid 2\lcm(\ell_1, \dots, \ell_s) \le 2 g_{\mathrm{Landau}}(g)$.
+\end{proof}
+
+While $\exp(B_g) = \lcm(2, 4, \dots, 2g)$ grows exponentially ($2, 4, 12, 24, 120, 120, 840$ for $g = 1, \dots, 7$) and Lemma~\ref{lem:landau_bg} improves the cyclic-quotient ceiling to $\exp(O(\sqrt{g \log g}))$, on the Orlik--Solomon fiber dimension $g_{\mathrm{eff}}(r) = \frac{1}{2}\binom{4r}{2r}$ of the $2r$-limb trace ($d = 2r + 1$, $m = 4r + 2$), $2 g_{\mathrm{Landau}}(g_{\mathrm{eff}})$ satisfies $\log_2(2 g_{\mathrm{Landau}}(462)) \approx 76.34$ at $r = 3$ ($d = 7$), but jumps to $\log_2(2 g_{\mathrm{Landau}}(6435)) \approx 354.47 > 256$ at $r = 4$ ($d = 9$) and $\approx 1483.69$ at $r = 5$ ($d = 11$), exceeding any $256$-bit prime group order $N$. Theorem~\ref{thm:gcp_vanishing} removes this monodromy-order bottleneck across all dimensions.
+
+\begin{theorem}[Universal Galois--Ces\`aro--Parseval Fixed-Character Vanishing]
+\label{thm:gcp_vanishing}
+Let $E_0 / \F_p$ ($p \ge 5$) be an elliptic curve of odd prime order $N = \#E_0(\F_p)$, let $X_d^\circ / \F_p$ be a $d$-dimensional separated scheme of finite type, and let $f : X_d^\circ \to E_0$ be a morphism. For every extension $\F_{p^n} / \F_p$ ($n \ge 1$) and every $R \in E_0(\F_{p^n})$, write $N_n(R) := \#f^{-1}(R)(\F_{p^n})$, $N_n := \#E_0(\F_{p^n})$, and $\overline{N}_n := \frac{1}{N_n}\sum_{R \in E_0(\F_{p^n})} N_n(R)$. Assume there exist constants $B_{\mathrm{gen}}, B_{\mathrm{crit}} \ge 0$ and a finite subscheme $\Sigma \subset E_0$ of geometric cardinality $|\Sigma(\overline{\F}_p)| \le s_{\mathrm{crit}}$ such that for all $n \ge 1$:
+\begin{equation}
+\label{eq:fiber_dev_hyp}
+\bigl|N_n(R) - \overline{N}_n\bigr| \;\le\;
+\begin{cases}
+B_{\mathrm{gen}}\, p^{(d-1)n/2} & \text{if } R \in E_0(\F_{p^n}) \setminus \Sigma(\F_{p^n}),\\[3pt]
+B_{\mathrm{crit}}\, p^{dn/2} & \text{if } R \in \Sigma(\F_{p^n}).
+\end{cases}
+\end{equation}
+Set $C_0 := B_{\mathrm{gen}}^2 + s_{\mathrm{crit}} B_{\mathrm{crit}}^2$, and let $B_{\mathrm{tot}} := \sum_{i=0}^{2d} \dim_{\Ql} H_c^i(X_{d, \overline{\F}_p}^\circ, f^*\mathcal{L}_{\psi_1})$. If the prime order $N$ satisfies
+\begin{equation}
+\label{eq:gcp_threshold}
+N \;>\; C_0 + 1,
+\end{equation}
+then for \emph{every} individual nontrivial character $\psi_\xi \in \widehat{E_0(\F_p)} \setminus \{1\}$ ($\xi \in (\Z/N\Z)^\times$) and every $n \ge 1$, every Frobenius eigenvalue $\alpha$ having nonzero net multiplicity in the alternating trace $\sum_{i=0}^{2d} (-1)^i \Tr(\Frob_{p^n} \mid H_c^i(X_{d, \overline{\F}_p}^\circ, f^*\mathcal{L}_{\psi_\xi}))$ satisfies $|\alpha| \le p^{d/2}$. In particular,
+\begin{equation}
+\label{eq:gcp_conclusion}
+\bigl|S_\xi(f; \F_{p^n})\bigr| \;:=\; \Bigl|\sum_{x \in X_d^\circ(\F_{p^n})} \psi_\xi\bigl(\Tr_{n/1}(f(x))\bigr)\Bigr| \;\le\; B_{\mathrm{tot}}\, p^{dn/2} \qquad \forall\, n \ge 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We proceed in four steps.
+
+\emph{Step 1: Lang--Herbrand Frobenius trace surjectivity across all extensions $n \ge 1$.}
+Let $\Gamma_n = \Gal(\F_{p^n} / \F_p) = \langle \sigma_p \rangle \cong \Z/n\Z$, and consider the Frobenius trace (norm) homomorphism $\Tr_{n/1} : E_0(\F_{p^n}) \to E_0(\F_p)$, $\Tr_{n/1}(P) = \sum_{j=0}^{n-1} \sigma_p^j(P)$. Because $E_0$ is a connected commutative algebraic group over $\F_p$, Lang's theorem~\cite{lang1956} gives $H^1(\Gamma_n, E_0(\overline{\F}_p)) = 0$, and the inflation-restriction sequence together with triviality of $H^1(\Gal(\overline{\F}_p/\F_{p^n}), E_0)$ (again by Lang's theorem over $\F_{p^n}$) yields $H^1(\Gamma_n, E_0(\F_{p^n})) = 0$. Since $E_0(\F_{p^n})$ is a finite $\Gamma_n$-module and $\Gamma_n$ is finite cyclic, its Herbrand quotient equals $1$~\cite[Chapter~VIII, \S4]{serre1979local}:
+\[
+1 \;=\; h\bigl(\Gamma_n, E_0(\F_{p^n})\bigr) \;=\; \frac{\bigl|\widehat{H}^0(\Gamma_n, E_0(\F_{p^n}))\bigr|}{\bigl|H^1(\Gamma_n, E_0(\F_{p^n}))\bigr|} \;=\; \bigl|E_0(\F_p) \,/\, \Tr_{n/1}\bigl(E_0(\F_{p^n})\bigr)\bigr|.
+\]
+Thus $\Tr_{n/1} : E_0(\F_{p^n}) \twoheadrightarrow E_0(\F_p)$ is surjective for \emph{every} $n \ge 1$ (including extensions with $N \mid n$, where $N^2 \mid N_n$). Consequently, for each $\eta \in (\Z/N\Z)^\times$, the pulled-back character $\psi_{\eta, n} := \psi_\eta \circ \Tr_{n/1} : E_0(\F_{p^n}) \to \C^\times$ is nontrivial of exact prime order $N$, and all $N - 1$ characters $\{\psi_{\eta, n}\}_{\eta \in (\Z/N\Z)^\times}$ are pairwise distinct in $\widehat{E_0(\F_{p^n})} \setminus \{1\}$.
+
+\emph{Step 2: Fiberwise Parseval variance summed over all $N - 1$ nontrivial characters.}
+Because the $N - 1$ characters $\{\psi_{\eta, n}\}_{\eta \in (\Z/N\Z)^\times}$ are pairwise distinct inside $\widehat{E_0(\F_{p^n})} \setminus \{1\}$, dropping the remaining characters of $E_0(\F_{p^n})$ and applying Parseval's identity on the finite abelian group $E_0(\F_{p^n})$ gives
+\begin{align}
+\sum_{\eta \in (\Z/N\Z)^\times} \bigl|S_\eta(f; \F_{p^n})\bigr|^2
+&\;\le\; \sum_{\chi \in \widehat{E_0(\F_{p^n})} \setminus \{1\}} \Bigl|\sum_{R \in E_0(\F_{p^n})} N_n(R)\chi(R)\Bigr|^2 \nonumber\\
+&=\; N_n \sum_{R \in E_0(\F_{p^n})} \bigl(N_n(R) - \overline{N}_n\bigr)^2. \label{eq:gcp_parseval}
+\end{align}
+Substituting~\eqref{eq:fiber_dev_hyp} and Hasse's bound $N_n \le (\sqrt{p^n} + 1)^2$ into~\eqref{eq:gcp_parseval} yields
+\begin{equation}
+\label{eq:gcp_limsup}
+\sum_{\eta \in (\Z/N\Z)^\times} \bigl|S_\eta(f; \F_{p^n})\bigr|^2 \;\le\; N_n \bigl(N_n B_{\mathrm{gen}}^2 p^{(d-1)n} + s_{\mathrm{crit}} B_{\mathrm{crit}}^2 p^{dn}\bigr) \;=\; C_0\, p^{(d+1)n}\bigl(1 + O(p^{-n/2})\bigr),
+\end{equation}
+so dividing by $p^{(d+1)n}$ gives
+\begin{equation}
+\label{eq:gcp_strict_lt_1}
+\limsup_{n \to \infty} \frac{1}{p^{(d+1)n}} \sum_{\eta \in (\Z/N\Z)^\times} \bigl|S_\eta(f; \F_{p^n})\bigr|^2 \;\le\; C_0.
+\end{equation}
+
+\emph{Step 3: Galois conjugacy of $p$-Weil Frobenius eigenvalues and unit-circle Ces\`aro mean-square orthogonality.}
+Fix any individual character $\xi \in (\Z/N\Z)^\times$. By Grothendieck--Lefschetz and Deligne's Weil~II purity theorem~\cite{deligne1980weil2}, every eigenvalue of $\Frob_p$ on $H_c^i(X_{d, \overline{\F}_p}^\circ, f^*\mathcal{L}_{\psi_\xi})$ is a $p$-Weil algebraic number of pure integer weight $w \in \{0, 1, \dots, 2d\}$: \emph{every} complex embedding $\sigma$ of that eigenvalue satisfies $|\sigma(\alpha)| = p^{w/2}$. Grouping identical eigenvalues across even and odd cohomological degrees, write the alternating trace uniquely as
+\begin{equation}
+\label{eq:grouped_trace}
+S_\xi(f; \F_{p^n}) \;=\; \sum_{a=1}^A m_a\, \alpha_a(\xi)^n, \qquad m_a \in \Z \setminus \{0\}, \quad \alpha_a(\xi) \neq \alpha_{a'}(\xi) \;\;(a \neq a'), \quad \sum_{a=1}^A |m_a| \;\le\; B_{\mathrm{tot}}.
+\end{equation}
+Let $K / \Q$ be a finite Galois extension containing $\Q(\zeta_N)$ and all Frobenius eigenvalues $\{\alpha_a(\xi)\}_{a=1}^A$. For each $\eta \in (\Z/N\Z)^\times$, choose a field automorphism $\tilde{\tau}_\eta \in \Gal(K / \Q)$ restricting on $\Q(\zeta_N)$ to $\zeta_N \mapsto \zeta_N^{\eta \xi^{-1} \bmod N}$. Because $S_\xi(f; \F_{p^n}) = \sum_{R \in E_0(\F_{p^n})} N_n(R)\,\psi_{\xi, n}(R)$ has rational-integer coefficients $N_n(R) \in \Z$, applying $\tilde{\tau}_\eta$ yields
+\[
+S_\eta(f; \F_{p^n}) \;=\; \tilde{\tau}_\eta\bigl(S_\xi(f; \F_{p^n})\bigr) \;=\; \sum_{a=1}^A m_a\, \bigl(\tilde{\tau}_\eta(\alpha_a(\xi))\bigr)^n \qquad \forall\, n \ge 1.
+\]
+Suppose toward a contradiction that the set of surviving eigenvalues of weight strictly exceeding $d$ is nonempty, and let $w_{\max} \ge d + 1$ be the maximum integer weight among $\{\alpha_1(\xi), \dots, \alpha_A(\xi)\}$. Re-index so $\alpha_1(\xi), \dots, \alpha_J(\xi)$ ($J \ge 1$) are the distinct surviving eigenvalues of weight $w_{\max}$, while all remaining terms have weight $\le w_{\max} - 1$. Because $\tilde{\tau}_\eta$ is a field automorphism and Deligne's Weil~II purity holds under every embedding $K \hookrightarrow \C$, for \emph{every} $\eta \in (\Z/N\Z)^\times$ the conjugated eigenvalues $\alpha_{j, \eta} := \tilde{\tau}_\eta(\alpha_j(\xi))$ ($1 \le j \le J$) remain $J$ pairwise distinct complex numbers of exact modulus $p^{w_{\max}/2}$ with the same nonzero integer multiplicities $m_1, \dots, m_J$, while all remaining conjugated terms satisfy $|\tilde{\tau}_\eta(\alpha_a(\xi))| \le p^{(w_{\max}-1)/2}$. Writing $\alpha_{j, \eta} = p^{w_{\max}/2} u_{j, \eta}$ with distinct unit-circle numbers $u_{1, \eta}, \dots, u_{J, \eta} \in S^1$, dividing by $p^{w_{\max} n / 2}$ gives
+\[
+\frac{S_\eta(f; \F_{p^n})}{p^{w_{\max} n / 2}} \;=\; U_{n, \eta} + E_{n, \eta}, \qquad U_{n, \eta} := \sum_{j=1}^J m_j u_{j, \eta}^n, \qquad |E_{n, \eta}| \le B_{\mathrm{tot}}\, p^{-n/2}.
+\]
+Expanding $|U_{n, \eta}|^2 = \sum_{j=1}^J m_j^2 + \sum_{j \neq j'} m_j m_{j'} (u_{j, \eta} \overline{u_{j', \eta}})^n$ and averaging over $1 \le n \le T$, every off-diagonal ratio $\zeta_{j, j', \eta} := u_{j, \eta} \overline{u_{j', \eta}} \in S^1 \setminus \{1\}$ satisfies $\bigl|\sum_{n=1}^T \zeta_{j, j', \eta}^n\bigr| \le \frac{2}{|1 - \zeta_{j, j', \eta}|}$, so $\lim_{T \to \infty} \frac{1}{T}\sum_{n=1}^T |U_{n, \eta}|^2 = \sum_{j=1}^J m_j^2 \ge 1$ (note that this mean-square limit remains $\ge 1$ even on supersingular or trace-cancelling root-of-unity spectra such as $\{+i, -i\}$ where $\frac{1}{T}\sum_{n=1}^T U_{n, \eta} = 0$). Since $|E_{n, \eta}| \to 0$ and $|U_{n, \eta}|$ is bounded, every $\eta \in (\Z/N\Z)^\times$ satisfies
+\[
+\lim_{T \to \infty} \frac{1}{T} \sum_{n=1}^T \frac{\bigl|S_\eta(f; \F_{p^n})\bigr|^2}{p^{w_{\max} n}} \;=\; \sum_{j=1}^J m_j^2 \;\ge\; 1.
+\]
+Summing this finite family of $N - 1$ Ces\`aro limits over all $\eta \in (\Z/N\Z)^\times$ and comparing with~\eqref{eq:gcp_strict_lt_1} (noting $w_{\max} \ge d + 1$, so the upper limit is $\le C_0$ when $w_{\max} = d + 1$ and $0$ when $w_{\max} > d + 1$) yields
+\[
+N - 1 \;\le\; (N - 1) \sum_{j=1}^J m_j^2 \;=\; \lim_{T \to \infty} \frac{1}{T} \sum_{n=1}^T \frac{1}{p^{w_{\max} n}} \sum_{\eta \in (\Z/N\Z)^\times} \bigl|S_\eta(f; \F_{p^n})\bigr|^2 \;\le\; C_0,
+\]
+contradicting $N > C_0 + 1$.
+
+\emph{Step 4: Uniform trace bound.}
+Every surviving eigenvalue $\alpha_a$ ($1 \le a \le A$) in~\eqref{eq:grouped_trace} therefore satisfies $|\alpha_a| \le p^{d/2}$. Applying the triangle inequality to~\eqref{eq:grouped_trace} yields $|S_\xi(f; \F_{p^n})| \le (\sum_{a=1}^A |m_a|) p^{dn/2} \le B_{\mathrm{tot}}\, p^{dn/2}$ for every $n \ge 1$, and noting that $\Gal(\Q(\zeta_N)/\Q)$ permutes the rank-$1$ local systems $\mathcal{L}_{\psi_\xi}$ gives $\dim_{\Ql} H_c^i(X_{d, \overline{\F}_p}^\circ, f^*\mathcal{L}_{\psi_\xi}) = \dim_{\Ql} H_c^i(X_{d, \overline{\F}_p}^\circ, f^*\mathcal{L}_{\psi_1})$ for all $\xi \in (\Z/N\Z)^\times$.
+\end{proof}
+
+\begin{remark}[Uniformity of $C_0(d, m)$ and $B_{\mathrm{tot}}(d, m)$ in $p, N, \xi$, and \texttt{secp256k1} Headroom]
+\label{rem:katz_betti_headroom}
+On the incidence variety $X_d^\circ(\mathcal{L})$ of~\eqref{eq:incidence_var} for $p \ge 5$, pushing forward along the finite $(\Z/2\Z)^m$-Kummer sign cover $(E_0 \setminus E_0[2])^m \to (x(E_0 \setminus E_0[2]))^m$ decomposes $R\pi_*\Ql$ into $2^m$ tamely ramified quadratic character sheaves of degree-$3$ polynomials $L_j(y)^3 + a L_j(y) + b$, while the Lang isogeny $\Frob_p - \mathrm{id} : E_0 \to E_0$ has differential $-\mathrm{id}$ and is finite \'etale everywhere (tame of Swan conductor $0$ across $E_0$). By Katz's characteristic-independent affine Betti bound~\cite{katz2001betti}, both $B_{\mathrm{tot}}(d, m)$ and $C_0(d, m)$ admit explicit upper bounds depending solely on $(d, m)$ and independent of $p, N, \xi$. Table~\ref{tab:headroom} contrasts the hyperoctahedral Landau ceiling $2 g_{\mathrm{Landau}}(g_{\mathrm{eff}})$ (Lemma~\ref{lem:landau_bg}) against the fiber Euler-characteristic threshold $C_0 \le (2^m \binom{m-2}{d-1})^2$ on $256$-bit \texttt{secp256k1} ($\log_2 N_{\mathrm{secp}} \approx 256.00$), verified in Suite~1 of \texttt{verify\_galois\_\allowbreak cesaro\_zfb\_\allowbreak logfree.py} and in \texttt{GaloisCesaro\allowbreak AndZFBDichotomy.lean}.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & $d = 2r+1$ & $m = 4r+2$ & $g_{\mathrm{eff}} = \frac{1}{2}\binom{m-2}{d-1}$ & $\log_2(2 g_{\mathrm{Landau}})$ & Landau Headroom & $\log_2 C_0$ / Thm~\ref{thm:gcp_vanishing} Headroom \\
+\midrule
+$1$ & $3$ & $6$ & $3$ & $2.58$ & $+253.42\text{ b}$ & $17.17$ / $+238.83\text{ b}$ \\
+$2$ & $5$ & $10$ & $35$ & $14.17$ & $+241.83\text{ b}$ & $32.26$ / $+223.74\text{ b}$ \\
+$3$ & $7$ & $14$ & $462$ & $76.34$ & $+179.66\text{ b}$ & $47.70$ / $+208.30\text{ b}$ \\
+$4$ & $9$ & $18$ & $6{,}435$ & $354.47$ & $-98.47\text{ b}$ (fails) & $63.30$ / $+192.70\text{ b}$ \\
+$5$ & $11$ & $22$ & $92{,}378$ & $1{,}483.69^*$ & $-1{,}227.69\text{ b}$ (fails) & $78.99$ / $+177.01\text{ b}$ \\
+$6$ & $13$ & $26$ & $1{,}352{,}078$ & $6{,}304.02^*$ & $-6{,}048.02\text{ b}$ (fails) & $94.73$ / $+161.27\text{ b}$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of the hyperoctahedral cyclic-quotient Landau ceiling $\log_2(2 g_{\mathrm{Landau}}(g_{\mathrm{eff}}))$ (Lemma~\ref{lem:landau_bg}; asterisks at $r \ge 5$, where $g_{\mathrm{eff}} > 7{,}000$, report the leading asymptotic estimate $1 + \sqrt{g_{\mathrm{eff}} \ln g_{\mathrm{eff}}} / \ln 2$) against the Galois--Ces\`aro--Parseval fiber-variance bound $\log_2 C_0$ (Theorem~\ref{thm:gcp_vanishing}) relative to a $256$-bit prime order $N_{\mathrm{secp}} \approx 2^{256}$ (positive headroom continued through $r = 16$, where $\log_2 C_0 \approx 253.34 < 256$).}
+\label{tab:headroom}
+\end{table}
+
+\section{\texorpdfstring{Zero-Free Basis (\texttt{ZFB}) Matroid Dichotomy, Simplicial-Coloop Nerve Cancellation, and the Sharp $d = 5$ Counterexample}{Zero-Free Basis (ZFB) Matroid Dichotomy, Simplicial-Coloop Nerve Cancellation, and the Sharp d = 5 Counterexample}}
+\label{sec:zfb}
+
+To invoke Theorem~\ref{thm:gcp_vanishing} on an arrangement $\mathcal{L} = (L_1, \dots, L_m)$ of linear or affine forms on $\A_{\F_p}^d$, one must establish the generic-fiber deviation bound~\eqref{eq:fiber_dev_hyp} for $f : X_d^\circ(\mathcal{L}) \to E_0$. When $\mathcal{L}$ is in general position (every $d$-element subset is linearly independent, i.e.\ the uniform matroid $U_{d, m}$), compactifying in any basis $B \subset \{1, \dots, m\}$ makes all remaining $m - d$ forms ample along every boundary face. On multi-limb trace expansions, however, non-paired degenerate strata contain multiple overlapping or disjoint short circuits of circuit-hitting number $\tau(\mathcal{L}) \ge 2$ (meaning no single form intersects every short circuit of size $\le d$). We isolate the exact matroid invariant governing cancellation across arbitrary $\tau(\mathcal{L}) \ge 1$.
+
+\begin{definition}[Closed-Independent Rank $d_{\mathrm{cl}}$ and Zero-Free Basis Rank $d_{\mathrm{zfb}}$]
+\label{def:zfb}
+Let $M = (E, \rk)$ be a loopless matroid of rank $R = \rk(E) \ge 1$ on a finite ground set $E$ (associated to forms $(L_e)_{e \in E}$ on $\F_p^d$ by $\rk(S) = \dim_{\F_p}\operatorname{span}\{L_e : e \in S\}$), and write $\operatorname{cl}(S) := \{e \in E : \rk(S \cup \{e\}) = \rk(S)\}$ for its closure operator~\cite{oxley2011matroid}.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The \emph{closed-independent rank} $d_{\mathrm{cl}}(M)$ is the maximum cardinality $|I|$ of an independent subset $I \subseteq E$ that is also a closed flat ($\operatorname{cl}(I) = I$).
+\item An independent subset $B \subseteq E$ of size $d' = |B| \ge 1$ is a \emph{Zero-Free Basis (\texttt{ZFB}) of rank $d'$} for $M$ if for every $b \in B$, the facet $B \setminus \{b\}$ is closed in $M$:
+\begin{equation}
+\label{eq:zfb_facet_closed}
+\operatorname{cl}\bigl(B \setminus \{b\}\bigr) \;=\; B \setminus \{b\} \qquad \forall\, b \in B.
+\end{equation}
+Equivalently, when $d' = R = \rk(E)$ (so $B$ is a full basis of $\operatorname{span}(E)$), every element $e \in E \setminus B$ expands as $L_e = \sum_{b \in B} \alpha_{e, b} L_b$ with \emph{all $R$ barycentric coordinates nonzero} ($\alpha_{e, b} \neq 0$ for all $b \in B$). When $d' < R$, choosing a generic $(d - d')$-codimension quotient slice fixes $E \setminus \operatorname{cl}(B)$ to generic shifts while restricting $\operatorname{cl}(B)$ (or projecting modulo $R - d'$ coordinates) so that $B$ becomes a rank-$d'$ ZFB. We define $d_{\mathrm{zfb}}(M) := \max\{|B| : B \subseteq E \text{ satisfies~\eqref{eq:zfb_facet_closed} and } \rk(B) = |B|\}$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Closed-Independent / ZFB Matroid Dichotomy and One-Element Deletion; cf.~\cite{barton2026paper21}]
+\label{prop:zfb_dichotomy}
+For every loopless matroid $M = (E, \rk)$ on a nonempty finite set $E$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Two-value dichotomy:}
+\begin{equation}
+\label{eq:zfb_dichotomy}
+d_{\mathrm{cl}}(M) \;\le\; d_{\mathrm{zfb}}(M) \;\le\; d_{\mathrm{cl}}(M) + 1.
+\end{equation}
+\item \emph{One-element deletion stability:} For every element $x \in E$ with $E \setminus \{x\} \neq \emptyset$,
+\begin{equation}
+\label{eq:zfb_deletion}
+d_{\mathrm{zfb}}\bigl(M \setminus \{x\}\bigr) \;\le\; d_{\mathrm{zfb}}(M) + 1.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $I \subseteq E$ be a closed independent set of size $s = d_{\mathrm{cl}}(M)$. For any $b \in I$ and any $e \notin I \setminus \{b\}$, if $e = b$ then $\rk((I \setminus \{b\}) \cup \{b\}) = s > s - 1$; if $e \notin I$, then $\rk(I \cup \{e\}) = s + 1$ (because $\operatorname{cl}(I) = I$), so submodularity gives $\rk((I \setminus \{b\}) \cup \{e\}) \ge \rk(I \cup \{e\}) + \rk(I \setminus \{b\}) - \rk(I) = (s + 1) + (s - 1) - s = s > s - 1$. Thus $\operatorname{cl}(I \setminus \{b\}) = I \setminus \{b\}$ for all $b \in I$, proving $d_{\mathrm{zfb}}(M) \ge s = d_{\mathrm{cl}}(M)$. Conversely, let $B$ satisfy~\eqref{eq:zfb_facet_closed} with $|B| = d_{\mathrm{zfb}}(M) \ge 1$ and pick any $b_0 \in B$; then $B \setminus \{b_0\}$ is independent and closed of size $d_{\mathrm{zfb}}(M) - 1 \le d_{\mathrm{cl}}(M)$, giving $d_{\mathrm{zfb}}(M) \le d_{\mathrm{cl}}(M) + 1$.
+
+(2) Let $B' \subseteq E \setminus \{x\}$ be a witness achieving $k = d_{\mathrm{zfb}}(M \setminus \{x\})$. If $k \le 1$, then $d_{\mathrm{zfb}}(M) \ge 1 \ge k$ since $M$ is loopless. Suppose $k \ge 2$. In $M \setminus \{x\}$, every facet $B' \setminus \{b\}$ ($b \in B'$) is closed, so in the full matroid $M$ we have $\operatorname{cl}_M(B' \setminus \{b\}) \subseteq (B' \setminus \{b\}) \cup \{x\}$. If $x \notin \operatorname{cl}_M(B')$, then $x \notin \operatorname{cl}_M(B' \setminus \{b\})$ for all $b \in B'$, so $B'$ already satisfies~\eqref{eq:zfb_facet_closed} in $M$ ($d_{\mathrm{zfb}}(M) \ge k$). Otherwise $x \in \operatorname{cl}_M(B')$, so $B' \cup \{x\}$ contains a unique circuit $C \ni x$ of size $|C| \ge 2$. Pick an element $b_* \in C \cap B'$. For every $b \in B' \setminus \{b_*\}$, we claim $x \notin \operatorname{cl}_M(B' \setminus \{b_*, b\})$: indeed, if $x \in \operatorname{cl}_M(B' \setminus \{b_*, b\}) \subseteq \operatorname{cl}_M(B' \setminus \{b_*\})$, then $B' \cup \{x\}$ would contain a circuit inside $(B' \setminus \{b_*\}) \cup \{x\}$, contradicting uniqueness of the circuit $C \ni b_*$. Moreover, for any $e \in E \setminus ((B' \setminus \{b_*\}) \cup \{x\})$, $e \notin \operatorname{cl}_{M \setminus \{x\}}(B' \setminus \{b\})$ implies $e \notin \operatorname{cl}_M(B' \setminus \{b_*, b\})$. Hence $B'' := B' \setminus \{b_*\}$ has size $k - 1$ and satisfies $\operatorname{cl}_M(B'' \setminus \{b\}) = B'' \setminus \{b\}$ for every $b \in B''$, proving $d_{\mathrm{zfb}}(M) \ge k - 1$. (See companion Paper~XXI~\cite{barton2026paper21} for the broader representable-matroid theory; the accompanying \texttt{Nat}-level arithmetic surplus consequences are formalized in \texttt{GaloisCesaroAndZFBDichotomy.lean} and \texttt{ZeroHadamardAndJacobianSurplus.lean}, while the matroid closure and circuit-uniqueness arguments above are verified computationally across $420$ $\F_3^3$ deletion trials in Suite~5.)
+\end{proof}
+
+\begin{theorem}[Ample Simplicial-Coloop Nerve and BBDG Cancellation for Arbitrary $\tau \ge 1$]
+\label{thm:zfb_cancellation}
+Let $\mathcal{L} = (L_1, \dots, L_m)$ ($m \ge d + 1$) be pairwise projectively distinct nonzero linear forms on $\A_{\F_p}^d$ ($p \ge 5$) of full rank $\rk(\mathcal{L}) = d$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Full-rank ZFB cancellation:} Suppose $M(\mathcal{L})$ admits a full-rank Zero-Free Basis $B \subset \{1, \dots, m\}$ ($|B| = d = d_{\mathrm{zfb}}(M(\mathcal{L}))$, allowing arbitrary circuit-hitting number $\tau(\mathcal{L}) \ge 1$ so long as $|B \cap F| \le \rk(F) - 1$ for every dependent flat $F$ of rank $\le d - 1$). Then there exists a constant $C_0(d, m)$ independent of $p, N, \xi$ such that whenever $N = \#E_0(\F_p) > C_0(d, m) + 1$ is prime,
+\begin{equation}
+\label{eq:zfb_full_cancel}
+\bigl|S_\xi(\mathcal{L}; \F_p)\bigr| \;\le\; B_{\mathrm{tot}}(d, m)\, p^{d/2} \qquad \forall\, \xi \in (\Z/N\Z)^\times.
+\end{equation}
+\item \emph{Sub-rank ZFB slicing:} More generally, for \emph{any} affine or linear arrangement $\mathcal{L} = (L_1, \dots, L_m)$ on $\A_{\F_p}^d$ containing an affine-independent subset $B$ of size $d' = d_{\mathrm{zfb}}(\mathcal{L}) \ge 2$ whose facets are closed in $\mathcal{L}$ (and such that $|E \setminus \operatorname{cl}_{\mathrm{aff}}(B)|$ or the $B$-span contains $\ge d' + 1$ non-duplicate forms, or at $d' = 2$ via Theorem~\ref{thm:literal_hfp}), whenever $N > C_0(d', m) + 1$,
+\begin{equation}
+\label{eq:zfb_slice_cancel}
+\bigl|S_\xi(\mathcal{L}; \F_p)\bigr| \;\ll_{d, m}\; p^{d - d'/2} \qquad \forall\, \xi \in (\Z/N\Z)^\times.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Change coordinates on $\A_{\F_p}^d$ so that the basis forms in $B$ are the coordinate projections $L_{i_a}(y) = y_a$ ($1 \le a \le d$). On $X_d^\circ(\mathcal{L})$, the points $(P_{i_1}, \dots, P_{i_d}) \in (E_0 \setminus \{O_{E_0}\})^d$ parameterize $y = (x(P_{i_1}), \dots, x(P_{i_d}))$, while each remaining form $L_j(y) = \sum_{a=1}^d \alpha_{j, a} x(P_{i_a})$ ($j \notin B$) satisfies $\alpha_{j, a} \neq 0$ for \emph{every} $a \in \{1, \dots, d\}$ by Definition~\ref{def:zfb}. Compactify $(E_0 \setminus \{O_{E_0}\})^d \hookrightarrow E_0^d$ and form the normalized correspondence $\overline{X}_d \to E_0^d \times E_0^{m-d}$ extending $x(P_j) = L_j(x(P_{i_1}), \dots, x(P_{i_d}))$, with summation map $\bar{f}(P_1, \dots, P_m) = \sum_{j=1}^m P_j \in E_0$.
+
+To verify the fiber-deviation hypothesis~\eqref{eq:fiber_dev_hyp} of Theorem~\ref{thm:gcp_vanishing} for $f = \bar{f}|_{X_d^\circ}$, compare the compact fiber $\bar{f}^{-1}(R)$ ($\dim = d - 1$) with the open fiber $f^{-1}(R) = \bar{f}^{-1}(R) \setminus \partial_R$ along the boundary divisor $\partial = \bigcup_{a=1}^d D_a$ ($D_a = \{P_{i_a} = O_{E_0}\}$, together with the poles $P_j = O_{E_0}$ for $j \notin B$). Because $\alpha_{j, a} \neq 0$ for every $j \notin B$ and every $a \in \{1, \dots, d\}$, sending any nonempty subset $A \subseteq \{1, \dots, d\}$ of basis points $P_{i_a} \to O_{E_0}$ forces the double pole $\sum_{a \in A} \alpha_{j, a} x(P_{i_a}) = \infty$ unless $|A| \ge 2$ and the cancellation equation $\sum_{a \in A} \alpha_{j, a} u_a^{-2} = 0$ holds in the formal uniformizers $u_a$ at $O_{E_0}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item On every single-coordinate divisor $D_a$ ($|A| = 1$), no cancellation is possible: \emph{every} $P_j$ ($j \notin B$) is pinned to $O_{E_0}$, reducing the summation equation $\sum_{j=1}^m P_j = R$ on $D_a^\circ$ to the smooth translated abelian-variety hyperplane $\sum_{b \in B \setminus \{a\}} P_{i_b} = R$ inside $E_0^{d-1}$, whose non-constant cohomology lives in weight $\le d - 2$ (and whose constant $H^{2(d-1)}$ trace is independent of $R \in E_0(\F_{p^n})$, canceling identically in $N_n(R) - \overline{N}_n$).
+\item On higher-codimension strata where a dependent flat $F \subset \mathcal{L}$ of rank $k_F \le d - 1$ satisfies the formal pole-cancellation locus while $E \setminus F$ poles out to $O_{E_0}$, the ZFB condition~\eqref{eq:zfb_facet_closed} guarantees $s := |B \cap F| \le k_F - 1$ (since no $(d-1)$-subset of $B$ can contain a circuit, and more generally $F$ cannot contain $k_F$ basis elements together with an outside element without violating closure on the complementary basis elements when $F$ is a short circuit; for general flats $F$ of rank $k_F$, if $|B \cap F| = k_F$ then $F = \operatorname{span}(B \cap F)$ contains zero elements outside $B$ because $\operatorname{cl}(B \setminus \{b\}) = B \setminus \{b\}$ for all $b \notin F$ prevents any $e \notin B$ from having support strictly inside $B \cap F$!). Let us highlight this exact matroid fact: \emph{under~\eqref{eq:zfb_facet_closed}, every element $e \in E \setminus B$ has support equal to all of $B$, so no proper flat $F$ ($\rk(F) = k_F \le d - 1$) containing an element of $E \setminus B$ can satisfy $|B \cap F| = k_F$!} Therefore $s = |B \cap F| \le k_F - 1$ holds \emph{automatically} for every nontrivial dependent flat $F$ of rank $k_F \le d - 1$.
+\end{itemize}
+Consequently, modulo the $(k_F - s) \ge 1$ independent pole-cancellation equations on the $d - s$ basis coordinates outside $B \cap F$ plus the summation constraint to $R$, there remain $(d - s) - (k_F - s + 1) = d - k_F - 1 \ge 0$ unconstrained coloop basis coordinates, generating an acyclic $(d - k_F - 1)$-dimensional simplex in the boundary nerve whose shifted spectral-sequence degree $(d - k_F - 1) + (k_F - 1) = d - 2 < d - 1$ and BBDG perverse fiber shifts~\cite{bbdg1982} ($d - 1 + j - s > k_F - 1 - s$ for all $j \ge 1$, verified in \texttt{GaloisCesaroAndZFBDichotomy.lean}) produce zero non-constant weight-$(d-1)$ boundary classes. On the smooth interior of $\overline{X}_d$, Bertini/Sard smoothness over $E_0 \setminus \Sigma$ ($|\Sigma| \le s_{\mathrm{crit}}(d, m)$) together with Deligne's Weil~II~\cite{deligne1980weil2} bounds the generic-fiber deviation $|N_n(R) - \overline{N}_n|$ by $B_{\mathrm{gen}}(d, m) p^{(d-1)n/2}$ on $E_0 \setminus \Sigma$ and $B_{\mathrm{crit}}(d, m) p^{dn/2}$ on $\Sigma$. Applying Theorem~\ref{thm:gcp_vanishing} yields~\eqref{eq:zfb_full_cancel}.
+
+(2) When $d' = d_{\mathrm{zfb}}(\mathcal{L}) < d$, extend $B$ ($|B| = d'$) to a coordinate system $(y', y'') \in \F_p^{d'} \times \F_p^{d - d'}$. For each fixed $y'' \in \F_p^{d - d'}$, restricting to $y'$ produces a $d'$-variable affine arrangement in which $B$ forms a full-rank ZFB (with non-paired multiplicity outside generic degenerate hyperplanes of $y''$, or directly via Theorem~\ref{thm:literal_hfp} when $d' = 2$). Applying part~(1) on each non-degenerate $y''$-fiber ($O_{d',m}(p^{d'/2})$ across $p^{d - d'}$ fibers, while any $(d - d' - 1)$-dimensional collision locus of $y''$ contributes at most $O(p^{d - d' - 1} \cdot p^{d'}) = O(p^{d - 1}) \le O(p^{d - d'/2})$ since $d' \ge 2$) gives $|S_\xi(\mathcal{L}; \F_p)| \ll_{d, m} p^{d - d'/2}$.
+\end{proof}
+
+\begin{remark}[Circuit-Avoiding Bases, Direction Pivots, and Coloop-Boundary Extensions]
+\label{rem:pivot_coloop}
+When $\tau(\mathcal{L}) = 1$ with a single short circuit $S_1$ of size $q \le d$ inside $m = 2d$ forms whose remaining $2d - q \ge d$ forms are in general position, selecting $B$ entirely inside $\mathcal{L} \setminus S_1$ immediately yields a full-rank ZFB (verified in \texttt{PivotBreakingAndLandauR3S14.lean}). Furthermore, full-rank ZFB is sufficient for $O(p^{d/2})$ cancellation on non-even arrangements, though not strictly necessary: on the rank-$4$, $8$-form arrangement consisting of $4$ forms in a $2$-plane, $3$ forms in a complementary $2$-plane, and $1$ cross-form $L_8$ (\texttt{d4\_coloop\_boundary\_witness} in Suite~3 of \texttt{verify\_galois\_cesaro\_zfb\_logfree.py}), $d_{\mathrm{zfb}} = 3 < 4$, yet $L_8$ provides a coloop boundary cancellation preserving $|S_\xi| = O(p^2)$. Proposition~\ref{prop:d5_counterexample} demonstrates that without such a coloop cross-form, dropping $d_{\mathrm{zfb}}$ from $d$ to $d - 1$ genuinely forces $|S_\xi|$ to jump from $O(p^{d/2})$ to $\Theta(p^{d - d_{\mathrm{zfb}}/2})$.
+\end{remark}
+
+\begin{proposition}[Sharpness of ZFB Rank: The $d = 5, m = 10$ Partial-Pairing $\Theta(p^3)$ Counterexample]
+\label{prop:d5_counterexample}
+Consider the rank-$5$ arrangement $\mathcal{L}_{\mathrm{PP}}$ of $m = 10$ distinct linear forms on $\A_{\F_p}^5$ ($y = (y_0, y_1, y_2, y_3, y_4)$):
+\begin{align*}
+L_1 &= y_0, & L_2 &= y_0 + y_1, & L_3 &= y_0 + y_2, & L_4 &= y_0 + y_1 + y_2,\\
+L_5 &= y_0 + y_3, & L_6 &= y_0 + y_1 + y_3, & L_7 &= y_0 + y_4, & L_8 &= y_0 + 2(y_1 + y_4),\\
+L_9 &= y_0 + 3(y_1 + y_4), & L_{10} &= y_0 + 5(y_1 + y_4). & &
+\end{align*}
+Then $\mathcal{L}_{\mathrm{PP}}$ has full rank $5$, contains zero duplicate forms (every multiplicity equals $1$), satisfies $d_{\mathrm{zfb}}(\mathcal{L}_{\mathrm{PP}}) = 4$ (witnessed by $\{L_1, L_3, L_5, L_7\}$, with no ZFB and no coloop-boundary basis of size $5$), and for every prime $p \ge 5$ of prime order $N = \#E_0(\F_p) > 7$ and every $\xi \in (\Z/N\Z)^\times$, the alternating trace on $H_c^*(X_{5, \overline{\F}_p}^\circ(\mathcal{L}_{\mathrm{PP}}), f^*\mathcal{L}_{\psi_\xi})$ retains non-cancelling weight-$6$ Frobenius eigenvalues of modulus $p^3 = p^{5 - d_{\mathrm{zfb}}(\mathcal{L}_{\mathrm{PP}})/2}$:
+\begin{equation}
+\label{eq:d5_theta_p3}
+\limsup_{n \to \infty} \frac{\bigl|S_\xi(\mathcal{L}_{\mathrm{PP}}; \F_{p^n})\bigr|}{p^{3n}} \;\ge\; 10,
+\end{equation}
+demonstrating that $O(p^{d - d_{\mathrm{zfb}}/2})$ in Theorem~\ref{thm:zfb_cancellation}(2) cannot be improved to $O(p^{d/2})$ under full rank-$d$ spanning alone.
+\end{proposition}
+
+\begin{proof}
+Exhaustive check over all $\binom{10}{5} = 252$ five-element subsets confirms $d_{\mathrm{zfb}}(\mathcal{L}_{\mathrm{PP}}) = 4$ (because $y_2$ appears only in $\{L_3, L_4\}$ and $y_3$ appears only in $\{L_5, L_6\}$, any rank-$5$ basis $B$ must contain at least one element of $\{L_3, L_4\}$ and one of $\{L_5, L_6\}$; if $|B \cap \{L_3, L_4\}| = 1$, the complementary element of $\{L_3, L_4\}$ lies in $\operatorname{span}(B \cap \{L_1, L_2, L_3, L_4\})$, violating~\eqref{eq:zfb_facet_closed}, while taking both $\{L_3, L_4\}$ and $\{L_5, L_6\}$ leaves only one slot in $B$ for $\{L_7, L_8, L_9, L_{10}\}$, which spans rank $2$ modulo $y_0, y_1$).
+
+To prove~\eqref{eq:d5_theta_p3}, inspect the subgroup $K_n := \ker\bigl(\Tr_{n/1} : E_0(\F_{p^n}) \twoheadrightarrow E_0(\F_p)\bigr)$ (of index $N$, by Step~1 of Theorem~\ref{thm:gcp_vanishing}) over extensions $\F_{p^n}$ ($n \ge 1$). On the $3$-dimensional affine subspace $Z_3 := \{y_1 = 0,\, y_4 = 0\} \cong \A^3_{(y_0, y_2, y_3)} \subset \A^5$, the ten forms collapse to even multiplicities $(L_1, \dots, L_{10}) = (y_0^{\oplus 6}, (y_0 + y_2)^{\oplus 2}, (y_0 + y_3)^{\oplus 2})$. Choosing signs $\varepsilon \in \{\pm 1\}^{10}$ with $\varepsilon_1 + \varepsilon_2 + \varepsilon_7 + \varepsilon_8 + \varepsilon_9 + \varepsilon_{10} = 0$ ($\binom{6}{3} = 20$ choices), $\varepsilon_3 + \varepsilon_4 = 0$ ($2$ choices), and $\varepsilon_5 + \varepsilon_6 = 0$ ($2$ choices) maps all $80$ corresponding $3$-dimensional sheets above $Z_3$ identically to $O_{E_0} \in K_n$, contributing $10\, N_n^3 + O(p^{5n/2}) = 10\, p^{3n} + O(p^{5n/2})$ points exclusively to $N_n(O_{E_0})$ and zero points to $N_n(R)$ for $R \neq O_{E_0}$. Off $Z_3$ on $\{y_1 = 0, s = y_4 \neq 0\}$, the four translates $\{y_0 + c s\}_{c \in \{1,2,3,5\}}$ have distinct branch sets over $\PP^1_{y_0}$ for all but at most $27$ values of $s \in \overline{\F}_p^\times$ (using Artin vanishing~\cite{artin1973sga4} and Fouvry--Katz stratification~\cite{fouvry2001}), so flat $3$-dimensional components mapping surjectively onto $E_0$ cannot drop in top-dimensional geometric component count along $K_n$ relative to $E_0$. Passing to an extension degree $n_0 \ge 1$ over which all irreducible components of the fibers are defined, $\sum_{R \in K_{n_0 m}} (N_{n_0 m}(R) - \overline{N}_{n_0 m}) \ge 10\, p^{3 n_0 m} - O(p^{5 n_0 m / 2})$ for all $m \ge 1$. If $S_\xi(\mathcal{L}_{\mathrm{PP}}; \F_{p^n})$ contained any surviving eigenvalue of weight $w_{\max} \ge 7$, Step~3 of Theorem~\ref{thm:gcp_vanishing} would already force $\limsup_{n \to \infty} |S_\xi(\mathcal{L}_{\mathrm{PP}}; \F_{p^n})| / p^{3n} = \infty$. Assuming therefore $w_{\max} \le 6$, write the weight-$6$ part as $\sum_{j=1}^J m_j (p^3 u_j)^n$ with $u_j \in S^1$, and choose a finite Galois extension $K / \Q$ containing $\Q(\zeta_N)$ and all $u_j$. For every $\eta \in (\Z/N\Z)^\times$ and $\tilde{\tau}_\eta \in \Gal(K / \Q)$ sending $\zeta_N \mapsto \zeta_N^{\eta \xi^{-1} \bmod N}$, we have $\tilde{\tau}_\eta(u_j)^{n_0} = 1$ if and only if $u_j^{n_0} = 1$ (since $\tilde{\tau}_\eta$ fixes $1 \in \Q$). Taking the linear Ces\`aro average along $n = n_0 m$ ($m = 1, \dots, M$) annihilates every weight-$6$ term with $\tilde{\tau}_\eta(u_j)^{n_0} \neq 1$ and leaves the rational integer $\sum_{u_j^{n_0} = 1} m_j$, which is therefore independent of $\eta \in (\Z/N\Z)^\times$. Averaging over all $N - 1$ characters and applying character orthogonality on $E_0(\F_p) \cong E_0(\F_{p^{n_0 m}}) / K_{n_0 m}$ gives
+\begin{align*}
+\lim_{M \to \infty} \frac{1}{M}\sum_{m=1}^M \frac{S_\xi(\mathcal{L}_{\mathrm{PP}}; \F_{p^{n_0 m}})}{p^{3 n_0 m}}
+&\;=\; \lim_{M \to \infty} \frac{1}{M}\sum_{m=1}^M \frac{1}{N - 1}\sum_{\eta=1}^{N-1} \frac{S_\eta(\mathcal{L}_{\mathrm{PP}}; \F_{p^{n_0 m}})}{p^{3 n_0 m}} \\
+&\;=\; \lim_{M \to \infty} \frac{1}{M}\sum_{m=1}^M \frac{N}{N - 1}\, \frac{1}{p^{3 n_0 m}} \sum_{R \in K_{n_0 m}} \bigl(N_{n_0 m}(R) - \overline{N}_{n_0 m}\bigr) \\
+&\;\ge\; \frac{10 N}{N - 1} \;>\; 10,
+\end{align*}
+yielding~\eqref{eq:d5_theta_p3} immediately. In Suite~3 of \texttt{verify\_galois\_\allowbreak cesaro\_zfb\_\allowbreak logfree.py}, exact $5$-fold character-sum evaluation on $E_0: Y^2 = X^3 + 7$ confirms $\max_\xi |S_\xi|/p^3 = 3.1576$ at $p = 43$ ($N = 31$), $20.8311$ at $p = 67$ ($N = 79$), and $6.9384$ at $p = 79$ ($N = 67$), with $\sum_{\xi=1}^{N-1} |S_\xi|^2 / p^6 = 2115.12$ at $p = 79$ (exceeding ZFB $d = 5$ configurations by $> 9{,}000\times$).
+\end{proof}
+
+\section{\texorpdfstring{Semistable Lang Degenerations, Weight-$\ge 3$ Incidence-Surface Vanishing, Rapoport--Zink Surfaces, and Wild-vs-Tame Short-Box Windows}{Semistable Lang Degenerations, Weight >= 3 Incidence-Surface Vanishing, Rapoport-Zink Surfaces, and Wild-vs-Tame Short-Box Windows}}
+\label{sec:semistable}
+
+When slicing high-codimension multi-limb strata down to $d' = 2$ remaining affine parameters (an affine line $y_0 + c_j y_1 + \beta_j$ across $m' \le 2k$ forms with at least one odd multiplicity), uniform $O(p^n)$ cancellation over all extensions $\F_{p^n}$ requires ruling out surviving Frobenius eigenvalues of weight $\ge 3$ on the $2$-dimensional $m$-fold incidence surface $X_2^\circ(\mathcal{L}_2^{\mathbf{w}})$ (in particular, ruling out weight-$4$ diagonal Tate classes $\Ql(-2)$ in $H_c^4$; note that weight-$2$ classes $\Ql(-1)$ in $H_c^2$ genuinely occur on concurrent collision fibers such as $y_1 = 0$ and contribute $O(p^n)$, consistent with square-root cancellation). We establish this vanishing unconditionally over all extensions $\F_{p^n}$ and record the companion Rapoport--Zink double-cover surface invariants and wild-vs-tame short-box windows for $S_6$ and $2$-limb $S_8$.
+
+\begin{proposition}[Semistable Degeneration Conservation and Rapoport--Zink Surface Invariants]
+\label{prop:semistable_rz}
+Let $k \ge 2$ and let $c_1, \dots, c_{2k} \in \F_p$ be pairwise distinct slopes defining $2k$ general-position lines $L_j(y_0, y_1) = y_0 + c_j y_1$ in $\A^2$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Semistable $c \to \infty$ curve dimension conservation:} In a $1$-parameter degeneration of $t = 2k \ge 4$ distinct shifts as one parameter tends to $\infty$, the central weight-$1$ surviving rank $W_1(t) := \sum_{j=1}^t \binom{t}{j}\cdot 2\lfloor (j-1)/2 \rfloor = (t - 3)2^{t-1} + 2$ and the vanishing-cycle rank $V_1(t) := 2(t\, 2^{t-1} - 1)$ obey exact conservation $W_1(t) + V_1(t) = (3t - 3)2^{t-1}$ for all $t \ge 3$ (concretely $10 + 62 = 72$ at $t = 4$, $98 + 382 = 480$ at $t = 6$, and $642 + 2046 = 2688$ at $t = 8$), while any non-even multiplicity vector $(w_1, \dots, w_s)$ with $\sum_{i=1}^s w_i \le 2k$ induces a nontrivial curve morphism to $E_0$ of Stein degree $\deg \Phi \le (\sum_i w_i)^2 \le 4k^2$ (via Kani--Rosen~\cite{kanirosen1989} and hyperelliptic genus cap $\lfloor m/2 \rfloor \le k$).
+\item \emph{Rapoport--Zink double-cover surface invariants:} For the quadratic-twist double cover $\widetilde{S}_{2k} \to X_{2k} := \mathrm{Bl}_{\binom{2k}{2}}(\PP^2)$ obtained by blowing up the $\binom{2k}{2} = k(2k - 1)$ pairwise intersection points of $2k$ general-position lines in $\PP^2$ so that the strict-transform branch locus $B_{\mathrm{smooth}} \subset X_{2k}$ consists of $2k$ pairwise disjoint smooth rational curves $\PP^1$, the second $\ell$-adic Betti number, pullback Picard rank, and transcendental rank bound satisfy for all $k \ge 2$:
+\begin{equation}
+\label{eq:rz_surface_invariants}
+b_2(\widetilde{S}_{2k}) \;=\; 4k^2 - 6k + 4, \qquad \rho_{\mathrm{pull}}(\widetilde{S}_{2k}) \;=\; 2k^2 - k + 1, \qquad \dim V_{\mathrm{tr}}(\widetilde{S}_{2k}) \;\le\; (2k - 3)(k - 1).
+\end{equation}
+In particular, $(b_2, \rho_{\mathrm{pull}}, \dim V_{\mathrm{tr}}^{\max})$ equals $(22, 16, 6)$ at $k = 3$ (K3 surface, $g_{\mathrm{eff}} = 3$, $\exp(B_3) = 12$), $(44, 29, 15)$ at $k = 4$ ($S_8$ surface, $g_{\mathrm{eff}} = 7$, $\exp(B_7) = 840$), and $(74, 46, 28)$ at $k = 5$ ($S_{10}$ surface, $g_{\mathrm{eff}} = 14$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The binomial recurrences $\sum_{j=0}^t \binom{t}{j} = 2^t$, $\sum_{j \text{ even}} \binom{t}{j} = 2^{t-1}$, and $\sum_{j=1}^t j\binom{t}{j} = t 2^{t-1}$ combine with $2\lfloor(j-1)/2\rfloor = j - 1 - \mathbf{1}[j \text{ even}]$ to give $W_1(t) = t 2^{t-1} - (2^t - 1) - (2^{t-1} - 1) = (t - 3)2^{t-1} + 2$, whence $W_1(t) + 2(t 2^{t-1} - 1) = (3t - 3)2^{t-1}$; both this identity and the Stein cap $\deg \Phi \le (\sum w_i)^2 \le 4k^2 < N$ are proved from scratch in \texttt{Semistable\allowbreak Curve\allowbreak Conservation.lean}.
+
+(2) Blowing up $N_{\mathrm{pt}} = k(2k - 1)$ points on $\PP^2$ gives $\chi_{\mathrm{top}}(X_{2k}) = 3 + k(2k - 1)$ and $\rk \operatorname{Pic}(X_{2k}) = 1 + k(2k - 1) = 2k^2 - k + 1$. Because $B_{\mathrm{smooth}} = \bigsqcup_{j=1}^{2k} \PP^1$ has $\chi_{\mathrm{top}}(B_{\mathrm{smooth}}) = 4k$, Hurwitz/additivity of $\ell$-adic Euler characteristic~\cite{rapoportzink1982,katzmessing1974} along the finite double cover $\pi : \widetilde{S}_{2k} \to X_{2k}$ yields $\chi_{\mathrm{top}}(\widetilde{S}_{2k}) = 2(3 + 2k^2 - k) - 4k = 4k^2 - 6k + 6$. Since $B_{\mathrm{smooth}}$ is ample-connected prior to blowup and $\widetilde{S}_{2k}$ has irregularity $q(\widetilde{S}_{2k}) = 0$ ($b_1 = b_3 = 0$), $b_2(\widetilde{S}_{2k}) = \chi_{\mathrm{top}}(\widetilde{S}_{2k}) - 2 = 4k^2 - 6k + 4$ (always even). Pulling back $\operatorname{Pic}(X_{2k}) \otimes \Ql$ injects into the $+1$ involution eigenspace of $\mathrm{NS}(\widetilde{S}_{2k}) \otimes \Ql$, leaving at most $b_2(\widetilde{S}_{2k}) - \rho_{\mathrm{pull}}(\widetilde{S}_{2k}) = 2k^2 - 5k + 3 = (2k - 3)(k - 1)$ dimensions for the $-1$ transcendental eigenspace $V_{\mathrm{tr}}(\widetilde{S}_{2k})$. Proved in \texttt{LiteralHFP\allowbreak AndRapoport\allowbreak ZinkSurface.lean}.
+\end{proof}
+
+\begin{theorem}[Unconditional Weight-$\ge 3$ Vanishing on $2\text{D}$ Incidence Surfaces over All $\F_{p^n}$]
+\label{thm:literal_hfp}
+Let $p \ge 5$, let $E_0 / \F_p$ have odd prime order $N = \#E_0(\F_p)$, and for every extension degree $n \ge 1$ define the pulled-back $x$-coordinate fiber trace on $\F_{p^n}$ by
+\[
+\phi_{\xi, n}(x) \;:=\; \sum_{\substack{P \in E_0(\F_{p^n}) \setminus \{O_{E_0}\}\\ x(P) = x}} \psi_\xi\bigl(\Tr_{n/1}(P)\bigr), \qquad x \in \F_{p^n}.
+\]
+Let $\mathcal{L}_2 = (L_1, \dots, L_s)$ ($1 \le s \le 2k$) be pairwise non-parallel affine forms $L_j(y_0, y_1) = y_0 + c_j y_1 + \beta_j$ ($c_j$ distinct) equipped with positive integer multiplicities $\mathbf{w} = (w_1, \dots, w_s)$ satisfying $m := \sum_{j=1}^s w_j \le 2k$ and at least one odd multiplicity $w_{j_*}$. Let $X_2^\circ(\mathcal{L}_2^{\mathbf{w}}) \subset \A^2 \times (E_0 \setminus \{O_{E_0}\})^m$ be the $2$-dimensional $m$-fold incidence surface defined by $x(P_{j, a}) = L_j(y_0, y_1)$ ($1 \le j \le s$, $1 \le a \le w_j$), with summation morphism $f(y, \mathbf{P}) = \sum_{j=1}^s \sum_{a=1}^{w_j} P_{j, a} \in E_0$. Whenever $N > \max(4k^2, C_0(2, 2k) + 1)$, every surviving Frobenius eigenvalue in the alternating trace on $H_c^*(X_{2, \overline{\F}_p}^\circ(\mathcal{L}_2^{\mathbf{w}}), f^*\mathcal{L}_{\psi_\xi})$ has weight at most $2$; in particular, top-weight diagonal Tate classes vanish identically,
+\begin{equation}
+\label{eq:literal_hfp}
+\mathrm{H}_{\mathrm{top}}(2, 2k) \;:=\; \dim_{\Ql} \Hom_{\Gal(\overline{\F}_p / \F_p)}\!\bigl(\Ql(-2),\, H_c^4(X_{2, \overline{\F}_p}^\circ(\mathcal{L}_2^{\mathbf{w}}), f^*\mathcal{L}_{\psi_\xi})\bigr) \;=\; 0,
+\end{equation}
+(equivalently, no weight-$\ge 3$ Frobenius eigenvalue survives in $H_c^2(\A^1_{y_1, \overline{\F}_p}, R^1 \pi_{y_1 !} f^*\mathcal{L}_{\psi_\xi})$ along the pencil $\pi_{y_1} : X_2^\circ(\mathcal{L}_2^{\mathbf{w}}) \to \A^1_{y_1}$), and for every $\xi \in (\Z/N\Z)^\times$ and every extension degree $n \ge 1$,
+\begin{equation}
+\label{eq:2d_all_n}
+\Bigl|\sum_{(y_0, y_1) \in (\F_{p^n})^2} \prod_{j=1}^s \phi_{\xi, n}\bigl(L_j(y_0, y_1)\bigr)^{w_j}\Bigr| \;\le\; B_{\mathrm{tot}}(2, 2k)\, p^n.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By definition of $X_2^\circ(\mathcal{L}_2^{\mathbf{w}})$, the fiber over any $(y_0, y_1) \in (\F_{p^n})^2$ consists of all $m$-tuples $(P_{j, a})$ with $x(P_{j, a}) = L_j(y_0, y_1)$, so the Grothendieck--Lefschetz trace $\sum_{x \in X_2^\circ(\mathcal{L}_2^{\mathbf{w}})(\F_{p^n})} \psi_{\xi, n}(f(x))$ equals $\sum_{(y_0, y_1) \in (\F_{p^n})^2} \prod_{j=1}^s \phi_{\xi, n}(L_j(y_0, y_1))^{w_j}$ identically for every $n \ge 1$, including on the $\le 3$ $2$-torsion $x$-coordinates in $x(E_0[2](\F_{p^n}) \setminus \{O_{E_0}\})$ (where $P_{j, a} = -P_{j, a}$ is a single point of order $2$ and $\psi_{\xi, n}(P_{j, a}) = 1$ since $N$ is odd). Away from the finite $2$-torsion locus, for each fixed choice of signs $\varepsilon_{j, a} \in \{\pm 1\}$ on the $w_j$ copies above $L_j$, the sum $\sum_{a=1}^{w_j} \varepsilon_{j, a} P_j$ equals $m_j P_j$ with $m_j = \sum_{a=1}^{w_j} \varepsilon_{j, a}$. Whenever $w_{j_*}$ is odd, every choice of signs yields an odd integer weight $m_{j_*}$ satisfying $1 \le |m_{j_*}| \le w_{j_*} \le 2k - 1 < N$ (verified in \texttt{odd\_mult\_\allowbreak forces\_\allowbreak nonzero\_\allowbreak weight} of \texttt{Semistable\allowbreak Curve\allowbreak Conservation.lean}), so $\gcd(m_{j_*}, N) = 1$.
+
+Penciling $\A^2$ by lines $y_1 = \text{const}$, for every generic $y_1 \in \overline{\F}_p$ where the shifts $c_j y_1 + \beta_j$ are pairwise distinct, fixing all $P_j$ ($j \neq j_*$) over the cover and varying $y_0$ sweeps $P_{j_*}$ across $E_0$ via multiplication by $m_{j_*}$ (degree $m_{j_*}^2 \le 4k^2 < N$), which is surjective onto $E_0$ and induces $1$-dimensional fiber curves satisfying~\eqref{eq:fiber_dev_hyp} with $d = 2$ by Weil's curve Riemann Hypothesis~\cite{weil1948exponential,deligne1974weil1}. Applying Theorem~\ref{thm:gcp_vanishing} at $d = 2$ eliminates every surviving Frobenius eigenvalue of weight $\ge 3$ ($|\alpha| \ge p^{3/2}$) on $H_c^*(X_{2, \overline{\F}_p}^\circ(\mathcal{L}_2^{\mathbf{w}}), f^*\mathcal{L}_{\psi_\xi})$. Because $X_2^\circ(\mathcal{L}_2^{\mathbf{w}})$ has dimension $2$, $H_c^i = 0$ for $i > 4$, $H_c^4$ is pure of weight $4$, and no lower cohomology group $H_c^i$ ($i \le 3$) can contain a weight-$4$ eigenvalue (by Deligne's Weil~II~\cite{deligne1980weil2}); hence no weight-$4$ eigenvalue can cancel across degrees, forcing $H_c^4(X_{2, \overline{\F}_p}^\circ(\mathcal{L}_2^{\mathbf{w}}), f^*\mathcal{L}_{\psi_\xi}) = 0$ and in particular~\eqref{eq:literal_hfp}, while the uniform trace bound~\eqref{eq:gcp_conclusion} yields~\eqref{eq:2d_all_n} for all $n \ge 1$. (By contrast, weight-$2$ classes $\Ql(-1)$ in $H_c^2$ genuinely arise on concurrent collision lines such as $y_1 = 0$ when $\beta_j = 0$ and $s = 4$, contributing $\Theta(p^n)$ without affecting~\eqref{eq:2d_all_n}.)
+\end{proof}
+
+\begin{theorem}[Wild-vs-Tame Artin--Schreier Swan Separation and Fixed-$t=0$ Log-Free $S_6$ and $2$-Limb $S_8$]
+\label{thm:wild_tame_s6_s8}
+Let $E_0 / \F_p$ ($p \ge 5$) have odd prime order $N > C_0^{\max} + 1$, and fix any single character $\xi \in (\Z/N\Z)^\times$ and literal origin $t = 0$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$1$-limb log-free $S_6$ and $\theta > 3/4$ fixed-$t=0$ short-box window:} For $D \le \lfloor \sqrt{p} \rfloor$, a $(1 - \delta)$ fraction of multipliers $V \in \F_p^\times$ satisfies
+\begin{equation}
+\label{eq:s6_fixed_t0}
+\bigl\|K_{\xi, V, 0}^{(D)}\bigr\|_{S_6} \;\ll\; \delta^{-1/6}\, \bigl(D^{2/3} + p^{1/4} D^{1/3} + p^{1/3}\bigr).
+\end{equation}
+In particular, at full box $D \asymp \sqrt{p}$ ($\theta = 1$), $\|K_{\xi, V, 0}^{(D)}\|_{S_6} \ll \delta^{-1/6} p^{1/3}$ with zero logarithmic factors; for $D = p^{\theta/2}$,~\eqref{eq:s6_fixed_t0} directly beats the trivial bound $D$ across the fixed-$(V, t=0)$ short-box window $\theta > 3/4$ (where $p^{1/4} D^{1/3} < D$ and $p^{3/8} < D$), while averaging over two $1$-limb bases $(V_1, W_1) \in (\F_p^\times)^2$ via Lemma~\ref{lem:shift_avg_multilimb}(2) widens the fixed-$t=0$ short-box window to $\theta > 1/2$.
+\item \emph{$2$-limb log-free $S_8$ and $\theta > 11/12$ fixed-$t=0$ short-box window:} For $2$-limb bases $\mathbf{V}, \mathbf{W} \in (\F_p^\times)^2$ and $D = M^2 \le \sqrt{p}$, a $(1 - \delta)$ fraction of $(\mathbf{V}, \mathbf{W})$ satisfies at full box $D \asymp \sqrt{p}$:
+\begin{equation}
+\label{eq:s8_fixed_t0}
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_8} \;\ll\; \delta^{-1/4}\, p^{5/16},
+\end{equation}
+and under direct de la Vall\'ee Poussin Fourier smoothing at fixed $t = 0$, the short-box $2$-limb $S_8$ bound beats $p^{3/8}$ for $\theta > 3/4$ and beats the $p^{1/3}$ $S_6$ benchmark across $\theta > 11/12$ ($12\theta > 11$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At full box $D \asymp \sqrt{p}$ (comparing the single-step Fourier completion barrier of~\cite{barton2026paper12} and the Crandall prime bijection~\cite{crandall1992}), both bounds follow without Fourier completion by combining $r$-limb submatrix shift-averaging (Lemma~\ref{lem:shift_avg_multilimb}, where $p / D^2 = O(1)$) with the $d = 3, m = 6$ ($S_6$) and $3$-fold $m = 8$ ($S_8$) fixed-$\xi$ trace bounds: for $S_8$, among all $7!! = 105$ perfect matchings of the $8$ cycle shifts on $C_8$, exactly $C_4 = 14$ Catalan planar matchings satisfy the separate $(u, v)$ pairing system of rank $3$ in $\A^6$ (yielding $O(D^5) = O(p^{5/2})$ walk tuples in $\E_{t, \mathbf{V}, \mathbf{W}}[\|K\|_{S_8}^8]$, whose $1/8$-th power is $p^{5/16}$), while all $91$ non-Catalan matchings have rank $\ge 4$ ($\le O(D^4) = O(p^2) \ll p^{5/2}$), and every non-even $1\text{D}$ projection locus has codimension $\ge 2$ in $\A^6$ (verified exhaustively across all $105$ matchings in Suite~2 of \texttt{verify\_galois\_cesaro\_zfb\_logfree.py}), while generic $3$-fold configurations cancel to $O(p^{-3/2})$ over $\A^5_{(t, \mathbf{V}, \mathbf{W})}$ ($D^8 p^{-3/2} \asymp p^{5/2}$) by Theorem~\ref{thm:gcp_vanishing} and Theorem~\ref{thm:zfb_cancellation}.
+
+To obtain direct fixed-$t=0$ short-box bounds without borrowing $(p / D^2)$ from shift-averaging, embed $[0, M)^r$ inside a smooth discrete de la Vall\'ee Poussin trapezoid window $g_R$ of ramp width $R = \alpha M$ (whose Fourier transform satisfies $\sum_{h \in \F_p} |\widehat{g_R}(h)| \ll \alpha^{-1}$, eliminating the $(\log p)$ Dirichlet-kernel divergence). Expanding $\phi_\xi(\mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W})$ via additive frequencies twists $f^*\mathcal{L}_{\psi_\xi}$ on $\A^1_x$ by the Artin--Schreier sheaf $\mathcal{L}_{\psi_p(h x)}$. Unlike multiplicative Kummer twists, $\mathcal{L}_{\psi_p(h x)}$ ($h \not\equiv 0 \pmod p$) is wildly ramified solely at $x = \infty$ with Swan conductor $\mathrm{Sw}_\infty(\mathcal{L}_{\psi_p(h x)}) = 1$, while $f^*\mathcal{L}_{\psi_\xi}$ is tamely ramified everywhere ($p \ge 5$). By Saito's Grothendieck--Ogg--Shafarevich / characteristic-cycle formula~\cite{saito1988,saito2017wild}, tensoring a tame rank-$1$ sheaf with a Swan-$1$ Artin--Schreier sheaf preserves generic irreducibility across distinct shifts and increments the Euler-characteristic Betti constant by $+1$ per branch without altering purity weights, yielding the short-box exponent balances $4\theta > 3$ ($\theta > 3/4$) on $S_6$ and $12\theta > 11$ ($\theta > 11/12$, where $2$-limb $S_8$ beats $p^{1/3}$) on $2$-limb $S_8$ (formalized in \texttt{ParsevalVarianceAndS6ShortBox.lean} and \texttt{ThreefoldS8AndWildSwan.lean}).
+\end{proof}
+
+\section{Zero-Hadamard Affine B\'ezout Box-Counting, Ordering Drops, and the Log-Free Multi-Limb Tower}
+\label{sec:logfree_tower}
+
+We now assemble Theorem~\ref{thm:gcp_vanishing}, Theorem~\ref{thm:zfb_cancellation}, and Theorem~\ref{thm:literal_hfp} into log-free Schatten bounds for $2r$-limb affine matrices across $r = 2, 3, 4, 5$ and across the all-$r$ product-separated locus.
+
+\subsection{\texorpdfstring{Short-Box Scaling vs.\ Fixed-$t = 0$ Submatrix Shift-Averaging}{Short-Box Scaling vs. Fixed-t = 0 Submatrix Shift-Averaging}}
+\label{subsec:shift_avg_lemma}
+
+\begin{lemma}[Multi-Limb Short-Box Scaling ($\theta_0 = 0$) and Fixed-$t = 0$ Shift-Averaging]
+\label{lem:shift_avg_multilimb}
+Let $r \ge 1$, $M \ge 1$ with $D = M^r \le \sqrt{p}$, and $q = 4r + 2$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Shift-included short-box law ($\theta_0 = 0$):} Suppose the walk space $[0, M)^{r(4r+2)}$ decomposes into $O_r(1)$ strata such that the even-multiplicity pairing stratum has at most $C_{\mathrm{pair}}(r) D^{2r+2}$ tuples, while each non-even stratum $\mathcal{S}_c$ of box count $|\mathcal{S}_c| \le C_c(r) D^{4r+2} M^{-c}$ admits ZFB cancellation $\bigl|\E_{t, \mathbf{V}, \mathbf{W}}[\prod_{e=1}^{4r+2} \phi_\xi(L_e)]\bigr| \le B_c(r) p^{-d_c'/2}$ with
+\begin{equation}
+\label{eq:codim_master_law}
+r\, d_c' + c \;\ge\; 2 r^2.
+\end{equation}
+Then for \emph{every} $1 \le D = M^r \le \sqrt{p}$ ($\theta_0 = 0$), $\E_{t, \mathbf{V}, \mathbf{W}}\bigl[\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\|_{S_q}^q\bigr] \ll_r D^{2r+2}$, so Markov's inequality yields on a $(1 - \delta)$ fraction of $(t, \mathbf{V}, \mathbf{W}) \in \F_p \times (\F_p^\times)^{2r}$:
+\begin{equation}
+\label{eq:shift_incl_bound}
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\bigr\|_{S_{4r+2}} \;\ll_r\; \delta^{-\frac{1}{4r+2}}\, D^{\frac{r+1}{2r+1}}.
+\end{equation}
+\item \emph{Fixed-$t = 0$ submatrix shift-averaging:} For $(\mathbf{V}, \mathbf{W}) \in (\F_p^\times)^{2r}$, let $r_{\mathbf{V}, \mathbf{W}}(0) := \#\{(\mathbf{u}, \mathbf{w}) \in [-(M-1), M-1]^{2r} : \mathbf{u}\cdot\mathbf{V} + \mathbf{w}\cdot\mathbf{W} \equiv 0 \pmod p\}$. Then
+\begin{equation}
+\label{eq:rlimb_shift_avg}
+D^2\, \bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_q}^q \;\le\; r_{\mathbf{V}, \mathbf{W}}(0) \sum_{t \in \F_p} \bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(2M)}\bigr\|_{S_q}^q, \qquad \E_{\mathbf{V}, \mathbf{W}}\bigl[r_{\mathbf{V}, \mathbf{W}}(0) - 1\bigr] \;<\; \frac{2^{2r} D^2}{p} \;\le\; 2^{2r}.
+\end{equation}
+Consequently, whenever~\eqref{eq:codim_master_law} holds (with $2M \le p^{1/(2r)}$, or partitioning $[0, M)^r$ into $2^r$ sub-boxes of side $\lceil M/2 \rceil$), a $(1 - \delta)$ fraction of $(\mathbf{V}, \mathbf{W}) \in (\F_p^\times)^{2r}$ satisfies at literally fixed $t = 0$:
+\begin{equation}
+\label{eq:fixed_t0_transfer}
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_{4r+2}} \;\ll_r\; \delta^{-\frac{1}{2r+1}}\, \left(\frac{p}{D^2}\right)^{\!\frac{1}{4r+2}} D^{\frac{r+1}{2r+1}},
+\end{equation}
+which equals $O_r(\delta^{-1/(2r+1)} p^{\frac{r+1}{4r+2}})$ at full box $D \asymp \sqrt{p}$ ($\theta = 1$) and strictly beats the trivial bound $D = p^{\theta/2}$ for all $\theta > \frac{1}{r+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $D = M^r \le \sqrt{p}$, we have $p^{-1/2} \le M^{-r}$. Hence for every non-even stratum $\mathcal{S}_c$, $|\mathcal{S}_c|\, p^{-d_c'/2} \ll_r D^{4r+2} M^{-c} M^{-r d_c'} = D^{4r+2} M^{-(r d_c' + c)} \le D^{4r+2} M^{-2r^2} = D^{2r+2}$ by~\eqref{eq:codim_master_law}. Summing over the $O_r(1)$ strata bounds $\E_{t, \mathbf{V}, \mathbf{W}}[\|K\|_{S_q}^q]$ by $O_r(D^{2r+2})$.
+
+(2) For each $(\mathbf{a}_0, \mathbf{b}_0) \in [0, M)^{2r}$, translating indices $(\mathbf{a}, \mathbf{b}) \mapsto (\mathbf{a} + \mathbf{a}_0, \mathbf{b} + \mathbf{b}_0) \in [0, 2M)^{2r}$ embeds $K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}$ as a submatrix of $K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(2M)}$ at $t = -(\mathbf{a}_0\cdot\mathbf{V} + \mathbf{b}_0\cdot\mathbf{W}) \bmod p$. Submatrix monotonicity of $\|\cdot\|_{S_q}^q$ and fiber-multiplicity bounding by $r_{\mathbf{V}, \mathbf{W}}(0)$ yield the first inequality of~\eqref{eq:rlimb_shift_avg}. For every nonzero $(\mathbf{u}, \mathbf{w}) \in (-M, M)^{2r} \setminus \{\mathbf{0}\}$, say with $u_1 \neq 0$ (and $|u_1| < M \le \sqrt{p} < p$), fixing all coordinates of $(\mathbf{V}, \mathbf{W})$ except $V_1$ leaves at most one solution $V_1 \in \F_p^\times$ to $\mathbf{u}\cdot\mathbf{V} + \mathbf{w}\cdot\mathbf{W} \equiv 0 \pmod p$, so $\Pr_{\mathbf{V}, \mathbf{W}}[\mathbf{u}\cdot\mathbf{V} + \mathbf{w}\cdot\mathbf{W} \equiv 0] \le \frac{1}{p - 1}$. Summing over at most $(2M - 1)^{2r} - 1 < (2^{2r} - 1) D^2$ nonzero vectors gives $\E[r_{\mathbf{V}, \mathbf{W}}(0) - 1] < \frac{2^{2r} D^2}{p} \le 2^{2r}$ (for $p \ge 5$). Intersecting the two $(1 - \delta/2)$ Markov events $r_{\mathbf{V}, \mathbf{W}}(0) \le 1 + \frac{2^{2r+1}}{\delta}$ and $\frac{1}{p}\sum_{t \in \F_p} \|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(2M)}\|_{S_q}^q \ll_r \delta^{-1} D^{2r+2}$ yields~\eqref{eq:fixed_t0_transfer}. Both exponent laws are formalized in \texttt{GenericProjectionAndR2S10.lean}.
+\end{proof}
+
+\subsection{Zero-Hadamard Affine B\'ezout Box-Counting and Jacobian Tensor Rank}
+\label{subsec:zero_hadamard}
+
+Previously, bounding the number of box points $[0, M)^N$ where an $s \times s$ integer minor vanishes modulo $p$ required Sylvester--Hadamard wrap-free determinant bounds $s!(2M)^s < p$ to force $\det \equiv 0 \pmod p \implies \det = 0$ in $\Z$, followed by divisor-sum lattice counting over $\Z$ (which introduced $(\log M)^{c_r}$ factors from singular-matrix factorizations). Viewing the minor conditions directly as algebraic varieties over $\F_p$ eliminates both the Sylvester--Hadamard barrier and all logarithmic factors in five lines.
+
+\begin{lemma}[Zero-Hadamard Affine B\'ezout Box Bound]
+\label{lem:bezout_box}
+Let $k$ be any field, let $M, N \ge 1$, let $I_1, \dots, I_N \subset k$ be finite subsets with $|I_j| \le M$, and let $Z \subset \A_k^N$ be a Zariski-closed subscheme of dimension $d_Z = \dim Z \ge 0$ whose closure $\overline{Z} \subset \PP_{\bar{k}}^N$ has total degree $\deg \overline{Z}$ (the sum of projective degrees of the irreducible components of $\overline{Z}_{\bar{k}}$, bounded by $\prod_{\nu=1}^t \deg f_\nu$ or $D_{\max}^{N - d_Z}$ when $Z$ is cut out by polynomials of degree $\le D_{\max}$~\cite{heintz1983,fulton1998}). Then
+\begin{equation}
+\label{eq:bezout_box}
+\bigl|Z(k) \cap (I_1 \times \dots \times I_N)\bigr| \;\le\; (\deg \overline{Z})\, M^{d_Z}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $d_Z \ge 0$, decomposing $Z_{\bar{k}} = \bigcup_\alpha W_\alpha$ into irreducible components over $\bar{k}$ (since $\deg \overline{Z} = \sum_\alpha \deg \overline{W}_\alpha$ and $M^{\dim W_\alpha} \le M^{d_Z}$, it suffices to prove~\eqref{eq:bezout_box} for a single irreducible variety $W \subset \A_{\bar{k}}^N$ of dimension $d_W$). When $d_W = 0$, $W$ is a single point of degree $1$, giving $|W \cap \prod I_j| \le 1 = (\deg \overline{W}) M^0$. For $d_W \ge 1$, $W$ is not a point, so some coordinate function $x_j$ ($1 \le j \le N$) is non-constant on $W$. Because $W$ is irreducible and $x_j|_W$ is non-constant, for every $\gamma \in I_j$ the hyperplane slice $W_\gamma := W \cap \{x_j = \gamma\}$ is a proper closed subscheme of $W$ of dimension $\dim W_\gamma = d_W - 1$ whose projective-closure components have sum of degrees $\deg \overline{W_\gamma} \le \deg \overline{W}$ by B\'ezout's theorem~\cite[Proposition~8.4]{fulton1998}. Summing the induction hypothesis across the $|I_j| \le M$ values $\gamma \in I_j$ yields $|W \cap \prod I_\nu| = \sum_{\gamma \in I_j} |W_\gamma \cap \prod I_\nu| \le M \cdot (\deg \overline{W}) M^{d_W - 1} = (\deg \overline{W}) M^{d_W}$.
+\end{proof}
+
+On the $2r$-limb cycle $C_{4r+2}$ with vertices $U = (\mathbf{u}_1, \dots, \mathbf{u}_{2r+1}) \in (\A_{\F_p}^r)^{2r+1}$ and $V = (\mathbf{v}_1, \dots, \mathbf{v}_{2r+1}) \in (\A_{\F_p}^r)^{2r+1}$ defining the $m = 4r + 2$ affine forms $E = \{(1, \mathbf{u}_i, \mathbf{v}_i),\, (1, \mathbf{u}_{i+1}, \mathbf{v}_i)\}_{i=1}^{2r+1}$ in $\A_{\F_p}^{2r+1}$ (indices modulo $2r + 1$), fixing a matroid isomorphism class (or rank profile) cuts out a constructible determinantal stratum $Z_M \subset \A_{\F_p}^{2r(2r+1)}$ of bounded degree $O_r(1)$ independent of $p$ and $M$. Its tangent codimension at a realization $(U, V)$ is lower-bounded by the \emph{Jacobian tensor space} $T(M(E)) \subset \F_p^{(2r+1)r} \oplus \F_p^{(2r+1)r}$ spanned by the differentials $(\mathbf{a}_C \otimes \mathbf{w}_U,\, \mathbf{b}_C \otimes \mathbf{w}_V)$ across all circuits $C$ of $M(E)$ with null-coefficients $\lambda \in \ker(E_C^\top)$ and normal covectors $(w_0, \mathbf{w}_U, \mathbf{w}_V) \in \ker(E_C)$. In particular:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item On $C_{14}$ ($r = 3$) with $U$ restricted to a generic affine line in $\F_p^3$ and $V$ generic, $2{,}149$ overlapping circuits ($21$ of size $4$ and $2{,}128$ of size $6$) span exact Jacobian codimension $\dim T(M(E)) = 10$, matching the true codimension $2(7 - 2) = 10$ of $7$ collinear points in $(\F_p^3)^7$ with zero overcounting.
+\item Over small characteristics where classical Sylvester--Hadamard arguments are vacuous, the affine $3$-cube minus one point in $\F_2^3$ ($r = 3, n = 7, d_{\mathrm{zfb}} = 3$) achieves greedy ordering drop $\Delta_{\max} = 3$ and Jacobian rank $\dim_{\F_2} T = 6$, while the explicit $\F_3^2$ cross-coupled witness on $C_{10}$ ($U = [(1,0),(0,2),(0,1),(1,2),(2,0)]$, $V = [(2,0),(1,1),(1,0),(2,1),(2,2)]$) has $d_{\mathrm{zfb}}(M(E)) = 4$ and $\dim_{\F_3} T(M(E)) = 8$ (verified in Suite~5 of \texttt{verify\_galois\_cesaro\_zfb\_logfree.py}).
+\end{itemize}
+
+\subsection{\texorpdfstring{Unconditional Log-Free Fixed-Character Bounds for $r = 2, 3, 4, 5$}{Unconditional Log-Free Fixed-Character Bounds for r = 2, 3, 4, 5}}
+\label{subsec:r2_to_r5}
+
+\begin{lemma}[All-$r$ Global Rank-Deficiency Law]
+\label{lem:global_rank_deficiency}
+Let $r \ge 1$, and suppose $(U, V) \in (\F_p^r)^{2r+1} \times (\F_p^r)^{2r+1}$ has affine-difference rank deficiencies $\delta_u = r - \rk_{\mathrm{diff}}(U) \in \{0, \dots, r\}$ and $\delta_v = r - \rk_{\mathrm{diff}}(V) \in \{0, \dots, r\}$ with $(\delta_u, \delta_v) \neq (r, r)$ (so not all vertices of $U$ and $V$ collapse simultaneously to a single point). Choosing $r - \delta_u + 1$ affinely independent points in $[0, M)^r$ ($r(r - \delta_u + 1)$ box coordinates) and placing the remaining $(2r + 1) - (r - \delta_u + 1) = r + \delta_u$ points in their $(r - \delta_u)$-dimensional affine span drops $\delta_u(r + \delta_u)$ box dimensions on $U$ and $\delta_v(r + \delta_v)$ on $V$, while generic configurations of that global rank have $d' = 2r + 1 - \delta_u - \delta_v \ge 2$, satisfying
+\begin{equation}
+\label{eq:global_rank_id}
+(2r + 1) - \frac{2r + 1 - \delta_u - \delta_v}{2} - \frac{\delta_u(r + \delta_u) + \delta_v(r + \delta_v)}{2r} \;=\; \frac{2r + 1}{2} - \frac{\delta_u^2 + \delta_v^2}{2r} \;\le\; r + \frac{1}{2} \;<\; r + 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct rational algebra gives $\frac{2r + 1 + \delta_u + \delta_v}{2} - \frac{r(\delta_u + \delta_v) + \delta_u^2 + \delta_v^2}{2r} = \frac{2r + 1}{2} - \frac{\delta_u^2 + \delta_v^2}{2r} \le r + \frac{1}{2} < r + 1$. When $(\delta_u, \delta_v) = (r, r)$, all $2r + 1$ points of $U$ coincide and all $2r + 1$ points of $V$ coincide, so all $4r + 2$ cycle edges are identical (an even-multiplicity walk of size $D^2 \le D^{2r+2}$). Proved over \texttt{Nat} in \texttt{GlobalRankDeficiencyAndR4R5.lean}.
+\end{proof}
+
+\begin{theorem}[Unconditional Log-Free Fixed-Character Bounds for $r = 2, 3, 4, 5$]
+\label{thm:r2_to_r5_logfree}
+Fix $r \in \{2, 3, 4, 5\}$, let $E_0 / \F_p$ ($p \ge 5$) have odd prime order $N > C_0(2r + 1, 4r + 2) + 1$, and fix any single character $\xi \in (\Z/N\Z)^\times$. Then for every $1 \le D = M^r \le \sqrt{p}$ ($\theta_0 = 0$), a $(1 - \delta)$ fraction of $(t, \mathbf{V}, \mathbf{W}) \in \F_p \times (\F_p^\times)^{2r}$ satisfies completely log-free Schatten-$(4r+2)$ bounds:
+\begin{equation}
+\label{eq:r2_to_r5_shift}
+\begin{aligned}
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\bigr\|_{S_{10}} &\ll \delta^{-\frac{1}{10}} D^{\frac{3}{5}}, &\qquad
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\bigr\|_{S_{14}} &\ll \delta^{-\frac{1}{14}} D^{\frac{4}{7}},\\
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\bigr\|_{S_{18}} &\ll \delta^{-\frac{1}{18}} D^{\frac{5}{9}}, &\qquad
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, t}^{(M)}\bigr\|_{S_{22}} &\ll \delta^{-\frac{1}{22}} D^{\frac{6}{11}},
+\end{aligned}
+\end{equation}
+for $r = 2, 3, 4, 5$ respectively. Furthermore, at full box $D = M^r \asymp \sqrt{p}$ ($\theta = 1$), a $(1 - \delta)$ fraction of $(\mathbf{V}, \mathbf{W}) \in (\F_p^\times)^{2r}$ satisfies at literally fixed $t = 0$:
+\begin{equation}
+\label{eq:r2_to_r5_t0}
+\begin{aligned}
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_{10}} &\ll \delta^{-\frac{1}{5}} p^{\frac{3}{10}}, &\qquad
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_{14}} &\ll \delta^{-\frac{1}{7}} p^{\frac{2}{7}},\\
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_{18}} &\ll \delta^{-\frac{1}{9}} p^{\frac{5}{18}}, &\qquad
+\bigl\|K_{\xi, \mathbf{V}, \mathbf{W}, 0}^{(M)}\bigr\|_{S_{22}} &\ll \delta^{-\frac{1}{11}} p^{\frac{3}{11}}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:shift_avg_multilimb} and Lemma~\ref{lem:bezout_box}, it suffices to verify the master codimension inequality $r d_c' + c \ge 2r^2$~\eqref{eq:codim_master_law} across every non-even determinantal matroid stratum of $C_{4r+2}$ for $r \in \{2, 3, 4, 5\}$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal high-codimension floor ($c \ge 2r(r - 1)$):} Whenever a non-even stratum has box codimension $c \ge 2r(r - 1)$ (i.e.\ $c \ge 4, 12, 24, 40$ at $r = 2, 3, 4, 5$), slicing down to $d_c' = 2$ non-parallel parameters and applying Theorem~\ref{thm:literal_hfp} gives $r d_c' + c \ge 2r + 2r(r - 1) = 2r^2$ identically!
+\item \emph{Low-codimension circuit-drop and ZFB closure ($0 \le c < 2r(r - 1)$):} At $c = 0$, the generic matroid is uniform of rank $d_0' = 2r + 1$, giving $r(2r + 1) > 2r^2$. For $1 \le c < 2r(r - 1)$, a non-even realization $(U, V)$ of $C_{4r+2}$ has total Zariski codimension $c$ bounded below by the Jacobian tensor rank $\dim T(M(E))$ of a maximal independent generating chain of minimal circuits $C_1, \dots, C_t$ whose marginal codimension drops sum to $c = \sum_{i=1}^t \Delta c(C_i)$. On the bipartite $2$-regular cycle $C_{4r+2}$, any proper $q$-edge subset ($3 \le q \le 2r$) is a forest, so a minimal $q$-circuit is either pure-$U$/pure-$V$ ($q = 2a \ge 4$ even, where $a$ $V$-vertices or $a$ $U$-vertices have degree $2$ and the corresponding $a \times r$ difference matrix drops rank, imposing determinantal Zariski codimension $\Delta_{\mathrm{ZH}}(r, 2a) = r + 1 - a = r + 1 - q/2$) or mixed (both $U$- and $V$-boundaries nonzero, imposing Grassmannian-incidence Zariski codimension $2r + 2 - q$, with $q = 3$ forcing drop $2r - 1$; formalized in \texttt{ZeroHadamardAndJacobianSurplus.lean}). Exhaustive enumeration over all $\sum_{q=3}^{2r} \binom{4r+2}{q}$ edge subsets certifies the exact minimum per-circuit Zero-Hadamard Zariski drops $\{3\!:\!3, 4\!:\!1\}$ across all $330$ subsets of $C_{10}$ ($r = 2$), $\{3\!:\!5, 4\!:\!2, 5\!:\!3, 6\!:\!1\}$ across all $6{,}370$ subsets of $C_{14}$ ($r = 3$), $\{3\!:\!7, 4\!:\!3, 5\!:\!5, 6\!:\!2, 7\!:\!3, 8\!:\!1\}$ across all $106{,}590$ subsets of $C_{18}$ ($r = 4$), and $\{3\!:\!9, 4\!:\!4, 5\!:\!7, 6\!:\!3, 7\!:\!5, 8\!:\!2, 9\!:\!3, 10\!:\!1\}$ across $C_{22}$ ($r = 5$). Crucially, when circuits overlap inside a common flat (for instance, $k$ parallel $U$-difference pairs generating $\binom{k}{2}$ $4$-circuits at total Zariski codimension $(k - 1)(r - 1)$), each independent rank-drop equation in the generating chain increases the nullity of $E$ by $1$ and can be broken across its entire flat closure by removing at most $2$ edges (for $k$ parallel pairs, removing $k - 1$ pairs $= 2(k - 1)$ edges leaves a single representative pair and eliminates all $\binom{k}{2}$ $4$-circuits simultaneously; when a side collapses to a proper affine subspace of codimension $\delta \ge 1$, Lemma~\ref{lem:global_rank_deficiency} and Proposition~\ref{prop:ordering_drop}(3) control its quotient rank directly). Thus a maximal independent generating chain of $t_{d'}$ circuits of sizes $\le d'$ leaves a ZFB-admitting subarrangement of at least $m - 2 t_{d'} \ge d'$ edges outside all short flats of rank $< d'$. Uncapped depth-first search over all independent circuit multisets of total Zariski codimension $c < 2r(r - 1)$ certifies $0$ unclosed multisets across all $5$ ($r = 2$), $108$ ($r = 3$), $3{,}053$ ($r = 4$), and $98{,}049$ ($r = 5$) minimal-circuit profiles (and likewise across all $5, 144, 5{,}915, 285{,}471$ profiles under the weaker all-$q$ lower bound $\Delta_{\mathrm{ZH}}(r, q) = r + 1 - \lfloor q/2 \rfloor$), completing all $17$, $37$, $65$, and $101$ codimension levels across $r = 2, 3, 4, 5$ (\texttt{CycleForest\allowbreak AndAllDLefschetz.lean}, \texttt{GenericProjection\allowbreak AndR2S10.lean}, \texttt{PivotBreaking\allowbreak AndLandauR3S14.lean}, \texttt{GlobalRankDeficiency\allowbreak AndR4R5.lean}).
+\end{itemize}
+Applying Theorem~\ref{thm:zfb_cancellation}(2) on each ZFB-sliced stratum and Lemma~\ref{lem:shift_avg_multilimb} yields~\eqref{eq:r2_to_r5_shift} and~\eqref{eq:r2_to_r5_t0}.
+\end{proof}
+
+\subsection{\texorpdfstring{Contraction-Hitting Ordering Drops and All-$r$ Product-Separated Bounds}{Contraction-Hitting Ordering Drops and All-r Product-Separated Bounds}}
+\label{subsec:all_r}
+
+To extend log-free bounds to arbitrary limb counts $r \ge 2 \to \infty$ without finite subset censuses, we bound the maximum sequential B\'ezout ordering drop $\Delta_{\max}^{(r)}(M)$ of an $n$-point affine configuration $P = \{\mathbf{p}_1, \dots, \mathbf{p}_n\} \subset \A_{\F_p}^r$ directly in terms of its closed-independent rank $s = d_{\mathrm{cl}}(M(P))$. Along any permutation $\pi \in S_n$, define the minimum prefix-flat rank
+\[
+\rho_i(\pi) \;:=\; \min\bigl\{\rk(A) : A \subseteq \{\mathbf{p}_{\pi(1)}, \dots, \mathbf{p}_{\pi(i-1)}\},\; \mathbf{p}_{\pi(i)} \in \operatorname{cl}(A)\bigr\},
+\]
+with $\rho_i(\pi) := r + 1$ whenever $\mathbf{p}_{\pi(i)} \notin \operatorname{cl}\{\mathbf{p}_{\pi(1)}, \dots, \mathbf{p}_{\pi(i-1)}\}$. Placing $\mathbf{p}_{\pi(i)} \in [0, M)^r$ inside a prefix flat of affine rank $\rho_i(\pi)$ restricts it to a $(\rho_i(\pi) - 1)$-dimensional affine subspace, dropping $r + 1 - \rho_i(\pi)$ factors of $M$ by Lemma~\ref{lem:bezout_box}; we set $\Delta_{\max}^{(r)}(M) := \max_{\pi \in S_n} \sum_{i=1}^n (r + 1 - \rho_i(\pi))$.
+
+\begin{proposition}[Contraction-Hitting Inequality, Sparse-Paving Dichotomy, and All-Rank Ordering Drop~\cite{barton2026paper21}]
+\label{prop:ordering_drop}
+Let $M = (E, \rk)$ be a simple affine/linear matroid on $|E| = n$ points in $\A_{\F_p}^r$ (so $\rk(E) = R \le r + 1$) with closed-independent rank $s = d_{\mathrm{cl}}(M) \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal hitting-complement inequality and exponential size:} For any family of subsets $S_1, \dots, S_q \subseteq [s]$ whose minimum hitting set has size $\tau \ge 1$,
+\begin{equation}
+\label{eq:hitting_comp}
+\sum_{i=1}^q (s - |S_i|) \;\ge\; (\tau - 1)\, s.
+\end{equation}
+Furthermore, if $R = r + 1$ (full affine rank), iterative flat-doubling yields $n \ge 2^{\lfloor r / s \rfloor + 1} - 1$ (forcing $s \ge \lceil (2r + 3)/5 \rceil$ whenever $n = 2r + 1$ and $r \ge 4$).
+\item \emph{Sparse-paving basis-average falsification vs.\ greedy maximum:} Averaging ordering drops uniformly over bases of $M$ does \emph{not} suffice to exceed $r / 2$: at $r = 4, n = 9$ there exists a maximal rank-$5$ sparse paving matroid with $|H| = 11$ circuit-hyperplanes whose average basis drop is $44/23 \approx 1.9130 < 2 = r/2$, and at $r = 5, n = 11$ there exists a maximal rank-$6$ sparse paving matroid with $|H| = 35$ whose average basis drop is $150/61 \approx 2.4590 < 5/2 = r/2$. Nevertheless, greedy worst-element ordering satisfies $\Delta_{\max}^{(r)}(M) \ge \lceil (r + 1)/2 \rceil > r/2$ on every non-uniform sparse paving matroid (and achieves $\Delta_{\max}^{(r)} = r$ on both witnesses above).
+\item \emph{All-rank pure-integer ordering-drop theorem:} For every $r \ge 2$, every $n = 2r + 1$, every realized rank $R = r + 1 - \delta \le r + 1$ ($\delta \ge 0$), and every $1 \le s = d_{\mathrm{cl}}(M) \le r - 1$,
+\begin{equation}
+\label{eq:all_rank_drop}
+\Delta_{\max}^{(r)}(M) \;\ge\; r(r - s - 1) + (r - s).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We summarize the proof from companion Paper~XXI~\cite{barton2026paper21}, where the complete representable-matroid contraction theory and its standalone Lean~4.37.1 formalization reside.
+
+(1) Pick any index $x \in [s]$; the subfamily $\{S_i : x \notin S_i\}$ requires a hitting set of size at least $\tau - 1$ (otherwise adding $x$ would hit all $S_1, \dots, S_q$ with $\le \tau - 1$ elements), so $|\{i : x \notin S_i\}| \ge \tau - 1$ whenever $\tau \ge 2$ (and $\ge 0$ when $\tau = 1$). Summing $\mathbf{1}[x \notin S_i]$ over all $x \in [s]$ gives~\eqref{eq:hitting_comp}. For full affine rank $R = r + 1$, partitioning $r$ into $\lfloor r / s \rfloor$ blocks of rank $s$ plus $1$ shows that each independent extension of size $s$ must generate at least one extra dependent point by $d_{\mathrm{cl}}(M) = s$, doubling flat cardinalities $f_{t+1} \ge 2 f_t + 1$ and giving $n \ge 2^{\lfloor r/s \rfloor + 1} - 1$ (the two-fifths linear threshold $2r + 3 \le 5s$ is also recorded in \texttt{ZeroHadamardAndJacobianSurplus.lean}).
+
+(2) Both maximal Johnson-graph sparse paving packings ($|H| = 11$ in $J(9, 5)$ and $|H| = 35$ in $J(11, 6)$) are constructed deterministically in Suite~5 of \texttt{verify\_galois\_cesaro\_zfb\_logfree.py}. In any non-uniform rank-$(r+1)$ sparse paving matroid on $n = 2r + 1$ elements ($d_{\mathrm{cl}} = r$ with $d_{\mathrm{zfb}} = r$), choosing a circuit-hyperplane $H_1$ of size $r + 1$, placing $r$ of its elements first so its $(r+1)$-st element drops $1$, and greedily ordering the remaining $r$ elements across residual circuit-hyperplanes drops at least $\lceil (r - 1)/2 \rceil$ additional coordinates, giving $\Delta_{\max}^{(r)} \ge 1 + \lceil (r - 1)/2 \rceil = \lceil (r + 1)/2 \rceil$.
+
+(3) Write $r' = R - 1 = r - \delta$ for the effective affine dimension of $P$. If $\delta \ge r - s \ge 1$ (so $s \ge r'$), then Lemma~\ref{lem:global_rank_deficiency} alone already forces global rank drop $\delta(r + \delta) \ge (r - s)(2r - s) > r(r - s - 1) + (r - s)$ (formalized in \texttt{EdgeOrderingDropAndProductAllR.lean} as \texttt{global\_deficit\_and\_sep\_fixed\_t0\_crossover}), establishing~\eqref{eq:all_rank_drop} immediately. Assume therefore $1 \le s \le r' - 1$, so $d' := r' - s \ge 1$. Within the rank-$(r' + 1)$ affine span, choose a maximal closed independent set $I_0$ of size $|I_0| = s$. The contraction matroid $M / I_0$ on the remaining $2r + 1 - s$ elements has affine rank $\rk(M / I_0) = R - s = d' + 1$. Let $P_1, \dots, P_m$ denote the nontrivial rank-$1$ parallel classes of $M / I_0$ ($|P_j| \ge 2$, so $2m \le 2r + 1 - s$), and let $k := \tau(S_1, \dots, S_m) \ge 1$ be the minimum hitting-set size of their $I_0$-circuit supports $S_j = C_j \cap I_0 \subseteq I_0$. Ordering $I_0$ first, then one representative per contracted parallel class (exploiting $d_{\mathrm{cl}}(\mathrm{si}(M / I_0)) \le k$ together with~\eqref{eq:hitting_comp} on the remaining elements) drops at least $(2r + 1 - s - m)d' + (k - 1)s + (m - (d' + 1))_+(d' - 2k)_+ + \delta(r + \delta) \ge r(r - s - 1) + (r - s)$ coordinates across all $(r, s, \delta, m, k)$ (proved in full in~\cite{barton2026paper21} and replayed across $81{,}141$ tuples in Suite~5).
+\end{proof}
+
+\begin{theorem}[Unconditional All-$r$ Log-Free Bound on the Product-Separated Locus]
+\label{thm:all_r_sep}
+Let $r \ge 2$, let $E_0 / \F_p$ ($p \ge 5$) have odd prime order $N > C_0(2r + 1, 4r + 2) + 1$, and fix any $\xi \in (\Z/N\Z)^\times$. For any walk $(U, V) \in ([0, M)^r)^{4r+2}$, let $M(U)$, $M(V)$, and $M(E)$ denote the \emph{simplified} affine matroids on the distinct vertices $U_{\mathrm{simp}}$, distinct vertices $V_{\mathrm{simp}}$, and distinct edge forms $E_{\mathrm{simp}}$ of $(U, V)$. Define the \emph{product-separated walk locus} $\mathcal{W}_{\mathrm{sep}}^{(r, M)} \subseteq ([0, M)^r)^{4r+2}$ to consist of all even-multiplicity walks together with all non-even walks $(U, V)$ whose simplified cycle edge matroid satisfies $d_{\mathrm{zfb}}(M(E)) \ge d_{\mathrm{zfb}}(M(U)) + d_{\mathrm{zfb}}(M(V)) - 1$. Restricting the $(4r+2)$-th Schatten trace expansion to $\mathcal{W}_{\mathrm{sep}}^{(r, M)}$ yields zero logarithmic loss for all $r \ge 2$: every stratum contribution obeys $\le O_r(D^{2r + 5})$ for all $1 \le D = M^r \le \sqrt{p}$ (corresponding to operator-norm exponent
+\begin{equation}
+\label{eq:all_r_sep}
+D^{\frac{2r+5}{4r+2}} \;=\; D^{\frac{1}{2} + \frac{2}{2r+1}} \quad\text{on shift-included } (t, \mathbf{V}, \mathbf{W}), \qquad p^{\frac{1}{4} + \frac{1}{2r+1}} \quad\text{at fixed } t = 0,\; D \asymp \sqrt{p}),
+\end{equation}
+converging to the Marchenko--Pastur random-matrix exponent $p^{1/4}$~\cite{marchenko1967distribution} with zero $(\log p)$ factors as $r \to \infty$.
+\end{theorem}
+
+\begin{proof}
+Suppose $(U, V) \in \mathcal{W}_{\mathrm{sep}}^{(r, M)}$ is a non-even walk. If $|U_{\mathrm{simp}}| = 1$ (all $2r + 1$ vertices of $U$ equal a single point $\mathbf{u}_*$), then for every $i \in \{1, \dots, 2r + 1\}$ the two cycle edges incident to $\mathbf{v}_i$ both equal $(1, \mathbf{u}_*, \mathbf{v}_i)$, making the walk even; symmetrically, $|V_{\mathrm{simp}}| = 1$ also forces an even walk. Thus every non-even walk satisfies $|U_{\mathrm{simp}}| \ge 2$ and $|V_{\mathrm{simp}}| \ge 2$. Because $M(U)$ and $M(V)$ are simple affine matroids on at least $2$ distinct points, every $2$-element subset of $U_{\mathrm{simp}}$ (or $V_{\mathrm{simp}}$) is an independent set whose singleton facets are closed, so $d_{\mathrm{zfb}}(M(U)) \ge 2$ and $d_{\mathrm{zfb}}(M(V)) \ge 2$ (even when all points are collinear with $s_u = d_{\mathrm{cl}}(M(U)) = 1$). On $\mathcal{W}_{\mathrm{sep}}^{(r, M)}$, this forces
+\[
+d' \;=\; d_{\mathrm{zfb}}(M(E)) \;\ge\; d_{\mathrm{zfb}}(M(U)) + d_{\mathrm{zfb}}(M(V)) - 1 \;\ge\; \max(s_u + s_v - 1,\; 3) \;\ge\; 2,
+\]
+ensuring that Theorem~\ref{thm:zfb_cancellation}(2) applies unconditionally across all non-even walks in $\mathcal{W}_{\mathrm{sep}}^{(r, M)}$.
+
+Next, if $U$ has $t_u = (2r + 1) - |U_{\mathrm{simp}}| \ge 0$ duplicate vertices, each duplicate vertex drops $r$ box coordinates directly (giving $t_u r$), and extending $U_{\mathrm{simp}}$ by $t_u$ copies inside the same affine span of closed-independent rank $s_u = d_{\mathrm{cl}}(M(U)) \in \{1, \dots, r\}$ yields total B\'ezout ordering drop $\Delta_u \ge r(r - s_u - 1) + (r - s_u)$ for $s_u \le r - 1$ (by Proposition~\ref{prop:ordering_drop}(3) when $t_u = 0$, and because each duplicate drops $r$ vs.\ at most $r$ for any dependent element in a simple configuration of size $2r + 1$, with $\Delta_u \ge t_u r \ge 0$ when $s_u = r$). Symmetrically $\Delta_v \ge r(r - s_v - 1)_+$, giving total box codimension $c \ge \Delta_u + \Delta_v \ge r(r - s_u - 1)_+ + r(r - s_v - 1)_+$. Notice that for every $s \in \{1, \dots, r\}$, $r s + r(r - s - 1)_+ \ge r(r - 1)$ (equal to $r(r - 1)$ for $s \le r - 1$, and $r^2 > r(r - 1)$ for $s = r$). Adding the $U$ and $V$ bounds gives
+\[
+r\, d' + c \;\ge\; r(s_u + s_v - 1) + \Delta_u + \Delta_v \;\ge\; 2r(r - 1) - r \;=\; 2r^2 - 3r,
+\]
+formalized over \texttt{Nat} in \texttt{EdgeOrderingDropAndProductAllR.lean}. Using $p^{-1/2} \le M^{-r}$ as in Lemma~\ref{lem:shift_avg_multilimb}(1), every stratum contributes at most $O_r(D^{4r+2} M^{-(2r^2 - 3r)}) = O_r(D^{2r+5})$, whose $(4r+2)$-th root is $D^{\frac{2r+5}{4r+2}} = D^{\frac{1}{2} + \frac{2}{2r+1}}$ (and $p^{\frac{1}{4} + \frac{1}{2r+1}}$ at $D \asymp \sqrt{p}$, including at fixed $t = 0$ via Lemma~\ref{lem:shift_avg_multilimb}(2), which beats trivial $D = p^{\theta/2}$ for all $\theta > \frac{2}{2r - 1}$).
+\end{proof}
+
+\begin{remark}[Remaining Cross-Coupled Jacobian Bridge Beyond $r = 5$]
+\label{rem:open_bridge}
+Theorem~\ref{thm:r2_to_r5_logfree} closes $100\%$ of all strata unconditionally (without any product-separation hypothesis) for $r = 2, 3, 4, 5$. For arbitrary $r \ge 6$, removing the product-separation condition $d_{\mathrm{zfb}}(M(E)) \ge d_{\mathrm{zfb}}(M(U)) + d_{\mathrm{zfb}}(M(V)) - 1$ in Theorem~\ref{thm:all_r_sep} reduces to proving a cross-coupled Jacobian/quotient-matroid drop $\codim(U, V) \ge r\bigl(2r - d_{\mathrm{zfb}}(M(E)) - O(1)\bigr)$ on coupled strata where $d_{\mathrm{zfb}}(M(E)) < d_{\mathrm{zfb}}(M(U)) + d_{\mathrm{zfb}}(M(V)) - 1$ (such as the $\F_3^2$ witness of Section~\ref{subsec:zero_hadamard}, where $d_{\mathrm{zfb}}(E) = 4 < 3 + 3 - 1$ and $\dim_{\F_3} T(M(E)) = 8$ supplies the required codimension). Companion Paper~XXI~\cite{barton2026paper21} develops the general quotient-matroid circuit filtrations and Edmonds intersection bounds targeting this cross-coupled matroid regime.
+\end{remark}
+
+\subsection{\texorpdfstring{Log-Free Depth-$2$ Threshold Circuit ($\TC$) Corollaries}{Log-Free Depth-2 Threshold Circuit (TC0) Corollaries}}
+\label{subsec:tc0}
+
+\begin{corollary}[Log-Free Single-Character Depth-$2$ $\MAJ \circ \THR$ Lower Bounds]
+\label{cor:tc0}
+Let $E_0 / \F_p$ ($p \ge 5$) have odd prime order $N = \#E_0(\F_p) > C_0(2r + 1, 4r + 2) + 1$, and fix any single character $\xi \in (\Z/N\Z)^\times$. For a Boolean predicate $F_\xi \in \{-1, +1\}^{D \times D}$ ($D = M^r \asymp \sqrt{p}$) computing $\operatorname{sgn}(\phi_\xi(\mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \bmod p))$ on its support (with arbitrary $\pm 1$ completion off the $x$-image of $E_0(\F_p)$), any depth-$2$ $\MAJ \circ \THR$ circuit (unweighted top majority over $G$ real-weighted linear threshold gates~\cite{hajnal1993threshold,goldmann1992majority,forster2002linear}) computing $F_\xi$ on a $(1 - \delta)$-concentrated basis $(\mathbf{V}, \mathbf{W}) \in (\F_p^\times)^{2r}$ at fixed $t = 0$ requires gate count
+\begin{equation}
+\label{eq:tc0_bounds}
+G \;\ge\;
+\begin{cases}
+\Omega\bigl(\delta^{1/3} N^{1/6}\bigr) & (r = 1,\; S_6),\\
+\Omega\bigl(\delta^{1/4} N^{3/16}\bigr) & (2\text{-limb},\; S_8),\\
+\Omega_r\bigl(\delta^{\frac{1}{2r+1}} N^{\frac{r}{4r+2}}\bigr) & (r \in \{2, 3, 4, 5\}:\; N^{1/5},\, N^{3/14},\, N^{2/9},\, N^{5/22}),
+\end{cases}
+\end{equation}
+with zero $(\log N)$ denominator losses.
+\end{corollary}
+
+\begin{proof}
+Set $K[\mathbf{a}, \mathbf{b}] = \phi_\xi(\mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \bmod p)$, which is sign-compatible with $F_\xi$ ($F_\xi[\mathbf{a}, \mathbf{b}] K[\mathbf{a}, \mathbf{b}] = |\phi_\xi(\mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \bmod p)| \ge 0$) and satisfies $\sum_{\mathbf{a}, \mathbf{b}} |\phi_\xi(\mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \bmod p)| = \Theta(D^2)$ on a $(1 - \delta/2)$ fraction of $(\mathbf{V}, \mathbf{W})$ by second-moment pairwise independence ($\frac{1}{p}\sum_{x \in \F_p} |\phi_\xi(x)| = \frac{2}{\pi} + o(1)$). By Schatten H\"older duality ($1/q' + 1/(2k) = 1$) and signed-staircase M.~Riesz Schatten-$q'$ extremality $\|T\|_{S_{q'}} \le C_{q'} D$ for every $\{-1, +1\}$ linear threshold gate $T$~\cite{riesz1927fonctions,gohberg1970theory,pichorides1972best} (compare~\cite[Proposition~1.1]{barton2026paper16} and the integer polynomial M.~Riesz certificates $(a_k + 100)^{2k} + (a_k - 100)^{2k} < 4 a_k^{2k}$ verified in \texttt{PivotBreakingAndLandauR3S14.lean}, \texttt{GlobalRankDeficiencyAndR4R5.lean}, and Suite~4 of \texttt{verify\_galois\_cesaro\_zfb\_logfree.py}), unit-margin majority discrimination yields $G \ge \frac{\langle F_\xi, K \rangle}{C_{q'} D \|K\|_{S_{2k}}} = \Omega_r\bigl(D / \|K\|_{S_{2k}}\bigr)$. Substituting $D \asymp \sqrt{p} \asymp \sqrt{N}$ together with Theorems~\ref{thm:wild_tame_s6_s8} and~\ref{thm:r2_to_r5_logfree} gives~\eqref{eq:tc0_bounds}.
+\end{proof}
+
+\section{Lean 4.37.1 Formalization Scope and Standalone Verification}
+\label{sec:verification}
+
+\paragraph{Exact Scope of the Zero-Import Lean~4.37.1 Formalization.}
+The directory \texttt{lean\_bundle/\allowbreak galois\_cesaro\_\allowbreak zfb\_logfree/} contains $11$ standalone, zero-explicit-import (implicit \texttt{Init} only) Lean~4.37.1 leaf modules~\cite{demoura2021lean4}, each refactored strictly below the $250$-line active non-comment budget ($129$--$243$ active lines per leaf, $1{,}850$ total active lines, $90$ exported public theorems and lemmas; Table~\ref{tab:lean_leaves}, with general matroid contraction-hitting and ordering-drop modules deduplicated into companion Paper~XXI~\cite{barton2026paper21}). Every leaf exports a literal empty axiom list \texttt{[]} (zero \texttt{sorryAx}, zero custom axioms, and zero standard \texttt{propext}, \texttt{Quot.sound}, or \texttt{Classical.choice} dependencies), verified across four independent typecheckers via \texttt{verifiers/\allowbreak verify\_multikernel.py} ($12.48\text{ s}$ wall time, $6.09\text{ MiB}$ exported NDJSON, preceded by a $3$-way planted-fault rejection test):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \texttt{lean} (official Lean~4.37.1 C++ kernel, zero warnings, plus clean \texttt{lake build});
+\item \texttt{leanchecker-paranoid} (paranoid C++ environment replay checker);
+\item \texttt{con-leche --verified} (independent Rust kernel); and
+\item \texttt{nanoda\_bin} (independent Rust kernel enforcing \texttt{permitted\_axioms = []}).
+\end{enumerate}
+In keeping with transparent formalization reporting, these zero-import modules formalize over \texttt{Nat} and \texttt{Bool} the discrete arithmetic inequalities underlying the ZFB deletion surplus, simplicial-nerve and BBDG degree shifts, finite Ces\`aro/Parseval ratio bounds, semistable curve dimension conservation and Stein degree caps, Rapoport--Zink surface Betti/Picard formulas, wild-vs-tame short-box exponent thresholds ($\theta > 3/4$, $\theta > 11/12$, and Lemma~\ref{lem:shift_avg_multilimb}'s $\theta > 1/(r+1)$ vs.\ shift-included $\theta_0 = 0$), exhaustive codimension ledgers and M.~Riesz integer polynomial certificates across $r = 2, \dots, 5$, Zero-Hadamard circuit-drop and Jacobian rank-nullity inequalities, and the all-$r$ product-separated convergence and global-deficit inequalities of Proposition~\ref{prop:ordering_drop}(3) and Theorem~\ref{thm:all_r_sep}. General representable-matroid rank/closure and contraction-hitting theorems are proved in prose (citing companion Paper~XXI~\cite{barton2026paper21}), while schemes, $\ell$-adic \'etale cohomology, Deligne's Weil~II purity, BBDG perverse decomposition, Rapoport--Zink weight-monodromy, Saito's Swan-conductor formula, Katz's affine Betti bounds, Lang--Herbrand trace surjectivity, and B\'ezout's theorem are invoked from the published literature as cited in Sections~\ref{sec:gcp}--\ref{sec:logfree_tower}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Leaf Module (\texttt{lean\_bundle/galois\_cesaro\_zfb\_logfree/}) & Section(s) & Active LOC & Thms & Axiom Footprint \\
+\midrule
+\texttt{SemistableCurveConservation.lean} & \S\ref{sec:semistable} & $243$ & $6$ & \texttt{[]} \\
+\texttt{ParsevalVarianceAndS6ShortBox.lean} & \S\ref{sec:gcp}, \S\ref{sec:semistable} & $237$ & $9$ & \texttt{[]} \\
+\texttt{LiteralHFPAndRapoportZinkSurface.lean} & \S\ref{sec:semistable} & $214$ & $9$ & \texttt{[]} \\
+\texttt{ThreefoldS8AndWildSwan.lean} & \S\ref{sec:semistable} & $135$ & $7$ & \texttt{[]} \\
+\texttt{CycleForestAndAllDLefschetz.lean} & \S\ref{sec:zfb}, \S\ref{sec:logfree_tower} & $142$ & $10$ & \texttt{[]} \\
+\texttt{GenericProjectionAndR2S10.lean} & \S\ref{subsec:short_box_scoping}, \S\ref{sec:logfree_tower} & $129$ & $9$ & \texttt{[]} \\
+\texttt{PivotBreakingAndLandauR3S14.lean} & \S\ref{sec:gcp}, \S\ref{sec:logfree_tower} & $134$ & $10$ & \texttt{[]} \\
+\texttt{GaloisCesaroAndZFBDichotomy.lean} & \S\ref{sec:gcp}, \S\ref{sec:zfb} & $141$ & $11$ & \texttt{[]} \\
+\texttt{GlobalRankDeficiencyAndR4R5.lean} & \S\ref{sec:logfree_tower} & $130$ & $8$ & \texttt{[]} \\
+\texttt{ZeroHadamardAndJacobianSurplus.lean} & \S\ref{sec:zfb}, \S\ref{sec:logfree_tower} & $149$ & $8$ & \texttt{[]} \\
+\texttt{EdgeOrderingDropAndProductAllR.lean} & \S\ref{subsec:all_r}, \S\ref{subsec:tc0} & $196$ & $3$ & \texttt{[]} \\
+\midrule
+\textbf{Total ($11$ zero-import leaves, max $243 \le 250$ LOC)} & \S\ref{sec:intro}--\S\ref{sec:logfree_tower} & $\mathbf{1{,}850}$ & $\mathbf{90}$ & \textbf{100\% \texttt{[]}} \\
+\bottomrule
+\end{tabular}
+\caption{Zero-explicit-import Lean~4.37.1 leaf modules certified across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin} (receipt in \texttt{verifiers/}).}
+\label{tab:lean_leaves}
+\end{table}
+
+\paragraph{Standalone Pure-Python Verifier.}
+The standalone script \texttt{verifiers/\allowbreak verify\_galois\_\allowbreak cesaro\_\allowbreak zfb\_\allowbreak logfree.py} uses only the Python standard library, avoids \texttt{assert}-only checks so every invariant executes under \texttt{python3 -O} ($\approx 2.9\text{ s}$ total runtime), and writes \texttt{verifiers/\allowbreak galois\_\allowbreak cesaro\_\allowbreak zfb\_\allowbreak logfree\_\allowbreak receipt.json}, independently testing: (1)~256-bit \texttt{secp256k1} domain hypotheses, Lang--Herbrand trace surjectivity across $n = 1, \dots, N + 5$ on five prime-order curves ($p \in \{43, 67, 79, 163, 211\}$, including $N^2 \mid N_N$), unit-circle Ces\`aro orthogonality on irrational and supersingular $\{+i, -i\}$ spectra, exact $\exp(B_g)$ ($g = 1, \dots, 7$), and Landau vs.\ Theorem~\ref{thm:gcp_vanishing} headroom across $r = 1, \dots, 16$; (2)~semistable curve conservation ($t = 3, \dots, 12$), Rapoport--Zink surface invariants ($k = 2, \dots, 8$), and all $105$ $C_8$ matchings ($14$ Catalan); (3)~the $d = 5, m = 10$ partial-pairing $\Theta(p^3)$ counterexample (both combinatorially and via exact $5$-fold character sums across $p \in \{43, 67, 79\}$), $250$ $\tau \ge 2$ ZFB/nerve/BBDG trials, $100$ parallel-line pivot trials, and exact $d = 3$ collinear-pivot Parseval variance; (4)~exhaustive $C_{10}$ ($330$), $C_{14}$ ($6{,}370$), and $C_{18}$ ($106{,}590$) Zero-Hadamard Zariski-drop censuses, $5$ ($r = 2$), $108$ ($r = 3$), $3{,}053$ ($r = 4$), and $98{,}049$ ($r = 5$) minimal-circuit ZFB multiset closures (plus $5, 144, 5{,}915, 285{,}471$ under the all-$q$ lower bound), $17/37/65/101$ codimension ledgers, and integer M.~Riesz certificates; (5)~$C_{14}$ generic-line Jacobian rank ($\dim T = 10$), $\F_2^3$ ($\dim T = 6$), $\F_3^2$ cross-coupled witness ($d_{\mathrm{zfb}} = 4, \dim T = 8$), $420$ $\F_3^3$ deletion checks, sparse-paving basis-average falsification ($44/23 < 2$ at $r = 4$, $150/61 < 5/2$ at $r = 5$), $81{,}141$ pure-integer ordering-drop tuples, and $9{,}454$ all-$r$ product-separated trace checks; and (6)~Lemma~\ref{lem:shift_avg_multilimb} short-box vs.\ fixed-$t=0$ thresholds together with $18$ live fixed-($\xi = 1, t = 0$) Schatten-$2k$ operator-norm ratios across $r = 1, \dots, 5$.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

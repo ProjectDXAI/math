@@ -1,0 +1,215 @@
+\begin{thebibliography}{10}
+
+\bibitem{artin1973sga4}
+Michael Artin.
+\newblock Th{\'e}or{\`e}me de finitude pour un morphisme propre; dimension
+  cohomologique des sch{\'e}mas alg{\'e}briques affines.
+\newblock In {\em Th{\'e}orie des Topos et Cohomologie {\'E}tale des
+  Sch{\'e}mas (SGA 4, Tome 3, Expos{\'e} XIV)}, volume 305 of {\em Lecture
+  Notes in Mathematics}, pages 145--167. Springer, 1973.
+
+\bibitem{barton2026paper8}
+T.~J. Barton.
+\newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
+  $p^{1/3}(\log p)^3$ and unconditional exponential circuit lower bounds on
+  compressed elliptic curve public keys.
+\newblock HexagonMath preprint \texttt{hexagon:2612.07418} (DXRG Paper VIII),
+  2026.
+
+\bibitem{barton2026paper21}
+T.~J. Barton.
+\newblock Closed-independent duality, quotient-matroid circuit filtrations, and
+  {Edmonds} intersection bounds for representable matroids.
+\newblock DXRG Paper XXI (companion manuscript),
+  \url{https://github.com/ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper13}
+T.~J. Barton.
+\newblock Curve-fiber reduction, tame arrangement cohomology vanishing, and the
+  unconditional multi-limb tower beyond {$p^{5/16}$} on \texttt{secp256k1}.
+\newblock HexagonMath preprint \texttt{hexagon:2612.08881} (DXRG Paper XIII),
+  2026.
+
+\bibitem{barton2026paper16}
+T.~J. Barton.
+\newblock Log-free binary {Schatten} bounds, antipodal {Brascamp--Lieb}
+  symmetrization, {Dual-Fourier} cube slicing, and concrete multi-quadrillion
+  depth-2 threshold lower bounds on \texttt{secp256k1}.
+\newblock DXRG Paper XVI, \url{https://github.com/ProjectDXAI/math}, 2026.
+
+\bibitem{barton2026paper12}
+T.~J. Barton.
+\newblock Zero-squaring {Weierstrass} zeta-cocycle kangaroo walks,
+  unconditional non-abelian and {Witt}-vector cocycle rigidity, and the exact
+  {$S_{2k}$} completion-triangle barrier on \texttt{secp256k1}.
+\newblock HexagonMath preprint \texttt{hexagon:2612.08041} (DXRG Paper XII),
+  2026.
+
+\bibitem{bbdg1982}
+Alexander~A. Beilinson, Joseph Bernstein, and Pierre Deligne.
+\newblock Faisceaux pervers.
+\newblock In {\em Analyse et Topologie sur les Espaces Singuliers, I (Luminy,
+  1981)}, volume 100 of {\em Ast{\'e}risque}, pages 5--171. Soci{\'e}t{\'e}
+  Math{\'e}matique de France, 1982.
+
+\bibitem{sec2_2010}
+{Certicom Research}.
+\newblock {SEC 2}: Recommended elliptic curve domain parameters, version 2.0.
+\newblock Standards for Efficient Cryptography Group, January 27, 2010,
+  \url{https://www.secg.org/sec2-v2.pdf}, 2010.
+
+\bibitem{crandall1992}
+Richard~E. Crandall.
+\newblock Method and apparatus for public key exchange in a cryptographic
+  system.
+\newblock U.S. Patent 5,159,632, 1992.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{deligne1974weil1}
+Pierre Deligne.
+\newblock La conjecture de {Weil}. {I}.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 43:273--307,
+  1974.
+
+\bibitem{deligne1980weil2}
+Pierre Deligne.
+\newblock La conjecture de {Weil}. {II}.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 52:137--252,
+  1980.
+
+\bibitem{forster2002linear}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{fouvry2001}
+{\'E}tienne Fouvry and Nicholas~M. Katz.
+\newblock A general stratification theorem for exponential sums, and
+  applications.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  540:115--166, 2001.
+
+\bibitem{fulton1998}
+William Fulton.
+\newblock {\em Intersection Theory}.
+\newblock Springer, 2nd edition, 1998.
+
+\bibitem{gohberg1970theory}
+Israel~C. Gohberg and Mark~G. Krein.
+\newblock {\em Theory and Applications of {Volterra} Operators in {Hilbert}
+  Space}.
+\newblock American Mathematical Society, 1970.
+
+\bibitem{goldmann1992majority}
+Mikael Goldmann, Johan H{\aa}stad, and Alexander Razborov.
+\newblock Majority gates vs.\ general weighted threshold gates.
+\newblock {\em Computational Complexity}, 2(4):277--300, 1992.
+
+\bibitem{hajnal1993threshold}
+Andr{\'a}s Hajnal, Wolfgang Maass, Pavel Pudl{\'a}k, M{\'a}ri{\'o} Szegedy, and
+  Gy{\"o}rgy Tur{\'a}n.
+\newblock Threshold circuits of bounded depth.
+\newblock {\em Journal of Computer and System Sciences}, 46(2):129--154, 1993.
+
+\bibitem{heintz1983}
+Joos Heintz.
+\newblock Definability and fast quantifier elimination in algebraically closed
+  fields.
+\newblock {\em Theoretical Computer Science}, 24(3):239--277, 1983.
+
+\bibitem{kanirosen1989}
+Ernst Kani and Michael Rosen.
+\newblock Idempotent relations and factors of {Jacobians}.
+\newblock {\em Mathematische Annalen}, 284(2):307--327, 1989.
+
+\bibitem{katz1993affine}
+Nicholas~M. Katz.
+\newblock Affine cohomological transforms, perversity, and monodromy.
+\newblock {\em Journal of the American Mathematical Society}, 6(1):149--222,
+  1993.
+
+\bibitem{katz2001betti}
+Nicholas~M. Katz.
+\newblock Sums of {Betti} numbers in arbitrary characteristic.
+\newblock {\em Finite Fields and Their Applications}, 7(1):29--44, 2001.
+
+\bibitem{katzmessing1974}
+Nicholas~M. Katz and William Messing.
+\newblock Some consequences of the {Riemann} hypothesis for varieties over
+  finite fields.
+\newblock {\em Inventiones Mathematicae}, 23:73--77, 1974.
+
+\bibitem{landau1903}
+Edmund Landau.
+\newblock {\"U}ber die maximalordnung der permutationen gegebenen grades.
+\newblock {\em Archiv der Mathematik und Physik (3)}, 5:92--103, 1903.
+
+\bibitem{lang1956}
+Serge Lang.
+\newblock Algebraic groups over finite fields.
+\newblock {\em American Journal of Mathematics}, 78(3):555--563, 1956.
+
+\bibitem{marchenko1967distribution}
+Vladimir~A. Marchenko and Leonid~A. Pastur.
+\newblock Distribution of eigenvalues for some sets of random matrices.
+\newblock {\em Mathematics of the USSR-Sbornik}, 1(4):457--483, 1967.
+
+\bibitem{oxley2011matroid}
+James Oxley.
+\newblock {\em Matroid Theory}.
+\newblock Oxford University Press, 2nd edition, 2011.
+
+\bibitem{pichorides1972best}
+Stylianos~K. Pichorides.
+\newblock On the best values of the constants in the theorem of {M. Riesz},
+  {Zygmund} and {Kolmogorov}.
+\newblock {\em Studia Mathematica}, 44(2):165--179, 1972.
+
+\bibitem{rapoportzink1982}
+Michael Rapoport and Thomas Zink.
+\newblock {\"U}ber die lokale {Zetafunktion} von {Shimuravariet{\"a}ten}.
+  {Monodromiefiltration} und verschwindende {Zyklen} in ungleicher
+  {Charakteristik}.
+\newblock {\em Inventiones Mathematicae}, 68(1):21--101, 1982.
+
+\bibitem{riesz1927fonctions}
+Marcel Riesz.
+\newblock Sur les fonctions conjugu{\'e}es.
+\newblock {\em Mathematische Zeitschrift}, 27(1):218--244, 1927.
+
+\bibitem{saito1988}
+Takeshi Saito.
+\newblock Conductor, discriminant, and the {Noether} formula of arithmetic
+  surfaces.
+\newblock {\em Duke Mathematical Journal}, 57(1):151--173, 1988.
+
+\bibitem{saito2017wild}
+Takeshi Saito.
+\newblock The characteristic cycle and the singular support of a constructible
+  sheaf.
+\newblock {\em Inventiones Mathematicae}, 207(2):597--695, 2017.
+
+\bibitem{serre1979local}
+Jean-Pierre Serre.
+\newblock {\em Local Fields}, volume~67 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, 1979.
+
+\bibitem{serre1988algebraic}
+Jean-Pierre Serre.
+\newblock {\em Algebraic Groups and Class Fields}, volume 117 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 1988.
+
+\bibitem{weil1948exponential}
+Andr{\'e} Weil.
+\newblock On some exponential sums.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  34(5):204--207, 1948.
+
+\end{thebibliography}

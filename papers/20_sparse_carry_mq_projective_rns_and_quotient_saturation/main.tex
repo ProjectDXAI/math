@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Sparse Carry-Coupled Boolean-Quadratic Systems over Finite Fields: Riemann-Roch Divisor Compression, Non-Ideal Slope-Window Lifts, Unreduced Projective-RNS Subcube Pruning, and Quotient-Saturation Laws},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\wt}{\operatorname{wt}}
+\emergencystretch=1.5em
+
+\title{\Large\textbf{Sparse Carry-Coupled Boolean-Quadratic Systems over Finite Fields:}\\
+\Large\textbf{Riemann--Roch Divisor Compression, Non-Ideal Slope-Window Lifts,}\\
+\Large\textbf{Unreduced Projective-RNS Subcube Pruning, and Quotient-Saturation Laws}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study sparse carry-coupled Boolean-quadratic (\textsf{MQ}) polynomial systems over prime fields $\F_p$, motivated by base-point-free algebraic encodings of $n$-spin signed dyadic sums on prime-order $j = 0$ elliptic curves ($E_0 : Y^2 = X^3 + 7$) alongside non-associative pathwidth-$2$ Boolean-quadratic controls possessing no underlying group law. Combining constructive solver design with exact algebraic conservation theorems, a six-leaf standalone zero-explicit-import (implicit \texttt{Init}) Lean~4.37.1 formalization ($1{,}262$ comment-stripped active lines across leaves of $160$--$243$ lines, $35$ exported parametric theorems, literal empty axiom footprint \texttt{[]}, verified across four independent kernel checkers), and a deterministic pure-Python $256$-bit verification suite, we establish four main results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Pole Riemann--Roch Multi-Block Compression, Curve-Blind Pathwidth-$2$ Solving, and Sub-$2^{0.50 n}$ / Fast-MM Crossover Laws (Section~\ref{sec:fp_ideal}):} Partitioning $n$ signed spins into $K = \lceil n/w \rceil$ blocks via zero-pole half-carry Riemann--Roch sections in $\calL((w+2)\calO)$ (\texttt{MultiBlockDivisorCarryMQ}$(K, w)$) reduces continuous carry variables at canonical $n = 139$ from $688$ (\texttt{HornerChainBooleanMQ}) and $205$ (\texttt{PairTreeBooleanMQ}) to $87$ ($18 \times 3 + 33$) while Greenberg $\bmod\,p^2$ lifts conserve exact block carry degree $2^{w-1}$. A permutation-invariant curve-blind Boolean-\textsf{MQ} compiler reduces non-group pathwidth-$2$ transitions to backward depressed cubics whose $(0, 1, 3)$-root splitting probabilities $(1/3, 1/2, 1/6)$ form a critical Galton--Watson branching process of mean~$1$ ($10.46$\,s blind solve at $n = 38$, $2.75 \times 10^{11}$ states), while batch-Montgomery dyadic tiling solves blind $256$-bit curve systems through $n = 50$ ($1.1259 \times 10^{15}$ states) in $14.95$\,s ($0.3202\times$ baseline). We prove a sub-$2^{0.50 n}$ four-block Kummer fiber crossover whenever $n/\log_2 p > 2/(1+\mu)$ for $0 < \mu < 0.50$ ($0.4882 n$ at $n = 50$ on prime-order $\F_{p_{31}}$) and a zero-branching single-rail Smirnov $\langle 3, 3, 6 \rangle = 40$ Fast-MM phase law $E_{\mathrm{FMM}}(\lambda, \omega)$ crossing~$1$ sharply at $\lambda_c = (\log_2 p)/n = 1$.
+\item \textbf{Torsion-Free Height-$2$ Atkinson Slope-Window Pulses, Wrap-Quotient Rank Jumps, and Ramified Square-Zero Prony Packets (Section~\ref{sec:non_ideal}):} Across $r$ commuting nilpotent slots $\lambda_j^2 = 0$ over any commutative ring (including torsion rings $\Z/9\Z, \Z/25\Z, \Z/49\Z$ with zero factorial divisions), $3 \times 3$ lower-unitriangular height-$2$ Atkinson slope-window convolutions collapse to $H(z) = \prod_{j=1}^r ((y_j - x_j) + z(z_j - y_j))$ in $\frac{3}{2}r(r-1) + 12r + 6$ ring operations, yielding exact signed Hamming-ball pulses. Canonical $\Z$-lifting $R = pQ + U$ causes the separation-rank-$4$ $\F_p$ Kummer numerator to jump to full rank $1{,}024$ modulo auxiliary primes $q$; $3{,}241$-row $\F_q$ syndromes eliminate $120/120$ tested $\le 16$-lane $\F_p$ fake pseudo-expectations whereas $3{,}465$-lane pools admit $101$-bit $\Z$ fake mixtures; and $48$-byte $K = 5$ ramified $(\Z/q^M\Z)[X,\lambda]/(\lambda^2)$ Prony packets achieve $9.6$~bytes/trajectory ($100\%$ blind recovery across $213$ runs up to $n = 48$).
+\item \textbf{Unreduced Projective-RNS Subcube Pruning, Eisenstein Hexagonal Shadow Separation, and Split-Prime $4$-Product Cubic Spectral Pencils (Section~\ref{sec:projective_rns}):} Propagating unreduced projective Jacobian triples $(X : Y : Z) \in \Z^3$ restores exact ring-homomorphism commutation with $\Z \to \Z/q_i\Z$ and collapses $4$-level $\bmod\,q_i$ Tree Tensor Network (\textsf{TTN}) bond ranks $5.36\times$ ($193 \to 36$) under recursive curve normal form. While single-equation residuals surject onto $\Z/Q_\ell\Z$ iff $Q_\ell \le 2 K_{\max} + 1$, pre-fusing a $20$-bit prime with $16$-bit quotient phase prunes $98.61\%$ of a $30$-bit-quotient subcube at $20$ bits, and lifting to Eisenstein integers $\Z[\omega]$ establishes a sharp $2$D versus $1$D separation: for every $Q \ge 2$, every primitive $1$D shadow of the hexagonal norm disk $N(u, v) \le S(Q) = \lfloor (1 + 3\lfloor Q/2 \rfloor^2)/4 \rfloor$ is onto $\Z/Q\Z$ ($360/360$ at $Q = 19$), whereas for every $Q \ge 9$, $(a, -a) \bmod Q$ ($a = \lfloor Q/3 \rfloor$) requires $N(u, v) \ge 3 a^2 > S(Q)$. Leaf $3$D Gram reduction enforces $27 k^2 \le 64 p^2$ ($-67.71\%$ word products), and split RNS primes $7 z^3 \equiv -1 \pmod q$ diagonalize the quarter-arm cubic spectral pencil $\det(N_+ - \tau D) = 4(\tau^3 + 7)$ into $4$ variable multiplications ($p = 0.001953$ across $n = 30..48$).
+\item \textbf{\'Etale Rademacher--Taylor Boolean-Quadratic SLPs and Universal Quotient-Saturation Laws (Section~\ref{sec:quotient_saturation}):} Shifting $t_i = X_{i-1} - s_{x,i}$ cancels $t_i^3$ identically on $E_0$, yielding an unexpanded quadratic system (\texttt{RTS-QSLP}, $4m = 552$ continuous wires, $5m = 690$ total variables, and $4m + 2 = 554$ carry quadratics at $m = 138$, compressed to $2m - 5 = 271$ continuous wires and $3m - 5 = 409$ total variables in \texttt{Super-BLQ}) with $\Z/6\Z$ cube-root weight covariance, $h$-inversion shared-parent half-tree evaluation, and strictly triangular \'etale wire-Jacobian $\det J_{\mathrm{wires}}(\sigma) = (-1)^m \prod_{i=1}^m t_i \neq 0$. We prove the universal $c$-wire quotient-saturation inequality $\binom{2 c k + d}{d} > \binom{c k + d}{d} \ge 2^{n/2}$, explaining why auxiliary wires and $M$-offset pigeonhole linearizations slash $F_4$/MutantXL solving degree up to $11.5\times$ below Boolean $0.50 n$ ($0.50 n \to 0.0435 n$) while Macaulay column exponents approach $0.50^+$ strictly from above as $\frac{1}{2} + \frac{1}{2\log_2 c}$ (and $\frac{D}{2(D-1)}$ under fixed-degree $q_D = 0$ closure).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Symbolic Computation (\texttt{cs.SC}); Algebraic Geometry (\texttt{math.AG}); Computational Complexity (\texttt{cs.CC}); Number Theory (\texttt{math.NT}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction, Problem Formulation, and Explicit Scope}
+\label{sec:intro}
+
+Solving systems of multivariate quadratic (\textsf{MQ}) polynomials over a prime field $\F_p$ subject to Boolean constraints $s_j^2 - 1 = 0$ is a foundational problem in symbolic computation and algebraic cryptanalysis~\cite{Faugere1999,CourtoisKlimovPatarinShamir2000,JouxVitse2018}. Generic Gr\"obner-basis, Macaulay, XL, and crossbred algorithms treat the input equations as unstructured subspaces of $\F_p[s_0, \dots, s_{n-1}, X_1, \dots, X_M]$, incurring binomial column growth $\binom{n + M + D}{D}$ before exploiting logarithmic merge-tree depth, bounded pathwidth, or projective homogeneity. Conversely, generic collision algorithms such as Pollard's methods~\cite{Pollard1978}, Schroeppel and Shamir's four-list join~\cite{SchroeppelShamir1981}, and subset-sum representation trees~\cite{BeckerCoronJoux2011} treat state transitions as black-box oracles and discard the low-degree algebraic structure of the carry equations.
+
+In this paper we analyze a concrete structural question: given an explicit sparse carry-coupled Boolean-\textsf{MQ} system over $\F_p$ of logarithmic tree depth or bounded pathwidth, under what algebraic and density conditions do Riemann--Roch divisor compressions, non-ideal nilpotent or $q$-adic lifts, unreduced projective residue-number-system (\textsf{RNS}) evaluations, or auxiliary-wire quadratic straight-line programs (\textsf{QSLPs}) beat generic Macaulay elimination or cross below the $2^{0.50 n}$ birthday barrier, and what exact conservation laws govern the unique-witness prime-order regime $n < \log_2 p$?
+
+\subsection{Certified Prime-Order Curve Environments and Boolean-MQ Presentations}
+\label{subsec:presentations}
+
+We evaluate every construction across three certified $p \equiv 7 \pmod{12}$ prime fields admitting prime-order $j = 0$ elliptic curves $E_0 : Y^2 = X^3 + 7$ over $\F_p$, paired with matched-sparsity non-group control systems over the identical primes:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \texttt{field\_17}: $p_{17} = 194119$, with prime curve order $\#E_0(\F_{p_{17}}) = 194917$, base point $G_{17} = (1, 96003)$, and third root of unity $\beta_{17} = 98399$.
+\item \texttt{field\_31}: $p_{31} = 2147509891$ ($\log_2 p_{31} \approx 31.000018$), with prime curve order $\#E_0(\F_{p_{31}}) = 2147602573$, base point $G_{31} = (4, 404919754)$, $\beta_{31} = 1112995005$, and $(-7)^{(p_{31}-1)/3} \not\equiv 1 \pmod{p_{31}}$, supporting direct comparison between the unique-witness ($n < 31$) and multi-witness ($n > 31$) regimes on a prime-order curve.
+\item \texttt{field\_256}: $p_{256} = 2^{256} - 2^{32} - 977$, where $\#E_0(\F_{p_{256}}) = N_{256}$ is a $256$-bit prime, $-7$ is a cubic non-residue modulo $p_{256}$, and the canonical unique-witness width is $n = 139 < \log_2 p_{256} \approx 256$ (encoding keys in $[2^{139}, 2^{140})$ via centered signed dyadic spins $s_0, \dots, s_{138} \in \{-1, +1\}$, or equivalently $m = 138$ signed steps around an anchor $C_0$).
+\end{enumerate}
+
+Given public anchor points $P_0, \dots, P_{n-1} \in E_0(\F_p)$ ($P_j = (x_j, y_j)$) and a public target $T = (x_T, y_T)$, the signed dyadic relation $\sum_{j=0}^{n-1} s_j P_j = T$ ($s_j \in \{-1, +1\}$) compiles into four zero-parasitic-root $\F_p$ polynomial families plus one non-group control family:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{\texttt{HornerChainBooleanMQ}$(n)$:} Sequential pathwidth-$2$ affine carry chain introducing $2(n - 2)$ internal carry coordinates $(X_j, Y_j)$ and $3(n - 1)$ doubling/chord auxiliaries $(\mu_{j+1}, U_{j+1}, \lambda_j)$, totaling $5n - 7 = 688$ continuous $\F_p$ variables, $139$ Boolean spins, and $n + 5(n - 1) = 829$ degree-$2$ equations at $n = 139$.
+\item \textbf{\texttt{PairTree\allowbreak BooleanMQ}$(n)$:} Balanced binary merge tree of depth $\lceil \log_2 n \rceil$ ($8$ leaf levels and $7$ merge layers at $n = 139$), pairing quadratic parity wires $w_u = s_a s_b$ at the $\lfloor n/2 \rfloor = 69$ leaf-pair nodes with intermediate carry coordinates across the remaining $68$ internal merges prior to root closure, totaling $205$ continuous $\F_p$ variables, $208$ Boolean and parity variables, and $415$ degree-$2$ equations at $n = 139$.
+\item \textbf{\texttt{MultiBlock\allowbreak Divisor\allowbreak CarryMQ}$(K, w)$:} Cross-level Riemann--Roch divisor compression partitioning $n$ spins into $K = \lceil n/w \rceil$ blocks of even width $w$ via half-carry points $[2]C_r = \sum_{a=0}^{w-1} s_{r w + a} P_{r w + a}$ (Theorem~\ref{thm:multiblock}). At $n = 139$ with $(K, w) = (18, 8)$, each block requires only $w/2 - 1 = 3$ local divisor coordinates and the outer three-arm Kummer tree requires $2K - 3 = 33$ carry abscissas, compressing continuous variables to $18 \times 3 + 33 = 87$.
+\item \textbf{\texttt{RTS-QSLP}$(m)$ and \texttt{Super-BLQ}$(m)$:} Unexpanded Rademacher--Taylor quadratic straight-line programs around a center anchor $C_0$ over $m = n - 1 = 138$ signed steps (Section~\ref{sec:quotient_saturation}), cancelling cubic $t_i^3$ chord terms identically in $4m = 552$ continuous wires ($5m = 690$ total variables, $4m + 2 = 554$ carry quadratics, $5m + 2 = 692$ total equations) and compressing via ordinate elimination to $2m - 5 = 271$ continuous wires ($3m - 5 = 409$ total variables).
+\item \textbf{\texttt{Synthetic\allowbreak NonGroup\allowbreak Pathwidth2\allowbreak BooleanMQ}$(n)$:} Non-associative pathwidth-$2$ quadratic transition
+\begin{equation}
+  X_j = X_{j+1}^2 + a_j Y_{j+1} + b_j s_j, \qquad Y_j = X_{j+1} Y_{j+1} + c_j X_j + d_j s_j,
+  \label{eq:nongroup}
+\end{equation}
+with $s_j^2 - 1 = 0$ and deterministic constants $(a_j, b_j, c_j, d_j) \in (\F_p^\times) \times \F_p^3$. System~\eqref{eq:nongroup} possesses zero group law, zero curve constant $b_E = 7$, and zero tree-rebracketing associativity, providing a matched control separating general pathwidth-$2$ \textsf{MQ} behavior from genus-$1$ curve identities.
+\end{itemize}
+
+\paragraph{Explicit Mathematical Scope.}
+Every blind solver benchmark in this study operates under a strict public-input contract receiving only field parameters, polynomial triples or public curve targets, and an exact integer state cap $C = \lfloor 2^{\mu n} \rfloor$, paired on every rung with an out-of-hypercube unsatisfiable (\texttt{UNSAT}) control ($0$ false positives). On the constructive side, we prove and verify sub-$2^{0.50 n}$ time when $n/\log_2 p > 2/(1+\mu)$ ($0 < \mu < 0.50$) via four-block Kummer fiber bucketing (Theorem~\ref{thm:fiber_crossover}), $T \cdot S^2 = \Theta(2^n)$ subgroup bucketing on composite-order curves, sub-$2^n$ zero-branching witness recovery when $\lambda = (\log_2 p)/n < 1$ via Smirnov Fast-MM trace duals (Theorem~\ref{thm:fastmm_phase}), and substantial finite arithmetic compressions ($87$ carry variables, $9.6$~bytes/trajectory ramified Prony packets, $5.36\times$ $\bmod\,q_i$ \textsf{TTN} rank drop, $98.61\%$ pre-fused strip pruning, $-67.71\%$ leaf Gram word products, and $4$-product split-prime spectral merges). Conversely, every lower bound proved here is an exact conservation statement for a specified algebraic or streaming representation class (Greenberg $\bmod\,p^2$ carry degree $2^{w-1}$, $3{,}465$-lane $101$-bit $\Z$ moment matching, single-equation partial-\textsf{RNS} surjection below $2 K_{\max} + 1$, two-stream memory-capped page rescanning $T \cdot S = \Omega(2^n)$, and degree-$d$ Macaulay quotient saturation $\binom{2 c k + d}{d} > 2^{n/2}$). Unrestricted Boolean circuit lower bounds ($\mathsf{TC}^0$ or $\mathsf{P/poly}$) and $k \ge 3$-party Number-on-Forehead communication bounds lie outside our proved scope, and generic prime-order discrete-logarithm complexity on \texttt{field\_256} remains $\Theta(2^{0.50 n})$.
+
+\section{Pure \texorpdfstring{$\F_p$}{Fp}-Ideal Regime: Divisor Compression, Curve-Blind Pathwidth-2 Solving, and Crossover Laws}
+\label{sec:fp_ideal}
+
+\subsection{Zero-Pole Riemann--Roch Multi-Block Divisor Compression and Greenberg Carry Floor}
+
+Eliminating intermediate affine slopes across an entire $n$-spin sum via Semaev summation polynomials~\cite{Semaev2004} produces a single relation of exponential degree $2^{n-2}$, whereas binary carry trees retain $O(n)$ intermediate coordinates. Fusing local Riemann--Roch divisor sections (cf.\ square-root V\'elu splitting~\cite{Velusqrt2020} and elliptic nets~\cite{Stange2011}) with a three-arm outer Kummer tree balances degree against variable count with zero spurious poles.
+
+\begin{theorem}[Zero-Pole Multi-Block Divisor Compression and Greenberg Block Carry Floor]
+\label{thm:multiblock}
+Let $E_0 : Y^2 = X^3 + 7$ over $\F_p$ have odd prime group order $N = \#E_0(\F_p)$, let $w = 2 d_{\mathrm{loc}} + 2 \ge 4$ be an even block width, and partition $n$ signed anchor points $s_j P_j$ into $K = \lceil n/w \rceil$ blocks (padding the final block by fixed constants if $w \nmid n$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Zero-pole half-carry divisor parameterization:} Since $\gcd(2, N) = 1$, each block sum admits a unique half-carry point $C_r \in E_0(\F_p)$ satisfying $[2] C_r = \sum_{a=0}^{w-1} s_{r w + a} P_{r w + a}$. By Riemann--Roch on $E_0$, the principal divisor $\sum_{a=0}^{w-1} [s_{r w + a} P_{r w + a}] + 2[-C_r] - (w + 2)[\calO]$ is cut out by a unique monic section $f_r(X, Y) = U_r(X) + Y V_r(X) \in \calL((w + 2)\calO)$ with $\deg U_r = w/2 + 1$ (monic) and $\deg V_r \le w/2 - 1$, parameterized after fixing the top coefficients from $-C_r$ by $d_{\mathrm{loc}} = w/2 - 1$ internal divisor coordinates and satisfying the exact norm identity
+\begin{equation}
+  U_r(X)^2 - (X^3 + 7) V_r(X)^2 \;=\; \bigl(X - x(C_r)\bigr)^2 \prod_{a=0}^{w-1} \bigl(X - x(P_{r w + a})\bigr).
+  \label{eq:rr_norm}
+\end{equation}
+Merging the $K$ block half-carries $C_0, \dots, C_{K-1}$ against the half-target $T_{1/2} = [2^{-1} \bmod N] T$ via $(2, 2, 2)$ Kummer biquadratics on three balanced arms closed at the root by the $4$-point $\calL(4\calO)$ parabola determinant $\det_{1 \le i \le 4} [1,\, X_i,\, Y_i,\, X_i^2] = 0$ introduces $2K - 3$ outer carry variables, yielding $K(w/2 - 1) + 2K - 3$ continuous variables in total ($18 \times 3 + 33 = 87 < 205 < 688$ at $n = 139, K = 18, w = 8$, formalized in \texttt{multiblock\_\allowbreak compression\_\allowbreak and\_\allowbreak leaf\_\allowbreak block\_\allowbreak optimality}).
+\item \emph{Greenberg $\bmod\,p^2$ block carry conservation:} For generic anchors $P_0, \dots, P_{w-1} \in E_0(\F_p)$ whose $2^w$ signed sums lie in $E_0(\F_p) \setminus \{\calO\}$ with $2^{w-1}$ distinct abscissas (modulo overall negation $s \mapsto -s$), eliminating the $w/2 - 1$ local divisor variables inside $\F_p[s_{r w}, \dots, s_{r w + w - 1}, X_r]$ yields a minimal monic carry polynomial $\Phi_r(X_r)$ of exact degree $2^{w-1}$. Adjoining $\bmod\,p^2$ Kodaira--Spencer / Greenberg lift quadrics~\cite{Greenberg1961} preserves degree $2^{w-1}$ because every Boolean spin assignment lifts uniquely to the canonical Greenberg point $[2]\tau(C_r) = \sum_{a=0}^{w-1} s_{r w + a} \tau(P_{r w + a})$ on the $p$-adic Greenberg transform of $E_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\deg\bigl(\sum_{a=0}^{w-1} [s_{r w + a} P_{r w + a}] + 2[-C_r]\bigr) = w + 2 \ge 6$ and $\sum s_{r w + a} P_{r w + a} + 2(-C_r) = \calO$ in the group law of $E_0$, Abel--Jacobi and Riemann--Roch ($\dim \calL((w+2)\calO) = w + 2$) yield a unique up-to-scalar function $f_r \in \calL((w+2)\calO)$ with those exact zeros and sole pole at $\calO$, eliminating finite spurious poles. Taking the $\F_p(X)$-norm from $\F_p(E_0)$ to $\F_p(X)$ gives~\eqref{eq:rr_norm}. Of the $(w/2 + 1) + (w/2) = w + 1$ non-leading coefficients of $(U_r, V_r)$, enforcing the double zero of $f_r$ at $-C_r$ imposes $2$ linear conditions, while matching the remaining polynomial coefficients of the degree-$(w + 2)$ norm identity~\eqref{eq:rr_norm} nonlinearly eliminates the remaining $w/2$ coefficients of $U_r$ in terms of $x(C_r)$ and the $d_{\mathrm{loc}} = w/2 - 1$ local coordinates of $V_r$ (yielding local block equations of degree $> 2$ for $w \ge 4$, which quadratize via $O(w)$ local auxiliary wires when a pure degree-$2$ presentation is desired). Three balanced binary Kummer arms over $K$ leaves introduce $(K_1 - 1) + (K_2 - 1) + (K_3 - 1) = K - 3$ internal abscissas plus $K$ leaf half-carry abscissas ($2K - 3$ total carry variables) closed at the root by $\det[1, X_i, Y_i, X_i^2] = 0$ in $\calL(4\calO)$.
+
+(2) Under generic anchors, the $2^w$ Boolean points partition into $2^{w-1}$ negation pairs $\pm s$, giving $2^{w-1}$ distinct values of $x(C_r) \in \F_p$; any univariate polynomial in $X_r$ vanishing across all fiber projections over $\{-1, +1\}^w / \{\pm 1\}$ must vanish on all $2^{w-1}$ distinct abscissas and hence has degree at least $2^{w-1}$. Because the minimal Greenberg lift $\tau : E_0(\F_p) \to G_2(E_0)(\F_p)$ is an injective group homomorphism into the length-$2$ Witt scheme~\cite{Greenberg1961}, every Boolean assignment satisfies the $\bmod\,p^2$ lift equations uniquely without pruning any of the $2^{w-1}$ fibers.
+\end{proof}
+
+At $n = 20$, \texttt{MultiBlock\allowbreak Divisor\allowbreak CarryMQ} cuts active Carry-Dixon resultant columns to $2{,}048$ ($8.42\times$ fewer than single-block divisor elimination and $352\times$ fewer than \texttt{PairTree\allowbreak BooleanMQ}). Under the single-page memory cap $C = \lfloor 2^{12 n / 25} \rfloor = \lfloor 2^{0.48 n} \rfloor$, the inequality $(2^{n/2 - 1})^{25} \le 2^{12 n}$ holds for every even $n \le 50$ ($25 \times 24 = 600 \le 600$, giving exact cap $2^{24} = 16{,}777{,}216$ states at $n = 50$) and fails first at $n = 52$ ($25 \times 25 = 625 > 624$). Exploiting multi-depth dyadic remainder tiling with shared Montgomery batch inversion ($3.5$ $\F_p$ multiplications per state), our blind $256$-bit solver solves all $18$ consecutive even rungs $n = 16..50$ ($2^{50} = 1.1259 \times 10^{15}$ Boolean states) on \texttt{field\_256} in $14.95$\,s total across $36$ paired \texttt{SAT}/\texttt{UNSAT} runs ($128.92$\,M $\F_p$ operations at $n = 50$, or $0.3202\times$ of $12 \cdot 2^{0.50 n}$, reaching $0.2266\times$ at $n = 46$).
+
+\subsection{Curve-Blind Boolean-MQ Compilation and Galton--Watson Pathwidth-2 Branching}
+
+Does sub-$2^n$ solving on sparse carry systems require hardcoded elliptic-curve addition laws? We prove and verify that it does not via a general curve-blind sparse Boolean-\textsf{MQ} compiler accepting only raw quadratic triples $(c, v_a, v_b)$ over $\F_p$ ($64/64$ random variable- and equation-permutation invariance tests passed). The compiler quotients Boolean spins $s_j^2 \to 1$ and parity wires $w + c s_i s_j = 0$ in $R_{\mathrm{bool}} = \F_p[s_0, \dots, s_{n-1}]/(s_0^2 - 1, \dots, s_{n-1}^2 - 1)$, discovers tree and path separators on the primal incidence graph, checks binary merge associativity via $24$ Schwartz--Zippel trials before rebracketing, and runs local $7$-variable symbolic elimination.
+
+\begin{proposition}[Critical Galton--Watson Branching of Non-Group Pathwidth-$2$ Systems]
+\label{prop:galton_watson}
+In the non-associative pathwidth-$2$ system~\eqref{eq:nongroup} with $a_j \in \F_p^\times$, eliminating $Y_{j+1} = a_j^{-1}(X_j - X_{j+1}^2 - b_j s_j)$ from the second transition equation yields the backward depressed cubic
+\begin{equation}
+  X_{j+1}^3 - (X_j - b_j s_j) X_{j+1} + a_j(Y_j - c_j X_j - d_j s_j) \;=\; 0.
+  \label{eq:depressed_cubic}
+\end{equation}
+Under uniform heuristic independence of off-witness coefficients $(\alpha, \beta) \in \F_p^2$ ($p \ge 5$), $z^3 - \alpha z + \beta$ splits over $\F_p$ into $(0, 1, 3)$ distinct roots with limiting frequencies $(1/3, 1/2, 1/6) + O(p^{-1})$ (by Chebotarev / $S_3$ cycle proportions), forming a critical Galton--Watson branching process of mean $\frac{1}{3}\cdot 0 + \frac{1}{2}\cdot 1 + \frac{1}{6}\cdot 3 = 1$ per fixed spin choice $s_j \in \{-1, +1\}$. Consequently, across $k$ backward steps with $2$ spin choices per state, the expected frontier size is $\mathbb{E}[|L_k|] = 2^k(1 + O(k/p))$ on random \texttt{UNSAT} targets and $\mathbb{E}[|L_k|] = 2^{k+1} - 1 + O(k 2^k / p) = \Theta(2^k)$ on single-witness \texttt{SAT} targets.
+\end{proposition}
+
+\begin{proof}
+Eliminating $Y_{j+1}$ directly gives~\eqref{eq:depressed_cubic}. Over $\F_p$, an off-witness state spawns an expected $2(1 + O(p^{-1}))$ children across $s_j \in \{\pm 1\}$, immediately giving $\mathbb{E}[|L_k|] = 2^k(1 + O(k/p))$ when no witness is present. On a single-witness \texttt{SAT} target, at each step the planted state $(x_j^*, y_j^*)$ produces $1$ planted child $x_{j+1}^*$ on $s_j^*$ together with its depressed quadratic cofactor $z^2 + x_{j+1}^* z + (x_{j+1}^{*2} - \alpha) = 0$ (whose discriminant $4\alpha - 3 x_{j+1}^{*2}$ is a nonzero square modulo~$p$ with probability $\frac{1}{2} + O(p^{-1})$, yielding $1 + O(p^{-1})$ expected spurious roots) plus $1 + O(p^{-1})$ expected roots on $-s_j^*$. Thus the off-witness count $O_k$ ($O_0 = 0$) satisfies $\mathbb{E}[O_{k+1}] = 2\,\mathbb{E}[O_k] + 2 + O(2^k/p)$, solving to $\mathbb{E}[|L_k|] = 1 + \mathbb{E}[O_k] = 2^{k+1} - 1 + O(k 2^k / p)$.
+\end{proof}
+
+On $256$-bit \texttt{field\_256}, coupling $k$-step backward depressed-cubic Frobenius root extraction ($\gcd(z^p - z, f(z))$) with $(n - k)$-step forward state tables solves blind \texttt{SAT} and \texttt{UNSAT} instances of non-group \texttt{SyntheticNonGroupPathwidth2BooleanMQ}$(38)$ ($2.7488 \times 10^{11}$ Boolean states, $110$ variables, $112$ quadratics) in $10.46$\,s and $12.63$\,s, using $878\times$ fewer field operations than Bi-Graded Macaulay already at $n = 12$.
+
+\subsection{Four-Block Kummer Fiber Crossover and Smirnov Fast-MM Phase Law}
+
+Two constructive mechanisms cross below $2^{0.50 n}$ or eliminate branching whenever the spin density $n / \log_2 p$ exceeds sharp thresholds:
+
+\begin{theorem}[Four-Block Kummer Fiber Density Crossover]
+\label{thm:fiber_crossover}
+Partition $n$ Boolean spins into four blocks $A + B = D' - C$ ($D' = T - D$) over a prime-order curve $E_0(\F_p)$ under memory budget $S = 2^{\mu n}$ ($0 < \mu < 0.50$). For any fixed $\F_p$-rational fiber point $P_0 = (x_0, y_0) \in E_0(\F_p)$, the Kummer biquadratic
+\[
+  K(X_A, X_B, x_0) \;=\; (X_A - x_0)^2 X_B^2 - 2\bigl((X_A + x_0) X_A x_0 + 14\bigr) X_B + X_A^2 x_0^2 - 28(X_A + x_0) \;=\; 0
+\]
+has discriminant $\Delta(X_B, x_0) = 16 y_0^2 (X_B^3 + 7) = (4 y_0 Y_B)^2$, factoring over $\F_p$ on every rational point $(X_B, Y_B) \in E_0(\F_p)$ into the two translated diagonals $X_A = x(\pm P_0 - B)$ and enabling $O(1)$ amortized batch-inverted probes per streamed state. Under heuristic pairwise uniformity across $\#E_0(\F_p) = \Theta(p)$, sweeping $K_{\mathrm{fib}} = \Theta(\max(1, p^2 / 2^n))$ fibers beats two-block $T \cdot S = 2^n$ whenever $n / \log_2 p > 4/3$, matches exponent $0.50 n$ at $n / \log_2 p = 2 / (1 + \mu)$, and achieves asymptotic time exponent strictly below $0.50 n$ whenever
+\begin{equation}
+  \frac{n}{\log_2 p} \;>\; \frac{2}{1 + \mu}.
+  \label{eq:fiber_crossover}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By symmetry of $K(X_A, X_B, x_0)$ in $(X_A, X_B)$, the discriminant in $X_A$ is $(2[(X_B + x_0) X_B x_0 + 14])^2 - 4(X_B - x_0)^2(X_B^2 x_0^2 - 28(X_B + x_0)) = 16(x_0^3 + 7)(X_B^3 + 7) = (4 y_0 Y_B)^2$. Partition the $n$ spins across the full range $0 < \mu < 1/2$ into static blocks $n_A = n_C = \mu n$ and streamed blocks $n_B = n_D = (\frac{1}{2} - \mu) n$ ($n_A + n_B = n_C + n_D = n/2$). Because the static hash tables for $X_A$ and $X_C$ ($2^{\mu n}$ entries each) do not depend on $P_0$, they are built once in $O(2^{\mu n})$ time and space ($< 2^{0.50 n}$ since $\mu < 1/2$). On each fiber $P_0$, streaming every $B$ ($|B| = 2^{(1/2 - \mu)n}$) evaluates $X_A = x(\pm P_0 - B)$ in $O(1)$ amortized multiplications via batch inversion against the static $X_A$ table (and analogously streams $D'$ against $X_C$), yielding $\Theta(2^{n/2}/p)$ matches per half and $\Theta(2^n / p^2)$ four-way collisions per fiber. Sweeping $K_{\mathrm{fib}} = \Theta(\max(1, p^2 / 2^n))$ fibers costs $\Theta\bigl(2^{\mu n} + \max(1, p^2 / 2^n) \cdot 2^{(1/2 - \mu)n}\bigr)$, which is strictly below $2^{n/2}$ whenever $\mu < 1/2$ and $p^2 \cdot 2^{-(1/2 + \mu)n} < 2^{n/2}$, i.e.\ $n/\log_2 p > 2/(1 + \mu)$.
+\end{proof}
+
+At $\mu = 0.25$, threshold~\eqref{eq:fiber_crossover} equals $1.60$. On certified prime-order \texttt{field\_31} ($p_{31} = 2147509891$, $\log_2 p_{31} \approx 31.000018$), $n = 50$ satisfies $50 / \log_2 p_{31} = 1.6129 > 1.60$, recovering planted witnesses in $111$ fibers at measured exponent $0.4882 n$ ($0.0554\times$ baseline) under $0.28 n$ memory; at $n = 62$ ($n / \log_2 p_{31} = 2.0000$), a single fiber solves all $305$ non-Boolean carry quadratics ($367$ total equations including $s_j^2 - 1 = 0$) of \texttt{HornerChainBooleanMQ}$(62)$ in $53.24$\,ms. By contrast, canonical \texttt{field\_256} at $n = 139$ has $139 / 256 = 0.5430 < 1.60$, where random fibers contain $O(2^n / p^2) \ll 1$ pairs.
+
+\begin{theorem}[Single-Rail Smirnov Fast-MM Characteristic Phase Law]
+\label{thm:fastmm_phase}
+Coupling a $40$-product cyclic trace dual of Smirnov's $\langle 3, 3, 6 \rangle$ rectangular matrix-multiplication tensor~\cite{Smirnov2013} over $\Z[1/2]$ (rectangular exponent $\frac{1}{3}\omega_{\mathrm{Smirnov}} = \log(40)/\log(54) \approx 0.924767$) with Fermat zero-indicators $\prod_{\ell=1}^{r} (1 - F_\ell^{p-1})$ across $r = \lceil (n + 4)/\log_2 p \rceil$ small-characteristic polynomial rails recovers unique planted Boolean witnesses via single-rail inner isolation with zero branching and zero integer lifting in asymptotic time exponent
+\begin{equation}
+  E_{\mathrm{FMM}}(\lambda, \omega) \;=\; \min\!\left(1,\; \max\!\left(\frac{\omega}{3},\; \frac{(\omega - 1) + (3 - \omega)\lambda}{2}\right)\right), \qquad \lambda \;=\; \frac{\log_2 p}{n}.
+  \label{eq:fastmm}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Partition the $n$ Boolean spins into two outer blocks of size $\alpha n$ and one middle block of size $(1 - 2\alpha)n$ ($0 < \alpha \le 1/3$). Zero-branching unique isolation of the middle state $j \in [0, 2^{(1 - 2\alpha)n})$ within a single characteristic-$p$ moment rail ($p = 2^{\lambda n}$) requires $p \ge 2^{(1 - 2\alpha)n}$, i.e.\ $\lambda \ge 1 - 2\alpha$, or $\alpha \ge \frac{1 - \lambda}{2}$. For $\lambda \in (0, 1/3]$, choosing the balanced split $\alpha = 1/3$ across $O(1/\lambda)$ rails evaluates $2^{n/3} \times 2^{n/3} \times 2^{n/3}$ contractions in exponent $\omega/3$. For $\lambda \in [1/3, 1)$, enforcing the tight unique-isolation boundary $\alpha(\lambda) = \frac{1 - \lambda}{2} \in (0, 1/3]$ gives middle pre-contraction cost $2^{(1 - 2\alpha)n} = 2^{\lambda n}$ and single-rail rank-$p$ Fast-MM cost $p \cdot 2^{(\omega - 1)\alpha n} = 2^{(\lambda + (\omega - 1)\frac{1 - \lambda}{2})n}$, whose exponent $\lambda + (\omega - 1)\frac{1 - \lambda}{2} = \frac{(\omega - 1) + (3 - \omega)\lambda}{2} \ge \lambda$ interpolates continuously from $\frac{\omega}{3}$ at $\lambda = 1/3$ to $1$ at $\lambda_c = 1$ (since $3 - \omega > 0$ for $\omega < 3$), capped at~$1$ for $\lambda \ge 1$.
+\end{proof}
+
+Complementarily, expanding random linear combinations $\prod_{\tau=1}^{t} (1 - G_\tau(s)^{p-1})$ directly in $R_{\mathrm{bool}} = \F_p[s]/(s_j^2 - 1)$ via the Razborov--Smolensky + Fast Walsh--Hadamard Transform (\textsf{FWHT}) polynomial method~\cite{LokshtanovPaturiTamakiWilliamsYu2017} (without matrix multiplication) achieves the binary-entropy exponent $1 - \eta^*(p, 2)$ solving $H_2\bigl(\frac{2(p - 1)}{\log_2 p}\eta\bigr) = 1 - \eta$, yielding non-branching small-prime exponents $0.8812 n$ ($p = 3$), $0.9065 n$ ($p = 5$), $0.9213 n$ ($p = 7$), $0.9442 n$ ($p = 13$), and $0.9675 n$ ($p = 31$). Both polynomial-method routes cross~$1$ sharply at $\lambda_c = 1$ ($\log_2 p \ge n$): once a single $\F_p$ equation has Fermat degree $p - 1 \ge 2^n$, indicator expansion exceeds $2^n$, and on \texttt{field\_256} ($p_{256} - 1 \equiv 2 \pmod 4$), $3.5$-multiplication batch-Montgomery inversion beats subproduct-tree multipoint evaluation~\cite{KedlayaUmans2011} across all $n \le 256$ ($7 \cdot 2^k + 530 < 3 \cdot 2^k k^2$ for all $k \ge 4$).
+
+\paragraph{Pure $\F_p$-Ideal Conservation Floors.}
+Alongside Greenberg block carry degree conservation (Theorem~\ref{thm:multiblock}(2)), two structural mechanisms enforce $\Omega(2^{0.50 n})$ across tested pure $\F_p$-ideal relaxations on unique-witness \texttt{field\_256}: (a) over $\F_p$, affine weights $\sum c_\alpha \equiv 1 \pmod p$ carry no cone positivity $c_\alpha \ge 0$, allowing explicit $16$-trajectory $\F_p$ fake pseudo-expectations on live $n = 139$ that satisfy all local ideal relations up to separator-cut degree $d_{\mathrm{dual}}(n, k) = \lceil (2^k + 2^{n-k})/3 \rceil$ ($3 d \ge 2^{0.50 n}$ after Rank-$1$ Hankel relinearization); and (b) exhaustive audit across all $654{,}729{,}075$ labeled $12$-site binary tree topologies confirms that every tree layout of the terminal reciprocal tensor requires a dense vertex of size $\ge 4{,}096$.
+
+\section{Non-Ideal Lifted Regime: Height-2 Atkinson Pulses, Wrap-Quotient Rank Jumps, and Ramified Prony Packets}
+\label{sec:non_ideal}
+
+Working purely inside $\F_p$-ideals identifies $p$ with $0$, erasing integer magnitude, quotient wraps, and $q$-adic valuations at auxiliary primes $q \neq p$. Motivated by commuting nilpotent slot algebras $\lambda_j^2 = 0$, Hensel--Hasse idempotent projections, and Baxter--Atkinson slope-window factorizations~\cite{Atkinson1963,Rota1969}, we next lift sparse carry-coupled systems outside the $\F_p$ polynomial ideal.
+
+\subsection{Division-Free Height-2 Atkinson Slope Windows and Torsion-Ring Hamming Pulses}
+
+Consider $r$ commuting nilpotent slots $\lambda_1, \dots, \lambda_r$ ($\lambda_j^2 = 0$) over an arbitrary commutative ring $A$ (including prime-power torsion rings such as $\Z/9\Z, \Z/25\Z, \Z/49\Z$ where $3!, 5!, 7!$ are non-invertible). Let each slot carry a $3 \times 3$ lower-unitriangular height-$2$ transition matrix with diagonal state weights $(x_j, y_j, z_j) \in A^3$.
+
+\begin{theorem}[Division-Free Height-$2$ Atkinson Convolution, Hasse Projector, and Hamming-Ball Pulse]
+\label{thm:atkinson}
+Let $A$ be any commutative ring with $1$ (formalized in \texttt{Atkinson\allowbreak Nilpotent\allowbreak And\allowbreak Sensors.lean}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact polynomial histogram collapse:} Across $r$ height-$2$ slots with triple sequence $s = [(x_1, y_1, z_1), \dots, (x_r, y_r, z_r)]$, the multicolor slope-window transition sum from state~$0$ to state~$2$ evaluates without division via the one-pass linear-factor convolution
+\begin{equation}
+  H_s(z) \;=\; \prod_{j=1}^{r} \bigl((y_j - x_j) + z(z_j - y_j)\bigr) \;\in\; A[z],
+  \label{eq:atkinson_hist}
+\end{equation}
+using $\frac{3}{2}r(r-1) + 12r + 6$ ring operations ($r(r + 5) + 4$ multiplications, or $20{,}020$ products at $r = 139$) and $r + 1$ ring words (\texttt{polyEval\_\allowbreak mulLinear}, \texttt{atkinsonHist\_\allowbreak eval\_\allowbreak factorization}).
+\item \emph{Torsion-free Hasse $k = 2$ idempotent and square-zero jet inversion:} For every idempotent $m \in A$ ($m^2 = m$), the integer-coefficient Hasse polynomial $P(m) = 3 m^2 - 2 m^3$ satisfies $P(m) = m$ and first derivative $P^{[1]}(m) = 6 m - 6 m^2 = 0$ (\texttt{hasse\_\allowbreak idempotent\_\allowbreak k2\_\allowbreak cring}). In the square-zero jet ring $A[\lambda]/(\lambda^2)$, $(0, b)^2 = (0, 0)$ and $(1, b)(1, -b) = (1, 0)$ for all $b \in A$ (\texttt{square\_\allowbreak zero\_\allowbreak jet\_\allowbreak nilpotent\_\allowbreak and\_\allowbreak inv}).
+\item \emph{Exact Hamming-weight concentration and ball indicator:} For any Boolean vectors $X, Y \in \{0, 1\}^r$, substituting $(x_j, y_j, z_j) = (X_j,\, 1 - Y_j,\, 1 - X_j)$ into~\eqref{eq:atkinson_hist} yields $(y_j - x_j, z_j - y_j) = (1 - 2 X_j, 0)$ whenever $X_j = Y_j$ and $(0, 1 - 2 X_j)$ whenever $X_j \neq Y_j$. Consequently, $100\%$ of $H_s(z)$ concentrates on the single monomial $z^{\wt(X \oplus Y)}$:
+\[
+  H_s(z) = \Bigl(\prod_{j=1}^{r} (1 - 2 X_j)\Bigr) z^{\wt(X \oplus Y)}, \quad
+  \sum_{m=0}^{B} [z^m] H_s(z) =
+  \begin{cases}
+    \prod_{j=1}^{r} (1 - 2 X_j), & \wt(X \oplus Y) \le B,\\
+    0, & \wt(X \oplus Y) > B,
+  \end{cases}
+\]
+producing an exact division-free signed Hamming-ball threshold indicator over any torsion ring $A$ (\texttt{atkinson\_\allowbreak hamming\_\allowbreak pulse\_\allowbreak exact}, \texttt{atkinson\_\allowbreak hamming\_\allowbreak threshold\_\allowbreak indicator}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By induction on $r$, appending slot $(a_r, b_r) = (y_r - x_r, z_r - y_r)$ updates the coefficient vector $c \mapsto a_r \cdot c + z \, b_r \cdot c$, whose evaluation at $z \in A$ satisfies $\mathrm{eval}(a_r c + z b_r c, z) = (a_r + b_r z) \mathrm{eval}(c, z)$ by ring distributivity alone.
+(2) If $m^2 = m$, then $m^3 = m^2 m = m^2 = m$, so $3 m^2 - 2 m^3 = 3 m - 2 m = m$ and $6 m - 6 m^2 = 0$; in $A[\lambda]/(\lambda^2)$, $(1 + b\lambda)(1 - b\lambda) = 1 + (b - b)\lambda = 1$.
+(3) Case analysis on $(X_j, Y_j) \in \{0, 1\}^2$ gives $(1 - Y_j - X_j) + z(1 - X_j - (1 - Y_j)) = (1 - 2 X_j)$ when $X_j = Y_j$ (multiplying degree~$m$ by $1 - 2 X_j$) and $(1 - 2 X_j) z$ when $X_j \neq Y_j$ (shifting degree $m \mapsto m + 1$ and multiplying by $1 - 2 X_j$). Thus $[z^m] H_s(z)$ vanishes for all $m \neq \wt(X \oplus Y)$ and equals $\prod_{j=1}^r (1 - 2 X_j)$ at $m = \wt(X \oplus Y)$, so summing coefficients $0 \le m \le B$ yields the exact indicator of $\wt(X \oplus Y) \le B$.
+\end{proof}
+
+While $948$--$1{,}138$ shifted Atkinson Hamming shells isolate a $12$-spin ($4{,}096$-state) face against radius-$3$ perturbations, disjoint minimal signed pair-swap trades on full $128$-site \texttt{PairTree} and $48$-site \texttt{MultiBlock} arms annihilate any polynomial-size bank of shifted Hamming centers.
+
+\subsection{Wrap-Quotient Rank Jump \texorpdfstring{$R = p Q + U$}{R = p Q + U} Under Canonical \texorpdfstring{$\Z$}{Z}-Lifting}
+
+Why do low-rank $\F_p$ cross-arm polynomials lose tensor compressibility as soon as internal carry nodes are reduced modulo $p$ and observed modulo an auxiliary prime $q \neq p$?
+
+\begin{proposition}[Canonical Wrap-Quotient Rank Jump]
+\label{prop:wrap_rank_jump}
+Let $R(s_L, s_R) = K(x_L, x_R, x_T) + 2 y_L y_R$ be the target-coupled unnormalized root numerator across a half-cut $(s_L, s_R)$ with canonical $\F_p$ limb representatives $x_L, y_L, x_R, y_R \in [0, p)$ and $x_L^2 \bmod p, x_R^2 \bmod p \in [0, p)$. Over $\F_p$, $R(s_L, s_R) \bmod p$ has separation rank at most $4$ (spanned on the left by $\{1, x_L, x_L^2 \bmod p, y_L\}$). Decompose the integer evaluation over $\Z$ as
+\begin{equation}
+  R_{\Z}(s_L, s_R) = p \, Q(s_L, s_R) + U(s_L, s_R), \quad U(s_L, s_R) \in [0, p), \quad Q(s_L, s_R) = \lfloor R_{\Z}(s_L, s_R) / p \rfloor.
+  \label{eq:wrap_decomp}
+\end{equation}
+Projected modulo an auxiliary prime $q \neq p$ (such as $q = 65521$), $p Q \equiv R_{\Z} - U \pmod q$ couples the piecewise step discontinuities $\lfloor R_{\Z}/p \rfloor$, causing both $U \bmod q$ and $Q \bmod q$ to jump from rank~$4$ to full rank~$16$ on $16 \times 16$ cuts and full rank $1{,}024$ on $1024 \times 1024$ minors of live $n = 139$.
+\end{proposition}
+
+Proposition~\ref{prop:wrap_rank_jump} (verified directly on $16 \times 16$ \texttt{field\_256} cuts in Suite~4 of our Python verifier) pinpoints the algebraic root cause: reducing modulo $p$ at internal tree nodes injects the full-rank non-polynomial quotient $Q = \lfloor R_{\Z}/p \rfloor$, destroying $\bmod\,q^M$ ring homomorphism commutation.
+
+\subsection{Adelic Finite-Field Syndromes, Large-Support Fake Measures, and Ramified Prony Packets}
+
+We next analyze whether coupling $\F_p$ seam moments to auxiliary prime-power congruences $3^N, 5^N, 7^N$ and exact integer wrap quotients eliminates fake pseudo-expectations. On a two-coset integer support $H\Z \cup (H\Z + 1)$ with power-sum moments vanishing modulo $M = p H^N$ through degree $d$ ($k = \lceil d/2 \rceil$, odd prime $p > 2 H k + 1$, and $P_k = \frac{1}{2} H^k (2k)!/k!$), Theorem~6.1 of~\cite{barton2026paper1} proves the universal divisibility floor $B_0 = \gcd(M, P_k) \mid Y(\nu)$ on the class-$1$ coset imbalance $Y(\nu)$ together with the unconditional norm bound $\|\nu\|_2^2 \ge \|\nu\|_1 \ge 2 B_0$, and shows that under the odd-$H$ hypothesis ($v_2(M) \le v_2(P_k)$, satisfied in particular by odd $H = 105 = 3 \cdot 5 \cdot 7$), $B_0 = B_1 = B = \gcd(M, 105^k (2k)!/k!)$ gives the exact attainable imbalance lattice $B\Z$, sharp minimum projected coset norm $2 B^2$, and minimum $\ell_1$ / $\ell_2^2$ norm floor $2 B$ (exceeding $2^{256}$ at $d = 61$).
+
+How does this two-coset exponential norm floor interact with multi-lane trajectory pools on $n = 139$?
+
+\begin{theorem}[Division-Free Sparse Cut Isolation, Small-Pool $\F_q$ Elimination vs.\ Large-Pool $\Z$ Fake Mixtures, and Ramified Prony Packets]
+\label{thm:sensors_and_prony}
+Let $A$ be a commutative ring (\texttt{Atkinson\allowbreak Nilpotent\allowbreak And\allowbreak Sensors.lean}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Division-free sparse support weight isolation:} Over any commutative ring $A$, two-lane moments $M_0 = w_0 + w_1$, $M_1 = w_0 y_0 + w_1 y_1$ satisfy $y_1 M_0 - M_1 = w_0(y_1 - y_0)$ and shifted cut coupling $(u(x - y)) t + y(u t) = u(x t)$, and over any integral domain $A$ (\texttt{IDomain A}), vanishing power-sum moments through degree $s$ on $s + 1$ pairwise distinct support points force every support weight to vanish without field division (\texttt{sparse\_\allowbreak cut\_\allowbreak moment\_\allowbreak shift}, \texttt{sparse\_\allowbreak support\_\allowbreak weight\_\allowbreak isolation}). Embedding $q$-adic digits of $X + p Y$ ($q \in \{3, 5, 7\}$) into finite extension fields $\F_q[T]/(f)$ ($3{,}241$ packed syndrome rows) rejects $120/120$ tested $\le 16$-lane $\F_p$ fake supports across all precisions $q^N$.
+\item \emph{Large-support $101$-bit $\Z$ fake mixtures:} Once the candidate trajectory pool expands to $3{,}465$ genuine live $n = 139$ left-arm trajectories (exceeding the $3{,}241$-row $\F_q$ rank and even an expanded $8{,}874$-row prime-power sensor matrix across primes $2$ through $37$, coupled with $30$ exact $\Z$ equalities covering $15$ pole moments, $12$ spin expectations, and the $3$ exact integer wrap quotients $\lfloor x^2/p \rfloor, \lfloor x y/p \rfloor, \lfloor y^2/p \rfloor$), homogeneous integer lattice kernel search recovers exact signed $\Z$ fake mixtures of $100$--$101$-bit $\ell_1$ norm, and bilateral trajectory pools restore strictly positive bounded-denominator fake measures.
+\item \emph{Ramified square-zero Prony superposition packets:} Over $\Z/3^{20}\Z \times \Z/5^{13}\Z \times \Z/7^{11}\Z$, packing $K = 5$ unlabeled $256$-bit trajectories $(r_i, \mathrm{tag}_i)$ ($0 \le i < 5$, $\mathrm{tag}_i \in [0, q^{M_{\mathrm{tag}}})$) into a single square-zero jet polynomial
+\begin{equation}
+  \mathcal{P}(X, \lambda) \;=\; A(X) - \lambda B(X) \;\in\; (\Z/q^M\Z)[X, \lambda]/(\lambda^2), \qquad
+  A(X) = \prod_{i=0}^{4} (X - r_i),
+  \label{eq:prony_packet}
+\end{equation}
+updated online via $(A_{k+1}, B_{k+1}) = \bigl((X - r_k) A_k,\, (X - r_k) B_k + \mathrm{tag}_k A_k\bigr)$, stores $10$ $32$-bit limbs plus an $8$-byte header ($48$ bytes total, or $9.6$~bytes per trajectory). At every member root $r_i$, $A(r_i) \equiv 0 \pmod{q^M}$ and $B(r_i) \equiv \mathrm{tag}_i \, A'(r_i) \pmod{q^M}$ with $v_q(B(r_i)) \ge v_q(A'(r_i)) = \sum_{j \neq i} v_q(r_i - r_j)$; whenever total collision valuation satisfies $\sum_{j \neq i} v_q(r_i - r_j) \le M - M_{\mathrm{tag}}$, deflating $q^{v_q(A'(r_i))}$ recovers $\mathrm{tag}_i \equiv (B(r_i)/q^{v_q})(A'(r_i)/q^{v_q})^{-1} \pmod{q^{M - v_q}}$ (and hence modulo $q^{M_{\mathrm{tag}}}$) losslessly across ramified $q$-adic root clusters.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Direct expansion gives $y_1(w_0 + w_1) - (w_0 y_0 + w_1 y_1) = w_0(y_1 - y_0)$ and $(u(x - y)) t + y(u t) = u(x t)$; over an integral domain, inductive application of $\mathcal{M}_i(\mathrm{cut}_y(\nu)) + y\,\mathcal{M}_i(\nu) = \mathcal{M}_{i+1}(\nu)$ eliminates one support atom per step and cancels nonzero factors $x - y_j \neq 0$.
+(2) With $3{,}465$ columns and integer right-hand sides bounded by $\mathrm{poly}(p)$, Siegel's lemma over the underdetermined prime-power congruence and $30$-row $\Z$-equality system guarantees nonzero integer kernel vectors once column count exceeds effective constraint rank, realized constructively at $100$--$101$ bits of $\ell_1$ norm.
+(3) By induction on $k$, $B_{k+1}(r_k) = \mathrm{tag}_k A_k(r_k) = \mathrm{tag}_k A_{k+1}'(r_k)$, while for $i < k$, $A_k(r_i) = 0$ implies $B_{k+1}(r_i) = (r_i - r_k) B_k(r_i) = (r_i - r_k) \mathrm{tag}_i A_k'(r_i) = \mathrm{tag}_i A_{k+1}'(r_i)$. When $v_q = \sum_{j \neq i} v_q(r_i - r_j) \le M - M_{\mathrm{tag}}$, $A'(r_i)/q^{v_q}$ is a unit modulo $q^{M - v_q}$ with $M - v_q \ge M_{\mathrm{tag}}$ (e.g.\ $3^{16} > 4.3 \times 10^7$ at $M = 20, M_{\mathrm{tag}} = 16, v_3 \le 4$), recovering $\mathrm{tag}_i$ uniquely.
+\end{proof}
+
+Across $213$ blind \texttt{SAT}/\texttt{UNSAT} runs up to $n = 48$ ($50$\,M$+$ packets/s in C++20), the $48$-byte $K = 5$ ramified Prony engine achieved $100\%$ witness recovery and $0$ false positives while cutting resident table memory per trajectory to $9.6$~bytes.
+
+\section{Unreduced Projective-RNS Subcube Pruning, Eisenstein Hexagonal Shadow Separation, and Split-Prime Spectral Pencils}
+\label{sec:projective_rns}
+
+Proposition~\ref{prop:wrap_rank_jump} showed that internal $\bmod\,p$ carry reductions inject the full-rank wrap quotient $Q = \lfloor R_{\Z}/p \rfloor$. We eliminate all internal $\bmod\,p$ reductions by propagating unreduced projective Jacobian triples $(X : Y : Z) \in \Z^3$ (representing affine $(X/Z^2, Y/Z^3)$ whenever $Z \not\equiv 0 \pmod p$) across balanced merge trees directly in an \textsf{RNS} prime bank $\{q_1, \dots, q_L\}$~\cite{Kawamura2000}.
+
+\subsection{Homomorphism Commutation and \texorpdfstring{$5.36\times$}{5.36x} Recursive TTN Bond-Rank Collapse}
+
+\begin{theorem}[Unreduced Projective-RNS Homomorphism Commutation and Recursive Curve Normal Form]
+\label{thm:projective_rns_hom}
+Let $\phi : A \to B$ be any homomorphism of commutative rings (\texttt{ProjectiveRNS\allowbreak And\allowbreak Surjection.lean}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Zero-wrap Jacobian tree commutation and Level-$1$ $Z$-invariance:} The unreduced Jacobian addition law
+\begin{equation}
+\begin{aligned}
+  U_1 &= X_1 Z_2^2, & U_2 &= X_2 Z_1^2, & H &= U_2 - U_1,\\
+  R &= Y_2 Z_1^3 - Y_1 Z_2^3, & X_3 &= R^2 - H^3 - 2 U_1 H^2, & Z_3 &= H Z_1 Z_2
+\end{aligned}
+\label{eq:jac_merge}
+\end{equation}
+(with $Y_3 = R(U_1 H^2 - X_3) - Y_1 Z_2^3 H^3$) and cross-arm residual $E_{L,R} = X_L Z_R^2 - X_R Z_L^2$ commute identically with $\phi$ across arbitrary merge-tree topologies (\texttt{unreduced\_\allowbreak jac\_\allowbreak merge\_\allowbreak commutes\_\allowbreak hom}, \texttt{cross\_\allowbreak arm\_\allowbreak residual\_\allowbreak commutes\_\allowbreak hom}). Moreover, on symmetric signed leaf lifts $(x_j, s_j y_j, 1)$ ($s_j \in \{-1, +1\}$), the Level-$1$ coordinate $Z_{12} = x_2 - x_1$ is completely invariant under all four spin assignments $(s_1, s_2) \in \{-1, +1\}^2$ (\texttt{symmetric\_\allowbreak leaf\_\allowbreak level1\_\allowbreak z\_\allowbreak spin\_\allowbreak invariant}).
+\item \emph{Recursive parent-power curve normal form:} Whenever a node $(X, Y, Z) \in A^3$ satisfies the exact curve relation $Y^2 = X^3 + b_E Z^6$, every even ordinate power $Y^{2k} = (X^3 + b_E Z^6)^k$ reduces polynomially, and folding the curve-projected Jacobian merge (which intentionally discards $p$-divisible integer leaf defects $\Delta = p m_P \in p\Z$ via $Y^2 \to X^3 + b_E Z^6$ over $\Z$, altering $\bmod\,q_i$ residues while preserving both $\bmod\,p$ witness divisibility $\widetilde{E}(s) \in p\Z$ and $\phi$-commutation) commutes identically with $\phi$ (\texttt{recursive\_\allowbreak curve\_\allowbreak even\_\allowbreak power\_\allowbreak reduction}, \texttt{projected\_\allowbreak tree\_\allowbreak fold\_\allowbreak commutes\_\allowbreak hom}). Across $4$-level projective trees, this drops $\bmod\,q_i$ Tree Tensor Network (\textsf{TTN}) separation ranks from $2 / 5 / 25 / 193$ (literal lift) to $2 / 4 / 15 / 91$ (local node projection) and $2 / 4 / 12 / 36$ ($5.36\times$ drop under top-down weight-homogeneous recursive pullback; Figure~\ref{fig:ttn_collapse}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every operation in~\eqref{eq:jac_merge}, $E_{L,R}$, and the curve-projected merge $(X, Y, Z)$ is a polynomial in $\{+,\,-,\,\times\}$ with integer coefficients, so $\phi$ distributes across every node by structural induction on the merge tree. At leaves $Z_1 = Z_2 = 1$, $U_1 = x_1, U_2 = x_2$, whence $Z_{12} = (x_2 - x_1) \cdot 1 \cdot 1$ is independent of $(s_1, s_2)$. Replacing $Y_1^2, Y_2^2$ at each internal level by $X_i^3 + b_E Z_i^6$ modulo the curve-ideal congruence leaves each node linear in $Y_{\mathrm{node}}$, bounding the active $\bmod\,q_i$ bond space across depth~$1..4$ cuts to $2, 4, 12, 36$ basis functions (verified over $q \in \{257, 65521\}$).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/fig3_ttn_bond_rank_collapse.pdf}
+  \caption{Exact $\bmod\,q_i$ Tree Tensor Network (\textsf{TTN}) separation rank ($q \in \{257, 65521\}$) across four projective binary-tree cut depths. Recursive parent-power curve normal form reduces the leaf-adjacent bond rank $5.36\times$ from $193$ to $36$ while preserving exact $\bmod\,q_i$ ring commutation.}
+  \label{fig:ttn_collapse}
+\end{figure}
+
+Expanding static signed-digit transfer matrices against pre-centered radix powers $\lambda_s = \mathrm{center}(B^s, p)$ further compresses full $n = 139$ quarter-arm coordinates from $75$ down to $22$ $32$-bit \textsf{RNS} primes ($276$ bits) and compresses a $16$-row nonadjacent-binary determinant to a certified quotient span of $87.78$~bits ($3$-prime rejection onset).
+
+\subsection{Partial-RNS Surjection Threshold vs.\ Pre-Fused Strip and Eisenstein Hexagonal Separation}
+
+Can a single unreduced projective residual $E(s) \in \Z$ (testing $E(s) = k p$ with $|k| \le K_{\max}$) prune candidate subcubes after just one or two small \textsf{RNS} primes $q_1, q_2$? Theorem~\ref{thm:rns_surjection} proves an exact necessary and sufficient surjection barrier for single equations, while Theorem~\ref{thm:eisenstein_shadow} and the pre-fused circular strip show how $2$D and high-low phase coupling break strictly below that threshold.
+
+\begin{theorem}[IFF Single-Equation Partial-RNS Surjection Threshold]
+\label{thm:rns_surjection}
+Let $Q_\ell = \prod_{i=1}^\ell q_i \ge 1$ satisfy $\gcd(p, Q_\ell) = 1$, and let $I_{K_{\max}} = [-K_{\max}, K_{\max}] \cap \Z$ be the admissible quotient interval of cardinality $2 K_{\max} + 1$. Then multiplication by $p$ maps $I_{K_{\max}}$ surjectively onto $\Z/Q_\ell\Z$ if and only if
+\begin{equation}
+  Q_\ell \;\le\; 2 K_{\max} + 1
+  \label{eq:rns_surjection}
+\end{equation}
+(\texttt{partial\_\allowbreak rns\_\allowbreak surjection\_\allowbreak iff} in \texttt{ProjectiveRNSAndSurjection.lean}). Consequently, single-equation partial-\textsf{RNS} residues reject zero candidates whenever $Q_\ell \le 2 K_{\max} + 1$, whereas for $Q_\ell > 2 K_{\max} + 1$ heuristic off-witness survival decays as $(2 K_{\max} + 1) / Q_\ell$.
+\end{theorem}
+
+\begin{proof}
+Since $\gcd(p, Q_\ell) = 1$, multiplication by $p$ is a bijection on $\Z/Q_\ell\Z$. Thus $\{k p \bmod Q_\ell : k \in I_{K_{\max}}\} = \Z/Q_\ell\Z$ holds iff $I_{K_{\max}}$ hits every residue class modulo $Q_\ell$. Because $I_{K_{\max}}$ consists of $2 K_{\max} + 1$ consecutive integers, it covers all $Q_\ell$ residue classes modulo $Q_\ell$ if and only if $2 K_{\max} + 1 \ge Q_\ell$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig2_rns_pruning_phase_transition.pdf}
+  \caption{Multi-level partial-\textsf{RNS} candidate survival across cumulative modulus bit-width $\log_2 Q_\ell$ on \texttt{field\_31}. Single-equation unreduced $3$-arm ($E_3$) and $4$-arm ($E_4$) residuals remain at $100\%$ survival until crossing $\log_2(2 K_{\max} + 1)$ ($31.58$ and $124.00$~bits), whereas the pre-fused high-low circular strip $J \bmod (R q_1)$ prunes $98.61\%$ of an $18$-spin ($30.0$-bit quotient) subcube already at $20$~bits.}
+  \label{fig:rns_phase}
+\end{figure}
+
+Coupling two arithmetic projections breaks below the single-equation threshold $Q_\ell = 2 K_{\max} + 1$ via two distinct mechanisms:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Pre-fused high-low circular strip:} Precombining a single $20$-bit prime $q_1 = 1{,}048{,}573$ with $16$-bit rounded quotient phase $R = 2^{16}$ into centered $J \equiv R(p^{-1} H \bmod q_1) - \mathrm{round}(R H / p) \pmod{R q_1}$ vanishes identically whenever $H = k p$ ($|k| \le K_{\max}$, and stays within $\pm 1$ rounding tolerance when summing pre-fused half-arm values) while pruning $98.61\%$ of a $262{,}144$-candidate ($30.0$-bit quotient) subcube at $20$~bits where both marginals alone retain $100\%$ (Figure~\ref{fig:rns_phase}).
+\item \textbf{Eisenstein $\Z[\omega]$ hexagonal norm-disk versus $1$D shadow separation:} Lifting $\F_p$ leaves ($p \equiv 1 \pmod 3$) into $\Z[\omega]/(\pi)$ ($\omega^2 + \omega + 1 = 0$, $N(\pi) = p$) constrains valid Eisenstein quotients $K = u + v\omega$ to a hexagonal norm disk $N(u, v) = u^2 - u v + v^2 \le D$.
+\end{itemize}
+
+\begin{theorem}[Eisenstein $2$D Hexagonal Norm-Disk vs.\ $1$D Scalar-Shadow Separation]
+\label{thm:eisenstein_shadow}
+Equip $\Z[\omega]$ ($\omega^2 + \omega + 1 = 0$) with the multiplicative norm $N(u, v) = u^2 - u v + v^2$ (\texttt{eisenstein\_\allowbreak norm\_\allowbreak multiplicative} in \texttt{EisensteinHexagonalShadow.lean}). For any integer modulus $Q \ge 2$, set $h = \lfloor Q/2 \rfloor$ and define the $1$D surjection norm threshold
+\begin{equation}
+  S(Q) \;=\; \left\lfloor \frac{1 + 3 h^2}{4} \right\rfloor.
+  \label{eq:eisenstein_sq}
+\end{equation}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal $1$D shadow surjection ($Q \ge 2$):} For every $Q \ge 2$, every primitive $1$D linear projection $\pi_{a,b}(u, v) = a u + b v \bmod Q$ ($\gcd(a, b, Q) = 1$) maps the hexagonal norm disk $\mathcal{D}_{S(Q)} = \{(u, v) \in \Z^2 : u^2 - u v + v^2 \le S(Q)\}$ surjectively onto $\Z/Q\Z$.
+\item \emph{Strict $2$D hexagonal hole above $S(Q)$ ($Q \ge 9$):} Let $a_3 = \lfloor Q/3 \rfloor$. For every integer $Q \ge 9$ (as well as $Q \in \{3, 6, 7\}$, and across the infinite split family $Q = 12 t + 1, 12 t + 7$ for all $t \ge 1$), every $(u, v) \in \Z^2$ congruent to $(a_3, -a_3) \pmod Q$ satisfies
+\begin{equation}
+  N(u, v) \;\ge\; 3 a_3^2 \;>\; S(Q)
+  \label{eq:eisenstein_hole}
+\end{equation}
+(coordinate-marginal surjectivity $u, v \bmod q$ and joint $(a, -a) \bmod q$ exclusion at odd $q = 2(b + c) + 1$ formalized in \texttt{hexagonal\_\allowbreak 1d\_\allowbreak marginals\_\allowbreak with\_\allowbreak 2d\_\allowbreak hole} and \texttt{hexagonal\_\allowbreak infinite\_\allowbreak family\_\allowbreak 12t\_\allowbreak plus\_\allowbreak 1}). Thus the joint $2$D residue $(a_3, -a_3) \bmod Q$ is completely excluded from $\mathcal{D}_{S(Q)}$ while every $1$D marginal projection retains $100\%$ of $\Z/Q\Z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Embed $\Z[\omega] \subset \R^2$ with Euclidean squared length $\|(u, v)\|^2 = N(u, v) = u^2 - u v + v^2$ (covolume $\frac{\sqrt{3}}{2}$). Since $\gcd(a, b, Q) = 1$, $L = \ker(\pi_{a,b}) \subset \Z[\omega]$ is an index-$Q$ sublattice of covolume $\det L = \frac{\sqrt{3}}{2} Q$. Let $(\mathbf{b}_1, \mathbf{b}_2)$ be a Gauss--Lagrange reduced basis of $L$ with $A = N(\mathbf{b}_1) \le B = N(\mathbf{b}_2)$ and $m = 2|\langle \mathbf{b}_1, \mathbf{b}_2 \rangle| \in [0, A] \cap \Z$, so $4 A B - m^2 = 3 Q^2$ and $3 A^2 \le 3 Q^2 \implies A \le Q$. If $A = 1$, multiplication by the unit $\mathbf{b}_1^{-1} \in \Z[\omega]^\times$ preserves $N$ and maps $\mathbf{b}_1 \mapsto (1, 0)$, reducing $\pi_{a,b}$ up to $(\Z/Q\Z)^\times$ scaling to $v \bmod Q$; for any centered residue $c \in [-h, h]$, choosing $u = \lfloor (c + 1)/2 \rfloor$ gives $N(u, c) \le \lfloor (1 + 3 c^2)/4 \rfloor \le S(Q)$. If $A > 1$, then $3 \le A \le Q$ (since $N(u, v) \neq 2$ on $\Z^2$), and the squared Voronoi covering radius of $L$ is the squared circumradius of the acute triangle $(0, \mathbf{b}_1, \mathbf{b}_2)$:
+\[
+  R_{\mathrm{cov}}^2 \;=\; \frac{A B (A + B - m)}{3 Q^2} \;=\; \frac{(3 Q^2 + m^2)\bigl(3 Q^2 + (2 A - m)^2\bigr)}{48 A Q^2}.
+\]
+At $Q = 3$ ($A = 3$), $12 B - m^2 = 27$ forces $m = B = 3$ and $R_{\mathrm{cov}}^2 = 1 = S(3)$. For all $Q \ge 4$ and $0 \le m \le A \le Q$, expanding the numerator gives $f(m) - f(0) = m(2 A - m)[m(2 A - m) - 6 Q^2] \le 0$ (since $m(2 A - m) \le A^2 \le Q^2 < 6 Q^2$), so $R_{\mathrm{cov}}^2 \le \frac{4 A^2 + 3 Q^2}{16 A} \le \max\!\left(\frac{12 + Q^2}{16},\, \frac{7 Q}{16}\right) \le S(Q)$, guaranteeing a point of $\mathcal{D}_{S(Q)}$ in every coset of $\Z[\omega]/L \cong \Z/Q\Z$.
+
+(2) Write $Q = 3 a_3 + r$ ($r \in \{0, 1, 2\}$) and $(u, v) = (a_3 + Q x,\, -a_3 + Q y)$ ($x, y \in \Z$). Note $4 N(u, v) = (2 u - v)^2 + 3 v^2 = (2 v - u)^2 + 3 u^2$. At $(x, y) = (0, 0)$, $N(a_3, -a_3) = 3 a_3^2$. If $y \neq 0$, then $|v| \ge 2 a_3 + r \ge 2 a_3$ ($y \ge 1$) or $|v| \ge 4 a_3 + r \ge 2 a_3$ ($y \le -1$), so $4 N(u, v) \ge 3 v^2 \ge 12 a_3^2$; symmetrically, if $x \neq 0$, $|u| \ge 2 a_3$ gives $4 N(u, v) \ge 3 u^2 \ge 12 a_3^2$, proving $N(u, v) \ge 3 a_3^2$ for all $(x, y) \in \Z^2$. For $Q \in \{9, 10, 11\}$ ($a_3 = 3, h \le 5$), $S(Q) \le 19 < 27 = 3 a_3^2$; for all $Q \ge 12$ ($a_3 \ge 4, h \le \frac{3 a_3 + 2}{2}$), $12 a_3^2 - (1 + 3 h^2) \ge \frac{21 a_3^2 - 36 a_3 - 16}{4} \ge \frac{48 a_3 - 16}{4} \ge 44 > 0$, hence $3 a_3^2 > S(Q)$.
+\end{proof}
+
+At $Q = 19$, $S(19) = 61 < 3 \cdot 6^2 = 108$: all $360/360$ primitive $1$D projections surject onto $\Z/19\Z$ ($0\%$ pruned), whereas $\mathcal{D}_{61}$ covers $223/361$ ($61.77\%$) of $(\Z/19\Z)^2$, excluding $38.23\%$ of joint $2$D residues (and excluding $36.21\%$ at $Q = 31, S(31) = 169 < 300$, with $960/960$ primitive $1$D projections onto, verified in Suite~6; across $32$-subcube multi-prime \texttt{field\_256} benchmarks, $2$D Eisenstein disks prune $31.94\%$ uniformly and $88.93\%$ under row conditioning while every $1$D shadow prunes $0\%$).
+
+\subsection{Leaf Gram Gauge \texorpdfstring{$27 k^2 \le 64 p^2$}{27 k\^2 <= 64 p\^2} and Split-Prime 4-Product Cubic Spectral Pencils}
+
+\begin{theorem}[Leaf $3$D Gram Gauge and Split-Prime $4$-Product Cubic Spectral Pencil]
+\label{thm:spectral_and_gram}
+Let $A$ be a commutative ring (\texttt{SpectralPencilAndLeafGram.lean}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Leaf $3$D Gram quotient reduction:} Applying $3$-coordinate lattice reduction independently to each leaf difference row $(x_i - x_0, y_i - y_0, x_i^2 - x_0^2) \bmod p$ of the $4$-point $\calL(4\calO)$ parabola determinant (scaling row~$i$ by a unit $u_i \in \F_p^\times$ into a short vector $r_i \in \Z^3$ of covolume $p^2$ and squared Euclidean norm $\|r_i\|_2^2 \le \frac{4}{3} p^{4/3}$) preserves vanishing modulo~$p$ ($E_{\mathrm{red}} = \det[r_1, r_2, r_3] = k p$) while Hadamard's inequality enforces
+\begin{equation}
+  27 k^2 \;\le\; 64 p^2 \quad \text{over } \Z, \qquad 8 N(K) \;\le\; 27 p \quad \text{over } \Z[\omega]
+  \label{eq:leaf_gram}
+\end{equation}
+(\texttt{leaf\_\allowbreak gram\_\allowbreak reduced\_\allowbreak length}, \texttt{leaf\_\allowbreak gram\_\allowbreak ordinary\_\allowbreak and\_\allowbreak eisenstein\_\allowbreak quotients}), shrinking the signed quotient span from $\sim 514$ bits to $257.62$ bits and cutting native $32$-bit word multiplications on the $24$-spin $3$-arm \texttt{field\_256} search by $67.71\%$ ($456.39$\,M vs.\ $1{,}413.44$\,M for $\F_p$, $0.1020$\,s vs.\ $0.3631$\,s).
+\item \emph{Split-prime $4$-product cubic spectral pencil:} Merging quarter-arm vectors $(a, b, c, d)$ and $(r, s, t, u)$ into signed chord numerators $N_\pm = E \pm O$ ($E = 2 b_E a r + c s + b t$, $O = -2 d u$) and common denominator $D = c r + a t - 2 b s$ defines a $4 \times 4$ bilinear pencil with
+\begin{equation}
+  \det(N_+ - \tau D) \;=\; 4(\tau^3 + b_E) \;=\; 4(\tau^3 + 7) \quad (b_E = 7)
+  \label{eq:pencil_det}
+\end{equation}
+(and $\det(N_- - \tau D) = -4(\tau^3 + b_E)$; \texttt{cubic\_\allowbreak spectral\_\allowbreak pencil\_\allowbreak det}). Over $\F_{p_{256}}$ (where $-7 \notin (\F_{p_{256}}^\times)^3$), simultaneous evaluation of $(N_+, N_-, D)$ requires at least $5$ variable products ($\ge 6$ on non-group paths). Over any split \textsf{RNS} prime $q \nmid 42$ admitting three distinct roots $z_1, z_2, z_3 \in \F_q$ of $7 z^3 + 1 \equiv 0 \pmod q$ (so $\sum z_k \equiv \sum z_k^2 \equiv 0$ and $7 \sum z_k^3 \equiv -3 \pmod q$), setting
+\begin{equation}
+  L_{z_k}(a, b, c) \;=\; a + z_k b - \frac{z_k^2}{2} c, \qquad m_k \;=\; \frac{14}{3}\, L_{z_k}(a, b, c)\, L_{z_k}(r, s, t) \pmod q
+  \label{eq:spectral_diag}
+\end{equation}
+recovers $E \equiv m_1 + m_2 + m_3$, $D \equiv z_1 m_1 + z_2 m_2 + z_3 m_3$, and $O \equiv -2 d u \pmod q$ in the exact minimum of $4$ variable multiplications (\texttt{split\_\allowbreak prime\_\allowbreak four\_\allowbreak product\_\allowbreak channels}). Under $64\times$ anisotropic even-wire weighting $X = 4096(a^2 + b^2 + c^2) + d^2$, the fourth-order Gram invariant satisfies $729 X^4 \le 4096 V$ (\texttt{anisotropic\_\allowbreak fourth\_\allowbreak order\_\allowbreak gram}), compressing the blind \texttt{field\_256} bank from $15/13$ to $14/12$ $32$-bit split primes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) A $3$D lattice of determinant $p^2$ ($p \ge 3$) has Hermite constant $\gamma_3 = 2^{1/3} < \frac{4}{3}$, giving shortest nonzero squared length $\lambda_1^2 \le \gamma_3 (p^2)^{2/3} = 2^{1/3} p^{4/3} < \frac{4}{3} p^{4/3} < p^2$. Since every nonzero vector in $p\Z^3$ has squared norm $\ge p^2$, $r_i \notin p\Z^3$ forces $u_i \in \F_p^\times$; multiplying across three reduced rows gives $k^2 p^2 = (\det[r_1, r_2, r_3])^2 \le \|r_1\|_2^2 \|r_2\|_2^2 \|r_3\|_2^2 \le \frac{64}{27} p^4$, hence $27 k^2 \le 64 p^2$ (and analogously $8 N(K) \le 27 p$ over $\Z[\omega]$).
+
+(2) In block coordinates $(a, b, c \mid d)$, $N_+ - \tau D = \mathrm{diag}\bigl(\begin{psmallmatrix} 2 b_E & 0 & -\tau \\ 0 & 2\tau & 1 \\ -\tau & 1 & 0 \end{psmallmatrix},\, [-2]\bigr)$, whose $3 \times 3$ even block has determinant $2 b_E(0 - 1) - \tau(0 - (-2\tau^2)) = -2(\tau^3 + b_E)$; multiplying by the $1 \times 1$ odd block entry $-2$ gives $4(\tau^3 + b_E)$ (and $+2$ for $N_-$ gives $-4(\tau^3 + b_E)$). Expanding $\sum_{k=1}^3 L_{z_k}(a,b,c) L_{z_k}(r,s,t)$ using $\sum_{k=1}^3 1 = 3$, $\sum z_k = \sum z_k^2 = 0$, $\sum z_k^3 = -3/7$, and $\sum z_k^4 = -\frac{1}{7}\sum z_k = 0$, only the $z_k^0$ term $a r$ and the $z_k^3$ cross-term $-\frac{1}{2}(b t + c s)$ survive, giving $3 a r + \frac{3}{14}(c s + b t) = \frac{3}{14} E$; similarly, in $\sum_{k=1}^3 z_k L_{z_k} L_{z_k}$, only the $z_k^3$ coefficient $b s - \frac{1}{2}(c r + a t)$ survives multiplication by $-\frac{3}{7}$, giving $\frac{3}{14}(c r + a t - 2 b s) = \frac{3}{14} D$. Nonsingularity of $N_+$ ($\det = 28$) forbids $< 4$ products over any ring. Over $\F_{p_{256}}$ ($\mathrm{char} \neq 2$), any $M$-product algorithm for $(N_+, N_-, D)$ computes $(E, D, O)$; since $O = -2 d u \neq 0$, some product $p_M = \ell_M(a,b,c,d)\rho_M(r,s,t,u)$ has $\mathrm{coeff}_d(\ell_M) \neq 0$, and substituting $d$ to set $\ell_M \equiv 0$ eliminates $p_M$ while leaving $(E, D)$ intact in $M - 1$ products. Because $D_{\mathrm{even}}$ is nonsingular and $\tau^3 + 7$ has no root in $\F_{p_{256}}$, $(E_{\mathrm{even}}, D_{\mathrm{even}})$ is not simultaneously diagonalizable by $3$ rank-$1$ products (Winograd/Ja'Ja'), forcing $M - 1 \ge 4$ and $M \ge 5$.
+\end{proof}
+
+\subsection{Statistical Bootstrap Scaling and Memory-Capped Page-Rescan Law}
+
+Table~\ref{tab:scaling} and Figure~\ref{fig:ladders} report ordinary least-squares (\textsf{OLS}) log-cost slopes $\beta$ ($\log_2 \mathrm{cost} \approx \alpha + \beta n$) with $10{,}000$-resample nonparametric pairs-bootstrap $95\%$ confidence intervals over both full ladder windows and top-$6$ asymptotic tail windows on \texttt{field\_256}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig1_blind_ladder_scaling.pdf}
+  \caption{Blind $256$-bit \texttt{field\_256} solver scaling from $n = 14$ to $n = 50$ ($1.1259 \times 10^{15}$ Boolean states). Under the $0.48 n$ single-page memory cap (blue circles), $\F_p$ operations remain $3.12\times$ below $12 \cdot 2^{0.50 n}$ while tracking asymptotic tail-$6$ slope $0.5032$ ($95\%$ CI $[0.5000, 0.5081]$). Under the $0.38 n$ memory cap, multi-page rescanning activates above $n = 36$ ($35$ pages at $n = 48$), bending tail-$6$ slopes into $[0.536, 0.594]$ toward the $1 - 0.38 = 0.620$ two-stream page-rescan exponent.}
+  \label{fig:ladders}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Statistical scaling across representative $256$-bit \texttt{field\_256} blind solver ladders ($10{,}000$-resample pairs-bootstrap $95\%$ confidence intervals; $0$ \texttt{UNSAT} false positives across all rungs).}
+\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+Blind ladder series (\texttt{field\_256}) & Cap & Rungs & Range $n$ & Full slope $[95\%\text{ CI}]$ & Tail-$6$ slope $[95\%\text{ CI}]$ \\
+\midrule
+Batch-Montgomery \texttt{PairTree} ($\F_p$ ops) & $0.48 n$ & $18$ & $16..50$ & $0.4542$ $[0.4308, 0.4833]$ & $0.5032$ $[0.5000, 0.5081]$ \\
+\texttt{MultiBlock(w=8)} Divisor ($\F_p$ ops) & $0.48 n$ & $16$ & $16..46$ & $0.4381$ $[0.3756, 0.5104]$ & $0.5791$ $[0.3263, 0.7906]$ \\
+\texttt{MultiBlock(w=8)} Divisor ($\F_p$ ops) & $0.38 n$ & $16$ & $16..46$ & $0.4734$ $[0.3853, 0.5836]$ & $0.6157$ $[0.1943, 0.9780]$ \\
+$K=5$ Ramified Prony (\texttt{PairTree} work) & $0.38 n$ & $17$ & $14..46$ & $0.4015$ $[0.3463, 0.4612]$ & $0.5360$ $[0.3791, 0.6322]$ \\
+Projective $\F_{q_i}$ Fiber (\texttt{PairTree} limbs) & $0.38 n$ & $20$ & $20..48$ & $0.4427$ $[0.4006, 0.4785]$ & $0.5473$ $[0.5093, 0.5826]$ \\
+Signed Transfer RNS (\texttt{PairTree} limbs) & $0.38 n$ & $20$ & $20..48$ & $0.4198$ $[0.3587, 0.4683]$ & $0.5686$ $[0.5407, 0.5968]$ \\
+Unweighted $15/13$-Prime Spectral (limbs) & $0.38 n$ & $10$ & $30..48$ & $0.4841$ $[0.4298, 0.5412]$ & $0.5603$ $[0.5343, 0.5864]$ \\
+Anisotropic $14/12$-Prime Spectral (limbs) & $0.38 n$ & $10$ & $30..48$ & $0.4929$ $[0.4437, 0.5476]$ & $0.5638$ $[0.5404, 0.5835]$ \\
+Anisotropic $14/12$-Prime Spectral (gates) & $0.38 n$ & $10$ & $30..48$ & $0.5370$ $[0.5117, 0.5660]$ & $0.5762$ $[0.5662, 0.5836]$ \\
+Non-Group Pathwidth-$2$ RNS (limbs) & $0.38 n$ & $15$ & $20..48$ & $0.4822$ $[0.4277, 0.5120]$ & $0.5941$ $[0.4115, 0.7955]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across all $10$ matched even widths $n \in \{30, \dots, 48\}$, the anisotropically weighted $14/12$-prime split-cubic spectral solver outperforms the unweighted $15/13$-prime split-cubic solver on $10/10$ \texttt{SAT} and $10/10$ \texttt{UNSAT} rungs, cutting $32$-bit limb products by a mean of $-7.64\%$ ($-5.68\%$ at $n = 48$, dropping wall time from $303.32$\,s to $253.86$\,s; exact two-sided paired sign-permutation $p = 2/2^{10} = 0.001953$). Meanwhile, once resident state capacity $C \le 2^{19 n / 50} = 2^{0.38 n}$ saturates ($C = 309{,}590$ at $n = 48$, requiring $35$ pages), covering $2^n$ non-homomorphic pair incidences enforces $2 C \cdot \mathrm{scans} \ge 2^n$, hence $(2 \cdot \mathrm{scans})^{50} \ge 2^{31 n}$ (\texttt{memory\_\allowbreak capped\_\allowbreak page\_\allowbreak rescan\_\allowbreak law}), explaining why full-window slopes of $0.40..0.44$ (setup amortization across $n \le 34$) bend in the top-$6$ tail toward $31/50 = 0.620$, consistent with $T \cdot S = \Omega(N^2)$ element-disjointness tradeoffs~\cite{BeameSaksSunVee2003}.
+
+\section{\'Etale Rademacher--Taylor Boolean-Quadratic SLPs and Universal Quotient-Saturation Laws}
+\label{sec:quotient_saturation}
+
+Sections~\ref{sec:fp_ideal}--\ref{sec:projective_rns} leave open a natural nonlinear algebraic question over $\F_p$: if we eliminate denominator clearing cubic blowup via shifted Taylor coordinates and adjoin $c$ auxiliary continuous wires per Boolean step (or $M$ parallel anchor-offset chains), empirically $F_4$~\cite{Faugere1999} and MutantXL solving degrees drop more than $5.5\times$ below $0.50 n$. Can such auxiliary-wire quadratic presentations drive the total Macaulay column count below $2^{0.50 n}$? We resolve both the construction and the asymptotic column law in closed form.
+
+\subsection{Unexpanded \texttt{RTS-QSLP}, \texorpdfstring{$\Z/6\Z$}{Z/6Z} Weight Covariance, and \'Etale Wire-Jacobian}
+
+\begin{theorem}[Unexpanded \texttt{RTS-QSLP}, $\Z/6\Z$ Covariance, Shared-Parent Inversions, and \'Etale Jacobian]
+\label{thm:rts_qslp}
+Let $E_0 : Y^2 = X^3 + b_E$ over a commutative ring $A$ ($b_E = 7$), let $C_0 = (X_0, Y_0)$ be a base anchor, and let $S_i = (s_{x,i}, s_{y,i})$ ($1 \le i \le m$, $s_{y,i}^2 = s_{x,i}^3 + b_E$) be $m$ step points with Boolean signs $\sigma_i \in \{-1, +1\}$ ($\sigma_i^2 = 1$; formalized in \texttt{RTSQSLP\allowbreak Taylor\allowbreak And\allowbreak Etale.lean}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $t_i^3$ Taylor-chord cancellation and $4m$-wire degree-$2$ presentation:} Introducing the shifted abscissa wire $t_i = X_{i-1} - s_{x,i}$ cancels $t_i^3$ identically between $(X_{i-1}^3 + b_E) - s_{y,i}^2 = 3 s_{x,i}^2 t_i + 3 s_{x,i} t_i^2 + t_i^3$ and the chord relation $t_i^2(X_i + 2 s_{x,i} + t_i) = (Y_{i-1} - \sigma_i s_{y,i})^2$, yielding the cubic-free identity
+\begin{equation}
+  t_i^2 X_i \;=\; 2 s_{y,i}^2 + 3 s_{x,i}^2 t_i + s_{x,i} t_i^2 - 2 s_{y,i} \sigma_i Y_{i-1}
+  \label{eq:taylor_cancel}
+\end{equation}
+(formalized as \texttt{taylor\_\allowbreak chord\_\allowbreak cubic\_\allowbreak cancellation}) and the unexpanded degree-$2$ four-wire system (\texttt{RTS-QSLP})
+\begin{equation}
+\begin{aligned}
+  t_i - (X_{i-1} - s_{x,i}) &= 0, &
+  t_i \lambda_i - (Y_{i-1} - \sigma_i s_{y,i}) &= 0,\\
+  \lambda_i^2 - X_i - X_{i-1} - s_{x,i} &= 0, &
+  Y_i - \lambda_i(s_{x,i} - X_i) + \sigma_i s_{y,i} &= 0,
+\end{aligned}
+\label{eq:rts_wires}
+\end{equation}
+comprising $4m$ continuous wires ($5m$ total variables including $\sigma_i$) and $4m + 2$ non-Boolean carry quadratics ($5m + 2$ total equations including $\sigma_i^2 - 1 = 0$) with terminal target $(X_m, Y_m) = T$ ($552$ continuous wires, $690$ total variables, and $554$ carry quadratics at $m = 138$).
+\item \emph{$j = 0$ $\Z/6\Z$ cube-root weight covariance:} For any element $\beta \in A$ satisfying $\beta^3 = 1$, scaling $(X_{i-1}, s_{x,i}) \mapsto (\beta X_{i-1}, \beta s_{x,i})$ transforms the wire tuple covariantly via $(t_i, \lambda_i, X_i, Y_i) \mapsto (\beta t_i,\, \beta^2 \lambda_i,\, \beta X_i,\, Y_i)$ of $\Z/3\Z$ weights $(1, 2, 1, 0)$, combining with sign negation $(\sigma_i, Y_i, \lambda_i) \mapsto (-\sigma_i, -Y_i, -\lambda_i)$ into a full $\Z/6\Z$ grading (\texttt{rts\_\allowbreak qslp\_\allowbreak z6\_\allowbreak wire\_\allowbreak covariance}).
+\item \emph{Shared-parent level-batched evaluation:} Because $t_i = X_{i-1} - s_{x,i}$ depends solely on the parent abscissa $X_{i-1}$ and is independent of $\sigma_i \in \{\pm 1\}$, level-wise Montgomery batch inversion evaluates all $2^h$ leaves of a height-$h$ half-tree using exactly $h$ field inversions ($2h$ inversions total across a balanced $m = 2h$ two-tree split, where every cut $k \mid (m - k)$ satisfies $2 \max(k, m - k) \ge m$; \texttt{rts\_\allowbreak shared\_\allowbreak parent\_\allowbreak inversions\_\allowbreak and\_\allowbreak cut\_\allowbreak minimax}).
+\item \emph{Strictly triangular \'etale wire-Jacobian:} Over any field $\F_p$, eliminating the linear wires $t_i = X_{i-1} - s_{x,i}$ from~\eqref{eq:rts_wires} yields a $3m \times 3m$ Jacobian $J_{\mathrm{wires}}(\sigma)$ of $(F_1, \dots, F_{3m})$ with respect to $(\lambda_1, X_1, Y_1, \dots, \lambda_m, X_m, Y_m)$ that is block lower-triangular with $3 \times 3$ diagonal blocks $\begin{psmallmatrix} t_i & 0 & 0 \\ 2\lambda_i & -1 & 0 \\ X_i - s_{x,i} & \lambda_i & 1 \end{psmallmatrix}$ of determinant $-t_i$, so
+\begin{equation}
+  \det J_{\mathrm{wires}}(\sigma) \;=\; (-1)^m \prod_{i=1}^{m} t_i \;\neq\; 0
+  \label{eq:etale_jac}
+\end{equation}
+on every nonsingular branch $t_i \neq 0$ (\texttt{etale\_\allowbreak triangular\_\allowbreak jacobian\_\allowbreak nonzero}). Hence the continuous-wire projection onto $\{-1, +1\}^m$ is finite \'etale of degree~$1$ prior to target closure.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $Y_{i-1}^2 = (s_{x,i} + t_i)^3 + b_E = s_{y,i}^2 + 3 s_{x,i}^2 t_i + 3 s_{x,i} t_i^2 + t_i^3$ and $\sigma_i^2 = 1$ into $(Y_{i-1} - \sigma_i s_{y,i})^2 = t_i^2 \lambda_i^2 = t_i^2(X_i + 2 s_{x,i} + t_i)$ cancels $t_i^3 + 2 s_{x,i} t_i^2$ against $3 s_{x,i} t_i^2 + t_i^3$, leaving~\eqref{eq:taylor_cancel}.
+(2) Under $\beta^3 = 1$, $(\beta t_i)(\beta^2 \lambda_i) = \beta^3 t_i \lambda_i = t_i \lambda_i$, $(\beta^2 \lambda_i)^2 = \beta^4 \lambda_i^2 = \beta \lambda_i^2$, and $(\beta^2 \lambda_i)(\beta s_{x,i} - \beta X_i) = \beta^3 \lambda_i(s_{x,i} - X_i) = \lambda_i(s_{x,i} - X_i)$.
+(3)--(4) At level $\ell \in \{0, \dots, h-1\}$, the $2^\ell$ parent nodes emit $2^\ell$ values $t_{\ell+1}$ inverted in $1$ batch inversion ($h$ inversions across $h$ levels). Differentiating step~$i$'s three equations with respect to $(\lambda_j, X_j, Y_j)$ for $j > i$ gives $0$, and for $j = i$ gives the stated lower-triangular $3 \times 3$ block of determinant $t_i \cdot (-1) \cdot 1 = -t_i$, so $\det J_{\mathrm{wires}}(\sigma) = \prod_{i=1}^m (-t_i)$ is invertible in $\F_p$ whenever all $t_i \neq 0$.
+\end{proof}
+
+\begin{proposition}[Alternating Slope-Squared Telescoping, \texttt{Super-BLQ} Compression, and Leaf-Block Optimality]
+\label{prop:super_blq_compression}
+Along any $m$-step chain~\eqref{eq:rts_wires} (\texttt{SuperBLQQuotientSaturation.lean}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Division-free alternating $\lambda^2$ trace telescope:} Summing $(-1)^{m-i}(X_i + X_{i-1}) = (-1)^{m-i}(\lambda_i^2 - s_{x,i})$ cancels every interior abscissa $X_1, \dots, X_{m-1}$ identically:
+\begin{equation}
+  X_m - (-1)^m X_0 \;=\; \sum_{i=1}^{m} (-1)^{m-i} \bigl(\lambda_i^2 - s_{x,i}\bigr)
+  \label{eq:slope_telescope}
+\end{equation}
+(\texttt{even\_\allowbreak chain\_\allowbreak slope\_\allowbreak sq\_\allowbreak telescope}).
+\item \emph{Rank-$2$ \texttt{Super-BLQ} ($2m - 5$ continuous wires, $3m - 5$ total variables) and leaf-block optimality $b \in \{1, 2\}$:} Eliminating $Y_i$ between consecutive steps yields the rank-$2$ bilinear relation
+\[
+  X_i(\lambda_{i+1} + \lambda_i) - s_{x,i+1}\lambda_{i+1} - s_{x,i}\lambda_i + \sigma_i s_{y,i} + \sigma_{i+1} s_{y,i+1} \;=\; 0,
+\]
+compressing~\eqref{eq:rts_wires} (after absorbing affine step-$1$ and terminal boundary wires) to $2m - 5$ continuous wires and $3m - 5$ total pure degree-$2$ variables (\texttt{Super-BLQ}, $271$ continuous wires and $409$ total variables at $m = 138$). Further eliminating $\lambda_i$ via Semaev's degree-$3$ $f_3$ biquadratic leaves $m - 1 = 137$ continuous abscissas (\texttt{S3-Chain} / \texttt{QTree}), where grouping $b \ge 1$ leaves per bottom block produces maximum equation degree $2^{b-1} + 1$, uniquely minimized at $\deg \le 3$ for $b \in \{1, 2\}$ and jumping to $\deg \ge 5$ for all $b \ge 3$ (\texttt{multiblock\_\allowbreak compression\_\allowbreak and\_\allowbreak leaf\_\allowbreak block\_\allowbreak optimality}).
+\end{enumerate}
+\end{proposition}
+
+\subsection{Universal \texttt{Super-BLQ} Quotient-Saturation Law and \texorpdfstring{$M$}{M}-Offset Linearization}
+
+We now resolve why adjoining $c$ auxiliary wires per step (or $M$ parallel offset chains) drops the Macaulay/$F_4$ solving degree dramatically while keeping the two-sided Macaulay column count strictly above $2^{0.50 n}$.
+
+\begin{theorem}[Universal $c$-Wire Quotient-Saturation Law and $M$-Offset Pigeonhole Linearization]
+\label{thm:quotient_saturation}
+Let $n = 2k$ ($k \ge 1$) be an even two-sided Boolean-chain system split into forward and backward $k$-step half-chains over $\F_p$ whose state maps into $\F_p^{c k}$ are injective on $\{-1, +1\}^k$ (\texttt{SuperBLQQuotientSaturation.lean}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Strict binomial quotient-saturation floor above $2^{0.50 n}$:} Because the forward $k$-step ideal $I_{\mathrm{fwd}} \subset \F_p[\mathrm{vars}_L]$ ($|\mathrm{vars}_L| = c k$) vanishes on $2^k$ distinct points of $\F_p^{c k}$, its quotient algebra satisfies $\dim_{\F_p}(\F_p[\mathrm{vars}_L]/I_{\mathrm{fwd}}) = 2^k$. Consequently, any degree $d \ge 1$ whose degree-$\le d$ monomials span $\F_p[\mathrm{vars}_L]/I_{\mathrm{fwd}}$ must satisfy $\binom{c k + d}{d} \ge 2^k$, and the full two-sided degree-$d$ Macaulay matrix over $2 c k$ variables strictly exceeds $2^{n/2}$ columns:
+\begin{equation}
+  \binom{2 c k + d}{d} \;>\; \binom{c k + d}{d} \;\ge\; 2^k \;=\; 2^{n/2}
+  \label{eq:binom_saturation}
+\end{equation}
+(\texttt{super\_\allowbreak blq\_\allowbreak quotient\_\allowbreak saturation\_\allowbreak strict}). At the minimal saturating degree $d_{\min}(c, k) = \min\{d \ge 1 : \binom{c k + d}{d} \ge 2^k\}$, $d_{\min}(c, n/2)/n = \frac{1}{2\log_2 c} + O\!\left(\frac{\log\log c}{(\log c)^2}\right)$ decreases with $c$, while the two-sided Macaulay column exponent satisfies
+\begin{equation}
+  E_{\mathrm{col}}(c) \;:=\; \lim_{n \to \infty} \frac{1}{n} \log_2 \binom{c n + d_{\min}(c, n/2)}{d_{\min}(c, n/2)}
+  \;=\; \frac{1}{2} + \frac{1}{2\log_2 c} + O\!\left(\frac{\log\log c}{\log^2 c}\right) \;>\; \frac{1}{2},
+  \label{eq:ecol_asymptotic}
+\end{equation}
+approaching $0.50^+$ strictly from above as $c \to \infty$.
+\item \emph{$M$-offset pigeonhole-state linearization and fixed-degree closure bounds:} Running $M \ge 1$ parallel anchor-offset \texttt{Super-BLQ} chains over the same $k$ Boolean spins introduces $v(M, k) = k + 2M(k - 1) = (2M + 1)k - 2M$ variables per half-chain. At each step $t \in \{2, \dots, k\}$, the $2^{t-1}$ prefix states span at most $2^{t-1} - 1$ non-constant affine dimensions while introducing $2M$ wires $(\lambda_{m,t}, X_{m,t})$, forcing at least
+\begin{equation}
+  \Delta_{\mathrm{aff}}(M, k) \;=\; \sum_{t=2}^{k} \max\bigl(0,\; 2M - (2^{t-1} - 1)\bigr)
+  \label{eq:pigeonhole_drops}
+\end{equation}
+independent degree-$1$ linear syzygies. At any fixed constant degree $D \ge 2$, spanning the $2^k$-dimensional forward quotient requires $\binom{v(M, k) + D}{D} \ge 2^k$, forcing $v(M, k) = \Omega(2^{k/D})$ ($M = \Omega(2^{k/D}/k)$) and two-sided columns $\binom{2 v(M, k) + D}{D} > 2^{n/2}$; moreover, closing the forward normal-form quotient basis strictly below top degree~$D$ ($q_D = 0$, so degree-$D$ reductions collapse top-degree monomials into degrees $\le D - 1$) requires $\binom{v(M, k) + D - 1}{D - 1} \ge 2^k$, forcing $v(M, k) = \Omega(2^{k/(D-1)})$ and two-sided degree-$D$ Macaulay column growth $\binom{2 v(M, k) + D}{D} = \Omega\bigl(2^{\frac{D}{2(D-1)} n}\bigr)$ of exponent $\frac{D}{2(D-1)} = \frac{1}{2} + \frac{1}{2(D-1)} > \frac{1}{2}$ ($0.750 n$ at $D = 3$, $0.667 n$ at $D = 4$; wire identity and $(D+1)(D-1) + 1 = D^2$ formalized in \texttt{moffset\_\allowbreak wires\_\allowbreak and\_\allowbreak fixed\_\allowbreak degree\_\allowbreak exponent}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Lagrange interpolation over the $2^k$ distinct state vectors in $\F_p^{c k}$, the evaluation map $\F_p[\mathrm{vars}_L] \to \F_p^{2^k}$ is surjective with radical kernel $I(V_{\mathrm{fwd}})$; if degree-$\le d$ monomials span the quotient, their cardinality $\binom{c k + d}{d}$ is at least $2^k$. Since $c \ge 1, k \ge 1 \implies 2 c k > c k$ and $d \ge 1$, strict monotonicity of $N \mapsto \binom{N + d}{d}$ gives $\binom{2 c k + d}{d} > \binom{c k + d}{d} \ge 2^k$. Writing $d = \theta k$ at the saturation boundary $\binom{c k + \theta k}{\theta k} \approx 2^k$ and applying Stirling's expansion $(c + \theta)\log_2(1 + \theta/c) + \theta\log_2(c/\theta) = 1$ gives $\theta = \frac{1}{\log_2 c}\bigl(1 + O(\frac{\log\log c}{\log c})\bigr)$, and substituting $2c$ for $c$ at the same $\theta$ gives $\frac{1}{2k}\log_2\binom{2 c k + \theta k}{\theta k} = \frac{1}{2}\bigl[1 + \theta\log_2(2) + O(\theta^2/c)\bigr] = \frac{1}{2} + \frac{1}{2\log_2 c} + O\!\left(\frac{\log\log c}{\log^2 c}\right)$.
+
+(2) At step $t \ge 2$, $(\lambda_{m,t}, X_{m,t})$ depend solely on $(s_0, \dots, s_{t-1})$, where $s_{t-1}$ enters $\lambda_{m,t} = (Y_{m,t-1} - s_{t-1} s_{y,t})/(X_{m,t-1} - s_{x,t})$ linearly and enters $X_{m,t}$ linearly via $-2 s_{t-1} s_{y,t} Y_{m,t-1}/(X_{m,t-1} - s_{x,t})^2$; conditioning on $(s_0, \dots, s_{t-2})$ bounds the new non-spin affine span at step~$t$ to $2^{t-1} - 1$ dimensions, yielding~\eqref{eq:pigeonhole_drops} across the $2M$ wires (verified in both the radical state-evaluation ideal $I(V_{\mathrm{fwd}})$ and polynomial cubic $D = 3$ Mutant-$F_4$ in Table~\ref{tab:saturation}). At fixed $D \ge 2$, $(e(v + D)/D)^D \ge \binom{v + D}{D} \ge 2^k$ gives $v = \Omega(2^{k/D})$; when top-degree closure $q_D = 0$ holds, $\sum_{j=0}^{D-1} q_j = 2^k \le \binom{v + D - 1}{D - 1} \le (e(v + D - 1)/(D - 1))^{D - 1}$ forces $v = \Omega(2^{k/(D-1)})$, whence the degree-$D$ two-sided Macaulay matrix has $\binom{2v + D}{D} \ge \frac{(2v)^D}{D!} = \Omega\bigl(2^{\frac{D}{D-1} k}\bigr) = \Omega\bigl(2^{\frac{D}{2(D-1)} n}\bigr)$ columns.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Left: Exact two-sided unreduced multiset binomial quotient-saturation ladder at $n = 138$ ($k = 69$). Right: Exact degree-$1$ quotient dimension $q_1$ of $M$-offset forward \texttt{Super-BLQ} over $\F_{1000003}$ in both the radical forward-state ideal $I(V_{\mathrm{fwd}})$ and polynomial cubic ($D = 3$) Mutant-$F_4$ ($M = 1$ histograms: $k = 4 \to [1, 9, 6, 0]$; $k = 5 \to$ radical $[1, 12, 19]$ vs.\ $D = 3$ $F_4$ $[1, 12, 32, 27]$), matching $v(M, k) - \Delta_{\mathrm{aff}}(M, k)$ from~\eqref{eq:pigeonhole_drops}.}
+\label{tab:saturation}
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}rrrrr@{\hspace{1.6em}}rrrrr@{}}
+\toprule
+\multicolumn{5}{c}{Quotient-Saturation Ladder ($n = 138, k = 69$)} & \multicolumn{5}{c}{$M$-Offset Pigeonhole Linearization ($\F_{1000003}$)} \\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+$c$ & $d_{\min}$ & $d_{\min}/n$ & $\log_2\binom{2ck+d_{\min}}{d_{\min}}$ & Exp.\ $/n$ & $M$ & $k$ & $v(M, k)$ & $\Delta_{\mathrm{aff}}(M, k)$ & Rad / $F_4$ $q_1$ \\
+\midrule
+$1$   & $22$ & $0.1594$ & $88.970$ & $0.64471$ & $1$ & $4$ & $10$ & $1$  & $9 / 9$   \\
+$3$   & $14$ & $0.1014$ & $85.727$ & $0.62121$ & $2$ & $4$ & $16$ & $4$  & $12 / 12$ \\
+$5$   & $12$ & $0.0870$ & $84.492$ & $0.61226$ & $2$ & $5$ & $21$ & $4$  & $17 / 17$ \\
+$9$   & $10$ & $0.0725$ & $81.057$ & $0.58737$ & $3$ & $5$ & $29$ & $8$  & $21 / 21$ \\
+$33$  & $8$  & $0.0580$ & $81.936$ & $0.59374$ & $4$ & $5$ & $37$ & $13$ & $24 / 24$ \\
+$129$ & $6$  & $0.0435$ & $75.228$ & $0.54513$ & \multicolumn{5}{c}{\footnotesize($100\%$ exact agreement with~\eqref{eq:pigeonhole_drops})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:saturation} displays both phenomena quantitatively: relative to multilinear Boolean saturation ($d = 69 = 0.5000 n$), continuous multiset monomials at $c = 1$ (\texttt{S3-Chain}), $c = 3$ (\texttt{Super-BLQ}), and $c = 129$ ($M = 64$ offsets) slash the saturating degree to $d_{\min} = 22$ ($0.1594 n$), $14$ ($0.1014 n$), and $6$ ($0.0435 n$), while the two-sided column exponent descends from $0.64471$ to $0.54513$ (with a discrete $+0.00637$ integer-ceiling ripple at $c = 33$, where $d = 7$ reaches $66.16 < 69$ bits and $d_{\min} = 8$ overshoots to $73.95$ bits), remaining strictly above $0.50000$.
+
+\section{Deterministic 256-Bit Verification and Multi-Kernel Lean 4.37.1 Formalization}
+\label{sec:verification}
+
+\subsection{Pure-Python \texttt{python3 -O} Deterministic Verification Suite}
+
+All algebraic identities, divisor compressions, branching distributions, torsion-ring histograms, projective-\textsf{RNS} commutations, Eisenstein shadow separations, leaf Gram bounds, split-prime $4$-product spectral pencils, \'etale wire-Jacobians, and quotient-saturation tables are independently checked by the pure-stdlib script \texttt{verifiers/verify\_sparse\_carry\_mq\_projective\_rns.py} (zero external dependencies, zero \texttt{assert} statements so every check executes identically under \texttt{python3 -O}, writing \texttt{verifiers/sparse\_carry\_mq\_projective\_rns\_receipt.json}):
+\begin{enumerate}[leftmargin=2em,itemsep=1.5pt]
+\item \emph{Suite~1:} Certifies prime-order $j = 0$ curve parameters (\texttt{field\_17}, \texttt{field\_31}, \texttt{field\_256}), $n = 139$ variable counts ($688 \to 205 \to 87$), exact $256$-bit $\calL(6\calO)$ zero-pole divisor norm identities~\eqref{eq:rr_norm} across $K = 3, w = 4$, $4$-point parabola closure, and exact $n = 50$ ($2^{24}$) / $n = 48$ ($309{,}590$) integer state caps.
+\item \emph{Suite~2:} Verifies $(1/3, 1/2, 1/6)$ depressed-cubic root-splitting frequencies and Galton--Watson mean~$1.0$ across $3{,}000$ $256$-bit trials plus two-sided blind backward depressed-cubic recovery and \texttt{UNSAT} rejection on \texttt{Synthetic\allowbreak NonGroup\allowbreak Pathwidth2\allowbreak BooleanMQ}$(12)$ over \texttt{field\_256}.
+\item \emph{Suite~3:} Verifies Kummer fiber discriminant factorization $\Delta = (4 y_0 Y_B)^2$, translated diagonal roots, density crossover~\eqref{eq:fiber_crossover} ($1.6129 > 1.60$ on \texttt{field\_31} at $n = 50$ vs.\ $0.5430 < 1.60$ on \texttt{field\_256} at $n = 139$), the single-rail Smirnov Fast-MM curve~\eqref{eq:fastmm}, and LPTWY Razborov--Smolensky binary-entropy exponents $1 - \eta^*(p, 2)$ for $p \in \{3, 5, 7, 13, 31\}$.
+\item \emph{Suite~4:} Verifies $60$ torsion-ring height-$2$ Atkinson Hamming-ball checks over $\Z/9\Z$, $\Z/25\Z$, and $\Z/49\Z$ at $r = 36$, the $16 \times 16$ wrap-quotient rank jump ($\mathrm{rank}_{\F_p} = 4$ to $\mathrm{rank}_{\F_{65521}}(U) = \mathrm{rank}_{\F_{65521}}(Q) = 16$), and $48$-byte $K = 5$ ($9.6$~B/atom) ramified $3$-adic Prony recovery modulo $3^{20}$ with $100/100$ non-member rejections.
+\item \emph{Suite~5:} Verifies $3$-level unreduced projective-\textsf{RNS} commutation across $4$ primes, Level-$1$ $Z_{12}$ spin invariance, curve-normal-form $\bmod\,65521$ \textsf{TTN} quarter-cut rank collapse ($5 \to 4$), partial-\textsf{RNS} surjection below $2 K_{\max} + 1$, and $> 99\%$ pre-fused high-low circular-strip pruning below $2 K_{\max} + 1$ ($100\%$ \texttt{SAT} retention across $200$ planted trials).
+\item \emph{Suite~6:} Verifies $3\lfloor Q/3 \rfloor^2 > S(Q)$ across $Q = 9..60$ and exhaustively audits Eisenstein $\Z[\omega]$ separation at $Q = 19$ ($360/360$ primitive $1$D maps onto at $S(19) = 61 < 108$, $38.23\%$ $2$D residues excluded) and $Q = 31$ ($960/960$ onto at $S(31) = 169 < 300$, $36.21\%$ excluded).
+\item \emph{Suite~7:} Runs fraction-free $3$D lattice reduction across $40$ $256$-bit $4$-point curve determinants confirming $27 k^2 \le 64 p^2$, verifies $\det(N_+ - \tau D) = 4(\tau^3 + 7)$, and checks $10{,}000$ $4$-product split-prime spectral evaluations across $q = 19$ and $30$-bit $q = 1{,}073{,}741{,}287$.
+\item \emph{Suite~8:} Verifies all $552$ continuous wires and $554$ carry quadratics of \texttt{RTS-QSLP} at $m = 138$ on \texttt{field\_256}, $t_i^3$ cancellation, $\Z/6\Z$ covariance, alternating $\lambda^2$ trace telescoping, $36 \times 36$ dense Gaussian \'etale wire-Jacobian determinants~\eqref{eq:etale_jac}, and $h$-inversion shared-parent batch evaluation.
+\item \emph{Suite~9:} Computes both radical forward-state ideal $I(V_{\mathrm{fwd}})$ quotient histograms ($[1, 9, 6]$ at $k = 4$, $[1, 12, 19]$ at $k = 5$) and polynomial cubic ($D = 3$) Mutant-$F_4$ Macaulay eliminations ($[1, 9, 6, 0]$ closed at $M = 1, k = 4$ vs.\ unclosed $[1, 12, 32, 27]$ corank $72$ at $M = 1, k = 5$) over $\F_{1000003}$, confirming identical $M$-offset pigeonhole $q_1$ values across all five $(M, k)$ pairs in Table~\ref{tab:saturation} together with the $n = 138$ binomial quotient-saturation ladder.
+\end{enumerate}
+
+\subsection{Modular Zero-Import Multi-Kernel Lean 4.37.1 Formalization}
+
+\begin{table}[t]
+\centering
+\caption{Six-leaf standalone zero-explicit-import Lean~4.37.1 formalization (\texttt{lean\_bundle/\allowbreak sparse\_carry\_mq\_projective\_rns/}), verified with literal empty axiom footprint \texttt{[]} across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche -\/-verified}, and \texttt{nanoda\_bin}.}
+\label{tab:lean_modules}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Leaf module (\texttt{.lean}) & LOC & Thms & Decls (\texttt{cl}/\texttt{nd}) & Parametric theorems (\texttt{[]} axioms) \\
+\midrule
+\texttt{AtkinsonNilpotentAndSensors} & $235$ & $8$ & $175 / 222$ & Thm.~\ref{thm:atkinson}, Thm.~\ref{thm:sensors_and_prony}(1) (\texttt{CRing}/\texttt{IDomain} jets) \\
+\texttt{ProjectiveRNSAndSurjection} & $230$ & $8$ & $242 / 300$ & Thm.~\ref{thm:projective_rns_hom}, Thm.~\ref{thm:rns_surjection}, $0.38 n \to 0.62 n$ rescan \\
+\texttt{EisensteinHexagonalShadow} & $243$ & $5$ & $213 / 254$ & Thm.~\ref{thm:eisenstein_shadow} ($\Z[\omega]$ norm, coord.\ $1$D vs.\ $2$D hole) \\
+\texttt{SpectralPencilAndLeafGram} & $227$ & $6$ & $230 / 277$ & Thm.~\ref{thm:spectral_and_gram} ($4(\tau^3+b_E)$, $4$-prod, Gram quotients) \\
+\texttt{RTSQSLPTaylorAndEtale} & $160$ & $4$ & $215 / 272$ & Thm.~\ref{thm:rts_qslp} ($t^3$ cancel, $\Z/6\Z$, \'etale $\det$, $h$ invs) \\
+\texttt{SuperBLQQuotientSaturation} & $167$ & $4$ & $164 / 207$ & Prop.~\ref{prop:super_blq_compression}, Thm.~\ref{thm:quotient_saturation}, var./deg.\ bounds \\
+\midrule
+\textbf{Bundle total (max $243 \le 250$)} & $\mathbf{1{,}262}$ & $\mathbf{35}$ & $\mathbf{1{,}239 / 1{,}532}$ & \textbf{4-kernel \texttt{PASS}, zero \texttt{decide}, \texttt{[]} axioms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lean_modules} summarizes our six standalone Lean~4.37.1~\cite{demoura2021lean4} proof modules. Every leaf contains zero \texttt{import} statements (relying solely on Lean's implicit \texttt{Init} prelude), stays strictly below $250$ comment-stripped active lines (range $160$--$243$, total $1{,}262$ active lines), proves general parametric theorems without finite-witness \texttt{decide} shortcuts, reports literal empty axiom footprint \texttt{[]} on all $35$ exported theorems (zero \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, or \texttt{sorryAx}), and passes independent kernel replay across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche -\/-verified}, and \texttt{nanoda\_bin} (with planted-fault rejection self-tests recorded in \texttt{verifiers/multikernel\_verification\_receipt.json}).
+
+To keep exact alignment between mathematical prose and machine-checked declarations transparent: in Leaf~1, \texttt{atkinsonHist\_\allowbreak eval\_\allowbreak factorization} is proved over arbitrary \texttt{CRing}, \texttt{atkinson\_\allowbreak hamming\_\allowbreak pulse\_\allowbreak exact} and \texttt{atkinson\_\allowbreak hamming\_\allowbreak threshold\_\allowbreak indicator} formalize the unsigned \texttt{Nat} pulse recursion (without the global unit sign prefactor $\prod_j(1 - 2 X_j) \in \{\pm 1\}$), and \texttt{sparse\_\allowbreak support\_\allowbreak weight\_\allowbreak isolation} is formalized over \texttt{IDomain}; in Leaf~3, \texttt{eisenstein\_\allowbreak norm\_\allowbreak multiplicative} holds over arbitrary \texttt{CRing}, while \texttt{hexagonal\_\allowbreak 1d\_\allowbreak marginals\_\allowbreak with\_\allowbreak 2d\_\allowbreak hole} and \texttt{hexagonal\_\allowbreak infinite\_\allowbreak family\_\allowbreak 12t\_\allowbreak plus\_\allowbreak 1} formalize surjectivity of the two coordinate projections $u \bmod q$ and $v \bmod q$ at odd $q = 2(b + c) + 1$ alongside $(a, -a) \bmod q$ exclusion (general primitive linear forms $\pi_{a,b}$ are proved in Theorem~\ref{thm:eisenstein_shadow}(1) via Gauss--Lagrange Voronoi covering and verified in Suite~6); in Leaf~4, the Gram quotient bounds take reduced vector-norm inequalities as hypotheses ($3$D lattice reduction itself is executed in Suite~7); and in Leaf~6, \texttt{multiblock\_\allowbreak compression\_\allowbreak and\_\allowbreak leaf\_\allowbreak block\_\allowbreak optimality} and \texttt{moffset\_\allowbreak wires\_\allowbreak and\_\allowbreak fixed\_\allowbreak degree\_\allowbreak exponent} formalize the exact arithmetic variable-count, leaf-block degree, and fixed-degree ratio monotonicity identities accompanying Theorems~\ref{thm:multiblock}(1) and~\ref{thm:quotient_saturation}(2).
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

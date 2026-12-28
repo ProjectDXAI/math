@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={The Sharp Theta(log m) Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\nc}{\mathrm{nc}}
+\newcommand{\skel}{\mathrm{skel}}
+\newcommand{\ub}{\_\allowbreak{}}
+\newcommand{\slb}{/\allowbreak{}}
+
+\title{\Large\textbf{The Sharp $\Theta(\log m)$ Doubling-Deficit Phase Transition for}\\
+\Large\textbf{Root-Defect Closure of Univariate Arithmetic Circuit Strata}\\
+\Large\textbf{and Shifted Cofactor-Power Ideals}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Explicit fractional-root-defect polynomial ideals $\{\Phi_q\}$ vanish identically on unrestricted shared-wire univariate border arithmetic circuits at top degree $D = 2^m$ and across all $m - 1$ non-canceling addition-chain topology strata at first deep slack $D = 3\cdot 2^{m-2}$~\cite{barton2026paper11}, bypassing middle Sylvester catalecticant rank saturation~\cite{efremenko2018barriers,anthropic2026cryptonotes}. Whether pure fractional-root-defect ideals continue to close non-canceling circuit strata at larger integer doubling deficits $c = m - \log_2 D \ge 1$, where that closure breaks down as $c(m)$ grows with $m$, and how to eliminate circuits at prime degrees where $D$ has no proper divisor $q \mid D$ remained open. Accompanied by seven standalone zero-explicit-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 leaf modules ($1{,}695$ lines, $1{,}343$ active non-comment lines with every leaf $\le 249 \le 250$ active lines, $65$ exported theorems verified across four independent kernels) and a deterministic pure-Python $256$-bit certificate verifier (\texttt{verifiers\slb verify\ub sharp\ub logm\ub doubling\ub deficit.py}), we establish four results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal $d/4 - 1$ Cross-Term Depth Law, Ring-Level Wire-Cancellation Polarization, and Complete $c \in \{2, 3\}$ Stratum Censuses (Sections~\ref{sec:depth_law}--\ref{sec:finite_tiers}):} For any non-canceling skeleton stratum $\overline{\mathcal{T}_{m,\skel}(D)} \subset \Prb^D_{\overline{\K}}$ ($\operatorname{char}(\K) = 0$ or $p > D$) containing a doubling prefix up to $d = 4t$ ($t \ge 1$) such that $d$ divides every subsequent ancestor wire degree $> d$ contributing to the top $d + t$ reversed coefficients of $f$ ($D = q d$), absorbing lower wires into the monic $q$-th root leaves top unabsorbed cross-term degree $3t$ and forces $\Phi_q(f) = 0$ to depth at least $t - 1 = d/4 - 1$ ($0$ at $d = 4$, $1$ at $d = 8$, $\ge 3$ at $d \ge 16$). Over any commutative ring, deep binomial cancellation $(W+A)(W+B) - (W+C)(W+D) = AB - CD$ ($A+B = C+D$), polarization $4(AB - CD) = (C - D)^2 - (A - B)^2$, and weighted square absorption prove exact $\Phi_2$ vanishing depths $2^{m-c-3} - 1$ and $2^{m-c-5} - 1$ for top-level wire-cancellation cascades $\overline{\mathcal{W}^{\mathrm{top}}_{m,c}(2^{m-c})}$. In finite-$m$ censuses (combining zero-false-positive analytical divisibility proofs with two-sample $61$/$62$-bit Schwartz--Zippel certificates of union-bound error $< 1.9 \times 10^{-10}$ on unreduced raw wire-combination scalars and $< 4 \times 10^{-21}$ in normalized monic-wire coordinates), pure $\{\Phi_q\}$ ideals close all $7{,}546$ non-canceling skeletons plus all $3$ top-level cascades at $c = 2, m = 13, D = 2048$ via $\Phi_2 \Phi_{32} \Phi_{256} = 0$, all $9{,}769$ non-canceling skeletons plus all $3$ top-level cascades at $m = 14, D = 4096$ via $\Phi_2 \Phi_{512} = 0$ (and to depth $\ge 3$ via $\{\Phi_2, \Phi_{32}, \Phi_{256}\}$, plus all $12{,}429 + 3$ strata at $m = 15, D = 8192$ via $\{\Phi_2, \Phi_{512}\}$), and all $3{,}293{,}681$ multichains ($928{,}174$ residual multi-choice skeletons) at $c = 3, m = 22, D = 524{,}288$ to depth $\ge 3$ via $\{\Phi_{32768}, \Phi_{2048}, \Phi_{128}, \Phi_2\}$.
+\item \textbf{Unconditional All-Constant-$c$ and Super-Constant $c(m) \le (\log_2 m - 20)/14$ Deterministic Stratum Closure (Section~\ref{sec:superconstant}):} Tracking the integer Fibonacci potential $V_i = 34 e_i + 21 e_{i-1}$ across any non-decreasing addition multichain reaching $e_m = 2^{m-c}$ proves $21^L \le 2^{c+1}\cdot 17^L$ and (via $2^3 \cdot 17^{10} < 21^{10}$) bounds total non-doubling steps deterministically by $3 L < 10(c + 1)$. Constructive binary Hamming-weight inequalities $s_2(a+b) \le s_2(a)+s_2(b)$, $s_2(ab) \le s_2(a)s_2(b)$, and $a + b + 1 = 2^K \implies K \le s_2(a) + s_2(b)$ bound every odd-base ($u \ge 3$) pure doubling run by $T \le 2^{L_{\mathrm{before}} + L_{\mathrm{after}}} + L_{\mathrm{after}}$ independent of $u$ and $m$. Right-to-left linear empty-band telescoping and $\prod(u_i + 2) \le 2^{\sum u_i + \mathrm{len}}$ collapse the threshold to a single exponential $m < 2^{4L + 5} \le 2^{14c + 20}$, proving $100\%$ deterministic pure-$\{\Phi_q\}$ closure to depth $\ge 3$ across $\mathcal{U}^{\nc}_m(2^{m-c(m)}) = \bigcup_{\skel} \overline{\mathcal{T}_{m,\skel}(2^{m-c(m)})}$ whenever $c(m) \le (\log_2 m - 20)/14$.
+\item \textbf{Matching Constructive Fermat-Product Escape at $c = \log_2(m - c)$ Along $D = 2^{2^k}$ (Section~\ref{sec:fermat_escape}):} For every $k \ge 1$, the strict Scholz--Brauer Fermat-product chain $1 \to 2 \to 3 \to 6 \to 12 \to 15 \to \dots \to (2^{2^k} - 1) \to 2^{2^k}$ achieves degree $D = 2^{2^k}$ in $m_0 = 2^k + k$ gates ($c_0 = k = \log_2(m_0 - c_0)$; duplicating any multiple-of-$3$ wire gives $m = 2^k + c$ for every $c \ge k$, including $c = \log_2(m - c) + 1$), with every intermediate wire in $[3, D - 1]$ divisible by $3$ (and binary-exponent decomposition extends escape to every integer $m - c \ge 2$ once $c \ge 2\lfloor\log_2(m - c)\rfloor$). Its exact non-canceling circuit witness $f(X) = X^{D-1}(X + 1) \in \mathcal{T}_{m,\skel_{\mathrm{Fer}}}(D) \subset \mathcal{V}_m(D)$ has $f_{\rev}(u) = 1 + u$, whose fractional binomial coefficients $\binom{1/q}{n}$ ($n = D/q + 1$) are nonzero in characteristic $0$ and modulo every prime $p \ge (n - 1)q = D$ (in particular every prime $p > D$, including Fermat primes $p = D + 1$), escaping every pure $\Phi_q$ ($q \ge 2$) simultaneously and establishing the sharp threshold $c^*(m) = \Theta(\log_2 m)$ on both $\mathcal{U}^{\nc}_m(2^{m-c})$ and $\overline{\mathcal{V}_m(2^{m-c})}$.
+\item \textbf{Shifted Cofactor-Power Ideals $\Phi_{q,r}$, Prime-Degree Closure, and Polynomial-Time Order-$11$ Fermat-Chain Annihilation (Section~\ref{sec:cofactor}):} For every $k \ge 4$ ($r = \sqrt{D} = 2^{2^{k-1}} \ge 256$), outputs of the Fermat-product skeleton stratum lie in the $q = 4$ cofactor-power variety $\mathcal{C}_{D, 4, \sqrt{D}}$ of positive codimension $(D - \sqrt{D})/16 - 1 - \sqrt{D} > 0$, and for every $k \ge 5$ ($r \ge 65{,}536 \ge 307$), the fixed order-$11$ linear holonomic corridor $76 r + 107 \le (D - r)/4$ tests $\mathcal{C}_{D, 4, \sqrt{D}}$ over $\overline{\F_p}$ in polynomial time without $O(d^r)$ resultant elimination. At prime and odd degrees where zero pure $\Phi_q$ equations exist, the single linear-cofactor resultant family $\Phi_{16,1}$ closes both skeleton strata of $D = 2^{m-1} + 1$ for every $m \ge 9$ (including Fermat primes $D = 257, 65{,}537$, whereas $\Phi_{2,1}$ fails at $[u^{d+1}]$) to resultant multiplicity $2^{m-7} - 2 \ge 2$, while $\{\Phi_{q,1}\}$ closes all $203/203$ and $234/234$ skeleton strata of $D = 2^{m-2} + 1$ at $m = 12, 13$ and certifies exact $\overline{\F_p}$ exclusions on $256$-bit $E_7(\F_p)$ progressions.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC / ACM Subject Areas:} Computational Complexity (\texttt{cs.CC}); Algebraic Geometry (\texttt{math.AG}); Combinatorics (\texttt{math.CO}); Symbolic Computation (\texttt{cs.SC}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction and Exact Stratum Scope}
+\label{sec:intro}
+
+In the algebraic complexity framework of Shub--Smale~\cite{shub1995intractability}, Koiran~\cite{koiran2004valiant}, B\"urgisser--Clausen--Shokrollahi~\cite{burgisser1997algebraic}, and Landsberg~\cite{landsberg2017geometry}, and equivalently in the matrix-polynomial evaluation literature of Paterson--Stockmeyer~\cite{paterson1973number}, Jarlebring--Lorentzon~\cite{jarlebring2025polynomial}, and Sastre--Ib\'a\~nez~\cite{sastre2018efficient,sastre2021efficient,alonso2026systematic}, an unrestricted $m$-multiplication univariate circuit over a field $\K$ generates intermediate wires $u_1, \dots, u_m \in \K[X]$ from $W_0 := \operatorname{span}_{\K}\{1, X\}$ via
+\[
+  u_k := L_k \cdot R_k, \qquad L_k, R_k \in W_{k-1} := \operatorname{span}_{\K}\{1, X, u_1, \dots, u_{k-1}\} \quad (1 \le k \le m),
+\]
+and outputs a linear combination $f \in W_m = \operatorname{span}_{\K}\{1, X, u_1, \dots, u_m\}$. Because intermediate wires may be freely reused and combined with arbitrary scalar weights, middle Sylvester catalecticant rank saturates completely on explicit low-complexity quadratic compositions such as $((X + 1)^2 + 2)^{\circ m}$~\cite{efremenko2018barriers,anthropic2026cryptonotes}.
+
+Paper~XI~\cite{barton2026paper11} overcame middle catalecticant saturation in two high-degree regimes by introducing explicit fractional-root-defect polynomial ideals (which are efficiently computable in the coefficient vector of $f$ and hence algebraically natural in the sense of Grochow--Kumar--Saks--Saraf~\cite{grochow2017towards} and Forbes--Shpilka--Volk~\cite{forbes2018algebraic}; see also~\cite{razborov1997natural}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item At maximal degree $D = 2^m$ (doubling deficit $c := m - \log_2 D = 0$), Paper~XI proved exact projective hypersurface equality $\overline{\mathcal{V}_4} = V(\widetilde{P}_{\mathcal{V}_4}) \subset \Prb^{16}_{\overline{\K}}$ and constructed an iterated square-root defect tower $\mathcal{I}_m$ of $2^{m-2} - m + 1$ triangularly independent equations vanishing on $\overline{\mathcal{V}_m} \cap \{a_{2^m} \ne 0\}$.
+\item At the first deep slack degree $D = 3\cdot 2^{m-2}$ ($c = 2 - \log_2 3 \approx 0.415$), Paper~XI proved strict gate-degree monotonicity for all non-canceling circuits with $D > 2^{m-1}$ and collapsed the Zariski closures of all $m - 1$ coexisting non-canceling addition-chain topologies into three explicit root-defect ideals ($q \in \{2, 3, 6\}$).
+\end{enumerate}
+
+Section~7 of Paper~XI isolated three open algebraic-complexity questions below $D = 3\cdot 2^{m-2}$: (i)~Once $D \le 2^{m-1}$ (integer doubling deficit $c = m - \log_2 D \ge 1$), duplicate-degree stalls and multi-branch addition chains proliferate; do pure fractional-root-defect ideals $\{\Phi_q\}$ still close all non-canceling circuit strata for every fixed integer deficit $c \ge 1$, and how do top-level wire cancellations behave? (ii)~As $c = c(m)$ grows with $m$ toward the Paterson--Stockmeyer regime $D = \Theta(m^2)$ ($c = m - \Theta(\log m)$)~\cite{paterson1973number}, where is the exact asymptotic phase transition $c^*(m)$ at which pure $\{\Phi_q\}$ closure fails? (iii)~When $D$ is prime (such as a Fermat prime $D = 2^{2^k} + 1$) or when a circuit escapes pure $\{\Phi_q\}$ above $c^*(m)$, what algebraic or differential-holonomic ideals replace pure root extraction?
+
+We resolve all three questions completely within the precise stratum framework defined below, accompanied by seven zero-import Lean~4.37.1~\cite{demoura2021lean4} leaf modules (Table~\ref{tab:lean_p19}) verified across four independent kernels~\cite{barton2026paper7,anthropic2026cryptonotes} and a standalone pure-Python verifier executing under \texttt{python3 -O} in under $60$~seconds.
+
+\subsection{Exact Stratum Scope, Formalization Boundary, and Certificate Transparency}
+\label{subsec:scope}
+
+Throughout, let $\K$ be a field of characteristic $0$ or prime characteristic $p > D$ with algebraic closure $\overline{\K}$. For $1 \le D \le 2^m$, write $\mathcal{V}_m(D) \subset \Prb^D_{\overline{\K}}$ for the constructible locus of nonzero exact-degree-$D$ outputs of unrestricted $m$-multiplication circuits over $\overline{\K}$, and $\overline{\mathcal{V}_m(D)} \subset \Prb^D_{\overline{\K}}$ for its projective Zariski closure.
+
+\begin{definition}[Non-Canceling Skeleton Strata $\overline{\mathcal{T}_{m,\skel}(D)}$ and Top-Level Wire-Cancellation Cascades]
+\label{def:strata}
+Following Section~3 of Paper~XI~\cite{barton2026paper11}, an $m$-multiplication circuit over $\overline{\K}$ is \emph{non-canceling} if no gate input $L_k, R_k \in W_{k-1}$ ($1 \le k \le m$) and no output combination $f \in W_m$ cancels the leading monomial of the highest-degree wire appearing with nonzero scalar weight in that linear combination. Thus $\deg(u_k) = d_{L,k} + d_{R,k}$ with $d_{L,k} = \deg(L_k)$ and $d_{R,k} = \deg(R_k)$ drawn from $\{0, 1, \deg(u_1), \dots, \deg(u_{k-1})\}$, and $\deg(f) = \max_{1 \le k \le m}\deg(u_k) = D$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Sorting the intermediate wire degrees into a non-decreasing \emph{addition multichain} $\mathbf{e} = (1 = e_0, e_1, \dots, e_m = D)$ (allowing duplicate-degree steps $e_k = e_{k-1}$ whenever $D \le 2^{m-1}$) and recording the gate-input degree pairs $\skel = ((d_{L,1}, d_{R,1}), \dots, (d_{L,m}, d_{R,m}))$ defines an irreducible constructible \emph{skeleton stratum} $\mathcal{T}_{m,\skel}(D) \subset \mathcal{V}_m(D)$ (the image of the Zariski-open non-vanishing-leading-coefficient parameter chart) and its projective Zariski closure $\overline{\mathcal{T}_{m,\skel}(D)} \subset \Prb^D_{\overline{\K}}$. Because any gate with $d_{L,k} + d_{R,k} \le 1$ produces an element already inside $W_0 = \operatorname{span}_{\overline{\K}}\{1, X\}$ ($W_k = W_{k-1}$), for $D \ge 2$ its output locus is identical to duplicating the top wire via skeleton pair $(0, D)$, so multichain enumeration restricts without loss of generality to $e_1 \ge 2$. We write
+\[
+  \mathcal{U}^{\nc}_m(D) := \bigcup_{\skel} \overline{\mathcal{T}_{m,\skel}(D)} \subset \overline{\mathcal{V}_m(D)} \subset \Prb^D_{\overline{\K}}
+\]
+for the finite union of the Zariski closures of all non-canceling addition-chain DAG skeleton strata reaching exact degree $D$ in $m$ multiplications.
+\item For integer deficit $c \ge 2$ and $D = 2^{m-c}$, we write $\overline{\mathcal{W}^{\mathrm{top}}_{m,c}(D)} \subset \overline{\mathcal{V}_m(D)}$ for the union of the Zariski closures of the three top-level leading-term wire-cancellation cascade strata (defined explicitly in Theorem~\ref{thm:wire_cancel}) that cancel higher-degree top products from $2^{m-c+1}$, $3\cdot 2^{m-c-1}$, or $5\cdot 2^{m-c-2}$ down to exact degree $D = 2^{m-c}$.
+\end{enumerate}
+\end{definition}
+
+\paragraph{Strict Stratum Scope and Formalization Discipline.}
+We maintain three exact scope distinctions throughout this paper:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Non-canceling strata vs.\ internal/multi-gate cancellations and $\varepsilon \to 0$ border limits:} Our all-constant-$c$ closure theorem (Theorem~\ref{thm:all_c}), our super-constant $c(m) \le (\log_2 m - 20)/14$ upper bound (Theorem~\ref{thm:superconstant}), and our prime/odd-degree linear-cofactor theorems (Theorem~\ref{thm:prime_cofactor}) govern the complete non-canceling stratum union $\mathcal{U}^{\nc}_m(D) = \bigcup_{\skel} \overline{\mathcal{T}_{m,\skel}(D)}$ (together with the three top-level cancellation cascades $\overline{\mathcal{W}^{\mathrm{top}}_{m,c}(2^{m-c})}$ of Theorem~\ref{thm:wire_cancel}). They do \emph{not} classify internal wire cancellations, multi-gate cancellations, or $\varepsilon \to 0$ border degenerations of degree-$2^m$ circuits whose top $2^m - D$ coefficients cancel only in the limit $\varepsilon \to 0$. Conversely, because $\mathcal{T}_{m,\skel_{\mathrm{Fer}}}(D) \subset \mathcal{U}^{\nc}_m(D) \subset \overline{\mathcal{V}_m(D)}$, our constructive Fermat-product escape witness in Theorem~\ref{thm:fermat_escape} unconditionally refutes pure $\{\Phi_q\}$ closure on \emph{both} $\mathcal{U}^{\nc}_m(2^{m-c})$ and the full border variety $\overline{\mathcal{V}_m(2^{m-c})}$ along $D = 2^{2^k}$ for all $c \ge \log_2(m - c)$ (and for every integer $m - c \ge 2$ once $c \ge 2\lfloor\log_2(m - c)\rfloor$).
+\item \emph{100\% deterministic proofs vs.\ finite-$m$ Schwartz--Zippel skeleton censuses:} All asymptotic theorems (Theorems~\ref{thm:depth_law}, \ref{thm:wire_cancel}, \ref{thm:all_c}, \ref{thm:superconstant}, \ref{thm:fermat_escape}, and~\ref{thm:cofactor_corridor}), all analytical divisibility filters, and all $256$-bit $E_7(\F_{p_{\mathrm{secp}}})$ Euclidean GCD and Sylvester resultant exclusion certificates are \emph{$100\%$ deterministic}. Only in the finite-$m$ onset census tables (Section~\ref{sec:finite_tiers} and Table~\ref{tab:prime_odd}) are residual multi-choice skeletons outside the analytical divisibility filters tested via two independent random raw-scalar DAG evaluations over a $61$-bit or $62$-bit prime field, carrying the unconditional cleared raw-degree Schwartz--Zippel union-bound error $< 1.9 \times 10^{-10}$ (and $< 4 \times 10^{-21}$ for uniform sampling in normalized monic-wire coordinates) derived in Proposition~\ref{prop:sz_bound}. All $256$-bit $E_7(\F_{p_{\mathrm{secp}}})$ progression exclusions serve strictly as structured finite-field algebraic benchmark certificates (matching Papers~XI and~XV) and have zero implication for sub-square-root discrete-logarithm algorithms.
+\item \emph{Exact Lean~4.37.1 formalization boundary:} The seven zero-import Lean~4.37.1 modules in Table~\ref{tab:lean_p19} machine-check the axiomatic commutative-ring (\texttt{CRing}) cancellation, polarization, and Lagrange square-absorption identities, the $d/4 - 1$ and cascade degree-difference arithmetic, constructive LSB-first binary (\texttt{Bin}) Hamming-weight sub-additivity, sub-multiplicativity, top-ones, and odd-part locking bounds, right-to-left tower and single-exponential AM-GM list telescoping, constructive pigeonhole empty-band extraction with fence deletion, the \texttt{ChainTrace} Fibonacci potential $V = 34 e_i + 21 e_{i-1}$ and $2^3\cdot 17^{10} < 21^{10}$, Euclid-prime indivisibility of $\prod_{j=1}^{n-1}(jq - 1)$ for $p \ge (n - 1)q$, and the order-$11$ holonomic corridor parameter inequalities. Univariate polynomial circuit degree expansions, formal fractional power-series roots, Zariski closures, Sylvester resultants, and finite-$m$ skeleton enumerations are proved analytically in this manuscript and replayed in \texttt{verifiers\slb verify\ub sharp\ub logm\ub doubling\ub deficit.py}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}l>{\raggedright\arraybackslash}p{6.5cm}rrr@{}}
+\toprule
+Lean~4.37.1 Leaf (\texttt{sharp\_logm\_doubling\_deficit/}) & Formalized Mathematical Scope & Lines & Active LOC & \texttt{[]} Thms \\
+\midrule
+\texttt{CrossTermDepthAndTier3Closure.lean} & Strict doubling ceiling; double-cancel deficit; top wire-cancel depths; universal $d/4 - 1$ cross-term depth law; multi-branch soundness; weighted resultant degrees; $c = 2$ accounting & $197$ & $139$ & $18$ \\
+\texttt{WireCancellationRingIdentities.lean} & Zero-import commutative ring \texttt{CRing}; deep binomial cancellation; polarization $4AB = (A+B)^2 - (A-B)^2$; difference-of-squares reduction; weighted Lagrange square absorption & $209$ & $164$ & $4$ \\
+\texttt{BinaryHammingAndOddPartLocking.lean} & Constructive LSB-first \texttt{Bin} and Hamming weight $s_2$; sub-additivity and sub-multiplicativity; top-ones bound $A+B+1 = 2^K \Rightarrow K \le s_2(A)+s_2(B)$; universal odd-part locking; $2\nmid u \Rightarrow u \nmid 2^K$ & $235$ & $187$ & $10$ \\
+\texttt{EmptyBandTowerAndConstantDeficit.lean} & Uniform $2$-step pair bound $p < 3c$; empty-band divisibility zero lock; right-to-left tower selection for all fixed $c \ge 1$; top/middle pure-base depth laws; $c \in \{1,2,3\}$ invariants & $219$ & $166$ & $9$ \\
+\texttt{GoldenRatioChainPotential.lean} & Fibonacci potential $V = 34 e_i + 21 e_{i-1}$ on \texttt{ChainTrace}; dominance $2^3 \cdot 17^{10} < 21^{10}$; $3L < 10(c+1)$; direct \texttt{ChainTrace}-to-deficit bridge via $55 < 68 = 2\cdot 34$ & $262$ & $217$ & $6$ \\
+\texttt{SingleExponentialAndPigeonholeBridge.lean} & AM-GM product collapse $\prod(u_i+2) \le 2^{\sum u_i + \mathrm{len}}$; linear gap telescoping $m < 2^{4L+5} \le 2^{14c+20}$; odd-run tail cap $T+\delta \le 2^L+L$; fence-deleted pigeonhole and witness-segment bridge & $300$ & $249$ & $8$ \\
+\texttt{FermatEscapeAndCofactorCorridor.lean} & Fermat-product chains ($m = 2^k+k+1$, $D = 2^{2^k}$); $3a \ne 2^t$; mod-$p$ $\binom{1/q}{n}$ non-vanishing ($p \ge (n-1)q$); cofactor codimension ($r \ge 18$); prime $\Phi_{16,1}$ divisibility; order-$11$ corridor ($k \ge 5$) & $273$ & $221$ & $10$ \\
+\midrule
+\textbf{Total (zero imports, $\le 250$ active LOC/leaf)} & \textbf{100\% literal empty axiom list \texttt{[]} across all 4 kernels} & \textbf{1,695} & \textbf{1,343} & \textbf{65} \\
+\bottomrule
+\end{tabular}}
+\caption{Standalone zero-explicit-import Lean~4.37.1 leaf modules introduced in Paper~XIX (every leaf $\le 249 \le 250$ active non-comment lines; verified by \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, and \texttt{nanoda\_bin} in \texttt{verifiers/multikernel\_verification\_receipt.json}).}
+\label{tab:lean_p19}
+\end{table}
+
+\section{The Universal \texorpdfstring{$d/4 - 1$}{d/4 - 1} Cross-Term Depth Law and Ring-Level Wire-Cancellation Identities}
+\label{sec:depth_law}
+
+Let $f(X) = a_D X^D + a_{D-1} X^{D-1} + \dots + a_0 \in \overline{\K}[X]$ have exact degree $D$ ($a_D \ne 0$), and define its normalized reversed power series
+\[
+  F_{\rev}(u) := \frac{u^D f(u^{-1})}{a_D} = 1 + \sum_{k=1}^{D} \frac{a_{D-k}}{a_D}\,u^k \in \overline{\K}[[u]].
+\]
+For any integer divisor $q \ge 2$ of $D$ with $\operatorname{char}(\K) = 0$ or $p > D$, put $d := D / q$. The unique formal $q$-th root $F_{\rev}(u)^{1/q} = 1 + \sum_{w \ge 1} \Phi_q^{[w]}(f)\,u^w \in \overline{\K}[[u]]$ is well defined, and multiplying $\Phi_q^{[w]}(f)$ by $a_D^w$ yields a weighted-homogeneous polynomial in $(a_D, \dots, a_{D-w})$.
+
+\begin{definition}[Fractional-Root-Defect Ideal $\Phi_q$ and Vanishing Depth]
+\label{def:phi_q}
+Let $q \ge 2$ divide $D$ and set $d = D / q$. For $s \ge 1$, define the $s$-th fractional-root-defect invariant $\Phi_q^{(s-1)}(f) := [u^{d+s}]\bigl(F_{\rev}(u)^{1/q}\bigr)$ (with primary defect $\Phi_q(f) := \Phi_q^{(0)}(f) = [u^{d+1}](F_{\rev}(u)^{1/q})$). We say that $f$ (or a projective stratum $\mathcal{S} \subset \Prb^D_{\overline{\K}}$ on its open locus $\{a_D \ne 0\}$) \emph{vanishes on $\Phi_q$ to depth at least $\Delta \ge 1$} if
+\[
+  \Phi_q^{(0)}(f) = \Phi_q^{(1)}(f) = \dots = \Phi_q^{(\Delta - 1)}(f) = 0,
+\]
+equivalently if there exists a monic degree-$d$ polynomial $H_d(X) \in \overline{\K}[X]$ such that $\deg\bigl(f(X)/a_D - H_d(X)^q\bigr) \le D - d - \Delta - 1$.
+\end{definition}
+
+\begin{theorem}[Universal $d/4 - 1$ Cross-Term Depth Law]
+\label{thm:depth_law}
+Let $\operatorname{char}(\K) = 0$ or $p > D$. Suppose a non-canceling skeleton stratum $\mathcal{T}_{m,\skel}(D)$ has an intermediate wire $g_s$ of degree $d = 4t$ ($t \ge 1$) preceded by a unique wire $g_{s-1}$ of degree $2t = d/2$ with all earlier wires having degree at most $t = d/4$, and no wire strictly between $2t$ and $4t$ (more generally, if the highest wire strictly below $2t$ has degree $e_{\mathrm{low}} \le 2t - 1 - \Delta$, depth $\ge \Delta$ holds by \texttt{sharp\ub top\ub double\ub depth}). Assume further that $g_s$ is the unique wire of degree $d$ and that $d$ divides the degree of every wire of degree $> d$ contributing to the top $d + t$ reversed coefficients of $f$. Set $q := D / d \ge 2$. Then across $\overline{\mathcal{T}_{m,\skel}(D)} \cap \{a_D \ne 0\}$, $f$ vanishes on $\Phi_q$ to depth at least
+\[
+  \Delta(d) = (4t - 1) - (2t + t) = t - 1 = \frac{d}{4} - 1
+  \qquad\text{(\texttt{cross\_term\_depth\_law})}.
+\]
+In particular:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item At $d = 4$ ($t = 1$), $\Delta(4) = 0$ (\texttt{finite\_size\_escape\_at\_d4}), accounting for finite-size pure-$\Phi_q$ escapes at small $m$.
+\item At $d = 8$ ($t = 2$), $\Delta(8) = 1$ (\texttt{closure\_onset\_at\_d8}), guaranteeing primary vanishing $\Phi_q(f) = 0$.
+\item For all $d = 4t \ge 16$ ($t \ge 4$), $\Delta(d) \ge 3$ (\texttt{depth3\_threshold\_at\_d16}), guaranteeing three simultaneous vanishing equations $\Phi_q^{(0)}(f) = \Phi_q^{(1)}(f) = \Phi_q^{(2)}(f) = 0$ sufficient to eliminate both linear ($d_{\mathrm{mult}} = 1$) and quadratic ($d_{\mathrm{mult}} = 2$) auxiliary multipliers over $\overline{\K}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Normalize $f$ and the doubling-prefix wires $g_{s-1}$ ($\deg = 2t$) and $g_s$ ($\deg = 4t$) to be monic, and let $W_{\mathrm{low}}$ denote the span of all wires available before $g_{s-1}$ ($\max_{w \in W_{\mathrm{low}}} \deg w \le t$). Because $g_s$ is formed by multiplying two monic combinations of $g_{s-1}$ and $W_{\mathrm{low}}$, we have
+\[
+  g_s = (g_{s-1} + A_{\mathrm{low}})(g_{s-1} + B_{\mathrm{low}}) = g_{s-1}^2 + O(\deg 3t),
+\]
+so $g_{s-1}^2 \equiv g_s \pmod{\deg \le 3t}$. Because $d = 4t$ divides every wire degree $> d$ visible in the top $d + t = 5t$ coefficients of $f$ (degrees $\ge D - 5t = (q - 2)d + 3t$), expanding $f$ as a polynomial in $g_s$ with coefficients drawn from $\operatorname{span}(g_{s-1}, W_{\mathrm{low}})$ yields
+\[
+  f(X) = g_s(X)^q + P_1(X)\,g_s(X)^{q-1} + P_2(X)\,g_s(X)^{q-2} + O\bigl(\deg((q - 2)d + 2t)\bigr),
+\]
+where $P_1 \in \operatorname{span}(g_{s-1}, W_{\mathrm{low}})$ ($\deg P_1 \le 2t$) and $P_2 \in \operatorname{span}(g_{s-1}, W_{\mathrm{low}})^2 + \overline{\K} g_s$. Absorbing the $\overline{\K} g_s$ component of $P_2$ into a scalar constant in $P_1$, every element of $\operatorname{span}(g_{s-1}, W_{\mathrm{low}})^2$ has the form $\lambda g_{s-1}^2 + O(\deg 3t) = \lambda g_s + O(\deg 3t)$, where the $O(\deg 3t)$ term arises from products $g_{s-1} \cdot w$ ($w \in W_{\mathrm{low}}$) of degree at most $2t + t = 3t$. First shift $H_0 := g_s + \frac{1}{q} P_1$ ($\deg H_0 = d$). Then
+\[
+  f - H_0^q = \Bigl(P_2 - \frac{q - 1}{2q} P_1^2\Bigr) g_s^{q-2} + O\bigl(\deg((q - 2)d + 2t)\bigr).
+\]
+Since $P_2 - \frac{q-1}{2q} P_1^2 \in \operatorname{span}(g_{s-1}, W_{\mathrm{low}})^2$, there is a unique scalar $\kappa \in \overline{\K}$ such that $P_2 - \frac{q-1}{2q} P_1^2 = \kappa g_s + R_{3t}$ with $\deg R_{3t} \le 3t$. Setting $H_d := H_0 + \frac{\kappa}{q}$ ($\deg H_d = d$) adds $\kappa H_0^{q-1} = \kappa g_s^{q-1} + O(\deg((q - 2)d + 2t))$ to $H_0^q$, canceling $\kappa g_s^{q-1}$ identically and leaving
+\[
+  \deg\bigl(f(X) - H_d(X)^q\bigr) \le (q - 2)d + 3t = D - 4t + 3t = D - d - t.
+\]
+In reversed series, $F_{\rev}(u) \equiv H_{d,\rev}(u)^q \pmod{u^{d + t}}$, so $F_{\rev}(u)^{1/q} \equiv H_{d,\rev}(u) \pmod{u^{d + t}}$. Because $\deg H_{d,\rev} \le d$, every coefficient $[u^{d+1}], \dots, [u^{d+t-1}]$ vanishes ($t - 1 = d/4 - 1$ coefficients). Polynomial continuity of $\Phi_q^{(0)}, \dots, \Phi_q^{(t-2)}$ on $\{a_D \ne 0\}$ extends vanishing to $\overline{\mathcal{T}_{m,\skel}(D)} \cap \{a_D \ne 0\}$.
+\end{proof}
+
+We next establish commutative-ring identities governing leading-term wire cancellations at general deficit $c \ge 2$. In \texttt{WireCancellationRingIdentities.lean}, we formalize a zero-import commutative ring structure \texttt{CRing} (instantiated directly by $\overline{\K}[X]$) and prove four ring identities that collapse top-level wire-cancellation cascades into differences of squares.
+
+\begin{theorem}[Commutative-Ring Wire-Cancellation Identities and Top-Level Cascade Depth Laws]
+\label{thm:wire_cancel}
+Let $\mathcal{R}$ be any commutative ring (\texttt{CRing}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Deep Binomial Cancellation and Polarization:} For all $W, A, B, C, D \in \mathcal{R}$ satisfying $A + B = C + D$,
+\begin{align*}
+  (W + A)(W + B) - (W + C)(W + D) &= A B - C D,\\
+  4(A B - C D) &= (C - D)^2 - (A - B)^2
+\end{align*}
+(\texttt{deep\ub cancel\ub binomial\ub identity}, \texttt{deep\ub cancel\ub diff\ub of\ub squares}), via $4 A B = (A + B)^2 - (A - B)^2$ (\texttt{polarization\ub four\ub ab}). Moreover, for any $g_1, g_2, U, M_1, M_2 \in \mathcal{R}$, weighted Lagrange square absorption holds identically:
+\[
+  (g_1 + g_2)\bigl(g_1(U + M_1)^2 + g_2(U + M_2)^2\bigr)
+  = \bigl((g_1 + g_2)U + g_1 M_1 + g_2 M_2\bigr)^2 + g_1 g_2 (M_1 - M_2)^2
+\]
+(\texttt{square\_absorption\_identity}).
+\item \textbf{Top-Level Wire-Cancellation Cascade Depths at $D = 2^{m-c}$:} Let $\operatorname{char}(\K) = 0$ or $p > D$, $c \ge 2$, and $m \ge c + 6$, with $D = 2^{m-c}$. Define the three top-level leading-term cancellation cascade families $\mathcal{W}^{\mathrm{top}}_{m,c}(D)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Cascade~(a) ($2^{m-c+1} \to 2^{m-c}$, double cancellation):} Gates $1, \dots, m - c$ follow strict doubling up to $W = u_{m-c}$ ($\deg W = 2^{m-c}$), and gates $m - c + 1, m - c + 2$ (after $c - 2$ auxiliary stalls or reuses) form $(W + A)(W + B)$ and $(W + C)(W + D)$ with $A, B, C, D \in W_{m-c-1}$ ($\deg \le 2^{m-c-1}$) satisfying $A + B = C + D$, canceling both $W^2$ ($\deg 2^{m-c+1}$) and $(A + B)W$ ($\deg 3\cdot 2^{m-c-1}$) in the output $f = \alpha W + \beta\bigl((W+A)(W+B) - (W+C)(W+D)\bigr) + E$ ($E \in W_{m-c-1}$, $\alpha \ne 0$ or leading $2^{m-c}$ term nonzero).
+\item \emph{Cascade~(b) ($3\cdot 2^{m-c-1} \to 2^{m-c}$, cross-product cancellation):} Gates $1, \dots, m - c$ double strictly up to $W = u_{m-c}$ ($\deg 2^{m-c}$) and $V = u_{m-c-1}$ ($\deg 2^{m-c-1}$), and two top gates form $(W + A)(V + B) - (W + C)(V + B + \gamma)$ ($A, C \in W_{m-c-1}$, $B \in W_{m-c-2}$, $\gamma \in \overline{\K}$), canceling $W V$ ($\deg 3\cdot 2^{m-c-1}$) down to degree $2^{m-c}$.
+\item \emph{Cascade~(c) ($5\cdot 2^{m-c-2} \to 2^{m-c}$, single top cancellation):} Gates $1, \dots, m - c - 1$ double strictly up to $U = u_{m-c-1}$ ($\deg 2^{m-c-1}$), one gate forms $W_3$ of degree $3\cdot 2^{m-c-2}$, and two top gates cancel the leading $5\cdot 2^{m-c-2}$ product of $\operatorname{span}(W_3, W_{m-c-1}) \times W_{m-c-1}$ down to degree $2^{m-c}$.
+\end{itemize}
+Then every polynomial in the Zariski closures of Cascades~(a) and~(b) vanishes on $\Phi_2$ to depth at least $2^{m-c-3} - 1$ (\texttt{wc\_top\_a\_b\_exact\_depth} with $s = m - c - 3$), and every polynomial in the Zariski closure of Cascade~(c) vanishes on $\Phi_2$ to depth at least $2^{m-c-5} - 1$ (\texttt{wc\_top\_c\_exact\_depth} with $t = m - c - 5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is proved purely from the ring axioms in \texttt{WireCancellationRingIdentities.lean}. For Part~(2), in Cascade~(a), write $s = m - c - 3 \ge 3$ so $D = 2^{m-c} = 8\cdot 2^s$ and $d = D/2 = 4\cdot 2^s$. By Part~(1), $(W + A)(W + B) - (W + C)(W + D) = AB - CD = \frac{1}{4}\bigl((C - D)^2 - (A - B)^2\bigr)$. Since $W = (u_{m-c-1} + P)^2 + O(\deg 6\cdot 2^s)$ and $A, B, C, D \in W_{m-c-1}$ each equal a scalar multiple of $u_{m-c-1}$ ($\deg 4\cdot 2^s$) plus a linear combination of $u_{m-c-2}$ ($\deg 2\cdot 2^s$) and $W_{m-c-3}$ ($\deg \le 2^s$), applying \texttt{square\_absorption\_identity} absorbs the leading $u_{m-c-1}^2$, $u_{m-c-1} u_{m-c-2}$, and $u_{m-c-2}^2 \equiv u_{m-c-1} \pmod{\deg \le 3\cdot 2^s}$ contributions into the monic degree-$4\cdot 2^s$ square root $S_f$. The top unabsorbed cross-term arises from $u_{m-c-2} \cdot W_{m-c-3}$ of degree $2\cdot 2^s + 2^s = 3\cdot 2^s$ inside $f - S_f^2$, against generic square-root remainder degree $4\cdot 2^s - 1$, yielding exact $\Phi_2$ vanishing depth $(4\cdot 2^s - 1) - 3\cdot 2^s = 2^s - 1 = 2^{m-c-3} - 1$ (verified sharp across $c = 2, m = 8, 9, 10$ as $7, 15, 31$ and $c = 3, m = 10, 11$ as $15, 31$ in Gate~2 of our Python verifier). The identical degree count gives $(4\cdot 2^s - 1) - 3\cdot 2^s = 2^{m-c-3} - 1$ on Cascade~(b), where $(W + A)(V + B) - (W + C)(V + B + \gamma) = -\gamma W + (A - C)(V + B) - \gamma C \in \overline{\K} W + W_{m-c-1}^2$. On Cascade~(c), write $t = m - c - 5 \ge 1$ so $D = 32\cdot 2^t$, $d = D/2 = 16\cdot 2^t = \deg U$, $V_2 = u_{m-c-2}$ ($\deg 8\cdot 2^t$), $V_3 = u_{m-c-3}$ ($\deg 4\cdot 2^t$), $V_4 = u_{m-c-4}$ ($\deg 2\cdot 2^t$), $W_{\mathrm{low}} = W_{m-c-5}$ ($\deg \le 2^t$), and $W_3 = (U + A_8)(V_2 + B_4)$ ($\deg 24\cdot 2^t$). Canceling the leading $W_3 U$ term ($\deg 40\cdot 2^t$) between two products in $\operatorname{span}(W_3, W_{m-c-1}) \times W_{m-c-1}$ leaves degree-$32\cdot 2^t$ leading terms in $\operatorname{span}(U^2, W_3 V_2)$, where $W_3 V_2 = U V_2^2 + O(\deg 28\cdot 2^t)$. Iteratively eliminating squares down the four-rung doubling ladder via $V_2^2 = U - 2 V_2 C_4 - C_4^2$, $V_3^2 = V_2 - 2 V_3 C_2 - C_2^2$, and $V_4^2 = V_3 - 2 V_4 C_1 - C_1^2$ absorbs every square factor into the monic degree-$16\cdot 2^t$ square root $S_f$ until the highest unabsorbed square-free cross-term is $V_2 V_3 V_4 W_{\mathrm{low}}$ of degree $(8 + 4 + 2 + 1)2^t = 15\cdot 2^t$, yielding exact $\Phi_2$ depth $(16\cdot 2^t - 1) - 15\cdot 2^t = 2^t - 1 = 2^{m-c-5} - 1$ (verified sharp across Cascades~(a), (b), and~(c) in Gate~2 of our Python verifier).
+\end{proof}
+
+\section{Finite-Tier Onset Censuses at \texorpdfstring{$c = 2$}{c = 2} and \texorpdfstring{$c = 3$}{c = 3} and Schwartz--Zippel Error Accounting}
+\label{sec:finite_tiers}
+
+Before proving our unconditional deterministic closure theorems for all fixed $c \ge 1$ and super-constant $c(m) \le (\log_2 m - 20)/14$ in Section~\ref{sec:superconstant}, we record the exact finite-$m$ onset geometry at $c = 1, 2, 3$ and make the hybrid deterministic-plus-probabilistic census protocol completely transparent.
+
+\begin{proposition}[Analytical Divisibility Filter vs.\ Two-Sample Schwartz--Zippel Census Bound]
+\label{prop:sz_bound}
+Let $\mathbf{e} = (1 = e_0, e_1, \dots, e_m = D)$ be an addition multichain and $\mathcal{T}_{m,\skel}(D)$ one of its non-canceling skeleton strata.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-False-Positive Deterministic Filters:} If either (i)~$D \ge 32$, $e_{m-1} = D/2$, $e_{m-2} = D/4$, and $e_{m-3} \le D/4 - 1 - \Delta$ (\texttt{is\ub proved\ub phi2\ub sharp}), (ii)~there exists $2 \le i \le m - 1$ with $d = e_i \in \mathcal{D}_{\mathrm{target}}$, $e_{i+1} > d$, $e_{i-1} = d/2$, $e_{i-2} \le d/2 - 1 - \Delta$, and $d \mid \gcd(e_{i+1}, \dots, e_m)$ (\texttt{is\ub proved\ub in\ub set}), or (iii)~at the skeleton level (\texttt{is\ub proved\ub skel\ub in\ub set}), $d \ge 8$ and $d/2$ have multiplicity~$1$ in $\mathbf{e}$, $d$ divides every addition-chain ancestor of $e_m$ above $d$, and every non-ancestor side-branch wire above $d/2$ satisfies the degree absorption bounds of Theorem~\ref{thm:all_c}, then Theorem~\ref{thm:depth_law} deterministically proves that $\overline{\mathcal{T}_{m,\skel}(D)}$ vanishes on $\Phi_{D/d}$ to depth at least $\Delta$ over every field $\overline{\K}$ of characteristic $0$ or $p > D$ ($0$ false positives verified exhaustively across all $1{,}306$ skeletons at $c = 2, m = 8$ in Gate~1 of our Python verifier, and across all $80{,}310$ and $139{,}269$ skeletons at $c = 3, m = 10, 11$ in our offline C++20 census).
+\item \textbf{Two-Sample Schwartz--Zippel Certificate on Residual Multi-Choice Skeletons:} On an irreducible skeleton stratum $\overline{\mathcal{T}_{m,\skel}(D)}$, let $w = d + \Delta$ ($d = D/q$) be the maximum reversed-series weight tested. Our executed sampler (\texttt{sample\ub dag\ub rev\ub trunc}) draws unreduced raw wire-combination scalars $\theta$ uniformly from $\F_P^\times$ (rejecting leading-term cancellations over $P = P_{61} = 2^{61} - 1$ or $P = P_{62} = 29\cdot 2^{57} + 1 \approx 4.179 \times 10^{18}$), on which clearing $a_D(\theta)^w$ gives total polynomial degree at most $w(2^{m+1} - 1)$ without any chart-uniformity assumption; in normalized monic-wire chart coordinates on a chain with $r_{\mathrm{dup}} \le c$ duplicate steps, $\Phi_q^{(s-1)}(f)$ has degree at most $2^c w$. By the Schwartz--Zippel lemma~\cite{zippel1979probabilistic,schwartz1980fast}, across all $928{,}174$ residual multi-choice skeletons at $c = 3, m = 22, D = 524{,}288$ ($780{,}110$ hitting $q = 32{,}768$ [$w = 19$], $143{,}432$ hitting $q = 2{,}048$ [$w = 259$], and $4{,}632$ hitting $q = 128$ [$w = 4{,}099$]), the two-sample union-bound error probability under the executed raw-scalar degree bound across all three depth equations is
+\[
+  928{,}174 \cdot 3 \cdot \Bigl(\frac{4{,}099\,(2^{23} - 1)}{P_{62} - 1}\Bigr)^2 < 1.89 \times 10^{-10},
+\]
+and for uniform sampling in normalized monic-wire coordinates satisfies $\sum_{i=1}^{928{,}174} (8 w_i / (P_{62} - 1))^2 < 3.22 \times 10^{-25}$ (and $< 3.66 \times 10^{-21} < 4 \times 10^{-21}$ at worst-case $w = 262{,}147$).
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Complete $c = 2$ ($D = 2^{m-2}$) and $c = 3$ ($D = 2^{m-3}$) Onset Geometry.}
+Combining Theorem~\ref{thm:depth_law}, Theorem~\ref{thm:wire_cancel}, and Proposition~\ref{prop:sz_bound} yields the unified integer-deficit onset summary in Table~\ref{tab:tiers_summary}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Deficit $c = 2$ ($D = 2^{m-2}$, $m = 8..15$, replayed exhaustively in Gate~1):} At onset $m = 8, D = 64$ ($713$ multichains $= 531$ strict $+ 182$ duplicate; $1{,}306$ non-canceling skeletons; $3$ top-level cascades), pure $\{\Phi_8, \Phi_4, \Phi_2\}$ covers $938 / 1{,}306$ skeletons ($368$ finite-size $d = 4$ escapes), while exact Vandermonde reverse-mode Jacobian evaluation across all $1{,}306$ skeletons confirms maximum projective tangent dimension $58 < 63 = m^2 - 1$ (minimum codimension $6$ in $\Prb^{64}$). Across $m = 8..13$ ($1{,}306, 2{,}049, 3{,}004, 4{,}210, 5{,}709, 7{,}546$ skeletons), uncovered non-canceling skeletons decay monotonically as $368 \to 238 \to 102 \to 26 \to 2 \to \mathbf{0}$. At $m = 13, D = 2048$, all $7{,}546$ non-canceling skeletons plus all $3$ top-level cascades ($7{,}549$ strata) vanish on $\Phi_2 \Phi_{32} \Phi_{256} = 0$. At $m = 14, D = 4096$, all $9{,}769$ non-canceling skeletons plus all $3$ top-level cascades ($9{,}772$ strata) vanish on two equations $\Phi_2 \Phi_{512} = 0$ and to depth $\ge 3$ on $\{\Phi_2, \Phi_{32}, \Phi_{256}\}$; at $m = 15, D = 8192$, all $12{,}429$ non-canceling skeletons plus all $3$ top-level cascades ($12{,}432$ strata) vanish to depth $\ge 3$ on $\{\Phi_2, \Phi_{512}\}$. Meanwhile, quadratic compositions $((X+1)^2+2)^{\circ r}$ saturate middle Sylvester catalecticant rank while vanishing on $\Phi_2$ (replayed at $D = 64$ [$33/33$] and $m = 10, D = 256$ [$129/129 > 99 = m^2 - 1$] in Gate~1, and reaching $1{,}025/1{,}025$ and $2{,}049/2{,}049$ at $m = 13, 14$). (For comparison at fractional deficit $D = 3\cdot 2^{m-3}$ where $3 \mid D$ allows unbounded base-$3$ doublings $T_{\mathrm{odd}} = m - 3$, Gate~1 also verifies $588/588$ non-canceling skeleton closure at $m = 10, D = 384$ via $\{\Phi_{48}, \Phi_{16}, \Phi_3, \Phi_2\}$ and $788/788$ depth-$\ge 3$ closure at $m = 11, D = 768$ via $\{\Phi_{48}, \Phi_{16}, \Phi_6, \Phi_3, \Phi_2\}$.)
+\item \textbf{Deficit $c = 3$ ($D = 2^{m-3}$, $m = 10..22$):} Gate~3 audits all $97{,}450$ multichains at $m = 10, 11$ ($L_{\max} = 9$, $\max s_2 = 8$) and the sharp $m = 14$ periodic-$1/3$ witness ($T_{\mathrm{odd},\max} = 7$). In our offline C++20 multi-core census across $m = 10..22$, uncovered non-canceling skeletons decay monotonically across $12$ consecutive rungs from $26{,}811 / 80{,}310$ at $m = 10, D = 128$ ($23{,}623$ at $m = 11$; $17{,}045$ at $m = 12$; $11{,}388$ at $m = 13$; $7{,}622$ at $m = 14$; $5{,}054$ at $m = 15$; $3{,}006$ at $m = 16$; $1{,}499$ at $m = 17$; $525$ at $m = 18$; $101$ at $m = 19$; $9$ at $m = 20$, all nine having $d = 4$) to exact $\mathbf{0}$ across all $2{,}539{,}423$ multichains at $m = 21, D = 262{,}144$ under the irredundant $4$-branch ideal $\{\Phi_{32768}, \Phi_{2048}, \Phi_{128}, \Phi_2\}$. At $m = 22, D = 524{,}288$ ($3{,}293{,}681$ multichains), $1{,}915{,}376$ multichains are proved deterministically on $\Phi_2$, $685{,}367$ are proved deterministically on $\{\Phi_{32768}, \Phi_{2048}, \Phi_{128}\}$, and all $928{,}174$ residual multi-choice skeletons vanish to depth $\ge 3$ on $\{\Phi_{32768}, \Phi_{2048}, \Phi_{128}\}$ ($0$ uncovered).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrlll@{}}
+\toprule
+Regime & Degree $D$ & Deficit $c$ & $L_{\max}$ & $T_{\mathrm{odd},\max}$ & $\max s_2$ & Depth $\ge 1$ Onset & Depth $\ge 3$ Onset & Zero-Escape Branch Ideal \\
+\midrule
+Deficit $1$ & $2^{m-1}$ & $1$ & $3$ & $1$ & $2$ & $m = 8$ ($51/51$ skels) & $m = 9$ ($63/63$ skels) & $\{\Phi_{16}, \Phi_2\}$ \\
+Deficit $2$ & $2^{m-2}$ & $2$ & $6$ & $3$ & $4$ & $m = 13$ ($7{,}546/7{,}546$ skels) & $m = 14$ ($9{,}769/9{,}769$ skels) & $\{\Phi_{256}, \Phi_{32}, \Phi_2\}$ ($\{\Phi_{512}, \Phi_2\}$ at $m = 14, 15$) \\
+Deficit $3$ & $2^{m-3}$ & $3$ & $9$ & $7$ & $8$ & $m = 21$ ($2{,}539{,}423$ ch) & $m = 22$ ($3{,}293{,}681$ ch) & $\{\Phi_{32768}, \Phi_{2048}, \Phi_{128}, \Phi_2\}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Integer doubling-deficit closure onset summary across $\mathcal{U}^{\nc}_m(2^{m-c})$ (plus $\overline{\mathcal{W}^{\mathrm{top}}_{m,c}(2^{m-c})}$ at $c = 2, 3$) and exact combinatorial invariants $L_{\max} = 3c$, $T_{\mathrm{odd},\max} = 2^c - 1$, and $\max s_2 = 2^c$.}
+\label{tab:tiers_summary}
+\end{table}
+
+\paragraph{Deterministic $256$-Bit $E_7(\F_{p_{\mathrm{secp}}})$ Progression Certificates at $c = 2$.}
+Let $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$ and let $P_\star \in E_7(\F_{p_{\mathrm{secp}}}) : y^2 = x^3 + 7$ be the canonical SEC1 benchmark point (\texttt{031f6a332d3c5c4f2d\allowbreak{}e2378c012f429cd1\allowbreak{}09ba07d69690c6c7\allowbreak{}01b6bb87860d6640}) of Papers~XI and~XV, with progression polynomial $\Pi_L(P_\star)(X) = \prod_{j=0}^{L-1}(X - x(P_\star + j G))$. Using the weighted Sylvester resultant degree formula $(m_P(2 m_Q) + m_Q W_P) - 2 m_Q m_P = m_Q W_P$ for an even-weight pivot $W_Q = 2 m_Q$ (\texttt{weighted\ub resultant\ub degree}), Gate~2 of \texttt{verify\ub sharp\ub logm\ub doubling\ub deficit.py} deterministically replays over $\overline{\F_{p_{\mathrm{secp}}}}$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item At $c = 2, m = 8, D = 64$ on $\overline{\mathcal{W}^{\mathrm{top}}_{8,2}(64)}$ ($\Phi_2$ depth $7$): $\Phi_2(\Pi_{64}(P_\star)) \ne 0$, linear multiplier $\gcd(P_{33}, P_{34}) = 1$ ($L = 63$), and quadratic multiplier bivariate resultant $\gcd(R_{34,33}, R_{34,35}) = 1$ ($L = 62$, exact degrees $529 = 17\cdot 33 - 32$ and $562 = 17\cdot 35 - 33$).
+\item At $c = 2, m = 14, D = 4096$ and $m = 15, D = 8192$: $\Phi_q(\Pi_{4096}(P_\star)) \ne 0$ across all four branches $q \in \{512, 256, 32, 2\}$ (excluding $\Pi_{4096}(P_\star)$ from all $9{,}769$ non-canceling strata and all $3$ top-level cascades), with linear multiplier $\gcd(P_{d+1}, P_{d+2}) = 1$ over $\overline{\F_{p_{\mathrm{secp}}}}$ on $q \in \{512, 256, 32\}$ ($L = 4095$, degrees $(9, 10)$, $(17, 18)$, and $(129, 130)$) and quadratic multiplier bivariate resultant $\gcd(R_{18,17}, R_{18,19}) = 1$ on $\Phi_{256}$ ($L = 4094$, exact degrees $153 = 9\cdot 17$ and $171 = 9\cdot 19$); likewise at $m = 15, D = 8192$ on $\Phi_{512}$, $\Phi_{512}(\Pi_{8192}(P_\star)) \ne 0$, linear multiplier $\gcd(P_{17}, P_{18}) = 1$ ($L = 8191$), and quadratic multiplier $\gcd(R_{18,17}, R_{18,19}) = 1$ ($L = 8190$, degrees $(153, 171)$).
+\end{enumerate}
+
+\section{Unconditional All-\texorpdfstring{$c$}{c} and Super-Constant \texorpdfstring{$c(m) \le (\log_2 m - 20)/14$}{c(m) <= (log2 m - 20)/14} Closure}
+\label{sec:superconstant}
+
+We now prove $100\%$ deterministic pure-$\{\Phi_q\}$ closure of all non-canceling skeleton strata $\mathcal{U}^{\nc}_m(2^{m-c})$ first for every fixed integer deficit $c \ge 1$ via right-to-left tower selection, and then up to the super-constant regime $c(m) \le (\log_2 m - 20)/14$ via a golden-ratio Fibonacci integer potential, constructive binary Hamming-weight odd-part locking, and single-exponential AM-GM gap collapse.
+
+\subsection{Binary Hamming-Weight Calculus and Universal Odd-Part Locking}
+
+Write $s_2(n)$ for the binary Hamming weight (number of $1$-bits) of $n \in \N$. In \texttt{Binary\allowbreak{}Hamming\allowbreak{}And\allowbreak{}Odd\allowbreak{}Part\allowbreak{}Locking.lean}, we define structural LSB-first binary integers \texttt{Bin} with zero well-founded recursion (preserving literal \texttt{[]} axioms) and formalize (\texttt{Bin.wt\ub add\ub le}, \texttt{Bin.wt\ub mul\ub le}):
+\[
+  s_2(2a) = s_2(a), \qquad s_2(a + b) \le s_2(a) + s_2(b), \qquad s_2(ab) \le s_2(a)\,s_2(b),
+\]
+together with the top-ones lower bound: if $A + B + 1 = 2^K$, then $A + B = 2^K - 1$ consists of $K$ consecutive $1$-bits, forcing $K \le s_2(A + B) \le s_2(A) + s_2(B)$ (\texttt{Bin.val\ub eq\ub ones\ub implies\ub wt\ub ge}, \texttt{top\ub ones\ub hamming\ub lower\ub bound}).
+
+\begin{lemma}[Universal Odd-Part Doubling-Run Locking]
+\label{lem:odd_locking}
+Let $\mathbf{e} = (1 = e_0, e_1, \dots, e_m = 2^{m-c})$ be a valid addition multichain of length $m$ reaching $2^{m-c}$ with $L$ non-doubling steps ($e_k < 2 e_{k-1}$). Suppose $\mathbf{e}$ contains a contiguous pure-doubling run of $T$ steps starting from an integer $e_a = 2^\alpha u$ whose odd part $u \ge 3$ is nontrivial, with $L_{\mathrm{before}}$ non-doubling steps preceding the run and $L_{\mathrm{after}}$ non-doubling steps following it ($L_{\mathrm{before}} \ge 1$ and $L_{\mathrm{before}} + L_{\mathrm{after}} \le L$). Then
+\[
+  T \le 2^{L_{\mathrm{before}} + L_{\mathrm{after}}} + L_{\mathrm{after}} \le 2^L + L - 1
+  \qquad\text{(\texttt{universal\_odd\_part\_locking})}.
+\]
+In particular, adding the indicator $\delta \in \{0, 1\}$ of the exit non-doubling step immediately following the run satisfies $T + \delta \le 2^L + L$ (\texttt{odd\_run\_plus\_exit\_gate\_le\_cap}), completely independent of $u$ and $m$.
+\end{lemma}
+
+\begin{proof}
+Because starting from $e_0 = 1$ with zero non-doubling steps produces only pure powers of $2$, creating $e_a = 2^\alpha u$ with odd $u \ge 3$ requires $L_{\mathrm{before}} \ge 1$, and each non-doubling step sums two prior wires, so $s_2(u) \le s_2(e_a) \le 2^{L_{\mathrm{before}}}$. If $T \le L_{\mathrm{after}}$ the bound $T \le 2^{L_{\mathrm{before}} + L_{\mathrm{after}}} + L_{\mathrm{after}}$ holds trivially; assume therefore that $T > L_{\mathrm{after}}$. Partition the wires up to step $a + T$ by setting $(A_j, S_j) := (2^{\alpha + j - a}, 0)$ ($s_2(A_j) = 1$) for each wire $e_j$ in the pure doubling run $\{e_a, \dots, e_{a+T}\}$ itself, and $(A_j, S_j) := (0, e_j)$ ($0 \le S_j \le e_a$) for \emph{every} earlier wire $e_j \in \{e_0, \dots, e_{a-1}\}$ (whether or not $u \mid e_j$), so $e_j = A_j u + S_j$ for all $0 \le j \le a + T$. Propagating $(A_k, S_k)$ across the remaining $R$ steps after step $a + T$ ($L_{\mathrm{after}}$ non-doubling steps and $R - L_{\mathrm{after}}$ pure doublings), pure doublings multiply $(A_k, S_k)$ by $2$ (preserving $s_2(A_k)$) while each of the $L_{\mathrm{after}}$ non-doubling steps adds two prior pairs, so $s_2(A_m) \le 2^{L_{\mathrm{after}}}$ unconditionally. At the final wire $e_m = 2^{m-c} = A_m u + S_m$, we cannot have $S_m = 0$ because odd $u \ge 3$ never divides $2^{m-c}$ (\texttt{odd\ub ge3\ub ndiv\ub two\ub pow}); hence $S_m \ge 1$, which also forces $L_{\mathrm{after}} \ge 1$ and $T \ge L_{\mathrm{after}} + 1 \ge 2$. At step $a + T + 1$, $e_{a+T+1} \ge e_{a+T} = 2^T e_a \ge 4 e_a > 2 e_a$, so step $a + T + 1$ cannot sum two wires from $\{e_0, \dots, e_{a-1}\}$ (each $\le e_a$); at least one summand comes from $\{e_a, \dots, e_{a+T}\}$ ($S = 0$), giving $S_{a+T+1} \le e_a < 2^1 e_a$, and the remaining $R - 1$ steps at most double $\max S$, yielding $1 \le S_m < 2^R e_a$. Since $2^{m-c} = e_m \ge 2^{R - L_{\mathrm{after}}} e_{a+T} = 2^{R - L_{\mathrm{after}} + T} e_a$, we have $S_m < 2^R e_a \le 2^{(m - c) - T + L_{\mathrm{after}}}$. Put $K := m - c$, $r := K + L_{\mathrm{after}} - T \ge 1$, and $B := S_m - 1 < 2^r$, so $s_2(B) \le r$ and $A_m u + B + 1 = 2^K$. Applying \texttt{universal\ub odd\ub part\ub locking} ($K \le s_2(A_m u) + s_2(B) \le 2^{L_{\mathrm{before}} + L_{\mathrm{after}}} + r$ and $r + T = K + L_{\mathrm{after}}$) cancels $r$ and yields $T \le 2^{L_{\mathrm{before}} + L_{\mathrm{after}}} + L_{\mathrm{after}}$. Since $L_{\mathrm{before}} \ge 1$ and $L_{\mathrm{before}} + L_{\mathrm{after}} \le L$, we have $L_{\mathrm{after}} \le L - 1$, giving $T \le 2^L + L - 1$ and $T + \delta \le 2^L + L$ (\texttt{odd\ub run\ub plus\ub exit\ub gate\ub le\ub cap}).
+\end{proof}
+
+\begin{theorem}[Unconditional All-Constant-$c$ Stratum Closure]
+\label{thm:all_c}
+For every fixed integer doubling deficit $c \ge 1$, there exists an explicit threshold $m_0(c)$ (and in Theorem~\ref{thm:superconstant} the single-exponential bound $m_0(c) \le 2^{14c + 20}$) such that for every $m \ge m_0(c)$ and every field $\overline{\K}$ of characteristic $0$ or $p > D = 2^{m-c}$, every non-canceling skeleton stratum $\overline{\mathcal{T}_{m,\skel}(2^{m-c})}$ in $\mathcal{U}^{\nc}_m(2^{m-c})$ vanishes on a finite set of fractional-root-defect ideals $\{\Phi_q : q \mid D,\, 2 \le q \le D/16\}$ to depth at least~$3$.
+\end{theorem}
+
+\begin{proof}
+In any multichain $\mathbf{e}$ reaching $2^{m-c}$ in $m$ steps, any two consecutive steps containing a non-doubling step multiply the maximum wire degree by at most $3$ (versus $4$ for two doublings), so $p$ disjoint non-doubling pairs satisfy $4^p \le 2^c \cdot 3^p$, forcing $p < 3c$ and total non-doubling steps $L \le 2p < 6c$ uniformly in $m$ (\texttt{four\ub over\ub three\ub cubed\ub gt\ub two}, \texttt{uniform\ub non\ub doubling\ub bound}). By Lemma~\ref{lem:odd_locking}, every odd-base pure doubling run has length at most $U(c) := 2^L + L$. Partitioning $\mathbf{e}$ at its $L$ non-doubling steps produces at most $L + 1$ disjoint maximal doubling runs. For a pure power-of-$2$ doubling run followed by $R$ remaining steps, define the monotone threshold $F(R) := 4 + (2L + 1)(R + 2)$. By right-to-left tower selection (\texttt{right\ub to\ub left\ub tower\ub bound}, \texttt{tower\ub exceedance\ub forces\ub long\ub pow2\ub run}), whenever $m > \operatorname{towerBound}(U(c), F, L + 1)$, some pure power-of-$2$ doubling run has length $g > F(R_{\mathrm{after}})$. Since the $L$ non-doubling steps reference at most $u_{\mathrm{fences}} \le 2L$ wires of that run above its first four slots (including its top endpoint), deleting those $u_{\mathrm{fences}}$ referenced fence wires leaves at most $2L + 1$ unreferenced sub-blocks, and \texttt{pigeonhole\ub empty\ub band\ub of\ub long\ub run} (at $u = 2L, W = R_{\mathrm{after}} + 1$) extracts $w \ge R_{\mathrm{after}} + 2$ consecutive unreferenced power-of-$2$ wires $2^{a+1}, \dots, 2^{a+w}$ above slot~$4$: take the first $R_{\mathrm{after}} + 1$ wires $2^{a+1}, \dots, 2^{a + R_{\mathrm{after}} + 1}$ as the empty band and the $(R_{\mathrm{after}} + 2)$-nd wire $d := 2^{a + R_{\mathrm{after}} + 2} = 2^{R_{\mathrm{after}} + 2} q_{\mathrm{low}} \ge 16$ ($q_{\mathrm{low}} := 2^a$) as the base wire $g_s$ (if $R_{\mathrm{after}} = 0$ and $d = D$, $f$ vanishes on $\Phi_2$ to depth $D/4 - 1 \ge 3$ directly; hence assume $R_{\mathrm{after}} \ge 1$ and $q := D/d \ge 2$).
+
+Across the at most $R_{\mathrm{after}}$ steps after $g_s$, every addition-chain summand from below $d$ has degree $\le q_{\mathrm{low}}$ (because $2^{a+1}, \dots, 2^{a + R_{\mathrm{after}} + 1}$ are unreferenced), so writing each wire produced after $g_s$ as $e_k = A_k d + S_{\mathrm{low}, k}$ yields $0 \le S_{\mathrm{low}, k} \le 2^{R_{\mathrm{after}}} q_{\mathrm{low}} = d/4 < d$. Since $d \mid D = e_m$, $d \mid S_{\mathrm{low}, m}$ forces $S_{\mathrm{low}, m} = 0$ (\texttt{empty\ub band\ub low\ub sum\ub zero}), so $d$ divides every \emph{addition-chain ancestor} $a_k d$ of $e_m$ above $d$. Finally, any non-ancestor side-branch wire $u_{\mathrm{side}}$ created above $g_s$ uses at most $R_{\mathrm{after}} - 1$ steps after $g_s$ (leaving at least one step to form $e_m$), so $\deg(u_{\mathrm{side}}) = A d + S$ with $0 \le S \le 2^{R_{\mathrm{after}} - 1} q_{\mathrm{low}} = d/8$: when mixed linearly into a main-trunk input of degree $a_k d > A d + S$ ($A \le a_k - 1$, or into $f$ where $a_k = q$), if $A \le a_k - 2$ its contribution to $f$ has degree at most $(q - 2)d + d/8 < (q - 2)d + 3t$ ($t = d/4$), while if $A = a_k - 1$ then $u_{\mathrm{side}} \in g_s^{a_k - 1}\overline{\K}[X]_{\le d/8} + O(\deg((a_k - 2)d + d/2 + d/8))$ contributes a $g_s^{q-1}\overline{\K}[X]_{\le d/8}$ term that absorbs directly into $P_1(X)$ ($\deg P_1 \le d/2$) in the proof of Theorem~\ref{thm:depth_law}, plus cross-terms of degree at most $(q - 2)d + d/2 + d/8 < (q - 2)d + 3t = D - d - t$. (Unreferenced band wires $\le d/4 = t$ mixed linearly into gate inputs already lie in $W_{\mathrm{low}}$.) Hence $\deg(f - H_d^q) \le D - d - t$ and $\Phi_{D/d}(f) = 0$ to depth at least $d/4 - 1 \ge 3$.
+\end{proof}
+
+\subsection{Golden-Ratio Fibonacci Potential and Single-Exponential Super-Constant Closure}
+
+Theorem~\ref{thm:all_c} used an iterated exponential tower $\operatorname{towerBound}$. Replacing the $2$-step bound $L < 6c$ with an integer Fibonacci potential and telescoping the linear empty-band threshold via AM-GM collapses $\operatorname{towerBound}$ to a single exponential in $c$.
+
+\begin{theorem}[Super-Constant $c(m) \le (\log_2 m - 20)/14$ Deterministic Stratum Closure]
+\label{thm:superconstant}
+Let $m, c \in \N$ satisfy $c \le m$ and $2^{14c + 20} \le m$ (equivalently $c(m) \le (\log_2 m - 20)/14$, so $D = 2^{m - c(m)} \ge 2^{20} \cdot 2^m / m^{1/14}$), and let $\operatorname{char}(\K) = 0$ or $p > D$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Golden-Ratio Fibonacci Chain Potential:} Define $V(e_{\mathrm{prev}}, e_{\mathrm{cur}}) := 34 e_{\mathrm{cur}} + 21 e_{\mathrm{prev}}$. Across any non-decreasing addition-chain trace (\texttt{ChainTrace}) starting from $(1, 1)$ and reaching $e_m = 2^{m-c}$ in $d_{\mathrm{dbl}}$ doubling steps ($e_{i+1} = 2 e_i$) and $L$ non-doubling steps ($e_{i+1} \le e_i + e_{i-1}$, where note that in a non-decreasing multichain any step $e_{i+1} < 2 e_i$ adds two distinct or earlier wires $e_a + e_b$ with at least one $\le e_{i-1}$, so $e_{i+1} \le e_i + e_{i-1}$) with $d_{\mathrm{dbl}} + L = m$,
+\[
+  21^L \le 2^{c+1}\cdot 17^L \qquad\text{and}\qquad 3 L < 10(c + 1),
+\]
+formalized in \texttt{Golden\allowbreak{}Ratio\allowbreak{}Chain\allowbreak{}Potential.lean} (\texttt{sharp\ub golden\ub chain\ub invariant}, \texttt{sharp\ub non\allowbreak{}doubling\ub bound\ub 10\ub over\ub 3}, and \texttt{chain\ub trace\ub deficit\ub non\allowbreak{}doubling\ub bound}), bounding $L \le \lfloor\frac{10}{3}c\rfloor + 3$ within $1.9\%$ of the irrational golden-ratio slope $1/(1 - \log_2 \varphi) \approx 3.2706$.
+\item \textbf{Single-Exponential AM-GM Gap Collapse and Constructive Witness Extraction:} Decompose any multichain $\mathbf{e}$ reaching $2^{m-c}$ into $s \le L + 1$ disjoint maximal doubling segments $(g_i, u_i, b_i)_{i=1}^s$, where each pure power-of-$2$ doubling run of length $r_i$ with $u_i$ referenced wires (counting both interior and endpoint slots referenced by the $L$ non-doubling steps, so $\sum_{i=1}^s u_i \le 2L$ by run disjointness) and exit non-doubling indicator $\delta_i \in \{0, 1\}$ gives $(r_i, u_i, \delta_i)$, while each odd-base ($u \ge 3$) doubling run of length $T_i$ gives $(0, 0, T_i + \delta_i)$ (so $\sum_{i=1}^s (g_i + b_i) = m$ and every $b_i \le B := 2^L + L$ by Lemma~\ref{lem:odd_locking}). If every segment satisfied $g_i \le 4 + (u_i + 1)(L + R_{\mathrm{after}, i} + 2)$, then right-to-left telescoping with $A := L + 2 + B + 4 = 2^L + 2L + 6 \le 2^{L+4}$ and $u + 2 \le 2^{u+1}$ would force
+\[
+  m + A \le A \prod_{i=1}^{s} (u_i + 2) \le 2^{L+4}\cdot 2^{\sum u_i + s} \le 2^{(L+4) + (3L+1)} = 2^{4L + 5} \le 2^{14c + 20},
+\]
+contradicting $2^{14c+20} \le m$ and $A \ge 1$ (\texttt{linear\ub gap\ub right\ub to\ub left\ub collapse}, \texttt{single\ub ex\allowbreak{}ponential\ub threshold}, and \texttt{super\allowbreak{}constant\ub closure\ub theorem}). Consequently, \texttt{end\ub to\ub end\ub super\allowbreak{}constant\ub witness\ub bridge} and \texttt{pigeonhole\ub empty\ub band\ub of\ub long\ub run} (at $W = L + R_{\mathrm{after}, i} + 1$, accounting directly for $u_{\mathrm{fences}} \le u_i$ deleted referenced fence slots) constructively extract a pure power-of-$2$ segment with $g_i > 4 + (u_i + 1)(L + R_{\mathrm{after}, i} + 2)$ and an unreferenced sub-block of width at least $L + R_{\mathrm{after}, i} + 2 \ge R_{\mathrm{after}, i} + 2$ above slot~$4$, forcing every $\overline{\mathcal{T}_{m,\skel}(2^{m-c(m)})} \subset \mathcal{U}^{\nc}_m(2^{m-c(m)})$ to vanish on pure $\{\Phi_q\}$ to depth at least~$3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At a doubling step ($e_{\mathrm{cur}} \le 2 e_{\mathrm{prev}}$), $34(2 e_{\mathrm{cur}}) + 21 e_{\mathrm{cur}} \le 68 e_{\mathrm{cur}} + 42 e_{\mathrm{prev}} = 2 V(e_{\mathrm{prev}}, e_{\mathrm{cur}})$. At a non-doubling step ($e_{\mathrm{next}} \le e_{\mathrm{cur}} + e_{\mathrm{prev}}$), $21(34 e_{\mathrm{next}} + 21 e_{\mathrm{cur}}) \le 21(55 e_{\mathrm{cur}} + 34 e_{\mathrm{prev}}) = 1155 e_{\mathrm{cur}} + 714 e_{\mathrm{prev}} \le 1156 e_{\mathrm{cur}} + 714 e_{\mathrm{prev}} = 34 V(e_{\mathrm{prev}}, e_{\mathrm{cur}})$ since $21 \cdot 55 = 1155 < 1156 = 34^2$. Induction along \texttt{ChainTrace} from $(1, 1)$ ($V(1, 1) = 55$) to $(e_{m-1}, 2^{m-c})$ with $d_{\mathrm{dbl}} + L = m$ gives
+\begin{align*}
+  (34\cdot 2^{m-c})\cdot 21^L
+  &\le 21^L(34\cdot 2^{m-c} + 21 e_{m-1}) \le 2^{d_{\mathrm{dbl}}}\cdot 34^L \cdot 55\\
+  &= 55\cdot 2^m \cdot 17^L \le 68\cdot 2^m \cdot 17^L = (34\cdot 2^{m-c})(2^{c+1}\cdot 17^L),
+\end{align*}
+canceling $34\cdot 2^{m-c} \ge 34$ to obtain $21^L \le 2^{c+1}\cdot 17^L$ (\texttt{chain\ub trace\ub deficit\ub nondoubling\ub bound}). Because $2^3 \cdot 17^{10} < 21^{10}$ (proved in \texttt{golden\_ratio\_power\_dominance} via $38\cdot 17^2 \le 25\cdot 21^2$, $23\cdot 25^2 \le 10\cdot 38^2$, and $8\cdot 10^2\cdot 25 < 23^2\cdot 38$), $3L \ge 10(c + 1)$ would imply $21^{3L} > 2^{3(c+1)} 17^{3L}$, contradicting $(21^L)^3 \le 2^{3(c+1)} 17^{3L}$. Thus $3L \le 10c + 9$, so $3(4L + 5) = 4(3L) + 15 \le 40c + 51 \le 42c + 60 = 3(14c + 20)$, giving $4L + 5 \le 14c + 20$. For the telescoping step in Part~(2), if $g_i \le 4 + (u_i + 1)(L + R + 2)$ and $b_i \le B$ where $R = \sum_{j > i}(g_j + b_j)$, then using $(u_i + 1)(L + 2) + (B + 4) \le (u_i + 1)(L + 2 + B + 4) = (u_i + 1)A$ gives
+\[
+  g_i + b_i + R + A \le \bigl((u_i + 1)R + R\bigr) + \bigl((u_i + 1)A + A\bigr) = (u_i + 2)(R + A).
+\]
+Right-to-left induction yields $m + A \le A \prod_{i=1}^s (u_i + 2) \le 2^{4L+5} \le 2^{14c+20}$. Thus some segment satisfies $g_i > 4 + (u_i + 1)(L + R + 2) \ge 4$ (in particular $g_i \ge 5 > 0$, so it is a pure power-of-$2$ run rather than an odd-base segment with $g_i = 0$). Pigeonhole and empty-band divisibility from Theorem~\ref{thm:all_c} then force $\Phi_{D/d}(f) = 0$ to depth $\ge d/4 - 1 \ge 3$ across $\overline{\mathcal{T}_{m,\skel}(D)}$.
+\end{proof}
+
+\section{Matching Constructive Fermat-Product Escape at \texorpdfstring{$c = \log_2(m - c)$}{c = log2(m - c)} Along \texorpdfstring{$D = 2^{2^k}$}{D = 2\string^(2\string^k)}}
+\label{sec:fermat_escape}
+
+We now show that the $\Theta(\log_2 m)$ growth rate of Theorem~\ref{thm:superconstant} is asymptotically sharp up to constant factors: along the infinite Fermat degree sequence $D = 2^{2^k}$ ($m - c = 2^k$), explicit Scholz--Brauer~\cite{scholz1937aufgaben,brauer1939addition,knuth1997art2} Fermat-product addition chains construct exact non-canceling circuits escaping \emph{every} pure fractional-root-defect equation $\Phi_q$ ($q \ge 2$) simultaneously for all $c \ge k = \log_2(m - c)$ (including $c_0 = \log_2(m_0 - c_0)$ and $c = \log_2(m - c) + 1$), while binary-exponent decomposition extends the escape witness $X^{2^K - 1}(X + 1)$ to \emph{every} integer exponent $K = m - c \ge 2$ once $c \ge 2\lfloor\log_2(m - c)\rfloor$.
+
+\begin{theorem}[Constructive Fermat-Product Escape and the Sharp $c^*(m) = \Theta(\log_2 m)$ Phase Transition]
+\label{thm:fermat_escape}
+For every integer $k \ge 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Fermat-Product Chains Without Power-of-$2$ Intermediate Wires:} Using $(2^{2^j} - 1)(2^{2^j} + 1) = 2^{2^{j+1}} - 1$ (\texttt{fermat\ub product\ub identity}), construct the strict non-canceling addition chain $\mathbf{e}^{\mathrm{strict}}_{\mathrm{Fer}, k}$ starting from $e_0 = 1, e_1 = 2, e_2 = 3$: for each $j = 1, \dots, k - 1$, double $2^{2^j} - 1$ exactly $2^j$ times to $2^{2^j}(2^{2^j} - 1)$ and add $2^{2^j} - 1$ once to reach $2^{2^{j+1}} - 1$ ($2^j + 1$ gates), and finally add $1$ to $2^{2^k} - 1$ to reach $D = 2^{2^k}$. Then $\mathbf{e}^{\mathrm{strict}}_{\mathrm{Fer}, k}$ has exact length $m_0 = 2 + \sum_{j=1}^{k-1}(2^j + 1) + 1 = 2^k + k$ and deficit $c_0 = m_0 - 2^k = k = \log_2(m_0 - c_0)$ ($m_0 = 3, 6, 11, 20, 37$ for $k = 1, \dots, 5$), and duplicating the degree-$3$ gate once (or $c - k \ge 1$ times) produces the multichain $\mathbf{e}_{\mathrm{Fer}, k}$ of exact length and deficit
+\[
+  m = 2^k + k + 1, \qquad D = 2^{2^k}, \qquad c = m - 2^k = k + 1 = \log_2(m - c) + 1
+\]
+(\texttt{fermat\ub chain\ub length\ub and\ub deficit}). Every intermediate wire degree in $[3, 2^{2^k} - 1]$ across both chains is divisible by $3$ and therefore never a power of $2$ (\texttt{three\ub ndiv\ub two\ub pow}).
+\item \textbf{Universal Pure-$\Phi_q$ Escape Witness $f(X) = X^{D-1}(X + 1)$:} Realizing each addition step $e_a + e_b$ as a pure monomial multiplication $X^{e_a} \cdot X^{e_b} = X^{e_a + e_b}$ up to wire $X^{D-1}$ and setting the final gate to $X^{D-1} \cdot (X + 1)$ produces an explicit non-canceling circuit output
+\begin{gather*}
+  f_{\mathrm{Fer}, k}(X) = X^{D-1}(X + 1) \in \mathcal{T}_{m_0, \skel^{\mathrm{strict}}_{\mathrm{Fer}}}(D) \subset \mathcal{U}^{\nc}_{m_0}(D),\\
+  f_{\mathrm{Fer}, k}(X) \in \mathcal{T}_{m, \skel_{\mathrm{Fer}}}(D) \subset \mathcal{U}^{\nc}_m(D) \subset \overline{\mathcal{V}_m(D)},
+\end{gather*}
+whose normalized reversed series is $F_{\rev}(u) = 1 + u$. For every divisor $q \ge 2$ of $D$ ($d = D/q \ge 1, n = d + 1 \ge 2$), the primary fractional-root-defect invariant satisfies
+\[
+  q^n\,n!\,\Phi_q(f_{\mathrm{Fer}, k}) = q^n\,n!\,\binom{1/q}{n} = (-1)^{n-1}\prod_{j=1}^{n-1}(j q - 1).
+\]
+Its unsigned integer numerator $\operatorname{binomInvQNumer}(q, n) = \prod_{j=1}^{n-1}(j q - 1)$ is strictly positive in characteristic $0$ (\texttt{fermat\ub escape\ub binom\ub numer\ub pos}) and is indivisible by every prime $p \ge (n - 1) q = D$ (\texttt{fermat\ub escape\ub prime\ub nonvanishing}; in particular every prime $p > D$, including Fermat primes $p = D + 1$). Hence $\Phi_q(f_{\mathrm{Fer}, k}) \ne 0$ for \emph{every} divisor $q \ge 2$ of $D$ (and generic randomized parameterizations on $\mathcal{T}_{m_0,\skel^{\mathrm{strict}}_{\mathrm{Fer}}}(D)$ likewise satisfy $\Phi_q \ne 0$ for all $q \mid D$, verified on $k = 2, 3$ in Gate~4 of our verifier).
+\end{enumerate}
+Moreover, for \emph{every} integer exponent $K = m - c \ge 2$ with $t = \lfloor\log_2 K\rfloor \ge 1$, building $2^{2^0} - 1, \dots, 2^{2^t} - 1$ in $2^t + t - 1$ gates via Part~(1) and appending $2^b + 1$ gates via $2^{a+b} - 1 = 2^b(2^a - 1) + (2^b - 1)$ for each of the $s_2(K) - 1$ remaining $1$-bits $2^b$ of $K - 2^t$ (plus $1$ final gate $X^{2^K - 1}(X + 1)$ and duplicate-wire padding) realizes $X^{2^K - 1}(X + 1) \in \mathcal{U}^{\nc}_m(2^K)$ in $K + t + s_2(K) - 1 \le K + 2\lfloor\log_2 K\rfloor$ multiplications. Combining Theorem~\ref{thm:superconstant} with Part~(2) thus establishes the sharp asymptotic phase transition $c^*(m) = \Theta(\log_2 m)$ on $\mathcal{U}^{\nc}_m(2^{m-c})$: $100\%$ closure holds for $c(m) \le \frac{1}{14}\log_2 m - \frac{20}{14}$, fails at $c = \log_2(m - c)$ along $D = 2^{2^k}$ ($m = 2^k + c, c \ge k$), and fails for every $m - c \ge 2$ whenever $c \ge 2\lfloor\log_2(m - c)\rfloor$.
+\end{theorem}
+
+\begin{proof}
+For Part~(1), $2 + \sum_{j=1}^{k-1}(2^j + 1) + 1 = 2 + (2^k - 2) + (k - 1) + 1 = 2^k + k$ gives $m_0 = 2^k + k$, and inserting one duplicate degree-$3$ step gives $m = 2^k + k + 1$, matching \texttt{fermat\ub chain\ub length\ub and\ub deficit}. Because $3 = 2^{2^1} - 1$ divides $2^{2^j} - 1$ for every $j \ge 1$ and divides $2^r(2^{2^j} - 1)$, every intermediate wire above $e_1 = 2$ and below $D = 2^{2^k}$ is a positive multiple of $3$, which cannot equal $2^t$ by parity induction on $t$ (\texttt{three\ub ndiv\ub two\ub pow}).
+
+For Part~(2), $u^D f_{\mathrm{Fer}, k}(u^{-1}) = u^D \cdot u^{-(D-1)}(u^{-1} + 1) = 1 + u$. Expanding $(1 + u)^{1/q} = \sum_{n \ge 0} \binom{1/q}{n} u^n$ gives $[u^n](1 + u)^{1/q} = \frac{1}{q^n n!}\prod_{i=0}^{n-1}(1 - i q) = \frac{(-1)^{n-1}}{q^n n!}\prod_{j=1}^{n-1}(j q - 1)$. Since $q \ge 2$ and $1 \le j \le n - 1$, each factor satisfies $1 \le j q - 1 \le (n - 1) q - 1 < (n - 1) q \le p$. By Euclid's prime lemma (\texttt{IsEuclidPrime}), a prime $p \ge (n - 1) q = D$ cannot divide any factor $j q - 1$ and therefore cannot divide their product (\texttt{fermat\ub escape\ub prime\ub nonvanishing}), nor does $p > D \ge \max(q, d + 1) = \max(q, n)$ divide $q^n n!$; thus $\Phi_q(f_{\mathrm{Fer}, k}) \ne 0$ in $\overline{\K}$.
+\end{proof}
+
+\section{Shifted Cofactor-Power Ideals, Prime-Degree Closure, and the Order-\texorpdfstring{$11$}{11} Fermat Corridor}
+\label{sec:cofactor}
+
+Theorem~\ref{thm:fermat_escape} pinpoints why pure $\{\Phi_q\}$ fails at $c(m) = \log_2(m - c) + 1$ (and trivially at every prime degree $D$, where no integer $2 \le q < D$ divides $D$): the final multiplication gate multiplies a structured power-like wire by a cofactor $A_r(X)$ of degree $r \ge 1$ ($r = 1$ in $X^{D-1}(X + 1)$ and at prime degrees $D = 2^{m-c} + 1$; $r = \sqrt{D} = 2^{2^{k-1}}$ on the full generic output of $\mathcal{T}_{m, \skel_{\mathrm{Fer}}}(2^{2^k})$, where gate $m - 1$ multiplies a wire of degree $2^{2^{k-1}}(2^{2^{k-1}} - 1) = D - \sqrt{D}$ by a wire of degree $2^{2^{k-1}} - 1 = \sqrt{D} - 1$, and gate $m$ multiplies by a linear wire of degree~$1$, producing leading structure $A_{\sqrt{D}}(X) H_d(X)^q$ modulo lower cross-terms).
+
+\begin{definition}[Shifted Cofactor-Power Variety $\mathcal{C}_{D, q, r}$ and Linear-Cofactor Resultants $\Phi_{q, 1}$]
+\label{def:cofactor}
+Let $D > r \ge 1$, let $q \ge 2$ divide $D - r$, put $d := (D - r) / q$, and let $\Delta \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The \emph{shifted cofactor-power locus} $\mathcal{C}_{D, q, r}^{(\Delta)} \subset \Prb^D_{\overline{\K}}$ is the Zariski closure of all degree-$D$ polynomials $f$ whose reversed series $F_{\rev}(u)$ admits a polynomial $A_r(u) = 1 + c_1 u + \dots + c_r u^r \in \overline{\K}[u]$ ($\deg A_r \le r$) and a polynomial $H_d(u)$ ($\deg H_d \le d, H_d(0) = 1$) such that
+\begin{gather*}
+  F_{\rev}(u) \equiv A_r(u)\,H_d(u)^q \pmod{u^{d + \Delta + 1}},\\
+  \text{equivalently}\qquad
+  [u^{d+s}]\bigl(A_r(u)^{-1/q} F_{\rev}(u)^{1/q}\bigr) = 0 \quad (1 \le s \le \Delta).
+\end{gather*}
+Whenever $\Delta > r$ and $d + \Delta \le D$, the polynomial truncation map $\Psi : \A^r \times \A^d \to \A^{d + \Delta}$ sending $(A_r, H_d) \mapsto ([u^1], \dots, [u^{d+\Delta}])(A_r H_d^q)$ has image closure of dimension at most $r + d$ inside $\A^{d + \Delta}$, so $\mathcal{C}_{D, q, r}^{(\Delta)}$ is a proper subvariety of $\Prb^D_{\overline{\K}}$ of codimension at least $(d + \Delta) - (r + d) = \Delta - r > 0$.
+\item At linear cofactor degree $r = 1$ ($A_1(u) = 1 + c u$, $q \mid (D - 1)$, $d = (D - 1)/q$, series depth $\Delta \ge 2$), write
+\[
+  P_w(c; f) := [u^w]\bigl((1 + c u)^{-1/q} F_{\rev}(u)^{1/q}\bigr) = \sum_{j=0}^{w} \binom{-1/q}{j}\,\Phi_q^{[w - j]}(f)\,c^j \in \overline{\K}[c].
+\]
+Eliminating $c$ across the $\Delta$ series equations $P_{d+1}(c; f) = \dots = P_{d+\Delta}(c; f) = 0$ via univariate Sylvester resultants $\Phi_{q, 1}^{(s)}(f) := \Res_c\bigl(P_{d+1}(c; f), P_{d+1+s}(c; f)\bigr)$ ($1 \le s \le \Delta - 1$, primary invariant $\Phi_{q,1} := \Phi_{q,1}^{(1)}$) yields \emph{resultant multiplicity} $\Delta - 1$ parameter-free polynomial equations vanishing on $\mathcal{C}_{D, q, 1}^{(\Delta)} \cap \{a_D \ne 0\}$; over $\F_p$, $\gcd(P_{d+1}, P_{d+2}) = 1$ in $\F_p[c]$ deterministically certifies $f \notin \mathcal{C}_{D, q, 1}^{(2)}(\overline{\F_p})$ (noting that at $c = \infty$, the top coefficients $\binom{-1/q}{d+1}$ and $\binom{-1/q}{d+2}$ are nonzero in $\F_p^\times$ for $p > D$).
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Prime- and Odd-Degree Stratum Closure via $\{\Phi_{q, 1}\}$]
+\label{thm:prime_cofactor}
+Let $\operatorname{char}(\K) = 0$ or $p > D$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Two-Stratum Classification and $100\%$ Closure of $D = 2^{m-1} + 1$ by $\Phi_{16, 1}$ Alone (Including Fermat Primes $257$ and $65{,}537$):} When $D$ is prime, zero pure $\Phi_q$ equations exist, whereas for every $m \ge 5$, $D = 2^{m-1} + 1$ satisfies $16 \mid (D - 1)$ (\texttt{prime\ub degree\ub pure\ub phi\ub vs\ub cofactor}). Moreover, for every $m \ge 5$, $D = 2^{m-1} + 1$ admits \emph{only two} non-decreasing addition multichains (each having a unique skeleton stratum):
+\[
+  \mathbf{e}^{(1)} = (1, 2, 4, \dots, 2^{m-1}, 2^{m-1} + 1), \qquad
+  \mathbf{e}^{(2)} = (1, 2, 4, \dots, 2^{m-2}, 2^{m-2} + 1, 2^{m-1} + 1).
+\]
+On both strata, $\Phi_{2, 1}$ ($d = 2^{m-2}$) has resultant multiplicity~$0$ ($\Phi_{2,1}(f) \ne 0$ generically), because mixing the degree-$d$ wire $W_{m-2}$ directly into $f \in W_m$ places an unabsorbed $\kappa_0 W_{m-2}(X)$ term at reversed exponent $D - d = (2d + 1) - d = d + 1$, forcing $P_{d+1}(c_{\mathrm{true}}; f) = \kappa_0 / 2 \ne 0$. By contrast, for every $m \ge 9$, the single equation family $\Phi_{16, 1}$ ($d = 2^{m-5} \ge 16$, where lower output wires of degree $\le 8d + 1$ sit at reversed exponents $\ge 8d > 5d/4$) closes \emph{both} skeleton strata to series depth $\Delta = d/4 - 1 = 2^{m-7} - 1 \ge 3$, i.e.\ resultant multiplicity $\Delta - 1 = 2^{m-7} - 2 \ge 2$ (attaining exact resultant multiplicities $2, 6, 14$ at $m = 9, 10, 11$, verified alongside $\Phi_{2,1}$ multiplicity~$0$ in Gate~5 of \texttt{verify\ub sharp\ub logm\ub doubling\ub deficit.py}).
+\item \textbf{Onset Census on $D = 2^{m-2} + 1$ ($m = 8..13$) and $256$-Bit $E_7(\F_{p_{\mathrm{secp}}})$ Exclusions:} Table~\ref{tab:prime_odd} records the monotone decay of $\{\Phi_{q, 1}\}$-uncovered skeletons at resultant multiplicity $\ge 2$ (series depth $\Delta \ge 3$, replayed across all six rungs $m = 8..13$ in Gate~5) on $D = 2^{m-2} + 1$ from $120/141$ at $m = 8, D = 65$ and $43/130$ at $m = 9, D = 129$ ($118$ and $41$ uncovered at single-resultant multiplicity $\ge 1$), $7/147$ at $m = 10$, prime $D = 257$ ($95.2\%$ closed), and $2/174$ at $m = 11, D = 513$ ($98.9\%$ closed) down to exact $\mathbf{0}$ uncovered across all $203/203$ skeletons at $m = 12, D = 1025$ via $\{\Phi_{64,1}, \Phi_{32,1}, \Phi_{16,1}, \Phi_{8,1}\}$ and all $234/234$ skeletons at $m = 13, D = 2049$ via $\{\Phi_{128,1}, \Phi_{64,1}, \Phi_{32,1}, \Phi_{16,1}\}$. Replayed over $256$-bit $\F_{p_{\mathrm{secp}}}$ in Gate~5, exact Euclidean $\gcd(P_{d+1}, P_{d+2}) = 1$ certifies $\Pi_D(P_\star) \notin \mathcal{U}^{\nc}_m(D)(\overline{\F_{p_{\mathrm{secp}}}})$ at Fermat prime $D = 257$ ($m = 9$) and odd degree $D = 513$ ($m = 10$) via $\Phi_{16,1}$, at $D = 1025$ ($m = 12$, all $203$ strata) and $D = 2049$ ($m = 13$, all $234$ strata), and at Fermat prime $D = 65{,}537$ ($m = 17$, closing both $m = 17$ strata) via both $\Phi_{4096, 1}$ ($d = 16$) and $\Phi_{256, 1}$ ($d = 256$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify the two-chain classification in Part~(1) for $m \ge 5$ ($m = 5..11$ are also checked by exhaustive enumeration in Gate~5, so we may take $m \ge 6$). Since $e_m = 2^{m-1} + 1$ is odd, step $m$ cannot double $e_{m-1}$, forcing $e_{m-1} \in [2^{m-2} + 1, 2^{m-1}]$. If steps $1, \dots, m - 1$ all double, $e_{m-1} = 2^{m-1}$ gives $\mathbf{e}^{(1)}$. Otherwise let $k_0 \in \{2, \dots, m - 1\}$ be the first non-doubling step ($e_j = 2^j$ for $j < k_0$ and $e_{k_0} = 2^{k_0 - 1} + 2^r$ with $0 \le r \le k_0 - 2$). If no second non-doubling step occurs before step $m$, then $e_{m-1} = 2^{m-2} + 2^{m - 1 - k_0 + r} < 2^{m-1}$; every wire $> 1$ is even unless $r = 0$ and $k_0 = m - 1$ (which gives $e_{m-1} = 2^{m-2} + 1$ and $\mathbf{e}^{(2)}$ via $(2^{m-2} + 1) + 2^{m-2}$), whereas if every wire $> 1$ is even then reaching odd $2^{m-1} + 1$ at step $m$ requires adding $1$ to $2^{m-1}$, impossible. Finally, if a second non-doubling step $k_1 \le m - 1$ occurs, reaching $e_{m-1} > 2^{m-2}$ forces $r = k_0 - 2$ ($e_{k_0} = 3\cdot 2^{k_0 - 2}$) and at most two non-doubling steps in $1, \dots, m - 1$, yielding $e_{m-1} \in \{5\cdot 2^{m-4}, 9\cdot 2^{m-5}\}$: for $k_0 \ge 3$ all wires $> 1$ up to $m - 1$ are even so $e_m \le e_{m-1} + 1 < 2^{m-1} + 1$, while for $k_0 = 2$ ($m \ge 6$) $e_{m-1}$ is even and the only odd wires are $\le 5$, giving $e_m \le \max(5\cdot 2^{m-4} + 5, 9\cdot 2^{m-5} + 3) < 2^{m-1} + 1$. On $\mathbf{e}^{(1)}$ ($u_m = L_1 u_{m-1}$) and $\mathbf{e}^{(2)}$ ($u_{m-1} = L_1(W_{m-2} + B_{\le 4d})$ and $u_m = (\alpha_1 L_1 + \alpha_2)(W_{m-2} + B_{\le 4d})(W_{m-2} + D_{\le 4d}) + O(\deg 12d)$ with $d = 2^{m-5}$), dividing out the linear cofactor leaves a degree-$16d$ strict-doubling $16$-th power prefix satisfying Theorem~\ref{thm:depth_law} with series depth $\Delta = d/4 - 1 = 2^{m-7} - 1 \ge 3$ and resultant multiplicity $2^{m-7} - 2 \ge 2$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Degree Family & $m$ & Degree $D$ & Chains & Skeletons & Pure $\Phi_q$ Uncov. & $\{\Phi_{q,1}\}$ Uncov. & Resultant Mult.\ $\ge 2$ ($\Delta \ge 3$) \& $256$-Bit $\Pi_D(P_\star)$ Certificate \\
+\midrule
+$2^{m-1} + 1$ & $9$ & $257$ (prime) & $2$ & $2$ & $2$ ($100\%$ blind) & $\mathbf{0}$ & $2/2$ via $\Phi_{16,1}$ ($\Phi_{2,1}$ mult.\ $0$); $\overline{\F_{p_{\mathrm{secp}}}}$ $\gcd = 1$ \\
+$2^{m-1} + 1$ & $10$ & $513$ & $2$ & $2$ & $2$ & $\mathbf{0}$ & $2/2$ via $\Phi_{16,1}$ (mult.\ $6$); $\overline{\F_{p_{\mathrm{secp}}}}$ $\gcd = 1$ \\
+$2^{m-1} + 1$ & $17$ & $65{,}537$ (prime) & $2$ & $2$ & $2$ ($100\%$ blind) & $\mathbf{0}$ & $2/2$ via $\{\Phi_{4096,1}, \Phi_{256,1}\}$; $\overline{\F_{p_{\mathrm{secp}}}}$ $\gcd = 1$ \\
+\midrule
+$2^{m-2} + 1$ & $8$ & $65$ & $114$ & $141$ & $141$ & $120$ & $21/141$ ($14.9\%$; $23/141$ at mult.\ $\ge 1$) \\
+$2^{m-2} + 1$ & $9$ & $129$ & $99$ & $130$ & $130$ & $43$ & $87/130$ ($66.9\%$; $89/130$ at mult.\ $\ge 1$) \\
+$2^{m-2} + 1$ & $10$ & $257$ (prime) & $112$ & $147$ & $147$ ($100\%$ blind) & $7$ & $140/147$ ($95.2\%$) \\
+$2^{m-2} + 1$ & $11$ & $513$ & $135$ & $174$ & $174$ & $2$ & $172/174$ ($98.9\%$) \\
+$2^{m-2} + 1$ & $12$ & $1{,}025$ & $160$ & $203$ & $203$ & $\mathbf{0}$ & $\mathbf{203/203}$ via $\{\Phi_{64,1}, \Phi_{32,1}, \Phi_{16,1}, \Phi_{8,1}\}$; $\overline{\F_{p_{\mathrm{secp}}}}$ $\gcd = 1$ \\
+$2^{m-2} + 1$ & $13$ & $2{,}049$ & $187$ & $234$ & $234$ & $\mathbf{0}$ & $\mathbf{234/234}$ via $\{\Phi_{128,1}, \Phi_{64,1}, \Phi_{32,1}, \Phi_{16,1}\}$; $\overline{\F_{p_{\mathrm{secp}}}}$ $\gcd = 1$ \\
+\bottomrule
+\end{tabular}}
+\caption{Prime-degree and odd-degree non-canceling stratum closure via linear-cofactor resultants $\{\Phi_{q, 1}\}$ at uniform resultant multiplicity $\ge 2$ ($\Delta \ge 3$) and deterministic $256$-bit $E_7(\F_{p_{\mathrm{secp}}})$ progression exclusions over $\overline{\F_{p_{\mathrm{secp}}}}$ (all rows replayed in Gate~5 of \texttt{verify\_sharp\_logm\_doubling\_deficit.py}).}
+\label{tab:prime_odd}
+\end{table}
+
+Finally, what happens on the Fermat-product escape family $\mathcal{T}_{m,\skel_{\mathrm{Fer}}}(2^{2^k})$ itself, where the internal cofactor degree grows as $r = \sqrt{D} = 2^{2^{k-1}}$ so resultant elimination in $r$ variables scales exponentially as $O(d^r)$? At $q = 4$, base degree $d = (D - r)/4 = (r^2 - r)/4$ attains cofactor-power defect depth $\Delta = d/4 - 1 = (D - \sqrt{D})/16 - 1$ ($\Delta = 4{,}079$ versus $r = 256$ free cofactor unknowns, i.e.\ $+3{,}823$ overdetermined equations [$15.93\times$], at $k = 4, D = 65{,}536$, replayed directly on a full generic $D = 65{,}536$ circuit output in Gate~4 alongside $k = 3, r = 16 < 18$ where $\Delta = 14 < 16$ confirms sharpness of $k \ge 4$). Connecting this structure to the linear holonomic annihilator framework of Kauers--Paule~\cite{kauers2011concrete} and Paper~XV~\cite{barton2026paper15} yields a polynomial-time rank test closing every Fermat-product stratum for all $k \ge 5$.
+
+\begin{theorem}[Fermat-Product Cofactor Codimension and Polynomial-Time Order-$11$ Holonomic Closure]
+\label{thm:cofactor_corridor}
+For the Fermat-product chain of index $k \ge 4$, put $r := 2^{2^{k-1}} = \sqrt{D}$ and $d := (D - r) / 4 = (r^2 - r) / 4$ ($q = 4$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Positive Cofactor-Power Algebraic Codimension for All $k \ge 4$:} For every $r \ge 18$ (hence every $k \ge 4$, where $r \ge 256$), $16(r + 1) < r(r - 1)$ (\texttt{cofactor\_power\_overdetermination\_law}), so the $q = 4$ cofactor-power defect depth $\Delta = (r^2 - r)/16 - 1 = d / 4 - 1$ strictly exceeds the cofactor parameter count $r$:
+\[
+  \Delta - r = \frac{D - \sqrt{D}}{16} - 1 - \sqrt{D} > 0,
+\]
+placing $\overline{\mathcal{T}_{m,\skel_{\mathrm{Fer}}}(2^{2^k})}$ inside the proper cofactor-power variety $\mathcal{C}_{D, 4, \sqrt{D}}^{(\Delta)}$ of codimension at least $(D - \sqrt{D})/16 - 1 - \sqrt{D}$.
+\item \textbf{Polynomial-Time Fixed Order-$11$ Holonomic Corridor for All $k \ge 5$:} Let $\operatorname{char}(\K) = 0$ or $p > M := \lfloor 5 d / 4 \rfloor = d + \Delta + 1$, and form the order-$11$ linear differential operator $\mathcal{L}(G) = \sum_{j=0}^{11} U_j(u)\partial_u^j G(u) \equiv 0 \pmod{u^{M - 11}}$ on $G(u) := F_{\rev}(u)^{1/4} \bmod u^M$ with $\deg U_j \le B + j$, having $N_{\mathrm{var}}(B, 11) = 12 B + 78$ scalar unknowns and $(M - 11) \times (12 B + 78)$ coefficient matrix $M_{\mathrm{hol}}(G)$. Whenever $76 r + 107 \le d$, setting $B := \lfloor(d + 11 r - 66)/11\rfloor$ ($d + 11 r = 11 B + 66 + \mathrm{rem}$, $0 \le \mathrm{rem} \le 10$) satisfies both strict kernel existence on $\mathcal{C}_{D, 4, r}^{(\Delta)}$ (as well as external multipliers $Q_r \Pi_L \equiv H_d^4 \pmod{u^M}$) and matrix overdetermination:
+\[
+  B + d + 11 r + 1 < 12 B + 78 \qquad\text{and}\qquad 4\bigl((12 B + 78) + 11\bigr) \le 5 d
+\]
+(\texttt{order11\_linear\_corridor}). Moreover, for every $r \ge 307$ (hence every Fermat-product chain $k \ge 5$, where $r = 2^{2^{k-1}} \ge 65{,}536$), $4(76 r + 107) + r \le r^2$, i.e., $76 r + 107 \le (r^2 - r)/4 = d$ (\texttt{fermat\_product\_all\_k\_ge\_5\_closed}). Thus full column rank $\rk(M_{\mathrm{hol}}(G)) = 12 B + 78$ over $\F_p$ deterministically certifies $f \notin \overline{\mathcal{T}_{m,\skel_{\mathrm{Fer}}}(2^{2^k})}(\overline{\F_p})$ in polynomial time $O(D^\omega)$ in the input degree $D$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~(1), on $\mathcal{T}_{m,\skel_{\mathrm{Fer}}}(2^{2^k})$ ($k \ge 4$, $r = 2^{2^{k-1}} \ge 256$), the final pure doubling block doubles a wire of degree $r - 1$ exactly $2^{k-1} \ge 8$ times through unique wires of degrees $d/4, d/2, d = (D - r)/4 = 2^{2^{k-1} - 2}(r - 1)$, $2d = (D - r)/2$, and $4d = D - r = W_{D-r}$, after which the top two gates multiply $(W_{D-r} + O(\deg 2d))$ by a degree-$(r - 1)$ wire $L_{r-1}$ to form $W_{D-1}$ and then multiply $(\alpha_1 W_{D-1} + \alpha_2 W_{D-r} + O(\deg 2d))$ by a linear wire $L_1$, outputting $f = A_r^*(X)\,W_{D-r}(X) + O(\deg(2d + r))$ with $\deg A_r^* \le r$ (since $2d + 1 \le 2d + r$). Dividing out $A_r^*$ leaves $W_{D-r}$ modulo degree $2d + r < 3d - d/4 = \frac{11}{4}d$ (since $\frac{3}{4}d > r$ for $r \ge 18$), so Theorem~\ref{thm:depth_law} (applied to $W_{D-r}$ at $q = 4$, base degree $d = 4t$ with $t = 2^{2^{k-1} - 4}(r - 1)$) gives $F_{\rev}(u) \equiv A_{r,\rev}^*(u) H_{d,\rev}(u)^4 \pmod{u^{d + \Delta + 1}}$ with $\Delta = d/4 - 1 = (r^2 - r)/16 - 1$, and $16(r + 1) = 16r + 16 < 17r \le r(r - 1)$ for $r \ge 18$ gives $\Delta - r > 0$. In Part~(2), if $G(u) \equiv A_r(u)^{\pm 1/4} H_d(u) \pmod{u^M}$, clearing $A_r(u)^{11}$ in $\sum_{j=0}^{11} U_j G^{(j)}$ yields a single polynomial of degree at most $(B + j) + (11 - j)r + (d + j(r - 1)) = B + d + 11 r$ for every $0 \le j \le 11$~\cite[Theorem~2.1]{barton2026paper15}. Substituting $d + 11r = 11 B + 66 + \mathrm{rem}$ gives $B + d + 11r + 1 = 12 B + 67 + \mathrm{rem} \le 12 B + 77 < 12 B + 78 = N_{\mathrm{var}}(B, 11)$, guaranteeing a nonzero annihilator and rank at most $B + d + 11r + 1 < N_{\mathrm{var}}$. Meanwhile, $11\cdot 4(12 B + 89) = 48(11 B + 66) + 748 \le 48(d + 11 r) + 748 = 48 d + 528 r + 748 \le 48 d + 7(76 r + 107) \le 55 d = 11\cdot 5 d$, so $4(N_{\mathrm{var}} + 11) \le 5 d$ and $N_{\mathrm{var}} \le \lfloor 5d/4\rfloor - 11 = M - 11$ (\texttt{order11\ub linear\ub corridor}). Finally, for $r \ge 307$, $2 r \ge 614 \ge 428$, so $4(76 r + 107) + r = 305 r + 428 \le 307 r \le r^2$ (\texttt{fermat\ub product\ub all\ub k\ub ge\ub 5\ub closed}, packaged in \texttt{fermat\ub escape\ub and\ub cofactor\ub corridor\ub package}). Gate~6 of \texttt{verify\ub sharp\ub logm\ub doubling\ub deficit.py} instantiates this exact $s = 11$ corridor over $256$-bit $\F_{p_{\mathrm{secp}}}$ ($d = 184, r = 1, q = 4, M = 230, B = 11$, matrix $219 \times 210$), confirming rank drop $\le 207 < 210$ on both internal-cofactor and external-multiplier positive controls and full column rank $210 / 210$ on $\Pi_{735}(P_\star)$ and matched random controls.
+\end{proof}
+
+\section{Four-Kernel Verification and Open Mathematical Frontiers}
+\label{sec:repro}
+
+All seven standalone zero-explicit-import Lean~4.37.1 leaf modules in \texttt{lean\ub bundle\slb sharp\ub logm\ub doubling\ub deficit\slb} ($1{,}695$ lines, $1{,}343$ active non-comment lines, maximum leaf $249 \le 250$ active lines, $65$ exported theorems) and all six $256$-bit algebraic and combinatorial gates replay offline from the repository root:
+\begin{verbatim}
+python3 -O verifiers/verify_multikernel.py
+python3 -O verifiers/verify_sharp_logm_doubling_deficit.py
+\end{verbatim}
+Following the multi-kernel protocol of~\cite{barton2026paper7,anthropic2026cryptonotes}, \texttt{verify\ub multikernel.py} first verifies that planted \texttt{sorryAx}, planted custom axioms, and corrupted proof terms are rejected, and then certifies all $7/7$ leaves across \texttt{lean} (Lean~4.37.1 C++ kernel), \texttt{leanchecker-paranoid}, \texttt{con-leche {-}{-}verified}, and \texttt{nanoda\ub bin} with strict \texttt{permitted\ub axioms = []} ($0$ \texttt{propext}, $0$ \texttt{Classical.choice}, $0$ \texttt{Quot.sound}, $0$ \texttt{sorryAx}, $0$ warnings; $10.72\text{ s}$ wall time recorded in \texttt{verifiers\slb multikernel\ub verification\ub receipt.json}).
+
+\smallskip
+\noindent Two concrete open mathematical problems sit directly beyond our proved stratum boundaries:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Internal and Multi-Gate Leading-Term Cancellation and $\varepsilon \to 0$ Border Degenerations:} Extending the deterministic stratum closure of Theorems~\ref{thm:all_c} and~\ref{thm:superconstant} from $\mathcal{U}^{\nc}_m(2^{m-c}) = \bigcup_{\skel} \overline{\mathcal{T}_{m,\skel}(2^{m-c})}$ (and the three top-level wire-cancellation cascade families $\overline{\mathcal{W}^{\mathrm{top}}_{m,c}(2^{m-c})}$ of Theorem~\ref{thm:wire_cancel}) to internal wire cancellations, multi-gate cancellations, and $\varepsilon \to 0$ border limits from degree-$2^m$ circuits in $\overline{\mathcal{V}_m(2^{m-c})} \setminus \mathcal{U}^{\nc}_m(2^{m-c})$ remains open.
+\item \textbf{Super-Logarithmic Deficits $c(m) \gg \log_2 m$ Toward Paterson--Stockmeyer $D = \Theta(m^2)$:} Above $c^*(m) = \Theta(\log_2 m)$, Theorem~\ref{thm:cofactor_corridor} closes the single-cofactor Fermat-product family ($k \ge 5$) in polynomial time via order-$11$ linear holonomic operators, while $k = 4$ ($r = 256, d = 16{,}320$, where $r / d \approx 0.01569$ lies just above the order-$s$ single-root corridor $1/72 \approx 0.01389$ of~\cite{barton2026paper15}) and multi-term baby-step/giant-step decompositions at $D = \Theta(m^2)$~\cite{paterson1973number} require multi-term or nonlinear differential-algebraic eliminants.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

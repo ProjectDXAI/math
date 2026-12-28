@@ -1,0 +1,627 @@
+{
+  "paper": "Paper XIX: The Sharp Theta(log m) Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals",
+  "status": "PASS",
+  "total_elapsed_sec": 57.135,
+  "gates": {
+    "gate1_cross_term_and_small_strata": {
+      "status": "PASS",
+      "elapsed_sec": 26.466,
+      "cross_term_depth_law_d4_to_d64": [
+        {
+          "d": 4,
+          "expected_depth": 0,
+          "verified_sharp": true
+        },
+        {
+          "d": 8,
+          "expected_depth": 1,
+          "verified_sharp": true
+        },
+        {
+          "d": 16,
+          "expected_depth": 3,
+          "verified_sharp": true
+        },
+        {
+          "d": 32,
+          "expected_depth": 7,
+          "verified_sharp": true
+        },
+        {
+          "d": 64,
+          "expected_depth": 15,
+          "verified_sharp": true
+        }
+      ],
+      "c1_m8_D128_skeletons_closed": [
+        51,
+        51
+      ],
+      "c1_m9_D256_depth3_closed": [
+        63,
+        63
+      ],
+      "slack_3_over_8_closure": [
+        {
+          "m": 10,
+          "D": 384,
+          "skeletons": 588,
+          "req_depth": 1,
+          "qs": [
+            48,
+            16,
+            3,
+            2
+          ],
+          "uncovered": 0
+        },
+        {
+          "m": 11,
+          "D": 768,
+          "skeletons": 788,
+          "req_depth": 3,
+          "qs": [
+            48,
+            16,
+            6,
+            3,
+            2
+          ],
+          "uncovered": 0
+        }
+      ],
+      "c2_m8_D64_census": {
+        "strict_multichains": 531,
+        "dup_multichains": 182,
+        "total_skeletons": 1306,
+        "pure_phi_covered": 938,
+        "finite_size_d4_escapes": 368,
+        "analytical_filter_false_positives": 0,
+        "exhaustive_1306_jacobian_max_dim": 58
+      },
+      "c2_m8_to_m15_full_census": [
+        {
+          "m": 8,
+          "D": 64,
+          "chains": 713,
+          "skeletons": 1306,
+          "uncovered_d1": 368
+        },
+        {
+          "m": 9,
+          "D": 128,
+          "chains": 1184,
+          "skeletons": 2049,
+          "qs": [
+            16,
+            8,
+            4,
+            2
+          ],
+          "req_depth": 1,
+          "uncovered": 238
+        },
+        {
+          "m": 10,
+          "D": 256,
+          "chains": 1806,
+          "skeletons": 3004,
+          "qs": [
+            32,
+            16,
+            8,
+            4,
+            2
+          ],
+          "req_depth": 1,
+          "uncovered": 102
+        },
+        {
+          "m": 11,
+          "D": 512,
+          "chains": 2612,
+          "skeletons": 4210,
+          "qs": [
+            64,
+            32,
+            16,
+            8,
+            4,
+            2
+          ],
+          "req_depth": 1,
+          "uncovered": 26
+        },
+        {
+          "m": 12,
+          "D": 1024,
+          "chains": 3638,
+          "skeletons": 5709,
+          "qs": [
+            128,
+            64,
+            32,
+            16,
+            8,
+            4,
+            2
+          ],
+          "req_depth": 1,
+          "uncovered": 2
+        },
+        {
+          "m": 13,
+          "D": 2048,
+          "chains": 4923,
+          "skeletons": 7546,
+          "qs": [
+            256,
+            32,
+            2
+          ],
+          "req_depth": 1,
+          "uncovered": 0
+        },
+        {
+          "m": 14,
+          "D": 4096,
+          "chains": 6509,
+          "skeletons": 9769,
+          "qs": [
+            512,
+            2
+          ],
+          "req_depth": 1,
+          "uncovered": 0
+        },
+        {
+          "m": 14,
+          "D": 4096,
+          "chains": 6509,
+          "skeletons": 9769,
+          "qs": [
+            256,
+            32,
+            2
+          ],
+          "req_depth": 3,
+          "uncovered": 0
+        },
+        {
+          "m": 15,
+          "D": 8192,
+          "chains": 8441,
+          "skeletons": 12429,
+          "qs": [
+            512,
+            2
+          ],
+          "req_depth": 3,
+          "uncovered": 0
+        }
+      ],
+      "catalecticant_saturation_witnesses": {
+        "D64_rank": [
+          33,
+          33
+        ],
+        "m10_D256_rank_gt_m2_minus_1": [
+          129,
+          129,
+          99
+        ]
+      }
+    },
+    "gate2_ring_wire_cancellation_and_c2_secp": {
+      "status": "PASS",
+      "elapsed_sec": 8.603,
+      "ring_identities_trials": 10,
+      "wc_top_cascade_depths": [
+        {
+          "c": 2,
+          "m": 8,
+          "D": 64,
+          "depth_a": 7,
+          "depth_b": 7,
+          "depth_c": 1
+        },
+        {
+          "c": 2,
+          "m": 9,
+          "D": 128,
+          "depth_a": 15,
+          "depth_b": 15,
+          "depth_c": 3
+        },
+        {
+          "c": 2,
+          "m": 10,
+          "D": 256,
+          "depth_a": 31,
+          "depth_b": 31,
+          "depth_c": 7
+        },
+        {
+          "c": 3,
+          "m": 10,
+          "D": 128,
+          "depth_a": 15,
+          "depth_b": 15,
+          "depth_c": 3
+        },
+        {
+          "c": 3,
+          "m": 11,
+          "D": 256,
+          "depth_a": 31,
+          "depth_b": 31,
+          "depth_c": 7
+        }
+      ],
+      "m8_D64_wc_secp256k1": {
+        "d1_gcd_deg": 0,
+        "d2_res_degs": [
+          529,
+          562
+        ],
+        "d2_gcd_deg": 0
+      },
+      "m14_D4096_secp256k1": {
+        "direct_d0_hex_prefixes": {
+          "Phi_512": "0x522955e7908efe84",
+          "Phi_256": "0x6e9cd1fbe64ec353",
+          "Phi_32": "0xd2c75f0fe76e045c",
+          "Phi_2": "0x2a06da5ed4685a0b"
+        },
+        "linear_d1_fpbar": {
+          "Phi_512": {
+            "degs": [
+              9,
+              10
+            ],
+            "gcd_deg": 0
+          },
+          "Phi_256": {
+            "degs": [
+              17,
+              18
+            ],
+            "gcd_deg": 0
+          },
+          "Phi_32": {
+            "degs": [
+              129,
+              130
+            ],
+            "gcd_deg": 0
+          }
+        },
+        "quadratic_d2_Phi256_res_degs": [
+          153,
+          171
+        ],
+        "quadratic_d2_Phi256_gcd_deg": 0
+      },
+      "m15_D8192_Phi512_secp256k1": {
+        "d0_nonzero": true,
+        "d1_gcd_deg": 0,
+        "d2_res_degs": [
+          153,
+          171
+        ],
+        "d2_gcd_deg": 0
+      }
+    },
+    "gate3_fibonacci_hamming_and_schwartz_zippel": {
+      "status": "PASS",
+      "elapsed_sec": 0.899,
+      "small_c_combinatorial_census": {
+        "c=1": {
+          "rungs": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "total_multichains_checked": 174,
+          "L_max": 3,
+          "T_odd_max": 1,
+          "max_hamming_wt": 2
+        },
+        "c=2": {
+          "rungs": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "total_multichains_checked": 6315,
+          "L_max": 6,
+          "T_odd_max": 3,
+          "max_hamming_wt": 4
+        },
+        "c=3": {
+          "rungs": [
+            10,
+            11
+          ],
+          "total_multichains_checked": 101832,
+          "L_max": 9,
+          "T_odd_max": 5,
+          "max_hamming_wt": 8
+        }
+      },
+      "c3_periodic_one_third_witness_odd_doublings": 7,
+      "schwartz_zippel_two_sample_bounds": {
+        "m22_executed_928174_monic_chart": 3.214461769880609e-25,
+        "m22_worst_q2_928174_strict_monic": 3.65177222725665e-21,
+        "m22_residual_928174_unreduced_raw_degree": 1.8848234901575302e-10
+      }
+    },
+    "gate4_fermat_escape_and_cofactor_codimension": {
+      "status": "PASS",
+      "elapsed_sec": 6.328,
+      "fermat_chains_k1_to_k5": [
+        {
+          "k": 1,
+          "m_strict": 3,
+          "c_strict": 1,
+          "m_padded": 4,
+          "c_padded": 2,
+          "log2_D": 2
+        },
+        {
+          "k": 2,
+          "m_strict": 6,
+          "c_strict": 2,
+          "m_padded": 7,
+          "c_padded": 3,
+          "log2_D": 4
+        },
+        {
+          "k": 3,
+          "m_strict": 11,
+          "c_strict": 3,
+          "m_padded": 12,
+          "c_padded": 4,
+          "log2_D": 8
+        },
+        {
+          "k": 4,
+          "m_strict": 20,
+          "c_strict": 4,
+          "m_padded": 21,
+          "c_padded": 5,
+          "log2_D": 16
+        },
+        {
+          "k": 5,
+          "m_strict": 37,
+          "c_strict": 5,
+          "m_padded": 38,
+          "c_padded": 6,
+          "log2_D": 32
+        }
+      ],
+      "generic_dag_pure_phi_hits": {
+        "k2_m6_D16": 0,
+        "k3_m11_D256": 0
+      },
+      "k3_D256_r16_subthreshold_depths": {
+        "2": 14,
+        "4": 14
+      },
+      "k4_D65536_r256_uncapped_cofactor_depths": {
+        "4": {
+          "depth": 4079,
+          "overdetermination": 3823
+        },
+        "8": {
+          "depth": 2039,
+          "overdetermination": 1783
+        },
+        "16": {
+          "depth": 1019,
+          "overdetermination": 763
+        },
+        "32": {
+          "depth": 509,
+          "overdetermination": 253
+        }
+      },
+      "k4_D65536_q4_positive_codimension": 3823
+    },
+    "gate5_prime_and_odd_degree_cofactor_closure": {
+      "status": "PASS",
+      "elapsed_sec": 13.031,
+      "d2m1p1_exhaustive_closure": [
+        {
+          "m": 9,
+          "D": 257,
+          "skeletons": 2,
+          "Phi_16_1_exact_resultant_mult": 2,
+          "Phi_2_1_depth": 0
+        },
+        {
+          "m": 10,
+          "D": 513,
+          "skeletons": 2,
+          "Phi_16_1_exact_resultant_mult": 6,
+          "Phi_2_1_depth": 0
+        },
+        {
+          "m": 11,
+          "D": 1025,
+          "skeletons": 2,
+          "Phi_16_1_exact_resultant_mult": 14,
+          "Phi_2_1_depth": 0
+        }
+      ],
+      "d2m2p1_exhaustive_closure_m8_to_m13": [
+        {
+          "m": 8,
+          "D": 65,
+          "chains": 114,
+          "skeletons": 141,
+          "uncovered_mult_ge_2": 120,
+          "closed_mult_ge_2": 21,
+          "uncovered_mult_ge_1": 118,
+          "qs": [
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "m": 9,
+          "D": 129,
+          "chains": 99,
+          "skeletons": 130,
+          "uncovered_mult_ge_2": 43,
+          "closed_mult_ge_2": 87,
+          "uncovered_mult_ge_1": 41,
+          "qs": [
+            16,
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "m": 10,
+          "D": 257,
+          "chains": 112,
+          "skeletons": 147,
+          "uncovered_mult_ge_2": 7,
+          "closed_mult_ge_2": 140,
+          "uncovered_mult_ge_1": 7,
+          "qs": [
+            32,
+            16,
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "m": 11,
+          "D": 513,
+          "chains": 135,
+          "skeletons": 174,
+          "uncovered_mult_ge_2": 2,
+          "closed_mult_ge_2": 172,
+          "uncovered_mult_ge_1": 2,
+          "qs": [
+            64,
+            32,
+            16,
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "m": 12,
+          "D": 1025,
+          "chains": 160,
+          "skeletons": 203,
+          "uncovered_mult_ge_2": 0,
+          "closed_mult_ge_2": 203,
+          "uncovered_mult_ge_1": 0,
+          "qs": [
+            64,
+            32,
+            16,
+            8
+          ]
+        },
+        {
+          "m": 13,
+          "D": 2049,
+          "chains": 187,
+          "skeletons": 234,
+          "uncovered_mult_ge_2": 0,
+          "closed_mult_ge_2": 234,
+          "uncovered_mult_ge_1": 0,
+          "qs": [
+            128,
+            64,
+            32,
+            16
+          ]
+        }
+      ],
+      "secp256k1_fpbar_prime_and_odd_exclusions": {
+        "fermat_prime_D257_m9": [
+          "Phi_{16,1}"
+        ],
+        "odd_D513_m10": [
+          "Phi_{16,1}"
+        ],
+        "odd_D1025_m12_all_203_skels": [
+          "Phi_{64,1}",
+          "Phi_{32,1}",
+          "Phi_{16,1}",
+          "Phi_{8,1}"
+        ],
+        "odd_D2049_m13_all_234_skels": [
+          "Phi_{128,1}",
+          "Phi_{64,1}",
+          "Phi_{32,1}",
+          "Phi_{16,1}"
+        ],
+        "fermat_prime_D65537_m17": [
+          "Phi_{4096,1}",
+          "Phi_{256,1}"
+        ]
+      }
+    },
+    "gate6_order11_holonomic_fermat_corridor": {
+      "status": "PASS",
+      "elapsed_sec": 1.806,
+      "fermat_corridor_k5_to_k8": [
+        {
+          "k": 5,
+          "r": 65536,
+          "d": 1073725440,
+          "B": 97676933,
+          "N_var": 1172123274
+        },
+        {
+          "k": 6,
+          "log2_r": 32,
+          "satisfies_r_ge_307": true
+        },
+        {
+          "k": 7,
+          "log2_r": 64,
+          "satisfies_r_ge_307": true
+        },
+        {
+          "k": 8,
+          "log2_r": 128,
+          "satisfies_r_ge_307": true
+        }
+      ],
+      "live_order11_matrix_test": {
+        "tuple": {
+          "d": 184,
+          "r": 1,
+          "q": 4,
+          "M": 230,
+          "s": 11,
+          "B": 11
+        },
+        "matrix_shape": [
+          219,
+          210
+        ],
+        "theoretical_rank_cap": 207,
+        "internal_cofactor_rank": 207,
+        "external_multiplier_rank": 207,
+        "secp256k1_Pi735_rank": 210,
+        "random_control_rank": 210
+      }
+    }
+  }
+}

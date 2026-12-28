@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all fifteen deterministic Python certificate verifiers and (unless --python-only
-is passed) all 69 standalone zero-import Lean 4.37.1 modules under bare `lean`.
-Pass --multikernel to additionally run the independent 4-kernel audit
+Replays all nineteen deterministic Python certificate verifiers and (unless --python-only
+is passed) all 99 standalone zero-import Lean 4.37.1 modules under bare `lean`.
+Pass --multikernel to additionally run the independent 4-stage audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`) with
 planted-fault self-testing.
 """
@@ -36,6 +36,10 @@ PYTHON_VERIFIERS = [
     "verify_volterra_kangaroo_and_compacted_gpu.py",
     "verify_holonomic_paterson_stockmeyer_lattes.py",
     "verify_antipodal_bl_quotient_towers.py",
+    "verify_nonlinear_bell_jet_pmbasis.py",
+    "verify_galois_cesaro_zfb_logfree.py",
+    "verify_sharp_logm_doubling_deficit.py",
+    "verify_sparse_carry_mq_projective_rns.py",
 ]
 
 LEAN_PATTERNS = [
@@ -54,6 +58,10 @@ LEAN_PATTERNS = [
     "lean_bundle/volterra_kangaroo_compacted_gpu/*.lean",
     "lean_bundle/holonomic_paterson_stockmeyer_lattes/*.lean",
     "lean_bundle/antipodal_bl_quotient_towers/*.lean",
+    "lean_bundle/nonlinear_bell_jet_pmbasis/*.lean",
+    "lean_bundle/galois_cesaro_zfb_logfree/*.lean",
+    "lean_bundle/sharp_logm_doubling_deficit/*.lean",
+    "lean_bundle/sparse_carry_mq_projective_rns/*.lean",
 ]
 
 
@@ -72,9 +80,9 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 15 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 69 zero-import Lean 4 modules.")
-    parser.add_argument("--multikernel", action="store_true", help="Also run the 4-kernel independent Lean audit.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 19 Python certificate scripts.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 99 zero-import Lean 4 modules.")
+    parser.add_argument("--multikernel", action="store_true", help="Also run the 4-stage multi-kernel Lean audit.")
     args = parser.parse_args()
 
     t_start = time.perf_counter()
@@ -86,8 +94,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 69:
-            raise RuntimeError(f"Expected 69 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 99:
+            raise RuntimeError(f"Expected 99 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

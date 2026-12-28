@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "paper": "Paper XVII: Nonlinear Bell-Jet and Sylvester-Schwarzian Differential-Algebraic Annihilators for Iterated Power Circuits and Sub-Quadratic Multi-Prime Order-Basis Reconstruction",
+  "field": "F_{p_secp}, p_secp = 2^256 - 2^32 - 977",
+  "python_optimize_safe": true,
+  "total_wall_sec": 39.459,
+  "suites": {
+    "suite1_symbolic_sylvester_and_schwarzian": {
+      "status": "PASS",
+      "r22_expanded_terms": 1216,
+      "r22_div_Q1_plus_Q2_terms": 806,
+      "r22_monomial_dim": 23,
+      "r22_weight_sum": 97,
+      "stripped_factor_r22": "a1^3 * a2",
+      "additional_scalar_factor": "Q1 + Q2",
+      "s9_monomial_dim": 9,
+      "s9_weight_sum": 23,
+      "schwarzian_syzygy_verified": true,
+      "gauge_shift_invariance_verified": true,
+      "sec": 1.24
+    },
+    "suite2_euler_composition_and_mbasis": {
+      "status": "PASS",
+      "mbasis_vs_dense_ge_zero_disc": "115/115",
+      "blind_256bit_stirling_recoveries": 3,
+      "zero_exponent_fallback_verified": true,
+      "pullback_R3_divisibility_verified": true,
+      "sec": 0.743
+    },
+    "suite3_bell_jet_depth4_and_lower_bound": {
+      "status": "PASS",
+      "sharp_char_p_lower_bound_verified": true,
+      "linear_holonomic_blindness_256bit": "125/125",
+      "bell2_to_bell5_256bit_blind_recovery": "PASS",
+      "algebraic_curve_r3_256bit_recovery": "PASS",
+      "sec": 2.153
+    },
+    "suite4_depth5_sylvester_and_s9": {
+      "status": "PASS",
+      "r22_shift_delta_6R": "+6 == 6*1 (saves 2R over +8R)",
+      "r22_256bit_Q1_Q2_beta_recovery": "PASS",
+      "equal_exponent_disc_vanishing": "PASS",
+      "s9_quotient_256bit_Q_beta_recovery": "PASS",
+      "s9_painleve_ii_256bit_capture": "PASS",
+      "sec": 11.548
+    },
+    "suite5_nine_prime_ntt_pmbasis_and_e7": {
+      "status": "PASS",
+      "ntt_primes_verified": 9,
+      "crt_modulus_bits": 550,
+      "pmbasis_vs_mbasis_equivalence_families": 4,
+      "pmbasis_256bit_s9_blind_recovery": "PASS",
+      "e7_progression_L512_full_rank_exclusions": [
+        {
+          "family": "holonomic_aux_q16",
+          "m_dim": 6,
+          "N_eq": 210,
+          "B": 31,
+          "N_var": 207,
+          "w_min": 32,
+          "rank": 207,
+          "full_rank": true
+        },
+        {
+          "family": "euler_sparse_comp_t4",
+          "m_dim": 5,
+          "N_eq": 320,
+          "B": 61,
+          "N_var": 320,
+          "w_min": 62,
+          "rank": 320,
+          "full_rank": true
+        },
+        {
+          "family": "algebraic_curve_r3",
+          "m_dim": 4,
+          "N_eq": 320,
+          "B": 78,
+          "N_var": 316,
+          "w_min": 80,
+          "rank": 316,
+          "full_rank": true
+        },
+        {
+          "family": "bell2_depth4",
+          "m_dim": 4,
+          "N_eq": 320,
+          "B": 77,
+          "N_var": 317,
+          "w_min": 78,
+          "rank": 317,
+          "full_rank": true
+        },
+        {
+          "family": "bell3_depth4",
+          "m_dim": 7,
+          "N_eq": 320,
+          "B": 42,
+          "N_var": 315,
+          "w_min": 43,
+          "rank": 315,
+          "full_rank": true
+        },
+        {
+          "family": "quotient_s9_depth5",
+          "m_dim": 9,
+          "N_eq": 320,
+          "B": 32,
+          "N_var": 320,
+          "w_min": 33,
+          "rank": 320,
+          "full_rank": true
+        },
+        {
+          "family": "sylvester_r22_depth5",
+          "m_dim": 23,
+          "N_eq": 320,
+          "B": 8,
+          "N_var": 304,
+          "w_min": 9,
+          "rank": 304,
+          "full_rank": true
+        }
+      ],
+      "sec": 23.774
+    }
+  }
+}
