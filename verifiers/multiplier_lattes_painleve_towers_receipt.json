@@ -2,14 +2,23 @@
   "paper": "Paper XXVII: Zero-Root Logarithmic-Bell and Bilinear-Macaulay Linearization of Multiplier-Augmented Lattes Pullbacks, Characteristic-q Cofactor-Painleve Phase Transitions, and Endomorphism-Tower Bases",
   "status": "PASS",
   "failures": 0,
-  "elapsed_sec": 206.602,
+  "elapsed_sec": 162.421,
   "suite_a_log_bell": {
     "pass": true,
+    "divpoly_torsion_gate": {
+      "m3_q31": 1,
+      "m4_q19": 3,
+      "m4_q59": 2,
+      "m5_q29": 2,
+      "m5_q59": 2
+    },
+    "nc0_f13_noncoprime_example": true,
     "cases": [
       {
         "case": "irred_d4_r42_R3_s6",
         "matrix": "84x81",
         "pos_rk": 78,
+        "pos_nul": 3,
         "ctrl_rk": 81,
         "recovered": true
       },
@@ -17,6 +26,7 @@
         "case": "secp_lattes_m5_R3_s6",
         "matrix": "72x69",
         "pos_rk": 65,
+        "pos_nul": 4,
         "ctrl_rk": 69,
         "recovered": true
       },
@@ -24,6 +34,7 @@
         "case": "secp_lattes_m5_R4_s8",
         "matrix": "72x69",
         "pos_rk": 67,
+        "pos_nul": 2,
         "ctrl_rk": 69,
         "recovered": true
       }
@@ -202,6 +213,16 @@
         "deg_eps1": 22,
         "deg_eps7": 22
       }
+    ],
+    "sl2_L3_exceptional_eps": [
+      [
+        281,
+        3
+      ],
+      [
+        338,
+        3
+      ]
     ]
   },
   "suite_e_towers_and_dag": {

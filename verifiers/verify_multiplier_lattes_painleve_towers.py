@@ -356,7 +356,7 @@ def e7_lattes_v_and_M(m: int, p: int) -> tuple[list[int], list[int], list[int]]:
         1: [1],
         2: [1],
         3: [0, 84 % p, 0, 0, 3 % p],
-        4: [(-392) % p, 0, 0, 280 % p, 0, 0, 2 % p],
+        4: [(-784) % p, 0, 0, 280 % p, 0, 0, 2 % p],
     }
     for n in range(5, m + 1):
         if n % 2 == 1:
@@ -505,7 +505,36 @@ def extract_QR_bell(basis: list[list[int]], mu: int, B: int, d_psi: int, p: int)
     return g
 
 
+def verify_lattes_divpoly_torsion_gate() -> dict:
+    """Independently certify that e7_lattes_v_and_M(m, q) matches the exact m-torsion locus
+    of E_7: y^2 = x^3 + 7 (m = 3, 4, 5) so division-polynomial coefficient typos cannot slip in."""
+    checked = {}
+    for m, q in ((3, 31), (4, 19), (4, 59), (5, 29), (5, 59)):
+        _, v_m, _ = e7_lattes_v_and_M(m, q)
+        # Enumerate affine points on E_7(F_q) and verify v_m(x(P)) == 0 iff [m]P == O!
+        tors_hits = 0
+        for x in range(q):
+            rhs = (pow(x, 3, q) + 7) % q
+            if rhs == 0:
+                P = (x, 0)
+                is_m_tors = (ec_mul(m, P, q) is None)
+                check((p_eval(v_m, x, q) == 0) == is_m_tors, f"v_{m} mismatch at 2-torsion x={x} mod {q}")
+                if is_m_tors:
+                    tors_hits += 1
+            elif pow(rhs, (q - 1) // 2, q) == 1:
+                y = next(yy for yy in range(1, q) if (yy * yy) % q == rhs)
+                P = (x, y)
+                is_m_tors = (ec_mul(m, P, q) is None)
+                check((p_eval(v_m, x, q) == 0) == is_m_tors, f"v_{m} mismatch at x={x} mod {q}")
+                if is_m_tors:
+                    tors_hits += 1
+        check(tors_hits >= 1, f"expected >=1 rational {m}-torsion abscissa on E_7(F_{q})")
+        checked[f"m{m}_q{q}"] = tors_hits
+    return checked
+
+
 def audit_suite_a_log_bell() -> dict:
+    divpoly_gate = verify_lattes_divpoly_torsion_gate()
     p = SECP_P
     rng = random.Random(280101)
     cases_out = []
@@ -536,12 +565,13 @@ def audit_suite_a_log_bell() -> dict:
     check(Q_rec == Q_true, "irred quartic Q_R blind recovery failed")
     c_shift = (P_out[5] * p_inv(6, p)) % p
     W4_true = p_add(u4, p_scale(v4, c_shift, p), p)
+    check(p_gcd(Q_true, W4_true, p) == [1], "Suite A case 1 coprimality gcd(Q_R, W) = 1 failed")
     W4_rec = wronskian_recover_W(p_mul(Q_rec, Pi_L, p), v4, 6, 42, p)
     check(W4_rec == W4_true, "irred quartic W blind recovery failed")
     Pi_rand = [rng.randrange(p) for _ in range(len(Pi_L) - 1)] + [1]
     rk_c, _, _, _ = build_log_bell_matrix(Pi_rand, psi4, 4, 42, 3, 6, 2, 29, p)
     check(rk_c == nc, "irred quartic random control not full rank")
-    cases_out.append({"case": "irred_d4_r42_R3_s6", "matrix": f"{nr}x{nc}", "pos_rk": rk, "ctrl_rk": rk_c, "recovered": True})
+    cases_out.append({"case": "irred_d4_r42_R3_s6", "matrix": f"{nr}x{nc}", "pos_rk": rk, "pos_nul": len(bas), "ctrl_rk": rk_c, "recovered": True})
 
     # Cases 2 & 3: Live 256-bit secp256k1 Lattes v_5 = psi_5^2 (d_psi=12, r=25) at R=3, s=6 & R=4, s=8 (72x69)
     psi5, v5, _ = e7_lattes_v_and_M(5, p)
@@ -551,6 +581,7 @@ def audit_suite_a_log_bell() -> dict:
         W_true = [rng.randrange(p) for _ in range(25)] + [1]
         z_r = [rng.randrange(1, p) for _ in range(R_lat)]
         Q_lat = p_from_roots(z_r, p)
+        check(p_gcd(Q_lat, W_true, p) == [1], f"Lattes m=5 R={R_lat} coprimality gcd(Q_R, W) = 1 failed")
         # Choose random G_rem of degree <= s*25 - 6*12, adjust low coeffs so psi5^6 * G == -W^s mod Q_lat
         Ws = p_pow(W_true, s_lat, p)
         psi5_6 = p_pow(psi5, 6, p)
@@ -571,10 +602,50 @@ def audit_suite_a_log_bell() -> dict:
         check(rk_cl == nc_l, f"Lattes m=5 R={R_lat} random control not full rank")
         cases_out.append({
             "case": f"secp_lattes_m5_R{R_lat}_s{s_lat}",
-            "matrix": f"{nr_l}x{nc_l}", "pos_rk": rk_l, "ctrl_rk": rk_cl, "recovered": True,
+            "matrix": f"{nr_l}x{nc_l}", "pos_rk": rk_l, "pos_nul": len(bas_l), "ctrl_rk": rk_cl, "recovered": True,
         })
 
-    return {"pass": True, "cases": cases_out}
+    # Regression check NC-0 (F_13 non-coprime counterexample to Thm 2.2(iii) without gcd(Q_R, W) = 1):
+    p13 = 13
+    psi13 = [0, 2, 0, 0, 1]
+    v13 = p_pow(psi13, 2, p13)
+    t13 = [(-7) % p13, 1]
+    h13 = [3, 0, 0, 0, 0, 0, 0, 1]
+    W13 = p_mul(p_pow(t13, 2, p13), h13, p13)
+    H13 = p_add(p_pow(W13, 6, p13), p_pow(v13, 6, p13), p13)
+    Q13 = p_mul(p_mul(t13, h13, p13), H13, p13)
+    A2_13 = p_mul(h13, H13, p13)
+    check(p_mul(Q13, t13, p13) == p_add(p_pow(W13, 7, p13), p_mul(W13, p_pow(v13, 6, p13), p13), p13), "NC-0 identity failed")
+    check(p_gcd(Q13, p_deriv(Q13, p13), p13) == [1], "NC-0 Q not squarefree")
+    check(p_gcd(p_mul(p_mul(Q13, W13, p13), t13, p13), psi13, p13) == [1], "NC-0 psi coprimality failed")
+    check(len(p_gcd(Q13, W13, p13)) > 1 and p_eval(Q13, 7, p13) == 0 and p_eval(A2_13, 7, p13) == 9, "NC-0 non-divisibility failed")
+    inv7_13 = p_inv(7, p13)
+    P1_13 = p_mul(psi13, p_sub(p_mul(p_deriv(W13, p13), Q13, p13), p_scale(p_mul(W13, p_deriv(Q13, p13), p13), inv7_13, p13), p13), p13)
+    P2_13 = p_mul(psi13, p_sub(p_mul(p_deriv(P1_13, p13), Q13, p13), p_scale(p_mul(P1_13, p_deriv(Q13, p13), p13), (1 + inv7_13) % p13, p13), p13), p13)
+    R1_13, r1_13 = p_divmod(P1_13, p_mul(p_pow(t13, 3, p13), h13, p13), p13)
+    R2_13, r2_13 = p_divmod(P2_13, p_mul(p_pow(t13, 4, p13), h13, p13), p13)
+    check(r1_13 == [] and r2_13 == [], "NC-0 t^3 h | P1 and t^4 h | P2 failed")
+    # Extended gcd in F_13[X]: solve R1_13 * A1_13 + A2_13 * A0_13 == -R2_13 with deg A_j <= 67 - 3j
+    def _p_egcd(a: list[int], b: list[int], modp: int) -> tuple[list[int], list[int], list[int]]:
+        if not b:
+            inv_lc = p_inv(a[-1], modp)
+            return p_scale(a, inv_lc, modp), [inv_lc], []
+        qq, rr = p_divmod(a, b, modp)
+        gg, xx, yy = _p_egcd(b, rr, modp)
+        return gg, yy, p_sub(xx, p_mul(qq, yy, modp), modp)
+    g13, x13, _ = _p_egcd(R1_13, A2_13, p13)
+    check(g13 == [1], "NC-0 gcd(R1, hH) != 1")
+    _, A1_13 = p_divmod(p_scale(p_mul(x13, R2_13, p13), p13 - 1, p13), A2_13, p13)
+    A0_13, r0_13 = p_divmod(p_scale(p_add(p_mul(R1_13, A1_13, p13), R2_13, p13), p13 - 1, p13), A2_13, p13)
+    check(r0_13 == [], "NC-0 A0 exact division failed")
+    cleared_13 = p_add(
+        p_add(p_mul(p_mul(p_pow(Q13, 2, p13), A0_13, p13), W13, p13), p_mul(p_mul(Q13, A1_13, p13), P1_13, p13), p13),
+        p_mul(A2_13, P2_13, p13),
+        p13,
+    )
+    check(cleared_13 == [] and len(A0_13) - 1 == 67 and len(A1_13) - 1 <= 64 and len(A2_13) - 1 == 61, "NC-0 exact cleared annihilator failed")
+
+    return {"pass": True, "divpoly_torsion_gate": divpoly_gate, "nc0_f13_noncoprime_example": True, "cases": cases_out}
 
 
 # ==============================================================================
@@ -1373,7 +1444,20 @@ def audit_suite_d_cm_and_sl2() -> dict:
               f"SL2 dichotomy mismatch at L={L_sl2}: d0={d0}, d1={d1}, d7={d7}")
         sl2_rows.append({"L": L_sl2, "deg_eps0": d0, "deg_eps1": d1, "deg_eps7": d7})
 
-    return {"pass": True, "cm_I_dyn": st_dyn, "cm_I_arb": st_arb, "sl2_dichotomy": sl2_rows}
+    # Exhaustive L = 3 scan over F_349^* at G = (2, 109), lambda = 5: 346 values give deg 4, isolated {281, 338} drop to deg 3
+    check(G == (2, 109), f"expected G=(2,109) on E_7(F_349), got {G}")
+    exc_L3 = []
+    for eps_scan in range(1, q):
+        ys_sc = [(eval_tr_TL(P, 3, eps_scan) + eval_tr_TL(ec_neg(P, q), 3, eps_scan)) % q for P in sample_pts[:14]]
+        deg_sc = rational_deg_x(xs_s[:14], ys_sc)
+        if deg_sc != 4:
+            exc_L3.append((eps_scan, deg_sc))
+    check(exc_L3 == [(281, 3), (338, 3)], f"unexpected L=3 exceptional deformations: {exc_L3}")
+    ys_281 = [(eval_tr_TL(P, 3, 281) + eval_tr_TL(ec_neg(P, q), 3, 281)) % q for P in sample_pts]
+    d281 = rational_deg_x(xs_s, ys_281)
+    check(d281 == 3, f"expected accidental degree drop d(3, 281)=3, got {d281}")
+
+    return {"pass": True, "cm_I_dyn": st_dyn, "cm_I_arb": st_arb, "sl2_dichotomy": sl2_rows, "sl2_L3_exceptional_eps": exc_L3}
 
 
 # ==============================================================================
