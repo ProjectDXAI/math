@@ -66,6 +66,7 @@ LEAN_PATTERNS = [
     "lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean",
     "lean_bundle/secant_vpips_projective_walsh_solinas_carry/*.lean",
     "lean_bundle/elliptic_trummer_cauchy_sylvester_cm_richardson_bezout/*.lean",
+    "lean_bundle/global_langlands_function_fields_audit/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references

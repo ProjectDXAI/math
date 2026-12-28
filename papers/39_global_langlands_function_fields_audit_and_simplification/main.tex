@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Dependency Reduction, Bad-Characteristic Coadjoint Stalk Vanishing, Zero-Axiom Lean 4 Cores, and Exact Companion Certificates for Global Langlands Functoriality over Function Fields},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fqbar}{\overline{\mathbb{F}}_q}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Shv}{\operatorname{Shv}}
+\newcommand{\IndCoh}{\operatorname{IndCoh}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\LS}{\operatorname{LS}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\sloppy
+
+\title{\textbf{Dependency Reduction, Bad-Characteristic Coadjoint}\\
+\textbf{Stalk Vanishing, Zero-Axiom Lean~4 Cores, and Exact}\\
+\textbf{Companion Certificates for \texttt{liuxiv:2612.0205}}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a mathematical audit, dependency reduction, bad-characteristic closed-pair stalk unification, and bare-kernel Lean~4.37.1 formalization of the finite algebraic cores and reduction spine of Jihao~Liu's 2,596-page monograph \emph{Global Langlands functoriality over function fields} (\texttt{liuxiv:2612.0205v1})~\cite{Liu2026Langlands}, together with computational verification and exact repairs across its five upstream 2026 preprints and companion \texttt{liuxiv} releases. Over a global function field $F = \Fq(X_0)$, V.~Lafforgue's excursion theorem~\cite{Lafforgue2018} reduces Langlands functoriality~\cite{Langlands1970} to Galois-to-automorphic reciprocity on quasi-split targets; building on positive-characteristic split and classical reciprocity~\cite{Hu2026I,Hu2026II,Hu2026III}, \texttt{liuxiv:2612.0205v1} supplies non-quasi-split source inner-form reductions, non-smooth central-isogeny descent, wild local lifting, characteristic-$2$ classical and unitary realizations, outer triality and ${}^2E_6$ oper localizations, bad-characteristic exceptional realizations, and a conjugate-test transpose repair for singular Eisenstein series~\cite{BernsteinLapid2024}.
+
+We establish five results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Internal DAG reachability and 301-page orphaned exploration cut (Section~\ref{sec:dag}):} Across all $484$ numbered theorems in Sections~3--45 of \texttt{liuxiv:2612.0205v1}, internal dependencies form a strict acyclic graph in which $409$ theorems reach Main Theorem~2.1 while $75$ theorems ($301$ pages, Sections~41--45.11, pp.~2278--2578 after line~34 of p.~2278) are unreachable exploration drafts superseded by Theorems~40.3, 40.8, 45.12, and~45.13 once two convenience references to Theorem~45.11 on pp.~2584--2585 are replaced by Theorem~39.5(1) and the off-level prefix tangent check.
+\item \textbf{Eliminating global full-support invocations of \texttt{[158]} in Theorems~4.12 and~6.2 (Section~\ref{sec:ext1}):} Relative to \cite{AGKRRV2020,GaitsgoryRaskin2025,Hu2026II} and the trace and descent inputs of \texttt{liuxiv:2612.0205v1}, both global full-support ($Y' = Y$) invocations of \cite{OpenAI2026RestrictedGLC} in Theorems~4.12 and~6.2 are proved without assuming $Y' = Y$: existence ($\dim \ge 1$) follows in genus $g \ge 1$ from Theorem~9.1 at $\Sigma = \varnothing$ via unframed trace pullback $r^*\phi_0$ along $\Bun_{D_0,y} \to \Bun_{D_0}$ (and independently via a reduced Gorenstein double $z(z-s)=\epsilon a$ paired with Theorem~18.3 depth-zero level removal~\cite{GHS2021,Keys1982}), while multiplicity one ($\dim = 1$) follows from Main Theorem~1.3.9(i) of~\cite{GaitsgoryRaskin2025} ($\Shv_{\mathrm{Nilp}}(\Bun_G(X)) \simeq \IndCoh_{\mathrm{Nilp}}(Y')$) because Theorem~6.1 twisted excursion separation kills all stable components $B \neq Z_\rho$, forcing $Z_\rho \subseteq Y'$.
+\item \textbf{Unified coadjoint closed-pair residual stalk vanishing across bad characteristics (Section~\ref{sec:ext2}):} Separating the special-fiber coadjoint functional over $k = \Fqbar$ from the characteristic-zero dual representation $V$ of $\widehat{G}$ or $\widehat{J}$ and $BZ$-isotypic retraction ($Z = C_{\widehat{G}}(M)$) over $E = \Qlbar$, we prove a single geometric closed-pair stalk vanishing lemma $T(P) = 0$ covering the six irrational/non-square residual cut steps in $E_7/3$, $F_4/2$, split and outer $E_6/2$, $E_7/2$, $E_8/2$, and $E_8/3$, recording the exact retained rational-orbit and arithmetic inputs at each site.
+\item \textbf{Upstream and companion counterexamples, repairs, and exact rational certificates (Section~\ref{sec:companion}):} We exhibit (a) an untempered spherical generic $U_2$ counterexample $\pi = \Ind_B^{U_2}(\delta\nu_\ell^{1/2})$~\cite{HenniartVigneras2025} in all characteristics (including $p=2$) to local Theorem~5.5 of Lomel\'i~\cite{Lomeli2026}, confirming that \texttt{liuxiv:2612.0205v1} invokes~\cite{Lomeli2026} solely at spherical tempered targets ($V_1 = 0$); (b) an elliptic-ruled-surface counterexample $X = \mathbb{P}_C(\mathcal{O}\oplus\mathcal{O}(-p))$ to printed Corollary~11.2 (p.~44) of \texttt{liuxiv:2610.0001} (\texttt{arXiv:2610.35913v1})~\cite{Liu2026Abundance} and its log-canonical amendment; (c) a standalone $14$-step exact rational contradiction $-1308382833461355527 / 136457202431550 < 0$ proving Proposition~9.21 of \texttt{liuxiv:2611.0006}~\cite{LiuLiu2026Volume} across all $1,368$ reconstructed singularity types ($1,396$ integer variables) without external \texttt{VIPR} files; and (d) a version-specific \texttt{arXiv:2506.00553v3} replacement~\cite{Jiang2025} on p.~116 of \texttt{liuxiv:2611.0027}~\cite{Liu2026BAB3}.
+\item \textbf{Six-leaf zero-import, empty-axiom Lean~4.37.1 formalization and $56,285$-check replay suite (Section~\ref{sec:lean}):} All finite algebraic, root-lattice, Laurent/Eisenstein jet, Newton-slope wild-lifting, doubled-excision pigeonhole, integer-box infeasibility, and conditional reciprocity-spine deductions are formalized in six standalone zero-explicit-import Lean~4.37.1 leaves ($\le 244$ active lines each, literal empty axiom footprint \texttt{[]} certified by \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}) and replayed by a deterministic standard-library \texttt{python3 -O} verifier.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction, Attribution, and Exact Scope}
+\label{sec:intro}
+
+\subsection{Credit and relationship to \texttt{liuxiv:2612.0205v1}}
+All credit for the 45-section manuscript \emph{Global Langlands functoriality over function fields} (\texttt{liuxiv:2612.0205v1}, posted 28~December 2026)~\cite{Liu2026Langlands} and its main functoriality theorem belongs to Jihao~Liu and the upstream works cited therein, notably V.~Lafforgue~\cite{Lafforgue2018}, Arinkin--Gaitsgory--Kazhdan--Raskin--Rozenblyum--Varshavsky~\cite{AGKRRV2020}, Gaitsgory--Raskin~\cite{GaitsgoryRaskin2025}, Bernstein--Lapid~\cite{BernsteinLapid2024}, Lomel\'i~\cite{Lomeli2026}, and Z.~Hu~\cite{Hu2026I,Hu2026II,Hu2026III}. The abstract page of \texttt{liuxiv:2612.0205v1} explicitly marks its first version as not yet human-verified and invites independent mathematical verification, structural compression, and faithful formalization. This companion paper responds directly to that invitation. No copyrighted text or PDF from \texttt{jihaoliu.org} is redistributed in our repository; all references cite permanent \texttt{liuxiv}, \texttt{arXiv}, and \texttt{hexagon} identifiers.
+
+\subsection{Reciprocity versus functoriality over global function fields}
+Let $F = \Fq(X_0)$ be the function field of a smooth projective geometrically connected curve $X_0/\Fq$ of characteristic $p$, let $G$ and $H$ be connected reductive groups over $F$ with $H$ quasi-split, and let $r : {}^L G \to {}^L H$ be an admissible $L$-homomorphism. Because V.~Lafforgue~\cite{Lafforgue2018} attaches an $\ell$-adic excursion $L$-parameter $\sigma_\pi$ to every irreducible cuspidal automorphic representation of any reductive group over $F$ (extended in Sections~3--4 of~\cite{Liu2026Langlands} across locally trivial pure inner torsor sectors $\ker^1(F,G)$ and constant-term filtrations starting at $P = G$ for globally anisotropic inner forms), composing $r \circ \sigma_\pi$ reduces global functoriality to \emph{Galois-to-automorphic reciprocity} for quasi-split targets $H$ with prescribed simultaneous Satake parameters on an unramified open $U \subseteq X_0$.
+
+Relative to the positive-characteristic reciprocity preprints of Hu~\cite{Hu2026I,Hu2026II,Hu2026III} and restricted geometric Langlands theory~\cite{AGKRRV2020,GaitsgoryRaskin2025}, the new technical bridges in \texttt{liuxiv:2612.0205v1} concentrate in six areas:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item non-quasi-split source inner forms and constant-term filtration (Theorems~3.3 and~4.1), together with smooth induced-torus embedding $E = (D \times T_M \times B)/C$ ($H^1(\cdot,B)=0$) for inseparable central isogeny kernels $\mu_p$ preserving principal-sector sphericity (Theorem~4.3);
+\item wild local arithmetic lifting dividing restriction and corestriction strictly by tame degree $e u$ prime to $p$ and lowering positive wild valuation denominators via Newton-slope Artin--Schreier descent (Theorem~4.5);
+\item characteristic-$2$ classical and unitary realizations using separating differentials $\omega = dx$ of everywhere-even divisor valuation, Cartier surjectivity, and inert-place Arf class elimination (Theorem~4.11 and Sections~5--7);
+\item geometrically varying outer forms ${}^3 D_4$, ${}^6 D_4$, and ${}^2 E_6$ via characteristic-zero twisted Kac--Moody critical-level oper localization with apparent singularities and depth-zero auxiliary level removal (Sections~14--18);
+\item bad-characteristic exceptional realizations ($G_2, F_4, E_6, E_7$ at $p \in \{2,3\}$ and $E_8$ at $p \in \{2,3,5\}$, Sections~9--13, 20--40, and~45.12--45.13); and
+\item the conjugate-test shift $S_a = T_{a^{-1}}$, unit-root Laurent test-module finiteness, and all-order singular Taylor-jet annihilation repairing the uninverted shift in~\cite[\S\S9.2, 9.5]{BernsteinLapid2024} (Theorems~3.2 and~45.14).
+\end{enumerate}
+
+\subsection{Explicit formalization boundary}
+To prevent any ambiguity about formal verification scope: our six standalone Lean~4.37.1 modules (\texttt{lean\_bundle/global\_langlands\_function\_fields\_audit/*.lean}) do \emph{not} formalize infinite-dimensional geometric or analytic theories ($\ell$-adic sheaves on $\Bun_G(X)$, $\IndCoh_{\mathrm{Nilp}}(\LS^{\mathrm{restr}}_K(X))$, V.~Lafforgue's shtuka cohomology, Kac--Moody opers, or adelic theta/Eisenstein harmonic analysis) from scratch. Instead, they prove \emph{unconditionally from bare \texttt{Init} with literal empty axiom footprint \texttt{[]}} all finite-dimensional algebraic, root-lattice, Laurent/Cauchy-jet, Newton-slope, doubled-excision pigeonhole, and integer-box infeasibility theorems underlying our audit and extensions, while encoding the global reciprocity-to-functoriality assembly as a typed hypothesis structure (\texttt{ReciprocitySpinePillars}) verified for simultaneous 14-Dynkin-type satisfiability and non-tautology.
+
+\section{DAG Reachability Audit and Orphaned Sections 41--45.11}
+\label{sec:dag}
+
+Parsing all $484$ numbered \texttt{Theorem~X.Y} blocks across Sections~3--45 of \texttt{liuxiv:2612.0205v1} yields a directed internal citation graph with zero cycles and zero forward citations. Backward reachability from Main Theorem~2.1 (pp.~6--8, proved via Theorem~3.2, Theorem~45.14, and Theorem~39.7 on p.~2192) partitions the $484$ theorems into $409$ active nodes and $75$ unreachable nodes:
+
+\begin{proposition}[Orphaned exploration block in Sections~41--45.11]
+\label{prop:orphans}
+In \texttt{liuxiv:2612.0205v1}, $75$ theorems spanning $301$ pages---$13/14$ theorems in Section~41, $14/14$ each in Sections~42, 43, and~44, and $11/11$ in Theorems~45.1--45.11 (pp.~2278--2578, starting immediately after the $34$-line completion of Theorem~40.8 at the top of p.~2278)---have zero incoming edges from Main Theorem~2.1, save for two local convenience citations of Theorem~45.11 inside the proof of Theorem~45.13 on pp.~2584--2585.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Replacing the citation of Theorem~45.11 on p.~2584 (finite regular centralizer member check) by the self-contained calculation already proved in Theorem~39.5(1) (pp.~2172--2183), and
+\item replacing the citation of Theorem~45.11 on p.~2585 (off-level prefix pole detection) by the direct reverse-resolved residue-tangent check off level
+\end{enumerate}
+renders Sections~41--45.11 (after line~34 of p.~2278 through p.~2578) completely independent of Main Theorems~1.1 and~2.1.
+\end{proposition}
+
+Alongside the DAG check, our deterministic script (\texttt{verifiers/\allowbreak verify\_\allowbreak global\_\allowbreak langlands\_\allowbreak function\_\allowbreak fields\_\allowbreak audit.py}) independently reconstructs all $4,096$ rank-$1$ $\mathbb{F}_4/\mathbb{F}_2$ unitary Heisenberg phase cocycle triples and split/non-split Arf plane counts ($[2,0]$) in Sections~5--7, all nine mod-$p$ Chevalley coadjoint height-kernel tables ($G_2/3: []$, $G_2/2: [3]$, $E_8/5: [6]$, $F_4/3: [4]$, $D_4/2: [3]$, $E_6/3: [4]$, $F_4/2: [3]$, $E_7/3: [4]$, $E_8/3: [4,10]$), and the split $E_8/3$ coweight identity
+\[
+3\varpi_3 - 2\varpi_6 = (6,3,5,4,4,2,0,0)
+\]
+of Theorem~45.12 (pp.~2579--2583), which forces all six inside simple pairings $(C\tau_3)_i$ ($i \in \{0,\dots,5\}$) to vanish on $(\varpi_3,\tau_3) \le 2 d_6$ and reduces the height-$23$ root-string sum $(-u_* v) + (-s^2) + (-v u_*) = 0$ in characteristic~$3$ to the residual hyperbola $u_* v = s^2$.
+
+\section{Replacing Global Full-Support \texttt{[158]} in Theorems~4.12 and~6.2}
+\label{sec:ext1}
+
+\subsection{Exact locus where global full support enters \texttt{liuxiv:2612.0205v1}}
+In \texttt{liuxiv:2612.0205v1}, Theorem~1.4 and Corollaries~8.1--8.2 of~\cite{OpenAI2026RestrictedGLC} (asserting global restricted spectral equality $Y' = Y$ in Regime~A, i.e., Conjecture~1.3.10 of Gaitsgory--Raskin~\cite{GaitsgoryRaskin2025}) are invoked at two places:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Theorem~4.12 (pp.~67--70):} For a split semisimple central isogeny $d : D \to H$ (allowing non-smooth kernel) with $p \nmid \lvert W_D \rvert$, only the final clause---producing the arithmetic spherical line on $D$ for an everywhere-unramified ($U = X_0$) Weil-irreducible projected parameter $\tau = \widehat{d}\sigma$---appeals to~\cite{OpenAI2026RestrictedGLC}. In Theorem~5.2 (p.~79), split classical factors use Theorem~4.11, the pairs $(E_6,5),(E_7,5),(E_7,7),(E_8,7)$ use Theorem~4.9, and nonempty boundaries $U \subsetneq X_0$ use Theorem~4.6, leaving Theorem~4.12 at the identity for $U = X_0$ on the remaining $p \nmid \lvert W \rvert$ split exceptional factors (including $G_2$ for $p > 3$).
+\item \textbf{Theorem~6.2 (pp.~102--109):} Constant-pinned outer twists of split connected semisimple groups $H_0$ over $F = \Fq(X_0)$ with $p \nmid \lvert W_G \rvert$ ($G = (H_0)_{\Fqbar}$), cyclic diagram image, everywhere-unramified parameter $\sigma$ on $X_0$ projecting to $\theta^{\deg}$ with reductive identity component of its arithmetic Zariski closure and finite centralizer in $\widehat{G}$ (lying in no proper $P_\lambda$). In the final synthesis (Theorem~8.3, p.~194, after Theorem~7.4 handles unitary cases and Theorem~5.6 quadratic orthogonal cases), the nonredundant non-split constant cases routed through Theorem~6.2 are ${}^3 D_4$ ($p \ge 5$) and ${}^2 E_6$ ($p \ge 7$), which Section~19.9 (p.~793) already notes can also be routed via Theorem~9.1.
+\end{itemize}
+Separately, Theorem~4.8 (pp.~48--50) equates $p \nmid \lvert W_G \rvert$ with the four Lie-theoretic perfection and separability hypotheses of Theorem~4.12; if $p \mid (r+1)$ on an $A_r$ Levi subdiagram ($r = p-1$), the Cartan determinant $p$ vanishes mod~$p$, so both rectangular root/coroot maps drop rank identically and Cauchy--Binet forces $p^2 \mid \det$, while $G_2$ at $p=3$ fails by the $3:1$ root-length ratio. Converse sufficiency uses Killing/trace-form perfection on Levi centers, Weyl averaging for scheme centralizers, flag normality, and~\cite[App.~D, Lem.~D.2.5]{AGKRRV2020}.
+
+\begin{theorem}[Alternative proof of the global full-support steps in Theorems~4.12 and~6.2 without \cite{OpenAI2026RestrictedGLC}]
+\label{thm:ext1}
+Let $H_0$ be a constant-pinned connected semisimple group over $F = \Fq(X_0)$ with geometric group $G = (H_0)_{\Fqbar}$ satisfying $p \nmid \lvert W_G \rvert$, and let $\bar{\sigma} : W(X_0) \to {}^L H_0(\Qlbar)$ ($\ell \neq p$) be a continuous finite-coefficient everywhere-unramified parameter projecting to $\theta^{\deg}$ whose arithmetic Zariski closure has reductive identity component and finite centralizer in $\widehat{G}$ (equivalently, $\bar{\sigma}$ factors through no proper parabolic $P_\lambda$). Relative to~\cite{AGKRRV2020,GaitsgoryRaskin2025,Hu2026II} and Theorems~4.3, 6.1, 8.4, 9.1, and~18.3 of~\cite{Liu2026Langlands}, without invoking~\cite{OpenAI2026RestrictedGLC} or Conjecture~1.3.10 of~\cite{GaitsgoryRaskin2025}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item If $g(X_0) = 0$, no such parameter exists when $\operatorname{rk}(G) \ge 1$.
+\item If $g(X_0) \ge 1$, the $X_{\bar{\sigma}}$-invariant hyperspecial cuspidal generalized excursion space $(V_{H_0}(\bar{\sigma})^J)^{X_{\bar{\sigma}}}$ is $1$-dimensional, irreducible under the spherical Hecke algebra, and carries the exact simultaneous Satake classes of $\bar{\sigma}$ at every place of $X_0$ (yielding the final clause of Theorem~4.12 on $D$ for $\tau = \widehat{d}\sigma$ together with its prescribed $X_\sigma$-invariant $\prod_v \eta_v$-type descent to $H$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Genus zero).} Since $\pi_1^{\text{\'et}}(\mathbb{P}^1_{\Fqbar}) = 1$, an everywhere-unramified Weil image on $X_0 = \mathbb{P}^1_{\Fq}$ is generated by one pinned element $g = (h,b)$. Every twisted conjugate $\Ad(h)b$ on $\widehat{G}$ stabilizes a maximal torus pair up to semi-simple Jordan decomposition, and non-empty orbit sums of simple coroots on the pinned torus produce a nonzero fixed vector in $\Lie(\widehat{G})$ whenever $\operatorname{rk}(G) \ge 1$, contradicting finite centralizer.
+
+\emph{Step 2 (Existence $\dim \ge 1$ in genus $g \ge 1$, primary unframed route).} Pass to the simply connected cover $d_0 : D_0 \to H_0$. Because $\widehat{d}_0 : \widehat{H}_0 \to \widehat{D}_0$ is a characteristic-zero Lie isomorphism, ${}^L d_0 \circ \bar{\sigma}$ retains reductive identity component and finite centralizer in $\widehat{D}_0$; moreover $p \nmid \lvert W_G \rvert$ implies $p$ is odd and very good on every simple factor of $D_0$. Theorem~9.1 of~\cite{Liu2026Langlands} (pp.~200--210) explicitly allows $\Sigma = \varnothing$ (p.~200, ``possibly empty''; p.~210 sets $N=1$ with level $J_{D_0}$ everywhere). There is no retained Iwahori or Steinberg condition at the auxiliary puncture $y$: for $S = 0$, one first obtains a trace $\phi_0$ on unframed $\Bun_{D_0}(X_0)$, and along the forgetful morphism $r : \Bun_{D_0,y}(X_0) \to \Bun_{D_0}(X_0)$ (used only to supply a temporary frame for Theorem~8.4 via Lang's theorem over a nonzero value, with $y$ excluded from the moving Hecke legs), the pullback $r^*\phi_0$ is already $J_{D_0}$-fixed. Testing the resulting cuspidal excursion eigenfunctional against the transported complex conjugate gives a positive weighted sum of squares on $J_{D_0}$-fixed cusps; level compatibility kills distinct generalized labels and commuting nilpotents on the finite-dimensional summand yield a nonzero common eigenvector in $V_{D_0}({}^L d_0\,\bar{\sigma})^{J_{D_0}}$ spherical at $y$ as well. By Theorem~4.3 (pp.~27--28),
+\[
+\bigl(V_{H_0}(\bar{\sigma})^J\bigr)^{X_{\bar{\sigma}}} \simeq V_{D_0}({}^L d_0\,\bar{\sigma})^{J_{D_0}},
+\]
+preserving the generalized excursion label, while cyclic diagram action and Chebotarev on $Z(\widehat{H}_0)$ trivialize locally trivial pure inner torsor cocycles on the principal sector (p.~108).
+
+\emph{Optional independent existence route (reduced Gorenstein join + Theorem~18.3).} Alternatively, without appealing to $\Sigma = \varnothing$ in Theorem~9.1, choose by Chebotarev a single place $v \in \lvert X_0 \rvert$ of degree $n > 2g$ ($q_v = q^n > 5$) splitting the joint finite quotient of the diagram, $\Pic(X_0)/2$ ($\mathcal{O}_{X_0}(v) \simeq M^{\otimes 2}$), and $\Ad\bar{\sigma} \bmod \ell^2$ on a stable $\mathcal{O}_{\Qlbar}$-lattice (so $\Ad\bar{\sigma}(\Phi_v)$ has eigenvalues in $1 + \ell^2\mathcal{O}$, generating a torsion-free subgroup even when $\ell = 2$). Lifting $(X_0,\kappa,\mathcal{D},M)$ over a mixed-characteristic trait with $L = \mathcal{O}(\mathcal{D})$ ($H^1(L)=0$) and section $s$, choose $a \in H^0(L^{\otimes 2})$ invertible along $\mathcal{D}$; the monic double $z(z-s) = \epsilon a$ defines a projective finite flat Gorenstein curve with algebra $\mathcal{O} \oplus L^{-1}$, smooth generic fiber of genus $2g + n - 1$, theta root $\pi^*(\kappa \otimes M)$ of component degree $2g - 2 + n > 0$, and special fiber $X_0 \cup_{\mathcal{D}_0} X_0$ joined transversally along the \emph{reduced} divisor $[v]$. Placing the auxiliary frame on the second copy and transporting the ULA Hecke family via~\cite[\S\S8.7--8.8, 9.1--9.2, 9.12--9.16, 10.4, 10.7, 12.1]{Hu2026II} and Theorem~8.4 produces a nonzero cuspidal state on $D_0$ of reduced principal level $[v]$, i.e., $C_{[v]}({}^L d_0\,\bar{\sigma}) \neq 0$. Theorem~18.3 of~\cite{Liu2026Langlands} (pp.~733--737) is type-independent on semisimple simply connected quasi-split $D_0$ (whose pinned dual $\widehat{D}_0^{\mathrm{ad}}$ is adjoint): by Gan--Harris--Sawin~\cite[Thm.~7.1]{GHS2021} ($q_v > 5$, purity plus Moy--Prasad depth zero forcing toral supercuspidal support) and Keys~\cite[Ch.~I \S3, Thms.~1--2]{Keys1982} (roots generate $X^*(\widehat{T}_{\mathrm{ad}})$, so torsion-free evaluation embeds into a free abelian basis where generic real combinations identify $W_t$ with the value-$1$ reflection subgroup, giving trivial $R$-group $R = 1$),
+\[
+C_{[v]}({}^L d_0\,\bar{\sigma}) \simeq C_0({}^L d_0\,\bar{\sigma}) \otimes E^{B_v(\kappa_v)\backslash D_0(\kappa_v)},
+\]
+forcing $C_0({}^L d_0\,\bar{\sigma}) \neq 0$ and descending to $H_0$ via Theorem~4.3.
+
+\emph{Step 3 (Multiplicity one $\dim = 1$ without $Y' = Y$).} By Lemma~1.3.7 and Main Theorem~1.3.9(i) of Gaitsgory--Raskin~\cite[pp.~3, 11]{GaitsgoryRaskin2025} (together with~\cite[\S\S14.4.1, D.1.1]{AGKRRV2020}), in the geometric $\ell$-adic setting over $\Fqbar$ there is an open-and-closed union of connected components $Y' \subseteq Y = \LS^{\mathrm{restr}}_{\widehat{G}}(X)$ together with a linear equivalence
+\[
+\Shv_{\mathrm{Nilp}}(\Bun_G(X)) \simeq \IndCoh_{\mathrm{Nilp}}(Y').
+\]
+Geometric spectral idempotents decompose $\Shv_{\mathrm{Nilp}}(\Bun_G(X))$ into dualizable summands; only $\varphi$-stable components ($\varphi = \theta_* F_X^*$) contribute to the twisted trace. For any $\varphi$-stable component $B \neq Z_\rho$, a finite spanning tuple separates the unique closed semisimple geometric orbit of $B$ from that of $Z_\rho$ by an invariant polynomial $g$, so $g - g(\rho)$ is invertible on $B$; by Theorem~6.1's twisted excursion creation, transport, and annihilation (applied \emph{before} invoking any spectral equivalence on $B$), the trace map of $g - g(\rho)$ is invertible on $B$ while a power annihilates any generalized eigenvector of label $\bar{\sigma}$. Because $(V_{H_0}(\bar{\sigma})^J)^{X_{\bar{\sigma}}} \neq 0$ by Step~2, the automorphic summand at $Z_\rho$ is nonzero, which forces $Z_\rho \subseteq Y'$ by linearity! On that single component $Z_\rho$: finite Frobenius fixed group implies toral connected geometric centralizer, so the projectivized nilpotent cone misses the closed orbit and singular support vanishes across $Z_\rho$, reducing $\IndCoh_{\mathrm{Nilp}}(Z_\rho)$ to $\QCoh(Z_\rho)$ intertwining the one-step partial Frobenius $V(c,1)V(1,\theta) = V(c,\theta)$. Finite arithmetic centralizer $A = C_{\widehat{G}}(\bar{\sigma})$ yields an isolated arithmetic gerbe $BA$ ($R\Gamma(X,\Ad\rho)[1]^{\varphi=1} = 0$ by finite centralizer in degree~$0$ and purity weights in degrees~$1,2$), contributing one line, while a finite cover of the complement by principal opens of arithmetic evaluation differences gives a locally trivial (hence globally exact) Koszul cone complex excluding Jordan blocks. Positive cuspidal pairing and $J$-averaging prove Hecke irreducibility.
+\end{proof}
+
+\section{Unified Coadjoint Closed-Pair Stalk Vanishing in Bad Characteristics}
+\label{sec:ext2}
+
+In \texttt{liuxiv:2612.0205v1}, Theorems~40.3 (pp.~2244--2249), 40.8 (pp.~2271--2278), and~45.13 (pp.~2583--2589) kill the irrational/non-square residual Whittaker defect stalks for $E_8/2$, $E_7/2$, and $E_8/3$ by a closed-pair Gysin/Chern contraction, whereas earlier chapters develop separate multi-hundred-page towers for $E_7/3$, $F_4/2$, and split/outer $E_6/2$. Keeping the coefficient sides strictly separated avoids both modular Killing degeneracy ($\det C_{F_4}$/short-root degeneration at $p=2$, $\det C_{E_7} = 2 \equiv 0 \pmod 2$, $\det C_{E_6} = 3 \equiv 0 \pmod 3$) and zero-weight discriminant collapse:
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Geometric special fiber ($k = \Fqbar$, characteristic~$p$):} Bundles, integral parahoric lattices, flag incidences, and the coadjoint differential live on the special curve over $k$, using the coadjoint functional in $(\Lie J)^*$ directly rather than an isomorphism $\Lie G_{\mathrm{sc}} \xrightarrow{\sim} (\Lie G_{\mathrm{sc}})^*$. For $E_6/2$ (Sections~26.6--26.7) and $E_7/2$ (Sections~35.4--35.5 and~40.8), $J = (G_{\mathrm{sc}} \times \Gm)/\mu_m$ ($m=3$ via $\varpi_3$ antidiagonally for $E_6$; $m=2$ via finite flat multiplicative-type $\mu_2$ diagonally in fppf topology for $E_7$, giving smooth central kernel $Z_0 = \ker(J \to G_{\mathrm{ad}}) \simeq \Gm$) carries smooth big cells and coadjoint descent via annihilation of $\Lie Z_0$.
+\item \textbf{Dual spectral coefficient side ($E = \Qlbar$, characteristic~$0$, $\ell \neq p$):} The test representation $V$, spectral gerbe $BZ$ ($Z = C_{\widehat{G}}(M)$ for the geometric monodromy $M$, reductive with torus identity component), Casimir contractions, and isotypic retractions live over $E$:
+  \begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \emph{Minuscule distinct-weight letters:} $V_{27}$ of $\widehat{J}$ for $E_6/2$ (all $27$ weights distinct, generating all $72$ roots of $E_6$ six times each as differences, genuine Vandermonde discriminant of degree $2\binom{27}{2} = 702$, shift~$16$) and $V_{56}$ of $\widehat{J}$ for $E_7/2$ (all $56$ weights distinct, generating all $126$ roots of $E_7$ twelve times each, genuine discriminant of degree $2\binom{56}{2} = 3080$, shift~$27$).
+  \item \emph{Quasi-minuscule letters with zero weights:} $V_{26}(\omega_4)$ of $\widehat{F}_4$ for $F_4/2$ ($24$ short-root weights plus a $2$-dimensional zero weight space; the $552$ ordered unequal pairs cover all $24$ short roots eight times and all $24$ long roots six times, divisor~$18$, shift~$16$), adjoint $V_{133}$ of $\widehat{E}_7$ for $E_7/3$ (divisor~$36$, shift~$34$), and adjoint $V_{248}$ of $\widehat{E}_8$ for $E_8/2,3$ (divisor~$60$, shift~$58$). Because repeated zero weights would make a literal full weight discriminant vanish identically, one does \emph{not} take a full discriminant on $V_{26}, V_{133}, V_{248}$; instead, Newton identities on $p_r(X) = \Tr((s\rho(X))^r)$ supply $l = \operatorname{rk}$ algebraically independent traces, and multiplying positive homogeneous relations for the jet scalars $F_r \bmod \gamma$ across all roots $\pm\gamma$ yields $P(F)$ divisible by the full root product with $P(p(X)) \neq 0$ over $E$.
+  \end{enumerate}
+\end{itemize}
+
+\begin{theorem}[Conditional bad-characteristic coadjoint closed-pair stalk vanishing]
+\label{thm:ext2}
+On the mixed-characteristic trait of any of the six bad-characteristic setups $(E_7/3, F_4/2, E_6/2, E_7/2, E_8/2, E_8/3)$, fix a smooth chart, full cut $f$, and point $o$ with differential induced by the coadjoint field. Assume: (i)~every integral transport on a nonempty smooth leg open off level has nonzero mod-$t$ reduction annihilating some Borel (verified via negative-parabolic radical vanishing, highest-root order $1 - \langle\delta,\nu\rangle \le 0$ excluding uniformizer divisibility, and reverse-resolved prefix residue tangents); (ii)~bounded proper spherical diagrams, ULA coefficients before the cut, generic fusion~\cite[\S\S2--3]{Richarz2012}, relative-perversity extension~\cite[Thms.~4.1--4.2]{HansenScholze2021}, and compatible tensor/duality/Casimir identities hold across the $N = \operatorname{wt}(P)$ doubled configuration chain; and (iii)~the $BZ$-isotypic family $T(P' \otimes R)$ exists for every finite-dimensional $Z$-irreducible summand $R \subset V^{\otimes N}$ ($Z = C_{\widehat{G}}(M)$). Then the specialization-defect stalk
+\[
+T(P) = \cofib\Bigl(i^*\bigl(K_P|_{f=0}\bigr) \longrightarrow R\Psi\bigl(K_{P,\eta}|_{f_\eta=0}\bigr)\Bigr)_o
+\]
+vanishes.
+\end{theorem}
+
+\begin{proof}[Proof summary]
+On the torus reduction over $k$, any nonzero purely toral coadjoint functional annihilating some Borel $B_0$ annihilates a $T$-fixed Borel $B_T$ by regular cocharacter specialization, hence vanishes on $\Lie(T) \subset \Lie(B_T)$, a contradiction (formalized in Leaf~5, Theorem~1); thus the root-line projection is nowhere zero on the localized pole-free support and its top Chern class vanishes, killing every root factor $\gamma$ in $P(F)$ (after central elimination via $3\varpi_3, 2\varpi_6$ in the enlarged minuscule cases). Forming the $N$-fold supported crossing on uncut generic kernels (shifted fusion degree $2 - 2d$ in codimension $d$), Schur's lemma and single-node highest-weight adjoint multiplicity one fix the derived Casimir contraction scalars ($-1$ on $V_{26},V_{133},V_{248}$; $3\epsilon$ on $V_{27}$; $2\epsilon$ on $V_{56}$) with zero scalar leak. By the doubled-excision monomial pigeonhole sieve (formalized in Leaf~4, Theorem~3), full-support excision kills every term omitting any double $i \in \{1,\dots,N\}$, leaving $N! > 0$ transverse assignments on the all-plus chart and yielding a $Z$-equivariant operator $S$ on $V^{\otimes N}$ with $N! P(p(X)) \neq 0$ over $E$. Picking an isotypic block $R \otimes M_R$ with $S_R \neq 0$, setting $P' = P \otimes R^\vee$ in $1_{H^j T(P' \otimes R)} \otimes S_R = 0$, and splitting $1 \to R^\vee \otimes R \to 1$ via coevaluation/evaluation divided by $\dim_E R$ forces $H^j T(P) = 0$.
+\end{proof}
+
+Table~\ref{tab:ext2_scope} records the exact step replaced by Theorem~\ref{thm:ext2} in each of the six bad-characteristic realizations alongside the rational-orbit and arithmetic-descent inputs that remain independently required (so no overclaim of unconditional chapter deletion is made).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact scope of Theorem~\ref{thm:ext2} across the six bad-characteristic realizations in \texttt{liuxiv:2612.0205v1}.}
+\label{tab:ext2_scope}
+\begin{tabular}{@{}p{1.2cm}p{5.8cm}p{8.3cm}@{}}
+\toprule
+\textbf{Case} & \textbf{Irrational/non-square stalk step unified by Theorem~\ref{thm:ext2}} & \textbf{Retained rational-orbit, Cartan, and arithmetic inputs in \texttt{liuxiv:2612.0205v1}} \\
+\midrule
+$E_7/3$ & Thm.~22.12 (pp.~1002--1010) as used in Thm.~22.13 ($S=\varnothing$), and Thm.~23.6 (pp.~1048--1057) in Thm.~23.1(1) ($E_6$ jet $3221210$). & Thm.~19.3 (pp.~756--763), Thm.~22.13 return, and Thm.~23.1 (pp.~1014--1022) level/theta/origin recovery. \\
+$F_4/2$ & Nonzero-$c_*$ part of Thm.~29.1 (pp.~1473--1481, $C_3$ jet $0122$) and bypass of Thm.~29.2 inside Thm.~29.3. & Full-axis setup of Thm.~29.1 (p.~1471), Thm.~28.14, Thm.~19.3/origin, and Thms.~29.3--29.4 gluing/level return. \\
+$E_6/2$ & Thm.~32.14 (pp.~1730--1736) where invoked by Thms.~34.11 and~35.1 ($D_4$ jet $211010$, split and outer). & Thms.~26.4--26.7 (pp.~1238--1270) 4-axis varying opposition, Thm.~27.4 (pp.~1335--1346) 6-axis split/constant opposition, low-genus recovery. \\
+$E_7/2$ & Non-square full-cut stalk step of Thm.~40.8 (pp.~2271--2278, $D_4$ jet $2110100$). & Thms.~35.4--35.5 (pp.~1874--1892) fppf enlargement/rational orbits and p.~2278 lines~1--34 square test and auxiliary places. \\
+$E_8/2$ & Irrational regular cut of Thm.~40.3 (pp.~2244--2249). & Thm.~39.6 (pp.~2183--2192), Thm.~19.2, and Thm.~40.7(1) least rational components ($D_4,D_6,D_7,E_7,E_8$). \\
+$E_8/3$ & Nonzero-$c$ stalk step of Thm.~45.13 (pp.~2583--2589, $E_6$ jet $32212100$). & Thm.~39.5 (pp.~2172--2183) and Thm.~45.12 (pp.~2579--2583) integral Cartan hyperbola $u_* v = s^2$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Upstream and Companion \texttt{liuxiv} Counterexamples, Repairs, and Certificates}
+\label{sec:companion}
+
+We audited all five upstream 2026 preprints~\cite{Hu2026I,Hu2026II,Hu2026III,OpenAI2026RestrictedGLC,Lomeli2026} and $48$ companion \texttt{liuxiv} manuscripts ($27$ December~28 releases \texttt{2612.0178}--\texttt{2612.0204} and $21$ three-star flagships, $5,328$ additional pages). Four concrete findings require explicit mathematical record.
+
+\subsection{Untempered local counterexample to Theorem~5.5 of Lomel\'i~\cite{Lomeli2026}}
+\begin{proposition}[Failure of printed local Theorem~5.5 of~\cite{Lomeli2026} without temperedness]
+\label{prop:lomeli}
+Let $\ell/k$ be an unramified quadratic extension of non-Archimedean local fields of arbitrary characteristic (including $\mathbb{F}_2((t))$), let $\delta$ be the nontrivial unramified quadratic character of $\ell^\times$, put $\nu_\ell = \lvert\cdot\rvert_\ell$, and consider the normalized parabolic induction $\pi = \Ind_B^{U_2(k)}(\delta\nu_\ell^{1/2})$ on the quasi-split unitary group $U_2(k)$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Because $\det : B(k) \to \ell^1$ is surjective, restriction to $SU_2(k) \simeq \mathrm{SL}_2(k)$ is the normalized principal series of $\eta_{\ell/k}\lvert\cdot\rvert_k$, which is irreducible, generic, and $U_2(\mathcal{O}_k)$-spherical by Henniart--Vign\'eras~\cite[Prop.~4.26(i)]{HenniartVigneras2025}.
+\item Its base-change standard module $\delta\nu_\ell^{1/2} \times \delta\nu_\ell^{-1/2}$ on $\mathrm{GL}_2(\ell)$ is reducible, with spherical Langlands quotient $\delta \circ \det$ and unique generic constituent $\pi' = \mathrm{St}_2 \otimes \delta$. Twisting by the trivial character $1$ of $\mathrm{GL}_1(\ell)$ yields
+\[
+L(s,\pi \times 1) = L_\ell(s + \tfrac{1}{2},\delta)\,L_\ell(s - \tfrac{1}{2},\delta) \;\neq\; L_\ell(s + \tfrac{1}{2},\delta) = L\bigl(s,(\mathrm{St}_2 \otimes \delta) \times 1\bigr),
+\]
+contradicting the simultaneous generic-constituent and $L$-factor equality asserted in~\cite[Thm.~5.5, pp.~27--29]{Lomeli2026}.
+\item In \texttt{liuxiv:2612.0205v1} (Theorems~6.6, 6.9, 6.14, 7.3, and~7.4),~\cite{Lomeli2026} is invoked exclusively for spherical \emph{tempered} unramified local parameters, where the Vogan-variety monodromy space $V_1 = 0$ forces $N = 0$ and irreducibility of the transferred standard module, so all applications in~\cite{Liu2026Langlands} remain valid.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Counterexample and lc repair for Corollary~11.2 of \texttt{liuxiv:2610.0001}}
+In \texttt{liuxiv:2610.0001} (\texttt{arXiv:2610.35913v1}, \emph{Nonvanishing implies abundance}, marked human-verified on \texttt{liuxiv})~\cite{Liu2026Abundance}, Main Theorems~1.3 and~1.4 pass audit without circularity (and make no use of Section~11). However, Definition~3.2 (p.~7) defines a projective pair $(X,B)$ solely by $X$ normal projective, $B \ge 0$ real, and $K_X + B$ $\RR$-Cartier (with no blanket lc assumption), whereas Corollary~11.2 (p.~44) states: \emph{``Let $(X,B)$ be a projective pair of dimension $\le 4$ such that $(X,\Delta)$ is klt and $K_X + B \equiv 0$ for some $\Delta$. Then $(X,B)$ has a good minimal model or a Mori fiber space.''}
+
+\begin{proposition}[Counterexample to printed Corollary~11.2 of~\cite{Liu2026Abundance} and safe amendment]
+\label{prop:cor112}
+Let $C$ be a complex elliptic curve, choose $p,q \in C$ with $q - p \in \Pic^0(C)$ of infinite order, and let $f : X = \mathbb{P}_C(\mathcal{O}_C \oplus \mathcal{O}_C(-p)) \to C$ be the ruled surface under the quotient convention, with tautological section $S$ ($\mathcal{O}_X(S) = \mathcal{O}_X(1)$, $S^2 = -1$, $K_X \sim -2S - f^*p$). Set $\Delta = 0$ and $B = 2S + f^*q \ge 0$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $(X,0)$ is smooth klt of dimension $2 \le 4$, $(X,B)$ is a projective pair under Definition~3.2, and $D = K_X + B \sim f^*(q - p) \equiv 0$.
+\item Because $[q - p] \neq 0$ in $\Pic^0(C) \otimes_{\ZZ} \RR$, $D|_S$ is not $\RR$-linearly trivial, so $D$ is not semiample (every positively weighted semiample summand of a numerically trivial real divisor is numerically trivial, hence trivial), ruling out any good minimal model without extraction; and negativity of exceptional curves on a common resolution rules out any $D$-negative birational contraction or Mori fiber ray. Thus neither conclusion of printed Corollary~11.2 holds.
+\item \textbf{Safe amendment:} Adding the hypothesis that $(X,B)$ is log canonical restores $K_X + B \sim_{\RR} 0$ via Gongyo~\cite[Lem.~6.1]{Gongyo2011}; meanwhile Corollaries~11.3 and~11.4 survive independently because $(X, B_{\mathrm{CY}} + \epsilon D)$ is already an effective klt pair to which Corollary~11.1 applies directly.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Exact 14-step rational certificate for Proposition~9.21 of \texttt{liuxiv:2611.0006}}
+In \texttt{liuxiv:2611.0006} (\emph{The minimal volume of a stable surface}, proving the sharp minimum $K_X^2 = 1/48983$ on $X_{438} \subset \mathbb{P}(11,61,146,219)$)~\cite{LiuLiu2026Volume}, Proposition~9.21 asserts integer infeasibility of Definition~9.15 by referencing an external file \texttt{large\_mld\_proof.vipr.xz} not distributed on \texttt{liuxiv}. Accepting the geometric reduction of Proposition~9.18, we reconstructed all $1,368$ admissible singularity germs ($\min_i(1 - b_{j,i}) \ge 5/46$, $C_j < 151733$: $1,309$ cyclic, $19$ Type~D-I, $33$ Type~D-II, and $7$ exceptional germs) plus $28$ plurigenera $P_{18},\dots,P_{45}$ ($1,396$ integer variables, $43$ equalities, $66$ inequalities, and $2,792$ box bounds $0 \le x_j \le U_j$) directly from Hirzebruch--Jung continued fractions.
+
+\begin{theorem}[Standalone exact rational infeasibility certificate for Definition~9.15 of~\cite{LiuLiu2026Volume}]
+\label{thm:prop921}
+The $14 \times 109$ integer multiplier matrix archived in \texttt{certificates/\allowbreak liuxiv\_\allowbreak 2611\_\allowbreak 0006\_\allowbreak prop\_\allowbreak 9\_\allowbreak 21\_\allowbreak certificate.json} (nonnegative on all $66$ inequality rows) proves that the integer linear system of Definition~9.15 has no solution: applying exact rational linear combinations $A x \le B$ with box slack $s = B - \sum_j \min(A_j L_j, A_j U_j)$ and integer upper/lower tightening $U_j \leftarrow \min(U_j, L_j + \lfloor s/A_j \rfloor)$ ($A_j > 0$), $L_j \leftarrow \max(L_j, U_j - \lfloor s/(-A_j) \rfloor)$ ($A_j < 0$) leaves $718, 675, 650, 642, 591, 509, 453, 443, 46, 43, 41, 40, 39$ unfixed variables after Steps~1--13 and terminates at Step~14 with exact negative slack
+\[
+s_{14} = -\frac{1308382833461355527}{136457202431550} < 0.
+\]
+\end{theorem}
+
+\subsection{Version-specific repair of the Jiang citation in \texttt{liuxiv:2611.0027}}
+On p.~116 of \texttt{liuxiv:2611.0027} (\emph{BAB~III})~\cite{Liu2026BAB3}, Proposition~7.16 cites \texttt{arXiv:2506.00553} unversioned under the \texttt{v1}/\texttt{v2} numbering (Theorem~3.4(3) and Corollary~3.5(1)), which \texttt{v3}~\cite[\S5.3, pp.~40--41]{Jiang2025} retracted in wild characteristic via klt fibrations with threshold moduli degree $(4-p)/(p(2p+1)) < 0$. Because p.~115 (line~8924) of~\cite{Liu2026BAB3} proves $\deg \Omega_\eta = 2$ with every positive coefficient $\ge 1/N$ ($[k(x):k(Z)] \le 2N < p$), replacing the unversioned citation on p.~116 by~\cite[Cor.~5.12(1), p.~41]{Jiang2025} with $p > \max\{5, 2N, p_1(R_N)\}$ ($R_N = \{0,1/N,\dots,1\}$) for $\Omega$, together with~\cite[Thm.~5.9, p.~38]{Jiang2025} marking $(1-s)\Omega$ ($s = 1/(4N)$) so the residual effective cycle $s B^+$ on the geometric generic fiber $\mathbb{P}^1$ has weighted degree $2s = 1/(2N) < 1$, restores b-semiampleness (hence b-nefness) of the threshold moduli b-divisor for $\Gamma = (1-s)\Omega + s B^+$ with a prime cutoff depending only on~$N$.
+
+\section{Four-Kernel Zero-Axiom Lean 4.37.1 Formalization and Replay Suite}
+\label{sec:lean}
+
+Table~\ref{tab:lean_modules} lists the six standalone zero-explicit-import Lean~4.37.1 modules in \texttt{lean\_bundle/\allowbreak global\_\allowbreak langlands\_\allowbreak function\_\allowbreak fields\_\allowbreak audit/}. Every module compiles from bare \texttt{Init} alone ($\le 244$ comment-stripped active lines) and passes our four-kernel audit (\texttt{verifiers/verify\_multikernel.py}: official \texttt{lean~4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}) with \emph{literal empty axiom footprint \texttt{[]}} (zero \texttt{propext}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}, zero \texttt{sorryAx}, and zero custom axioms).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Six standalone zero-import, literal \texttt{[]}-axiom Lean~4.37.1 leaves for Paper~XXXIX.}
+\label{tab:lean_modules}
+\begin{tabular}{@{}p{5.9cm}rrp{6.7cm}@{}}
+\toprule
+\textbf{Module (\texttt{lean\_bundle/.../})} & \textbf{Active} & \textbf{Axioms} & \textbf{Unconditional theorems proved from \texttt{Init}} \\
+\midrule
+{\footnotesize\texttt{E8Char3ResidualHyperbola4512.lean}} & 244 & \texttt{[]} & Thm.~45.12 $E_8$ inside-$6$ simple-pairing vanishing on $3\varpi_3 - 2\varpi_6$, char-$3$ hyperbola $u_* v = s^2$, height-$11$/$23$ roots. \\
+{\footnotesize\texttt{LaurentJetAndEisensteinAdjugate4514.lean}} & 238 & \texttt{[]} & Thm.~45.14 $\Gm$ transpose defect ($\mathbb{F}_5$ witness), arbitrary-list unit-root Laurent inverse, all-order $D_0^{n+1} f_n = 0$, Thm.~3.2 Cauchy adjugate jet clearing. \\
+{\footnotesize\texttt{WildLiftingAndChar2Valuation405.lean}} & 240 & \texttt{[]} & Thm.~4.5 ultrametric Newton-slope balance, Artin--Schreier Frobenius $p$-orbit, Thm.~4.11 char-$2$ even differential exponents, Thm.~4.8 $14$-type Weyl primes. \\
+{\footnotesize\texttt{ClosedPairChernAndExcisionSieve.lean}} & 240 & \texttt{[]} & Thms.~40.3/40.8/45.13 closed-filtration cup nilpotence, $N!\,P_{\mathrm{tr}}$ stalk annihilation, constructive $N$-fold doubled-excision pigeonhole sieve. \\
+{\footnotesize\texttt{BadCharRootDifferenceVandermonde.lean}} & 222 & \texttt{[]} & Frame-free torus-fixed Borel coadjoint root projection, universal Vandermonde hyperplane vanishing, $G_2$ ($6 \to 12$), $F_4$ ($24 \to 48$), $E_6$ ($27 \to 72$) root differences. \\
+{\footnotesize\texttt{ReciprocityDAGAndCompanionCertificates.lean}} & 199 & \texttt{[]} & Lomel\'i $U_2$ Euler-factor defect \& $V_1=0$ vanishing, Cor.~11.2 ruled-surface pairing, Prop.~9.21 box-slack contradiction rule, GR $1.3.9(\mathrm{i})$ $Z_\rho \subseteq Y'$, $14$-type spine consistency \& non-tautology. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

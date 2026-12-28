@@ -1,0 +1,170 @@
+{
+  "paper": "Paper XXXIX",
+  "sections": {
+    "char2_heisenberg_and_coadjoint_blocks": {
+      "heisenberg_triples": 4096,
+      "arf_counts": [
+        2,
+        0
+      ],
+      "kernel_heights": {
+        "G2/3": [],
+        "G2/2": [
+          3
+        ],
+        "E8/5": [
+          6
+        ],
+        "F4/3": [
+          4
+        ],
+        "D4/2": [
+          3
+        ],
+        "E6/3": [
+          4
+        ],
+        "F4/2": [
+          3
+        ],
+        "E7/3": [
+          4
+        ],
+        "E8/3": [
+          4,
+          10
+        ]
+      }
+    },
+    "e8_4512_and_laurent_4514": {
+      "e8_coweight_diff": [
+        6,
+        3,
+        5,
+        4,
+        4,
+        2,
+        0,
+        0
+      ],
+      "laurent_degrees_tested": 6
+    },
+    "vandermonde_root_coverage": {
+      "G2": [
+        6,
+        12
+      ],
+      "F4": [
+        24,
+        48
+      ],
+      "E6": [
+        27,
+        72
+      ],
+      "E7": [
+        56,
+        126
+      ]
+    },
+    "lomeli_u2_and_abundance_cor_11_2": {
+      "lomeli_primes_tested": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "cor_11_2_adjoint_num_class": [
+        0,
+        0
+      ]
+    },
+    "prop_9_21_exact_certificate": {
+      "types_total": 1368,
+      "type_breakdown": {
+        "1": 1309,
+        "6": 19,
+        "7": 33,
+        "8": 7
+      },
+      "final_contradiction_slack": "-1308382833461355527/136457202431550",
+      "steps": [
+        {
+          "step": 1,
+          "unfixed": 718,
+          "slack": "1713092290096160719/2024609541045"
+        },
+        {
+          "step": 2,
+          "unfixed": 675,
+          "slack": "8839651465164876639839/92281084931203740"
+        },
+        {
+          "step": 3,
+          "unfixed": 650,
+          "slack": "4979218131443556205/59450459216148"
+        },
+        {
+          "step": 4,
+          "unfixed": 642,
+          "slack": "700127988573089/8096889900"
+        },
+        {
+          "step": 5,
+          "unfixed": 591,
+          "slack": "11387629773556024943/148305469319865"
+        },
+        {
+          "step": 6,
+          "unfixed": 509,
+          "slack": "28032410527780798721/576190879063800"
+        },
+        {
+          "step": 7,
+          "unfixed": 453,
+          "slack": "3447628332716057/378934447320"
+        },
+        {
+          "step": 8,
+          "unfixed": 443,
+          "slack": "23207175338387697607/31521030442902"
+        },
+        {
+          "step": 9,
+          "unfixed": 46,
+          "slack": "118768671935710569579629/4671549431766257040"
+        },
+        {
+          "step": 10,
+          "unfixed": 43,
+          "slack": "0"
+        },
+        {
+          "step": 11,
+          "unfixed": 41,
+          "slack": "0"
+        },
+        {
+          "step": 12,
+          "unfixed": 40,
+          "slack": "0"
+        },
+        {
+          "step": 13,
+          "unfixed": 39,
+          "slack": "30967471420855/5152178889"
+        },
+        {
+          "step": 14,
+          "unfixed": 39,
+          "slack": "-1308382833461355527/136457202431550"
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "check_count": 56285,
+  "elapsed_sec": 3.734,
+  "status": "PASS"
+}

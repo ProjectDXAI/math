@@ -58,6 +58,7 @@ PYTHON_VERIFIERS = [
     "verify_twisted_fermat_hessian_kummer_isogeny.py",
     "verify_secant_vpips_projective_walsh_solinas.py",
     "verify_boolean_sign_pencils_rank2_cauchy.py",
+    "verify_global_langlands_function_fields_audit.py",
 ]
 
 LEAN_PATTERNS = [
@@ -98,6 +99,7 @@ LEAN_PATTERNS = [
     "lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean",
     "lean_bundle/secant_vpips_projective_walsh_solinas_carry/*.lean",
     "lean_bundle/elliptic_trummer_cauchy_sylvester_cm_richardson_bezout/*.lean",
+    "lean_bundle/global_langlands_function_fields_audit/*.lean",
 ]
 
 
@@ -116,8 +118,8 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 37 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 215 zero-import Lean 4 modules.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 38 Python certificate scripts.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 221 zero-import Lean 4 modules.")
     parser.add_argument("--multikernel", action="store_true", help="Also run the 4-stage multi-kernel Lean audit.")
     args = parser.parse_args()
 
@@ -130,8 +132,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 215:
-            raise RuntimeError(f"Expected 215 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 221:
+            raise RuntimeError(f"Expected 221 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)
