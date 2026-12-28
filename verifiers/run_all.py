@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all thirty-five deterministic Python certificate verifiers and (unless --python-only
-is passed) all 203 standalone zero-import Lean 4.37.1 modules under bare `lean`.
+Replays all thirty-six deterministic Python certificate verifiers and (unless --python-only
+is passed) all 209 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the independent 4-stage audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`) with
 planted-fault self-testing.
@@ -56,6 +56,7 @@ PYTHON_VERIFIERS = [
     "verify_gauss_manin_buium_witt_heat.py",
     "verify_sigma_roabp_plucker_grassmannian_monodromy.py",
     "verify_twisted_fermat_hessian_kummer_isogeny.py",
+    "verify_secant_vpips_projective_walsh_solinas.py",
 ]
 
 LEAN_PATTERNS = [
@@ -94,6 +95,7 @@ LEAN_PATTERNS = [
     "lean_bundle/gauss_manin_buium_witt_heat/*.lean",
     "lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/*.lean",
     "lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean",
+    "lean_bundle/secant_vpips_projective_walsh_solinas_carry/*.lean",
 ]
 
 
@@ -112,8 +114,8 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 35 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 203 zero-import Lean 4 modules.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 36 Python certificate scripts.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 209 zero-import Lean 4 modules.")
     parser.add_argument("--multikernel", action="store_true", help="Also run the 4-stage multi-kernel Lean audit.")
     args = parser.parse_args()
 
@@ -126,8 +128,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 203:
-            raise RuntimeError(f"Expected 203 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 209:
+            raise RuntimeError(f"Expected 209 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

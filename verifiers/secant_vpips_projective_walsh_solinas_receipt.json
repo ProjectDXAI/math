@@ -1,0 +1,401 @@
+{
+  "paper": "XXXVII",
+  "title": "Completed Pure-Quadratic Secant Ideals, Half-Degree Projective Walsh Laws, the Mersenne-Solinas Carry Dichotomy, and a Universal Twisted Edwards Odd-Unit Model",
+  "python_mode_O": true,
+  "sections": {
+    "secant_ideal_symbolic": {
+      "fifth_redundant": true,
+      "det3_exact": true,
+      "slope_eliminated": true,
+      "antipodal_syzygy_exact": true,
+      "forward_secant_vanishings": 83,
+      "backward_secant_vanishings": 83,
+      "recentred_steps_checked": 40320,
+      "branch_exceptions": 0
+    },
+    "secant_degree_drop": {
+      "1": {
+        "D_quad": 3,
+        "D_sec": 2,
+        "monos": 6,
+        "f4_rows": 7,
+        "rank_inc": 6,
+        "rank_cons": 5,
+        "rank_arb": 6,
+        "i_quad_refutes_u_plus_1": false,
+        "i_quad_refutes_u_plus_2": true
+      },
+      "2": {
+        "D_quad": 4,
+        "D_sec": 3,
+        "monos": 84,
+        "f4_rows": 98,
+        "rank_inc": 77,
+        "rank_cons": 76,
+        "rank_arb": 77,
+        "i_quad_refutes_u_plus_1": false,
+        "i_quad_refutes_u_plus_2": true
+      },
+      "3": {
+        "D_quad": 5,
+        "D_sec": 4,
+        "monos": 1001,
+        "f4_rows": 1386,
+        "rank_inc": 931,
+        "rank_cons": 930,
+        "rank_arb": 931,
+        "i_quad_refutes_u_plus_1": false,
+        "i_quad_refutes_u_plus_2": true
+      },
+      "antipodal_u1": {
+        "R": 0,
+        "rk_D2_formal2": 4,
+        "rk_D2_true": 5,
+        "refutes_D2": false,
+        "refutes_D3": true
+      }
+    },
+    "two_shell_dims": {
+      "2": {
+        "fused": 10,
+        "ambient": 11,
+        "low": 1,
+        "lmin": 5,
+        "veronese_cons_rank": 9,
+        "veronese_inc_rank": 10,
+        "ga_control_rank": 2
+      },
+      "3": {
+        "fused": 35,
+        "ambient": 42,
+        "low": 7,
+        "lmin": 18,
+        "veronese_cons_rank": 34,
+        "veronese_inc_rank": 35,
+        "ga_control_rank": 2
+      },
+      "4": {
+        "fused": 126,
+        "ambient": 163,
+        "low": 37,
+        "lmin": 63,
+        "veronese_cons_rank": 125,
+        "veronese_inc_rank": 126,
+        "ga_control_rank": 2
+      }
+    },
+    "walsh_pade_fullrank": {
+      "table2_rows": [
+        {
+          "u": 4,
+          "m": 3,
+          "d": 1,
+          "cols": 15,
+          "rk_Ga": 14,
+          "rk_Gm": 14,
+          "rk_E7": 15
+        },
+        {
+          "u": 6,
+          "m": 3,
+          "d": 2,
+          "cols": 66,
+          "rk_Ga": 58,
+          "rk_Gm": 59,
+          "rk_E7": 63
+        },
+        {
+          "u": 8,
+          "m": 3,
+          "d": 3,
+          "cols": 279,
+          "rk_Ga": 233,
+          "rk_Gm": 242,
+          "rk_E7": 255
+        },
+        {
+          "u": 7,
+          "m": 4,
+          "d": 2,
+          "cols": 116,
+          "rk_Ga": 99,
+          "rk_Gm": 112,
+          "rk_E7": 116
+        },
+        {
+          "u": 8,
+          "m": 6,
+          "d": 2,
+          "cols": 222,
+          "rk_Ga": 185,
+          "rk_Gm": 216,
+          "rk_E7": 222
+        },
+        {
+          "u": 9,
+          "m": 3,
+          "d": 3,
+          "cols": 390,
+          "rk_Ga": 334,
+          "rk_Gm": 380,
+          "rk_E7": 390
+        }
+      ],
+      "nisan_audit": {
+        "4": {
+          "half_dim": 4,
+          "contig_rank": 4,
+          "inter_rank": 4,
+          "two_shell_support": 10
+        },
+        "6": {
+          "half_dim": 8,
+          "contig_rank": 8,
+          "inter_rank": 8,
+          "two_shell_support": 35
+        },
+        "8": {
+          "half_dim": 16,
+          "contig_rank": 16,
+          "inter_rank": 16,
+          "two_shell_support": 126
+        }
+      },
+      "unanchored_degeneracy_ranks": {
+        "4": 14,
+        "6": 60,
+        "8": 250
+      }
+    },
+    "dyadic_shell_truncation": {
+      "anf_ceiling_ok": true,
+      "sigma_theory": [
+        0.9128709291752769,
+        1.707825127659933,
+        3.24037034920393
+      ],
+      "carry_audit": {
+        "4": {
+          "sigma_theory": 0.912871,
+          "sample_kappas_count": 16,
+          "max_abs_kappa": 2
+        },
+        "6": {
+          "sigma_theory": 1.707825,
+          "sample_kappas_count": 16,
+          "max_abs_kappa": 4
+        },
+        "8": {
+          "sigma_theory": 3.24037,
+          "sample_kappas_count": 16,
+          "max_abs_kappa": 6
+        }
+      }
+    },
+    "solinas_carry": {
+      "folding_ok": true,
+      "mersenne_rotation_ok": true,
+      "fulladder_nonaffine": true
+    },
+    "mersenne_f2_refutation": [
+      {
+        "name": "Mersenne_W7",
+        "W": 7,
+        "q": 127,
+        "c": 1,
+        "hw": 1,
+        "m_bits": 0,
+        "nvars": 7,
+        "refutes_D2": true,
+        "consistent_refutes": false
+      },
+      {
+        "name": "Generic_W7",
+        "W": 7,
+        "q": 103,
+        "c": 25,
+        "hw": 3,
+        "m_bits": 4,
+        "nvars": 55,
+        "refutes_D2": false,
+        "consistent_refutes": false
+      },
+      {
+        "name": "Solinas_W9",
+        "W": 9,
+        "q": 499,
+        "c": 13,
+        "hw": 3,
+        "m_bits": 3,
+        "nvars": 66,
+        "refutes_D2": false,
+        "consistent_refutes": false
+      },
+      {
+        "name": "Solinas_W11",
+        "W": 11,
+        "q": 2029,
+        "c": 19,
+        "hw": 3,
+        "m_bits": 3,
+        "nvars": 76,
+        "refutes_D2": false,
+        "consistent_refutes": false
+      },
+      {
+        "name": "Mersenne_W13",
+        "W": 13,
+        "q": 8191,
+        "c": 1,
+        "hw": 1,
+        "m_bits": 0,
+        "nvars": 13,
+        "refutes_D2": true,
+        "consistent_refutes": false
+      },
+      {
+        "name": "Generic_W13",
+        "W": 13,
+        "q": 5851,
+        "c": 2341,
+        "hw": 5,
+        "m_bits": 10,
+        "nvars": 211,
+        "refutes_D2": false,
+        "consistent_refutes": false
+      }
+    ],
+    "crandall_ring_ideal": {
+      "bezout_verified": 3072,
+      "total_poly_vanishings": 0,
+      "h32_separation_ratio": "1.36e+14",
+      "table4": [
+        {
+          "family": "Solinas",
+          "H": 12,
+          "W": 22,
+          "d": 3,
+          "w": 8,
+          "r": 2,
+          "c": 3,
+          "max_abs_kappa": 15,
+          "exact_recovery": "512/512",
+          "poly_vanishings": 0
+        },
+        {
+          "family": "Generic",
+          "H": 12,
+          "W": 22,
+          "d": 3,
+          "w": 8,
+          "r": 2,
+          "c": 1201653,
+          "max_abs_kappa": 173401,
+          "exact_recovery": "8/512",
+          "poly_vanishings": 0
+        },
+        {
+          "family": "Solinas",
+          "H": 24,
+          "W": 44,
+          "d": 3,
+          "w": 15,
+          "r": 1,
+          "c": 117,
+          "max_abs_kappa": 11,
+          "exact_recovery": "512/512",
+          "poly_vanishings": 0
+        },
+        {
+          "family": "Generic",
+          "H": 24,
+          "W": 44,
+          "d": 3,
+          "w": 15,
+          "r": 1,
+          "c": 5040161301693,
+          "max_abs_kappa": 2368350061,
+          "exact_recovery": "2/512",
+          "poly_vanishings": 0
+        },
+        {
+          "family": "Solinas",
+          "H": 32,
+          "W": 59,
+          "d": 6,
+          "w": 10,
+          "r": 1,
+          "c": 55,
+          "max_abs_kappa": 12,
+          "exact_recovery": "512/512",
+          "poly_vanishings": 0
+        },
+        {
+          "family": "Generic",
+          "H": 32,
+          "W": 59,
+          "d": 6,
+          "w": 10,
+          "r": 1,
+          "c": 165156005534930815,
+          "max_abs_kappa": 1630463863254039,
+          "exact_recovery": "0/512",
+          "poly_vanishings": 0
+        }
+      ]
+    },
+    "twisted_edwards_odd_unit": {
+      "newton_hensel_ok": true,
+      "z64_beta_units_ok": true,
+      "k6_points_mapped": 1093,
+      "k6_subgroup_additions_verified": 1250,
+      "k6_subgroup_denom_zeros": 0,
+      "edwards_u1_linear_refutation": true,
+      "off_subgroup_counterexample_p": 1000033,
+      "off_subgroup_counterexample_zero_denom": true
+    },
+    "cayley_kummer_inversion": {
+      "cayley_kummer_ok": true,
+      "eliminant_degrees": {
+        "1": {
+          "edwards_deg": 2,
+          "cayley_kummer_deg": 2
+        },
+        "2": {
+          "edwards_deg": 4,
+          "cayley_kummer_deg": 4
+        },
+        "3": {
+          "edwards_deg": 8,
+          "cayley_kummer_deg": 8
+        }
+      }
+    },
+    "scalar_recovery_parity": {
+      "orbifold_coalesced": 1092,
+      "orbifold_2cycles_escaped": "72/72",
+      "mitm_parity": [
+        {
+          "label": "Solinas",
+          "p": 262111,
+          "solved": 8,
+          "table_size": [
+            64
+          ]
+        },
+        {
+          "label": "Generic",
+          "p": 187069,
+          "solved": 8,
+          "table_size": [
+            64
+          ]
+        }
+      ]
+    }
+  },
+  "checks_passed": 221103,
+  "checks_failed": 0,
+  "runtime_seconds": 13.449,
+  "all_passed": true
+}

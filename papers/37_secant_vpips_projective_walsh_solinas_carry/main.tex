@@ -1,0 +1,1410 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Completed Pure-Quadratic Secant Ideals, Half-Degree Projective Walsh Laws, the Mersenne-Solinas Carry Dichotomy, and a Universal Twisted Edwards Odd-Unit Model},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\hw}{\operatorname{hw}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\ib}{\allowbreak}
+
+\title{\Large\textbf{Completed Pure-Quadratic Secant Ideals,}\\
+\Large\textbf{Half-Degree Projective Walsh Laws, the Mersenne--Solinas}\\
+\Large\textbf{Carry Dichotomy, and a Universal Twisted Edwards Odd-Unit Model}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the exact algebraic and Boolean structure of the signed dyadic scalar-multiplication
+incidence systems attached to a short interval of exponents on a prime-order $j = 0$ elliptic
+curve $E_7 : Y^2 = X^3 + 7$ over an odd prime field $\F_q$ with $q = 2^W - c$, together with
+non-elliptic additive, multiplicative, and cuspidal controls. Combining constructive ideal
+theory and Boolean Fourier analysis with six standalone zero-import Lean~4.37.1 leaves ($44$
+public theorems, literal empty axiom footprint \texttt{[]}, verified by the bare kernel) and a
+single deterministic \texttt{python3 -O} verifier ($221{,}103$ non-circular checks in under
+$30$ seconds, writing a receipt with \texttt{"all\ib\_passed": true}), we establish four
+families of structural results:
+\begin{enumerate}[leftmargin=1.9em,itemsep=2pt]
+\item \textbf{The Completed Seven-Generator Pure-Quadratic Secant Ideal $I_{u,\mathrm{sec}}$
+(Section~\ref{sec:secant}).} Cancelling the nonzero chord factor $X_j - a_j$ from the curve
+relation converts the cubic curve constraint of the uncompleted chord ideal into two
+pure-quadratic secant generators and a $3\times 3$ determinantal collinearity generator,
+yielding a seven-generator ideal of formal degree $2$. An explicit slope-elimination identity
+refutes every non-antipodal ($X_1 \neq X_0$) inconsistent horizon-one pair at Nullstellensatz
+degree $D = 2$ (whereas the antipodal pair $P_1 = -P_0$ satisfies an exact degree-$2$ syzygy
+and requires $D = 3$), and explicit Macaulay matrices over prime-order $E_7(\F_{1051})$ certify
+the exact minimal refutation-degree drop $u + 2 \to u + 1$ at $u \in \{1, 2, 3\}$ with ranks
+$6, 77, 931$.
+\item \textbf{The Half-Degree Projective Walsh Law and Two-Shell Dyadic Hensel Lifting
+(Section~\ref{sec:walsh}).} For the anchored partial-sum trajectory
+$\Sigma_{2k}(s) = P_0 + \sum_{j=0}^{2k-1} s_j [2^j]G$ on $\{-1,+1\}^{2k}$, Walsh duality
+converts any rank-$2^{2k}-1$ left nullvector of the $\cL(3\mathcal{O})$ matrix
+$\cM_{3,k-1}(\Sigma_{2k})$ into a unique degree-$\le k$ projective tuple $(N_X, N_Y, D)$;
+finite-field certification at $u \in \{4, 6, 8\}$ confirms zero vanishings of $D$, full Nisan
+half-split rank $2^k$, and strict support on the two middle shells $\{k-1, k\}$ of fused
+dimension $\binom{2k+1}{k}$. Spanning this subspace by rank-$2$ homomorphism pullbacks requires
+$L_{\min}(2k) = \lceil \binom{2k+1}{k}/2 \rceil \ge 2^{k-1}$ distinct $\mu_6$-cosets. Reducing
+a centred integer lift modulo $2^{\ell}$ caps the Boolean degree at $\min(k, \ell - 1)$ against
+a Parseval carry width $\sqrt{\binom{2k+1}{k}/12}$ that obstructs asymptotic shell truncation.
+\item \textbf{The Mersenne versus Non-Mersenne Solinas Carry Dichotomy and the Two-Generator
+Crandall Ring Ideal (Section~\ref{sec:solinas}).} For an odd prime $q = 2^W - c > 2$, the
+offset $c$ is odd, so $\hw(c) = 1$ holds precisely in the Mersenne case $c = 1$, where
+$2^r X \bmod (2^W - 1)$ is a carry-free cyclic rotation; every non-Mersenne odd offset
+($\hw(c) \ge 2$) introduces shifted unknown-bearing copies and non-affine three-operand
+full-adder carries that defeat degree-$2$ bit-blasted $\F_2$ Macaulay refutation. Folding
+inside the Crandall radix ring $\cR_d = \Z[T]/(T^d - c')$ ($2^r q = 2^{dw} - c'$, $c' = 2^r c$)
+gives an exact two-generator Bezout decomposition of $2^r H(T)$ and $100\%$ dyadic low-limb
+carry recovery $\kappa \equiv -c^{-1} h_0 \pmod{2^w}$ on the unshifted odd offset $c$,
+compressing $|\kappa|$ by $> 10^{14}\times$ on Solinas versus matched generic primes while a
+positive Minkowski limb-height excess keeps the inter-limb carry polynomial nonzero.
+\item \textbf{A Universal Twisted Edwards Odd-Unit Model and the Cayley--Kummer Involution
+(Section~\ref{sec:edwards}).} Over the rank-$6$ \'etale algebra
+$K_6 = \F_q[\alpha, \beta]/(\alpha^3 + 7, \beta^2 - 3)$ ($\gcd(q, 63) = 1$), an explicit
+birational isomorphism via a Montgomery model embeds $E_7(\F_q)$ into
+$E_{a,d} : a x^2 + y^2 = 1 + d x^2 y^2$ with universal parameters $a = -(3 + 2\beta)/63$ and
+$d = -(3 - 2\beta)/63$. These are units in $(\Z/2^{64}\Z)[\beta]/(\beta^2 - 3)$ (odd
+denominators $63, 1323, 3969$ and odd norm numerator $-3$). Because prime-order $E_7(\F_q)$
+($q > 3$) has $q \equiv 1 \pmod 3$, $a d = -3/63^2$ is always a square, precluding full-curve
+Bernstein--Lange completeness (witnessed explicitly on $E_{a,d}(\F_{1000033})$); nevertheless,
+unified twisted Edwards addition is provably exception-free on the entire odd prime-order
+subgroup $\iota(E_7(\F_q)) \subset E_{a,d}(K_6)$ because
+$\iota(E_7(\F_q)) \cap \widetilde{E}_{a,d}[4] = \{(0, 1)\}$. Eliminating the Weierstrass slope
+wire drops the horizon-one refutation degree from $2$ to $1$, and the Cayley--Kummer transform
+$U = (1+v)/(1-v)$ ($v = y$) is an exact involution preserving the forward eliminant degree $2^u$.
+\end{enumerate}
+Throughout, all finite-field invariants agree on matched-aspect Solinas and generic dense
+primes: Crandall--Solinas folding is a constant-factor arithmetic speedup, not an asymptotic
+one, and every non-expanding certificate studied here obeys the equal-memory meet-in-the-middle
+floor $2^{a}\!\cdot 2^{b} = 2^{m}$ with $\max(2^a, 2^b) \ge 2^{\lceil m/2 \rceil}$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Signed-digit expansions of short exponent intervals produce dense systems of polynomial and
+Boolean equations whose exact algebraic structure sits at the crossroads of ideal theory,
+Boolean Fourier analysis, $p$-adic and dyadic lifting, and the finite-field arithmetic of
+generalized Mersenne primes
+\cite{silverman2009arithmetic,solinas2011generalized,odonnell2014analysis,coxlittleoshea2015ideals}.
+This paper isolates and proves, over an arbitrary commutative ring wherever possible, the exact
+structural laws of four such systems and separates in each case the constant-factor arithmetic
+gains of special prime shapes from the genuinely asymptotic behaviour of the underlying
+incidence variety.
+
+\subsection{Setup and notation}\label{sec:setup}
+
+Fix a prime-order elliptic curve $E_7 : Y^2 = X^3 + 7$ over an odd prime field $\F_q$ with
+$q = 2^W - c > 3$ ($W \ge 2$). Because $q > 2$ is an odd prime, the offset $c = 2^W - q$ is
+necessarily \emph{odd}, excluding even powers $c = 2^r$ ($r \ge 1$, which make $2^W - c$ even
+and composite). Moreover, because $E_7(\F_q)$ is supersingular with even order $q + 1$ whenever
+$q \equiv 2 \pmod 3$, prime order $n = \#E_7(\F_q)$ forces $q \equiv 1 \pmod 3$. We work with
+\emph{matched-aspect Solinas rungs}, $q = 2^W - c$ with $W = \mathrm{round}(1.8286\,H)$ and
+small odd $c$, alongside \emph{generic dense} primes $q_{\mathrm{gen}} \approx 0.7135 \cdot 2^W$
+(binary Hamming weight $\approx W/2$) used as controls; the super-sesquilinear aspect ratio
+$W/H \approx 1.8286 > 3/2$ ensures that signed short-interval trajectories avoid modular
+wrap-around while the $0.7135$ density places generic controls cleanly away from powers of two.
+
+A \emph{short interval} of secret scalars is $z \in [2^{H-1}, 2^H)$; writing
+$z = 2^{H-1} + \sum_{j=0}^{H-2} b_j 2^j$ with $b_j \in \{0, 1\}$ and setting
+$s_j = 2 b_j - 1 \in \{-1, +1\}$ recentres the odd multiple $2z + 1$ as a balanced signed-digit
+word with anchor $3 \cdot 2^{H-1}$ (Proposition~\ref{prop:recentre}). Throughout Section~\ref{sec:walsh},
+we reserve $k \ge 1$ exclusively for the Walsh half-horizon parameter $u = 2k$. For a horizon
+$u$ and a non-dyadic basepoint anchor $P_0 = [m_0]G \in E_7(\F_q)$ (specifically $m_0 = 3\cdot 2^{H-1}$
+for a full short interval, or $m_0 = 3\cdot 2^u$ at sub-horizon $u$ with $4\cdot 2^u < n$), we
+define the \emph{anchored signed partial-sum trajectory}
+\begin{equation}\label{eq:anchored}
+\Sigma_u(s) := P_0 + \sum_{j=0}^{u-1} s_j\, [2^j]G,
+\qquad s = (s_0, \dots, s_{u-1}) \in \{-1, +1\}^u .
+\end{equation}
+Anchoring by $P_0$ breaks the odd involution $\sum s_j [2^j]G \mapsto -\sum s_j [2^j]G$ and
+keeps $\Sigma_u(s) \neq \mathcal{O}$ across all $2^u$ sign words.
+
+On the sign cube $\{-1, +1\}^u$ we use the Walsh (parity) basis
+$\chi_S(s) = \prod_{j \in S} s_j$ for $S \subseteq \{0, \dots, u-1\}$, with unnormalised Walsh
+transform $\widehat{f}_S = \sum_{s \in \{-1,+1\}^u} f(s)\chi_S(s)$ over $\F_q$ (invertible as
+$2^u \in \F_q^\times$). We write $\rk_p$ for matrix rank over $\F_p$, $\binom{n}{r}$ for
+binomial coefficients, $\hw(c)$ for binary Hamming weight, and \textsf{VP-IPS} for Valiant's
+$\mathsf{VP}$ Ideal Proof System \cite{grochow2018ips}.
+
+\subsection{Relation to prior work and scope}\label{sec:relwork}
+
+The results here are disjoint from, and complementary to, three nearby studies in the same
+monograph. The border-circuit and threshold study of Paper~XI treats root-defect ideals of
+unrestricted border arithmetic circuit varieties and log-free Schatten-moment character-sum
+bounds; it works with the middle Sylvester catalecticant and $N^{1/6}$-regime threshold-circuit
+lower bounds, not with the signed-digit secant ideal, the two-shell Walsh geometry, or the
+Solinas carry ring treated here. The sparse carry-coupled Boolean-quadratic study of Paper~XX
+treats Riemann--Roch divisor compression of $n$-spin signed dyadic sums, non-ideal slope-window
+pulses, and projective-RNS subcube pruning with a quotient-saturation law; its carry variables
+are the block half-carries of a multi-block \textsf{MQ} compiler, whereas our carry objects are
+the inter-limb carry polynomial of the Crandall radix ring and the Parseval carry width of the
+dyadic Hensel projection. The division-DAG and \textsf{ROABP} study of Paper~XXI treats tight
+$\Theta(\sqrt{rK})$ rational division-DAGs and all-order read-once width separations; it
+measures nonscalar gate complexity and branching-program width, not Nullstellensatz refutation
+degree, Walsh-shell rank, or the Mersenne carry dichotomy. None of the four mechanisms proved
+below --- the completed seven-generator secant ideal, the half-degree projective Walsh law, the
+Mersenne--Solinas carry dichotomy, and the universal twisted Edwards odd-unit model --- appears
+in those works.
+
+Our epistemic scope is deliberately sharp. We prove exact degree, rank, and carry laws of the
+specific incidence systems described in Section~\ref{sec:setup}, and we separate universal
+commutative-ring and Walsh-duality theorems (Tier~A and Tier~B) from finite-field horizon
+certifications (Tier~C) and external multi-rung solver benchmarks (explicitly labeled as
+empirical benchmark measurements). We do not claim a general lower bound against all
+algorithms; the equal-memory split floor of Section~\ref{sec:synthesis} applies only to the
+non-expanding certificate families studied here.
+
+\subsection{Verification architecture}\label{sec:tiers}
+
+We maintain three verification tiers, following the conventions of the surrounding monograph.
+\begin{itemize}[leftmargin=1.9em,itemsep=2pt]
+\item \textbf{Tier~A (Formal Lean~4.37.1 proofs).} Every universal commutative-ring identity and
+exact $\N$ combinatorial lemma is machine-checked in six standalone zero-import Lean~4.37.1
+leaves \cite{demoura2021lean4} ($44$ public theorems, every leaf $\le 250$ active non-comment
+lines, literal \texttt{[]} axiom footprint verified by \texttt{\#print axioms}; see
+Table~\ref{tab:lean}). Ring identities are discharged by a verified multivariate polynomial
+normaliser over an abstract \texttt{CRing} class, so each equality closes by kernel
+definitional equality. All $44/44$ public Lean theorems are cited explicitly in the text.
+\item \textbf{Tier~B (Analytic proofs in prose).} Walsh duality, the $K_6$ Montgomery-to-Edwards
+isomorphism, subgroup exception-freeness on $\iota(E_7(\F_q))$, carry-width scaling, and the
+Minkowski height-excess obstructions are proved in Sections~\ref{sec:secant}--\ref{sec:edwards}.
+\item \textbf{Tier~C (Certified computation).} A single self-contained verifier,
+\texttt{verify\ib\_secant\ib\_vpips\ib\_projective\ib\_walsh\ib\_solinas.py}, uses only the
+Python standard library, replaces every bare \texttt{assert} with an explicit
+\texttt{check(cond, msg)} guard, and executes $221{,}103$ non-circular checks in under $30$
+seconds under \texttt{python3 -O}, writing
+\texttt{secant\ib\_vpips\ib\_projective\ib\_walsh\ib\_solinas\ib\_receipt.json} with
+\texttt{"all\ib\_passed": true}. Every finite-field table (Tables~\ref{tab:twoshell},
+\ref{tab:walshrank}, \ref{tab:mersenne}, and \ref{tab:crandall}) is recomputed live from first
+principles by this verifier.
+\end{itemize}
+
+\section{The completed pure-quadratic secant ideal}\label{sec:secant}
+
+\subsection{Signed-digit recentring}
+
+\begin{proposition}[Signed-digit recentring]\label{prop:recentre}
+For $m, S \in \N$ write a short-interval scalar as $z = 2^m + S$ with $0 \le S < 2^m$. Then
+\begin{equation}\label{eq:recentre}
+2(2^m + S) + 1 + \textstyle\sum_{j=0}^{m-1} 2^j = 3\cdot 2^m + 2S,
+\qquad \textstyle\sum_{j=0}^{m-1} 2^j + 1 = 2^m .
+\end{equation}
+Consequently $2z + 1 = 3\cdot 2^{m} + \sum_{j=0}^{m-1} s_j 2^j$ with $s_j = 2 b_j - 1 \in
+\{-1, +1\}$, so the doubled odd multiple is a balanced signed-digit word anchored at
+$P_0 = [3 \cdot 2^{m}]G$.
+\end{proposition}
+
+\begin{proof}
+The geometric identity $\sum_{j=0}^{m-1} 2^j + 1 = 2^m$ is immediate by induction. Substituting
+it into the left side of the first identity and using $3\cdot 2^m = 2\cdot 2^m + 2^m$ gives the
+claim. Both identities are formalised as \texttt{odd\ib\_recentring\ib\_law} (Leaf~1).
+\end{proof}
+
+For $m = H - 1$ and $j \in \{0, \dots, m - 1\}$, write the $j$-th intermediate scalar along
+the anchored trajectory \eqref{eq:anchored} as
+$m_j(s) := 3 \cdot 2^{H-1} + \sum_{i=0}^{j} s_i 2^i$. Since
+$2 \cdot 2^{H-1} < m_j(s) < 4 \cdot 2^{H-1}$, at matched aspect $W = \mathrm{round}(1.8286\,H)$
+every intermediate scalar satisfies $2^j < m_j(s) < \min(q, n) - 2^j$ ($n = \#E_7(\F_q)$) across all $2^{H-1}$ sign words,
+avoiding the point at infinity and the chord-degenerate values $\pm[2^j]G$. Tier~C
+(\texttt{test\ib\_secant\ib\_ideal\ib\_symbolic}) verifies exhaustively all
+$\sum_{H=8}^{12} (H-1) 2^{H-1} = 40{,}320$ intermediate steps across $H = 8, \dots, 12$ with
+$0$ branch exceptions.
+
+\subsection{The seven generators, antipodal syzygy, and degree drop}
+
+Fix a horizon $u \ge 1$, pinned on-curve endpoints $P_0 = (X_0, Y_0)$ and $P_u = (X_u, Y_u)$ in
+$E_7(\F_q)$, and on-curve step points $A_j = [2^j]G = (a_j, d_j) \in E_7(\F_q)$ ($0 \le j < u$).
+The pinned-endpoint polynomial ring is
+\[
+\cA_u := \F_q[s_0, \dots, s_{u-1},\, \Lambda_0, \dots, \Lambda_{u-1},\,
+X_1, Y_1, \dots, X_{u-1}, Y_{u-1}],
+\]
+which has $4u - 2$ variables: $u$ sign variables $s_j$, $u$ chord slopes $\Lambda_j$, and
+$2u - 2$ interior vertex coordinates $(X_j, Y_j)$ ($1 \le j \le u - 1$), while $(X_0, Y_0)$ and
+$(X_u, Y_u)$ are field constants in $\F_q$. At step $j$, adding $s_j A_j = (a_j, s_j d_j)$ to
+$(X_j, Y_j)$ produces $(X_{j+1}, Y_{j+1})$ via the four naive chord relations:
+\begin{align*}
+s_j^2 - 1 &= 0, &
+g_{j,1} &:= \Lambda_j(X_j - a_j) - (Y_j - s_j d_j), \\
+g_{j,2} &:= \Lambda_j^2 - X_j - X_{j+1} - a_j, &
+g_{j,3} &:= (Y_{j+1} + Y_j) - \Lambda_j(X_j - X_{j+1}),
+\end{align*}
+respectively the sign-cube, forward chord-slope, chord-abscissa, and chord-reflection
+generators. A natural fifth reflected-slope relation $g_{j,4} := \Lambda_j(X_{j+1} - a_j) +
+Y_{j+1} + s_j d_j$ is algebraically redundant.
+
+\begin{theorem}[Redundancy of the fifth chord generator]\label{thm:redundant}
+Over any commutative ring,
+\begin{equation}\label{eq:g4}
+\Lambda(X_1 - a) + Y_1 + s d
+= \bigl[\Lambda(X_0 - a) - (Y_0 - s d)\bigr] + \bigl[(Y_1 + Y_0) - \Lambda(X_0 - X_1)\bigr]
+\end{equation}
+as an identity of polynomials, i.e.\ $g_{j,4} = g_{j,1} + g_{j,3}$ identically.
+\end{theorem}
+
+\begin{proof}
+Both sides expand to $\Lambda X_1 - \Lambda a + Y_1 + s d$. Formalised as
+\texttt{fifth\ib\_generator\ib\_redundancy} (Leaf~1) by the \texttt{CRing} normaliser.
+\end{proof}
+
+Cancelling the nonzero factor $X - a$ from the curve relation converts the cubic curve equation
+into two pure-quadratic secant generators.
+
+\begin{theorem}[Secant generators from the curve relation]\label{thm:secant}
+Let $Y^2 = X^3 + b$ and $s^2 d^2 = a^3 + b$, with chord relation $\Lambda(X - a) = Y - s d$
+forward and $\Lambda(X_1 - a) = -(Y_1 + s d)$ backward. Then
+\begin{align}
+(X - a)\bigl[\Lambda(Y + s d) - (X^2 + a X + a^2)\bigr] &= 0, \label{eq:gsec}\\
+(X_1 - a)\bigl[\Lambda(s d - Y_1) - (X_1^2 + a X_1 + a^2)\bigr] &= 0. \label{eq:gbsec}
+\end{align}
+Hence, away from the chord-degenerate locus $X = a$ or $X_1 = a$, the forward and backward
+secant generators
+$g_{\mathrm{sec}} := \Lambda(Y + sd) - (X^2 + a X + a^2)$ and
+$g_{\mathrm{bsec}} := \Lambda(sd - Y_1) - (X_1^2 + a X_1 + a^2)$
+are pure-quadratic and valid on-curve.
+\end{theorem}
+
+\begin{proof}
+For \eqref{eq:gsec}, distribute and substitute $\Lambda(X - a) = Y - sd$ to eliminate $\Lambda$,
+then use $(Y - sd)(Y + sd) = Y^2 - s^2 d^2 = (X^3 + b) - (a^3 + b) = X^3 - a^3$ and the
+factorisation $(X - a)(X^2 + aX + a^2) = X^3 - a^3$; the two cubic terms cancel. The backward
+case \eqref{eq:gbsec} is symmetric with $-(Y_1 + sd)$ in place of $Y - sd$. Both are formalised
+as \texttt{forward\ib\_secant\ib\_generator} and \texttt{backward\ib\_secant\ib\_generator}
+(Leaf~1).
+\end{proof}
+
+The seventh generator per step is the exact $3 \times 3$ determinantal shadow of collinearity.
+
+\begin{theorem}[Determinantal collinearity generator]\label{thm:det}
+Over any commutative ring,
+\begin{equation}\label{eq:hdet}
+h_{\mathrm{det}} := (X_1 - a) Y_0 + (X_0 - a) Y_1 + s d (X_0 - X_1)
+= -\det\!\begin{pmatrix} X_0 & Y_0 & 1 \\ X_1 & -Y_1 & 1 \\ a & s d & 1 \end{pmatrix},
+\end{equation}
+the signed projective collinearity determinant of the three chord points $(X_0, Y_0)$,
+$(X_1, -Y_1)$, and $(a, s d)$, hence the slope-free degree-$2$ shadow of the chord relation.
+\end{theorem}
+
+\begin{proof}
+Expanding the determinant along the first row gives
+$X_0(-Y_1 - sd) - Y_0(X_1 - a) + (X_1 sd + a Y_1) = -h_{\mathrm{det}}$; formalised as
+\texttt{determinantal\ib\_collinearity} (Leaf~1).
+\end{proof}
+
+\begin{definition}[Uncompleted chord ideal and completed secant ideal]\label{def:secideal}
+In the pinned-endpoint ring $\cA_u$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item The \emph{uncompleted chord ideal} $I_{u,\mathrm{quad}} \subset \cA_u$ is generated at
+each step $j \in \{0, \dots, u-1\}$ by the five chord polynomials
+$\{s_j^2 - 1,\, g_{j,1},\, g_{j,2},\, g_{j,3},\, g_{j,4}\}$ (optionally augmented by the
+interior cubic curve equations $Y_j^2 - X_j^3 - 7$ for $1 \le j \le u - 1$).
+\item The \emph{completed seven-generator pure-quadratic secant ideal}
+$I_{u,\mathrm{sec}} \subset \cA_u$ is generated at each step $j \in \{0, \dots, u-1\}$ by
+\[
+\bigl\{\, s_j^2 - 1,\; g_{j,1},\; g_{j,2},\; g_{j,3},\;
+g_{j,\mathrm{sec}},\; g_{j,\mathrm{bsec}},\; h_{j,\mathrm{det}} \,\bigr\}.
+\]
+Under the uniform formal degree-$2$ Macaulay / F4 convention \cite{faugere1999f4,beame1996lowerbounds}
+(assigning formal degree $2$ to every generator, so degree-$D$ Macaulay rows multiply each of
+the $7u$ generators by all monomials of $\cA_u$ of degree $\le D - 2$), the ambient degree-$D$
+monomial count is $\binom{(4u - 2) + D}{D}$ and the row count is $7u \binom{4u - 4 + D}{D - 2}$;
+at $D = u + 1$ these evaluate to $\binom{5u - 1}{u + 1} \in \{6, 84, 1001\}$ monomials and
+$7u \binom{5u - 3}{u - 1} \in \{7, 98, 1386\}$ rows for $u = 1, 2, 3$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Slope elimination, antipodal syzygy, and certified degree drop]\label{thm:slopeelim}
+Over any commutative ring:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Slope elimination:} With $g_3 = (Y_1 + Y_0) - \Lambda(X_0 - X_1)$,
+\begin{equation}\label{eq:slopeelim}
+(X_0 - X_1)(g_{\mathrm{sec}} - g_{\mathrm{bsec}}) + (Y_0 + Y_1) g_3
+= (Y_0 + Y_1)^2 - (X_0 - X_1)^2 (X_0 + X_1 + a) =: R(X_0, X_1, Y_0, Y_1),
+\end{equation}
+whose right-hand side is completely free of the slope variable $\Lambda$.
+\item \emph{On-curve secant syzygy:} Whenever $Y_0^2 = X_0^3 + b$ and $d_0^2 = a_0^3 + b$,
+\begin{equation}\label{eq:antisyz}
+(Y_0 + s_0 d_0)\, g_{0,1} - (X_0 - a_0)\, g_{0,\mathrm{sec}} - d_0^2(s_0^2 - 1) = 0 .
+\end{equation}
+\item \emph{Horizon-one refutation dichotomy:} At $u = 1$ with pinned on-curve endpoints
+$P_0 = (X_0, Y_0)$, $P_1 = (X_1, Y_1) \in E_7(\F_q)$ satisfying $X_1 \neq X_0$, the pair
+$(P_0, P_1)$ is inconsistent with $P_1 = P_0 \pm A_0$ if and only if
+$R(X_0, X_1, Y_0, Y_1) \neq 0$, in which case \eqref{eq:slopeelim} gives an explicit degree-$2$
+Nullstellensatz refutation of $I_{1,\mathrm{sec}}$ in $\cA_1 = \F_q[s_0, \Lambda_0]$. By
+contrast, for the inconsistent antipodal pair $P_1 = -P_0$ ($X_1 = X_0, Y_1 = -Y_0$, with
+$[2]P_0 \neq \pm A_0$ and $X_0 \neq a_0$), $R = 0$, $g_{0,3} = h_{0,\mathrm{det}} = 0$,
+$g_{0,\mathrm{bsec}} = g_{0,\mathrm{sec}}$, and \eqref{eq:antisyz} prevents any degree-$2$
+refutation of $I_{1,\mathrm{sec}}$, pushing the minimal refutation degree to $D = 3$.
+\end{enumerate}
+At horizons $u \in \{1, 2, 3\}$ on generic inconsistent endpoints ($X_u \neq X_0$ at $u = 1$),
+explicit sparse Macaulay matrices over prime-order $E_7(\F_{1051})$ certify that the minimal
+formal-degree-$2$ Nullstellensatz refutation degree drops from $D_{\min}(I_{u,\mathrm{quad}})
+= u + 2$ to $D_{\min}(I_{u,\mathrm{sec}}) = u + 1$, with audit rows
+$(u, D_{\mathrm{quad}}, D_{\mathrm{sec}}, \text{monos}, \text{rows}, \rk_{\mathrm{inc}},
+\rk_{\mathrm{cons}})$ equal to $(1, 3, 2, 6, 7, 6, 5)$, $(2, 4, 3, 84, 98, 77, 76)$, and
+$(3, 5, 4, 1001, 1386, 931, 930)$.
+\end{theorem}
+
+\begin{proof}
+Identities \eqref{eq:slopeelim} and \eqref{eq:antisyz} are discharged over an arbitrary
+commutative ring as \texttt{chord\ib\_difference\ib\_slope\ib\_elimination} and
+\texttt{antipodal\ib\_secant\ib\_syzygy} (Leaf~1). For part~3 with $X_1 \neq X_0$, let
+$\lambda := (Y_0 + Y_1)/(X_0 - X_1) \in \F_q$ be the slope of the line joining $P_0$ and
+$-P_1 = (X_1, -Y_1)$. Because $P_0, P_1 \in E_7(\F_q)$ with $X_1 \neq X_0$, the third
+intersection point of that line with $E_7$ has abscissa $\lambda^2 - X_0 - X_1$, which equals
+$a_0$ (meaning $P_1 - P_0 = \pm A_0$) if and only if
+$R(X_0, X_1, Y_0, Y_1) = (X_0 - X_1)^2(\lambda^2 - X_0 - X_1 - a_0) = 0$. Hence whenever
+$(P_0, P_1)$ is inconsistent and $X_1 \neq X_0$, $R \in \F_q^\times$ is a nonzero field scalar,
+and since $X_0 - X_1, Y_0 + Y_1 \in \F_q$ are constants in $\cA_1 = \F_q[s_0, \Lambda_0]$, the
+left-hand side of \eqref{eq:slopeelim} belongs to the degree-$\le 2$ Macaulay span of
+$I_{1,\mathrm{sec}}$, refuting $I_{1,\mathrm{sec}}$ at $D = 2$ with $6$ monomials and no field
+inversions. (On the equal-point inconsistent pair $P_1 = P_0$ with $Y_0 \neq 0$,
+$g_{0,3} = 2 Y_0 \in \F_q^\times$ already refutes at true degree $0$.) On the antipodal pair
+$P_1 = -P_0$, direct substitution gives $R = 0$, $g_{0,3} = h_{0,\mathrm{det}} = 0$, and
+$g_{0,\mathrm{bsec}} = g_{0,\mathrm{sec}}$, leaving only the four generators
+$s_0^2 - 1, g_{0,1}, g_{0,2}, g_{0,\mathrm{sec}}$ constrained by the exact syzygy
+\eqref{eq:antisyz}; Tier~C (\texttt{test\ib\_secant\ib\_degree\ib\_drop}) constructs the actual
+Macaulay matrices over $E_7(\F_{1051})$ for $u = 1, 2, 3$ (both structured dyadic steps and
+scrambled arbitrary on-curve steps, confirming identical ranks $6, 77, 931$ and zero false
+refutations on consistent controls), verifies $1 \notin \langle I_{u,\mathrm{quad}}\rangle_{\le u+1}$,
+and confirms the $u = 1$ antipodal ranks $4/6$ (formal degree $2$) and $5/6$ (true degree $2$)
+with $1 \notin \mathrm{span}$, followed by refutation at $D = 3$.
+\end{proof}
+
+\begin{remark}[Why completion recovers one Nullstellensatz degree]\label{rem:parasitic}
+Before completion, $I_{u,\mathrm{quad}}$ includes the redundant generator $g_{j,4} = g_{j,1} + g_{j,3}$
+(Theorem~\ref{thm:redundant}) and lacks the curve-cancelled secant relations
+$g_{j,\mathrm{sec}}, g_{j,\mathrm{bsec}}, h_{j,\mathrm{det}}$. Homogenising $I_{u,\mathrm{quad}}$
+at projective infinity leaves a parasitic blow-up fibre at $\Lambda_j = 0, s_j = 0$ with
+unconstrained interior coordinates, so any bounded-degree Nullstellensatz certificate must spend
+one extra degree clearing it. Adjoining $g_{j,\mathrm{sec}}, g_{j,\mathrm{bsec}}, h_{j,\mathrm{det}}$
+removes that fibre and recovers the lost degree ($u + 2 \to u + 1$) on generic inconsistent
+endpoints.
+\end{remark}
+
+\begin{remark}[Separated Riemann--Roch lower bound]\label{rem:rrbound}
+The degree drop does not extend to arbitrarily low degrees. A \emph{separated} certificate
+$\phi(P_L(s_L)) - \phi(P_R(s_R)) \equiv 1 \pmod{s^2 - 1}$ with $\phi \in \cL(d\mathcal{O})$ on
+genus-one $E_7$ must vanish on all $M = 2^{u/2}$ left fibre points and take a distinct constant
+on all $M$ right fibre points; since $\dim \cL(d\mathcal{O}) = d$ on $E_7$
+\cite{silverman2009arithmetic}, this forces $d_{\min}(u) \ge M + 1$ and generically
+$d_{\min}(u) = 2\cdot 2^{u/2}$ (measured empirically as $4, 8, 16, 32$ at $u = 2, 4, 6, 8$ on
+both dynamical and arbitrary instances). Completing $I_{u,\mathrm{sec}}$ lowers the \emph{joint}
+Macaulay degree by one but cannot defeat this separated Riemann--Roch floor.
+\end{remark}
+
+\subsection{A worked refutation at horizon one}\label{sec:worked}
+
+Take $u = 1$ with pinned on-curve endpoints $P_0 = (X_0, Y_0)$, $P_1 = (X_1, Y_1) \in E_7(\F_q)$
+satisfying $X_1 \neq X_0$, so $\cA_1 = \F_q[s_0, \Lambda_0]$ has two ring variables and
+$(X_0, Y_0, X_1, Y_1)$ are field constants. In the variable-endpoint polynomial ring,
+\eqref{eq:slopeelim} multiplies the degree-$2$ generators $g_{0,\mathrm{sec}} - g_{0,\mathrm{bsec}}$
+and $g_{0,3}$ by the linear factors $X_0 - X_1$ and $Y_0 + Y_1$ to yield the degree-$3$
+coordinate polynomial $R(X_0, X_1, Y_0, Y_1) = (Y_0 + Y_1)^2 - (X_0 - X_1)^2(X_0 + X_1 + a_0)$.
+Once the endpoints are pinned in $\F_q$, the factors $X_0 - X_1, Y_0 + Y_1 \in \F_q$ are
+\emph{constant multipliers}, so the left-hand side of \eqref{eq:slopeelim} has total degree $2$
+in $(s_0, \Lambda_0)$ and evaluates identically to the field scalar $R(X_0, X_1, Y_0, Y_1) \in \F_q$.
+Whenever $(P_0, P_1)$ is inconsistent with $X_1 \neq X_0$, $R \in \F_q^\times$ is invertible,
+refuting $I_{1,\mathrm{sec}}$ at Nullstellensatz degree $D = 2$ across all $6$ monomials of
+$\cA_1$ of degree $\le 2$; on a consistent pair $R = 0$ and the rank drops from $6$ to $5$.
+Over prime-order $E_7(\F_{1051})$, Tier~C (\texttt{test\ib\_secant\ib\_ideal\ib\_symbolic})
+verifies both forward and backward secant vanishings ($83/83$ on-curve translates) and
+\texttt{test\ib\_secant\ib\_degree\ib\_drop} confirms both the $D = 3 \to 2$ drop for
+$X_1 \neq X_0$ and the exact $P_1 = -P_0$ degree-$3$ obstruction.
+
+\section{The half-degree projective Walsh law}\label{sec:walsh}
+
+Throughout this section we work with the anchored trajectory
+$\Sigma_u(s) = P_0 + \sum_{j=0}^{u-1} s_j [2^j]G$ of \eqref{eq:anchored} on prime-order
+$E_7(\F_q)$, where $P_0 = [3 \cdot 2^u]G$ (with $4 \cdot 2^u < n = \#E_7(\F_q)$) guarantees
+$\Sigma_u(s) \neq \mathcal{O}$ for every $s \in \{-1, +1\}^u$ and breaks the odd symmetry
+$\Sigma_u(-s) = -\Sigma_u(s)$.
+
+\subsection{Two-shell dimension geometry}
+
+\begin{theorem}[Two-shell Pascal fusion and exponential dimension]\label{thm:fusion}
+For every half-horizon $k = m + 1 \ge 1$ the two middle Walsh shells of $\{-1, +1\}^{2k}$ fuse:
+\begin{equation}\label{eq:fusion}
+\binom{2k}{k-1} + \binom{2k}{k} = \binom{2k+1}{k},
+\end{equation}
+the fused dimension at least doubles when $k$ grows by one,
+$2\binom{2k+1}{k} \le \binom{2k+3}{k+1}$, and is exponential:
+$2^k \le \binom{2k+1}{k}$.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:fusion} is Pascal's rule, \texttt{two\ib\_shell\ib\_pascal\ib\_fusion}
+(Leaf~2). Doubling uses monotonicity \texttt{binom\ib\_mono\ib\_n} so that both Pascal summands
+of $\binom{2k+3}{k+1}$ individually dominate $\binom{2k+1}{k}$
+(\texttt{two\ib\_shell\ib\_dim\ib\_doubling}), and the exponential bound follows by induction
+(\texttt{two\ib\_shell\ib\_dim\ib\_exp\ib\_lower}).
+\end{proof}
+
+\begin{theorem}[Low-shell complement and pullback threshold]\label{thm:complement}
+The degree-$\le k$ multilinear space on $2k$ sign variables splits as
+\begin{equation}\label{eq:complement}
+\sum_{r=0}^{k}\binom{2k}{r}
+= \sum_{r=0}^{k-2}\binom{2k}{r} + \binom{2k}{k-1} + \binom{2k}{k},
+\end{equation}
+and the ceiling $L_{\min}(N) = \lceil N/2 \rceil$ satisfies $N \le 2 L_{\min}(N) \le N + 1$.
+Hence the minimal number of rank-$2$ homomorphism pullbacks whose span can reach the fused
+two-shell dimension is $L_{\min}(2k) = \lceil \binom{2k+1}{k}/2 \rceil$, and it is exponential:
+$2^k \le 2 L_{\min}(\binom{2k+1}{k})$.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:complement} is \texttt{low\ib\_shell\ib\_complement} (Leaf~2); the ceiling
+bracket is \texttt{lmin\ib\_ceiling\ib\_bounds}; and the exponential pullback threshold is
+\texttt{veronese\ib\_threshold\ib\_exponential}.
+\end{proof}
+
+The concrete audit rows are collected in Table~\ref{tab:twoshell}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Two-shell audit on $\{-1,+1\}^{2k}$: fused dimension $\binom{2k+1}{k}$, ambient
+degree-$\le k$ dimension, low-shell complement ($\deg \le k - 2$), and pullback threshold
+$L_{\min}(2k)$. Certified in Tier~A (\texttt{two\ib\_shell\ib\_concrete\ib\_audit}) and Tier~C
+(\texttt{test\ib\_two\ib\_shell\ib\_dims}).}
+\label{tab:twoshell}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $u = 2k$ & fused $\binom{2k+1}{k}$ & ambient $\sum_{r\le k}\binom{2k}{r}$ & low complement & $L_{\min}(2k)$ \\
+\midrule
+$2$ & $4$ & $10$ & $11$ & $1$ & $5$ \\
+$3$ & $6$ & $35$ & $42$ & $7$ & $18$ \\
+$4$ & $8$ & $126$ & $163$ & $37$ & $63$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Walsh--Pad\'e duality, full rank, and two-shell support}
+
+Let $\{\phi_1, \dots, \phi_m\}$ be the standard Riemann--Roch basis of $\cL(m\mathcal{O})$ on
+$E_7$ (explicitly $\{1, X, Y\}$ for $m = 3$, $\{1, X, Y, X^2\}$ for $m = 4$, and
+$\{1, X, Y, X^2, XY, X^3\}$ for $m = 6$). For a horizon $u$ and multilinear degree bound
+$d \ge 0$, define the \emph{Walsh--Pad\'e matrix}
+\[
+\cM_{m, d}(\Sigma_u) \in \F_q^{2^u \times m \sum_{r=0}^d \binom{u}{r}}
+\]
+with rows indexed by $s \in \{-1, +1\}^u$, columns indexed by pairs $(\phi_i, S)$ with
+$1 \le i \le m$ and $S \subseteq \{0, \dots, u-1\}$, $|S| \le d$, and entry
+$\bigl(\cM_{m,d}(\Sigma_u)\bigr)_{s, (\phi_i, S)} := \phi_i(\Sigma_u(s))\, \chi_S(s)$.
+For comparison we evaluate the exact same matrix on two non-elliptic group controls using the
+identical anchored scalar $m(s) = 3 \cdot 2^u + \sum_{j=0}^{u-1} s_j 2^j$:
+(i) the cuspidal additive cubic $\mathbb{G}_a : Y^2 = X^3$ via $(X, Y) = (m(s)^{-2}, m(s)^{-3})$
+with basis $\{1, X, Y, X^2, XY, X^3\}_{1..m}$, and
+(ii) the multiplicative torus $\mathbb{G}_m$ via $u(s) = g^{m(s)}$ ($g$ primitive in $\F_q^\times$)
+with Laurent basis $\{1, u, u^{-1}, u^2, u^{-2}, u^3\}_{1..m}$.
+
+\begin{theorem}[Walsh duality of the half-degree rank deficit]\label{thm:deficit}
+Fix $k \ge 1$ and $u = 2k$, and let $\Sigma_{2k} : \{-1, +1\}^{2k} \to E_7(\F_q) \setminus \{\mathcal{O}\}$
+be any finite trajectory. Consider $\cM_{3, k-1}(\Sigma_{2k})$ (rows $2^{2k}$, columns
+$3 \sum_{r=0}^{k-1} \binom{2k}{r} \ge 2^{2k} - 1$).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Whenever $\rk(\cM_{3, k-1}(\Sigma_{2k})) = 2^{2k} - 1$, the \emph{left} nullspace of
+$\cM_{3, k-1}(\Sigma_{2k})$ has exact dimension $1$, spanned by a unique (up to $\F_q^\times$)
+nonzero vector $w : \{-1, +1\}^{2k} \to \F_q$.
+\item Setting $D(s) := w(s) \prod_{j=0}^{2k-1} s_j$, $N_X(s) := D(s) X(\Sigma_{2k}(s))$, and
+$N_Y(s) := D(s) Y(\Sigma_{2k}(s))$ yields the unique (up to $\F_q^\times$) nonzero projective
+tuple of multilinear degree $\le k$ satisfying $D \cdot X = N_X$ and $D \cdot Y = N_Y$ on
+$\{-1, +1\}^{2k}$.
+\item If, in addition, $w$ is orthogonal to $\phi(\Sigma_{2k}) \chi_S$ for all $\phi \in \{1, X, Y\}$
+and all $|S| \ge k + 2$, then $(N_X, N_Y, D)$ is supported strictly on the two middle Walsh
+shells $\{k-1, k\}$ of fused dimension $\binom{2k+1}{k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The arithmetic rank-deficit identity $(2^{2k} - 1) + 1 = 2^{2k}$ is recorded in Leaf~2
+(\texttt{half\ib\_degree\ib\_rank\ib\_deficit}); hence $\rk(\cM_{3, k-1}) = 2^{2k} - 1$ forces
+$\dim \ker(\cM_{3, k-1}^\top) = 1$. For any subset $T \subseteq \{0, \dots, 2k-1\}$ with
+$|T| \ge k + 1$, its complement $S := \{0, \dots, 2k-1\} \setminus T$ satisfies
+$|S| = 2k - |T| \le k - 1$ and $\chi_T(s) = \chi_S(s) \prod_{j=0}^{2k-1} s_j$ on $\{-1, +1\}^{2k}$.
+Therefore, for every $\phi \in \{1, X, Y\}$,
+\begin{align*}
+\widehat{D\phi}_T
+&= \sum_{s \in \{-1,+1\}^{2k}} D(s)\,\phi(\Sigma_{2k}(s))\,\chi_T(s) \\
+&= \sum_{s \in \{-1,+1\}^{2k}} w(s)\,\phi(\Sigma_{2k}(s))\,\chi_S(s)
+= \bigl(w^\top \cM_{3, k-1}(\Sigma_{2k})\bigr)_{(\phi, S)} = 0 .
+\end{align*}
+Thus $D, N_X, N_Y$ all have multilinear degree $\le k$ (and conversely any degree-$\le k$ tuple
+with $N_X = DX, N_Y = DY$ yields a left nullvector $w(s) = D(s)\prod_j s_j$ of $\cM_{3, k-1}$,
+proving uniqueness up to scale). The same complement identity with $|T| \le k - 2 \iff |S| \ge k + 2$
+proves part~3.
+\end{proof}
+
+We separate this universal duality theorem (Tier~A/B) from finite-field rank saturation and
+two-shell support certification (Tier~C): on prime-order $E_7(\F_{3271})$ ($n = 3373$) and
+$E_7(\F_{1051})$ ($n = 1093$), Tier~C (\texttt{test\ib\_walsh\ib\_pade\ib\_fullrank}) constructs
+$\cM_{m, d}(\Sigma_u)$ explicitly for all six rows of Table~\ref{tab:walshrank}, confirming:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item At even horizons $u = 2k \in \{4, 6, 8\}$ with $\cL(3\mathcal{O})$ and $d = k - 1$,
+$\rk(\cM_{3, k-1}) = 15, 63, 255 = 2^{2k} - 1$ (unique $1$-dimensional left nullspace; the
+column nullspace has dimension $0, 3, 24$ because $3\sum_{r \le k-1}\binom{2k}{r} \ge 2^{2k}-1$).
+The resulting tuple $(N_X, N_Y, D)$ has $0$ cube vanishings of $D(s)$ across all $2^u$ corners
+and exact two-shell support $\{k-1, k\}$ ($10, 35, 126$ nonzero Walsh coefficients and
+$0/1, 0/7, 0/37$ low-shell coefficients on all three coordinates $D, N_X, N_Y$).
+\item Whenever $m \sum_{r=0}^d \binom{u}{r} < 2^u$ (Rows~4--6 of Table~\ref{tab:walshrank}),
+$\cM_{m,d}(\Sigma_u)$ on $E_7$ attains full column rank ($116, 222, 390$, zero column nullspace),
+whereas both $\mathbb{G}_a$ and $\mathbb{G}_m$ exhibit nontrivial column nullspaces across all
+six rows.
+\end{itemize}
+
+\begin{remark}[Necessity of the non-dyadic anchor $P_0$]\label{rem:anchor}
+Omitting the anchor $P_0$ in \eqref{eq:anchored} makes the trajectory odd,
+$\Sigma_u^{\mathrm{unanc}}(-s) = -\Sigma_u^{\mathrm{unanc}}(s)$, which forces extra
+degeneracies in $\cM_{3, k-1}$: on $E_7(\F_{1051})$, Tier~C verifies that the unanchored ranks
+collapse to $14, 60, 250$ instead of $15, 63, 255$ (left-nullspace dimensions $2, 4, 6$ instead
+of $1$). Anchoring by $P_0$ is therefore structurally essential.
+\end{remark}
+
+\begin{theorem}[Nisan half-split dimension saturation]\label{thm:nisan}
+Across any balanced bipartition of the $2k$ sign variables, the communication matrix of the
+projective denominator $D$ (cf.\ Nisan \cite{nisan1991lower}) has $2^k$ rows and $2^k$ columns,
+with exact dimension product $2^k \cdot 2^k = 2^{2k}$ and $2^k \le 2^{2k}$. Whenever this
+matrix achieves full rank $2^k$, no proper tensor factorisation of rank $r < 2^k$ exists.
+\end{theorem}
+
+\begin{proof}
+The arithmetic dimension identities $2^k \cdot 2^k = 2^{2k}$ and $2^k \le 2^{2k}$ are
+formalised as \texttt{nisan\ib\_half\ib\_split\ib\_saturation} (Leaf~2). On prime-order
+$E_7(\F_{1051})$, Tier~C (\texttt{test\ib\_walsh\ib\_pade\ib\_fullrank}) builds the
+$2^k \times 2^k$ communication matrices of $D$ across both contiguous and interleaved balanced
+cuts for $u \in \{4, 6, 8\}$ and verifies full rank $4/4$, $8/8$, and $16/16$ in every case.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Anchored pullback Riemann--Roch Walsh--Pad\'e matrix ranks across cuspidal
+$\mathbb{G}_a$, torus $\mathbb{G}_m$, and prime-order $E_7(\F_{3271})$ ($n = 3373$). At even
+horizons $u = 2k$ with $\cL(3\mathcal{O})$ and $d = k - 1$, $E_7$ attains rank $2^{2k} - 1$
+(unique $1$-dimensional left nullspace); whenever $\text{cols} < 2^u$ (Rows~4--6), $E_7$
+attains full column rank (zero column nullspace). All six rows are computed live in Tier~C
+(\texttt{test\ib\_walsh\ib\_pade\ib\_fullrank}).}
+\label{tab:walshrank}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$(u, 2^u)$ & section basis \& deg & cols & $\rk\ \mathbb{G}_a$ & $\rk\ \mathbb{G}_m$ & $\rk\ E_7$ \\
+\midrule
+$(4, 16)$  & $\cL(3\mathcal{O}),\ d \le 1$ & $15$  & $14$  & $14$  & $\mathbf{15} = 2^4 - 1$ \\
+$(6, 64)$  & $\cL(3\mathcal{O}),\ d \le 2$ & $66$  & $58$  & $59$  & $\mathbf{63} = 2^6 - 1$ \\
+$(8, 256)$ & $\cL(3\mathcal{O}),\ d \le 3$ & $279$ & $233$ & $242$ & $\mathbf{255} = 2^8 - 1$ \\
+$(7, 128)$ & $\cL(4\mathcal{O}),\ d \le 2$ & $116$ & $99$  & $112$ & $116$ (full) \\
+$(8, 256)$ & $\cL(6\mathcal{O}),\ d \le 2$ & $222$ & $185$ & $216$ & $222$ (full) \\
+$(9, 512)$ & $\cL(3\mathcal{O}),\ d \le 3$ & $390$ & $334$ & $380$ & $390$ (full) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:walshrank} exhibits the sharp separation between the genus-$0$ degenerations
+$\mathbb{G}_a, \mathbb{G}_m$ and prime-order $E_7$. In complementary empirical benchmarks on
+elliptic nets \cite{stange2011elliptic} and OBDD-width controls at $u = 6, 8, 10$, $E_7$
+likewise saturates at width $2^{u/2}$ ($8/8, 16/16, 32/32$) while collapsing to constant rank
+$1$--$3$ on cuspidal $\mathbb{G}_a$ and the cyclic subgroup $\Z/8\Z$.
+
+\subsection{Two-shell dyadic Hensel lifting}
+
+To lift the $\F_q$-defined two-shell tuple $(N_X, N_Y, D)$ of Theorem~\ref{thm:deficit} to
+integer and dyadic arithmetic \cite{hensel1908theorie}, fix a canonical $\F_q^\times$
+normalisation of $(N_X, D)$ and a target abscissa $X_* \in \F_q$. For each subset $S$ in the
+two-shell support $\{k - 1, k\}$ ($M_u = \binom{2k+1}{k}$ subsets), lift the target-coupled
+Walsh coefficient $\widehat{D}_S X_* - (\widehat{N_X})_S \in \F_q$ to its centred integer
+representative $r_S \in (-q/2, q/2) \cap \Z$. For any witness $s \in \{-1, +1\}^{2k}$ with
+$X(\Sigma_{2k}(s)) = X_*$, the congruence $\sum_{|S|\in\{k-1,k\}} r_S \chi_S(s) \equiv 0 \pmod q$
+defines the \emph{integer carry} $\kappa(s) \in \Z$ by the exact integer equation
+\begin{equation}\label{eq:walshcarry}
+\sum_{|S| \in \{k-1, k\}} r_S\, \chi_S(s) = \kappa(s)\, q \qquad \text{in }\Z .
+\end{equation}
+Under the uniform-residue model $r_S / q \sim \mathrm{Unif}(-1/2, 1/2)$ with variance $1/12$,
+Parseval's identity \cite{odonnell2014analysis} predicts a $q$-independent standard deviation
+$\sigma(\kappa) \approx \sqrt{M_u / 12}$ (values $0.9129, 1.7078, 3.2404$ at $u = 4, 6, 8$).
+
+With our unified sign convention $s_j = 2 b_j - 1$ ($b_j \in \{0, 1\}$), expanding the Walsh
+character in the Boolean basis gives
+\begin{equation}\label{eq:sign2bit}
+\chi_S(s) = \prod_{j \in S}(2 b_j - 1)
+= \sum_{T \subseteq S} (-1)^{|S| - |T|}\, 2^{|T|} \prod_{j \in T} b_j ,
+\end{equation}
+so every Boolean monomial $\prod_{j \in T} b_j$ carries the exact $2$-adic weight $2^{|T|}$.
+
+\begin{theorem}[Sign-to-bit expansion and dyadic annihilation]\label{thm:dyadic}
+Over any commutative ring, with $s_j = 2 b_j - 1$ (so $b_j^2 = b_j \implies s_j^2 = 1$):
+\begin{align}
+(2b_0 - 1)(2b_1 - 1) &= 1 - 2b_0 - 2b_1 + 4 b_0 b_1, \label{eq:shell2}\\
+\textstyle\prod_{j=0}^{2}(2b_j - 1) &= -1 + 2\!\sum b_j - 4\!\sum b_i b_j + 8 b_0 b_1 b_2.
+\label{eq:shell3}
+\end{align}
+If the dyadic modulus vanishes, $2^{\ell} = 0$ (the defining relation of $\Z/2^{\ell}\Z$,
+$\ell \ge 1$), then every term of $2$-adic weight $2^d$ with $d \ge \ell$ annihilates
+identically for both signs. Consequently, reducing the integer lift \eqref{eq:walshcarry}
+modulo $2^{\ell}$ kills every Boolean monomial of degree $\ge \ell$, so the surviving algebraic
+normal form has Boolean degree at most $\min(k, \ell - 1)$; it attains $\ell - 1$ if and only
+if $1 \le \ell \le k + 1$ and at least one degree-$(\ell - 1)$ subset $T$ has an odd parent
+sum $\sum_{S \supseteq T} (-1)^{|S| - \ell + 1} r_S \equiv 1 \pmod 2$.
+\end{theorem}
+
+\begin{proof}
+The involution $s^2 = 1$ from bit idempotence is
+\texttt{sign\ib\_involution\ib\_of\ib\_bit\ib\_idempotent}, and \eqref{eq:shell2}--\eqref{eq:shell3}
+are \texttt{sign\ib\_to\ib\_bit\ib\_shells\ib\_one\ib\_two} and
+\texttt{sign\ib\_to\ib\_bit\ib\_shell\ib\_three} (Leaf~3). Annihilation is
+\texttt{dyadic\ib\_shell\ib\_annihilation}: from $2^{\ell} = 0$ and $\ell \le d$, the split
+$2^d = 2^{\ell} 2^{d-\ell}$ (\texttt{pow\ib\_two\ib\_split}) yields $\pm 2^d x = 0$. Since
+\eqref{eq:walshcarry} has multilinear degree $k$, every surviving Boolean monomial degree $d$
+satisfies both $d \le k$ and $d < \ell$, i.e.\ $d \le \min(k, \ell - 1)$ (bookkeeping lemma
+\texttt{anf\ib\_degree\ib\_ceiling}, Leaf~3), and the coefficient of $\prod_{j \in T} b_j$ for
+$|T| = \ell - 1 \le k$ is $2^{\ell - 1} \sum_{S \supseteq T} (-1)^{|S| - \ell + 1} r_S$, which
+is nonzero modulo $2^{\ell}$ if and only if that parent sum is odd.
+\end{proof}
+
+At $\ell = k$ this caps the Boolean degree at $k - 1$ (killing the entire top shell of
+$\binom{2k}{k}$ monomials), and at $\ell = k - 1$ at $k - 2$. Tier~C
+(\texttt{test\ib\_dyadic\ib\_shell\ib\_truncation}) verifies the exact degree cap
+$\min(k, \ell - 1)$ at $\ell \in \{k - 1, k, k + 2\}$ for $k = 2, 3, 4$, constructs the centred
+lifts $r_S$ on $E_7(\F_{1051})$, and verifies exact integer divisibility in \eqref{eq:walshcarry}.
+In empirical CDCL refutation benchmarks \cite{marques2021conflict}, full $64$-bit evaluation
+rejects every distinct-abscissa inconsistent corner and cuts conflict counts by $1{,}397\times$
+(and $5{,}255\times$ when coupled with the differential Kummer refuter) relative to the
+unlifted baseline.
+
+\begin{theorem}[Truncation / carry-width trade-off]\label{thm:tradeoff}
+For $D \le k$ the dyadic modulus loses exactly a factor $2^D$ under truncation to precision
+$2^{k-D}$: there is a cofactor $2^c$ with $2^k = 2^c \cdot 2^D$ and $c + D = k$. Because the
+carry width $\sigma(\kappa) \approx \sqrt{\binom{2k+1}{k}/12}$ depends only on the two-shell
+term count, reducing the surviving monomial count from $\Theta(2^{2k})$ to $2^{(1-\eta)2k}$
+requires $D = \Omega(k)$ truncated shells, at which point $\sigma(\kappa)/2^{k-D}$ diverges
+exponentially and the dyadic residue bias collapses by Poisson summation. Asymptotic shell
+truncation is therefore blocked.
+\end{theorem}
+
+\begin{proof}
+The modulus split is \texttt{truncation\ib\_modulus\ib\_tradeoff} (Leaf~3). By Stirling's
+formula $\sqrt{\binom{2k+1}{k}/12} \sim 2^k / (\sqrt{12}\, (\pi k)^{1/4})$, so
+$\sigma(\kappa) / 2^{k-D} \sim 2^D / (4.61\, k^{1/4})$ diverges exponentially whenever
+$D = \Omega(k)$.
+\end{proof}
+
+\begin{remark}[Minkowski row count for full carry cancellation]\label{rem:lll}
+Lattice reduction via LLL \cite{lll1982factoring} across $R$ target-coupled pullback rows obeys
+the Minkowski scaling $\|r'\|_1 / (2q) \sim (M_u / 2e)\, q^{-R/M_u}$, where
+$M_u = \binom{2k+1}{k} = \Theta(2^u / \sqrt{u})$. Reaching zero carry therefore requires
+$R = \Omega(M_u / W)$ rows, exponential in $k$. In empirical LLL benchmarks at $u = 4$, the
+measured $\ell_1/(2q)$ ratios $0.276, 0.0081, 0.00023, 9\times 10^{-6}, 0$ at
+$R = 1, 3, 5, 7, 9$ track the Minkowski decay $0.400, 0.019, 0.0009, 4\times 10^{-5},
+2\times 10^{-6}$, confirming that carry vanishing is a full-dimension boundary effect rather
+than sub-exponential compression.
+\end{remark}
+
+\subsection{Multi-homomorphism Veronese completeness}\label{sec:veronese}
+
+Pulling the half-degree projective tuple back across a family of curve homomorphisms
+$\psi_\ell = [\ell]$ whose indices $\ell \in (\Z/n\Z)^\times$ represent \emph{distinct}
+$\mu_6$-cosets modulo $\mathrm{Aut}(E_7) = \mu_6 = \{\pm 1, \pm \lambda, \pm \lambda^2\}$
+(since $\phi_3(X, Y) = (\omega X, Y)$ and $[-1](X, Y) = (X, -Y)$ rescale $(X, Y)$ diagonally
+and add no new residual direction) keeps every pullback triple supported on the two middle
+shells $\{k - 1, k\}$ and vanishing on all shells of degree $\le k - 2$. At the threshold
+$L_{\min}(2k) = \lceil \binom{2k+1}{k}/2 \rceil$ of Theorem~\ref{thm:complement}, Tier~C
+(\texttt{test\ib\_two\ib\_shell\ib\_dims}) constructs all $L_{\min} = 5, 18, 63$ pullback
+tuples on prime-order $E_7(\F_{1051})$ for $k = 2, 3, 4$ and confirms:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item On an inconsistent target, the target-coupled residuals $(X_* \widehat{D} - \widehat{N_X},
+Y_* \widehat{D} - \widehat{N_Y})$ span the full two-shell dimension ($10/10$, $35/35$, $126/126$).
+\item On a consistent target, they span the exact codimension-one Veronese witness hyperplane
+(ranks $9/10$, $34/35$, $125/126$), and the adjacent-shell ratio $v_{T \cup \{j\}} / v_T$ of
+the unique hyperplane normal recovers every secret sign $s_j^*$ with zero polynomial
+multiplications.
+\item On the cuspidal $\mathbb{G}_a$ control, $[m]$ rescales $(X, Y) \mapsto (m^{-2}X, m^{-3}Y)$
+by constants, trapping the span at rank $\le 2$ for every $L$.
+\end{itemize}
+
+\begin{theorem}[Veronese pullback threshold is exponential]\label{thm:veronese}
+The minimal number of rank-$2$ homomorphism pullbacks required to span the fused two-shell
+space is $L_{\min}(2k) = \lceil\binom{2k+1}{k}/2\rceil$, satisfying $2^k \le 2 L_{\min}(2k)$,
+so multiplication-free Veronese witness extraction requires at least $2^{k-1}$ distinct
+$\mu_6$-coset pullbacks: exponentially many in the half-horizon.
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:complement} (\texttt{veronese\ib\_threshold\ib\_exponential},
+Leaf~2). The thresholds $5, 18, 63$, spanning ranks $9/10, 34/35, 125/126$ (consistent) and
+$10/10, 35/35, 126/126$ (inconsistent), exact sign extraction, and $\mathbb{G}_a$ rank-$2$
+collapse are all verified live in Tier~C (\texttt{test\ib\_two\ib\_shell\ib\_dims}).
+\end{proof}
+
+\section{The Mersenne--Solinas carry dichotomy and the Crandall ring ideal}\label{sec:solinas}
+
+\subsection{Hamming weight, operand count, and bit-blasted Boolean refutation}
+
+Recall from Section~\ref{sec:setup} that for any odd prime $q = 2^W - c > 2$ ($W \ge 2$), the
+Solinas offset $c$ is necessarily odd, ruling out even powers $c = 2^r$ ($r \ge 1$).
+
+\begin{theorem}[Weight-one odd moduli are Mersenne]\label{thm:hw1}
+A binary digit list has digit sum $1$ if and only if its value is a power of two. For an odd
+prime $q = 2^W - c > 2$ ($c$ odd), $\hw(c) = 1$ holds precisely when $c = 1$, i.e.\ the
+Mersenne case $q = 2^W - 1$.
+\end{theorem}
+
+\begin{proof}
+Both directions are formalised as \texttt{hamming\ib\_weight\ib\_one\ib\_iff\ib\_power\ib\_of\ib\_two}
+(Leaf~4). The unique odd power of two is $2^0 = 1$, excluding $c = 2^r$ ($r \ge 1$). Reproduced
+exhaustively over odd $c < 2048$ and even-power exclusions in Tier~C
+(\texttt{test\ib\_solinas\ib\_carry}).
+\end{proof}
+
+\begin{theorem}[Operand-count dichotomy]\label{thm:dichotomy}
+Every odd Solinas offset is either $c = 1$ (Mersenne) or $c = 2(m + 1) + 1 \ge 3$ ($m \in \N$,
+non-Mersenne). For $c = 1$, $c \cdot a = a$ (a single unshifted copy, zero internal additions
+to form $c \cdot a$). For $c = 2(m + 1) + 1$,
+\[
+\bigl(2(m + 1) + 1\bigr) a = a + 2a + 2(m a),
+\]
+so at least two distinct unknown-bearing shifted copies of $a$ enter the folding columns.
+\end{theorem}
+
+\begin{proof}
+Both identities are formalised with no vacuous hypotheses as
+\texttt{odd\ib\_modulus\ib\_fold\ib\_dichotomy} (Leaf~4).
+\end{proof}
+
+\begin{theorem}[Full-adder carry non-affineness]\label{thm:nonaffine}
+The three-operand full-adder carry $C(x, y, z) = xy + yz + zx$ has nonzero mixed second
+difference $C(1,1,0) + C(0,0,0) - C(1,0,0) - C(0,1,0) = 1$, so it is genuinely quadratic
+(non-affine); by contrast, the two-operand half-adder carry against a known constant digit $b$,
+$C_2(x, b) = x b$, is linear: $C_2(x + y, b) = C_2(x, b) + C_2(y, b)$.
+\end{theorem}
+
+\begin{proof}
+Formalised as \texttt{full\ib\_adder\ib\_carry\ib\_nonaffine} (Leaf~4).
+\end{proof}
+
+To observe this dichotomy directly in a bit-blasted Boolean polynomial system over $\F_2$
+\cite{shoup2009computational}, consider for each odd prime $q = 2^W - c$ the modular
+shift-and-fold congruence $2^r X \equiv T \pmod q$ at shift $r = W - 2$ with $X \in [0, 2^W)$
+and $T = (2^r X_{\mathrm{true}}) \bmod q$ chosen so that $X_{\mathrm{true}} \in [c, q)$ is the
+unique solution in $[0, 2^W)$. Splitting $X = X_{\mathrm{hi}} 2^{W-r} + X_{\mathrm{lo}}$ and
+applying one-tap folding (Theorem~\ref{thm:fold}) yields the exact integer equation
+$2^r X_{\mathrm{lo}} + c X_{\mathrm{hi}} + c m = T + m 2^W$ with overflow fold quotient $m$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item When $c = 1$ (Mersenne), $2^r X_{\mathrm{lo}} + X_{\mathrm{hi}} \le 2^W - 1$ forces
+$m = 0$ identically (Theorem~\ref{thm:rotation}), so the bit-blasted $\F_2$ system has zero
+carries and every bit of $X$ is affine; flipping bit $W - 1$ of $X_{\mathrm{true}}$ refutes
+at $\F_2$ Macaulay degree $D = 2$.
+\item When $\hw(c) \ge 2$ (non-Mersenne Solinas or generic dense prime), $m$ is a multi-bit
+unknown ($m_{\mathrm{bits}} \ge 3$) entering alongside $c X_{\mathrm{hi}}$ with non-affine
+three-operand full-adder carries (Theorems~\ref{thm:dichotomy}--\ref{thm:nonaffine}),
+defeating degree-$2$ $\F_2$ Macaulay refutation.
+\end{itemize}
+Table~\ref{tab:mersenne} records the live bit-blasted $\F_2$ Macaulay audit across all six
+moduli in Tier~C (\texttt{test\ib\_mersenne\ib\_f2\ib\_refutation\ib\_table}), confirming zero
+false refutations on every consistent control and exact separation on the inconsistent
+instances.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Bit-blasted Boolean encoding over $\F_2$ of $2^{W-2} X \equiv T \pmod q$ ($q = 2^W - c$
+odd prime) with one inconsistent high-bit constraint. Mersenne moduli ($\hw(c) = 1$, $m_{\mathrm{bits}} = 0$)
+refute at $\F_2$ Macaulay degree $D = 2$; non-Mersenne Solinas and generic primes ($\hw(c) \ge 2$)
+do not (consistent controls never refute). Computed live in Tier~C
+(\texttt{test\ib\_mersenne\ib\_f2\ib\_refutation\ib\_table}).}
+\label{tab:mersenne}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+family & $W$ & $q = 2^W - c$ & $c$ & $\hw(c)$ & $m_{\mathrm{bits}}$ & $\F_2$ vars & refutes at $D = 2$ \\
+\midrule
+Mersenne & $7$  & $127$  & $1$    & $1$ & $0$  & $7$   & yes \\
+generic  & $7$  & $103$  & $25$   & $3$ & $4$  & $55$  & no \\
+Solinas  & $9$  & $499$  & $13$   & $3$ & $3$  & $66$  & no \\
+Solinas  & $11$ & $2029$ & $19$   & $3$ & $3$  & $76$  & no \\
+Mersenne & $13$ & $8191$ & $1$    & $1$ & $0$  & $13$  & yes \\
+generic  & $13$ & $5851$ & $2341$ & $5$ & $10$ & $211$ & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Folding laws and cyclic rotation}
+
+\begin{theorem}[One-tap and two-tap folding]\label{thm:fold}
+For $q = 2^W - c$, written additively as $q + c = 2^W$, every limb pair reduces by
+\begin{equation}\label{eq:onetap}
+a\cdot 2^W + b = (a c + b) + a q,
+\end{equation}
+and for a two-tap modulus $q = 2^W - (2^j + c)$ the same identity holds with composite offset
+$2^j + c$.
+\end{theorem}
+
+\begin{proof}
+Identity \eqref{eq:onetap} is \texttt{one\ib\_tap\ib\_solinas\ib\_folding} (Leaf~4); the
+two-tap case \texttt{two\ib\_tap\ib\_solinas\ib\_folding} specialises the offset to $2^j + c$.
+Both are confirmed over random limbs in Tier~C.
+\end{proof}
+
+\begin{theorem}[Mersenne cyclic rotation]\label{thm:rotation}
+Let $A\cdot 2^r = 2^W$ and split $X = \mathrm{hi}\cdot A + \mathrm{lo}$. Then
+\begin{equation}\label{eq:rotation}
+2^r X + \mathrm{hi} = \mathrm{hi}\cdot 2^W + (\mathrm{lo}\cdot 2^r + \mathrm{hi}),
+\end{equation}
+so modulo the Mersenne modulus $2^W - 1$ multiplication by $2^r$ is the end-around bit rotation
+$\mathrm{lo}\cdot 2^r + \mathrm{hi}$, creating no new carry variable.
+\end{theorem}
+
+\begin{proof}
+Identity \eqref{eq:rotation} is \texttt{mersenne\ib\_cyclic\ib\_rotation} (Leaf~4), confirmed
+in Tier~C. A sub-width truncation to $s < W$ bits leaves $2^W = 2^s t$
+(\texttt{truncated\ib\_modulus\ib\_congruence}), so $q \equiv -c \pmod{2^s}$ is a unit and no
+refutation can be produced below the full carry width.
+\end{proof}
+
+\subsection{The two-generator Crandall ring ideal}
+
+Lift $\PP^2(\F_q)$ into the Crandall radix ring $\cR_d = \Z[T]/(T^d - c')$
+\cite{crandall1992method,crandall2005prime} with limb width $w \le W$, degree $d \ge 2$,
+shift $r = d w - W \ge 0$, and $2^r q = (2^w)^d - c'$, so that $c' = 2^r c$ and folding
+$T^d \mapsto c'$ strips the archimedean quotient algebraically.
+
+\begin{theorem}[Fold and division identities in $\cR_d$]\label{thm:ring}
+Over any commutative ring and any degree $d \ge 2$, for $P(T) = \sum_{i=0}^{d} p_i T^i$ and any
+specialisation point $t$:
+\begin{align}
+a\cdot T^d + b &= (a c' + b) + a (T^d - c'), \label{eq:ringfold}\\
+P(T) - P(t) &= (T - t) \sum_{i=1}^{d} p_i \sum_{j=0}^{i-1} T^j t^{i-1-j} . \label{eq:ringdiv}
+\end{align}
+The quotient in \eqref{eq:ringdiv} has degree $d - 1$, so the specialisation generator
+$T - 2^w$ carries all evaluation data.
+\end{theorem}
+
+\begin{proof}
+Immediate from $T^i - t^i = (T - t)\sum_{j=0}^{i-1} T^j t^{i-1-j}$. The cubic case ($d = 3$)
+is formalised over an abstract \texttt{CRing} as \texttt{fold\ib\_congruence\ib\_in\ib\_ring}
+and \texttt{cubic\ib\_division\ib\_identity} (Leaf~5), and both $d = 3$ and $d = 6$ are
+verified by exact synthetic division in Tier~C (\texttt{test\ib\_crandall\ib\_ring\ib\_ideal}).
+\end{proof}
+
+\begin{theorem}[Two-generator Solinas--Crandall ring ideal law]\label{thm:bezout}
+Let $H(T) \in \Z[T]$ be an unshifted folded radix-$2^w$ collision polynomial satisfying
+$H(2^w) = \kappa q$ ($\kappa \in \Z$), and set $P(T) := 2^r H(T)$ so that at $t = 2^w$,
+$P(t) = \kappa (2^r q) = \kappa (t^d - c')$. Then $P$ decomposes identically in the
+two-generator ideal $\langle T^d - c',\, T - t \rangle \subset \Z[T]$:
+\begin{equation}\label{eq:bezout}
+P(T) = \kappa (T^d - c') + (T - t)\, C_{\mathrm{limb}}(T),
+\end{equation}
+with explicit inter-limb carry polynomial
+$C_{\mathrm{limb}}(T) = \sum_{i=1}^{d} p_i \sum_{j=0}^{i-1} T^j t^{i-1-j}
+- \kappa \sum_{j=0}^{d-1} T^j t^{d-1-j}$ (degree $\le d - 1$).
+\end{theorem}
+
+\begin{proof}
+Substitute \eqref{eq:ringdiv} for $P(T) - P(t)$, replace $P(t)$ by $\kappa(t^d - c')$, and
+regroup using $t^d - T^d = -(T - t)\sum_{j=0}^{d-1} T^j t^{d-1-j}$. The $d = 3$ identity is
+formalised as \texttt{two\ib\_generator\ib\_bezout\ib\_decomposition} (Leaf~5), and Tier~C
+(\texttt{test\ib\_crandall\ib\_ring\ib\_ideal}) verifies \eqref{eq:bezout} across $3{,}072$
+non-trivial colliding pairs ($d = 3$ and $d = 6$) with $0/3{,}072$ polynomial vanishings of
+$C_{\mathrm{limb}}$.
+\end{proof}
+
+Notice a subtle $2$-adic point: whenever $r = d w - W \ge 1$ (which holds on all three rows of
+Table~\ref{tab:crandall}), the shifted radix offset $c' = 2^r c$ is \emph{even} and therefore
+not invertible modulo $2^w$. Low-limb carry recovery operates instead on the \emph{unshifted}
+collision polynomial $H(2^w) = \kappa q = \kappa(2^W - c)$ before multiplying by $2^r$: since
+$w \le W$, reducing $H(2^w) = \kappa(2^W - c)$ modulo $2^w$ gives
+$h_0 := H(0) \equiv -c \kappa \pmod{2^w}$ with the \emph{odd} Solinas offset
+$c \in (\Z/2^w\Z)^\times$.
+
+\begin{theorem}[Exact dyadic low-limb carry recovery]\label{thm:recovery}
+Let $c$ be the odd unshifted Solinas offset with dyadic inverse $c^{-1}$ modulo $2^w$
+(witnessed by $c\,c^{-1} = 1 + 2^w e$), and let the constant limb $h_0 = H(0)$ of the
+unshifted collision $H(2^w) = \kappa(2^W - c)$ ($w \le W$) satisfy $h_0 + c\kappa = 2^w s$.
+Then
+\begin{equation}\label{eq:recovery}
+\kappa + c^{-1} h_0 = 2^w\bigl(s c^{-1} - e \kappa\bigr),
+\qquad\text{i.e.}\qquad \kappa \equiv -c^{-1} h_0 \pmod{2^w},
+\end{equation}
+so a single $w$-bit multiplication recovers $\kappa \bmod 2^w$ with no search, and centred
+reduction recovers the exact signed integer $\kappa$ whenever $|\kappa| < 2^{w-1}$.
+\end{theorem}
+
+\begin{proof}
+Formalised as \texttt{dyadic\ib\_low\ib\_limb\ib\_recovery} (Leaf~5) by substituting
+$h_0 = 2^w s - c\kappa$ and $c c^{-1} = 1 + 2^w e$. Tier~C
+(\texttt{test\ib\_crandall\ib\_ring\ib\_ideal}) extracts the actual constant limb $h_0 = H(0)$
+from folded colliding pairs across all six rows of Table~\ref{tab:crandall}, verifying $100\%$
+congruence modulo $2^w$ on every pair and $512/512$ exact signed-integer recovery on every
+Solinas row (where $|\kappa| \le 15 < 2^{w-1}$), against $8/512$, $2/512$, and $0/512$ on the
+matched generic dense primes (where $|\kappa|$ reaches $1.63 \times 10^{15}$, a
+$1.36 \times 10^{14}\times$ separation at $H = 32$). In an expanded $12$-rung empirical Solinas
+sweep ($12 \times 512 = 6{,}144$ pairs), the per-instance maxima $\max|\kappa_{\mathrm{2list}}|$
+lay in $[11, 105]$ with $0/6{,}144$ polynomial vanishings.
+\end{proof}
+
+\begin{theorem}[Positive Minkowski limb-height excess]\label{thm:excess}
+Reduced limb norms scale as $2^{(2/3)w}$, so a bilinear product has limb height $2^{(4/3)w}$
+against the single-limb ceiling $2^{w}$; scaling exponents by $3$, the excess is exactly
+$4w - 3w = w > 0$ for all $w \ge 1$. Hence the inter-limb carry polynomial
+$C_{\mathrm{limb}}$ across $(T - 2^w)$ is necessarily nonzero, and annihilating the carry on
+$[-K, K]$ by the polynomial method expands symmetric tensor rank to $\binom{r_1 + 2K}{2K} =
+2^{61.1}$ at $H = 24$ and $2^{75.5}$ at $H = 32$, far above $2^{0.50 H}$.
+\end{theorem}
+
+\begin{proof}
+The exact excess $4w - 3w = w$ and strictness $3w < 4w$ are formalised as
+\texttt{limb\ib\_height\ib\_excess} (Leaf~5). The tensor-rank blow-up is the Tier~B estimate.
+\end{proof}
+
+\subsection{Multi-prime CRT white-noise and the GLV stabilizer}\label{sec:crt}
+
+Two empirical benchmark observations confirm that the Crandall gain is confined to the integer
+carry and does not leak into the residue structure. First, reducing the carry
+$\kappa_{L,R} = \langle \tilde u, \tilde v\rangle\, q^{-1} \bmod M_{\mathrm{CRT}}$ across
+neighbour moduli $M_{\mathrm{CRT}} \mid (2^W - 1)$ gives measured total-variation distance
+$0.02$--$0.12$ from uniform on both Solinas and generic primes, because
+$\sigma(\kappa_{L,R}) \sim q^{1/3} \gg M_{\mathrm{CRT}}$ wraps uniformly around every auxiliary
+modulus below $q^{1/3}$; the three-list Semaev carry \cite{semaev2004summation} grows to
+$\Theta(q)$, matching the Minkowski floor $3\cdot\tfrac23 - 1 = 1$. Second, the automorphism
+group $\mu_6 = \mathrm{Aut}(E_7)$ contributes only the antipodal negation $\{\pm 1\}$ as a
+constant-index stabilizer of a centred short interval: Gauss reduction of the GLV lattice
+$\cL_\lambda = \{(a, b) : a + b\lambda \equiv 0 \bmod n\}$ \cite{gallant2001faster} gives
+$\|\mathbf v_1\|_\infty \sim 2^{0.9143 H}$, so the overlap
+$|I_H \cap \lambda^{-1} I_H|/|I_H| \sim 2^{-0.8286 H}$ vanishes. Both are consistent with
+empirical benchmarks at $H = 22$ showing full $\F_2$ quadratic Boolean rank ($821/821$) and
+bitwise mutual information with the secret scalar below $0.003$ bits.
+
+\section{A universal twisted Edwards odd-unit model}\label{sec:edwards}
+
+Prime-order $E_7(\F_q)$ ($q > 3$, $\gcd(q, 63) = 1$) has odd order and hence no $\F_q$-rational
+$2$- or $4$-torsion. Extend scalars to the rank-$6$ finite \'etale $\F_q$-algebra
+\[
+K_6 := \F_q[\alpha, \beta] / (\alpha^3 + 7,\, \beta^2 - 3) \;\cong\; \prod_i L_i,
+\]
+where the factors $L_i / \F_q$ are finite field extensions of degrees dividing $6$ ($K_6$ is a
+single degree-$6$ field whenever $3 \notin (\F_q^\times)^2$ and $-7 \notin (\F_q^\times)^3$, as
+at $q = 1051$). Setting $u_M := \beta(X/\alpha - 1)/3$ and $v_M := \beta Y / 63$ (so that
+$X = \alpha(1 + \beta u_M)$ and $v_M^2 = Y^2 / 1323$, explaining the denominator $1323$ below)
+transforms $Y^2 = X^3 + 7$ into the Montgomery curve \cite{montgomery1987speeding}
+\begin{equation}\label{eq:mont}
+B v_M^2 = u_M^3 + A u_M^2 + u_M, \qquad A = \beta,\qquad B = -21\beta .
+\end{equation}
+Applying the standard Montgomery-to-twisted-Edwards map \cite{bernstein2008twisted}
+\begin{equation}\label{eq:iota}
+\iota : (X, Y) \longmapsto (x, y) := \Bigl(\frac{u_M}{v_M},\; \frac{u_M - 1}{u_M + 1}\Bigr),
+\qquad \iota(\mathcal{O}) := (0, 1),
+\end{equation}
+embeds $E_7(\F_q)$ into the universal twisted Edwards curve
+\begin{equation}\label{eq:edwards}
+E_{a,d} : a x^2 + y^2 = 1 + d x^2 y^2,
+\qquad a := \frac{A + 2}{B} = -\frac{3 + 2\beta}{63},
+\qquad d := \frac{A - 2}{B} = -\frac{3 - 2\beta}{63},
+\end{equation}
+with inverse $u_M = (1 + y)/(1 - y)$, $v_M = u_M / x$, $X = \alpha(1 + \beta u_M)$,
+$Y = 21\beta v_M$. Note that $v_M = 0 \iff Y = 0$ ($2$-torsion) and
+$u_M = -1 \implies [2](u_M, v_M) = (0, 0)$ (exact order $4$ on \eqref{eq:mont}); because
+$E_7(\F_q)$ has odd prime order $n$, neither pole occurs on $E_7(\F_q)$, so $\iota$ is an
+everywhere-defined injective group homomorphism $\iota : E_7(\F_q) \hookrightarrow E_{a,d}(K_6)$.
+The unified twisted Edwards addition law \cite{bernstein2008twisted,hisil2008twisted} is
+\begin{equation}\label{eq:edadd}
+(x_1, y_1) + (x_2, y_2) = \left(\frac{x_1 y_2 + y_1 x_2}{1 + d x_1 x_2 y_1 y_2},\;
+\frac{y_1 y_2 - a x_1 x_2}{1 - d x_1 x_2 y_1 y_2}\right).
+\end{equation}
+
+\begin{theorem}[Odd-unit witnesses]\label{thm:oddunit}
+The denominators occurring in \eqref{eq:mont}--\eqref{eq:edwards} are odd, hence units at every
+$2$-adic precision: $63 = 2\cdot 31 + 1$, $1323 = 2\cdot 661 + 1$, $3969 = 2\cdot 1984 + 1$,
+with $1323 = 63\cdot 21$, $3969 = 63\cdot 63$, and $3\cdot 1323 = 3969$. Since $3 \equiv 3
+\pmod 8$ has no $2$-adic square root, $\beta \notin \Z/2^{64}\Z$; instead, because $63$ and the
+norm numerator $-3$ of Theorem~\ref{thm:params} are both odd, $a$ and $d$ are units in the
+rank-$2$ dyadic extension $(\Z/2^{64}\Z)[\beta]/(\beta^2 - 3)$ with explicit inverses
+$a^{-1} = -1323\, d$ and $d^{-1} = -1323\, a$.
+\end{theorem}
+
+\begin{proof}
+All six integer equalities are \texttt{odd\ib\_unit\ib\_witnesses} (Leaf~6). Multiplying
+$a \cdot (-1323 d) = -(3969/3) a d = -(-3)/3 = 1$ via Theorem~\ref{thm:params} confirms the
+inverses in $(\Z/2^{64}\Z)[\beta]/(\beta^2 - 3)$, verified directly in Tier~C
+(\texttt{test\ib\_twisted\ib\_edwards\ib\_odd\ib\_unit}).
+\end{proof}
+
+\begin{theorem}[Newton--Hensel quadratic convergence]\label{thm:newton}
+Over any commutative ring the Newton step $u' = u(2 - c u)$ satisfies
+\begin{equation}\label{eq:newton}
+1 - c\, u' = (1 - c u)^2 .
+\end{equation}
+Starting from any $u$ with $2 \mid (1 - c u)$, the $2$-adic defect squares at each step
+\cite{hensel1908theorie}, so an odd $c$ acquires an exact inverse modulo $2^{2^j}$ after $j$
+steps; six steps suffice for $64$-bit precision.
+\end{theorem}
+
+\begin{proof}
+Identity \eqref{eq:newton} is \texttt{newton\ib\_hensel\ib\_doubling} (Leaf~6), and six-step
+$64$-bit inversion is verified over random odd $c$ in Tier~C.
+\end{proof}
+
+\begin{theorem}[Universal parameter relations]\label{thm:params}
+Let $\beta^2 = 3$ and $63 a = -(3 + 2\beta)$, $63 d = -(3 - 2\beta)$. Then, with no division,
+\begin{equation}\label{eq:params}
+63(a + d) = -6, \qquad 63^2\, a d = -3, \qquad 63^2 (a - d)^2 = 48,
+\end{equation}
+all independent of the cubic generator $\alpha$, so the model is universal across every simple
+factor of $K_6$ and lifts verbatim to $(\Z/2^s\Z)[\beta]/(\beta^2 - 3)$.
+\end{theorem}
+
+\begin{proof}
+Formalised as \texttt{edwards\ib\_parameter\ib\_sum\ib\_and\ib\_norm} (Leaf~6) and confirmed
+over both $K_6 = \F_{1051^6}$ and $\F_{1000033}$ in Tier~C.
+\end{proof}
+
+\begin{theorem}[Subgroup exception-freeness on $\iota(E_7(\F_q))$ and failure of full-curve completeness]\label{thm:complete}
+Let $E_7(\F_q)$ have odd prime order $n$ with $\gcd(q, 63) = 1$, and set $T := d x_1 x_2 y_1 y_2$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact curve identities:} Over any commutative ring, $(1 + T)(1 - T) = 1 - T^2$,
+$T^2 = (d x_1^2 y_1^2)(d x_2^2 y_2^2)$, and for any two points $(x_1, y_1), (x_2, y_2)$ on
+$a x^2 + y^2 = 1 + d x^2 y^2$,
+\begin{align}
+(a x_1 x_2 + y_1 y_2)(x_1 y_2 + y_1 x_2) &= (x_1 y_1 + x_2 y_2)(1 + T), \label{eq:udplus}\\
+(a x_1 x_2 - y_1 y_2)(x_1 y_2 - y_1 x_2) &= (x_2 y_2 - x_1 y_1)(1 - T). \label{eq:udminus}
+\end{align}
+\item \emph{Impossibility of full-curve completeness:} Because $q \equiv 1 \pmod 3$, $-3$ is
+always a square in $\F_q$, so $a d = -3/63^2$ is always a square in every simple factor $L_i$ of
+$K_6$. Hence the Bernstein--Lange full-curve completeness condition ($a \in (L_i^\times)^2$ and
+$d \notin (L_i^\times)^2$, \cite[Thm.~3.3]{bernstein2008twisted}) never holds on $E_{a,d}(K_6)$.
+In particular, on $p = 1000033 \equiv 1 \pmod{12}$ ($\beta = 877630$), both $a$ and $d$ are
+non-squares while $a d$ is a square, and the explicit on-curve points
+$P_1 = (2, 240589)$ and $P_2 = (83636, 578157)$ in $E_{a,d}(\F_{1000033})$ satisfy
+$1 - d x_1 x_2 y_1 y_2 \equiv 0 \pmod{1000033}$.
+\item \emph{Exception-freeness on the odd prime-order subgroup:} On every simple factor $L$ of
+$K_6$, the four points at infinity of the smooth projective model
+$\widetilde{E}_{a,d} \subset \PP^1 \times \PP^1$ are $\Omega_\pm = ((1:0), (\pm\sqrt{a/d}:1))$
+of exact order $2$ and $\Omega'_\pm = ((\pm 1/\sqrt{d}:1), (1:0))$ of exact order $4$, all
+lying in $\widetilde{E}_{a,d}[4] \setminus \{(0, 1)\}$. For any $P_1, P_2 \in E_{a,d}(L)$,
+$1 \pm T = 0$ implies that either $P_1 + P_2$ or $P_1 - P_2$ belongs to
+$\{\Omega_\pm, \Omega'_\pm\}$. Since $\iota(E_7(\F_q))$ is a subgroup of odd prime order $n$,
+$\iota(E_7(\F_q)) \cap \widetilde{E}_{a,d}[4] = \{(0, 1)\}$, and therefore
+$1 + d x_1 x_2 y_1 y_2 \in K_6^\times$ and $1 - d x_1 x_2 y_1 y_2 \in K_6^\times$ for
+\emph{all} pairs $P_1, P_2 \in \iota(E_7(\F_q))$ (including doubling $P_1 = P_2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 is formalised in Leaf~6 as \texttt{completeness\ib\_denominator\ib\_factorisation} and
+\texttt{edwards\ib\_unified\ib\_dual\ib\_identities}. Part~2 follows from Theorem~\ref{thm:params}
+and quadratic reciprocity for $-3$ when $q \equiv 1 \pmod 3$, with the explicit
+$E_{a,d}(\F_{1000033})$ counterexample verified in Tier~C. For part~3, fix a simple field
+factor $L$ of $K_6$ (odd characteristic, $a, d \in L^\times, a \neq d$) and suppose
+$P_1, P_2 \in E_{a,d}(L)$ satisfy $T = \pm 1$. Replacing $P_2 = (x_2, y_2)$ by $-P_2 = (-x_2, y_2)$
+reverses the sign of $T$ and swaps $P_1 + P_2 \leftrightarrow P_1 - P_2$, so assume without
+loss of generality $T = -1$; then $1 + T = 0$, $1 - T = 2 \neq 0$, and $x_1, x_2, y_1, y_2$
+are all nonzero.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item If $x_1 y_2 + y_1 x_2 \neq 0$, then in \eqref{eq:edadd} the $x$-coordinate of $P_1 + P_2$
+has a pole while $y_3 = (y_1 y_2 - a x_1 x_2)/2$ is finite, so
+$P_1 + P_2 \in \{\Omega_+, \Omega_-\} \subset \widetilde{E}_{a,d}[2] \setminus \{(0, 1)\}$.
+\item If $x_1 y_2 + y_1 x_2 = 0$, set $Q := -P_2 = (-x_2, y_2)$, so $T(P_1, Q) = +1$,
+$1 - T(P_1, Q) = 0$, and $1 + T(P_1, Q) = 2 \neq 0$. If $y_1 y_2 + a x_1 x_2 \neq 0$, then the
+unified formula \eqref{eq:edadd} for $P_1 + Q = P_1 - P_2$ has finite $x$-coordinate and a pole
+in $y$, so $P_1 - P_2 \in \{\Omega'_+, \Omega'_-\} \subset \widetilde{E}_{a,d}[4]$. Otherwise
+$y_1 y_2 + a x_1 x_2 = 0$ as well; combining $x_1 y_2 = -y_1 x_2$, $y_1 y_2 = -a x_1 x_2$, and
+$d x_1 x_2 y_1 y_2 = -1$ gives $y_1^2 = a x_1^2$, $y_2^2 = a x_2^2$, and $d a x_1^2 x_2^2 = 1$.
+Here $x_1 y_1 + x_2 y_2 \neq 0$ (otherwise $x_1^2 = x_2^2$, so $d a x_1^4 = 1$, and the curve
+equation $2 a x_1^2 = 1 + d a x_1^4 = 2$ forces $a x_1^2 = 1$ and hence $d = a$, contradiction).
+By the dual addition law \cite[Thm.~1]{hisil2008twisted} (derived directly from
+\eqref{eq:udplus}--\eqref{eq:udminus}),
+$y(P_1 + Q) = (x_1 y_1 + x_2 y_2)/(x_1 y_2 + y_1 x_2)$ has nonzero numerator and zero
+denominator, so again $P_1 - P_2 \in \{\Omega'_+, \Omega'_-\} \subset \widetilde{E}_{a,d}[4]$.
+\end{itemize}
+Because $\iota(E_7(\F_q))$ is a subgroup of odd prime order $n$, for all
+$P_1, P_2 \in \iota(E_7(\F_q))$ both $P_1 + P_2$ and $P_1 - P_2$ have odd order dividing $n$,
+so neither can lie in $\{\Omega_\pm, \Omega'_\pm\}$. Hence $1 \pm T \neq 0$ in every simple
+factor $L_i$, i.e.\ $1 \pm T \in K_6^\times$. Tier~C
+(\texttt{test\ib\_twisted\ib\_edwards\ib\_odd\ib\_unit}) maps all $1{,}093$ points of
+prime-order $E_7(\F_{1051})$ into $E_{a,d}(K_6)$ and verifies $1{,}250/1{,}250$ unified
+additions and doublings with $0$ denominator zeros. (For comparison, complete prime-order
+Weierstrass addition formulas over $\F_q$ without extending scalars are given in
+\cite{renes2016complete}.)
+\end{proof}
+
+Write $v := y$ for the twisted Edwards $y$-coordinate, which is the Kummer coordinate invariant
+under negation $(x, y) \mapsto (-x, y)$ (neutral element $v = 1$, affine $2$-torsion $v = -1$).
+Notice from \eqref{eq:iota} that the Cayley--Kummer transform $U = (1 + v)/(1 - v)$ is
+precisely the Montgomery abscissa $u_M$.
+
+\begin{theorem}[Cayley--Kummer involution]\label{thm:cayley}
+With $v = y$, the Cayley--Kummer transform $U = (1 + v)/(1 - v)$, written without division as
+$(1 - v) U = 1 + v$, inverts identically to $(U + 1) v = U - 1$. The forward projection is
+therefore a birational involution of the Kummer line, so the monic univariate eliminants
+$F_u(v) = \prod_s (v - v_u(s))$ and $G_u(U) = \prod_s (U - U_u(s))$ carry the identical degree
+$2^u$ (values $2, 4, 8$ at $u = 1, 2, 3$).
+\end{theorem}
+
+\begin{proof}
+The inversion is \texttt{cayley\ib\_kummer\ib\_inversion} (Leaf~6). Tier~C
+(\texttt{test\ib\_cayley\ib\_kummer\ib\_inversion}) builds both monic univariate eliminants
+$F_u(v), G_u(U) \in K_6[T]$ on $\iota(E_7(\F_{1051}))$ at $u = 1, 2, 3$, verifying distinctness
+of all $2^u$ roots and exact degrees $2, 4, 8$.
+\end{proof}
+
+Because \eqref{eq:edadd} has no Weierstrass slope wire $\Lambda_0$ and $s_0 A_0 = (s_0 a_x, a_y)$,
+clearing denominators in $P_0 + s_0 A_0 = P_1$ at $u = 1$ yields two \emph{linear} equations in
+the single variable $s_0$, dropping the horizon-one Macaulay refutation degree from $D = 2$ to
+$D = 1$ ($2$ monomials $\{s_0, 1\}$, full rank $2$ on every inconsistent pair and rank $1$ on
+every consistent pair, verified live in Tier~C). In empirical $u = 2$ benchmarks, structured
+instances require $D = 3$ with identical echelon rank $70$ on dynamical and arbitrary point
+sets, while the degenerate circle control $d = 0$ refutes at $D = 2$.
+
+\subsection{Forward eliminant degree and the orbifold companion}\label{sec:orbifold}
+
+The forward univariate projection $v_0 \mapsto v_u$ of the Edwards model has bidegree $(4, 2)$
+and resultant degree $2^u$ ($2, 4, 8$ at $u = 1, 2, 3$), matching the Cayley--Kummer degree of
+Theorem~\ref{thm:cayley} while losing backward $(2, 2)$ symmetry to the $2$-torsion point
+$(0, -1)$. Maintaining an oriented binary-step rational univariate eliminant keeps the degree
+strictly below an unoriented three-way elimination tower of degree $3^u$ ($2^{j+1} < 3^{j+1}$,
+with audit row $2^9 = 512 < 19683 = 3^9$; arithmetic comparison
+\texttt{oriented\ib\_degree\ib\_collapse}, Leaf~2). Nevertheless, degree doubling per bit
+forces any one-dimensional eliminant tower to obey
+$\tilde\Theta(2^{u/2} + 2^{H - u/2}) \ge \Omega(2^{0.50 H})$, placing the balanced optimum at
+$u = H$, the meet-in-the-middle exponent.
+
+The constructive companion to these algebraic obstructions is the canonical $C_2$-orbifold walk
+on $E_7/\{\pm 1\}$. Defining the involution step $\Delta(x, y) = +J_{r(x)}$ for $y \le (q-1)/2$
+and $-J_{r(x)}$ otherwise satisfies $(-P) + \Delta(-P) = -(P + \Delta(P))$ identically (verified
+across all $1{,}092$ nonzero points of $E_7(\F_{1051})$ in Tier~C,
+\texttt{test\ib\_scalar\ib\_recovery\ib\_parity}), so antipodal points merge, and a
+deterministic minimum-$x$ door escape clears period-two traps ($72/72$ two-cycles escaped in
+Tier~C) and abelian parallelogram cycles. In empirical $15$-rung scaling benchmarks
+\cite{pollard1978monte,vanoorschot1999parallel,galbraith2013computing}, the resulting
+$O(H)$-word certificate (zero stored half-chain leaves) converges to the $0.50\,H$ baseline
+(measured $0.4948\,H$ fit, $0.50\,H$ top-three) without crossing below it, and matches the
+Kuhn--Struik $\Theta(\sqrt{N/K})$ multi-target law \cite{kuhn2001random} under growing batches
+$K(H) \sim 2^{0.33 H}$.
+
+\section{Structural synthesis: constant factors versus asymptotics}\label{sec:synthesis}
+
+The four mechanisms of Sections~\ref{sec:secant}--\ref{sec:edwards} isolate the exact boundary
+at which special prime shape stops helping. Completing the secant ideal lowers the refutation
+degree by one at $u = 1, 2, 3$ on non-antipodal endpoints but leaves the full-rank Walsh--Pad\'e
+obstruction intact; the half-degree projective tuple is unique and nowhere-vanishing on the
+audited horizons, but its two-shell span is exponential and admits no sub-$2^k$ factorisation
+across any balanced cut; dyadic Hensel projection caps the Boolean degree at $\min(k, \ell - 1)$
+but the Parseval carry width blocks asymptotic truncation; and the Crandall ring ideal
+compresses the integer carry by $> 10^{14}\times$ in constant while leaving the Minkowski
+height excess, hence the inter-limb carry polynomial, strictly nonzero.
+
+\begin{theorem}[Equal-memory split floor]\label{thm:floor}
+For any split $a + b = m$ of a half-chain of length $m$ into level-zero advice $2^a$ and
+dynamic certificate work $2^b$, the product is conserved, $2^a\cdot 2^b = 2^m$, and
+$m \le 2a$ or $m \le 2b$; hence $\max(2^a, 2^b) \ge 2^{\lceil m/2\rceil}$.
+\end{theorem}
+
+\begin{proof}
+Both conclusions are formalised as \texttt{balanced\ib\_split\ib\_floor} (Leaf~2): the product
+by the additive power law and the disjunction by the trichotomy $a \le b$ or $b \le a$.
+\end{proof}
+
+Across matched Solinas and generic dense primes, every finite-field invariant agrees to
+measured precision, with Crandall--Solinas folding providing only a constant-factor arithmetic
+speedup. The self-contained recovery in Tier~C (\texttt{test\ib\_scalar\ib\_recovery\ib\_parity})
+exhibits identical baby/giant table sizes $2^{H/2}$ on both prime families, witnessing
+Theorem~\ref{thm:floor}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Crandall radix-ring carry separation at folded radix $2^w$, degree $d$, and shift
+$r = dw - W$ ($512$ non-trivial colliding pairs per row). Structured Solinas primes keep
+$|\kappa|$ small with $100\%$ exact signed-integer low-limb recovery from $h_0 = H(0)$ via odd
+$c$, while matched generic dense primes grow $|\kappa|$ by up to $1.36 \times 10^{14}\times$;
+$0/3{,}072$ inter-limb carry polynomials vanish. Computed live in Tier~C
+(\texttt{test\ib\_crandall\ib\_ring\ib\_ideal}).}
+\label{tab:crandall}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+family & $H$ & $W$ & $(d, w, r)$ & $\max|\kappa|$ & exact dyadic recovery & $C_{\mathrm{limb}} \equiv 0$ \\
+\midrule
+Solinas & $12$ & $22$ & $(3, 8, 2)$  & $15$                   & $512/512$ & $0/512$ \\
+generic & $12$ & $22$ & $(3, 8, 2)$  & $1.73\times 10^{5}$    & $8/512$   & $0/512$ \\
+Solinas & $24$ & $44$ & $(3, 15, 1)$ & $11$                   & $512/512$ & $0/512$ \\
+generic & $24$ & $44$ & $(3, 15, 1)$ & $2.37\times 10^{9}$    & $2/512$   & $0/512$ \\
+Solinas & $32$ & $59$ & $(6, 10, 1)$ & $12$                   & $512/512$ & $0/512$ \\
+generic & $32$ & $59$ & $(6, 10, 1)$ & $1.63\times 10^{15}$   & $0/512$   & $0/512$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:crandall} quantifies the constant-factor nature of the Crandall gain, while
+Table~\ref{tab:scaling} summarises the empirical multi-rung operation-count exponents across
+all six mechanism families (each converging to or above the $0.50\,H$ baseline with a
+Solinas-versus-generic exponent gap below $5 \times 10^{-3}\,H$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Consolidated empirical multi-rung certificate scaling (zero stored half-chain leaves)
+by mechanism family, reported as the measured operation-count exponent in $H$. All families
+remain at or above the equal-memory baseline $0.50\,H$ with a negligible Solinas-versus-generic
+exponent gap.}
+\label{tab:scaling}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+mechanism family & operation exponent & Solinas vs.\ generic gap \\
+\midrule
+completed secant \textsf{VP-IPS} (bounded-degree F4) & $1.00\,H$ & $0.0000\,H$ \\
+half-degree projective Walsh / two-shell Veronese & $1.00\,H$ & $0.0000\,H$ \\
+two-shell dyadic Hensel refuter (FWHT-64) & $1.01\,H$ & $0.0000\,H$ \\
+pure-algebraic 1D eliminant (NTT + half-GCD) & $0.69\,H \to 0.60\,H$ & $0.0000\,H$ \\
+Crandall-dyadic $x$-only batch recovery & $0.49\,H$ & $0.0002\,H$ \\
+canonical orbifold ($O(H)$-word, min-$x$ escape) & $0.4948\,H$ & $0.0042\,H$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Lean 4.37.1 formalization and the deterministic verifier}\label{sec:formal}
+
+\subsection{Zero-import bare-kernel formalization}
+
+The six leaves are listed in Table~\ref{tab:lean}. Each is a standalone Lean~4.37.1 file with
+no \texttt{import} statements (implicit \texttt{Init} only), at most $250$ active non-comment
+lines, and a literal empty axiom footprint \texttt{[]} for every public theorem, verified by
+\texttt{\#print axioms} with the bare kernel \texttt{lean} binary; there are no occurrences of
+\texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, or \texttt{ofReduceBool}, and no
+reliance on \texttt{propext}, \texttt{Classical.choice}, or \texttt{Quot.sound}. Every ring
+identity is discharged by a verified multivariate polynomial normaliser over an abstract
+commutative unital ring class \texttt{CRing R}, closing all ring equalities by kernel
+definitional equality.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Zero-import Lean~4.37.1 bare-kernel ledger: $44$ public theorems ($44/44$ cited in the
+text), every file $\le 250$ active lines, literal \texttt{[]} axiom footprint across $100\%$ of
+theorems, $0$ warnings.}
+\label{tab:lean}
+\begin{tabular}{@{}lccc@{\hspace{5pt}}>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+Leaf (\texttt{.lean}) & LOC & Thms & Axioms & Formalized content \\
+\midrule
+\texttt{SecantIdealDegreeDrop}   & $247$ & $7$  & \texttt{[]} & Recentring, antipodal syzygy, secant/det gens, slope elim. \\
+\texttt{ProjectiveWalshTwoShell} & $110$ & $12$ & \texttt{[]} & Pascal fusion, exp.\ dim., Nisan/split floors, deficit \\
+\texttt{DyadicShellTruncation}   & $194$ & $7$  & \texttt{[]} & Sign/bit expansion, dyadic annihilation, ANF cap \\
+\texttt{SolinasCarryDichotomy}   & $106$ & $7$  & \texttt{[]} & Weight-one, operand split, folding, rotation, non-affine \\
+\texttt{CrandallRingIdeal}       & $208$ & $5$  & \texttt{[]} & Ring fold, cubic division, Bezout, low-limb recovery, excess \\
+\texttt{TwistedEdwardsOddUnit}   & $239$ & $6$  & \texttt{[]} & Odd units, Newton--Hensel, params, dual id., Cayley \\
+\midrule
+\textbf{Total ($6$ zero-import leaves)} & $\mathbf{1{,}104}$ & $\mathbf{44}$ & \texttt{[]} & \textbf{$0$ errors, $0$ warnings, $0$} \texttt{sorry}\textbf{/}\texttt{axiom} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Standalone deterministic verifier}
+
+The verifier \texttt{verify\ib\_secant\ib\_vpips\ib\_projective\ib\_walsh\ib\_solinas.py} uses
+only the Python standard library, replaces every bare \texttt{assert} with an explicit
+\texttt{check(cond, msg)} guard (verified by AST scan, so it runs identically under
+\texttt{python3 -O}), and executes $221{,}103$ non-circular checks in under $30$ seconds,
+writing \texttt{secant\ib\_vpips\ib\_projective\ib\_walsh\ib\_solinas\ib\_receipt.json} with
+\texttt{"all\ib\_passed": true}. Its eleven suites independently re-derive:
+the symbolic secant-ideal identities \eqref{eq:g4}--\eqref{eq:antisyz} over $\Q$, forward and
+backward secant vanishings on $E_7(\F_{1051})$, and the $40{,}320/0$ branch-exception audit;
+explicit sparse Macaulay matrices for $I_{u,\mathrm{sec}}$ and $I_{u,\mathrm{quad}}$ at
+$u = 1, 2, 3$ plus the $u = 1$ antipodal $P_1 = -P_0$ obstruction;
+the Table~\ref{tab:twoshell} dimensions and live Veronese pullback ranks ($9/10, 34/35, 125/126$
+vs $10/10, 35/35, 126/126$) over distinct $\mu_6$-cosets with adjacent-shell sign recovery and
+the $\mathbb{G}_a$ rank-$2$ control;
+all six rows of Table~\ref{tab:walshrank} ($\mathbb{G}_a, \mathbb{G}_m, E_7$) on anchored
+$\Sigma_u$ over $E_7(\F_{3271})$, exact two-shell support of $(D, N_X, N_Y)$, Nisan half-split
+ranks ($4/4, 8/8, 16/16$), and the unanchored odd-trajectory degeneracy ($14, 60, 250$);
+the unified sign-to-bit ANF cap $\min(k, \ell - 1)$ and centred integer lift carries
+\eqref{eq:walshcarry};
+one-tap/two-tap folding, Mersenne rotation, odd weight-one dichotomy, and full-adder
+non-affineness;
+the live bit-blasted $\F_2$ Macaulay degree-$2$ audit of Table~\ref{tab:mersenne};
+all six rows of Table~\ref{tab:crandall} ($3{,}072$ Bezout decompositions, $0$ carry-polynomial
+vanishings, $512/512$ Solinas low-limb recovery, and $1.36 \times 10^{14}\times$ separation);
+Newton--Hensel $64$-bit inversion, $(\Z/2^{64}\Z)[\beta]/(\beta^2 - 3)$ units, the explicit
+$K_6$ isomorphism on all $1{,}093$ points of $E_7(\F_{1051})$ with $1{,}250/1{,}250$ unified
+additions, the $u = 1$ linear Edwards refutation, and the explicit $E_{a,d}(\F_{1000033})$
+off-subgroup zero-denominator counterexample;
+the Cayley--Kummer involution and monic univariate eliminants of degrees $2, 4, 8$;
+and the $C_2$-orbifold involution ($1{,}092/1{,}092$ coalescences, $72/72$ two-cycle escapes)
+alongside matched Solinas-versus-generic equal-memory scalar recovery.
+
+\section{Open directions}\label{sec:open}
+
+The four laws proved here leave two untouched representation classes, recorded clearly outside
+the present scope. First, a non-univariate block-Krylov or bivariate Hankel--Pad\'e
+linear-recurrence certificate over an elliptic divisibility sequence tests consistency along a
+structured index progression without collapsing to a single degree-$2^{u/2}$ univariate
+eliminant; in empirical tests, bivariate Ward--Somos cocycle matrices saturate at full rank
+$2^{u/2}$ on prime-order $E_7$ while collapsing to constant rank on the additive,
+multiplicative, and supersingular controls, leaving open whether any higher-genus or
+non-univariate recurrence structure lowers that rank on $q \equiv 1 \pmod 3$. Second, a lifted
+arithmetic certificate over a non-Boolean Hensel ring $\Z/2^s\Z$ absorbs carries into ring
+arithmetic rather than expanding them into $\F_2$ quadratic variables; empirical word-level
+lifts exhibit $100\%$ prefix survival because $q$ is an odd unit modulo $2^s$ and the step
+carries span $\Theta(2^W)$. Any certificate crossing the $0.50\,H$ floor would require a global
+$\mathrm{poly}(H)$-size non-expanding annihilator outside every representation class studied
+here.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have established, over an arbitrary commutative ring wherever possible and with a literal
+empty axiom footprint across all $44$ public theorems in Lean~4.37.1, the exact structural laws
+of four signed-digit scalar-recovery incidence systems: a completed seven-generator
+pure-quadratic secant ideal with an exact slope-elimination identity and certified
+$u + 2 \to u + 1$ refutation-degree drop away from the antipodal obstruction; a half-degree
+projective Walsh duality law with certified two-shell support, exponential pullback threshold,
+and sharp $\min(k, \ell - 1)$ dyadic Hensel degree cap; a sharp Mersenne-versus-non-Mersenne
+carry dichotomy with a two-generator Crandall ring ideal and exact unshifted low-limb recovery;
+and an explicit $K_6$ twisted Edwards odd-unit model whose unified addition law is provably
+exception-free on the odd prime-order subgroup $\iota(E_7(\F_q))$ despite the arithmetic
+impossibility of full-curve completeness. In each case the special prime shape yields a
+precise constant-factor gain while the governing asymptotic invariant --- Walsh--Pad\'e full
+rank, Nisan half-split saturation, Parseval carry width, or Minkowski limb-height excess ---
+remains intact, and the equal-memory split floor of Theorem~\ref{thm:floor} locates the exact
+balanced meet-in-the-middle boundary for the certificate families studied here.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
