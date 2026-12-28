@@ -1,7 +1,7 @@
 {
   "suite": "Paper_VI_G18_Elliptic_Characters_HGM_Crystalline_Kirillov",
   "status": "PASS",
-  "elapsed_sec": 1.257,
+  "elapsed_sec": 3.058,
   "symbolic_Z_ring": {
     "all_universal_Z_ring_identities_exact": true,
     "general_D_identities_verified": true
@@ -34,6 +34,11 @@
           25
         ]
       ]
+    },
+    "p37_irreducible_cubic_splits_over_Fp_traces": {
+      "9": 11,
+      "3": -1,
+      "1": -10
     }
   },
   "hgm_crystalline_and_anomalous": {

@@ -7,7 +7,7 @@
   2. Universal K_3 = R[u]/(u^3 + b) Two-Descent Halving and [3]P / P Square-Class Identities
      (universal polynomial identity over Z[b, x], Z/2^64 Z, F_p, and 256-bit j=0 curves with
      universal trace Tr_{K_3}(gamma_P) == 1), Radix-3 signed Pell folding (138 -> 69 -> 46
-     primary variables), 7-unit paired Miller weight drop, and (w - 1)w^2 Border-VBP Koszul law.
+     primary variables), and the (w - 1)w^2 Border-VBP Koszul Jacobian-rank upper bound.
   3. Zero-Known-Bit GF(2)-Affine Subgroup Search & Carry-Free Compound-Generator Lifting
      (0 known bit marginals, full Theta(2^H) interval span persistence, exact blind recovery
      on 256-bit j=0 elliptic curves, and block-bipartite multi-bit RREF split tables).

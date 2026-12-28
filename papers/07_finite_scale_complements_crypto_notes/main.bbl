@@ -154,8 +154,13 @@ Jiatu Li and Tianqi Zhong.
 \newblock On the multiplicative complexity of {B}oolean functions.
 \newblock arXiv preprint arXiv:2404.17013, 2024.
 
+\bibitem{liu2026stabilizer}
+Yinchen Liu and Huanyi Zhou.
+\newblock Exponential lower bounds on exact stabilizer rank of magic states.
+\newblock arXiv preprint arXiv:2612.02236 (1 December 2026), December 2026.
+
 \bibitem{mehraban2024quadratic}
-Saeed Mehraban and Mehrdad Tahmasebi.
+Saeed Mehraban and Mehrdad Tahmasbi.
 \newblock Quadratic lower bounds on the approximate stabilizer rank: A
   probabilistic approach.
 \newblock In {\em Proceedings of the 56th Annual ACM Symposium on Theory of
@@ -165,13 +170,6 @@ Saeed Mehraban and Mehrdad Tahmasebi.
 Hammam Qassim, Hakop Pashayan, and David Gosset.
 \newblock Improved upper bounds on the stabilizer rank of magic states.
 \newblock {\em Quantum}, 5:606, 2021.
-
-\bibitem{roetteler2017quantum}
-Martin Roetteler, Michael Naehrig, Krysta~M. Svore, and Kristin Lauter.
-\newblock Quantum resource estimates for computing elliptic curve discrete
-  logarithms.
-\newblock In {\em Advances in Cryptology -- ASIACRYPT 2017}, volume 10625 of
-  {\em Lecture Notes in Computer Science}, pages 241--270. Springer, 2017.
 
 \bibitem{silverman2009arithmetic}
 Joseph~H. Silverman.

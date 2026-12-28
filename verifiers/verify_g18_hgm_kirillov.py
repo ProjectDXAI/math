@@ -456,9 +456,24 @@ def verify_g18_cubic_and_genus2_autocorr() -> dict:
         M_73_18 == [[44, 21], [58, 21]] and M_73_30 == [[44, 21], [17, 25]],
         f"p=73 Hasse-Witt separation mismatch: {M_73_18} vs {M_73_30}",
     )
-    # Also verify p=7, D=1, Q=(1,3) irreducible cubic (0 roots in F_7 -> non-splitting over F_7)
+    # Also verify p=7, D=1, Q=(1,3) (irreducible cubic, F_7-simple charpoly X^6 + 16 X^3 + 343)
+    # and p=37, D=25, Q=(1,10) (irreducible cubic t^3 - 3t - 28 over F_37, yet charpoly
+    # X^6 - 110 X^3 + 37^3 splits over Q into the Frobenius polynomials of y^2 = x^3 + B, B in {9,3,1}).
     cQ_7 = (2 + 4 * 1 * modinv(1, 7)) % 7
     require([al for al in range(7) if (pow(al, 3, 7) - 3 * al - cQ_7) % 7 == 0] == [], "Expected 0 roots at p=7, D=1, Q=(1,3)")
+    cQ_37 = (2 + 4 * 25 * modinv(1, 37)) % 37
+    require(cQ_37 == 28 and [al for al in range(37) if (pow(al, 3, 37) - 3 * al - cQ_37) % 37 == 0] == [], "Expected 0 roots at p=37, D=25, Q=(1,10)")
+    X_sym = sp.Symbol("X")
+    require(sp.Poly(X_sym**6 + 16 * X_sym**3 + 7**3, X_sym).is_irreducible, "p=7 charpoly should be irreducible over Q")
+    require(
+        sp.expand((X_sym**2 - 11 * X_sym + 37) * (X_sym**2 + X_sym + 37) * (X_sym**2 + 10 * X_sym + 37) - (X_sym**6 - 110 * X_sym**3 + 37**3)) == 0,
+        "p=37 charpoly factorization mismatch",
+    )
+    aps_37 = {}
+    for B_ec in (9, 3, 1):
+        cnt = 1 + sum(1 if (x**3 + B_ec) % 37 == 0 else (2 if legendre((x**3 + B_ec) % 37, 37) == 1 else 0) for x in range(37))
+        aps_37[B_ec] = 38 - cnt
+    require(aps_37 == {9: 11, 3: -1, 1: -10}, f"p=37 elliptic trace mismatch: {aps_37}")
 
     return {
         "cubic_A3_total_orbits_exact": total_orbits,
@@ -468,6 +483,7 @@ def verify_g18_cubic_and_genus2_autocorr() -> dict:
         "quadratic_A2_genus2_HQ_matches": quad_matches,
         "hasse_witt_reciprocal_row2_checks": hw_recip_checks,
         "p73_row1_shared_row2_distinct": {"tau18": M_73_18, "tau30": M_73_30},
+        "p37_irreducible_cubic_splits_over_Fp_traces": aps_37,
     }
 
 

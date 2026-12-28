@@ -351,7 +351,7 @@ def verify_poisson_dual_above_W2() -> dict:
                 "K": K,
                 "L": L,
                 "p_over_W2": round(p / float(W * W), 4),
-                "op_ratio_W_over_K": round(W / float(K), 2),
+                "term_ratio_W_over_K": round(W / float(K), 2),
                 "energy_frac": round(energy_frac, 4),
                 "emp_corr": round(emp_corr, 4),
                 "theory_corr": round(theory_corr, 4),

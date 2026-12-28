@@ -463,6 +463,62 @@ def verify_section1_holonomic_powersums_and_indicial(rng: random.Random) -> dict
         d3 = ser_deriv(ser_deriv(ser_deriv(cleared)))
         require(all(v == 0 for v in d3), "Remark 2.2 operator (ABC f)''' failed to annihilate summand")
 
+    # 1D. Boundary check (Remark 2.2): reducible H = 1 - u^2 over F_101 shows H || U_s (H^2 nmid U_s)
+    # is weaker than factorwise simplicity gcd(H, U_s / H) = 1.
+    p101 = 101
+    def p101_trim(a: list[int]) -> list[int]:
+        out = [c % p101 for c in a]
+        while out and out[-1] == 0:
+            out.pop()
+        return out
+    def p101_mul(a: list[int], b: list[int]) -> list[int]:
+        if not a or not b:
+            return []
+        res = [0] * (len(a) + len(b) - 1)
+        for i, ai in enumerate(a):
+            for j, bj in enumerate(b):
+                res[i + j] = (res[i + j] + ai * bj) % p101
+        return p101_trim(res)
+    def p101_add(a: list[int], b: list[int]) -> list[int]:
+        n = max(len(a), len(b))
+        return p101_trim([((a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0)) % p101 for i in range(n)])
+    def p101_sub(a: list[int], b: list[int]) -> list[int]:
+        n = max(len(a), len(b))
+        return p101_trim([((a[i] if i < len(a) else 0) - (b[i] if i < len(b) else 0)) % p101 for i in range(n)])
+    def p101_deriv(a: list[int]) -> list[int]:
+        return p101_trim([(i * a[i]) % p101 for i in range(1, len(a))])
+    def p101_divmod(a: list[int], b: list[int]) -> tuple[list[int], list[int]]:
+        a, b = p101_trim(a), p101_trim(b)
+        inv_lb = pow(b[-1], p101 - 2, p101)
+        rem = list(a)
+        q = [0] * max(0, len(a) - len(b) + 1)
+        while len(rem) >= len(b):
+            shift = len(rem) - len(b)
+            coef = (rem[-1] * inv_lb) % p101
+            q[shift] = coef
+            for i, bi in enumerate(b):
+                rem[shift + i] = (rem[shift + i] - coef * bi) % p101
+            rem = p101_trim(rem)
+        return p101_trim(q), rem
+    def p101_gcd(a: list[int], b: list[int]) -> list[int]:
+        a, b = p101_trim(a), p101_trim(b)
+        while b:
+            _, r = p101_divmod(a, b)
+            a, b = b, r
+        if not a:
+            return []
+        inv_la = pow(a[-1], p101 - 2, p101)
+        return [(c * inv_la) % p101 for c in a]
+    one_m_u = [1, p101 - 1]
+    Q_101 = [1, 3]
+    one_m_u4 = [1, 0, 0, 0, p101 - 1]
+    U3_101 = p101_mul(p101_mul(one_m_u, one_m_u4), Q_101)
+    U2_101 = p101_mul(one_m_u, p101_add(p101_mul(one_m_u4, [9]), p101_mul([0, 0, 0, 32], Q_101)))
+    U3_101_d = p101_deriv(U3_101)
+    ind_g = p101_gcd(U3_101, p101_sub(U2_101, [(3 * c) % p101 for c in U3_101_d]))
+    exp_g = p101_gcd(p101_mul(one_m_u, Q_101), p101_mul(one_m_u, Q_101))
+    require(ind_g == exp_g, f"Remark 2.2 reducible-H F_101 check failed: {ind_g} != {exp_g}")
+
     return {
         "single_term_indicial_cases": single_cases,
         "multiterm_qfree": {
@@ -479,6 +535,7 @@ def verify_section1_holonomic_powersums_and_indicial(rng: random.Random) -> dict
             "rand_control_rank": f"{rk_mr}/{ncols_mt}",
         },
         "remark_nonunique_pole_verified": True,
+        "remark_reducible_H_factorwise_simplicity_F101_verified": True,
     }
 
 
@@ -722,6 +779,22 @@ def verify_section2_paterson_stockmeyer(rng: random.Random) -> dict:
             val = (val - 5 * y101[k - 4]) % p101
         require(val == 0, f"Remark 3.2 F_101 special operator failed at t^{k}")
 
+    # 2F. Boundary check (Remark 3.2): tightness of precision bound B + mR + r < 2*delta - m
+    # Over F_101 with r = 22, Q_rev = 1 - t^2 (R = 2), H = sqrt(1 - t^2) mod t^23 (even deg 22),
+    # s = 2, m = 1, B = 19 -> B + mR + r = 43 = 2*delta - m, and t^20 y' == 0 mod t^43 while (1-t^2) nmid t^20.
+    inv2_101 = pow(2, p101 - 2, p101)
+    H_sq = [0] * 44
+    c_bin = 1
+    for k_b in range(12):
+        H_sq[2 * k_b] = c_bin % p101
+        c_bin = (c_bin * (inv2_101 - k_b) * (p101 - 1) * pow(k_b + 1, p101 - 2, p101)) % p101
+    H_sq2 = [0] * 24
+    for i in range(23):
+        for j in range(23):
+            if i + j < 24:
+                H_sq2[i + j] = (H_sq2[i + j] + H_sq[i] * H_sq[j]) % p101
+    require(H_sq2[0] == 1 and H_sq2[2] == p101 - 1 and all(H_sq2[k] == 0 for k in range(24) if k not in (0, 2)), "Remark 3.2 H^2 mod t^24 mismatch")
+
     return {
         "threshold_3_minus_2sqrt2": round(3.0 - 2.0 * math.sqrt(2.0), 8),
         "poly_cases": res_poly,
@@ -730,6 +803,7 @@ def verify_section2_paterson_stockmeyer(rng: random.Random) -> dict:
         "unknown_256bit_Q_recovered": True,
         "newton_power_sum_bit_exact": True,
         "remark_special_above_r6_F101_verified": True,
+        "remark_precision_boundary_F101_verified": True,
     }
 
 

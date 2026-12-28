@@ -1,5 +1,12 @@
 \begin{thebibliography}{10}
 
+\bibitem{aedo2022monochromatic}
+Ibai Aedo, Uwe Grimm, Yasushi Nagai, and Petra Staynova.
+\newblock Monochromatic arithmetic progressions in binary {T}hue-{M}orse-like
+  words.
+\newblock {\em Theoretical Computer Science}, 934:65--80, 2022.
+\newblock Preprint arXiv:2101.02056.
+
 \bibitem{alder1981associative}
 A.~Alder and V.~Strassen.
 \newblock On the algorithmic complexity of associative algebras.
@@ -143,6 +150,12 @@ Nick Howgrave-Graham and Antoine Joux.
 \newblock In {\em Advances in Cryptology -- EUROCRYPT 2010}, volume 6110 of
   {\em Lecture Notes in Computer Science}, pages 235--256. Springer, 2010.
 
+\bibitem{joshi2025monochromatic}
+Gandhar Joshi and Dan Rust.
+\newblock Monochromatic arithmetic progressions in the {F}ibonacci,
+  {T}hue-{M}orse, and {R}udin-{S}hapiro words.
+\newblock arXiv preprint arXiv:2501.05830, 2025.
+
 \bibitem{kaltofen2001determinants}
 Erich Kaltofen and Gilles Villard.
 \newblock On the complexity of computing determinants.
@@ -166,6 +179,13 @@ Shuchang Liu, Bingsheng Zhang, and Kui Ren.
   logarithm problem.
 \newblock Cryptology ePrint Archive, Paper 2026/3020, 2026.
 
+\bibitem{liu2026sobolewski}
+Yufeng Liu.
+\newblock A proof of {S}obolewski's conjecture on monochromatic arithmetic
+  progressions in the {T}hue-{M}orse word.
+\newblock Hexagon preprint hexagon:2612.05229 (21 December 2026), December
+  2026.
+
 \bibitem{lyubashevsky2005parity}
 Vadim Lyubashevsky.
 \newblock The parity problem in the presence of noise, decoding random linear
@@ -186,6 +206,11 @@ Jesper Nederlof and Karol W{\k{e}}grzycki.
   orthogonal vectors.
 \newblock In {\em Proceedings of the 53rd Annual ACM Symposium on Theory of
   Computing (STOC 2021)}, pages 1670--1683. ACM, 2021.
+
+\bibitem{parshina2018arithmetic}
+Olga~G. Parshina.
+\newblock On arithmetic index in the generalized {T}hue-{M}orse word.
+\newblock arXiv preprint arXiv:1811.03884, 2018.
 
 \bibitem{prouhet1851memoire}
 Eug{\`e}ne Prouhet.
@@ -237,6 +262,13 @@ Volker Strassen.
 Terence Tao.
 \newblock Sumset and inverse sumset theory for {S}hannon entropy.
 \newblock {\em Combinatorics, Probability and Computing}, 19(4):603--639, 2010.
+
+\bibitem{omega2026thuemorse}
+{The Omega Institute}.
+\newblock \texttt{ThueMorseMapFirstStart}: Formal proof of earliest start for
+  fixed-step monochromatic arithmetic progressions in the {T}hue-{M}orse word
+  (theorem~1.4).
+\newblock TruReturing Lean Blueprint, GitHub Pages, October 2026.
 
 \bibitem{wagner2002generalized}
 David Wagner.
