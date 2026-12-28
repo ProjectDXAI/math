@@ -1,0 +1,920 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Equicharacteristic Gauss-Manin Closure, Buium-Witt Towers, Finite-Field Weierstrass Heat Equations, Rank-3 Appell-Lerch BVPs, Atkin-Ruelle Unitarity, and Pole-Laurent Recovery},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+\setlist{topsep=1.5pt,itemsep=1pt,parsep=0pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{5.5pt plus 2pt minus 2pt}%
+  \setlength\belowdisplayskip{5.5pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{3.5pt plus 2pt minus 1pt}%
+  \setlength\belowdisplayshortskip{3.5pt plus 2pt minus 1pt}%
+}
+\makeatother
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\qsecp}{q_{256}}
+\newcommand{\ub}{\_\allowbreak}
+
+\title{\Large\textbf{Equicharacteristic Gauss--Manin Closure, Buium--Witt Towers,}\\
+\Large\textbf{Finite-Field Weierstrass Heat Equations, Rank-$3$ Appell--Lerch}\\
+\Large\textbf{BVPs, Atkin--Ruelle Unitarity, and Pole--Laurent Recovery}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove four linked families of structural theorems in arithmetic geometry, differential algebra, and finite-field elliptic boundary value problems (BVPs) on ordinary $j=0$ curves $E_b : y^2 = x^3 + b$ over prime fields $\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$). Every core algebraic identity and inductive recurrence is formally verified in zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 ($6$ modules, $28$ theorems, each $\le 241$ active lines) and independently verified computationally ($13{,}168$ checks in $3.49\,\mathrm{s}$) up to $256$-bit characteristic:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Equicharacteristic Gauss--Manin Closure vs.\ Mixed-Characteristic Buium--Witt Towers (Sections~\ref{sec:gm_closure}--\ref{sec:buium_witt}):}
+Over $\F_q[\varepsilon]/(\varepsilon^k)$ ($1 \le k \le q$), an explicit polynomial Gauss--Manin ODE on $\A^3_{(x,y,\zeta)}$ closes the canonical $n$-torsion lift of $E_{b,\varepsilon}: y^2=x^3+\varepsilon x+b$ inside $\F_q[x,y,\zeta_{\F_q}]$, characterizing $\zeta_{\F_q}$ via a Triple Equivalence (Kodaira--Spencer, $E_b^\natural$, Barsotti--Weil $\Theta$-log-derivative). Conversely, on the Serre--Tate lift over $\Z/q^r\Z$, the $q$-adic Buium--Witt jets $(\beta_q,\beta_{q,2},\zeta_{q,1})$ split orthogonally from $\zeta_{\F_q}$ in $\mu_6$-eigenspaces ($\omega$ vs.\ $\omega^2$), fail degree-$\le 3$ closure at order~$q^2$, break rational Cauchy displacement, and jump from anomalous ($t_q=1$, Smart dlog) to ordinary ($t_q=-5$, full Pad{\'e} saturation).
+\item \textbf{Finite-Field Weierstrass Heat Equation and Weil $\Theta$-Products (Section~\ref{sec:heat_weil}):}
+A unified pole-residue theorem for $\cH_M[\Phi] = D_P^2\Phi - 4Mx^2\Phi' + M(M-1)x\Phi - 12bM\partial_\varepsilon\Phi$ proves $\cH_{m^2}[\Psi_m]\equiv 0$ for all odd division polynomials ($\gcd(m,q)=1$) and gives an exact Pure-Boundary Heat Residue Defect for $\Pi_L(x)$. When $\gcd(n,q-1)=1$, Barsotti--Weil functions satisfy parameter-free Weil-reciprocity $\Theta$-products ($c_{\mathrm{sign}}=+1$ for all $L$), Baby--Giant duality, and a Frobenius--Fay Cauchy determinant law.
+\item \textbf{Rank-$3$ Appell--Lerch BVPs, Elliptic Gauss Sums, and the $\lambda$-Sobolev Tower (Section~\ref{sec:appell_sobolev}):}
+A rank-$2$ cleared Kronecker--Szeg\H{o} factorization drops $1$-step Appell--Lerch BVP rank from~$4$ to~$3$. Negation antisymmetry forces affine elliptic Gauss sums $C_{\mathrm{aff}}=xy\,C_{\mathrm{odd}}(x^3)$ and ordinary cubic abscissa potentials $G_{1,\omega,\omega^2}=xy\,C_3(x^3)$ to be purely odd, while on anomalous curves ($q=n$) $\Delta_3$ drops rank by~$1$ on $V_{\omega^2}^{\mathrm{odd}}$ onto $c\cdot k\bmod q$. For slope powers $\lambda_k^m$ ($m=1,\dots,5$), the $O(\log n)$ ($m=1,3$) vs.\ obstructed ($m=2,4,5$) boundary is governed by the non-vanishing $3$-cocycle $\delta(\lambda^2)(P,Q,R) = 2(x(Q+R)-x(P+Q))$.
+\item \textbf{Atkin--Ruelle Unitarity, Tate-Fourier Diagonalization, and Pole--Laurent Recovery (Section~\ref{sec:atkin_laurent}):}
+The Atkin--Ruelle Latt{\`e}s transfer operator obeys exact pole pushforwards for $[\sqrt{-3}], [2]$ and characteristic-free finite-order periodicity $\widetilde{\cM}_2^{\ord_n(2)}=I$. On Barreto--Naehrig $j=0$ curves ($k=12$), the char.-$q$ Tate pairing diagonalizes Green and Dirichlet BVPs with full saturation. From an unordered $\Pi_L(x)$ ($L \le (n-1)/4$), a curve-only matrix $\Gamma$ ($\Gamma_{m,m}=2m+2$) extracts odd moments of exact Hankel rank~$2j$ ($h \ge 2j$), blindly recovering $x(G)$ and Prony endpoints, alongside an adjacent-$2$-pole triangle tower and stride-$2$ elimination.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $q \ge 5$ be a prime with $q \equiv 1 \pmod 6$, let $b \in \F_q^\times$, and let
+\begin{equation}\label{eq:Eb}
+E_b : y^2 = x^3 + b
+\end{equation}
+be a smooth Weierstrass elliptic curve of $j$-invariant~$0$ over $\F_q$. Since $q \equiv 1 \pmod 6$, $\F_q^\times$ contains a primitive cube root of unity $\omega$ ($\omega^2 + \omega + 1 = 0$), and $E_b$ is ordinary with complex multiplication by $\Z[\omega]$ generated by the automorphism
+\begin{equation}\label{eq:mu6}
+[\omega](x, y) = (\omega x, y), \qquad [-1](x, y) = (x, -y), \qquad [-\omega](x, y) = (\omega x, -y),
+\end{equation}
+yielding a cyclic $\mu_6$-action on $E_b(\F_q)$. Throughout this paper, $n = \#E_b(\F_q) = q + 1 - t_q$ denotes the group order (taken prime whenever cyclic prime-order hypotheses are stated, with $n > 3$ whenever free $\mu_6$-orbits of size~$6$ and $M_6 = (n-1)/6 \in \Z$ are used, excluding $E_4(\F_7)$ of order $n = 3$; Frobenius trace $t_q$ satisfies $4q = t_q^2 + 3f_q^2$), $G \in E_b(\F_q)\setminus\{\cO\}$ is a generator, $D_P = 2y\,\frac{d}{dx}$ is the translation-invariant derivation dual to $\omega_E = \frac{dx}{2y}$, and $\lambda(P, Q)$ denotes the standard chord or tangent slope of the line through $P$ and $Q$ (so $x(P+Q) = \lambda(P,Q)^2 - x(P) - x(Q)$ and $y(P+Q) = \lambda(P,Q)(x(P) - x(P+Q)) - y(P)$).
+
+A central theme in finite-field arithmetic geometry is the divide between algebraic invariants that close inside a finite coordinate ring and $q$-adic or global invariants that resist low-degree rational representation despite $O(\log n)$ computability. We analyze this divide across equicharacteristic vs.\ mixed-characteristic jet lifts~\cite{katz1973p,messing1972crystals,buium1995differential,buium2005arithmetic}, finite-field Weierstrass heat equations and Weil reciprocity~\cite{frobenius1880addition,weil1940fonctions,fay1973theta}, twisted Appell--Lerch BVPs and chord-slope Sobolev towers~\cite{appell1884fonctions,lerch1892poznamky,zwegers2002mock,rosenlicht1954generalized}, and Latt{\`e}s transfer operators, Tate-pairing harmonic analysis, and pole--Laurent recovery~\cite{milnor2006lattes,barreto2005pairing,miller2004weil,prony1795essai}.
+
+\subsection{Relation to Prior Work and Validity Scope}
+
+Our results are strictly disjoint from Papers~VI~\cite{barton2026paper06} and~XII~\cite{barton2026paper12}:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Separation from Paper~VI~\cite{barton2026paper06}:} Paper~VI treated Halphen--Gauss--Manin $p$-curvature, double-pole $k = p^2$ crystalline stabilization, $G_{18}$ character sums, and Kirillov chord-product factorizations. Here we study equicharacteristic all-orders closure of $E_{b,\varepsilon}$ over $\F_q[\varepsilon]/(\varepsilon^k)$ ($k \le q$), the mixed-characteristic Serre--Tate canonical lift over $\Z/q^3\Z$ with its $\mu_6$-orthogonal Buium--Witt jet tower, and the finite-field WFS heat equation.
+\item \textbf{Separation from Paper~XII~\cite{barton2026paper12}:} Paper~XII studied mod-$q$ Weierstrass zeta Kangaroo walks, non-abelian $H_3/\mathrm{SL}_2$ local-cocycle rigidity, and naive integer-lift Witt-vector ($W_2(\F_q), W_3(\F_q)$) carries. Paper~XXXIV constructs the canonical Serre--Tate lift, proves the $\omega$ vs.\ $\omega^2$ tangent splitting, lowers BVP rank strictly from~$4$ to~$3$ via Appell--Lerch twists, classifies the $\lambda$-Sobolev tower via $\delta(\lambda^2)$, and establishes Atkin--Ruelle unitarity, BN Tate-Fourier diagonalization, and blind pole--Laurent Hankel generator recovery.
+\end{itemize}
+Throughout, we distinguish three levels of scope: (i)~\emph{universal commutative-ring identities} proved over any commutative unital ring $R$ (formalized over \texttt{CR R} in Lean~4.37.1); (ii)~\emph{general prime-field theorems} proved over any prime field $\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$) under explicit hypotheses $\gcd(n,q)=1$, $\gcd(n,q-1)=1$, or $1 \le k \le q$; and (iii)~\emph{concrete exact-arithmetic witnesses} on prime-order $j=0$ curves with $q \in \{163,\allowbreak 349,\allowbreak 547,\allowbreak 823,\allowbreak 2143,\allowbreak 15973,\allowbreak 16381,\allowbreak 16417,\allowbreak 130579,\allowbreak \qsecp\}$, where $\qsecp = 2^{256}-2^{32}-977$ (standard $256$-bit $E_7(\F_{\qsecp})$), $E_7(\F_{547})$ is anomalous ($n=q=547, t_q=1$), $E_7(\F_{823})$ is near-anomalous ($n=829, t_q=-5$), and $E_7(\F_{2143})$ is Barreto--Naehrig ($n=2089, k=12$).
+
+\section{Equicharacteristic All-Orders Gauss--Manin Closure}\label{sec:gm_closure}
+
+Consider the $1$-parameter equicharacteristic Weierstrass deformation of $E_b$:
+\begin{equation}\label{eq:Eb_eps}
+E_{b,\varepsilon} : y^2 = x^3 + \varepsilon x + b, \qquad \Delta_\varepsilon := 4\varepsilon^3 + 27b^2,
+\end{equation}
+defined over the truncated jet ring $A_k := \F_q[\varepsilon]/(\varepsilon^k)$. Since $q \ge 5$ and $q \nmid b$, $\Delta_\varepsilon \in A_k^\times$ is a unit for every $k \ge 1$.
+
+\subsection{The Closed Polynomial Gauss--Manin Vector Field on \texorpdfstring{$\A^3_{(x,y,\zeta)}$}{A3(x,y,zeta)}}
+
+In characteristic zero, differentiating the Weierstrass invariants $(g_2, g_3) = (-4\varepsilon, -4b)$ along the flat Gauss--Manin connection $\nabla_{\partial/\partial\varepsilon}$ on $H^1_{\mathrm{dR}}(E_{b,\varepsilon}/A_k)$ induces a horizontal vector field on the Universal Vectorial Extension $E_{b,\varepsilon}^\natural$~\cite{katz1973p,mazur1974universal} (whose curve tangency on $Y^2 = X^3 + AX + B$ appeared in~\cite[Theorem~3.1(1)]{barton2026paper06}). We record the explicit polynomial form of this system and prove that its algebraic invariants hold universally over $\Z[\tfrac{1}{2}, b, \varepsilon]$.
+
+\begin{theorem}[Universal Gauss--Manin Tangency and Horizontal Preservation]\label{thm:gm_ode}
+Let $R$ be any commutative unital ring in which $2$ and $\Delta_\varepsilon = 4\varepsilon^3 + 27b^2$ are invertible, and consider the polynomial derivation $\partial_\varepsilon$ (written with dots) on $R[x, y, \zeta]$ given by
+\begin{align}
+\Delta_\varepsilon \dot{x} &= 9b(y\zeta + x^2) + 6b\varepsilon + 2\varepsilon^2 x, \label{eq:gm_dx}\\
+\Delta_\varepsilon \dot{y} &= \tfrac{9b}{2}(3x^2 + \varepsilon)\zeta + \bigl(\tfrac{27b}{2}x + 3\varepsilon^2\bigr)y, \label{eq:gm_dy}\\
+\Delta_\varepsilon \dot{\zeta} &= \bigl(\varepsilon^2 - \tfrac{9b}{2}x\bigr)\zeta - \tfrac{9b}{2}y. \label{eq:gm_dz}
+\end{align}
+Then the following identities hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Curve Tangency)} Whenever $y^2 = x^3 + \varepsilon x + b$, one has $2y\dot{y} - (3x^2 + \varepsilon)\dot{x} - x = 0$. In cleared form over \emph{any} commutative unital ring $R$ (without inverting $2$ or $\Delta_\varepsilon$), setting $f' = 3x^2 + \varepsilon$, $\mathrm{dx}_{\mathrm{cl}} = 9b(y\zeta+x^2) + 6b\varepsilon + 2\varepsilon^2 x$, and $\mathrm{dy2}_{\mathrm{cl}} = 9b f' \zeta + (27bx + 6\varepsilon^2)y$,
+\begin{equation}\label{eq:gm_cleared_tangency}
+y\,\mathrm{dy2}_{\mathrm{cl}} = f'\,\mathrm{dx}_{\mathrm{cl}} + \Delta_\varepsilon x.
+\end{equation}
+\item \emph{(Horizontal Group Law, Doubling, and Zeta Coboundary)} For two points $P_1=(x_1,y_1)$ and $P_2=(x_2,y_2)$ on $E_{b,\varepsilon}$ with $x_2 - x_1 \in R^\times$, sum $P_3 = P_1 + P_2 = (x_3,y_3)$, slope $\lambda = (y_2-y_1)/(x_2-x_1)$, and extended coordinates satisfying $\zeta_3 = \zeta_1 + \zeta_2 + \lambda$, the vector field~\eqref{eq:gm_dx}--\eqref{eq:gm_dz} satisfies
+\[
+\dot{x}_3 = \frac{d}{d\varepsilon}(\lambda^2 - x_1 - x_2), \qquad
+\dot{y}_3 = \frac{d}{d\varepsilon}(\lambda(x_1 - x_3) - y_1), \qquad
+\dot{\zeta}_3 = \dot{\zeta}_1 + \dot{\zeta}_2 + \dot{\lambda}.
+\]
+Likewise, in the tangent doubling branch $P_1 = P_2$ with $2y_1 \in R^\times$, $\lambda = (3x_1^2 + \varepsilon)/(2y_1)$, $x_3 = \lambda^2 - 2x_1$, $y_3 = \lambda(x_1 - x_3) - y_1$, and $\zeta_3 = 2\zeta_1 + \lambda$, one has $\dot{x}_3 = \frac{d}{d\varepsilon}(\lambda^2 - 2x_1)$, $\dot{y}_3 = \frac{d}{d\varepsilon}(\lambda(x_1 - x_3) - y_1)$, and $\dot{\zeta}_3 = 2\dot{\zeta}_1 + \dot{\lambda}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), expand $y\,\mathrm{dy2}_{\mathrm{cl}} - f'\,\mathrm{dx}_{\mathrm{cl}}$. The $\zeta$-terms $9by(3x^2+\varepsilon)\zeta - 9b(3x^2+\varepsilon)y\zeta$ cancel identically. Substituting $y^2 = x^3 + \varepsilon x + b$ into the remaining terms gives
+\begin{align*}
+(27bx + 6\varepsilon^2)(x^3 + \varepsilon x + b)
+&= 27bx^4 + 27b\varepsilon x^2 + 27b^2 x + 6\varepsilon^2 x^3 + 6\varepsilon^3 x + 6b\varepsilon^2, \\
+(3x^2 + \varepsilon)(9bx^2 + 6b\varepsilon + 2\varepsilon^2 x)
+&= 27bx^4 + 27b\varepsilon x^2 + 6\varepsilon^2 x^3 + 2\varepsilon^3 x + 6b\varepsilon^2,
+\end{align*}
+whose difference is $(27b^2 + 4\varepsilon^3)x = \Delta_\varepsilon x$; dividing by $\Delta_\varepsilon$ yields $2y\dot{y} - (3x^2+\varepsilon)\dot{x} - x = 0$ (equation~\eqref{eq:gm_cleared_tangency} is formally proved in Lean~4.37.1 as \texttt{gauss\_manin\_curve\_tangency}).
+
+For~(2), work first over $\C$ with $(g_2, g_3) = (-4\varepsilon, -4b)$. Along fixed Betti coordinates $(\alpha_1, \alpha_2) \in \C^2$, the period $u(\varepsilon) = \alpha_1\omega_1(\varepsilon) + \alpha_2\omega_2(\varepsilon)$ and quasi-period $H(\varepsilon) = \alpha_1\eta_1(\varepsilon) + \alpha_2\eta_2(\varepsilon)$ obey the Gauss--Manin system $\Delta_\varepsilon \dot{u} = -\varepsilon^2 u - \frac{9b}{2}H$ and $\Delta_\varepsilon \dot{H} = -\frac{3}{2}b\varepsilon u + \varepsilon^2 H$~\cite{frobenius1880addition,katz1973p}. Direct Laurent differentiation of $x = \wp(u;\varepsilon)$, $y = \frac{1}{2}\wp'(u;\varepsilon)$, and the quasi-period-subtracted Betti section $Z(\varepsilon) := \zeta_W(u(\varepsilon);\varepsilon) - H(\varepsilon)$ satisfies~\eqref{eq:gm_dx}--\eqref{eq:gm_dz} identically. Since $(u, H)$ varies linearly in $(\alpha_1, \alpha_2) \in \C^2$, both addition ($u_3 = u_1 + u_2$, $H_3 = H_1 + H_2$, $Z_3 = Z_1 + Z_2 + \lambda(P_1, P_2)$) and doubling ($u_3 = 2u_1$, $H_3 = 2H_1$, $Z_3 = 2Z_1 + \lambda(P_1, P_1)$) commute with $\partial_\varepsilon$, while $(x, Z) = (\wp(u), \zeta_W(u)-H)$ spans a Zariski-open subset of $\C^2$ as $(\alpha_1,\alpha_2)$ varies. Because each claimed relation is a fixed-degree polynomial identity over $\Z[\tfrac{1}{2}, b, \varepsilon]$ in the algebraically independent coordinates $(x_1, x_2, \zeta_1, \zeta_2)$ (or $(x_1, \zeta_1)$ for doubling) modulo $y_i^2 = x_i^3 + \varepsilon x_i + b$ after clearing $(x_2 - x_1)$ (or $2y_1$), vanishing over $\C$ implies exact vanishing over every commutative ring $R$ with $2\Delta_\varepsilon(x_2 - x_1) \in R^\times$ (respectively $2\Delta_\varepsilon y_1 \in R^\times$).
+\end{proof}
+
+\subsection{All-Orders Algebraic Closure for \texorpdfstring{$1 \le k \le q$}{1 <= k <= q} and the Triple Equivalence of \texorpdfstring{$\zeta_{\F_q}$}{zeta\_Fq}}
+
+Let $E_b(\F_q)$ have prime order $n$ with $\gcd(n, q) = 1$, and let $P = (x, y) \in E_b(\F_q)\setminus\{\cO\}$. Lift $P$ arbitrarily to a point $\tilde{P} \in E_{b,\varepsilon}(A_k)$ modulo $\varepsilon^k$ (for instance $\tilde{x} = x$, $\tilde{y} = \sqrt{x^3 + \varepsilon x + b} \in A_k$). Let $\widehat{E}_{b,\varepsilon}$ be the formal group of $E_{b,\varepsilon}$ over $A_k$ with local parameter $t = -x/y$ (so $t(T) \in \varepsilon A_k$ for every $T \in \ker(E_{b,\varepsilon}(A_k) \to E_b(\F_q))$).
+
+\begin{lemma}[Formal-Group Annihilation by {$[q]$} in Equicharacteristic $q$]\label{lem:formal_q}
+Over $A_k = \F_q[\varepsilon]/(\varepsilon^k)$ in characteristic $q$, the multiplication-by-$q$ endomorphism $[q](t)$ of the formal group $\widehat{E}_{b,\varepsilon}$ lies in $t^q A_k[[t^q]]$. In particular, for every $1 \le k \le q$, the kernel of reduction $\ker(E_{b,\varepsilon}(A_k) \to E_b(\F_q))$ is killed by $[q]$, so
+\begin{equation}\label{eq:canon_eps_lift}
+\tau_\varepsilon(P) := [q]\bigl(\widetilde{[q^{-1}\bmod n]P}\bigr) \in E_{b,\varepsilon}(A_k)
+\end{equation}
+is independent of the choice of lift $\widetilde{Q}$ and is the unique $n$-torsion lift of $P$ to $E_{b,\varepsilon}(A_k)$.
+\end{lemma}
+
+\begin{proof}
+Since $A_k$ is an $\F_q$-algebra, multiplication by $q$ on $E_{b,\varepsilon}$ factors through the relative Frobenius morphism $F: E_{b,\varepsilon} \to E_{b,\varepsilon}^{(q)}$ of inseparable degree $q$, so the formal power series $[q](t)$ is a series in $t^q$ with zero constant term~\cite{silverman2009arithmetic}. For any point $T$ in the kernel of reduction, its local parameter satisfies $t(T) \in \varepsilon A_k$, hence $t(T)^q \in \varepsilon^q A_k = 0$ whenever $k \le q$. Therefore $[q]T = \cO$ in $E_{b,\varepsilon}(A_k)$. If $\tilde{Q}_1, \tilde{Q}_2$ are two lifts of $Q = [q^{-1}\bmod n]P$, then $\tilde{Q}_1 - \tilde{Q}_2$ lies in the kernel of reduction, so $[q]\tilde{Q}_1 = [q]\tilde{Q}_2$. Moreover, $[n]\tau_\varepsilon(P) = [q]([n]\tilde{Q}) = \cO$ because $[n]\tilde{Q}$ reduces to $[n]Q = \cO$.
+\end{proof}
+
+\begin{theorem}[Equicharacteristic All-Orders Gauss--Manin Closure and Triple Equivalence]\label{thm:gm_closure}
+Let $E_b/\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$) have prime order $n$ with $\gcd(n,q)=1$. For any $1 \le k \le q$, write the unique $n$-torsion lift~\eqref{eq:canon_eps_lift} of $P = (x,y) \in E_b(\F_q)\setminus\{\cO\}$ as
+\[
+x(\tau_\varepsilon(P)) = x + \sum_{j=1}^{k-1} \xi_j(P)\,\varepsilon^j, \qquad
+y(\tau_\varepsilon(P)) = y + \sum_{j=1}^{k-1} \upsilon_j(P)\,\varepsilon^j \in A_k.
+\]
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Triple Equivalence of $\zeta_{\F_q}$)} The following three definitions of $\zeta_{\F_q} : E_b(\F_q)\setminus\{\cO\} \to \F_q$ agree identically at every point $P \in E_b(\F_q)\setminus\{\cO\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+\item \emph{Kodaira--Spencer first-order jet:} $\zeta_{\F_q}^{\mathrm{KS}}(P) := (3b\,\xi_1(P) - x^2)/y$.
+\item \emph{Universal Vectorial Extension $E_b^\natural = E_b \times_\lambda \G_a$:} $\zeta_{\F_q}^{\mathrm{UVE}}(P) := -n^{-1} S_n(P) \bmod q$, where $S_k(P)$ is the cumulative chord/tangent slope sum along an addition chain for $[k]P$ satisfying $S_{k+\ell}(P) = S_k(P) + S_\ell(P) + \lambda([k]P, [\ell]P)$.
+\item \emph{Barsotti--Weil $\Theta$-log-derivative} (when $\gcd(n,q-1)=1$): $\zeta_{\F_q}^{\mathrm{BW}}(P) := D_T \log \Theta_T(P) + \lambda(T, -P)$ for any $T \notin \{\cO, \pm P\}$, where $\Theta_T(P) := f_{n,P}(T)^{-n^{-1} \bmod (q-1)}$ for the monic Miller function $\Div(f_{n,P}) = n(P) - n(\cO)$.
+\end{enumerate}
+Furthermore, $\zeta_{\F_q}$ satisfies the coboundary law $\zeta_{\F_q}(P+Q) - \zeta_{\F_q}(P) - \zeta_{\F_q}(Q) = \lambda(P,Q)$, oddness $\zeta_{\F_q}(-P) = -\zeta_{\F_q}(P)$, and $\mu_6$ $\omega^2$-equivariance $\zeta_{\F_q}([\omega]P) = \omega^2 \zeta_{\F_q}(P)$.
+\item \emph{(All-Orders Algebraic Closure)} For every $1 \le k \le q$, the unique $n$-torsion lift $\tau_\varepsilon(P)$ equals the Taylor-series flow of the Gauss--Manin ODE~\eqref{eq:gm_dx}--\eqref{eq:gm_dz} initialized at $(x, y, \zeta_{\F_q}(P))$. Hence every jet coordinate $\xi_j(P), \upsilon_j(P)$ ($1 \le j \le k-1$) lies in the finite polynomial ring $\F_q[x, y, \zeta_{\F_q}]$ (no new transcendental functions appear at any order $j < q$). Explicitly,
+\begin{equation}\label{eq:xi1_xi2}
+\xi_1(P) = \frac{y\zeta_{\F_q}(P) + x^2}{3b}, \qquad
+\xi_2(P) = \frac{x^2\zeta_{\F_q}(P)^2 + 2xy\zeta_{\F_q}(P) + x^3 + b}{12b^2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $(X(\varepsilon), Y(\varepsilon), Z(\varepsilon)) \in A_k^3$ be the unique formal Taylor solution in $A_k = \F_q[\varepsilon]/(\varepsilon^k)$ to the polynomial ODE~\eqref{eq:gm_dx}--\eqref{eq:gm_dz} with initial data $(X(0), Y(0), Z(0)) = (x(P), y(P), \zeta_{\F_q}^{\mathrm{UVE}}(P))$. Since $k \le q$, every factorial $j!$ for $1 \le j \le k-1$ is invertible in $\F_q$, so recursive Taylor integration of~\eqref{eq:gm_dx}--\eqref{eq:gm_dz} is well-defined and produces coefficients purely inside $\F_q[x, y, \zeta_{\F_q}^{\mathrm{UVE}}]$ (because $\Delta_\varepsilon = 27b^2 + 4\varepsilon^3 \in A_k^\times$ and $2, 3, b \in \F_q^\times$).
+
+By Theorem~\ref{thm:gm_ode}(1), $(X(\varepsilon), Y(\varepsilon))$ lies on $E_{b,\varepsilon}(A_k)$. Moreover, the involution $(x,y,\zeta)\mapsto(x,-y,-\zeta)$ preserves~\eqref{eq:gm_dx}--\eqref{eq:gm_dz}, so $\Phi_\varepsilon(-P) = -\Phi_\varepsilon(P)$ for $\Phi_\varepsilon(P) := (X_P(\varepsilon), Y_P(\varepsilon))$. By Theorem~\ref{thm:gm_ode}(2) (both generic addition when $x(P_1)\neq x(P_2)$, so $X_{P_2}-X_{P_1} \in A_k^\times$, and tangent doubling when $P_1=P_2$, since $n$ odd forces $2y(P_1)\neq 0$ and $2Y_{P_1}\in A_k^\times$), whenever $P_3 = P_1 + P_2 \neq \cO$, the elliptic sum $\bigl((X_{P_1}, Y_{P_1}) +_{E_{b,\varepsilon}} (X_{P_2}, Y_{P_2}),\, Z_{P_1}+Z_{P_2}+\lambda_\varepsilon\bigr)$ solves the same ODE with initial data $(x(P_3), y(P_3), \zeta_{\F_q}^{\mathrm{UVE}}(P_3))$. By uniqueness of Taylor solutions in $A_k$, $\Phi_\varepsilon : E_b(\F_q) \to E_{b,\varepsilon}(A_k)$ is a group homomorphism (including $[n-1]P + P = \cO$ via $\Phi_\varepsilon(-P)=-\Phi_\varepsilon(P)$). Hence $[n]\Phi_\varepsilon(P) = \cO$, so by Lemma~\ref{lem:formal_q}, $\Phi_\varepsilon(P) = \tau_\varepsilon(P)$.
+
+Comparing $\varepsilon^1$-coefficients gives $\dot{x}|_{\varepsilon=0} = \frac{9b}{27b^2}(y\zeta_{\F_q}^{\mathrm{UVE}} + x^2) = \frac{y\zeta_{\F_q}^{\mathrm{UVE}} + x^2}{3b} = \xi_1(P)$, proving $\zeta_{\F_q}^{\mathrm{KS}} = \zeta_{\F_q}^{\mathrm{UVE}}$ and the first formula of~\eqref{eq:xi1_xi2}. Differentiating~\eqref{eq:gm_dx} once more at $\varepsilon=0$ via~\eqref{eq:gm_dy}--\eqref{eq:gm_dz} gives
+\[
+2\xi_2 = \ddot{x}\big|_{\varepsilon=0}
+= \frac{1}{3b}\bigl(\dot{y}\zeta + y\dot{\zeta} + 2x\dot{x} + \tfrac{2}{3}\bigr)\Big|_{\varepsilon=0}
+= \frac{1}{3b}\cdot\frac{x^2\zeta^2 + 2xy\zeta + x^3 + b}{2b},
+\]
+using $y^2 = x^3 + b$, which yields the second formula of~\eqref{eq:xi1_xi2}.
+
+For~(iii), the Miller function $f_{n,P}(T)$ is constructed along an addition chain for $n$ from chords $\ell_{A,B}(T) = y_T - y_A - \lambda(A,B)(x_T - x_A)$ and verticals $x_T - x_{A+B}$. Since $D_T \log \ell_{A,B}(T) = \lambda(T, -A) + \lambda(T, -B) - \lambda(T, A+B) + \lambda(A, B)$, summing $D_T\log\ell_{A,B}(T) - D_T\log(x_T - x_{A+B})$ along the chain for $[n]P = \cO$ cancels all intermediate terms $\lambda(T, \pm[k]P)$ and leaves $D_T \log f_{n,P}(T) = n\,\lambda(T, -P) + S_n(P)$. Raising to $-n^{-1} \bmod (q-1)$ multiplies the log-derivative by $-n^{-1} \bmod q$, giving $D_T \log \Theta_T(P) = -\lambda(T, -P) - n^{-1}S_n(P) = -\lambda(T, -P) + \zeta_{\F_q}^{\mathrm{UVE}}(P)$. Finally, under $[\omega](x,y) = (\omega x, y)$, every slope scales as $\lambda([\omega]A, [\omega]B) = \omega^{-1}\lambda(A,B) = \omega^2\lambda(A,B)$, so $\zeta_{\F_q}([\omega]P) = \omega^2\zeta_{\F_q}(P)$.
+\end{proof}
+
+\begin{remark}[Sharpness of the Order Bound $k \le q$ and Orbifold Pad{\'e} Saturation]
+At order $k = q + 1$, the term $\varepsilon^q$ leaves the kernel of $[q]$ in Lemma~\ref{lem:formal_q}, and $q!$ vanishes in $\F_q$; thus $k \le q$ is the exact equicharacteristic closure threshold. Even though $\zeta_{\F_q}(P)$ is computable in $O(\log n)$ operations via $E_b^\natural$, for prime $n > 3$ the $\mu_6$-invariant ratio $A_\zeta(x^3) := (y/x^2)\zeta_{\F_q}(P)$ on the $M_6 = (n-1)/6$ non-trivial $\mu_6$-orbits saturates exact rational Pad{\'e} complexity at the theoretical ceiling $\lfloor M_6/2 \rfloor$ (Table~\ref{tab:gm_closure}).
+\end{remark}
+
+\begin{table}[tb]
+\centering
+\caption{Equicharacteristic Gauss--Manin closure through $\varepsilon^5$, Triple Equivalence, $\xi_2$ closed form, $\mu_6$ $\omega^2$-equivariance, and orbifold Pad{\'e} saturation of $A_\zeta(x^3) = (y/x^2)\zeta_{\F_q}$.}
+\label{tab:gm_closure}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrccc@{}}
+\toprule
+Curve $E_b(\F_q)$ & $b$ & $q$-bits & Triple Eq. & GM $\varepsilon^5$ & $\xi_2$ & $\mu_6$ ($\omega^2$) & Cobound. \\
+\midrule
+$E_7(\F_{15973})$  & $7$  & $14$  & $8/8$ & $8/8$ & $8/8$ & $8/8$ & $8/8$ \\
+$E_7(\F_{130579})$ & $7$  & $17$  & $8/8$ & $8/8$ & $8/8$ & $8/8$ & $8/8$ \\
+$E_{11}(\F_{16381})$ & $11$ & $14$  & $8/8$ & $8/8$ & $8/8$ & $8/8$ & $8/8$ \\
+$E_7(\F_{\qsecp})$ & $7$  & $256$ & $4/4$ & $4/4$ & $4/4$ & $4/4$ & $4/4$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Orbifold Pad{\'e} complexity on $M_6 = (n-1)/6$ orbits (rational control degree $= 3$):}}\\
+\multicolumn{8}{@{}l}{\quad $E_7(\F_{163})$ ($n=139, M_6=23$): $\deg_{\text{Pad\'e}}(A_\zeta) = 11/11$; \quad $E_7(\F_{349})$ ($n=313, M_6=52$): $\deg_{\text{Pad\'e}}(A_\zeta) = 26/26$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mixed-Characteristic Canonical Lift and \texorpdfstring{$q$}{q}-Adic Buium--Witt Jet Non-Closure}\label{sec:buium_witt}
+
+We now pass from equicharacteristic $\F_q[\varepsilon]/(\varepsilon^k)$ to mixed characteristic $\Z/q^r\Z$ ($r \ge 2$). Instead of collapsing into one coordinate inside $\F_q[x, y, \zeta_{\F_q}]$, the Serre--Tate canonical lift produces $q$-adic Buium--Witt jets living in the orthogonal $\mu_6$-eigenspace and resisting low-degree algebraic closure at order~$q^2$.
+
+\subsection{Serre--Tate Canonical Lift over \texorpdfstring{$\Z/q^r\Z$}{Z/q\textasciicircum rZ} and Witt-Carry Linearization}
+
+Let $\tau_r : \F_q \to \Z/q^r\Z$ denote the Teichm{\"u}ller lift ($\tau_r(0) = 0$ and $\tau_r(a)^{q-1} = 1$ in $\Z/q^r\Z$ for $a \in \F_q^\times$). Since $E_b/\F_q$ has $j = 0$ and $q \equiv 1 \pmod 6$, $E_b$ is ordinary and its unique Serre--Tate canonical lift~\cite{messing1972crystals} over $\Z/q^r\Z$ is the $j=0$ curve
+\begin{equation}\label{eq:Ecan}
+E_b^{\mathrm{can}} : Y^2 Z = X^3 + \tau_r(b)\,Z^3 \qquad \text{over } \Z/q^r\Z,
+\end{equation}
+which inherits the lifted $\mu_6$-action $[\hat{\omega}](X:Y:Z) = (\tau_r(\omega)X : Y : Z)$. When $\gcd(n, q) = 1$, the kernel of reduction $\ker(E_b^{\mathrm{can}}(\Z/q^r\Z) \to E_b(\F_q))$ is a $q$-group killed by $[q^{r-1}]$. Hence every point $P = (x,y) \in E_b(\F_q)\setminus\{\cO\}$ possesses a unique $n$-torsion lift $\hat{P} \in E_b^{\mathrm{can}}(\Z/q^r\Z)$ computed in $O(\log n)$ operations via
+\begin{equation}\label{eq:canon_q_lift}
+\hat{P} := [q^{r-1}]\bigl(\widetilde{[q^{-(r-1)} \bmod n]P}\bigr) \in E_b^{\mathrm{can}}(\Z/q^r\Z),
+\end{equation}
+where $\tilde{Q} \in E_b^{\mathrm{can}}(\Z/q^r\Z)$ is any lift of $Q = [q^{-(r-1)} \bmod n]P$. For $r = 3$, expand the canonical lift around the Teichm{\"u}ller representative $\tau_3(x), \tau_3(y) \in \Z/q^3\Z$ in base~$q$ with canonical integer digits $\tilde{\beta}_q(P), \tilde{\beta}_{q,2}(P), \tilde{\gamma}_q(P) \in \{0,\dots,q-1\}$:
+\begin{equation}\label{eq:buium_digits}
+\hat{x}(P) \equiv \tau_3(x) + q\,\tilde{\beta}_q(P) + q^2\,\tilde{\beta}_{q,2}(P) \pmod{q^3}, \qquad
+\hat{y}(P) \equiv \tau_3(y) + q\,\tilde{\gamma}_q(P) + O(q^2) \pmod{q^3},
+\end{equation}
+write $\beta_q(P), \beta_{q,2}(P), \gamma_q(P) \in \F_q$ for their mod-$q$ reductions (noting that using the Teichm{\"u}ller lift $q\tau_3(\beta_q(P))$ instead shifts $\beta_{q,2}$ by the point function $(\beta_q^q - \tilde{\beta}_q)/q \bmod q$ and preserves the order-$q^2$ non-closure in Section~\ref{sec:buium_witt}.3), and define the normalized Buium arithmetic jet
+\begin{equation}\label{eq:eta_q}
+\eta_q(P) := \frac{\beta_q(P)}{2y} \in \F_q.
+\end{equation}
+
+\begin{theorem}[Witt-Carry Curve Linearization, Buium $2$-Cocycle, and Frobenius--CM Eigenlift]\label{thm:witt_buium}
+Let $E_b/\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$) have prime order $n$ with $\gcd(n,q)=1$, and let $w_1(x,y) := \frac{\tau_2(x)^3 + \tau_2(b) - \tau_2(y)^2}{q} \bmod q \in \F_q$ be the Witt carry of the curve equation. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Witt-Carry Linearization)} Over any commutative unital ring $R$, whenever $t_x^3 + b_{\mathrm{can}} - t_y^2 = q w_1$,
+\begin{equation}\label{eq:witt_lin}
+(t_y + q\gamma_q)^2 - (t_x + q\beta_q)^3 - b_{\mathrm{can}}
+= q\bigl(2 t_y \gamma_q - 3 t_x^2 \beta_q - w_1\bigr) + q^2\bigl(\gamma_q^2 - 3 t_x \beta_q^2 - q \beta_q^3\bigr).
+\end{equation}
+In particular, on $E_b^{\mathrm{can}}(\Z/q^2\Z)$, $2y\,\gamma_q(P) - 3x^2\,\beta_q(P) \equiv w_1(x,y) \pmod q$.
+\item \emph{(Frobenius--CM Eigenlift)} Let $\pi \in \End(E_b^{\mathrm{can}}) \cong \Z[\omega]$ be the unique lifted Frobenius endomorphism matching $q$-power Frobenius modulo~$q$. Then $[\pi]\hat{P} = \hat{P} \pmod{q^r}$ for every $P \in E_b(\F_q)$ and every $r \ge 2$.
+\item \emph{(Buium Arithmetic $2$-Cocycle)} For every $P, Q \in E_b(\F_q)\setminus\{\cO\}$ with $P+Q \neq \cO$, $\eta_q(P+Q) - \eta_q(P) - \eta_q(Q) = c_{\mathrm{Buium}}(P, Q) \in \F_q$, where $c_{\mathrm{Buium}}(P,Q)$ is the exact $q^1$-digit defect of the lifted addition formula on Teichm{\"u}ller representatives, computable in $O(1)$ arithmetic operations in $\Z/q^2\Z$. Moreover, $\beta_q(-P) = \beta_q(P)$ is even and $\eta_q(-P) = -\eta_q(P)$ is odd.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identity~\eqref{eq:witt_lin} is a direct polynomial expansion (formally verified over an arbitrary commutative ring in Lean~4.37.1 as \texttt{witt\_carry\_curve\_linearization}); reducing modulo $q^2$ on $E_b^{\mathrm{can}}$ forces $2y\gamma_q - 3x^2\beta_q \equiv w_1(x,y) \pmod q$. For~(2), since $\pi$ commutes with $[n]$ on $E_b^{\mathrm{can}}$, $[\pi]\hat{P}$ is an $n$-torsion point in $E_b^{\mathrm{can}}(\Z/q^r\Z)$ reducing modulo~$q$ to $\pi(P) = P$; by uniqueness of the $n$-torsion lift~\eqref{eq:canon_q_lift}, $[\pi]\hat{P} = \hat{P}$. For~(3), let $\tilde{P}_0 = (\tau_2(x_P), \tau_2(y_P))$, $\tilde{Q}_0 = (\tau_2(x_Q), \tau_2(y_Q))$, and observe that $\hat{P} - \tilde{P}_0$ lies in the formal group $\widehat{E}_b^{\mathrm{can}}(q\Z/q^2\Z) \cong (\F_q, +)$ with exact additive tangent parameter $t_1(\hat{P} - \tilde{P}_0) = \frac{\beta_q(P)}{2y_P} = \eta_q(P)$ (because $d(x/y)$ at the formal group origin gives $\Delta t = \Delta x/(2y)$ modulo $q^2$ along the curve). Since the formal group law is additive modulo $q^2$, adding $\hat{P} = \tilde{P}_0 + \eta_q(P)\cdot q$ and $\hat{Q} = \tilde{Q}_0 + \eta_q(Q)\cdot q$ adds their tangent parameters and contributes only the point-only carry $c_{\mathrm{Buium}}(P,Q) = t_1(\tilde{P}_0 + \tilde{Q}_0 - \widetilde{(P+Q)}_0)$~\cite{buium1995differential,buium2005arithmetic}. Negating $\hat{P} = (\hat{x}, \hat{y})$ sends $(\hat{x}, \hat{y}) \mapsto (\hat{x}, -\hat{y})$, keeping $\beta_q$ even and negating $\eta_q = \beta_q/(2y)$.
+\end{proof}
+
+\subsection{Orthogonal \texorpdfstring{$\mu_6$}{mu6}-Eigenspace Splitting and Non-Canonical \texorpdfstring{$q$}{q}-Adic Tangent Theorem}
+
+A striking structural contrast separates the equicharacteristic jet $\zeta_{\F_q}$ from the mixed-characteristic canonical Buium jet $(\beta_q, \eta_q)$ under the $\mu_6$-action~\eqref{eq:mu6}.
+
+\begin{theorem}[$\mu_6$ Orthogonal Eigenspace Separation and Non-Canonical Tangent Splitting]\label{thm:noncan_tangent}
+Under the hypotheses of Theorem~\ref{thm:witt_buium}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Orthogonal $\mu_6$-Eigenspaces)} The canonical Buium jets transform in the $\omega$-eigenspace of $[\omega]$,
+\begin{equation}\label{eq:mu6_beta}
+\beta_q([\omega]P) = \omega\,\beta_q(P), \qquad \eta_q([\omega]P) = \omega\,\eta_q(P),
+\end{equation}
+whereas $\zeta_{\F_q}([\omega]P) = \omega^2\,\zeta_{\F_q}(P)$ and $\xi_1([\omega]P) = \omega^2\,\xi_1(P)$ transform in the orthogonal $\omega^2$-eigenspace.
+\item \emph{(Non-Canonical $q$-Adic Lift Tangent-Space Theorem)} For any $a \in \F_q$, consider the non-canonical $q$-adic lift
+\[
+E_{b,a} : Y^2 Z = X^3 + (qa) X Z^2 + \tau_2(b) Z^3 \qquad \text{over } \Z/q^2\Z,
+\]
+and write its unique $n$-torsion lift of $P = (x,y)$ as $\hat{x}_a(P) \equiv \tau_2(x) + q\,\beta_{q,a}(P) \pmod{q^2}$ with $\eta_{q,a}(P) := \beta_{q,a}(P)/(2y)$. Then
+\begin{equation}\label{eq:noncan_tangent}
+\beta_{q,a}(P) - \beta_q(P) = \frac{a}{3b}\bigl(y\,\zeta_{\F_q}(P) + x^2\bigr) = a\,\xi_1(P), \qquad
+\eta_{q,a}(P) - \eta_q(P) = \frac{a}{6b}\!\left(\zeta_{\F_q}(P) + \frac{x^2}{y}\right).
+\end{equation}
+Consequently, the $\mu_6$-projectors isolate the canonical Buium jet and the equicharacteristic Kodaira--Spencer jet cleanly from any single non-canonical lift $E_{b,a}$ ($a \neq 0$):
+\begin{equation}\label{eq:mu6_isolation}
+\beta_{q,a}([\omega]P) - \omega^2 \beta_{q,a}(P) = (\omega - \omega^2)\,\beta_q(P), \qquad
+\beta_{q,a}([\omega]P) - \omega\,\beta_{q,a}(P) = a(\omega^2 - \omega)\,\xi_1(P).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $[\hat{\omega}](X:Y:Z) = (\tau_2(\omega)X : Y : Z)$ commutes with $[n]$ on $E_b^{\mathrm{can}}(\Z/q^2\Z)$, uniqueness of the $n$-torsion lift forces $\widehat{[\omega]P} = [\hat{\omega}]\hat{P}$. Expanding $\hat{x}([\omega]P) = \tau_2(\omega)(\tau_2(x) + q\beta_q(P)) = \tau_2(\omega x) + q(\omega\beta_q(P)) \pmod{q^2}$ (using multiplicativity of the Teichm{\"u}ller lift $\tau_2(\omega)\tau_2(x) = \tau_2(\omega x)$) proves $\beta_q([\omega]P) = \omega\beta_q(P)$, and dividing by $2y([\omega]P) = 2y(P)$ yields $\eta_q([\omega]P) = \omega\eta_q(P)$.
+
+For~(2), consider the $2$-parameter deformation $Y^2 = X^3 + (\varepsilon + qa)X + \tau_2(b)$ over $(\Z/q^2\Z)[\varepsilon]/(\varepsilon^2)$. Because $q^2 = 0$, the cross-term $q\varepsilon$ vanishes modulo $(q^2, \varepsilon^2, q\varepsilon)$, so the first-order variation of the unique $n$-torsion lift in the $qa$-direction coincides identically with the equicharacteristic Kodaira--Spencer tangent $a\,\xi_1(P) = \frac{a}{3b}(y\zeta_{\F_q}(P) + x^2)$ from Theorem~\ref{thm:gm_closure}. Substituting $\beta_{q,a} = \beta_q + a\,\xi_1$ into the $\mu_6$-eigenspace projectors yields~\eqref{eq:mu6_isolation} immediately (formally verified over any commutative ring in Lean~4.37.1 as \texttt{mu6\_orthogonal\_eigenspace\_split} and \texttt{noncanonical\_tangent\_eigenspace\_isolation}).
+\end{proof}
+
+\subsection{Order-\texorpdfstring{$q^2$}{q\textasciicircum 2} Non-Closure, Cauchy Displacement Collapse, and Anomalous Discontinuity}
+
+In contrast to equicharacteristic quadratic closure ($12bx\,\xi_2 = 9b\,\xi_1^2 - \zeta_{\F_q}^2 + x$, giving degree-$\le 3$ nullity $13/56$ among monomials in $(x,y,\zeta_{\F_q},\xi_1,\xi_2)$), the mixed-characteristic canonical lift resists low-degree algebraic closure at order~$q^2$ on the tested curves (noting that on any fixed finite curve $E_b(\F_q)\setminus\{\cO\}$, all $\F_q$-valued point functions span an $(n-1)$-dimensional algebra, so bounded-degree $o(q)$ non-closure is the sharp finite-field statement):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Order-$q^2$ and $\zeta_{q^2}$ Degree-$\le 3$ Non-Closure:} Lifting the Universal Vectorial Extension $E_b^{\mathrm{can},\natural}$ to $\Z/q^2\Z$ yields $\zeta_{q^2}(\hat{P}) \equiv \tau_2(\zeta_{\F_q}(P)) + q\,\zeta_{q,1}(P) \pmod{q^2}$. Across all $56$ monomials of total degree $\le 3$ in the $5$ variables $(x, y, \zeta_{\F_q}, \beta_q, \beta_{q,2})$ (and likewise in $(x, y, \zeta_{\F_q}, \beta_q, \zeta_{q,1})$), the evaluation matrix on $E_7(\F_{15973})$ and $E_7(\F_{130579})$ has nullity identically~$1$, spanned solely by the defining curve equation $y^2 - x^3 - 7 = 0$ (Table~\ref{tab:buium_witt}). Neither $\beta_{q,2}$ nor $\zeta_{q,1}$ obeys any degree-$\le 3$ algebraic relation with lower-order jets.
+\item \textbf{Destruction of Rational Cauchy Displacement:} While $\zeta_{\F_q}(P+Q) - \zeta_{\F_q}(P) - \zeta_{\F_q}(Q) = \lambda(P,Q)$ has cleared Sylvester displacement rank~$4$ (and rank~$1$ after centering~\cite{barton2026paper12}), the $q$-adic Witt carries inside $c_{\mathrm{Buium}}(P,Q)$ are non-rational functions of $(x_P, y_P, x_Q, y_Q)$; on $16 \times 16$ point grids, the centered Sylvester matrices $\mathrm{Disp}_\beta(P_i, Q_j) = (x_{P_i} - x_{Q_j})(\beta_q(P_i + Q_j) - \beta_q(P_i) - \beta_q(Q_j))$ and $\mathrm{Disp}_\eta(P_i, Q_j) = (x_{P_i} - x_{Q_j})(\eta_q(P_i + Q_j) - \eta_q(P_i) - \eta_q(Q_j))$ (as well as the uncentered product $(x_{P_i} - x_{Q_j})\beta_q(P_i + Q_j)$) all have full rank $16/16$.
+\item \textbf{Sharp Anomalous vs.\ Near-Anomalous Discontinuity:} When $t_q = 1$ (anomalous curve $n = q$, e.g.\ $E_7(\F_{547})$), the canonical lift $E_7^{\mathrm{can}}$ splits modulo $q^2$ ($[q]\tilde{P} = \cO \pmod{q^2}$), whereas any non-canonical lift $a_4 = q$ yields Smart's and Satoh--Araki's $O(\log q)$ discrete logarithm~\cite{smart1999discrete,satoh1998fermat} ($20/20$ exact). Moving immediately to the nearest prime-order non-anomalous curves ($t_q = -5$ at $q = 823, n = 829$, $M_6 = 138$), the $\mu_6$-invariant Buium ratio $B_\beta(x^3) := \beta_q(P)/x$ immediately returns to complete orbifold Pad{\'e} saturation $69/69 = \lfloor M_6/2 \rfloor$ (Table~\ref{tab:buium_witt}).
+\end{enumerate}
+
+\begin{table}[tb]
+\centering
+\caption{Mixed-characteristic canonical lift over $\Z/q^3\Z$, order-$q^2$ degree-$\le 3$ non-closure (nullity out of $56$ monomials), full Sylvester rank ($\mathrm{Disp}_\beta, \mathrm{Disp}_\eta$), and anomalous vs.\ near-anomalous Pad{\'e} discontinuity.}
+\label{tab:buium_witt}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Curve $E_b(\F_q)$ & $[n]\hat{P}=0$ & $[\pi]\hat{P}=\hat{P}$ & $\mu_6$ ($\omega$) & Witt eq. & Non-can. & Null($\beta_{q,2}, \zeta_{q,1}$) & $\rk(\mathrm{Disp}_\beta)$ \\
+\midrule
+$E_7(\F_{15973})$  & $6/6$ & $6/6$ & $6/6$ & $6/6$ & $6/6$ & $1,\,1$ & $16/16$ \\
+$E_7(\F_{130579})$ & $6/6$ & $6/6$ & $6/6$ & $6/6$ & $6/6$ & $1,\,1$ & --- \\
+$E_5(\F_{16417})$  & $6/6$ & $6/6$ & $6/6$ & $6/6$ & $6/6$ & ---     & --- \\
+$E_7(\F_{\qsecp})$ & $2/2$ & $2/2$ & $2/2$ & $2/2$ & $2/2$ & ---     & --- \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Anomalous vs.\ near-anomalous discontinuity ($B_\beta(x^3) = \beta_q/x$):}}\\
+\multicolumn{8}{@{}l}{\quad Anomalous $E_7(\F_{547})$ ($n=547, t_q=1$): canonical lift splits mod $q^2$; $a_4=q$ Smart dlog exact $20/20$.}\\
+\multicolumn{8}{@{}l}{\quad Ordinary $E_7(\F_{163})$ ($t_q=25$): $11/11$; \ $E_7(\F_{349})$ ($t_q=37$): $26/26$; \ $E_7(\F_{823})$ ($n=829, t_q=-5$): $69/69$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Finite-Field Weierstrass Heat Equation and Weil-Reciprocity \texorpdfstring{$\Theta$}{Theta}-Products}\label{sec:heat_weil}
+
+The equicharacteristic Gauss--Manin lift $\xi_1(P) = (y\zeta_{\F_q}(P) + x^2)/(3b)$ couples moduli differentiation $\partial_\varepsilon$ directly to Weierstrass elliptic translation $D_P = 2y\frac{d}{dx}$. We now derive a single pole-residue theorem that simultaneously proves the exact finite-field Weierstrass--Frobenius--Stickelberger (WFS) heat equation for all odd division polynomials $\Psi_m$ and computes the exact boundary defect of finite interval polynomials $\Pi_L$.
+
+\subsection{Unified Pole-Residue Heat Theorem and Division-Polynomial Annihilation}
+
+For any integer $M \ge 1$, define the algebraic heat operator at $\varepsilon = 0$ on polynomials $\Phi(x; \varepsilon) \in \F_q[x, \varepsilon]/(\varepsilon^2)$ by
+\begin{equation}\label{eq:heat_op}
+\cH_M[\Phi](x) := D_P^2 \Phi - 4 M x^2 \Phi' + M(M-1) x \Phi - 12 b M \,\partial_\varepsilon \Phi\Big|_{\varepsilon=0},
+\end{equation}
+where $\Phi' = \frac{\partial \Phi}{\partial x}$ and $D_P^2 \Phi = 4(x^3 + b)\Phi'' + 6x^2\Phi'$. Note that multiplying~\eqref{eq:heat_op} by $2y$ expresses the same operator directly in terms of $D_P$: $2y D_P^2\Phi - 4Mx^2 D_P\Phi + 2M(M-1)xy\Phi - 24bMy\,\partial_\varepsilon\Phi$.
+
+\begin{theorem}[Unified Pole-Residue Heat Theorem]\label{thm:unified_heat}
+Let $E_b/\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$) have prime order $n$ with $\gcd(n, q) = 1$, and let $S = \{P_1, \dots, P_L\} \subset E_b(\F_q)\setminus\{\cO\}$ be any set of $L \ge 1$ points with pairwise distinct $x$-coordinates $x_j = x(P_j)$ ($1 \le j \le L$) and $y_j = y(P_j) \neq 0$. Form the canonically lifted monic polynomial
+\[
+\Pi_S(x; \varepsilon) := \prod_{j=1}^L \bigl(x - x(\tau_\varepsilon(P_j))\bigr) \in \F_q[\varepsilon]/(\varepsilon^2)[x],
+\]
+and set $M := 2L + 1$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Leading-Degree Cancellation)} The coefficient of $x^{L+1}$ in $\cH_M[\Pi_S](x)$ vanishes identically.
+\item \emph{(Exact Simple-Pole Residue Formula)} At every root $x_j$ ($1 \le j \le L$),
+\begin{equation}\label{eq:heat_residue}
+\Res_{x = x_j}\!\left(\frac{\cH_M[\Pi_S](x)}{\Pi_S(x)}\right)
+= 4 y_j \sum_{\substack{k = -L \\ k \neq -j}}^{L} \zeta_{\F_q}(P_j + P_k),
+\end{equation}
+where we set $P_0 := \cO$ (with $\zeta_{\F_q}(P_j + \cO) = \zeta_{\F_q}(P_j)$) and $P_{-k} := -P_k$ for $1 \le k \le L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\Pi_S(x) = x^L + e_1 x^{L-1} + \cdots$ at $\varepsilon = 0$. Then $D_P^2 \Pi_S = 4(x^3+b)\Pi_S'' + 6x^2\Pi_S'$, $M(M-1)x\Pi_S$, and $4Mx^2\Pi_S'$ have $x^{L+1}$-coefficients $4L(L-1) + 6L$, $2L(2L+1)$, and $4(2L+1)L$, while $\deg(\partial_\varepsilon \Pi_S) \le L-1$. Because $(4L(L-1)+6L) + 2L(2L+1) = 4(2L+1)L$ for all $L \ge 1$ (Lean~4.37.1: \texttt{heat\ub operator\ub leading\ub degree\ub cancellation}), the $x^{L+1}$-term cancels.
+
+Next, recall the logarithmic-derivative identity for $-D_P^2 \log(x - x_Q)$:
+\begin{equation}\label{eq:dlog2_sym}
+-D_P^2 \log(x - x_Q)
+= \frac{4(x^3+b)}{(x-x_Q)^2} - \frac{6x^2}{x-x_Q}
+= x(P+Q) + x(P-Q) - 2x,
+\end{equation}
+whose cleared-denominator form $2(x^3 + x_Q^3 + 2b) = (4(x^3+b) - 6x^2(x-x_Q)) + (4x + 2x_Q)(x-x_Q)^2$ holds over every commutative ring (formally verified in Lean~4.37.1 as \texttt{dlog2\_equals\_symmetric\_x\_sum}). Expanding $\Pi_S(x)$ near a simple root $x_j$ gives $\Pi_S'(x_j) \neq 0$, $\Pi_S''(x_j)/\Pi_S'(x_j) = 2\sum_{k \neq j} (x_j - x_k)^{-1}$, and $\partial_\varepsilon \Pi_S(x_j; 0) = -\xi_{1,j}\,\Pi_S'(x_j)$ where $3b\xi_{1,j} = y_j\zeta_{\F_q}(P_j) + x_j^2$ by~\eqref{eq:xi1_xi2}. Hence
+\begin{align*}
+\Res_{x=x_j}\!\left(\frac{\cH_M[\Pi_S]}{\Pi_S}\right)
+&= \frac{\cH_M[\Pi_S](x_j)}{\Pi_S'(x_j)}
+= 4y_j^2\frac{\Pi_S''(x_j)}{\Pi_S'(x_j)} + 6x_j^2 - 4Mx_j^2 + 12bM\,\xi_{1,j} \\
+&= 8y_j^2 \sum_{k \neq j} \frac{1}{x_j - x_k} + 6x_j^2 + \bigl(12bM\,\xi_{1,j} - 4Mx_j^2\bigr).
+\end{align*}
+By Theorem~\ref{thm:gm_closure}, $12bM\xi_{1,j} - 4Mx_j^2 = 4M(3b\xi_{1,j} - x_j^2) = 4My_j\zeta_{\F_q}(P_j)$ (formally verified as \texttt{heat\_residue\_xj2\_cancellation}), so the $x_j^2$-terms cancel identically. For each $k \neq j$, the symmetric Weierstrass zeta identity $\zeta_{\F_q}(P_j + P_k) + \zeta_{\F_q}(P_j - P_k) = 2\zeta_{\F_q}(P_j) + \frac{2y_j}{x_j - x_k}$, together with the tangent doubling relation $\zeta_{\F_q}(2P_j) = 2\zeta_{\F_q}(P_j) + \frac{3x_j^2}{2y_j}$, yields
+\[
+8y_j^2 \sum_{k \neq j} \frac{1}{x_j - x_k} + 6x_j^2
+= 4y_j \left(\sum_{k \neq j} \bigl(\zeta_{\F_q}(P_j + P_k) + \zeta_{\F_q}(P_j - P_k) - 2\zeta_{\F_q}(P_j)\bigr) + \zeta_{\F_q}(2P_j) - 2\zeta_{\F_q}(P_j)\right).
+\]
+Since there are $L - 1$ indices $k \neq j$, the coefficient of $-4y_j\zeta_{\F_q}(P_j)$ is $2(L-1) + 2 = 2L$. Adding $4My_j\zeta_{\F_q}(P_j) = 4(2L+1)y_j\zeta_{\F_q}(P_j)$ leaves $+4y_j\zeta_{\F_q}(P_j)$, which is the $k = 0$ term in~\eqref{eq:heat_residue}.
+\end{proof}
+
+Two sharp corollaries follow immediately.
+
+\begin{corollary}[Universal Finite-Field WFS Heat Equation for All Odd Division Polynomials]\label{cor:wfs_heat}
+Let $q \ge 5$, $q \nmid 6b$, and let $m \ge 3$ be any odd integer with $\gcd(m, q) = 1$. Then the $m$-th division polynomial $\Psi_m(x; \varepsilon)$ of $E_{b,\varepsilon}$ satisfies the exact finite-field heat equation
+\begin{equation}\label{eq:wfs_heat}
+\cH_{m^2}[\Psi_m](x) = D_P^2\Psi_m - 4m^2 x^2 \Psi_m' + m^2(m^2-1)x\Psi_m - 12bm^2 \partial_\varepsilon \Psi_m\Big|_{\varepsilon=0} \equiv 0
+\end{equation}
+identically in $\F_q[x]$ (and in $\Z[b, x]$).
+\end{corollary}
+
+\begin{proof}
+Work over $\overline{\F}_q[\varepsilon]/(\varepsilon^2)$ (covering both $q \equiv 1$ and $q \equiv 5 \pmod 6$, where $E_b[m](\overline{\F}_q) \cong (\Z/m\Z)^2$ is non-cyclic). The roots of $\widetilde{\Psi}_m = m^{-1}\Psi_m$ are the $L = (m^2-1)/2$ distinct $x$-coordinates of $S = (E_b[m](\overline{\F}_q)\setminus\{\cO\})/\{\pm 1\}$, so $M = 2L + 1 = m^2$. Because $\gcd(m,q)=1$, the $m$-torsion UVE section $\zeta^{(m)}(P) := -m^{-1}S_m(P)$ is well-defined, odd, and satisfies the chord coboundary law on $E_b[m](\overline{\F}_q)\setminus\{\cO\}$, and the same Gauss--Manin Taylor flow gives $3b\,\xi_1(P) = y\zeta^{(m)}(P) + x^2$ on the unique $m$-torsion lift $\widetilde{\Psi}_m(x;\varepsilon) = \Pi_S(x;\varepsilon)$. Thus the residue calculation of Theorem~\ref{thm:unified_heat} holds verbatim with $\zeta^{(m)}$ in place of $\zeta_{\F_q}$. At every root $x_j = x(P_j)$ ($P_j \in E_b[m]\setminus\{\cO\}$), as $P_k$ ranges over $E_b[m]\setminus\{-P_j\}$, $Q = P_j + P_k$ ranges over $E_b[m]\setminus\{\cO\}$. Since $\zeta^{(m)}(-Q) = -\zeta^{(m)}(Q)$ and $m$ is odd, every antipodal pair $\{Q, -Q\}$ cancels in~\eqref{eq:heat_residue}, giving $\Res_{x=x_j}(\cH_{m^2}[\widetilde{\Psi}_m]/\widetilde{\Psi}_m) = 0$ for all~$j$, hence $\widetilde{\Psi}_m \mid \cH_{m^2}[\widetilde{\Psi}_m]$. By Theorem~\ref{thm:unified_heat}(1), $\deg \cH_{m^2}[\widetilde{\Psi}_m] \le L$, so $\cH_{m^2}[\widetilde{\Psi}_m] = c\,\widetilde{\Psi}_m$. Finally, $[\omega]$-invariance of $E_b[m]$ over $\overline{\F}_q$ gives $\sum_{P\in S} x(P) = 0$ (vanishing $x^{L-1}$-coefficient of $\widetilde{\Psi}_m$), forcing $c = 0$. (For $m=3$, $\Psi_3(x;\varepsilon) = 3x^4 + 6\varepsilon x^2 + 12bx - \varepsilon^2$, equation~\eqref{eq:wfs_heat} is formally proved directly over any commutative ring in Lean~4.37.1 as \texttt{wfs\_heat\_equation\_psi3}.)
+\end{proof}
+
+\begin{corollary}[Pure-Boundary Heat Residue Defect on Finite Interval Polynomials]\label{cor:heat_defect}
+For the finite progression polynomial $\Pi_L(x;\varepsilon) = \prod_{k=1}^L (x - x(\tau_\varepsilon(kG)))$ ($1 \le L < (n-1)/2$, $M = 2L+1$), every interior pair cancels in~\eqref{eq:heat_residue}, leaving the pure-boundary sum
+\begin{equation}\label{eq:boundary_defect}
+\Res_{x = x(jG)}\!\left(\frac{\cH_{2L+1}[\Pi_L](x)}{\Pi_L(x)}\right)
+= 4\,y(jG) \sum_{r = L - j + 1}^{L + j} \zeta_{\F_q}(rG) \qquad (1 \le j \le L).
+\end{equation}
+Moreover, replacing the canonical $\varepsilon$-lift $\tau_\varepsilon(kG)$ by an arbitrary non-canonical deformation $x_k(\varepsilon) = x_k + (\xi_{1,k} + \delta_k)\varepsilon$ shifts $\cH_{2L+1}[\Pi_L^{\mathrm{nc}}](x_j)/\Pi_L'(x_j)$ by precisely $+12b(2L+1)\delta_j$.
+\end{corollary}
+
+\begin{proof}
+In~\eqref{eq:heat_residue} with $P_k = kG$, the index $r = j + k$ ranges over $\{j-L, \dots, j+L\} \setminus \{0\}$. Every symmetric pair $\{-r, r\}$ with $1 \le r \le L - j$ cancels by oddness $\zeta_{\F_q}(-rG) = -\zeta_{\F_q}(rG)$, leaving exactly $r \in \{L-j+1, \dots, L+j\}$. The non-canonical shift follows immediately from $\partial_\varepsilon \Pi_L^{\mathrm{nc}}(x_j; 0) = -(\xi_{1,j} + \delta_j)\Pi_L'(x_j)$.
+\end{proof}
+
+\subsection{Parameter-Free Weil-Reciprocity \texorpdfstring{$\Theta$}{Theta}-Product and Frobenius--Fay Identities}
+
+Now assume $E_b(\F_q)$ has prime order $n$ with $\gcd(n, q-1) = 1$, and recall the Barsotti--Weil function $\Theta_T(P) = f_{n,P}(T)^{-n^{-1} \bmod (q-1)} \in \F_q^\times$ for $P, T \in E_b(\F_q)\setminus\{\cO\}$ with $T \neq P$, where $f_{n,P}$ is normalized with leading coefficient~$1$ in the local uniformizer $u = x/y$ at $\cO$ (i.e.\ $u^n f_{n,P} \to 1$ at $\cO$).
+
+\begin{theorem}[Weil-Reciprocity Antisymmetry, $\Theta$-Product Law, and Baby--Giant Duality]\label{thm:weil_theta}
+Suppose $E_b(\F_q)$ has prime order $n$ with $\gcd(n, q-1) = 1$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Reciprocity Antisymmetry)} For all $A, Q \in E_b(\F_q)\setminus\{\cO\}$ with $A \neq Q$,
+\begin{equation}\label{eq:theta_antisym}
+\Theta_A(Q) = -\Theta_Q(A), \qquad \Theta_{-A}(-Q) = -\Theta_A(Q).
+\end{equation}
+\item \emph{(Parameter-Free Weil-Reciprocity $\Theta$-Product Identity)} Let $1 \le L < (n-1)/2$, set $R_L := -[\frac{L(L+1)}{2}]G$, and let $F_L \in \cL((L+1)\cO)$ be the unique monic Frobenius--Stickelberger Riemann--Roch function (normalized with $u^{L+1} F_L \to 1$ at $\cO$) having simple zeros at $G, 2G, \dots, LG$ and $R_L$. Then for every $Q \notin \{\cO, G, \dots, LG, R_L\}$,
+\begin{equation}\label{eq:wr_theta_prod}
+F_L(Q)\,\Theta_Q(R_L)\prod_{k=1}^L \Theta_Q(kG) = +1
+\end{equation}
+unconditionally for all $1 \le L < (n-1)/2$ (both even and odd $L$).
+\item \emph{(Baby--Giant Cross-Evaluation Duality)} Let $A_1, \dots, A_L$ and $B_1, \dots, B_M$ be disjoint point sets with balancing points $R_A = -\sum_i A_i$, $R_B = -\sum_j B_j$, and monic Riemann--Roch functions $F_A, F_B$ having zero divisors $\sum (A_i) + (R_A)$ and $\sum (B_j) + (R_B)$. Whenever the zero supports are disjoint,
+\begin{equation}\label{eq:bg_duality}
+\frac{\prod_{j=1}^M F_A(B_j)\, F_A(R_B)}{\prod_{i=1}^L F_B(A_i)\, F_B(R_A)} = (-1)^{(L+1)(M+1)}.
+\end{equation}
+Moreover, translating $F_B$ by any shift $Q \notin \{\cO, A_i, R_A, -B_j, -R_B, A_i - B_j, A_i - R_B, R_A - B_j, R_A - R_B\}$ yields the disjoint-pole identity $\frac{F_A(Q+R_B)\prod_j F_A(Q+B_j)/F_A(Q)^{M+1}}{F_B(R_A-Q)\prod_i F_B(A_i-Q)/F_B(-Q)^{L+1}} = +1$ unconditionally for all $L, M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Weil reciprocity~\cite{weil1940fonctions,miller2004weil} on $f_{n,A}$ and $f_{n,Q}$ ($\Div(f_{n,A}) = n(A)-n(\cO)$, $\Div(f_{n,Q}) = n(Q)-n(\cO)$), the tame symbol at $\cO$ contributes $(-1)^{n^2} = -1$ ($n$ odd, both monic in $u$), giving $f_{n,Q}(A)^n / f_{n,A}(Q)^n = -1$. Since $\gcd(n, q-1) = 1$, taking the unique $n$-th root in $\F_q^\times$ (where $(-1)^{-n^{-1}\bmod (q-1)} = -1$) yields $\Theta_A(Q) = -\Theta_Q(A)$. Under $[-1](x,y) = (x,-y)$, every chord $\ell_{A,B}(T) = y_T - y_A - \lambda(A,B)(x_T - x_A)$ flips sign identically (Lean~4.37.1: \texttt{barsotti\_weil\_chord\_negation\_flip}), while $u(-T) = -u(T)$; tracking the odd number of chord steps in the normalized $n$-torsion Miller function yields $f_{n,-P}(-T) = -f_{n,P}(T)$ and hence $\Theta_{-T}(-P) = -\Theta_T(P)$.
+
+For~(2), Weil reciprocity on $F_L$ ($\Div(F_L) = \sum_{k=1}^L (kG) + (R_L) - (L+1)(\cO)$) and $f_{n,Q}$ gives $F_L(Q)^n = (-1)^{n(L+1)} f_{n,Q}(R_L)\prod_{k=1}^L f_{n,Q}(kG)$. Raising to $e := n^{-1}\bmod(q-1)$ (where $(-1)^{ne} = -1$) gives $F_L(Q) = (-1)^{L+1} f_{n,Q}(R_L)^e \prod_{k=1}^L f_{n,Q}(kG)^e$. For each zero $P \in \{G, \dots, LG, R_L\}$, part~(1) gives $f_{n,Q}(P)^{-e} = \Theta_P(Q) = -\Theta_Q(P)$, so $f_{n,Q}(P)^e \Theta_Q(P) = -1$. Across all $L+1$ zeros this supplies a second factor $(-1)^{L+1}$, yielding $(-1)^{L+1}(-1)^{L+1} = +1$ identically for all $L$. Equation~\eqref{eq:bg_duality} follows directly from Weil reciprocity applied to $F_A$ and $F_B$, and the $Q$-shifted identity follows by applying Weil reciprocity to $F_A(P)$ and $F_B(P - Q)$ (whose poles at $\cO$ and $Q$ are disjoint, so no tame-symbol sign arises).
+\end{proof}
+
+\begin{theorem}[Finite-Field Frobenius--Fay Elliptic Cauchy Determinant Identity]\label{thm:fay_det}
+Under the hypotheses of Theorem~\ref{thm:weil_theta}, let $P_1,\dots,P_m$ be pairwise distinct and $Q_1,\dots,Q_m$ be pairwise distinct in $E_b(\F_q)$ with $P_i \neq Q_j$ ($1 \le i,j \le m$) and $S := \sum_{i=1}^m (P_i - Q_i) \neq \cO$, and let $T_1, T_2 \in E_b(\F_q)\setminus\{\cO\}$ avoid $\{P_i - Q_j, S\}$. Define the $m \times m$ elliptic Cauchy matrix $C(T)_{i,j} := \Theta_T(P_i - Q_j)^{-1}$. Then $\det C(T_2) \neq 0$ and
+\begin{equation}\label{eq:fay_det}
+\frac{\det C(T_1)}{\det C(T_2)} = \frac{\Theta_{T_2}(S)}{\Theta_{T_1}(S)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $A_{ij} := P_i - Q_j$ ($1 \le i,j \le m$) and scale row~$i$ of $C(T)$ by $\Theta_T(A_{i1})$ and column~$j$ by $\Theta_T(A_{1j})/\Theta_T(A_{11})$ (every factor is nonzero since $T \notin \{\cO, A_{ij}, S\}$). Because $A_{11} + A_{ij} = A_{i1} + A_{1j}$, the scaled matrix entries satisfy
+\[
+\widetilde{M}_{i,j}(T) := \frac{\Theta_T(A_{i1})\,\Theta_T(A_{1j})}{\Theta_T(A_{11})\,\Theta_T(A_{ij})}
+= \frac{c_T(A_{11}, A_{ij})}{c_T(A_{i1}, A_{1j})}
+= \frac{\ell_{A_{11}, A_{ij}}(T)}{\ell_{A_{i1}, A_{1j}}(T)},
+\]
+with $\widetilde{M}_{1,j}(T) = \widetilde{M}_{i,1}(T) = 1$, where the vertical denominator cancels identically between numerator and denominator. Hence $\Theta_T(S)\det C(T) = \widetilde{R}_T(P, Q)\det \widetilde{M}(T)$, where $\widetilde{R}_T(P, Q) := \Theta_T(S)\Theta_T(A_{11})^{m-1} \big/ \bigl(\prod_{i=1}^m \Theta_T(A_{i1})\prod_{j=2}^m \Theta_T(A_{1j})\bigr)$. Since $S + (m-1)A_{11} = \sum_{i=1}^m A_{i1} + \sum_{j=2}^m A_{1j}$, taking $n$-th powers and extracting the unique $n$-th root in $\F_q^\times$ identifies $\widetilde{R}_T(P, Q)$ with the unique rational function in $\F_q(E_b)$ normalized by $u^{m-1}\widetilde{R}_T \to 1$ at $\cO$ with divisor $\Div_T(\widetilde{R}_T) = \sum_{i=2}^m(A_{i1}) + \sum_{j=2}^m(A_{1j}) - (m-2)(A_{11}) - (S) - (m-1)(\cO)$.
+
+For generic $(P_i, Q_j)$ over $\overline{\F}_q$, subtracting row~$1$ of $\widetilde{M}(T)$ from rows $2,\dots,m$ yields $\det\widetilde{M}(T) = \det_{2\le i,j\le m}(\widetilde{M}_{i,j}(T) - 1)$, where each entry $\widetilde{M}_{i,j}(T) - 1 = (\lambda(A_{i1},A_{1j}) - \lambda(A_{11},A_{ij}))u + O(u^2)$ vanishes at $T = \cO$ (giving $\ord_{T=\cO}(\det\widetilde{M}) \ge m-1$) and equals $-1$ at $T = A_{11}$ (leaving a rank-$1$ matrix $-\mathbf{1}\mathbf{1}^\top$, hence $\ord_{T=A_{11}}(\det\widetilde{M}) \ge m-2$), while the only poles of $\det\widetilde{M}$ are at most simple poles at $A_{i1}$ ($i \ge 2$) and $A_{1j}$ ($j \ge 2$). Multiplying by $\widetilde{R}_T$ cancels every pole except at most a single simple pole at $T = S$, so $F_T(P,Q) := \widetilde{R}_T(P,Q)\det\widetilde{M}(T) \in \cL((S))$ is constant in $T$ by Riemann--Roch on the genus-$1$ curve $E_b$~\cite{fay1973theta}. Writing $F(P, Q)$ for this $T$-independent rational function, we prove $F(P,Q) \neq 0$ by induction on $m$ (base case $m=1$: $F(P_1; Q_1) = 1$). For $m \ge 2$, since $Q_1,\dots,Q_m$ are pairwise distinct, reorder $Q_j$ so $S_{m-1} := S - (P_m - Q_m) \neq \cO$ and view $F$ as a function of $P_m$ (evaluated at generic $T \in E_b(\overline{\F}_q)$). Cofactor expansion along row~$m$ shows $\lim_{P_m \to Q_m} F(P,Q)/c_T(S_{m-1}, P_m - Q_m) = F(P_1,\dots,P_{m-1}; Q_1,\dots,Q_{m-1}) \neq 0$ by induction, so $F \not\equiv 0$. Its pole divisor in $P_m$ is $\le \sum_{j=1}^m (Q_j)$ while it vanishes at $P_1,\dots,P_{m-1}$ (repeated rows) and at $Q_m - S_{m-1}$ ($S = \cO$); degree~$0$ forces $\Div_{P_m}(F) = \sum_{i=1}^{m-1}(P_i) + (Q_m - S_{m-1}) - \sum_{j=1}^m(Q_j)$, leaving no other zeros. Thus $\Theta_{T_1}(S)\det C(T_1) = F(P,Q) = \Theta_{T_2}(S)\det C(T_2) \neq 0$, yielding~\eqref{eq:fay_det}.
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\caption{Verification of the universal WFS heat equation ($\Psi_3,\Psi_5,\Psi_7$), Pure-Boundary Heat Residue Defect, Corollary~\ref{cor:heat_defect} non-canonical heat shift, Weil-reciprocity $\Theta$-product (even and odd $L$), unshifted and $Q$-shifted Baby--Giant duality, and Frobenius--Fay determinant ratio.}
+\label{tab:heat_weil}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Curve $E_b(\F_q)$ & $\Psi_{3,5,7}$ & Defect & Non-can.\ Shift & $\Theta$-Antisym. & $F_L\prod\Theta$ (even/odd $L$) & BG (unsh./$Q$-sh.) & Fay Det. \\
+\midrule
+$E_7(\F_{15973})$   & ---   & ---     & ---     & $6/6$ & $6/6,\, 4/4$ ($+1$) & $3/3,\, 6/6$ & Exact \\
+$E_7(\F_{130579})$  & All $3$ & $16/16$ & $16/16$ & $6/6$ & $6/6,\, 4/4$ ($+1$) & $3/3,\, 6/6$ & Exact \\
+$E_{11}(\F_{16381})$ & All $3$ & $16/16$ & $16/16$ & ---   & ---                 & ---          & --- \\
+$E_7(\F_{\qsecp})$  & ---   & ---     & ---     & $3/3$ & $3/3,\, 3/3$ ($+1$) & $2/2,\, 3/3$ & Exact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rank-\texorpdfstring{$3$}{3} Appell--Lerch BVPs, Elliptic Gauss Sums, and the \texorpdfstring{$\lambda$}{lambda}-Sobolev Tower}\label{sec:appell_sobolev}
+
+We now turn to finite-field boundary value problems on $E_b(\F_q)$: first showing that twisting by a Barsotti--Weil multiplier lowers BVP displacement rank strictly from~$4$ to~$3$; second proving exact oddness of affine elliptic Gauss sums and cubic Green kernels (with an anomalous linear discrete-log kernel); and third classifying the odd/even Sobolev energy tower via a non-vanishing $3$-cocycle.
+
+\subsection{Kronecker--Szeg\H{o} Rank-\texorpdfstring{$2$}{2} Factorization and Rank-\texorpdfstring{$3$}{3} Appell--Lerch Twisted BVPs}
+
+Define the finite-field Appell--Lerch twisted sum~\cite{appell1884fonctions,lerch1892poznamky,zwegers2002mock} for multiplier $\mu \in \F_q^\times$ and twist $T \in E_b(\F_q)\setminus\{\cO\}$ by
+\begin{equation}\label{eq:appell_lerch_sum}
+S_{L,\mu}(P; T) := \sum_{k=0}^{L-1} \mu^k \frac{\Theta_T(P + kG)}{\Theta_T(P)}.
+\end{equation}
+The Barsotti--Weil multiplicative cocycle is given explicitly by the Kronecker--Szeg\H{o} slope difference
+\begin{equation}\label{eq:ks_kernel}
+c_T(P, A) := \frac{\Theta_T(P + A)}{\Theta_T(P)\,\Theta_T(A)} = \lambda(T, A - T) - \lambda(P, A - T),
+\end{equation}
+where we write $W := A - T$.
+
+\begin{theorem}[Rank-$2$ Kronecker--Szeg\H{o} Kernel and Rank-$3$ Appell--Lerch BVP Collapse]\label{thm:appell_rank3}
+Let $A = LG \neq \cO$ be fixed and let $P, T \in E_b(\F_q)\setminus\{\cO\}$ vary avoiding poles ($A \neq T$, $P \neq T$, $W := A - T$, $x_P \neq x_W$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Cleared Rank-$2$ Kronecker--Szeg\H{o} Factorization)} Over any commutative unital ring $R$, whenever $T, W, -A$ are collinear ($y_W - \lambda_{TW} x_W = -y_A - \lambda_{TW} x_A$) and $(x_P - x_W)\lambda_{PW} = y_P - y_W$,
+\begin{equation}\label{eq:ks_rank2}
+(x_P - x_W)\, c_T(P, A) = (x_P - x_A)\,\lambda(T, W) - (y_P + y_A).
+\end{equation}
+Thus the cleared Kronecker--Szeg\H{o} kernel matrix $K^{\mathrm{clr}}_{i,j} = (x_{P_i} - x_{A - T_j}) c_{T_j}(P_i, A)$ has exact rank~$2$ (dropping from full rank on raw $c_{T_j}(P_i, A)$).
+\item \emph{(Exact Rank-$3$ Appell--Lerch Twisted BVP)} The $1$-step twisted difference of~\eqref{eq:appell_lerch_sum} obeys
+\begin{equation}\label{eq:al_bvp}
+\mu\,c_T(P, G)\,\Theta_T(G)\,S_{L,\mu}(P+G; T) - S_{L,\mu}(P; T) = \alpha_T\,c_T(P, LG) - 1,
+\end{equation}
+where $\alpha_T := \mu^L \Theta_T(LG)$ depends only on $T$. Clearing the right-hand side by $(x_P - x_{LG-T})$ collapses identically into three rank-$1$ outer products in $(P, T)$:
+\begin{equation}\label{eq:al_rank3}
+(x_P - x_W)\bigl(\alpha_T c_T(P, A) - 1\bigr)
+= (x_P - x_A)(\alpha_T \lambda_{TW} - 1) - (y_P + y_A)\,\alpha_T + (x_W - x_A),
+\end{equation}
+giving exact matrix rank~$3$ on the dynamical interval $I_L = \{0, G, \dots, (L-1)G\}$, strictly improving on the rank-$4$ Weierstrass zeta displacement barrier~\cite{barton2026paper12} and sharply separating from full rank on unstructured sets $I_{\mathrm{arb}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding the left-hand side of~\eqref{eq:ks_rank2} and substituting $(x_P - x_W)\lambda_{PW} = y_P - y_W$:
+\begin{align*}
+(x_P - x_W)(\lambda_{TW} - \lambda_{PW})
+&= x_P \lambda_{TW} - y_P + (y_W - \lambda_{TW} x_W) \\
+&= x_P \lambda_{TW} - y_P + (-y_A - \lambda_{TW} x_A)
+= (x_P - x_A)\lambda_{TW} - (y_P + y_A).
+\end{align*}
+For~(2), telescoping $\mu \sum_{k=0}^{L-1} \mu^k \Theta_T(P+(k+1)G) - \sum_{k=0}^{L-1} \mu^k \Theta_T(P+kG) = \mu^L \Theta_T(P+LG) - \Theta_T(P)$ (inductively verified in Lean~4.37.1 as \texttt{appell\_lerch\_twisted\_bvp\_telescoping}) and dividing by $\Theta_T(P)$ produces~\eqref{eq:al_bvp}. Multiplying~\eqref{eq:ks_rank2} by $\alpha_T$ and subtracting $(x_P - x_W) = (x_P - x_A) - (x_W - x_A)$ yields~\eqref{eq:al_rank3}. Both~\eqref{eq:ks_rank2} and~\eqref{eq:al_rank3} are formally proved over any commutative ring in Lean~4.37.1 as \texttt{kronecker\_szego\_rank2\_factorization} and \texttt{appell\_lerch\_twisted\_bvp\_rank3\_collapse}.
+\end{proof}
+
+\subsection{Purely-Odd Affine Elliptic Gauss Sums and Cubic Green Kernels}
+
+\begin{theorem}[Purely-Odd Affine Elliptic Gauss Sum Factorization]\label{thm:affine_gauss}
+On any prime-order $j=0$ curve $E_b(\F_q)$ with $q \equiv 1 \pmod 6$, $n > 3$, and $\gcd(n, q-1) = 1$, define the affine elliptic Gauss sum
+\begin{equation}\label{eq:C_aff}
+C_{\mathrm{aff}}(T) := \sum_{P \in E_b(\F_q)\setminus\{\cO, T\}} \Theta_T(P) \in \F_q.
+\end{equation}
+Then $C_{\mathrm{aff}}(-T) = -C_{\mathrm{aff}}(T)$ and $C_{\mathrm{aff}}([\omega]T) = \omega\,C_{\mathrm{aff}}(T)$ identically. Consequently, $C_{\mathrm{aff}}$ has strictly zero even part and factors on $E_b(\F_q)\setminus\{\cO\}$ as
+\begin{equation}\label{eq:C_aff_factor}
+C_{\mathrm{aff}}(x, y) = x\,y\,C_{\mathrm{odd}}(x^3)
+\end{equation}
+for a unique orbifold function $C_{\mathrm{odd}}$ on the $M_6 = (n-1)/6$ non-trivial $\mu_6$-orbits.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:weil_theta}(1), $\Theta_{-T}(-P) = -\Theta_T(P)$ for every $P \neq \cO, T$. As $P$ ranges over $E_b(\F_q)\setminus\{\cO, T\}$, $-P$ ranges bijectively over $E_b(\F_q)\setminus\{\cO, -T\}$, so
+\[
+C_{\mathrm{aff}}(-T) = \sum_{P \neq \cO, T} \Theta_{-T}(-P) = -\sum_{P \neq \cO, T} \Theta_T(P) = -C_{\mathrm{aff}}(T)
+\]
+(the finite-pair cancellation is formally proved in Lean~4.37.1 as \texttt{affine\_gauss\_sum\_purely\_odd}). Under $[\omega](x,y) = (\omega x, y)$, the normalized local uniformizer scales as $u([\omega]P) = \omega u(P)$, so $f_{n,[\omega]P}([\omega]T) = \omega^{-n} f_{n,P}(T)$. Since $n \equiv 1 \pmod 3$ on ordinary $j=0$ curves (or generally $-n^{-1}\cdot(-n) \equiv 1 \pmod{q-1}$ modulo $3$-torsion: $\omega^{(-n)(-n^{-1})} = \omega$), we obtain $\Theta_{[\omega]T}([\omega]P) = \omega\,\Theta_T(P)$, hence $C_{\mathrm{aff}}([\omega]T) = \omega\,C_{\mathrm{aff}}(T)$. Any odd function $f(x,y) = y\,g(x)$ satisfying $f(\omega x, y) = \omega f(x,y)$ obeys $g(\omega x) = \omega g(x)$, so $g(x) = x\,C_{\mathrm{odd}}(x^3)$.
+\end{proof}
+
+A parallel parity structure governs the $\mu_6$-symmetrized cubic difference operator on functions $f : E_b(\F_q) \to \F_q$:
+\begin{equation}\label{eq:delta3}
+\Delta_3 := (T_G - I)(T_{[\omega]G} - I)(T_{[\omega^2]G} - I)
+= (T_G + T_{[\omega]G} + T_{[\omega^2]G}) - (T_{-G} + T_{-[\omega]G} + T_{-[\omega^2]G}),
+\end{equation}
+where $(T_H f)(P) := f(P + H)$, using $1 + \omega + \omega^2 = 0$ in $\End(E_b)$ so that $T_G T_{[\omega]G} T_{[\omega^2]G} = I$ and $T_{[\omega]G} T_{[\omega^2]G} = T_{-G}$.
+
+\begin{theorem}[Cubic Green Kernel and Anomalous Linear-DLog Rank Drop]\label{thm:cubic_green}
+Let $E_b(\F_q)$ have prime order $n > 3$ ($q \equiv 1 \pmod 6$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Parity Reversal and Ordinary Purely-Odd Cubic Potential)} The operator $\Delta_3$ in~\eqref{eq:delta3} is strictly skew-symmetric ($\Delta_3^{\top} = -\Delta_3$), commutes with $[\omega]$, and anti-commutes with $[-1]$; hence it reverses parity on each $[\omega]$-eigenspace, mapping $\Delta_3 : V_\omega^{\mathrm{odd}} \to V_\omega^{\mathrm{even}}$ and $V_\omega^{\mathrm{even}} \to V_\omega^{\mathrm{odd}}$. On every ordinary curve with $n \neq q$ ($\gcd(n, q) = 1$), $\Delta_3 : V_\omega^{\mathrm{odd}} \xrightarrow{\sim} V_\omega^{\mathrm{even}}$ is invertible, and the unique cubic abscissa potential solving $\Delta_3 G_{1,\omega,\omega^2} = x$ (with $x(\cO) := 0$, since $x \in V_\omega^{\mathrm{even}}$) lies in $V_\omega^{\mathrm{odd}}$ and has the purely odd form $G_{1,\omega,\omega^2}(x,y) = x y\,C_3(x^3)$.
+\item \emph{(Anomalous Curve Rank Drop on $V_{\omega^2}^{\mathrm{odd}}$ and Linear-DLog Kernel)} On an anomalous curve $n = q$ ($t_q = 1$), writing $T = T_G$ on $\F_q[E_b(\F_q)] \cong \F_q[T]/((T-1)^q)$, $\Delta_3$ factors as $(T - 1)^3 \cdot (\text{unit})$ modulo $(T-1)^q$ and annihilates every polynomial of degree $\le 2$ in the discrete logarithm $k$ ($P = kG$). Because Semaev's additive logarithm $\phi(P) = -S_{q-1}(P)\bmod q$ transforms via $\lambda([\omega]A,[\omega]B) = \omega^{-1}\lambda(A,B) = \omega^2\lambda(A,B)$, $[\omega]$ acts by $\lambda_\omega \equiv \omega^2 \pmod q$. Hence inside the odd $\omega^2$-eigenspace $V_{\omega^2}^{\mathrm{odd}}$, $\Delta_3 : V_{\omega^2}^{\mathrm{odd}} \to V_{\omega^2}^{\mathrm{even}}$ drops rank by exactly~$1$ (to $M_6 - 1$) with $1$-dimensional kernel spanned by $kG \mapsto c\cdot k \bmod q$, whereas $\Delta_3 : V_\omega^{\mathrm{odd}} \to V_\omega^{\mathrm{even}}$ retains full rank~$M_6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $(T_G - I)(T_{[\omega]G} - I)(T_{[\omega^2]G} - I)$ using $G + [\omega]G + [\omega^2]G = \cO$ gives~\eqref{eq:delta3}, skew-symmetry, commutation with $[\omega]$, and $[-1]^*\Delta_3 = -\Delta_3[-1]^*$. On $E_b(\F_q)$ ($n \neq q$), diagonalizing over $\overline{\F}_q$ via $n$-th roots of unity $\zeta_n^m$ ($m \not\equiv 0 \pmod n$) shows that the eigenvalue of $\Delta_3$ on mode $m$ is $(\zeta_n^m - 1)(\zeta_n^{\lambda_\omega m} - 1)(\zeta_n^{\lambda_\omega^2 m} - 1) \neq 0$, so $\Delta_3 : V_\omega^{\mathrm{odd}} \xrightarrow{\sim} V_\omega^{\mathrm{even}}$ is invertible; since $x \in V_\omega^{\mathrm{even}}$, its unique preimage $G_{1,\omega,\omega^2}$ lies in $V_\omega^{\mathrm{odd}}$ and factors as $xy\,C_3(x^3)$. On an anomalous curve $n = q$, $[\omega]G = \lambda_\omega G$ with $\lambda_\omega \equiv \omega^2 \pmod q$ (so $\lambda_\omega^2 + \lambda_\omega + 1 \equiv 0 \pmod q$), and $T^{\lambda_\omega} - 1 = (T-1)(\lambda_\omega + O(T-1))$, whence $\Delta_3 = (T-1)^3(\lambda_\omega^3 + O(T-1)) = (T-1)^3 \cdot (\text{unit})$. For any linear function $f(k) = ck + d$, $\Delta_3 f(k) = 2c(1 + \lambda_\omega + \lambda_\omega^2) = 0$ (Lean~4.37.1: \texttt{delta3\_annihilates\_linear\_dlog}). Because $f(k) = c k$ satisfies $f(\lambda_\omega k) = \omega^2 f(k)$ and is odd, it spans the $1$-dimensional kernel of $\Delta_3$ on $V_{\omega^2}^{\mathrm{odd}}$ (rank $M_6 - 1$, while constants and $k^2$ are even in $V_1^{\mathrm{even}}$ and $V_\omega^{\mathrm{even}}$; on $E_7(\F_{547})$ we verify $\rk(\Delta_3|_{V_{\omega^2}^{\mathrm{odd}}}) = 90/91$, exact $547/547$ dlog recovery, and full rank $91/91$ on $V_\omega^{\mathrm{odd}}$, Table~\ref{tab:appell_sobolev}).
+\end{proof}
+
+\subsection{Complete Odd-Power \texorpdfstring{$\lambda$}{lambda}-Sobolev Energy Tower and \texorpdfstring{$3$}{3}-Cocycle Obstruction}
+
+For a starting point $P_0 = P \in E_b(\F_q)$ and step $G = (x_G, y_G)$, write $P_k = P + kG = (x_k, y_k)$, $\lambda_k = \lambda(P_k, G)$, $U_L^+(P) := \sum_{k=1}^L x_k$, and define the $m$-th $\lambda$-Sobolev energy
+\begin{equation}\label{eq:Em_sobolev}
+\mathcal{E}_m(P; L) := \sum_{k=0}^{L-1} \lambda_k^m \qquad (m \ge 1).
+\end{equation}
+Notice that $\mathcal{E}_1(P; L) = \zeta_{\F_q}(P + LG) - \zeta_{\F_q}(P) - L\zeta_{\F_q}(G)$ telescopes in $O(\log n)$ operations via the Universal Vectorial Extension $E_b^\natural$. Surprisingly, the cubic energy $\mathcal{E}_3$ \emph{also} telescopes in $O(\log n)$ operations, whereas the even energies $\mathcal{E}_2, \mathcal{E}_4$ and higher odd energy $\mathcal{E}_5$ do not, due to an exact cohomological obstruction.
+
+\begin{theorem}[Complete $\lambda$-Sobolev Tower and Non-Vanishing $3$-Cocycle Obstruction]\label{thm:sobolev_tower}
+Let $R$ be any commutative unital ring, let $P_k = (x_k, y_k)$, $P_{k+1} = (x_{k+1}, y_{k+1})$, $G = (x_G, y_G)$ satisfy $y_k^2 = x_k^3 + b$, $y_G^2 = x_G^3 + b$, $x_k + x_{k+1} = \lambda_k^2 - x_G$, $y_k + y_{k+1} = \lambda_k(x_k - x_{k+1})$, and $y_k - y_G = \lambda_k(x_k - x_G)$ (with $x_k - x_G$ a non-zero-divisor for the Vieta product). Then the following pointwise identities hold identically:
+\begin{align}
+\lambda_k^2 &= x_k + x_{k+1} + x_G, \qquad
+\lambda_k^3 = (y_k - y_{k+1}) - 2 y_G + 3 x_G \lambda_k, \label{eq:sob_m23}\\
+\lambda_k(y_k + y_{k+1}) &= (x_k^2 - x_{k+1}^2) + x_G(x_k - x_{k+1}), \qquad
+x_k x_{k+1} = x_G \lambda_k^2 - 2 y_G \lambda_k + x_G^2, \label{eq:sob_o1v}\\
+x_k^2 + x_{k+1}^2 &= \lambda_k^4 - 4 x_G \lambda_k^2 + 4 y_G \lambda_k - x_G^2, \label{eq:sob_m4}\\
+\lambda_k^5 &= x_k y_k - x_{k+1} y_{k+1} + x_G y_G + 5 x_G \lambda_k^3 - 5 y_G \lambda_k^2. \label{eq:sob_m5}
+\end{align}
+Summing over $k = 0, \dots, L-1$ yields:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{($O(\log n)$ Cubic and $O(1)$ Weighted Energies)} $\mathcal{E}_3(P; L) = (y_0 - y_L) - 2L y_G + 3 x_G \mathcal{E}_1(P; L)$ and $\sum_{k=0}^{L-1} \lambda_k(y_k + y_{k+1}) = (x_0^2 - x_L^2) + x_G(x_0 - x_L)$.
+\item \emph{(Reduction of $m = 2, 4, 5$ to $U_L^+$ and $D_P^2 U_L^+$)} $\mathcal{E}_2(P; L) = 2 U_L^+(P) + x_0 - x_L + L x_G$, $\mathcal{E}_4$ expresses in terms of $\sum x_k^2 = \frac{1}{3} D_P^2 U_L^+(P)$ (since $D_P^2 x = 6x^2$ on $y^2 = x^3 + b$), and $\mathcal{E}_5$ couples directly to $U_L^+$ via $-5 y_G \mathcal{E}_2$.
+\item \emph{(Group-Cohomological $3$-Cocycle Obstruction)} View $\lambda^2(U, V) = x(U) + x(V) + x(U+V)$ as a $2$-cochain on $E_b(\F_q)$. Its Eilenberg--MacLane $3$-coboundary is identically
+\begin{equation}\label{eq:3cocycle}
+\delta(\lambda^2)(P, Q, R) := \lambda(Q, R)^2 - \lambda(P+Q, R)^2 + \lambda(P, Q+R)^2 - \lambda(P, Q)^2
+= 2\bigl(x(Q+R) - x(P+Q)\bigr),
+\end{equation}
+which is non-vanishing whenever $2(x(Q+R) - x(P+Q)) \neq 0$. Unlike the $2$-cocycle $\lambda$ (which defines the Rosenlicht generalized Jacobian extension $E_b^\natural \subset J_{2\cO}(E_b)$~\cite{rosenlicht1954generalized}), $\lambda^2$ is not a $2$-cocycle, explaining why $\mathcal{E}_1$ and $\mathcal{E}_3$ admit $O(\log n)$ algebraic summation whereas $\mathcal{E}_2, \mathcal{E}_4, \mathcal{E}_5$ all obstruct at the global interval sum $U_L^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first identity of~\eqref{eq:sob_m23} is the chord addition formula. For the second, substitute $2y_k = 2y_G + 2\lambda_k(x_k - x_G)$ and $y_k + y_{k+1} = \lambda_k(x_k - x_{k+1})$ into $y_k - y_{k+1} = 2y_k - (y_k + y_{k+1})$:
+\[
+y_k - y_{k+1} = 2y_G + \lambda_k\bigl(2x_k - 2x_G - x_k + x_{k+1}\bigr)
+= 2y_G + \lambda_k(x_k + x_{k+1} - 2x_G) = 2y_G + \lambda_k^3 - 3x_G \lambda_k.
+\]
+For~\eqref{eq:sob_o1v}, $\lambda_k(y_k + y_{k+1}) = \lambda_k^2(x_k - x_{k+1}) = (x_k + x_{k+1} + x_G)(x_k - x_{k+1}) = (x_k^2 - x_{k+1}^2) + x_G(x_k - x_{k+1})$ requires no curve equation; subtracting $y_G^2 = x_G^3 + b$ from $y_k^2 = x_k^3 + b$ and cancelling $x_k - x_G$ gives $\lambda_k(2y_G + \lambda_k(x_k - x_G)) = x_k^2 + x_k x_G + x_G^2$, and adding $x_k x_{k+1}$ to $x_k^2 + x_k x_G = x_k(\lambda_k^2 - x_{k+1})$ cancels $x_k \lambda_k^2$ to yield $x_k x_{k+1} = x_G \lambda_k^2 - 2y_G \lambda_k + x_G^2$.
+
+For~\eqref{eq:sob_m4}--\eqref{eq:sob_m5}, $x_k^2 + x_{k+1}^2 = (x_k + x_{k+1})^2 - 2x_k x_{k+1} = (\lambda_k^2 - x_G)^2 - 2(x_G\lambda_k^2 - 2y_G\lambda_k + x_G^2) = \lambda_k^4 - 4x_G\lambda_k^2 + 4y_G\lambda_k - x_G^2$. Writing $y_k = y_G + \lambda_k(x_k - x_G)$ and $-y_{k+1} = y_G + \lambda_k(x_{k+1} - x_G)$ yields
+\begin{align*}
+x_k y_k - x_{k+1} y_{k+1}
+&= (y_G - \lambda_k x_G)(x_k + x_{k+1}) + \lambda_k(x_k^2 + x_{k+1}^2) \\
+&= (y_G - \lambda_k x_G)(\lambda_k^2 - x_G) + \lambda_k(\lambda_k^4 - 4x_G\lambda_k^2 + 4y_G\lambda_k - x_G^2) \\
+&= \lambda_k^5 - 5x_G \lambda_k^3 + 5y_G \lambda_k^2 - x_G y_G.
+\end{align*}
+Finally, expanding $\delta(\lambda^2)(P,Q,R)$ via~\eqref{eq:sob_m23} cancels $x_P, x_Q, x_R, x_{P+Q+R}$ identically and leaves $2(x_{Q+R} - x_{P+Q})$. Every identity~\eqref{eq:sob_m23}--\eqref{eq:3cocycle} and the inductive telescoping of $\mathcal{E}_3$ are formally verified over an arbitrary commutative ring in Lean~4.37.1 (\texttt{LambdaSobolevTowerAndThreeCocycle.lean}).
+\end{proof}
+
+\begin{remark}[Alternating Quadratic $\zeta$-Correlation]
+Combining $\lambda_k = \zeta_{\F_q}(P_{k+1}) - \zeta_{\F_q}(P_k) - \zeta_{\F_q}(G)$ with~\eqref{eq:sob_m23} also yields the exact alternating quadratic identity
+\[
+\sum_{k=0}^{L-1} (-1)^k \bigl(\zeta_{\F_q}(P_{k+1}) - \zeta_{\F_q}(P_k) - \zeta_{\F_q}(G)\bigr)^2
+= x_0 + (-1)^{L-1} x_L + \mathbf{1}_{L\text{ odd}}\, x_G,
+\]
+which collapses the alternating $\mathcal{E}_2$ sum in $O(1)$ operations while the non-alternating sum remains tied to $U_L^+$ (verified in Table~\ref{tab:appell_sobolev}).
+\end{remark}
+
+\begin{table}[tb]
+\centering
+\caption{Verification of Rank-$3$ Appell--Lerch BVP collapse, purely-odd affine elliptic Gauss sums and cubic Green kernels (ordinary vs.\ anomalous $q=n=547$), and the $\lambda$-Sobolev tower with $3$-cocycle obstruction.}
+\label{tab:appell_sobolev}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{(a) Appell--Lerch Twisted BVP Matrix Ranks ($16\times 16$ grids):}}\\
+Curve ($L$) & $\rk(K_{\mathrm{raw}})$ & $\rk(K_{\mathrm{clr}})$ & $\rk(N_{\mathrm{dyn}})$ & $\rk(N^{\mathrm{clr}}_{\Delta,\mathrm{dyn}})$ & $\rk(N^{\mathrm{clr}}_{\Delta,\mathrm{arb}})$ \\
+\midrule
+$E_7(\F_{15973})$ ($L=16$)  & $16$ & $2$ & $16$ & $3$ & $16$ \\
+$E_7(\F_{130579})$ ($L=32$) & $16$ & $2$ & $16$ & $3$ & $16$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(b) Affine Elliptic Gauss Sum $C_{\mathrm{aff}} = xy\,C_{\mathrm{odd}}(x^3)$ and Cubic Green Kernel $\Delta_3$:}}\\
+Curve ($n, M_6$) & Odd / $\mu_6$ & $\deg_{\text{Pad\'e}}(C_{\mathrm{odd}})$ & Ordinary $G_3$ & $\deg_{\text{Pad\'e}}(C_3)$ & Anomalous $\Delta_3$ \\
+\midrule
+$E_7(\F_{163})$ ($139, 23$)  & Exact / $\omega$ & $11/11$ & Purely odd & $11/11$ & --- \\
+$E_7(\F_{349})$ ($313, 52$)  & Exact / $\omega$ & $26/26$ & Purely odd & $26/26$ & --- \\
+$E_7(\F_{547})$ ($547, 91$)  & Exact / $\omega$ & $45/45$ & Anomalous  & ---     & $V_{\omega^2}^{\mathrm{odd}}\!:90/91$ ($V_\omega^{\mathrm{odd}}\!:91/91$), $547/547$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(c) $\lambda$-Sobolev Tower ($m=1,\dots,5$), $O(1)$ / Vieta / Alternating Quad, and $3$-Cocycle $\delta(\lambda^2)$:}}\\
+\multicolumn{6}{@{}l}{\quad $E_7(\F_{15973})$ ($L=16$), $E_7(\F_{130579})$ ($L=32$), $E_7(\F_{\qsecp})$ ($L=17$): all $m=1\dots 5$ exact; $\delta(\lambda^2)$ exact $16/16$ each.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Atkin--Ruelle Unitarity, Tate-Pairing Fourier Diagonalization, and Blind Pole--Laurent Recovery}\label{sec:atkin_laurent}
+
+We conclude our mathematical development with three operator-theoretic and inverse-spectral results on $E_b(\F_q)$: the exact finite-order unitarity of the Atkin--Ruelle Latt{\`e}s transfer operator, exact characteristic-$q$ Tate-pairing harmonic analysis on prime-order Barreto--Naehrig curves, and blind odd-moment pole--Laurent Hankel recovery of an unknown progression generator $x(G)$.
+
+\subsection{Atkin--Ruelle Latt{\`e}s Transfer Operator: Pole Pushforward and Unitarity}
+
+On $E_b : y^2 = x^3 + b$, the multiplication-by-$2$ and $[\sqrt{-3}]$-endomorphisms descend to Latt{\`e}s rational maps on $\mathbb{P}^1_x$~\cite{milnor2006lattes}:
+\begin{equation}\label{eq:lattes_maps}
+\Phi_2(x) = \frac{x^4 - 8bx}{4(x^3 + b)}, \qquad
+\Phi_{\sqrt{-3}}(x) = -\frac{x^3 + 4b}{3x^2}.
+\end{equation}
+For a non-constant rational map $\Phi : \mathbb{P}^1 \to \mathbb{P}^1$, the Atkin--Ruelle transfer operator $(\cU_\Phi g)(u) := \sum_{\Phi(x)=u} g(x)$ sums $g$ over the fiber of $\Phi$ in $\overline{K}$ counted with multiplicity. On $E_b(\F_q) \cong \Z/n\Z$ with generator $G$ ($n$ odd), the finite-group shifted doubling transfer operator acts on functions $f : \Z/n\Z \to R$ by
+\begin{equation}\label{eq:mtilde2}
+(\widetilde{\cM}_2 f)(k) := f(2k \bmod n) + f((2k + 1) \bmod n).
+\end{equation}
+
+\begin{theorem}[Latt{\`e}s Pole Pushforward and Characteristic-Free Finite-Order Periodicity]\label{thm:atkin_ruelle}
+Let $R$ be any commutative unital ring.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact Rational-Pole Pushforwards)} Over any field $K$ of characteristic $\neq 2, 3$ with $b \neq 0$, for any $a \in K$ with $a(a^3+b) \neq 0$ and any $u \neq \Phi(a)$,
+\begin{align}
+\cU_{\sqrt{-3}}\!\left(\frac{1}{x - a}\right)(u)
+&= -\frac{2}{a} + \frac{\Phi_{\sqrt{-3}}'(a)}{u - \Phi_{\sqrt{-3}}(a)}, \qquad
+\Phi_{\sqrt{-3}}'(a) = -\frac{a^3 - 8b}{3a^3}, \label{eq:u3_pole}\\
+\cU_2\!\left(\frac{1}{x - a}\right)(u)
+&= -\frac{3a^2}{a^3 + b} + \frac{\Phi_2'(a)}{u - \Phi_2(a)}, \qquad
+\Phi_2'(a) = \frac{a^6 + 20ba^3 - 8b^2}{4(a^3+b)^2}. \label{eq:u2_pole}
+\end{align}
+\item \emph{(Dyadic Interval Sum and Exact Finite-Order Unitarity)} For every integer $r \ge 0$ and every $n$-periodic function $f : \N \to R$ ($f(m+n) = f(m)$),
+\begin{equation}\label{eq:mtilde2_iter}
+(\widetilde{\cM}_2^r f)(k) = \sum_{j=0}^{2^r - 1} f(2^r k + j).
+\end{equation}
+In particular, if $n$ is odd, $d = \ord_n(2)$ (so $2^d = Mn + 1$ for some $M \in \N$), and $f$ has zero mean ($\sum_{j=0}^{n-1} f(j) = 0$), then
+\begin{equation}\label{eq:mtilde2_unitary}
+(\widetilde{\cM}_2^d f)(k) = f(k) \qquad \text{for all } k \in \Z/n\Z.
+\end{equation}
+Here ``finite-order unitarity'' denotes exact finite multiplicative order $\widetilde{\cM}_2^d = I$ (not $\ell^2$-isometry $\widetilde{\cM}_2^*\widetilde{\cM}_2 = I$, which fails for $n \ge 5$); equation~\eqref{eq:mtilde2_unitary} is characteristic-free and holds on both ordinary and anomalous curves ($n = q$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\eqref{eq:u3_pole}, the fiber equation $\Phi_{\sqrt{-3}}(x) = u$ is the cubic $P_3(x) := x^3 + 3ux^2 + 4b = 0$, so by Vieta's formula $\sum_{P_3(x)=0} (x - a)^{-1} = -P_3'(a)/P_3(a) = -(3a^2 + 6ua)/P_3(a)$. Since $u - \Phi_{\sqrt{-3}}(a) = P_3(a)/(3a^2)$, clearing denominators reduces~\eqref{eq:u3_pole} to the universal ring identity
+\[
+2(a^3 + 3ua^2 + 4b) + (a^3 - 8b) = a(3a^2 + 6ua).
+\]
+Similarly, for~\eqref{eq:u2_pole}, $\Phi_2(x) = u$ is the quartic $P_2(x) := x^4 - 4ux^3 - 8bx - 4ub = 0$, and clearing denominators reduces~\eqref{eq:u2_pole} to
+\[
+3a^2(a^4 - 4ua^3 - 8ba - 4ub) + (a^6 + 20ba^3 - 8b^2) = (a^3 + b)(4a^3 - 12ua^2 - 8b).
+\]
+Both cleared identities are formally verified over an arbitrary commutative ring in Lean~4.37.1 as \texttt{atkin\_ruelle\_pole\_pushforward\_u3\_and\_u2}.
+
+For~(2), equation~\eqref{eq:mtilde2_iter} follows by immediate induction on $r$:
+\[
+(\widetilde{\cM}_2^{r+1} f)(k)
+= \sum_{j=0}^{2^r-1} f(2^r(2k) + j) + \sum_{j=0}^{2^r-1} f(2^r(2k+1) + j)
+= \sum_{j=0}^{2^{r+1}-1} f(2^{r+1} k + j).
+\]
+When $2^d = 1 + Mn$ and $f$ is $n$-periodic with $\sum_{j=0}^{n-1} f(j) = 0$, every contiguous block of length $n$ sums to~$0$, so the tail of length $Mn$ vanishes:
+\[
+(\widetilde{\cM}_2^d f)(k) = f(2^d k) + \sum_{j=1}^{Mn} f(2^d k + j) = f(k + Mkn) + 0 = f(k).
+\]
+Both~\eqref{eq:mtilde2_iter} and~\eqref{eq:mtilde2_unitary} are formally verified over any commutative ring $R$ in Lean~4.37.1 as \texttt{atkin\_ruelle\_iter\_interval\_sum} and \texttt{atkin\_ruelle\_finite\_order\_unitarity}.
+\end{proof}
+
+\subsection{Characteristic-\texorpdfstring{$q$}{q} Tate-Pairing Fourier Diagonalization on Barreto--Naehrig Curves}
+
+Because $n = \#E_b(\F_q)$ is prime to $q$ on ordinary curves, the field $\F_{q^k}$ contains a primitive $n$-th root of unity $\zeta_n$ as soon as $k = \ord_n(q)$ is the embedding degree, allowing an exact \emph{characteristic-$q$} discrete Fourier transform on $\F_q$-valued curve functions via the reduced Tate pairing~\cite{barreto2005pairing,miller2004weil}.
+
+Consider the prime-order Barreto--Naehrig $j=0$ curve~\cite{barreto2005pairing} at BN parameter $u = -3$:
+\[
+q = 36u^4 + 36u^3 + 24u^2 + 6u + 1 = 2143, \qquad
+t_q = 6u^2 + 1 = 55, \qquad
+n = q + 1 - t_q = 2089,
+\]
+with CM norm $4\cdot 2143 = 55^2 + 3\cdot 43^2$, embedding degree $k = 12$, cyclotomic divisibility $\Phi_{12}(2143) = 2143^4 - 2143^2 + 1 = 2089 \times 10096018777$, and $\F_{q^2}$-sextic twist $E'(\F_{2143^2})$ of order $2089 \times 13^3 = 2089 \times 2197$ (all four arithmetic identities are formally proved in Lean~4.37.1 as \texttt{bn\_e7\_cyclotomic\_divisibility\_witness}). Fixing $G \in E_7(\F_q)$ and $Q_2 \in E'(\F_{q^2})[n]$ (mapped via the sextic twist isomorphism $\psi: E'(\F_{q^2}) \hookrightarrow E_7(\F_{q^{12}})$), the reduced Tate pairing $\zeta_n := e_T(G, \psi(Q_2)) \in \mu_n(\F_{q^{12}})$ satisfies $e_T(aG, \psi(Q_2)) = \zeta_n^a$.
+
+\begin{theorem}[Characteristic-$q$ Tate-Pairing Fourier Diagonalization and Spectral Structure]\label{thm:tate_fourier}
+For any function $g : E_7(\F_q) \to \F_q$ with $g(\cO) = 0$, define its characteristic-$q$ Tate-Fourier coefficients $\hat{g}_m \in \F_{q^{12}}$ ($m \in \Z/n\Z$) by
+\begin{equation}\label{eq:tate_dft}
+\hat{g}_m := \sum_{a=0}^{n-1} g(aG)\,\zeta_n^{-ma}, \qquad
+g(aG) = n^{-1} \sum_{m=0}^{n-1} \hat{g}_m\,\zeta_n^{ma}.
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Frobenius-Orbit Compression)} Since $g$ takes values in $\F_q$, $\hat{g}_{qm \bmod n} = \hat{g}_m^q$ identically, compressing the $n-1$ non-zero Fourier modes into $(n-1)/12 = 174$ Frobenius orbits of size~$12$.
+\item \emph{($\mu_6$-Spectral Equivariance)} Letting $[\omega]G = \lambda_\omega G$, if $g([\omega]P) = \omega^r g(P)$ then $\hat{g}_{\lambda_\omega m} = \omega^{-r} \hat{g}_m$ (giving $\hat{x}_{\lambda_\omega m} = \omega^2 \hat{x}_m$, $\hat{\zeta}_{\lambda_\omega m} = \omega \hat{\zeta}_m$, and $\hat{\beta}_{\lambda_\omega m} = \omega^2 \hat{\beta}_m$).
+\item \emph{(Exact Characteristic-$q$ Green and Dirichlet BVP Diagonalization)} The discrete Laplacian $(T_G - 2I + T_{-G})$ diagonalizes with eigenvalues $\zeta_n^m - 2 + \zeta_n^{-m}$, and the symmetric interval sum $V_L(aG) = \sum_{j=-L}^L g((a+j)G)$ multiplies mode $m$ by the Dirichlet kernel $D_L(\zeta_n^m) = \zeta_n^{-mL}\frac{\zeta_n^{m(2L+1)}-1}{\zeta_n^m - 1}$ for $m \not\equiv 0 \pmod n$ and $D_L(1) = 2L + 1$ for $m \equiv 0 \pmod n$ (telescoping formally verified as \texttt{tate\_dirichlet\_kernel\_telescoping}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $g(aG) \in \F_q$ satisfies $g(aG)^q = g(aG)$, raising~\eqref{eq:tate_dft} to the $q$-th power in characteristic~$q$ yields $\hat{g}_m^q = \sum_{a=0}^{n-1} g(aG)\,\zeta_n^{-qma} = \hat{g}_{qm \bmod n}$. Substituting $a \mapsto \lambda_\omega a$ in~\eqref{eq:tate_dft} gives $\hat{g}_m = \sum_a g(\lambda_\omega a G)\zeta_n^{-m\lambda_\omega a} = \omega^r \hat{g}_{\lambda_\omega m}$, so $\hat{g}_{\lambda_\omega m} = \omega^{-r}\hat{g}_m$ (giving $\omega^2$ for $x, \beta_q$ with $r=1$ and $\omega$ for $\zeta_{\F_q}$ with $r=2$). Translation $T_G$ multiplies mode $m$ by $\zeta_n^m$, giving the exact Green and Dirichlet kernel eigenvalues immediately.
+\end{proof}
+
+Computationally on BN-$E_7(\F_{2143})$ ($n = 2089$, $k = 12$; Table~\ref{tab:atkin_laurent}), all algebraic coordinates $x$, $\zeta_{\F_q}$, and the Green function $G_1$ achieve full spectral support ($2088/2088$ non-zero modes, in sharp contrast to Hamming weight~$1$ on a pure Tate character) and saturate the Berlekamp--Massey linear complexity~\cite{massey1969shift} at $32/32$ over $\F_{2143^{12}}$ on length-$64$ slices.
+
+\subsection{Blind Odd-Moment Pole--Laurent Rank-\texorpdfstring{$2j$}{2j} Hankel Recovery and Adjacent-\texorpdfstring{$2$}{2}-Pole Tower}
+
+We now solve an inverse spectral problem: given \emph{only} the unordered interval polynomial $\Pi_L(x) = \prod_{k=1}^L (x - x(kG)) \in \F_q[x]$ of a secret arithmetic progression $\{G, 2G, \dots, LG\} \subset E_b(\F_q)$ (with $G$ and the ordering of the roots of $\Pi_L$ unknown!), can one blindly identify the unique generator coordinate $x(G)$ and the interval endpoints $\{x(LG), x((L+1)G)\}$ directly from local Taylor jets of $\Pi_L$?
+
+Form the symmetric potential $U_L(P) := (2L+1)x(P) - D_P^2 \log \Pi_L(x(P))$. By~\eqref{eq:dlog2_sym},
+\begin{equation}\label{eq:UL_sym}
+U_L(P) = \sum_{k=-L}^{L} x(P + kG).
+\end{equation}
+Pick any simple root $x_j$ of $\Pi_L(x)$, choose a square root $y_j$ with $y_j^2 = x_j^3 + b$, so $P_j = (x_j, y_j) = \pm jG$ for an \emph{unknown} index $j \in \{1, \dots, L\}$, and let $t$ be the canonical Weierstrass formal group parameter at $P_j$ (so $D_P = \frac{d}{dt}$ along the curve $P_j + (t)$). By~\eqref{eq:UL_sym}, shifting $P = P_j + (t)$ shifts the summation index $k \mapsto k + j$: the pole term $k = -j$ contributes $x((t)) = t^{-2} + O(t^4)$ (purely even in $t$!), and every interior symmetric pair $\{r, -r\}$ ($1 \le r \le L-j$) contributes $x(rG + (t)) + x(-rG + (t)) = x(rG + (t)) + x(rG - (t))$, which is \emph{purely even in $t$}!
+
+\begin{theorem}[Blind Odd-Moment Pole--Laurent Rank-$2j$ Hankel Generator Recovery]\label{thm:blind_hankel}
+Let $E_b/\F_q$ ($q \ge 5$, $q \nmid 6b$) have prime order $n > 3$, let $1 \le L < (n-1)/2$, and let $P_j = (x_j, y_j)$ be any root of $\Pi_L(x)$ ($P_j = \pm jG$, with $j$ unknown). Expand $U_L(P_j + (t)) - t^{-2} = \sum_{m \ge 0} c_m(j)\, t^m$ in the formal group parameter $t$ (where $D_P = d/dt$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact Odd-Taylor Cancellation and Fixed Curve-Only Lower-Triangular Extraction)} Whenever $2m + 2 < q$, every interior symmetric pair cancels identically in the odd Taylor coefficient $c_{2m+1}(j)$ ($m \ge 0$), leaving the pure-boundary sum
+\begin{equation}\label{eq:odd_taylor_boundary}
+c_{2m+1}(j) = \frac{1}{(2m+1)!} \sum_{r = L - j + 1}^{L + j} \bigl(D_P^{2m+1} x\bigr)(rG)
+= \sum_{s=0}^m \Gamma_{m,s}\,\mu_s(j),
+\end{equation}
+where $\mu_s(j) := \sum_{r = L - j + 1}^{L + j} x(rG)^s y(rG)$ (up to the overall sign $\pm 1$ of $y_j$) are the $2j$-term weighted boundary moments, and $\Gamma = (\Gamma_{m,s})_{m,s \ge 0}$ is a fixed lower-triangular matrix depending \emph{only} on the curve parameter $b$, with exact non-zero diagonal
+\begin{equation}\label{eq:gamma_diag}
+\Gamma_{m,m} = 2m + 2 \qquad (m \ge 0).
+\end{equation}
+\item \emph{(Exact Rank-$2j$ Hankel Signature and Blind Prony Generator Recovery)} Assume further that $1 \le L \le (n-1)/4$ (so $L + j \le (n-1)/2$ for all $1 \le j \le L$, avoiding antipodal boundary cancellation). Then for every $j \in \{1, \dots, L\}$ and every $h \ge 2j$ satisfying $4h - 2 < q$ (or $4h - 1 < q$ when integrating the formal-group jet $x(P_j+(t))$ from $x'' = 6x^2$), the $h \times h$ Hankel matrix $H_h(j) := (\mu_{a+c}(j))_{0 \le a,c < h}$ extracted by inverting $\Gamma$ has unconditional exact rank
+\begin{equation}\label{eq:hankel_rank}
+\rk H_h(j) = 2j,
+\end{equation}
+whereas for a generic unordered subset $I_{\mathrm{arb}}$ of size $L$, $H_h$ has full rank~$h$. In particular, taking $h \ge 2L$ with $4h - 2 < q$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item The unique root $x_1$ of $\Pi_L(x)$ achieving Hankel rank~$2$ is the secret progression generator $x(G)$.
+\item At $x_1 = x(G)$, the $2$-term moment sequence $\mu_s(1) = w_1 r_1^s + w_2 r_2^s$ ($r_1 = x(LG)$, $r_2 = x((L+1)G)$, $w_1 = y(LG)$, $w_2 = y((L+1)G)$) satisfies $\mu_0\mu_2 - \mu_1^2 = w_1 w_2 (r_2 - r_1)^2$ and the exact Prony linear recurrence~\cite{prony1795essai} $\mu_{s+2} = (r_1+r_2)\mu_{s+1} - (r_1 r_2)\mu_s$ ($\det H_3 = 0$), recovering the unordered endpoint pair $\{x(LG), x((L+1)G)\}$ directly as the roots of $T^2 - e_1 T + e_2 = 0$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $D_P x = 2y$ and $D_P y = 3x^2$ on $E_b : y^2 = x^3 + b$, an easy induction shows that every odd derivative has the form $D_P^{2m+1} x = y \sum_{s=0}^m \tilde{\Gamma}_{m,s} x^s$ with polynomial coefficients $\tilde{\Gamma}_{m,s} \in \Z[b]$ depending only on $b$. To compute the leading coefficient $\tilde{\Gamma}_{m,m}$, observe that $D_P(y x^s) = 3x^{s+2} + 2s x^{s-1} y^2 = (2s+3)x^{s+2} + 2sb x^{s-1}$ and $D_P(x^{s+2}) = 2(s+2)x^{s+1}y$, so
+\[
+D_P^2(y x^s) = 2(s+2)(2s+3) y x^{s+1} + (\text{lower degree in } x).
+\]
+Hence $\tilde{\Gamma}_{0,0} = 2$ and $\tilde{\Gamma}_{m+1,m+1} = (2m+4)(2m+3)\tilde{\Gamma}_{m,m}$, yielding $\tilde{\Gamma}_{m,m} = (2m+2)! = (2m+2)\cdot(2m+1)!$ (Lean~4.37.1: \texttt{odd\_weierstrass\_gamma\_diagonal}). Dividing by $(2m+1)!$ in~\eqref{eq:odd_taylor_boundary} gives $\Gamma_{m,m} = 2m+2$, invertible in $\F_q$ up to $m = 2h-2$ provided $2(2h-2) + 2 = 4h - 2 < q$.
+
+Inverting the lower-triangular matrix $\Gamma$ recovers $\mu_0(j), \dots, \mu_{2h-2}(j)$ uniquely from the odd Taylor jets of $U_L$ at $x_j$ (computed solely from $\Pi_L$ and its derivatives at $x_j$). By Vandermonde factorization, $H_h(j) = V^\top D V$ where $V_{r,c} = x(rG)^c$ ($L-j+1 \le r \le L+j$, $0 \le c < h$) and $D = \operatorname{diag}(y(rG))$. Since $1 \le L \le (n-1)/4$ gives $1 \le L-j+1 \le L+j \le (n-1)/2$, all $2j$ boundary abscissas $x(rG)$ are pairwise distinct and all $y(rG) \neq 0$; hence for $h \ge 2j$, $V : \F_q^h \twoheadrightarrow \F_q^{2j}$ is surjective, $D$ is invertible, and $V^\top$ is injective, proving $\rk H_h(j) = 2j$ unconditionally. (Both extra bounds are sharp: for $L > (n-1)/4$, antipodal pairs $\{r, n-r\}$ cancel in $\mu_s(j)$, e.g.\ on $E_7(\F_{163})$ at $L = 68$ all $68$ roots drop to rank~$2$; and for fixed $h < 2j$, restricting $V^\top D V$ over $\F_q$ can suffer rare isotropic rank drops, e.g.\ $\rk H_4(19) = 3 < 4$ at $q = 163, L = 29$, though $\rk H_h(j) = h$ holds generically for $q \gg h$ as in Table~\ref{tab:atkin_laurent}(c).) At $j = 1$, there are two boundary terms $r \in \{L, L+1\}$; the $2 \times 2$ determinant $\mu_0\mu_2 - \mu_1^2 = w_1 w_2 (r_2 - r_1)^2$, Prony recurrence, and $\det H_3 = 0$ are formally verified over any commutative ring in Lean~4.37.1 as \texttt{hankel\_2term\_det\_and\_prony\_recovery}.
+\end{proof}
+
+Finally, on the one-sided interval sum $U_L^+(P) := \sum_{k=1}^L x(P + kG)$, adjacent poles at $-jG$ and $-(j+1)G$ satisfy an exact parameter-free curve tower and collinear-triangle relation.
+
+\begin{theorem}[Adjacent-$2$-Pole Collinear-Triangle Curve Tower and Stride-$2$ Elimination]\label{thm:adj_2pole}
+Let $E_b(\F_q)$ have prime order $n > 3$, let $1 \le L < (n-1)/2$, let $U_L^+(P) = \sum_{k=1}^L x(P+kG)$, set $P_j^{\mathrm{pole}} := -jG$ ($1 \le j \le L$), and define the finite-part pole value and first $D_P$-derivative
+\[
+c_{0,j} := \bigl(U_L^+ - x(\cdot + jG)\bigr)(P_j^{\mathrm{pole}}), \qquad
+c_{1,j} := D_P\bigl(U_L^+ - x(\cdot + jG)\bigr)(P_j^{\mathrm{pole}}).
+\]
+For $1 \le j \le L - 1$, set
+\[
+X_j := c_{0,j} - c_{0,j+1} + x(jG), \qquad
+Y_j := \tfrac{1}{2}(c_{1,j} - c_{1,j+1}) - y(jG).
+\]
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Parameter-Free Curve Tower)} For every $1 \le j \le L-1$, the finite-part pole differences cancel all $L-2$ common interior terms, leaving $(X_j, Y_j) = (x((L-j)G), y((L-j)G)) \in E_b(\F_q)$ identically on the curve $Y_j^2 = X_j^3 + b$.
+\item \emph{(Collinear-Triangle Bilinear and Zeta-Coboundary Identity)} For any collinear triple $D_1 + D_2 + D_3 = \cO$ and any $A \in E_b(\F_q)$ with $B' = A + D_1$ and $C' = B' + D_3 = A - D_2$,
+\begin{align}
+(x_A - x_{D_1})^2(x_{B'} - x_{D_1}) &= 3 x_{D_1}^2(x_A - x_{D_1}) - 2 y_{D_1}(y_A - y_{D_1}), \label{eq:col_bilin}\\
+\lambda(A, D_1) + \lambda(B', D_3) - \lambda(A, -D_2) &= \lambda(D_1, D_2). \label{eq:col_zeta}
+\end{align}
+\item \emph{(Stride-$2$ Algebraic Elimination of $x(G)$)} For any consecutive pair $Q_1 = rG$, $Q_2 = (r+1)G$ with $S_x = x(Q_1) + x(Q_2)$, $S_{x2} = x(Q_1)^2 + x(Q_2)^2$, and $S_y = y(Q_1) + y(Q_2)$ (where $Q_1 - Q_2 = -G$, so $(x_1 - x_2)^2(x_1 + x_2 + x(G)) = (y_1 + y_2)^2$),
+\begin{equation}\label{eq:stride2}
+(2 S_{x2} - S_x^2)(S_x + x(G)) = S_y^2,
+\end{equation}
+determining $x(G)$ directly from symmetric power sums of two consecutive points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from $U_L^+(-jG + (t)) - x((t)) = \sum_{r=1-j,\, r \neq 0}^{L-j} x(rG + (t))$: comparing $j$ and $j+1$, all $L-2$ overlapping indices $r \in \{1-j, \dots, L-j-1\}\setminus\{0\}$ cancel term-by-term, leaving $c_{0,j} - c_{0,j+1} = x((L-j)G) - x(-jG) = x((L-j)G) - x(jG)$ and $c_{1,j} - c_{1,j+1} = 2y((L-j)G) - 2y(-jG) = 2y((L-j)G) + 2y(jG)$, whence $(X_j, Y_j) = (x((L-j)G), y((L-j)G)) \in E_b(\F_q)$. For~\eqref{eq:col_bilin}, expanding $(y_A - y_{D_1})^2 = (y_A^2 - y_{D_1}^2) - 2y_{D_1}(y_A - y_{D_1}) = (x_A - x_{D_1})(x_A^2 + x_A x_{D_1} + x_{D_1}^2) - 2y_{D_1}(y_A - y_{D_1})$ and subtracting $(x_A - x_{D_1})^2(x_A + 2x_{D_1}) = (x_A - x_{D_1})(x_A^2 + x_A x_{D_1} - 2x_{D_1}^2)$ cancels everything except $3x_{D_1}^2(x_A - x_{D_1}) - 2y_{D_1}(y_A - y_{D_1})$. Equation~\eqref{eq:col_zeta} follows immediately by substituting $\lambda(U,V) = \zeta_{\F_q}(U+V) - \zeta_{\F_q}(U) - \zeta_{\F_q}(V)$ and $\zeta_{\F_q}(-P) = -\zeta_{\F_q}(P)$: all terms $\zeta_{\F_q}(A)$, $\zeta_{\F_q}(B')$, and $\zeta_{\F_q}(C')$ cancel identically, leaving $-\zeta_{\F_q}(D_3) - \zeta_{\F_q}(D_1) - \zeta_{\F_q}(D_2) = \lambda(D_1, D_2)$. Equation~\eqref{eq:stride2} follows from $2(x_1^2 + x_2^2) - (x_1 + x_2)^2 = (x_1 - x_2)^2$. Equations~\eqref{eq:col_bilin}, \eqref{eq:col_zeta}, and~\eqref{eq:stride2} are all formally proved over an arbitrary commutative ring in Lean~4.37.1 (\texttt{PoleLaurentHankelAndAdjacentTower.lean}).
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\caption{Verification of Atkin--Ruelle finite-order unitarity, BN-$E_7$ characteristic-$q$ Tate-Fourier diagonalization, and blind odd-moment pole--Laurent Hankel recovery + adjacent-$2$-pole tower.}
+\label{tab:atkin_laurent}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{(a) Atkin--Ruelle Latt{\`e}s Transfer Unitarity ($\widetilde{\cM}_2^d = I$) and Rational Pole Pushforwards ($\cU_2, \cU_{\sqrt{-3}}$):}}\\
+Curve $E_7(\F_q)$ & Order $n$ & Type & $d = \ord_n(2)$ & $\widetilde{\cM}_2^r$ & $\widetilde{\cM}_2^d = I$ / $\cU_2, \cU_{\sqrt{-3}}$ \\
+\midrule
+$E_7(\F_{163})$ & $139$ & Ordinary  & $138$ & Exact & Exact / Exact \\
+$E_7(\F_{349})$ & $313$ & Ordinary  & $156$ & Exact & Exact / Exact \\
+$E_7(\F_{547})$ & $547$ & Anomalous & $546$ & Exact & Exact / Exact \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(b) Char.-$q$ Tate-Fourier on BN-$E_7(\F_{2143})$ ($n=2089, k=12$, twist cof.\ $13^3=2197$):}}\\
+\multicolumn{6}{@{}l}{\quad Miller Tate $16/16$; Frobenius orbit $\hat{g}_{qm}=\hat{g}_m^q$, $\mu_6$-equiv., Green \& Dirichlet BVP: Exact.}\\
+\multicolumn{6}{@{}l}{\quad Support: $\mathrm{nnz}(\hat{x}) = \mathrm{nnz}(\hat{\zeta}_{\F_q}) = \mathrm{nnz}(\hat{G}_1) = 2088/2088$; BM (len $64$): $32/32$ all three.}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(c) Blind Odd-Moment Pole--Laurent Rank-$2j$ Hankel Recovery and Adjacent-$2$-Pole Curve Tower:}}\\
+Curve ($L$) & $\rk H_h(j) = 2j$ & Blind $x(G)$ / Prony & $I_{\mathrm{arb}}$ & $2$-Pole Tower / Tri. & Stride-$2$ Elim. \\
+\midrule
+$E_7(\F_{15973})$ ($16$)  & Exact & Recovered / Exact & Full rk & $15/15$ / $15/15$ & $14/14$ \\
+$E_7(\F_{130579})$ ($32$) & Exact & Recovered / Exact & Full rk & $31/31$ / $31/31$ & $30/30$ \\
+$E_7(\F_{\qsecp})$ ($16$) & Exact & Recovered / Exact & Full rk & $15/15$ / $15/15$ & $14/14$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Bare Lean~4.37.1 and Computational Audit}\label{sec:verify}
+
+Every core algebraic identity in Sections~\ref{sec:gm_closure}--\ref{sec:atkin_laurent} is formally mechanized from first principles in bare Lean~4.37.1~\cite{demoura2021lean4} without Mathlib or any external imports, and independently checked computationally in Python across prime-order $j=0$ curves up to $256$-bit characteristic.
+
+\subsection{Zero-Import, Literal Empty-Axiom (\texorpdfstring{\texttt{[]}}{[]}) Lean~4.37.1 Bundle}
+
+The formalization consists of six modular files under \texttt{lean/}, each defining a self-contained commutative unital ring structure \texttt{CR R} (zero \texttt{import} lines, zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\_decide}, zero \texttt{ofReduceBool}, every file $\le 241$ active non-comment lines). Auditing all $28$ public theorems via \texttt{\#print axioms} under Lean~4.37.1 confirms a \textbf{strictly literal empty axiom footprint \texttt{[]}} (zero \texttt{propext}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}); natural-number associativity and distributivity were proved constructively by induction to avoid even the \texttt{propext} dependencies inside \texttt{Nat.add\_mul} and \texttt{Nat.mul\_assoc} (Table~\ref{tab:lean_audit}).
+
+\begin{table}[tb]
+\centering
+\caption{Zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 verification ledger ($6$ modules, $28$ public theorems, $0$ warnings, $0$ axioms).}
+\label{tab:lean_audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Lean Module (\texttt{PaperXXXIV.*}) & Active & Thms & Formalized Public Theorems (all literal \texttt{[]}) \\
+\midrule
+\texttt{GaussManinAndBuiumWittDichotomy} & $240$ & $4$ &
+\texttt{gauss\ub manin\ub curve\ub tangency}, \texttt{mu6\ub orthogonal\ub eigenspace\ub split}, \texttt{witt\ub carry\ub curve\ub linearization}, \texttt{noncanonical\ub tangent\ub eigenspace\ub isolation} \\
+\addlinespace[2pt]
+\texttt{WeierstrassHeatAndWeilReciprocity} & $207$ & $5$ &
+\texttt{heat\ub operator\ub leading\ub degree\ub cancellation}, \texttt{heat\ub residue\ub xj2\ub cancellation}, \texttt{wfs\ub heat\ub equation\ub psi3}, \texttt{dlog2\ub equals\ub symmetric\ub x\ub sum}, \texttt{barsotti\ub weil\ub chord\ub negation\ub flip} \\
+\addlinespace[2pt]
+\texttt{AppellLerchRankThreeAndGaussSum} & $173$ & $5$ &
+\texttt{kronecker\ub szego\ub rank2\ub factorization}, \texttt{appell\ub lerch\ub twisted\ub bvp\ub rank3\ub collapse}, \texttt{appell\ub lerch\ub twisted\ub bvp\ub telescoping}, \texttt{affine\ub gauss\ub sum\ub purely\ub odd}, \texttt{delta3\ub annihilates\ub linear\ub dlog} \\
+\addlinespace[2pt]
+\texttt{LambdaSobolevTowerAndThreeCocycle} & $241$ & $5$ &
+\texttt{three\ub cocycle\ub obstruction\ub exact}, \texttt{sobolev\ub cubic\ub pointwise\ub identity}, \texttt{sobolev\ub o1\ub slopey\ub and\ub vieta\ub product}, \texttt{sobolev\ub quartic\ub and\ub quintic\ub pointwise}, \texttt{sobolev\ub cubic\ub telescoping\ub sum} \\
+\addlinespace[2pt]
+\texttt{AtkinRuelleUnitarityAndTateFourier} & $210$ & $5$ &
+\texttt{atkin\ub ruelle\ub iter\ub interval\ub sum}, \texttt{atkin\ub ruelle\ub finite\ub order\ub unitarity}, \texttt{atkin\ub ruelle\ub pole\ub pushforward\ub u3\ub and\ub u2}, \texttt{tate\ub dirichlet\ub kernel\ub telescoping}, \texttt{bn\ub e7\ub cyclotomic\ub divisibility\ub witness} \\
+\addlinespace[2pt]
+\texttt{PoleLaurentHankelAndAdjacentTower} & $240$ & $4$ &
+\texttt{hankel\ub 2term\ub det\ub and\ub prony\ub recovery}, \texttt{odd\ub weierstrass\ub gamma\ub diagonal}, \texttt{collinear\ub triangle\ub bilinear\ub and\ub zeta\ub cancel}, \texttt{stride2\ub xG\ub elimination\ub identity} \\
+\midrule
+\textbf{Total} & $1{,}311$ & $28$ & \textbf{$28/28$ literal \texttt{[]} axioms; $0$ imports; $0$ warnings} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Standalone Computational Verification}
+
+A standalone zero-dependency Python verifier (\texttt{verifiers/\allowbreak verify\ub gauss\ub manin\ub buium\ub witt\ub heat.py}) executes five exact-arithmetic suites under \texttt{python3 -O} with explicit \texttt{check(cond, msg)} guards (zero bare \texttt{assert} statements), writing \texttt{verifiers/\allowbreak gauss\ub manin\ub buium\ub witt\ub heat\ub receipt.json} with \texttt{"all\_passed": true} after $13{,}168/13{,}168$ checks in $3.49\,\mathrm{s}$: Suite~1 ($0.350\,\mathrm{s}$, Table~\ref{tab:gm_closure}), Suite~2 ($0.878\,\mathrm{s}$, Table~\ref{tab:buium_witt}), Suite~3 ($0.900\,\mathrm{s}$, Table~\ref{tab:heat_weil}), Suite~4 ($0.378\,\mathrm{s}$, Table~\ref{tab:appell_sobolev}), and Suite~5 ($0.986\,\mathrm{s}$, Table~\ref{tab:atkin_laurent}).
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
