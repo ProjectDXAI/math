@@ -1,6 +1,6 @@
 # Paper XXXV: Linear-Width Weierstrass Sigma RO-ABPs, Universal Grassmannian-Division Folding, Riemann-Roch Plucker Collapse, Buchsbaum-Eisenbud Pfaffian Lax Pairs, and Full Symmetric Monodromy on $j = 0$ Elliptic Curves
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.AG, math.NT, cs.CC, cs.SC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.AG, math.NT, cs.CC, cs.SC, cs.LO`) · [hexagon:2612.10612](https://hexagonmath.org/abs/2612.10612)
 
 ## Summary
 
