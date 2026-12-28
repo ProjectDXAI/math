@@ -63,6 +63,7 @@ LEAN_PATTERNS = [
     "lean_bundle/genus2_apolar_bft_isogenies/*.lean",
     "lean_bundle/gauss_manin_buium_witt_heat/*.lean",
     "lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/*.lean",
+    "lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references

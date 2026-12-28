@@ -1,0 +1,242 @@
+{
+  "paper": "Paper XXXVI: Twisted Fermat-Hessian Rank-3 Collinearity, Cyclotomic-Torus Kummer Descents, Explicit F_p-Rational 3-Isogeny Quadruplets, Frobenius-Stickelberger Reciprocity, and Multilinear Tucker Collapses on j = 0 Elliptic Curves",
+  "all_passed": true,
+  "checks_passed": 3615,
+  "checks_failed": 0,
+  "failures": [],
+  "elapsed_sec": 0.962,
+  "suite1_twisted_fermat_hessian": {
+    "secp256k1_conductor": {
+      "a_p": "432420386565659656852420866390673177327",
+      "b_cond": "303414439467246543595250775667605759171",
+      "v2_b": 0,
+      "v3_b": 1,
+      "primes_below_1e5": [
+        3,
+        79,
+        349
+      ],
+      "neg28_is_cube": true,
+      "three_is_cube": false
+    },
+    "curves_verified": [
+      {
+        "curve": "E7_p27427",
+        "b": 7,
+        "points_checked": 8,
+        "all_identities_passed": true
+      },
+      {
+        "curve": "E5_p27427",
+        "b": 5,
+        "points_checked": 8,
+        "all_identities_passed": true
+      },
+      {
+        "curve": "secp256k1_E7",
+        "b": 7,
+        "points_checked": 6,
+        "all_identities_passed": true
+      }
+    ],
+    "exact_bilinear_ranks": {
+      "T_Rk3": 3,
+      "Weierstrass_x_add": 4,
+      "T_plus_hyperbola": 2,
+      "S4_a": 8,
+      "S4_a_curve_pairs": 8,
+      "Weierstrass_S4": 6
+    }
+  },
+  "suite2_kummer_descents_and_tori": {
+    "curves_verified": [
+      {
+        "curve": "E7_p27427",
+        "points_checked": 8,
+        "z2_and_z6_all_passed": true
+      },
+      {
+        "curve": "secp256k1_E7",
+        "points_checked": 6,
+        "z2_and_z6_all_passed": true
+      }
+    ],
+    "S4_z2_exact_bilinear_rank": 6,
+    "S4_z2_curve_pair_rank": 6
+  },
+  "suite3_isogeny_quadruplet_volcano_alpha7": {
+    "quadruplet_and_depth2_cases": [
+      {
+        "curve": "E7_p27427_depth0",
+        "v3_b_cond": 0,
+        "desc_cubic_DDF": null,
+        "depth2_cyclic9_verified": false,
+        "j_depth2_set": []
+      },
+      {
+        "curve": "E7_p741534187_depth2",
+        "v3_b_cond": 2,
+        "desc_cubic_DDF": [
+          [
+            1,
+            3
+          ]
+        ],
+        "depth2_cyclic9_verified": true,
+        "j_depth2_set": [
+          431011933,
+          504209455,
+          660935778
+        ]
+      },
+      {
+        "curve": "E7_p9525658339_depth2",
+        "v3_b_cond": 2,
+        "desc_cubic_DDF": [
+          [
+            1,
+            3
+          ]
+        ],
+        "depth2_cyclic9_verified": true,
+        "j_depth2_set": [
+          5842306305,
+          7930786677,
+          9440311155
+        ]
+      },
+      {
+        "curve": "secp256k1_E7_depth1",
+        "v3_b_cond": 1,
+        "desc_cubic_DDF": [
+          [
+            3,
+            1
+          ]
+        ],
+        "depth2_cyclic9_verified": false,
+        "j_depth2_set": []
+      }
+    ],
+    "halfstep_2_cyclic4_alpha7_all_passed": true
+  },
+  "suite4_fs_reciprocity_tucker_schwarzian": {
+    "displacement_ranks": {
+      "E7": 2,
+      "G0": 1
+    },
+    "exhaustive_QR_and_chord_cross_ratio": {
+      "H6_SAT": {
+        "subsets_QR": 64,
+        "chord_pairs": 49
+      },
+      "H6_UNSAT": {
+        "subsets_QR": 64,
+        "chord_pairs": 49
+      },
+      "H8_SAT": {
+        "subsets_QR": 256,
+        "chord_pairs": 225
+      },
+      "H8_UNSAT": {
+        "subsets_QR": 256,
+        "chord_pairs": 225
+      }
+    },
+    "T1_z2_bridge_H6_subsets": 64,
+    "secp256k1_H10_slice_verified": true,
+    "multilinear_tucker_collapses": {
+      "2way_H8_SAT": {
+        "raw": 15,
+        "T_Rk3": 3,
+        "D3": 2,
+        "Z_rand": 15
+      },
+      "2way_H8_UNSAT": {
+        "raw": 15,
+        "T_Rk3": 3,
+        "D3": 2,
+        "Z_rand": 15
+      },
+      "3way_H12_D4_SAT": {
+        "raw": [
+          15,
+          15,
+          15
+        ],
+        "D4_cleared": [
+          3,
+          3,
+          3
+        ],
+        "Z_rand": [
+          15,
+          15,
+          15
+        ]
+      },
+      "4way_H12_D5_SAT": {
+        "raw": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "D5_cleared": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "Z_rand": [
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "3way_H12_D4_UNSAT": {
+        "raw": [
+          15,
+          15,
+          15
+        ],
+        "D4_cleared": [
+          3,
+          3,
+          3
+        ],
+        "Z_rand": [
+          15,
+          15,
+          15
+        ]
+      },
+      "4way_H12_D5_UNSAT": {
+        "raw": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "D5_cleared": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "Z_rand": [
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "schwarzian_lattes_verified": [
+      "E_7:[2],[eta],[3],alpha_7",
+      "E_2:[2],[eta],[3],alpha_7",
+      "phi_3^(0):E_7->E_0^(3)"
+    ]
+  }
+}

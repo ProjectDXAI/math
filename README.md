@@ -38,8 +38,9 @@
   <a href="papers/33_genus2_apolar_bft_isogenies/main.pdf">Paper XXXIII (Apolar Genus-2 Covers, 16_6 Kummer, 15-Kernel Richelot-Bolza &amp; BFT (3,3)-Isogenies)</a> ·
   <a href="papers/34_gauss_manin_buium_witt_heat/main.pdf">Paper XXXIV (Gauss-Manin Closure, Buium-Witt Towers, Weierstrass Heat, Appell-Lerch BVPs &amp; Pole-Laurent Recovery)</a> ·
   <a href="papers/35_sigma_roabp_plucker_grassmannian_monodromy/main.pdf">Paper XXXV (Weierstrass Sigma RO-ABPs, Grassmannian-Division Folding, Plucker Collapse, Pfaffian Lax Pairs &amp; Full Symmetric Monodromy)</a> ·
+  <a href="papers/36_twisted_fermat_hessian_kummer_isogeny_quadruplet/main.pdf">Paper XXXVI (Twisted Fermat-Hessian Collinearity, Cyclotomic-Torus Kummer Descents, 3-Isogeny Quadruplets, Frobenius-Stickelberger Reciprocity &amp; Multilinear Tucker Collapses)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (6,980 Theorems · 4 Stages)</a><br>
+  <a href="lean_bundle/">Lean 4 (7,004 Theorems · 4 Stages)</a><br>
   <a href="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml"><img src="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml/badge.svg" alt="Verify Lean 4 and Certificates"></a>
   <a href="https://arxiv.org/abs/2612.29654"><img src="https://img.shields.io/badge/arXiv-2612.29654-B31B1B?style=flat" alt="arXiv 2612.29654"></a>
   <a href="https://arxiv.org/abs/2612.29781"><img src="https://img.shields.io/badge/arXiv-2612.29781-B31B1B?style=flat" alt="arXiv 2612.29781"></a>
@@ -88,6 +89,7 @@
 | **XXXIII. Apolar Genus-2 Covers of $j = 0$ Elliptic Curves: 2-Sylow Halving Towers, $16_6$ Kummer Geometry, 15-Kernel Richelot-Bolza Unification, and Bruin-Flynn-Testa $(3,3)$-Isogenies**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 22 pages (`math.AG, math.NT, cs.SC, cs.LO`)<br>[hexagon:2612.10569](https://hexagonmath.org/abs/2612.10569) · [PDF](papers/33_genus2_apolar_bft_isogenies/main.pdf) · [Download](papers/33_genus2_apolar_bft_isogenies/main.pdf?raw=1) · [TeX](papers/33_genus2_apolar_bft_isogenies/main.tex) · [Summary](papers/33_genus2_apolar_bft_isogenies/README.md) · [Verifier](verifiers/verify_genus2_apolar_bft_isogenies.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,324` active lines, max `239 <= 250`, `32` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/genus2_apolar_bft_isogenies/`](lean_bundle/genus2_apolar_bft_isogenies/)) + stdlib-only verifier ([`verifiers/verify_genus2_apolar_bft_isogenies.py`](verifiers/verify_genus2_apolar_bft_isogenies.py), `424,340` checks in `25.3s`): global birational rationalization $\Sigma_b \dashrightarrow \mathbb{A}^2$, genus-3 splitting $\mathrm{Jac}(C_{b,P}) \sim E_b \times \mathrm{Jac}(H_{b,P})$, $O(\log p)$ $5 \times 4$ linear-algebra 2-Sylow halving tower reaching explicit `4,096`-torsion ($v_2 = 12$) on $E_7(\mathbb{F}_{p_{256}})$, and $2 \times 2$ Cartier-Manin matrix; explicit 19-term $16_6$ Cassels-Flynn Kummer quartic with full $\mu_3$ weight-2 covariance and smooth genus-3 plane quartic sections; universal Igusa-Clebsch apolarity $I_2(H_w) = 0$ over $\mathbb{Z}[w]$, exact `3 + 6 + 6` 15-kernel Richelot-Bolza product $-384{,}433{,}593{,}750\,I_{15}(w)$ in $\mathbb{Q}[w]$, zero bi-elliptic fibers over $\mathbb{F}_{p_{256}}^*$, and degree-40 irreducibility of $R_3(S; w)$; live 256-bit Bruin-Flynn-Testa `(3,3)`-isogeny walks escaping into bulk $\mathcal{M}_2$ with 48-element $\mathrm{PGL}_2(\mathbb{F}_3) \times \mathbb{Z}/2\mathbb{Z}$ orbits, universal $\mathrm{Sp}_4(\mathbb{F}_q)$ 6-stratum Mobius Haar law $q^5(q^4 - q - 1)$, and multi-prime pairings ($e_3$ through $e_{32}, \Phi_{18}, e_{27}$) plus a cyclic $\mathbb{Z}/343\mathbb{Z}$ tower |
 | **XXXIV. Equicharacteristic Gauss-Manin Closure, Buium-Witt Towers, Finite-Field Weierstrass Heat Equations, Rank-3 Appell-Lerch BVPs, Atkin-Ruelle Unitarity, and Pole-Laurent Recovery**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 22 pages (`math.NT, math.AG, cs.SC, cs.LO`)<br>[hexagon:2612.10574](https://hexagonmath.org/abs/2612.10574) · [PDF](papers/34_gauss_manin_buium_witt_heat/main.pdf) · [Download](papers/34_gauss_manin_buium_witt_heat/main.pdf?raw=1) · [TeX](papers/34_gauss_manin_buium_witt_heat/main.tex) · [Summary](papers/34_gauss_manin_buium_witt_heat/README.md) · [Verifier](verifiers/verify_gauss_manin_buium_witt_heat.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,311` active lines, max `241 <= 250`, `28` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/gauss_manin_buium_witt_heat/`](lean_bundle/gauss_manin_buium_witt_heat/)) + stdlib-only verifier ([`verifiers/verify_gauss_manin_buium_witt_heat.py`](verifiers/verify_gauss_manin_buium_witt_heat.py), `13,168` checks in `3.50s`): all-orders equicharacteristic Gauss-Manin closure over $\mathbb{F}_q[\varepsilon]/(\varepsilon^k)$ ($1 \le k \le q$) inside $\mathbb{F}_q[x, y, \zeta_{\mathbb{F}_q}]$ versus mixed-characteristic $\mathbb{Z}/q^3\mathbb{Z}$ Buium-Witt jet non-closure and $\mu_6$-eigenspace orthogonality; universal finite-field Weierstrass-Frobenius-Stickelberger heat equation $\mathcal{H}_{m^2}[\Psi_m] = 0$, pure-boundary heat residue defect ($+12b(2L+1)\delta_j$), unconditional parameter-free Weil $\Theta$-product ($c_{\mathrm{sign}} = +1$ for all $L$), and algebraic Fay determinant identity; rank-3 Appell-Lerch twisted BVP collapse, purely-odd affine elliptic Gauss sums, parity-reversing cubic Green operator $\Delta_3 G = x$ (anomalous kernel in $V_{\omega^2}^{\mathrm{odd}}$ on $E_7(\mathbb{F}_{547})$), and $\lambda$-Sobolev parity boundary with non-vanishing 3-cocycle $\delta(\lambda^2) \neq 0$; Atkin-Ruelle Lattes transfer periodicity $\widetilde{\mathcal{M}}_2^{\operatorname{ord}_n(2)} = I$, characteristic-$q$ BN-$E_7(\mathbb{F}_{2143})$ Tate-pairing Fourier diagonalization, and blind odd-moment pole-Laurent Hankel recovery of $x(G)$ from unordered $\Pi_L(x)$ |
 | **XXXV. Linear-Width Weierstrass Sigma RO-ABPs, Universal Grassmannian-Division Folding, Riemann-Roch Plucker Collapse, Buchsbaum-Eisenbud Pfaffian Lax Pairs, and Full Symmetric Monodromy on $j = 0$ Elliptic Curves**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 22 pages (`math.AG, math.NT, cs.CC, cs.SC, cs.LO`)<br>[hexagon:2612.10612](https://hexagonmath.org/abs/2612.10612) · [PDF](papers/35_sigma_roabp_plucker_grassmannian_monodromy/main.pdf) · [Download](papers/35_sigma_roabp_plucker_grassmannian_monodromy/main.pdf?raw=1) · [TeX](papers/35_sigma_roabp_plucker_grassmannian_monodromy/main.tex) · [Summary](papers/35_sigma_roabp_plucker_grassmannian_monodromy/README.md) · [Verifier](verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,377` active lines, max `241 <= 250`, `25` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/`](lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/)) + stdlib-only verifier ([`verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py`](verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py), `1,225` checks in `~20s`): linear-width $H + 1$ commutative Toeplitz Weierstrass sigma RO-ABPs (live width $141$ at $H = 140$, $\mu_6$ width $55$ on $6^{54}$ strings) and universal rank-$\le 2$ Frobenius-Cauchy orbit collapse ($2^k \to 2$, $216 \to 2$); Grassmannian $\operatorname{Gr}(2,4/5/6)$ division folding ($\Pf(A_\lambda) = -\psi_3$, all six minors of $W$ proportional to $\Phi_4$, $\widetilde{\psi}_5$) and all-degree fixed-point pole lock $m_{\mathrm{lock}}(d) = 2d - 1$ (kernel $\binom{d-1}{2}$ vs. additive $\binom{d}{2}$); exact $2k^2$ Riemann-Roch Plucker collapse ($20 \to 18$, $70 \to 32$, $252 \to 50$), $\mathbb{Z}_3$-graded canonical exterior pairing ($70 \to 45 \to 36$, $252 \to 66 \to 36$), chained fibers ($70 \to 35 \to 9$, $252 \to 50 \to 11$), and Cayley-Salmon $A_1$ nodes (Hessian rank $3$); $5 \times 5$ Buchsbaum-Eisenbud Pfaffian resolution $M_5$, Semaev $S_5$ $\operatorname{Sym}^4(\mathbb{F}_p^3)$ rank-$15$ ceiling with $V_4$ blocks $(6,3,3,3)$ (dropping to $(5,3,2,3)$ on $8$-torsion), odd cubic syzygy forcing $S_4^{(y)}$ rank $18$, and $2 \times 2$ Backlund-Darboux Lax pair with Pell norm and QRT invariant; unconditional arithmetic and geometric $S_L$ monodromy up to $L = 24$ against four Ritt-imprimitive controls, plus Elliptic-Barnes superfactorial evaluation and discriminant telescoping |
+| **XXXVI. Twisted Fermat-Hessian Rank-3 Collinearity, Cyclotomic-Torus Kummer Descents, Explicit $\mathbb{F}_p$-Rational 3-Isogeny Quadruplets, Frobenius-Stickelberger Reciprocity, and Multilinear Tucker Collapses on $j = 0$ Elliptic Curves**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 24 pages (`math.AG, math.NT, cs.SC, cs.LO`)<br>[PDF](papers/36_twisted_fermat_hessian_kummer_isogeny_quadruplet/main.pdf) · [Download](papers/36_twisted_fermat_hessian_kummer_isogeny_quadruplet/main.pdf?raw=1) · [TeX](papers/36_twisted_fermat_hessian_kummer_isogeny_quadruplet/main.tex) · [Summary](papers/36_twisted_fermat_hessian_kummer_isogeny_quadruplet/README.md) · [Verifier](verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,230` active lines, max `231 <= 250`, `24` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/`](lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/)) + stdlib-only verifier ([`verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py`](verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py), `3,615` checks in `~1s`): parameter-free Chebyshev-3 Belyi cover $(s+2)(s-1)^2 = -4b/x^3$, 1-to-1 twisted Fermat-Hessian embedding $a(P) \in \mathbb{F}_{p^2}^\times$, exact $\mathbb{F}_p$ rank-3 bilinear collinearity $3 x_Q x_1 x_2 - y_1 y_2 + y_Q(y_1 + y_2) + 3b = 0$ (collapsing to rank 2 at $Q = T_+$), and product-separable rank-8 Semaev $S_4^{(a)}$ (pivot det $2^{26}\cdot 3^{18}$); canonical odd 2-descent $z_2 \in \mathbb{F}_{p^3}^\times$ with holomorphic degree-3 $[\eta]$-Lattes map, maximal rank-6 $S_4^{(z_2)}$ on $\operatorname{Sym}^2(K^3)$, and $T_+$-shifted 6-descent $z_6 \in \mathbb{F}_{p^6}^\times$ completing all four cyclotomic tori $T_1, T_2, T_3, T_6$; exact cubic-residue criterion $(-4b)^{(p-1)/3} \equiv 1$ for the full $\mathbb{F}_p$-rational 3-isogeny quadruplet (4-isogeny trace and 5-factor Weil reciprocity), depressed cubic $Z^3 - 54Z - 153$ governing depth-2 cyclic 9-isogenies, and universal $\alpha_7 = 3 + \omega$; exact chord-line cross-ratio ($c_0 \equiv 1$), Frobenius-Stickelberger quadratic reciprocity ($T_1 \to z_2$), unified $D_3/D_4/D_5$ Tucker rank collapses, and purely rational Elliptic-Lattes Schwarzian identity |
 
 ---
 
@@ -95,7 +97,7 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (654 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (678 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
@@ -130,8 +132,9 @@ ProjectDXAI/math/
 │   ├── 32_elliptic_mittag_leffler_chirpz/
 │   ├── 33_genus2_apolar_bft_isogenies/
 │   ├── 34_gauss_manin_buium_witt_heat/
-│   └── 35_sigma_roabp_plucker_grassmannian_monodromy/
-├── lean_bundle/                               # 197 zero-import Lean 4.37.x modules (6,980 theorems)
+│   ├── 35_sigma_roabp_plucker_grassmannian_monodromy/
+│   └── 36_twisted_fermat_hessian_kummer_isogeny_quadruplet/
+├── lean_bundle/                               # 203 zero-import Lean 4.37.x modules (7,004 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
 │   ├── plucker_channels/                      # 3 modules: PluckerQuartic, DynamicalChannels, CauchyLoewnerHLCP
@@ -165,9 +168,10 @@ ProjectDXAI/math/
 │   ├── elliptic_mittag_leffler_chirpz/        # 6 leaves: ChordCocycle..AsymptoticBalance (Paper XXXII, 29 [] theorems)
 │   ├── genus2_apolar_bft_isogenies/           # 6 leaves: BirationalGenus3..Sp4HaarAndPairingTowers (Paper XXXIII, 32 [] theorems)
 │   ├── gauss_manin_buium_witt_heat/           # 6 leaves: GaussManin..PoleLaurentHankel (Paper XXXIV, 28 [] theorems)
-│   └── sigma_roabp_plucker_grassmannian_monodromy/ # 6 leaves: WeierstrassSigmaROABP..GaloisMonodromy (Paper XXXV, 25 [] theorems)
+│   ├── sigma_roabp_plucker_grassmannian_monodromy/ # 6 leaves: WeierstrassSigmaROABP..GaloisMonodromy (Paper XXXV, 25 [] theorems)
+│   └── twisted_fermat_hessian_kummer_isogeny_quadruplet/ # 6 leaves: TwistedFermatHessian..MultilinearTucker (Paper XXXVI, 24 [] theorems)
 ├── verifiers/                                 # Deterministic multi-ring verifiers + 4-stage multi-kernel Lean replay harness
-│   ├── run_all.py                             # Single-command runner for all 197 Lean modules and 34 Python verifiers
+│   ├── run_all.py                             # Single-command runner for all 203 Lean modules and 35 Python verifiers
 │   ├── verify_multikernel.py                  # Independent 4-kernel audit (lean, paranoid, con-leche, nanoda_bin)
 │   └── verify_*.py                            # Individual paper certificate verifiers + JSON verification receipts
 ├── certificates/                              # Monic weight-graded Groebner staircase JSON bases (graph0..4.json)
@@ -202,13 +206,13 @@ ProjectDXAI/math/
 
 ## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `197` modules (`6,980` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `203` modules (`7,004` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
 
 ```bash
-# Replay all 197 zero-import Lean 4 modules + all 34 Python verifiers in one command
+# Replay all 203 zero-import Lean 4 modules + all 35 Python verifiers in one command
 python3 verifiers/run_all.py
 
-# Also replay all 197 modules across 4 verification stages (planted-fault tested)
+# Also replay all 203 modules across 4 verification stages (planted-fault tested)
 python3 verifiers/verify_multikernel.py
 
 # Or run the deterministic Python certificate suite alone (requires sympy & numpy)
@@ -253,7 +257,8 @@ for f in \
   lean_bundle/elliptic_mittag_leffler_chirpz/*.lean \
   lean_bundle/genus2_apolar_bft_isogenies/*.lean \
   lean_bundle/gauss_manin_buium_witt_heat/*.lean \
-  lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/*.lean; do
+  lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/*.lean \
+  lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -291,6 +296,7 @@ python3 -O verifiers/verify_elliptic_mittag_leffler_chirpz.py
 python3 -O verifiers/verify_genus2_apolar_bft_isogenies.py
 python3 -O verifiers/verify_gauss_manin_buium_witt_heat.py
 python3 -O verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py
+python3 -O verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py
 ```
 
 ---

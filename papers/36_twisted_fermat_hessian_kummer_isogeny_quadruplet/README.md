@@ -1,0 +1,19 @@
+# Paper XXXVI: Twisted Fermat-Hessian Rank-3 Collinearity, Cyclotomic-Torus Kummer Descents, Explicit $\mathbb{F}_p$-Rational 3-Isogeny Quadruplets, Frobenius-Stickelberger Reciprocity, and Multilinear Tucker Collapses on $j = 0$ Elliptic Curves
+
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 24 pages (`math.AG, math.NT, cs.SC, cs.LO`)
+
+## Summary
+
+This paper establishes four interconnected algebraic-geometric, isogeny-theoretic, and multilinear-rank frameworks for the $j = 0$ elliptic curve family $E_b : y^2 = x^3 + b$ over fields of characteristic $\neq 2, 3$ and ordinary prime fields $\mathbb{F}_p$ ($p \equiv 1 \pmod 3$, illustrated at live 256-bit scale on $E_7(\mathbb{F}_{p_{256}})$):
+
+1. **Chebyshev-3 Belyi cover, twisted Fermat-Hessian embedding, rank-3 collinearity, and product-separable Semaev $S_4^{(a)}$ (Section 2):** Constructs the canonical unit-circle coordinate $t(P) \in T_2(\mathbb{F}_p)$ and parameter-free Chebyshev-3 Belyi cover $(s+2)(s-1)^2 = -4b/x^3$ with universal $\mathbb{Q}$-rational doubling and $[\eta] = [1+2\omega]$ maps, lifts to the 1-to-1 twisted Fermat-Hessian map $a(P) \in \mathbb{F}_{p^2}^\times$, proves the exact $\mathbb{F}_p$ rank-3 bilinear collinearity relation $3 x_Q x_1 x_2 - y_1 y_2 + y_Q(y_1 + y_2) + 3b = 0$ (collapsing to rank 2 at $Q = T_+$), and establishes the product-separable rank-8 Semaev law $S_4^{(a)}$ with pivot determinant $2^{26} \cdot 3^{18}$.
+2. **Canonical 2-descent ($z_2 \in \mathbb{F}_{p^3}^\times$) and 6-descent ($z_6 \in \mathbb{F}_{p^6}^\times$) completing all four cyclotomic tori $T_1, T_2, T_3, T_6$ (Section 3):** Constructs the canonical odd 1-to-1 map $z_2(P)$ with $z_2^2 = x - \alpha$, $\operatorname{N}_{3/1}(z_2) = y$, pure holomorphic degree-3 $[\eta]$-Lattes map $z_2([\eta]P) = z_2(z_2^2 + 3\alpha)/(\eta(z_2^2 + \alpha))$, zero-$\mu_3$-pollution 3-point law, maximal rank-6 bidegree-(2,2) Semaev polynomial $S_4^{(z_2)}$ on $\operatorname{Sym}^2(K^3)$, and $T_+$-translated 6-descent $z_6(P) \in \mathbb{F}_{p^6}^\times$ projecting onto $\tau_6(P) \in T_6(\mathbb{F}_p) \setminus \{\pm 1\}$.
+3. **Full $\mathbb{F}_p$-rational 3-isogeny quadruplet, depth-2 cyclic 9-isogeny criterion, and split degree-7 endomorphism $\alpha_7$ (Section 4):** Proves that all four degree-3 isogenies ($[\eta]$ and three descending volcano 3-isogenies to $j = -12{,}288{,}000$) and their duals are defined over $\mathbb{F}_p$ iff $(-4b)^{(p-1)/3} \equiv 1 \pmod p$ (holding on 256-bit $E_7(\mathbb{F}_{p_{256}})$), establishes the 4-isogeny trace identity and 5-factor 4-way $\mathbb{F}_p$-Weil reciprocity, derives the parameter-free depressed cubic $Z^3 - 54Z - 153$ proving depth-2 $\mathbb{F}_p$-rational cyclic 9-isogenies exist iff both $-4b$ and $3$ are cubes in $\mathbb{F}_p^\times$, and gives universal $(x, y)$ formulas for $\alpha_7 = 3 + \omega$ and $\bar{\alpha}_7 = 2 - \omega$.
+4. **Chord-line cross-ratio, Frobenius-Stickelberger quadratic reciprocity, multilinear $D_4$/$D_5$ Tucker collapses, and Elliptic-Lattes Schwarzian identity (Section 5):** Proves the exact chord-line cross-ratio ($c_0 \equiv 1$), exact quadratic reciprocity specializing at $Z_* = T_1$ to $1 - z_2(Q)^2/z_2(P_S)^2$, unified $m$-way Riemann-Roch Tucker collapses ($D_3 \to [2,2]$, $T_{\mathrm{Rk3}} \to [3,3]$, $D_4 \to [3,3,3]$, $D_5 \to [4,4,4,4]$ identically on target-hit and target-miss regimes), and the purely rational characteristic-$p$-valid Elliptic-Lattes Schwarzian identity $\mathcal{S}(F_\alpha) + Q_{E_b}(F_\alpha)(F'_\alpha)^2 = Q_{E_b}(x)$ for every separable $\alpha \in \operatorname{End}(E_b)$.
+
+## Reproducibility
+
+```bash
+python3 -O verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py
+python3 -O verifiers/verify_multikernel.py --filter twisted_fermat_hessian_kummer_isogeny_quadruplet
+```

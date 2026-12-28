@@ -1,0 +1,1066 @@
+\documentclass[10pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=0.8in,vmargin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Twisted Fermat-Hessian Rank-3 Collinearity, Cyclotomic-Torus Kummer Descents, Explicit Fp-Rational 3-Isogeny Quadruplets, Frobenius-Stickelberger Reciprocity, and Multilinear Tucker Collapses on j = 0 Elliptic Curves},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=3em
+\setlist{topsep=3pt,itemsep=1.5pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ImG}{\operatorname{Im}_\gamma}
+\newcommand{\ReG}{\operatorname{Re}_\gamma}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ub}{\_\allowbreak{}}
+
+\title{\Large\textbf{Twisted Fermat--Hessian Rank-$3$ Collinearity, Cyclotomic-Torus}\\
+\Large\textbf{Kummer Descents, Explicit $\F_p$-Rational $3$-Isogeny Quadruplets,}\\
+\Large\textbf{Frobenius--Stickelberger Reciprocity, and Multilinear Tucker}\\
+\Large\textbf{Collapses on $j = 0$ Elliptic Curves}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four interconnected algebraic-geometric, isogeny-theoretic, and multilinear-rank frameworks for the $j = 0$ elliptic curve family $E_b : y^2 = x^3 + b$ over fields of characteristic different from $2, 3$ and ordinary prime fields $\F_p$ ($p \equiv 1 \pmod 3$), illustrating every arithmetic specialization on the $256$-bit prime-order curve $E_7(\F_{p_{256}})$ where $p_{256} = 2^{256} - 2^{32} - 977$ (\texttt{secp256k1}). Twenty-four core cleared polynomial and commutative-ring sub-identities underpinning Sections~\ref{sec:fermat_hessian}--\ref{sec:fs_tucker_schwarzian} are machine-checked over arbitrary commutative unital rings $R$ across six standalone zero-import bare-kernel Lean~4.37.1 leaves ($1{,}230$ active non-comment lines, each file $\le 231$ lines, literal empty-axiom footprint \texttt{[]}), and every finite-field construction is audited across $3{,}615$ non-circular checks in $\sim 1\text{--}2\text{ s}$ under \texttt{python3 -O}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Chebyshev-$3$ Belyi Cover, Twisted Fermat--Hessian $\F_{p^2}^\times$ Embedding, Rank-$3$ Bilinear Collinearity, and Product-Separable Semaev $S_4^{(a)}$ (Section~\ref{sec:fermat_hessian}):} When $p \equiv 1 \pmod 3$ and $\leg{b}{p} = -1$, $\gcd(3, p + 1) = 1$ yields a canonical unit-circle coordinate $t(P) \in T_2(\F_p)$ and $\F_p$-valued Chebyshev-$3$ Belyi cover $(s(P) + 2)(s(P) - 1)^2 = -4b/x(P)^3$ ($-28/x^3$ at $b = 7$) obeying universal $\Q$-rational doubling and $[\eta] = [1 + 2\omega]$ isogeny maps independent of $b$ and $p$. Lifting to the $1$-to-$1$ twisted Fermat--Hessian embedding $a(P) = (y(P) - \gamma\eta)/(6x(P)) \in \F_{p^2}^\times$ ($a^3 - \overline{a}^3 = -\frac{\eta}{36}\gamma$, $\Nm(a(P)) = -\frac{1}{12} x([\eta]P)$) yields the exact $3$-point multiplicative law $\ImG(a_1 a_2 a_3) = -\eta/72$, the exact $\F_p$ \emph{Rank-$3$ Bilinear Collinearity Relation} $3 x_Q x_1 x_2 - y_1 y_2 + y_Q(y_1 + y_2) + 3b = 0$ (admitting the $3$-fold $\mu_3$ fiber $\{P_1 + P_2,\, [\omega]P_1 + [\omega^2]P_2,\, [\omega^2]P_1 + [\omega]P_2\}$ while collapsing to the rank-$2$ hyperbola $(y_1 - \gamma)(y_2 - \gamma) = 4b$ at $Q = T_+ = (0, \gamma)$), and the product-separable $4$-point Semaev law $S_4^{(a)}(u, v) = \ImG((u - \overline{v})^3) + (12\ImG(uv))^3 = 0$ of exact bilinear rank~$8$ (pivot determinant $2^{26}\cdot 3^{18}$) and $9$-branch $\mu_3 \times \mu_3$ multiplicity.
+\item \textbf{Canonical $2$-Descent ($z_2 \in \F_{p^3}^\times$) and $6$-Descent ($z_6 \in \F_{p^6}^\times$) Completing All Four Cyclotomic Tori $T_1, T_2, T_3, T_6$ (Section~\ref{sec:kummer_tori}):} Over $\F_{p^3} = \F_p[\alpha]/(\alpha^3 + b)$, the canonical odd $1$-to-$1$ map $z_2(P)$ satisfies $z_2^2 = x - \alpha$, $\Nm_{3/1}(z_2) = y$, Frobenius-equals-CM equivariance $z_2(P)^p = \beta^{2e} z_2([\omega^{-e}]P)$, binomial doubling, a pure holomorphic degree-$3$ $[\eta]$-Latt\`es map $z_2([\eta]P) = z_2(z_2^2 + 3\alpha)/(\eta(z_2^2 + \alpha))$, a homogeneous $3$-point law $[z_2(P_1) z_2(P_2) z_2(P_3)]_{\alpha^2} = 0$ with zero $\mu_3$ pollution, and the bidegree-$(2,2)$ Semaev polynomial $S_4^{(z_2)}(U, V) = (U_0 V_2 - U_2 V_0)^2 + 2(U_1 V_0 - U_0 V_1)(U_2 V_1 - U_1 V_2) = 0$ attaining maximal non-degenerate bilinear rank~$6$ on $\Sym^2(K^3)$ (block determinant $-16$, vanishing solely on the $4$ sign-pairs $\pm P_4$, i.e.\ up to $8$ affine points). Translating by $T_+ = (0, \gamma)$ yields $z_6(P) = z_2(P + T_+) \in \F_{p^6}^\times$ preserving $3$-point collinearity and projecting onto $\tau_6(P) \in T_6(\F_p) \setminus \{\pm 1\}$ ($\Phi_6(p) = p^2 - p + 1$), unifying all four Rubin--Silverberg cyclotomic tori $T_1, T_2, T_3, T_6$.
+\item \textbf{Full $\F_p$-Rational $3$-Isogeny Quadruplet, Depth-$2$ Cyclic $9$-Isogeny Criterion, and Split Degree-$7$ Endomorphism $\alpha_7$ (Section~\ref{sec:isogeny_volcano}):} Alongside the half-step $2$-isogeny $\phi_1 : E_b \to E'_{54000}$ and cyclic $4$-isogeny descent $\psi_4 : E_b \to E''_{\disc -48}$, we prove that all four degree-$3$ isogenies ($[\eta]$ and three descending volcano $3$-isogenies $\phi_3^{(r)} : E_b \to E_r^{(3)}$ of $j = -12{,}288{,}000$) and their duals are defined over $\F_p$ if and only if $(-4b)^{(p-1)/3} \equiv 1 \pmod p$ (equivalently $v_3(b_{\mathrm{cond}}) \ge 1$ in $4p - a_p^2 = 3 b_{\mathrm{cond}}^2$, holding on $256$-bit $E_7(\F_{p_{256}})$ where $v_3(b_{\mathrm{cond}}) = 1$), yielding the $4$-isogeny trace identity $\sum_{r=0}^2 X(\phi_3^{(r)}(P)) = 3x + 3x([\eta]P) + 9x([3]P)$ and $5$-factor $4$-way $\F_p$-Weil reciprocity. Factoring $\psi_{3, E_r^{(3)}}(X)$ reveals the parameter-free depressed cubic $Z^3 - 54Z - 153$ ($\disc = -3^7$) with closed-form Cardano roots $x_{3,r}(1 + 3\beta^k \theta + 2\beta^{2k}\theta^2)$ ($\theta^3 = 3$), proving that depth-$2$ $\F_p$-rational cyclic $9$-isogenies exist if and only if both $-4b$ and $3$ are cubes in $\F_p^\times$, and we give universal $(x, y)$ formulas for $\alpha_7 = 3 + \omega$ and $\bar{\alpha}_7 = 2 - \omega$.
+\item \textbf{Chord-Line Cross-Ratio, Frobenius--Stickelberger Quadratic Reciprocity, Multilinear $D_4$/$D_5$ Tucker Collapses, and Elliptic--Latt\`es Schwarzian Identity (Section~\ref{sec:fs_tucker_schwarzian}):} For the displacement-rank-$2$ genus-$1$ Elliptic Cauchy matrix $\widetilde{L}$ and principal-minor ratio $\calR_S(Q')$, we prove the exact chord-line cross-ratio $\calC_{S_A, S_B}(Q') = \ell_{Q - P_{S_B}, Z_*}(P_{S_A}) / \ell_{Z_* - P_{S_B}, Q}(P_{S_A})$ ($c_0 \equiv 1$), exact quadratic reciprocity $\calR_S(Q')\calR_S(([2]Z_* - Q)')/\Gamma_2(S) = (x(P_S - Z_*) - x(Q - Z_*))/(x(Z_*) - x(Q - Z_*))$ (specializing at $Z_* = T_1$ directly to $1 - z_2(Q)^2/z_2(P_S)^2$), unified $m$-way Riemann--Roch Tucker rank collapses ($D_3 \to [2, 2]$, $T_{\mathrm{Rk3}} \to [3, 3]$, $D_4 \to [3, 3, 3]$, $D_5 \to [4, 4, 4, 4]$ identically for both target-hit and target-miss regimes), and the universal Elliptic--Latt\`es Schwarzian identity $\calS(F_\alpha) + Q_{E_b}(F_\alpha)(F'_\alpha)^2 = Q_{E_b}(x)$ for every separable endomorphism $\alpha \in \End(E_b)$ with $Q_{E_b}(x) = (3x^4 - 24bx)/(8(x^3 + b)^2)$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}); Symbolic Computation (\texttt{cs.SC}); Logic in Computer Science (\texttt{cs.LO}).
+
+% ==============================================================================
+\section{Introduction, Scope, and Separation from Prior Work}
+\label{sec:intro}
+% ==============================================================================
+
+Elliptic curves of vanishing $j$-invariant~\cite{silverman2009arithmetic},
+\begin{equation}
+\label{eq:Eb}
+E_b : y^2 = x^3 + b \qquad (b \in K^\times,\; \operatorname{char}(K) \neq 2, 3),
+\end{equation}
+carry complex multiplication by the full ring of Eisenstein integers $\Z[\omega]$ ($\omega^2 + \omega + 1 = 0$), acting via the order-$3$ automorphism $[\omega](x, y) = (\beta x, y)$ whenever $K$ contains a primitive cube root of unity $\beta \in K^\times$ ($\beta^2 + \beta + 1 = 0$). Over an ordinary prime field $\F_p$ with $p \equiv 1 \pmod 3$, the endomorphism $[\eta] := [1 + 2\omega]$ satisfies $[\eta]^2 = [-3]$ with $\eta := 1 + 2\beta \in \F_p^\times$ ($\eta^2 = -3$), and the curve simultaneously admits Fermat--Hessian cubic models~\cite{smart2001hessian}, Kummer $2$- and $6$-descents into cyclotomic tori~\cite{rubin2003torus}, explicit V\'elu isogeny volcanoes~\cite{velu1971isogenies,kohel1996endomorphism,sutherland2013isogeny}, and elliptic Cauchy determinant identities descending from Frobenius and Stickelberger~\cite{frobenius1880additionstheorem}.
+
+Every theoretical identity in this paper is proved at its exact algebraic or arithmetic generality (either over every commutative unital ring $R$ in our Lean~4 formalization, or over every field $K$ satisfying explicit characteristic and non-degeneracy hypotheses). For concrete large-prime illustrations we specialize to the canonical $256$-bit prime-order curve $E_7(\F_{p_{256}})$ (\texttt{secp256k1}, with canonical SEC~2 basepoint $G$), whose verified arithmetic invariants are
+\begin{align}
+p_{256} &= 2^{256} - 2^{32} - 977 \equiv 7 \pmod{36}, \qquad n = \#E_7(\F_{p_{256}}) = p_{256} + 1 - a_{p_{256}}, \label{eq:secp_p_n}\\
+a_{p_{256}} &= 432420386565659656852420866390673177327, \label{eq:secp_ap}\\
+b_{\mathrm{cond}} &= 303414439467246543595250775667605759171, \qquad 4 p_{256} - a_{p_{256}}^2 = 3\, b_{\mathrm{cond}}^2. \label{eq:secp_bcond}
+\end{align}
+Direct arithmetic verification confirms that $v_2(b_{\mathrm{cond}}) = 0$, $v_3(b_{\mathrm{cond}}) = 1$, $\leg{7}{p_{256}} = -1$, $(-7)^{(p_{256}-1)/3} \not\equiv 1 \pmod{p_{256}}$, $(-28)^{(p_{256}-1)/3} \equiv 1 \pmod{p_{256}}$, and $3^{(p_{256}-1)/3} \not\equiv 1 \pmod{p_{256}}$, while $79 \mid b_{\mathrm{cond}}$ and $349 \mid b_{\mathrm{cond}}$ are the only odd primes below $10^5$ other than $3$ dividing the Frobenius conductor. As we prove in Section~\ref{sec:isogeny_volcano}, the cubic-residue pair $((-28)^{(p-1)/3}, 3^{(p-1)/3}) = (1, \neq 1)$ governs the exact $3$-isogeny volcano geometry of $E_7(\F_{p_{256}})$: all four degree-$3$ isogenies from $E_7$ and their duals are defined over $\F_{p_{256}}$, whereas the three descending codomains of $j$-invariant $-12{,}288{,}000$ sit strictly on the $\F_{p_{256}}$-rational floor of the $3$-volcano.
+
+\paragraph{Classical Foundations and Attribution.}
+Our constructions build on several well-known classical facts that we attribute explicitly rather than present as new: the Vieta collinearity identity~\eqref{eq:collinear_y} for $y^2 = x^3 + b$; V\'elu's $2$- and $3$-isogeny formulas~\cite{velu1971isogenies} together with the classical CM class invariants $j = 54{,}000$, $j = -12{,}288{,}000$, and $H_{-48}$~\cite{silverman1994advanced}; the classical Gauss--Jacobi cubic-residue criterion characterizing when $3$ is a cube modulo $p \equiv 1 \pmod 3$ via $4p = L^2 + 243 M^2$~\cite{ireland1990classical}; classical Kummer $2$-descent $z^2 = x - \alpha$~\cite{silverman2009arithmetic}; Semaev's summation polynomials and their subsequent algebraic study~\cite{semaev2004summation,gaudry2009index}; and the Schwarzian invariance of the elliptic uniformizer behind Latt\`es maps~\cite{milnor2006lattes}. What is new here is the unified algebraic-geometric and rank-theoretic synthesis built atop them: the parameter-free Chebyshev-$3$ Belyi cover and twisted Fermat--Hessian $a$-map with product-separable $S_4^{(a)}$ (exact rank~$8$); the canonical odd $2$-descent $z_2$ with its pure holomorphic $[\eta]$-Latt\`es map, zero-$\mu_3$-pollution $S_4^{(z_2)}$, and $T_+$-shifted $6$-descent $z_6$ completing all four cyclotomic tori $T_1, T_2, T_3, T_6$; the explicit $4$-isogeny trace, $5$-factor $4$-way $\F_p$-Weil reciprocity, parameter-free depth-$2$ cubic $Z^3 - 54Z - 153$ with closed-form Cardano kernel roots, and universal $(x, y)$ formulas for $\alpha_7 = 3 + \omega$; and the Frobenius--Stickelberger chord-line cross-ratio ($c_0 \equiv 1$), quadratic reciprocity ($T_1 \to z_2$ bridge), $m$-way Riemann--Roch Tucker rank-collapse theorems, and characteristic-$p$-valid purely rational proof of the Elliptic--Latt\`es Schwarzian identity.
+
+\paragraph{Separation from Companion Papers in This Series.}
+Several earlier papers in this monograph series study complementary aspects of $E_b(\F_p)$, and we record exact boundaries guaranteeing zero duplication:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Paper~X~\cite{barton2026paper10}} proves division-free $K_3 = R[u]/(u^3 + b)$ halving square-class identities, dynamical $[3]P/P$ trace-$1$ laws, radix-$w$ signed Pell divisors, and Parseval overcomplete filtering. Here we instead construct the $1$-to-$1$ twisted Fermat--Hessian $\F_{p^2}^\times$ embedding $a(P)$, the universal Chebyshev-$3$ Belyi cover $s(P)$, the rank-$3$ $\F_p$ bilinear collinearity relation $T_{\mathrm{Rk3}}^{(b)}$ and rank-$8$ $S_4^{(a)}$, and the canonical odd $2$-descent $z_2(P)$ with pure holomorphic $[\eta]$-Latt\`es map and maximal rank-$6$ $S_4^{(z_2)}$.
+\item \emph{Paper~XV~\cite{barton2026paper15}} and \emph{Paper~XXVII~\cite{barton2026paper27}} develop linear holonomic annihilators for Paterson--Stockmeyer compositions, zero-root logarithmic-Bell and syzygy-graded Bilinear-Macaulay linearizations of multiplier-augmented Latt\`es pullbacks, characteristic-$q$ Cofactor--Painlev\'e phase transitions, and endomorphism-tower bases. Here we instead prove the projective-invariant Elliptic--Latt\`es Schwarzian differential identity $\calS(F_\alpha) + Q_{E_b}(F_\alpha)(F'_\alpha)^2 = Q_{E_b}(x)$ over arbitrary fields of characteristic $\neq 2, 3$ for every separable endomorphism $\alpha$, with cleared ring identities for $[\eta]$ and $[2]$ and power-series jets for $[3]$, $\alpha_7$, and $\phi_3^{(0)}$.
+\item \emph{Paper~XXXI~\cite{barton2026paper31}} develops $O(\log p)$ $p$-adic Coleman integrals, hypergeometric Koenigs--Schr\"oder linearizers, $K_6$ order-free division engines ($[1/2], [1/\sqrt{-3}], [1/3], [1/6]$) and $1$-line Cauchy norm factorizations, level-$2$ theta / Borwein $\mathrm{AGM}_3$ ladders, and genus-$4$ $C_9$ Prym splitting. Here we instead construct the canonical $6$-descent $z_6(P) = z_2(P + T_+) \in \F_{p^6}^\times$ preserving $3$-point collinearity and projecting onto $T_6(\F_p) \setminus \{\pm 1\}$ ($\Phi_6$), unifying all four cyclotomic tori $T_1, T_2, T_3, T_6$; prove the exact cubic-residue characterizations of the full $\F_p$-rational $3$-isogeny quadruplet and depth-$2$ cyclic $9$-isogeny alongside universal $(x, y)$ formulas for $\alpha_7$; and establish the chord-line cross-ratio, quadratic-reciprocity, and multilinear $D_3/D_4/D_5$ Tucker rank-collapse theorems for Frobenius--Stickelberger minor tensors.
+\end{itemize}
+
+\paragraph{Certification Tiers and Mathematical Scope.}
+Throughout this manuscript we keep three verification tiers strictly distinct:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Machine-checked commutative-ring sub-identities} (24 exported theorems across 6 zero-import Lean~4.37.1 leaves, $1{,}230$ active lines, literal \texttt{[]} axiom footprint; Section~\ref{sec:verification}), verifying exact cleared polynomial identities over every commutative unital ring $R$ with zero field division;
+\item \emph{Unconditional algebraic-geometric and arithmetic theorems}, proved completely in the text under explicitly stated characteristic, separability, residue, and non-degeneracy hypotheses (Theorems~\ref{thm:belyi_t_s}, \ref{thm:a_embedding}, \ref{thm:rk3_addition}, \ref{thm:semaev4_a}, \ref{thm:z2_embedding}, \ref{thm:z2_semaev4}, \ref{thm:z6_torus}, \ref{thm:halfstep_cyclic4}, \ref{thm:3isog_quadruplet}, \ref{thm:depth2_cyclic9}, \ref{thm:alpha7}, \ref{thm:chord_cross_ratio}, \ref{thm:fs_quad_recip}, \ref{thm:tucker_collapse}, and \ref{thm:schwarzian_lattes});
+\item \emph{Deterministic finite-field computational audits} ($3{,}615$ non-circular checks in $\sim 1\text{--}2\text{ s}$ under \texttt{python3 -O}; Section~\ref{sec:verification}) testing general-$b$ curves ($b \in \{2, 5, 7\}$), depth-$0$/$1$/$2$ primes ($p \in \{27{,}427,\allowbreak\, p_{256},\allowbreak\, 741{,}534{,}187,\allowbreak\, 9{,}525{,}658{,}339\}$), exhaustive Boolean-hypercube tables ($2^6, 2^8, 2^{12}$), and canonical SEC~2 multiples $[k]G$ on $256$-bit $E_7(\F_{p_{256}})$.
+\end{enumerate}
+Nothing in this paper reduces the asymptotic complexity of the discrete logarithm problem on prime-order $E_b(\F_p)$. On the contrary, our exact rank theorems pinpoint why structural collapses such as $T_{\mathrm{Rk3}}$ (rank~$3$, with $3$-fold $\mu_3$ fiber), $S_4^{(z_2)}$ (maximal rank~$6$ on $\Sym^2(K^3)$), and $D_m$-cleared Frobenius--Stickelberger tensors (Tucker rank $[m-1, \dots, m-1]$) hold identically across both target-hit and target-miss regimes and therefore represent ambient Riemann--Roch identities of the curve rather than target-selective obstructions.
+
+% ==============================================================================
+\section{Chebyshev-\texorpdfstring{$3$}{3} Belyi Cover, Twisted Fermat--Hessian Embedding, Rank-\texorpdfstring{$3$}{3} Collinearity, and Semaev \texorpdfstring{$S_4^{(a)}$}{S4(a)}}
+\label{sec:fermat_hessian}
+% ==============================================================================
+
+We first construct two tightly coupled birational models of $E_b : y^2 = x^3 + b$ over the quadratic extension $K(\gamma)$ ($\gamma^2 = b$): a $\mu_3$-invariant unit-circle parameter $t(P) \in T_2(\F_p)$ descending to an $\F_p$-rational Chebyshev-$3$ Belyi cover~\cite{belyi1979galois} $s(P)$, and a $1$-to-$1$ twisted Fermat--Hessian coordinate $a(P) \in \F_{p^2}^\times$ whose multiplicative geometry immediately yields a rank-$3$ bilinear collinearity relation over $\F_p$ and a product-separable $4$-point Semaev polynomial $S_4^{(a)}$. Throughout Sections~\ref{sec:fermat_hessian}--\ref{sec:kummer_tori}, we follow the Rubin--Silverberg convention~\cite{rubin2003torus} in which $T_d(\F_p)$ denotes the cyclotomic algebraic torus of order $\Phi_d(p)$ ($d \in \{1, 2, 3, 6\}$).
+
+\subsection{Universal \texorpdfstring{$\Q$}{Q}-Rational Unit-Circle Map \texorpdfstring{$t(P)$}{t(P)} and Chebyshev-\texorpdfstring{$3$}{3} Belyi Cover \texorpdfstring{$s(P)$}{s(P)}}
+
+Suppose $p \ge 5$ is a prime with $p \equiv 1 \pmod 3$ and $b \in \F_p^\times$ is a quadratic non-residue, $\leg{b}{p} = -1$. Note that this hypothesis is automatic whenever $n = \#E_b(\F_p) > 3$ is prime: if $b = \gamma^2$ were a square in $\F_p$, then $(0, \pm\gamma)$ would be $\F_p$-rational $3$-torsion points, forcing $3 \mid n$. Let $\F_{p^2} = \F_p[\gamma]/(\gamma^2 - b)$ with Galois conjugation $\overline{r + s\gamma} = r - s\gamma$, norm $\Nm(r + s\gamma) = r^2 - b s^2$, and norm-$1$ torus of order $\Phi_2(p) = p + 1$,
+\begin{equation}
+\label{eq:T1_def}
+T_2(\F_p) := \bigl\{w \in \F_{p^2}^\times : w^{p+1} = w \overline{w} = 1\bigr\}.
+\end{equation}
+Because $p \equiv 1 \pmod 3$, we have $p + 1 \equiv 2 \pmod 3$, hence $\gcd(3, p + 1) = 1$, and the integer $e_3 := (p + 2)/3$ satisfies $3 e_3 = p + 2 \equiv 1 \pmod{p + 1}$. Every element $z \in T_2(\F_p)$ therefore possesses a \emph{unique} cube root $z^{e_3} \in T_2(\F_p)$.
+
+\begin{definition}[Canonical Fermat--Hessian Unit-Circle and Belyi Coordinates]
+\label{def:t_s}
+Let $p \equiv 1 \pmod 3$ and $\leg{b}{p} = -1$. For every affine point $P = (x, y) \in E_b(\F_p)$ with $x \neq 0$ (so $y^2 \neq b$, whence $y \pm \gamma \in \F_{p^2}^\times$ and $(y - \gamma)/(y + \gamma) \in T_2(\F_p)$), define
+\begin{equation}
+\label{eq:t_s_def}
+t(P) := -\left(\frac{y - \gamma}{y + \gamma}\right)^{(p+2)/3} \in T_2(\F_p), \qquad s(P) := t(P) + t(P)^{-1} = 2\ReG(t(P)) \in \F_p.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Chebyshev-$3$ Belyi Cover and Parameter-Free $\Q$-Rational Doubling and {$[\eta]$} Laws]
+\label{thm:belyi_t_s}
+Under the hypotheses of Definition~\ref{def:t_s}, let $\beta \in \F_p^\times$ satisfy $\beta^2 + \beta + 1 = 0$, $[\omega](x, y) = (\beta x, y)$, $\eta := 1 + 2\beta$ ($\eta^2 = -3$), and $[\eta] := [1 + 2\omega]$. For every $P = (x, y) \in E_b(\F_p)$ with $x \neq 0$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Symmetries:} $t(P)^3 = -(y - \gamma)/(y + \gamma)$, $t([\omega]P) = t(P)$ ($\mu_3$-invariance), $t(-P) = t(P)^{-1}$ (sign preservation, with $t(-P) \neq t(P)$ whenever $y \neq 0$), and $s(-P) = s([\omega]P) = s(P)$ ($\mu_6$-invariance).
+\item \emph{Chebyshev-$3$ Belyi Cover:} $s(P)$ satisfies the exact degree-$3$ cover of $E_b/\mu_6 \cong \PP^1_{x^3}$,
+\begin{equation}
+\label{eq:belyi_cover}
+(s(P) + 2)\bigl(s(P) - 1\bigr)^2 = s(P)^3 - 3 s(P) + 2 = -\frac{4b}{x(P)^3},
+\end{equation}
+ramified solely over $x^{-3} \in \{0, -1/b, \infty\}$ (equivalently $u = -b/x^3 \in \{0, 1, \infty\}$ after scaling by $1/4$). At $b = 7$, $(s(P) + 2)(s(P) - 1)^2 = -28/x(P)^3$.
+\item \emph{Universal $\Q$-Rational Doubling Laws (Independent of $b$ and $p$):} Whenever $[2]P \neq \calO$ (equivalently $y(P) \neq 0$, $t(P) \neq 1$, and $s(P) \neq 2$; note that $x([2]P) \neq 0$, $t(P)^3 + 2 \neq 0$, and $2 s(P)^3 - 6 s(P) + 5 = (x(P)^3 - 8b)/x(P)^3 \neq 0$ hold automatically for every $P \in E_b(\F_p) \setminus \{\calO\}$ because $\leg{9b}{p} = \leg{b}{p} = -1$),
+\begin{equation}
+\label{eq:doub_t_s}
+t([2]P) = -\frac{2 t(P)^3 + 1}{t(P)\bigl(t(P)^3 + 2\bigr)}, \qquad s([2]P) = -\frac{s(P)^4 + 4 s(P) - 6}{2 s(P)^3 - 6 s(P) + 5}.
+\end{equation}
+\item \emph{Universal $[\eta]$-Isogeny Laws:} Whenever $[\eta]P \neq \calO$ and $x([\eta]P) \neq 0$ (equivalently $s(P)^3 - 3 s(P) + 1 \neq 0$), for $[\eta] = [1 + 2\omega]$ matching $[\omega](x, y) = (\beta x, y)$ with zero sign or $\beta$-choice ambiguity,
+\begin{equation}
+\label{eq:eta_t_s}
+t([\eta]P) = -\beta^2\,\frac{t(P)^3 - \beta}{t(P)^3 - \beta^2}, \qquad s([\eta]P) = 1 + \frac{3}{s(P)^3 - 3 s(P) + 1} = \frac{s(P)^3 - 3 s(P) + 4}{s(P)^3 - 3 s(P) + 1}.
+\end{equation}
+\end{enumerate}
+\textup{(The cleared Belyi cover~\eqref{eq:belyi_cover}, the $t \mapsto s$ doubling compatibility in~\eqref{eq:doub_t_s}, and the cleared numerator identity $(N_\eta + 2 D_\eta)(N_\eta - D_\eta)^2 = 27(s + 2)(s - 1)^2$ for $s([\eta]P) = N_\eta / D_\eta$ are machine-checked over every commutative ring $R$ in \texttt{Twisted\allowbreak Fermat\allowbreak Hessian\allowbreak Bilinear.lean}, \texttt{chebyshev3\ub belyi\ub and\ub universal\ub doubling\ub eta\ub s}, axioms \texttt{[]}; the full $t$-map derivations in~\eqref{eq:doub_t_s}--\eqref{eq:eta_t_s} are proved below and audited against the group law in Suite~1.)}
+\end{theorem}
+
+\begin{proof}
+(1)~Since $\overline{y - \gamma} = y + \gamma$, the ratio $z = (y - \gamma)/(y + \gamma)$ satisfies $z \overline{z} = 1$, hence $z \in T_2(\F_p)$ and $t(P)^3 = (-1)^3 z^{3 e_3} = -z$. Because $z$ depends only on $y$, we have $t([\omega]P) = t(P)$; replacing $y$ by $-y$ maps $z$ to $(-y - \gamma)/(-y + \gamma) = z^{-1}$, hence $t(-P) = t(P)^{-1}$. On $T_2(\F_p)$, $t(-P) = t(P)$ holds iff $t(P)^2 = 1$, i.e.\ $t(P)^3 = \pm 1 \iff (y - \gamma) = \mp(y + \gamma) \iff y = 0$ (never at $y \neq 0$) or $\gamma = 0$.
+
+(2)~Using $s = t + t^{-1}$, we have $t^3 + t^{-3} = s^3 - 3s$. On the other hand,
+\[
+t^3 + t^{-3} = -\frac{y - \gamma}{y + \gamma} - \frac{y + \gamma}{y - \gamma} = -\frac{(y - \gamma)^2 + (y + \gamma)^2}{y^2 - b} = -\frac{2(y^2 + b)}{x^3} = -\frac{2(x^3 + 2b)}{x^3} = -2 - \frac{4b}{x^3}.
+\]
+Adding $2$ to both sides yields $(s + 2)(s - 1)^2 = s^3 - 3s + 2 = -4b/x^3$. The critical points of $s \mapsto (s + 2)(s - 1)^2$ are $s = 1$ (value $0$) and $s = -1$ (value $4$), so the cover is ramified only over $\{-4b/x^3 \in \{0, 4, \infty\}\}$, making $\frac{1}{4}(s + 2)(s - 1)^2 = -b/x^3$ a Belyi function~\cite{belyi1979galois} of degree~$3$.
+
+(3)~Solving $t^3 = -(y - \gamma)/(y + \gamma)$ for $y$ gives $y = \gamma (1 - t^3)/(1 + t^3)$ and $x^3 = y^2 - b = -4 b t^3 / (1 + t^3)^2$. For $P \in E_b(\F_p) \setminus \{\calO\}$, $[2]P = \calO \iff y = 0 \iff t^3 = 1 \iff t = 1 \iff s = 2$, whereas $\Nm(t^3 + 2) = 5 + 2(t^3 + t^{-3}) = 2 s^3 - 6s + 5 = (x^3 - 8b)/x^3 = (y^2 - 9b)/x^3 \neq 0$ automatically since $\leg{9b}{p} = \leg{b}{p} = -1$. On $E_b$, the duplication formula yields $y([2]P) = (x^6 + 20 b x^3 - 8 b^2)/(8 y^3)$. Substituting $x^3$ and $y$ in terms of $t^3$ eliminates both $\gamma$ and $b$ completely:
+\[
+\frac{y([2]P) - \gamma}{y([2]P) + \gamma} = \frac{(x^6 + 20 b x^3 - 8 b^2) - 8\gamma y^3}{(x^6 + 20 b x^3 - 8 b^2) + 8\gamma y^3} = \frac{(2 t^3 + 1)^3}{t^3 (t^3 + 2)^3} = \left(\frac{2 t^3 + 1}{t(t^3 + 2)}\right)^3.
+\]
+Since $w := -(2 t^3 + 1)/(t(t^3 + 2))$ satisfies $\overline{w} = -(2 t^{-3} + 1)/(t^{-1}(t^{-3} + 2)) = -t(t^3 + 2)/(2t^3 + 1) = w^{-1}$, we have $w \in T_2(\F_p)$ and $w^3 = -(y([2]P) - \gamma)/(y([2]P) + \gamma) = t([2]P)^3$. By uniqueness of cube roots in $T_2(\F_p)$, $t([2]P) = w$. Setting $N_2 = -(2 t^3 + 1)$ and $D_2 = t(t^3 + 2)$, direct expansion (machine-checked in Lean theorem \texttt{chebyshev3\ub belyi\ub and\ub universal\ub doubling\ub eta\ub s}) gives
+\[
+N_2^2 + D_2^2 = t^4(s^4 + 4s - 6), \qquad N_2 D_2 = -t^4(2 s^3 - 6s + 5),
+\]
+so $s([2]P) = t([2]P) + t([2]P)^{-1} = (N_2^2 + D_2^2)/(N_2 D_2) = -(s^4 + 4s - 6)/(2 s^3 - 6s + 5)$.
+
+(4)~Under $[\omega](x, y) = (\beta x, y)$, the invariant differential pulls back as $[\omega]^*\bigl(\frac{dx}{2y}\bigr) = \beta\,\frac{dx}{2y}$, so $[\eta] = [1 + 2\omega]$ satisfies $[\eta]^*\bigl(\frac{dx}{2y}\bigr) = (1 + 2\beta)\,\frac{dx}{2y} = +\eta\,\frac{dx}{2y}$. With $X(x) = -(x^3 + 4b)/(3 x^2)$ ($X'(x) = -(x^3 - 8b)/(3 x^3)$), the exact Weierstrass formula for $[\eta] = [1 + 2\omega]$ on $E_b$ is therefore
+\begin{equation}
+\label{eq:eta_xy}
+x([\eta]P) = -\frac{x^3 + 4b}{3 x^2}, \qquad y([\eta]P) = -\frac{y(x^3 - 8b)}{3 \eta x^3} = \frac{y(8b - x^3)}{3 \eta x^3} \qquad (\eta = 1 + 2\beta,\; \eta^2 = -3),
+\end{equation}
+which indeed gives $\frac{dX}{2Y} = \frac{-(x^3 - 8b)/(3 x^3)}{2\cdot(-y(x^3 - 8b)/(3\eta x^3))}\,dx = +\eta\,\frac{dx}{2y}$. Writing $T := t(P)^3$, we have $y = \gamma(1 - T)/(1 + T)$, $x^3 = -4b T / (1 + T)^2$, and $(x^3 - 8b)/x^3 = (2T + 1)(T + 2)/T$. Hence
+\[
+\frac{y([\eta]P)}{\gamma} = -\frac{(1 - T)(2T + 1)(T + 2)}{3\eta T(1 + T)}.
+\]
+Using $3\eta = 3 + 6\beta$ and $\beta^2 = -1 - \beta$, substituting into $t([\eta]P)^3 = -(y([\eta]P) - \gamma)/(y([\eta]P) + \gamma) = (1 - y([\eta]P)/\gamma)/(1 + y([\eta]P)/\gamma)$ yields
+\[
+t([\eta]P)^3 = \frac{3\eta T(1 + T) + (1 - T)(2T + 1)(T + 2)}{3\eta T(1 + T) - (1 - T)(2T + 1)(T + 2)} = \frac{-2(T - \beta)^3}{2(T - \beta^2)^3} = \left(-\beta^2\,\frac{t^3 - \beta}{t^3 - \beta^2}\right)^3.
+\]
+Moreover, $w_\eta := -\beta^2 (t^3 - \beta)/(t^3 - \beta^2)$ satisfies $\overline{w_\eta} = -\beta^2(t^{-3} - \beta)/(t^{-3} - \beta^2) = -\beta(t^3 - \beta^2)/(t^3 - \beta) = w_\eta^{-1}$, so $w_\eta \in T_2(\F_p)$, forcing $t([\eta]P) = w_\eta$ by uniqueness of cube roots in $T_2(\F_p)$. Adding $w_\eta + w_\eta^{-1}$ modulo $\beta^2 + \beta + 1 = 0$ yields
+\[
+s([\eta]P) = w_\eta + w_\eta^{-1} = \frac{t^3 + t^{-3} + 4}{t^3 + t^{-3} + 1} = \frac{s^3 - 3s + 4}{s^3 - 3s + 1} = 1 + \frac{3}{s^3 - 3s + 1}. \qedhere
+\]
+\end{proof}
+
+\subsection{Twisted Fermat--Hessian \texorpdfstring{$\F_{p^2}^\times$}{Fp2*} Embedding, Rank-\texorpdfstring{$3$}{3} Collinearity, and Semaev \texorpdfstring{$S_4^{(a)}$}{S4(a)}}
+
+While $t(P)$ is $\mu_3$-invariant ($3$-to-$1$ on $E_b$), dividing $y - \gamma\eta$ by $6x$ breaks $\mu_3$-invariance into exact $\mu_3$-equivariance and produces a $1$-to-$1$ embedding of $E_b(\F_p) \setminus \{x = 0\}$ into $\F_{p^2}^\times$ sitting on a twisted Fermat--Hessian cubic~\cite{smart2001hessian}.
+
+\begin{definition}[Twisted Fermat--Hessian $\F_{p^2}^\times$ Coordinate]
+\label{def:a_map}
+Let $K$ be a field of characteristic $\neq 2, 3$ containing $\beta$ ($\beta^2 + \beta + 1 = 0$, $\eta = 1 + 2\beta$, $\eta^2 = -3$), and let $L = K[\gamma]/(\gamma^2 - b)$ with $b \in K^\times$ non-square, conjugation $\overline{r + s\gamma} = r - s\gamma$, and $\ImG(r + s\gamma) := s$. For $P = (x, y) \in E_b(K)$ with $x \neq 0$, define
+\begin{equation}
+\label{eq:a_def}
+a(P) := \frac{y - \gamma\eta}{6 x} \in L^\times, \qquad c := -\frac{\eta}{36}\,\gamma \in L^\times.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Twisted Fermat--Hessian Curve, Norm Bridge, Doubling, and {$[\eta]$} Action]
+\label{thm:a_embedding}
+Under Definition~\ref{def:a_map}, the map $P \mapsto a(P)$ is injective on $\{P \in E_b(K) : x(P) \neq 0\}$ and satisfies for every $P = (x, y)$ with $x \neq 0$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Curve Equation and Equivariance:}
+\begin{equation}
+\label{eq:a_curve}
+a(P)^3 - \overline{a(P)}^3 = c = -\frac{\eta}{36}\,\gamma, \qquad a(-P) = -\overline{a(P)}, \qquad a([\omega]P) = \beta^2\, a(P).
+\end{equation}
+\item \emph{Exact $[\eta]$-Norm Bridge:}
+\begin{equation}
+\label{eq:a_norm}
+\Nm_{L/K}(a(P)) = a(P)\,\overline{a(P)} = \frac{x^3 + 4b}{36 x^2} = -\frac{1}{12}\, x([\eta]P).
+\end{equation}
+\item \emph{Anti-Holomorphic Doubling Law:} Whenever $[2]P \neq \calO$ and $x([2]P) \neq 0$ (equivalently $2 a(P)^3 - c \neq 0$),
+\begin{equation}
+\label{eq:a_doub}
+a([2]P) = \frac{\overline{a(P)}\,\bigl(a(P)^3 + c\bigr)}{2 a(P)^3 - c}.
+\end{equation}
+\item \emph{Exact $[\eta]$-Endomorphism Law:} Whenever $[\eta]P \neq \calO$ and $x([\eta]P) \neq 0$ (equivalently $a(P)\overline{a(P)} \neq 0$),
+\begin{equation}
+\label{eq:a_eta}
+a([\eta]P) = -\frac{(\eta + 3)\,a(P)^3 + (\eta - 3)\,\overline{a(P)}^3}{6\, a(P)\overline{a(P)}}.
+\end{equation}
+\end{enumerate}
+\textup{(The cleared twisted-Fermat cubic relation, the numerator norm identity $(y - \gamma\eta)(y + \gamma\eta) = x^3 + 4b$ underlying~\eqref{eq:a_norm}, and curve preservation of~\eqref{eq:a_doub} are machine-checked over every commutative ring $R$ in \texttt{Twisted\allowbreak Fermat\allowbreak Hessian\allowbreak Bilinear.lean}, \texttt{twisted\ub fermat\ub cubic\ub and\ub norm\ub eta\ub bridge} and \texttt{semaev4\ub a\ub rank8\ub and\ub anti\ub holomorphic\ub doubling}, axioms \texttt{[]}.)}
+\end{theorem}
+
+\begin{proof}
+Since $a(P) = r + s\gamma$ has $s = -\eta/(6x) \neq 0$ and $r = y/(6x)$, the pair $(x, y) = (-\eta/(6s), -r\eta/s)$ is uniquely recovered from $a(P)$, proving injectivity.
+(1)~Expanding $(y - \gamma\eta)^3 - (y + \gamma\eta)^3 = -6\gamma\eta y^2 - 2\gamma^3\eta^3 = -6\gamma\eta(y^2 - b) = -6\gamma\eta x^3$ and dividing by $(6x)^3 = 216 x^3$ yields $a(P)^3 - \overline{a(P)}^3 = -\frac{\eta}{36}\gamma = c$. Sign negation maps $y \mapsto -y$, hence $a(-P) = (-y - \gamma\eta)/(6x) = -\overline{a(P)}$; $[\omega]$ maps $x \mapsto \beta x$, hence $a([\omega]P) = \beta^{-1} a(P) = \beta^2 a(P)$.
+(2)~$(y - \gamma\eta)(y + \gamma\eta) = y^2 - \gamma^2\eta^2 = (x^3 + b) + 3b = x^3 + 4b$; dividing by $36 x^2$ gives $\Nm_{L/K}(a(P)) = (x^3 + 4b)/(36 x^2) = -\frac{1}{12} x([\eta]P)$ by~\eqref{eq:eta_xy}.
+(3)~Expanding $a^3 = (y(x^3 - 8b) - 3\gamma\eta x^3)/(216 x^3)$ and $c = -6\gamma\eta x^3/(216 x^3)$ yields
+\[
+2 a^3 - c = a^3 + \overline{a}^3 = \frac{y(x^3 - 8b)}{108 x^3} \in K, \qquad a^3 + c = \frac{y(x^3 - 8b) - 9\gamma\eta x^3}{216 x^3}.
+\]
+Multiplying $a^3 + c$ by $\overline{a} = (y + \gamma\eta)/(6x)$ and reducing via $y^2 = x^3 + b$, $\gamma^2\eta^2 = -3b$ gives
+\[
+\overline{a}(a^3 + c) = \frac{(x^6 + 20 b x^3 - 8 b^2) - 8\gamma\eta y^3}{1296 x^4}.
+\]
+Dividing by $2 a^3 - c = 12 x y(x^3 - 8b)/(1296 x^4)$ matches $(y([2]P) - \gamma\eta)/(6 x([2]P)) = a([2]P)$ identically (since $x([2]P) = x(x^3 - 8b)/(4 y^2)$ and $y([2]P) = (x^6 + 20 b x^3 - 8 b^2)/(8 y^3)$), while Lean theorem \texttt{semaev4\ub a\ub rank8\ub and\ub anti\ub holomorphic\ub doubling} independently checks curve preservation $\overline{a}^3(a^3 + c)^3 - a^3(\overline{a}^3 - c)^3 = c(2 a^3 - c)^3$.
+(4)~From~\eqref{eq:a_curve}, \eqref{eq:a_norm}, \eqref{eq:eta_xy}, and $\eta^2 = -3$ (so $-\frac{1}{3\eta} = \frac{\eta}{9}$), we have $6 x([\eta]P) = -72 a\overline{a}$, $-\gamma\eta = 36(a^3 - \overline{a}^3)$, and
+\[
+y([\eta]P) = -\frac{y(x^3 - 8b)}{3\eta x^3} = \frac{\eta\,y(x^3 - 8b)}{9 x^3} = 12\eta(a^3 + \overline{a}^3).
+\]
+Therefore
+\[
+a([\eta]P) = \frac{y([\eta]P) - \gamma\eta}{6 x([\eta]P)} = \frac{12\eta(a^3 + \overline{a}^3) + 36(a^3 - \overline{a}^3)}{-72 a\overline{a}} = -\frac{(\eta + 3) a^3 + (\eta - 3)\overline{a}^3}{6 a\overline{a}}. \qedhere
+\]
+\end{proof}
+
+We now connect the classical Vieta collinearity identity on $E_b$ to the $a$-coordinate multiplicative law and the resulting rank-$3$ bilinear collinearity relation, comparing cleanly against classical short-Weierstrass addition laws~\cite{lange1985complete,lange1987addition,bosma1995complete}.
+
+\begin{theorem}[$3$-Point Multiplicative Law and Exact $K$-Rational Rank-$3$ Bilinear Collinearity Relation]
+\label{thm:rk3_addition}
+Let $K$ be a field of characteristic $\neq 2, 3$ and $E_b : y^2 = x^3 + b$ ($b \in K^\times$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Classical Vieta Collinearity Identity:} For any three affine points $P_1, P_2, P_3 \in E_b(K) \setminus \{\calO\}$ with $P_1 + P_2 + P_3 = \calO$,
+\begin{equation}
+\label{eq:collinear_y}
+y_1 y_2 + y_2 y_3 + y_3 y_1 = 3 x_1 x_2 x_3 + 3 b.
+\end{equation}
+\item \emph{$3$-Point Multiplicative Law and Exact $3$-Root $\mu_3$-Twisted Fiber:} If additionally $K$ contains $\beta$ and $x_1 x_2 x_3 \neq 0$, then
+\begin{equation}
+\label{eq:prod3_a}
+\ImG\bigl(a(P_1)\, a(P_2)\, a(P_3)\bigr) = -\frac{\eta}{72}.
+\end{equation}
+Moreover, fixing $P_1, P_2$ with $u = a(P_1) a(P_2)$, the linear locus $\ImG(u \cdot a(P_3)) = -\eta/72$ intersects the cubic $a^3 - \overline{a}^3 = c$ in the three $\mu_3$-twisted sums (counted with multiplicity, for branches lying in the affine domain $\{P \neq \calO,\, x(P) \neq 0\}$ of $a$)
+\begin{equation}
+\label{eq:3_mu3_roots}
+P_3 \in \Bigl\{-(P_1 + P_2),\; -\bigl([\omega]P_1 + [\omega^2]P_2\bigr),\; -\bigl([\omega^2]P_1 + [\omega]P_2\bigr)\Bigr\}.
+\end{equation}
+\item \emph{Exact $K$-Rational Rank-$3$ Bilinear Collinearity Relation:} Setting $P_3 = -Q = (x_Q, -y_Q)$ in~\eqref{eq:collinear_y}, every triple $P_1, P_2, Q \in E_b(K) \setminus \{\calO\}$ with $P_1 + P_2 = Q$ satisfies the denominator-free bilinear collinearity relation
+\begin{equation}
+\label{eq:T_rk3}
+T_{\mathrm{Rk3}}^{(b)}(P_1, P_2; Q) := 3 x_Q x_1 x_2 - y_1 y_2 + y_Q(y_1 + y_2) + 3b = 0.
+\end{equation}
+For fixed $(P_1, P_2)$, the single linear condition $T_{\mathrm{Rk3}}^{(b)}(P_1, P_2; Q) = 0$ on $(x_Q, y_Q)$ is invariant under $(P_1, P_2) \mapsto ([\omega^r]P_1, [\omega^{-r}]P_2)$ and thus determines $Q$ only up to the $3$-fold $\mu_3$ ambiguity
+\begin{equation}
+\label{eq:rk3_mu3_fiber}
+Q \in \Bigl\{P_1 + P_2,\; [\omega]P_1 + [\omega^2]P_2,\; [\omega^2]P_1 + [\omega]P_2\Bigr\}.
+\end{equation}
+For fixed generic $Q$ ($x_Q \neq 0$, $x_Q^3 + 4b \neq 0$), the kernel $(P_1, P_2) \mapsto T_{\mathrm{Rk3}}^{(b)}(P_1, P_2; Q)$ has exact bilinear rank~$3$ over $K$ via the explicit $3$-term factorization
+\begin{equation}
+\label{eq:T_rk3_fac}
+T_{\mathrm{Rk3}}^{(b)}(P_1, P_2; Q) = (3 x_Q x_1)\cdot x_2 + (y_Q - y_1)\cdot y_2 + (y_Q y_1 + 3b)\cdot 1,
+\end{equation}
+contrasting with the classical cleared Weierstrass $x$-addition kernel $W(P_1, P_2; Q) := (x_1 - x_2)^2(x_Q - x(P_1 + P_2))$, which determines $x_Q$ uniquely without $\mu_3$ ambiguity and has exact bilinear rank~$4$ on $\{1, x, y, x^2\}$ (Gram determinant $4 y_Q^2$).
+\end{enumerate}
+\textup{(The cleared Vieta identity~\eqref{eq:collinear_y}, the numerator $\gamma$-coefficient identity underlying~\eqref{eq:prod3_a}, and the $3$-term expansion~\eqref{eq:T_rk3_fac} are machine-checked over every commutative ring $R$ in \texttt{Twisted\allowbreak Fermat\allowbreak Hessian\allowbreak Bilinear.lean}, \texttt{rank3\ub bilinear\ub addition\ub and\ub prod3\ub law}, and \texttt{Multilinear\allowbreak Tucker\allowbreak Riemann\allowbreak Roch.lean}, \texttt{d3\ub rank2\ub reduction\ub and\ub rk3\ub decomposition}, axioms \texttt{[]}; exactness of bilinear ranks~$3$ and~$4$ follows from the Gram determinants in the proof below.)}
+\end{theorem}
+
+\begin{proof}
+Because $P_1, P_2, P_3 \in E_b(K) \setminus \{\calO\}$ satisfy $P_1 + P_2 + P_3 = \calO$, the line through them is non-vertical (every vertical line meets $E_b$ at $\calO$), so it has the form $y = \lambda x + \nu$. Then $x^3 - \lambda^2 x^2 - 2\lambda\nu x + (b - \nu^2) = (x - x_1)(x - x_2)(x - x_3)$, giving Vieta relations $e_1 = x_1 + x_2 + x_3 = \lambda^2$, $e_2 = x_1 x_2 + x_2 x_3 + x_3 x_1 = -2\lambda\nu$, and $e_3 = x_1 x_2 x_3 = \nu^2 - b$. Consequently,
+\[
+y_1 y_2 + y_2 y_3 + y_3 y_1 = \lambda^2 e_2 + 2\lambda\nu e_1 + 3\nu^2 = -2\lambda^3\nu + 2\lambda^3\nu + 3\nu^2 = 3\nu^2 = 3 x_1 x_2 x_3 + 3b,
+\]
+proving~\eqref{eq:collinear_y}. Multiplying out $(y_1 - \gamma\eta)(y_2 - \gamma\eta)(y_3 - \gamma\eta)$ and taking the $\gamma$-coefficient yields $-\eta(y_1 y_2 + y_2 y_3 + y_3 y_1) - \eta^3 b = -\eta(y_1 y_2 + y_2 y_3 + y_3 y_1 - 3b) = -3\eta x_1 x_2 x_3$; dividing by $216 x_1 x_2 x_3$ gives~\eqref{eq:prod3_a}. Since $a([\omega^r]P_1) a([\omega^{-r}]P_2) = (\beta^{2r}\beta^{-2r}) a(P_1) a(P_2) = u$ for $r \in \{0, 1, 2\}$, all three points in~\eqref{eq:3_mu3_roots} satisfy $\ImG(u \cdot a(P_3)) = -\eta/72$ (and likewise all three points in~\eqref{eq:rk3_mu3_fiber} satisfy $T_{\mathrm{Rk3}}^{(b)}(P_1, P_2; Q) = 0$, as $3 x_Q x_1 x_2$ and all $y$-terms are invariant under $(P_1, P_2) \mapsto ([\omega^r]P_1, [\omega^{-r}]P_2)$). Substituting $(x_3, y_3) = (x_Q, -y_Q)$ into~\eqref{eq:collinear_y} yields~\eqref{eq:T_rk3} and~\eqref{eq:T_rk3_fac}, proving $\rk(T_{\mathrm{Rk3}}^{(b)}) \le 3$; because $\{1, x, y\}$ are linearly independent on $E_b(K)$ (for $\#E_b(K) > 4$) and on $\{x_1, y_1, 1\} \times \{x_2, y_2, 1\}$ its $3\times 3$ Gram matrix is
+\[
+G_{T} = \begin{pmatrix} 3 x_Q & 0 & 0 \\ 0 & -1 & y_Q \\ 0 & y_Q & 3b \end{pmatrix}, \qquad \det(G_T) = -3 x_Q(3b + y_Q^2) = -3 x_Q(x_Q^3 + 4b),
+\]
+which is nonzero whenever $x_Q \neq 0$ and $x_Q^3 + 4b \neq 0$, the rank is exactly~$3$. In contrast, reducing $y_i^2 = x_i^3 + b$ in $W(P_1, P_2; Q) = (x_1 - x_2)^2 x_Q - (y_2 - y_1)^2 + (x_1 + x_2)(x_1 - x_2)^2$ cancels $x_1^3 + x_2^3$ and leaves $-2b + x_Q(x_1^2 + x_2^2) - 2 x_Q x_1 x_2 + 2 y_1 y_2 - x_1^2 x_2 - x_1 x_2^2$, whose $4 \times 4$ Gram matrix on $\{1, x, y, x^2\}$ is
+\[
+G_W = \begin{pmatrix} -2b & 0 & 0 & x_Q \\ 0 & -2 x_Q & 0 & -1 \\ 0 & 0 & 2 & 0 \\ x_Q & -1 & 0 & 0 \end{pmatrix}, \qquad \det(G_W) = 4(x_Q^3 + b) = 4 y_Q^2,
+\]
+certifying exact bilinear rank~$4$ whenever $y_Q \neq 0$.
+\end{proof}
+
+\begin{corollary}[Rank-$2$ Torsion-Addition Hyperbola at $Q = T_+ = (0, \gamma)$]
+\label{cor:tplus_hyperbola}
+Specializing~\eqref{eq:T_rk3} to the $\mu_3$-fixed $3$-torsion point $Q = T_+ = (0, \gamma) \in E_b[\eta](L)$ eliminates the $x_Q x_1 x_2$ term identically and collapses the rank-$3$ collinearity relation for $P_1, P_2 \in E_b(L) \setminus \{\calO\}$ to the rank-$2$ multiplicative hyperbola
+\begin{equation}
+\label{eq:tplus_hyp}
+P_1 + P_2 = T_+ \implies \bigl(y(P_1) - \gamma\bigr)\bigl(y(P_2) - \gamma\bigr) = 4b.
+\end{equation}
+\textup{(The equivalence between~\eqref{eq:T_rk3} at $(x_Q, y_Q) = (0, \gamma)$ and~\eqref{eq:tplus_hyp} is machine-checked in \texttt{Multilinear\allowbreak Tucker\allowbreak Riemann\allowbreak Roch.lean}, \texttt{weierstrass\ub s4\ub rank6\ub and\ub tplus\ub rank2\ub hyperbola}, axioms \texttt{[]}.)}
+\end{corollary}
+
+\begin{proof}
+Setting $(x_Q, y_Q) = (0, \gamma)$ in~\eqref{eq:T_rk3} yields $-y_1 y_2 + \gamma(y_1 + y_2) + 3b = 0$. Since $\gamma^2 = b$, adding $\gamma^2 - b = 0$ rearranges to $(y_1 - \gamma)(y_2 - \gamma) = y_1 y_2 - \gamma(y_1 + y_2) + \gamma^2 = 3b + b = 4b$.
+\end{proof}
+
+Eliminating the intermediate point $Q = -(P_1 + P_2) = P_3 + P_4$ between two copies of~\eqref{eq:prod3_a} yields a compact, product-separable $4$-point Semaev polynomial~\cite{semaev2004summation}.
+
+\begin{theorem}[Product-Separable $4$-Point Semaev Law $S_4^{(a)}(u, v)$ and Exact Bilinear Rank~$8$]
+\label{thm:semaev4_a}
+Under Definition~\ref{def:a_map}, let $P_1, P_2, P_3, P_4 \in E_b(K) \setminus \{\calO\}$ have $x_i \neq 0$, $P_1 + P_2 + P_3 + P_4 = \calO$, $P_1 + P_2 \neq \calO$, and $x(P_1 + P_2) \neq 0$. Setting $u := a(P_1) a(P_2) = u_0 + u_1\gamma$ and $v := a(P_3) a(P_4) = v_0 + v_1\gamma$ in $L^\times$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Product-Separable $S_4^{(a)}$ Identity:}
+\begin{equation}
+\label{eq:S4_a}
+S_4^{(a)}(u, v) := \ImG\!\bigl((u - \overline{v})^3\bigr) + \bigl(12\,\ImG(uv)\bigr)^3 = 3(u_0 - v_0)^2(u_1 + v_1) + b(u_1 + v_1)^3 + 1728(u_0 v_1 + u_1 v_0)^3 = 0.
+\end{equation}
+\item \emph{Exact $9$-Branch $\mu_3 \times \mu_3$ Multiplicity:} For fixed $(P_1, P_2, P_3)$, the equation $S_4^{(a)}(a(P_1)a(P_2),\, a(P_3)a(P_4)) = 0$ vanishes on all nine $\mu_3 \times \mu_3$-twisted points $P_4 = [\omega^{r_2}]\bigl(-([\omega^{r_1}]P_1 + [\omega^{-r_1}]P_2 + [\omega^{r_2}]P_3)\bigr)$ ($r_1, r_2 \in \{0, 1, 2\}$, counted with multiplicity for branches in $\{P \neq \calO,\, x(P) \neq 0\}$).
+\item \emph{Exact Bilinear Rank~$8$ (vs.\ Weierstrass $S_4$ Rank~$6$):} Over every commutative ring $R$, $S_4^{(a)}(u, v)$ admits the exact division-free $8$-term bilinear factorization
+\begin{align}
+S_4^{(a)}(u, v) &= u_1^3\bigl(b + 1728 v_0^3\bigr) + 3(1728 u_0 u_1^2 + 1)(v_0^2 v_1) + 3 u_0^2 u_1\bigl(1728 v_0 v_1^2 + 1\bigr) + (b + 1728 u_0^3) v_1^3 \nonumber\\
+&\quad + 3 u_1(v_0^2 + b v_1^2) - 6 u_0(v_0 v_1) - 6 u_0 u_1\, v_0 + 3(u_0^2 + b u_1^2) v_1, \label{eq:S4_a_rk8}
+\end{align}
+and its $8 \times 8$ pivot submatrix on monomials $\{u_0^3,\allowbreak u_0^2 u_1,\allowbreak u_0 u_1^2,\allowbreak u_1^3,\allowbreak u_0^2,\allowbreak u_0 u_1,\allowbreak u_0,\allowbreak u_1\} \times \{v_0^3,\allowbreak v_0^2 v_1,\allowbreak v_0 v_1^2,\allowbreak v_1^3,\allowbreak v_0^2,\allowbreak v_0 v_1,\allowbreak v_0,\allowbreak v_1\}$ has exact determinant $2^{26}\cdot 3^{18}$ (independent of $b$). Thus $\rk_K(S_4^{(a)}) = 8$ over every field $K$ with $\operatorname{char}(K) \neq 2, 3$, compared with exact bilinear rank~$6$ ($\dim\Sym^2(K^3)$, unimodular determinant $-1$) for the classical Weierstrass resultant $S_4(x_1, x_2; x_3, x_4) = \Res_z(S_3(x_1, x_2, z), S_3(x_3, x_4, z))$.
+\end{enumerate}
+\textup{(The $8$-term algebraic expansion~\eqref{eq:S4_a_rk8} and the $6$-term symmetric expansion of Weierstrass $S_4$ are machine-checked over every commutative ring $R$ in \texttt{Twisted\allowbreak Fermat\allowbreak Hessian\allowbreak Bilinear.lean}, \texttt{semaev4\ub a\ub rank8\ub and\ub anti\ub holomorphic\ub doubling}, and \texttt{Multilinear\allowbreak Tucker\allowbreak Riemann\allowbreak Roch.lean}, \texttt{weierstrass\ub s4\ub rank6\ub and\ub tplus\ub rank2\ub hyperbola}, axioms \texttt{[]}; the $8 \times 8$ pivot determinant $2^{26}\cdot 3^{18}$, exact ranks $8$ and $6$, and $9$-branch multiplicity are established below and audited in Suite~1.)}
+\end{theorem}
+
+\begin{proof}
+Set $Q := -(P_1 + P_2) = P_3 + P_4$ and $a_Q := a(Q) \in L^\times$, so $a(-Q) = -\overline{a_Q}$. By Theorem~\ref{thm:rk3_addition}(2), $\ImG(u a_Q) = -\eta/72$ and $\ImG(v(-\overline{a_Q})) = -\eta/72$. Since $\ImG(\overline{z}) = -\ImG(z)$, we have $\ImG(\overline{v} a_Q) = \ImG(-v\overline{a_Q}) = -\eta/72 = \ImG(u a_Q)$, so $(u - \overline{v}) a_Q = \rho \in K$ is purely real. If $u = \overline{v}$, then $u v = \Nm(u) \in K$, so $\ImG(uv) = 0$ and~\eqref{eq:S4_a} holds trivially. Otherwise $u - \overline{v} \neq 0$, giving $a_Q = \rho / (u - \overline{v})$. Taking imaginary parts of $u a_Q = \rho u(\overline{u} - v)/\Nm(u - \overline{v}) = \rho(\Nm(u) - uv)/\Nm(u - \overline{v})$ gives
+\[
+-\frac{\eta}{72} = \ImG(u a_Q) = -\rho\,\frac{\ImG(uv)}{\Nm(u - \overline{v})} \implies \rho = \frac{\eta}{72}\,\frac{\Nm(u - \overline{v})}{\ImG(uv)}.
+\]
+Substituting $a_Q = \rho/(u - \overline{v})$ into the twisted Fermat curve $\ImG(a_Q^3) = -\eta/72$ from~\eqref{eq:a_curve} gives
+\[
+-\frac{\eta}{72} = \rho^3\,\ImG\!\left(\frac{\overline{(u - \overline{v})}^3}{\Nm(u - \overline{v})^3}\right) = -\frac{\eta^3}{72^3}\,\frac{\Nm(u - \overline{v})^3}{\ImG(uv)^3}\,\frac{\ImG((u - \overline{v})^3)}{\Nm(u - \overline{v})^3}.
+\]
+The norms $\Nm(u - \overline{v})^3$ cancel identically; using $\eta^3 = -3\eta$ and $72^2 / 3 = 1728 = 12^3$ leaves $\ImG((u - \overline{v})^3) + (12\ImG(uv))^3 = 0$, proving~(1). Part~(2) follows because $u$ is invariant under $(P_1, P_2) \mapsto ([\omega^{r_1}]P_1, [\omega^{-r_1}]P_2)$ and $v$ is invariant under $(P_3, P_4) \mapsto ([\omega^{r_2}]P_3, [\omega^{-r_2}]P_4)$. Part~(3) follows by expanding~\eqref{eq:S4_a_rk8} (Lean theorem \texttt{semaev4\ub a\ub rank8\ub and\ub anti\ub holomorphic\ub doubling}) and computing the exact $8 \times 8$ determinant $2^{26}\cdot 3^{18}$ on the eight pivot monomials (non-vanishing whenever $\operatorname{char}(K) \neq 2, 3$). For Weierstrass $S_4$, writing $S_3(x_1, x_2, z) = a_1 z^2 + b_1 z + c_1$ and $S_3(x_3, x_4, z) = a_2 z^2 + b_2 z + c_2$, the Sylvester resultant $(a_1 c_2 - a_2 c_1)^2 - (a_1 b_2 - a_2 b_1)(b_1 c_2 - b_2 c_1)$ is a quadratic form on $\Sym^2(K^3)$ with unimodular $6\times 6$ Gram determinant $-1$, giving exact rank~$6$.
+\end{proof}
+
+% ==============================================================================
+\section{Canonical \texorpdfstring{$2$}{2}-Descent (\texorpdfstring{$z_2 \in \F_{p^3}^\times$}{z2}) and \texorpdfstring{$6$}{6}-Descent (\texorpdfstring{$z_6 \in \F_{p^6}^\times$}{z6}) Completing All Four Cyclotomic Tori}
+\label{sec:kummer_tori}
+% ==============================================================================
+
+Whereas the twisted Fermat--Hessian embedding $a(P) \in \F_{p^2}^\times$ suffers $3$-branch (resp.\ $9$-branch) $\mu_3$-twist pollution in its $3$-point (resp.\ $4$-point) multiplicative relations, passing to the inert $2$-torsion cubic extension $\F_{p^3}$ eliminates $\mu_3$ pollution completely and produces a lower-bidegree $(2,2)$ product-separable $4$-point Semaev polynomial $S_4^{(z_2)}$ attaining maximal non-degenerate bilinear rank~$6$ on $\Sym^2(K^3)$. Lifting by $T_+ \in E_b[\eta](\F_{p^2})$ then completes all four Rubin--Silverberg cyclotomic tori $T_1, T_2, T_3, T_6$~\cite{rubin2003torus}.
+
+\subsection{Canonical \texorpdfstring{$2$}{2}-Descent \texorpdfstring{$z_2(P) \in \F_{p^3}^\times$}{z2(P)}, Holomorphic \texorpdfstring{$[\eta]$}{[eta]}-Latt\`es Map, and Maximal Rank-\texorpdfstring{$6$}{6} \texorpdfstring{$S_4^{(z_2)}$}{S4(z2)}}
+
+Let $p \equiv 1 \pmod 3$ be a prime for which $-b$ is a cubic non-residue in $\F_p^\times$ (automatic whenever $\#E_b(\F_p) > 2$ is odd, since a cube root $\alpha \in \F_p$ of $-b$ yields an $\F_p$-rational $2$-torsion point $(\alpha, 0)$). Set
+\begin{equation}
+\label{eq:Fp3_def}
+\F_{p^3} := \F_p[\alpha]/(\alpha^3 + b), \qquad T_1 := (\alpha, 0) \in E_b[2](\F_{p^3}),
+\end{equation}
+(where $T_1$ without field argument always denotes this $2$-torsion point, distinct from the cyclotomic torus $T_1(\F_p) = \F_p^\times$), with $\alpha^p = \beta^e \alpha$ for $e \in \{1, 2\}$ determined by $(-b)^{(p-1)/3} = \beta^e$. Building on the classical Kummer $2$-descent $z^2 = x - \alpha$~\cite{silverman2009arithmetic} and the division-free halving square identity $(x_R^2 - 2\alpha x_R - 2\alpha^2)^2 = x_R(x_R^3 - 8b) - 4(x_R^3 + b)\alpha$ established in Paper~X~\cite{barton2026paper10}, we extract the canonical odd $2$-descent coordinate in $\F_{p^3}^\times$.
+
+\begin{theorem}[Canonical $2$-Descent $z_2(P) \in \F_{p^3}^\times$, Frobenius--CM Equivariance, and Holomorphic {$[\eta]$}-Latt\`es Map]
+\label{thm:z2_embedding}
+Let $p \equiv 1 \pmod 3$ with $-b \in \F_p^\times$ a non-cube and $n = \#E_b(\F_p)$ odd. For every nonzero $P = (x, y) \in E_b(\F_p)$, let $R = (x_R, y_R) := [(n+1)/2]P$ be the unique $\F_p$-rational half of $P$, and define
+\begin{equation}
+\label{eq:z2_def}
+z_2(P) := \frac{x_R^2 - 2\alpha x_R - 2\alpha^2}{2 y_R} \in \F_{p^3}^\times.
+\end{equation}
+Then $P \mapsto z_2(P)$ is injective on $E_b(\F_p) \setminus \{\calO\}$ and satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Square, Norm, and Oddness Laws:}
+\begin{equation}
+\label{eq:z2_sq_norm}
+z_2(P)^2 = x(P) - \alpha, \qquad \Nm_{\F_{p^3}/\F_p}\bigl(z_2(P)\bigr) = y(P), \qquad z_2(-P) = -z_2(P).
+\end{equation}
+When $p \equiv 3 \pmod 4$ (so $p \equiv 7 \pmod{12}$, including $p_{256}$), $z_2(P)$ equals the pure radical $\pm (x(P) - \alpha)^{(p^3+1)/4}$ uniquely sign-fixed by $\Nm_{3/1}(z_2(P)) = y(P)$, computable in $O(\log p)$ $\F_{p^3}$-operations without group halving via $v := (x(P) - \alpha)^{(p+1)/4}$ and $u := \sigma^2(v)\,v / \sigma(v)$ (where $\sigma(c) = c^p$).
+\item \emph{Exact Frobenius-Equals-CM Equivariance and $T_3(\F_p)$ Torus Projection:} With $\alpha^p = \beta^e \alpha$,
+\begin{equation}
+\label{eq:z2_frob_tau2}
+z_2(P)^p = \beta^{2e}\, z_2\bigl([\omega^{-e}]P\bigr), \qquad \tau_3(P) := \frac{z_2(P)^p}{z_2(P)} \in T_3(\F_p) := \ker(\Nm_{\F_{p^3}/\F_p}),
+\end{equation}
+where $\tau_3(P)^{p^2 + p + 1} = 1$, $\tau_3(-P) = \tau_3(P)$ (sign-invariant), and $\tau_3(P) \neq 1$.
+\item \emph{Binomial Doubling Law:} For every $P \in E_b(\F_p) \setminus \{\calO\}$ (note $y(P) \neq 0$ automatically since $-b$ is a non-cube),
+\begin{equation}
+\label{eq:z2_doub}
+z_2([2]P) = \frac{z_2(P)^4 - 3\alpha^2}{2\,\Nm_{\F_{p^3}/\F_p}(z_2(P))}.
+\end{equation}
+\item \emph{Pure Holomorphic Degree-$3$ $[\eta]$-Latt\`es Map:} For every $P \in E_b(\F_p) \setminus \{\calO\}$ with $x(P) \neq 0$ (no Frobenius conjugate, no norm),
+\begin{equation}
+\label{eq:z2_eta}
+z_2([\eta]P) = \frac{z_2(P)\,\bigl(z_2(P)^2 + 3\alpha\bigr)}{\eta\,\bigl(z_2(P)^2 + \alpha\bigr)}.
+\end{equation}
+\end{enumerate}
+\textup{(The cleared cubic norm identity $\Nm_{3/1}(x^2 - 2\alpha x - 2\alpha^2) = x^6 + 20 b x^3 - 8 b^2$, the binomial doubling numerator identity $z_2^4 - 3\alpha^2 = x^2 - 2\alpha x - 2\alpha^2$, and the cleared $[\eta]$-Latt\`es square and norm-denominator identities $(x - \alpha)(x + 2\alpha)^2 = x^3 + 4b + 3 x^2\alpha$, $x^3 + 8\alpha^3 = x^3 - 8b$, and $\eta^3 = -3\eta$ are machine-checked over every commutative ring $R$ in \texttt{Kummer\allowbreak TwoSix\allowbreak Descent\allowbreak Tori.lean}, \texttt{kummer\ub z2\ub norm\ub and\ub binomial\ub doubling} and \texttt{kummer\ub z2\ub holomorphic\ub eta\ub lattes}, axioms \texttt{[]}.)}
+\end{theorem}
+
+\begin{proof}
+(1)~Dividing $(x_R^2 - 2\alpha x_R - 2\alpha^2)^2 = x_R(x_R^3 - 8b) - 4(x_R^3 + b)\alpha$ by $4 y_R^2 = 4(x_R^3 + b)$ yields $z_2(P)^2 = x([2]R) - \alpha = x(P) - \alpha$. For the cubic norm in $\F_p[\alpha]/(\alpha^3 + b)$, direct computation (Lean theorem \texttt{kummer\ub z2\ub norm\ub and\ub binomial\ub doubling}) gives
+\[
+\Nm_{3/1}(x_R^2 - 2\alpha x_R - 2\alpha^2) = x_R^6 + 20 b x_R^3 - 8 b^2 = 8 y_R^3\, y([2]R) = 8 y_R^3\, y(P),
+\]
+so dividing by $(2 y_R)^3 = 8 y_R^3$ gives $\Nm_{3/1}(z_2(P)) = y(P)$. Replacing $P$ by $-P$ sends $R \mapsto -R = (x_R, -y_R)$, negating $z_2(P)$. Injectivity is immediate since $(x(P), y(P)) = (z_2(P)^2 + \alpha, \Nm_{3/1}(z_2(P)))$. When $p \equiv 3 \pmod 4$, $(p + 1)/4 \in \Z$ and $(p^3 + 1)/4 = \frac{p+1}{4}(p^2 - p + 1)$, so $u = \sigma^2(v) v/\sigma(v) = (x - \alpha)^{(p^3+1)/4}$ satisfies $u^2 = (x - \alpha)^{(p^3+1)/2} = x - \alpha$ (since $x - \alpha$ is a square in $\F_{p^3}^\times$); the two square roots $\pm u$ have opposite norms $\pm y(P) \neq 0$, fixing the sign uniquely.
+
+(2)~Raising $z_2(P)^2 = x(P) - \alpha$ to the $p$-th power gives $(z_2(P)^p)^2 = x(P) - \beta^e\alpha = \beta^e(\beta^{-e} x(P) - \alpha) = (\beta^{2e} z_2([\omega^{-e}]P))^2$ (since $\beta^{4e} = \beta^e$). Taking $\Nm_{3/1}$ on both sides yields $\Nm_{3/1}(z_2(P)^p) = y(P)^p = y(P)$ and $\Nm_{3/1}(\beta^{2e} z_2([\omega^{-e}]P)) = \beta^{6e} y([\omega^{-e}]P) = y(P) \neq 0$, so the sign matches $+1$ identically. Clearly $\Nm_{3/1}(\tau_3(P)) = y(P)^p / y(P) = 1$, hence $\tau_3(P) \in T_3(\F_p)$, and $\tau_3(P) = 1$ would force $z_2(P) \in \F_p$, contradicting $z_2(P)^2 = x(P) - \alpha \notin \F_p$.
+
+(3)~Setting $R = P$ in~\eqref{eq:z2_def} and substituting $x_R = z_2(P)^2 + \alpha$, $y_R = \Nm_{3/1}(z_2(P))$ yields $x_R^2 - 2\alpha x_R - 2\alpha^2 = (z_2^2 + \alpha)^2 - 2\alpha(z_2^2 + \alpha) - 2\alpha^2 = z_2^4 - 3\alpha^2$, proving~\eqref{eq:z2_doub}.
+
+(4)~Let $w := z_2(z_2^2 + 3\alpha)/(\eta(z_2^2 + \alpha))$. Substituting $z_2^2 = x - \alpha$ gives $z_2^2 + 3\alpha = x + 2\alpha$ and $z_2^2 + \alpha = x$, so (using Lean theorem \texttt{kummer\ub z2\ub holomorphic\ub eta\ub lattes})
+\[
+w^2 = \frac{(x - \alpha)(x + 2\alpha)^2}{\eta^2 x^2} = \frac{x^3 + 3\alpha x^2 + 4b}{-3 x^2} = -\frac{x^3 + 4b}{3 x^2} - \alpha = x([\eta]P) - \alpha = z_2([\eta]P)^2.
+\]
+Taking cubic norms with $\Nm_{3/1}(\eta) = \eta^3 = -3\eta$ and $\Nm_{3/1}(x + 2\alpha) = x^3 + 8\alpha^3 = x^3 - 8b$ gives, by~\eqref{eq:eta_xy},
+\[
+\Nm_{3/1}(w) = \frac{y(x^3 - 8b)}{-3\eta x^3} = -\frac{y(x^3 - 8b)}{3\eta x^3} = y([\eta]P) = \Nm_{3/1}(z_2([\eta]P)).
+\]
+Since $-b$ is a non-cube in $\F_p$, we have $x^3 \neq 8b = (-2)^3(-b)$ and $y \neq 0$, hence $y([\eta]P) \neq 0$, forcing $w = z_2([\eta]P)$ with exact sign $+1$.
+\end{proof}
+
+\begin{theorem}[Homogeneous $3$-Point Law and Bidegree-$(2,2)$ Maximal Rank-$6$ Semaev Polynomial $S_4^{(z_2)}$]
+\label{thm:z2_semaev4}
+Under the hypotheses of Theorem~\ref{thm:z2_embedding}, write $U = U_0 + U_1\alpha + U_2\alpha^2 \in \F_{p^3}$ in the power basis $\{1, \alpha, \alpha^2\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Homogeneous $3$-Point Law (Zero $\mu_3$ Pollution):} For any three non-identity points $P_1, P_2, P_3 \in E_b(\F_p) \setminus \{\calO\}$ with $P_1 + P_2 + P_3 = \calO$ on $y = \lambda x + \nu$,
+\begin{equation}
+\label{eq:z2_3pt}
+z_2(P_1)\, z_2(P_2)\, z_2(P_3) = \lambda\alpha + \nu \implies \bigl[z_2(P_1)\, z_2(P_2)\, z_2(P_3)\bigr]_{\alpha^2} = 0.
+\end{equation}
+Fixing $P_1, P_2$ with $U = z_2(P_1) z_2(P_2)$, the rank-$3$ linear condition $U_2 w_0 + U_1 w_1 + U_0 w_2 = 0$ on $w = z_2(P_3)$ admits only the two sign-pair roots $P_3 \in \{\pm(P_1 + P_2), \pm(P_1 - P_2)\}$ (zero $\mu_3$-twist roots).
+\item \emph{Bidegree-$(2,2)$ Maximal Rank-$6$ Product-Separable Semaev Law $S_4^{(z_2)}$:} For any four non-identity points $P_1, P_2, P_3, P_4 \in E_b(\F_p) \setminus \{\calO\}$ with $P_1 + P_2 + P_3 + P_4 = \calO$ ($P_1 + P_2 \neq \calO$), setting $U := z_2(P_1) z_2(P_2)$ and $V := z_2(P_3) z_2(P_4)$,
+\begin{equation}
+\label{eq:S4_z2}
+S_4^{(z_2)}(U, V) := (U_0 V_2 - U_2 V_0)^2 + 2(U_1 V_0 - U_0 V_1)(U_2 V_1 - U_1 V_2) = 0.
+\end{equation}
+For fixed $(P_1, P_2, P_3)$, the equation $S_4^{(z_2)}(z_2(P_1)z_2(P_2),\, z_2(P_3)z_2(P_4)) = 0$ vanishes \emph{if and only if} $P_4$ belongs to one of the four sign-pairs $\pm P_4$ satisfying $\pm P_1 \pm P_2 \pm P_3 \pm P_4 = \calO$ (up to $8$ affine curve points counted with multiplicity, zero $\mu_3$ pollution). As a bidegree-$(2,2)$ form on $\Sym^2(K^3)$ ($\dim \Sym^2(K^3) = 6$), $S_4^{(z_2)}$ attains the maximal non-degenerate bilinear rank~$6$ over every field $K$ of characteristic $\neq 2$, with $6\times 6$ Gram matrix $M_6$ decomposing into three $2\times 2$ blocks of determinant product $(-1)(-4)(-4) = -16$.
+\end{enumerate}
+\textup{(The cleared elimination identity $w_1^2 S_4^{(z_2)}(U, V) = 0$ and the explicit $6$-term symmetric bilinear expansion matching the three $2\times 2$ blocks of $M_6$ are machine-checked over every commutative ring $R$ in \texttt{Kummer\allowbreak TwoSix\allowbreak Descent\allowbreak Tori.lean}, \texttt{kummer\ub z2\ub semaev4\ub elimination\ub and\ub rank6}, while the product $(-1)(-4)(-4) = -16$ of the three $2\times 2$ block determinants is recorded in \texttt{Multilinear\allowbreak Tucker\allowbreak Riemann\allowbreak Roch.lean}, \texttt{d4\ub anchor\ub vanishing\ub and\ub rank6\ub nondegeneracy}, axioms \texttt{[]}; exact rank~$6$ over fields of characteristic $\neq 2$ follows immediately from the block-diagonal structure of $M_6$ below and is audited in Suite~2.)}
+\end{theorem}
+
+\begin{proof}
+(1)~The roots $x_1, x_2, x_3$ of $(x^3 + b) - (\lambda x + \nu)^2 = 0$ satisfy $(x_1 - \alpha)(x_2 - \alpha)(x_3 - \alpha) = (\lambda\alpha + \nu)^2 - (\alpha^3 + b) = (\lambda\alpha + \nu)^2$, so $(z_2(P_1) z_2(P_2) z_2(P_3))^2 = (\lambda\alpha + \nu)^2$. Comparing cubic norms, $\Nm_{3/1}(\lambda\alpha + \nu) = \nu^3 - b\lambda^3$ while $y_1 y_2 y_3 = \lambda^3 e_3 + \lambda^2\nu e_2 + \lambda\nu^2 e_1 + \nu^3 = \lambda^3(\nu^2 - b) - 2\lambda^3\nu^2 + \lambda^3\nu^2 + \nu^3 = \nu^3 - b\lambda^3 \neq 0$, fixing the exact sign $+1$ and giving~\eqref{eq:z2_3pt}. Because $z_2(P)^2 = x(P) - \alpha$ has $[z_2(P)^2]_{\alpha^2} = w_1^2 + 2 w_0 w_2 = 0$, intersecting this smooth conic $C \subset \PP^2$ with the line $L_U : U_2 w_0 + U_1 w_1 + U_0 w_2 = 0$ yields at most $2$ projective points $[w_0 : w_1 : w_2]$ (hence precisely the $2$ sign-pairs $\pm(P_1 \pm P_2)$), completely excluding $\mu_3$ twists.
+
+(2)~Set $Q := -(P_1 + P_2) = P_3 + P_4$ and $w = z_2(Q) = w_0 + w_1\alpha + w_2\alpha^2$. Since $z_2(-Q) = -w$,~\eqref{eq:z2_3pt} yields two homogeneous linear equations $U_2 w_0 + U_1 w_1 + U_0 w_2 = 0$ and $V_2 w_0 + V_1 w_1 + V_0 w_2 = 0$. Therefore $(w_0, w_1, w_2)$ is proportional to the cross product $(p_{10}, p_{02}, p_{21})$ where $p_{10} = U_1 V_0 - U_0 V_1$, $p_{02} = U_0 V_2 - U_2 V_0$, $p_{21} = U_2 V_1 - U_1 V_2$. Substituting into the curve conic $C : w_1^2 + 2 w_0 w_2 = 0$ gives $p_{02}^2 + 2 p_{10} p_{21} = 0$, which is~\eqref{eq:S4_z2}. Conversely, for fixed $(P_1, P_2, P_3)$ and any $P_4 \in E_b(\F_p) \setminus \{\calO\}$ with $V = z_2(P_3) z_2(P_4)$, the vanishing $S_4^{(z_2)}(U, V) = 0$ holds iff the intersection $L_U \cap L_V$ lies on $C$ (including the degenerate case $L_V = L_U$), i.e.\ iff $L_V$ passes through one of the two points $[z_2(P_1 \pm P_2)] \in L_U \cap C$. By part~(1), $[z_2(P_3) z_2(P_4) z_2(P_1 \pm P_2)]_{\alpha^2} = 0$ holds iff $P_4 \in \{\pm(P_3 + (P_1 \pm P_2)),\, \pm(P_3 - (P_1 \pm P_2))\}$, proving that $S_4^{(z_2)}$ vanishes solely on the four sign-pairs $\pm P_1 \pm P_2 \pm P_3 \pm P_4 = \calO$. Expanding~\eqref{eq:S4_z2} in $\Sym^2(K^3)$ with ordered basis $(U_0^2, U_2^2;\, U_1^2, U_0 U_2;\, U_0 U_1, U_1 U_2)$ yields the block-diagonal $6 \times 6$ Gram matrix
+\[
+M_6 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \oplus \begin{pmatrix} 0 & -2 \\ -2 & -2 \end{pmatrix} \oplus \begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix}, \qquad \det(M_6) = (-1)(-4)(-4) = -16,
+\]
+certifying maximal non-degenerate bilinear rank~$6$ on $\Sym^2(K^3)$ in every characteristic $\neq 2$.
+\end{proof}
+
+\subsection{Canonical \texorpdfstring{$6$}{6}-Descent \texorpdfstring{$z_6(P) \in \F_{p^6}^\times$}{z6(P)} and Unification of All Four Cyclotomic Tori}
+
+Adjoining both $\gamma = \sqrt{b}$ and $\alpha = (-b)^{1/3}$ yields the degree-$6$ field $\F_{p^6} = \F_{p^2}[\alpha]/(\alpha^3 + b)$ whenever $\leg{b}{p} = -1$ and $(-b)^{(p-1)/3} \neq 1$. Let $\sigma \in \Gal(\F_{p^6}/\F_p)$ be the $p$-power Frobenius ($\sigma(\gamma) = -\gamma$, $\sigma(\alpha) = \beta^e\alpha$).
+
+\begin{theorem}[Canonical $6$-Descent $z_6(P) \in \F_{p^6}^\times$ and Exact $\Phi_6(p)$ Torus Projection]
+\label{thm:z6_torus}
+Let $p \equiv 1 \pmod 3$, $\leg{b}{p} = -1$, $(-b)^{(p-1)/3} \neq 1$, and $n = \#E_b(\F_p)$ odd. Let $T_+ = (0, \gamma) \in E_b[\eta](\F_{p^2})$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Square-Root-Free $T_+$-Translation:} For every $P = (x, y) \in E_b(\F_p) \setminus \{\calO\}$ with $x \neq 0$,
+\begin{equation}
+\label{eq:Tplus_trans}
+x(P \pm T_+) = \frac{2b \mp 2\gamma y}{x^2}, \qquad y(P \pm T_+) = \frac{\pm\gamma(x^3 + 4b) - 4b y}{x^3}.
+\end{equation}
+\item \emph{Canonical $6$-Descent $z_6(P)$ and Collinearity Preservation:} For $P \in E_b(\F_p) \setminus \{\calO\}$ with $x(P) \neq 0$, set $R := [(n+1)/2]P$; because $n = p + 1 - a_p$ is odd and $p + 1$ is even, $a_p$ is odd, so $\#E_b(\F_{p^2}) = (p + 1 - a_p)(p + 1 + a_p)$ is also odd and $R - T_+$ is the unique half of $P + T_+$ in $E_b(\F_{p^2})$ (as $3 T_+ = \calO$). Define $z_6(P) := z_2(P + T_+) = (x_{R - T_+}^2 - 2\alpha x_{R - T_+} - 2\alpha^2)/(2 y_{R - T_+}) \in \F_{p^6}^\times$. Then
+\begin{equation}
+\label{eq:z6_laws}
+z_6(P)^2 = x(P + T_+) - \alpha, \qquad \Nm_{\F_{p^6}/\F_{p^2}}\bigl(z_6(P)\bigr) = y(P + T_+),
+\end{equation}
+and for every collinear triple $P_1, P_2, P_3 \in E_b(\F_p) \setminus \{\calO\}$ with $P_1 + P_2 + P_3 = \calO$ and $x_i \neq 0$, because $(P_1 + T_+) + (P_2 + T_+) + (P_3 + T_+) = 3 T_+ = \calO$,
+\begin{equation}
+\label{eq:z6_3pt}
+\bigl[z_6(P_1)\, z_6(P_2)\, z_6(P_3)\bigr]_{\alpha^2} = 0 \qquad \text{in } \F_{p^2}.
+\end{equation}
+\item \emph{Exact $\Phi_6(p) = p^2 - p + 1$ Cyclotomic Torus Projection:} The ratio
+\begin{equation}
+\label{eq:tau6_def}
+\tau_6(P) := \frac{\sigma^4(z_6(P))\,\sigma^3(z_6(P))}{\sigma(z_6(P))\,z_6(P)} \in \F_{p^6}^\times
+\end{equation}
+satisfies $\sigma^2(\tau_6(P))\,\tau_6(P) = \sigma(\tau_6(P))$, i.e.\ $\tau_6(P)^{p^2 - p + 1} = 1$, landing canonically in the cyclotomic torus $T_6(\F_p) = \{w \in \F_{p^6}^\times : w^{\Phi_6(p)} = 1\}$, with $\tau_6(P) \neq \pm 1$ for every $P \in E_b(\F_p) \setminus \{\calO\}$ with $x(P) \neq 0$.
+\end{enumerate}
+\textup{(Curve preservation of~\eqref{eq:Tplus_trans}, the cyclotomic factorization $(p^4 + p^3 - p - 1)(p^2 - p + 1) = p^6 - 1$, and the cleared six-factor cancellation identity underlying $\sigma^2(\tau_6)\tau_6 = \sigma(\tau_6)$ are machine-checked in \texttt{Kummer\allowbreak TwoSix\allowbreak Descent\allowbreak Tori.lean}, \texttt{kummer\ub z6\ub translation\ub and\ub phi6\ub torus}, axioms \texttt{[]}; unconditional non-triviality $\tau_6(P) \neq \pm 1$ is proved below and audited in Suite~2.)}
+\end{theorem}
+
+\begin{proof}
+(1)~The chord from $P = (x, y)$ to $\pm T_+ = (0, \pm\gamma)$ has slope $\lambda = (y \mp \gamma)/x$, so $x(P \pm T_+) = \lambda^2 - x = (y^2 \mp 2\gamma y + b - x^3)/x^2 = (2b \mp 2\gamma y)/x^2$ and $y(P \pm T_+) = \lambda(x - x(P \pm T_+)) - y = (\pm\gamma(x^3 + 4b) - 4b y)/x^3$.
+(2)~Because $z_2$ depends only on the rational halving formula over any field containing $\alpha$, applying Theorem~\ref{thm:z2_embedding}(1) and Theorem~\ref{thm:z2_semaev4}(1) over $\F_{p^2}$ to $P + T_+ = [2](R - T_+)$ yields~\eqref{eq:z6_laws} and~\eqref{eq:z6_3pt}.
+(3)~Since $\sigma^6 = \mathrm{id}$ on $\F_{p^6}$, letting $z_k := \sigma^k(z_6(P))$ gives
+\[
+\sigma^2(\tau_6)\,\tau_6 = \frac{z_0 z_5}{z_3 z_2}\cdot\frac{z_4 z_3}{z_1 z_0} = \frac{z_5 z_4}{z_2 z_1} = \sigma(\tau_6),
+\]
+equivalently $\tau_6^{p^2 - p + 1} = 1$. To prove $\tau_6(P) \neq \pm 1$, write $x(P + T_+) = u + v\gamma$ with $u = 2b/x^2 \in \F_p$ and $v = -2y/x^2 \in \F_p^\times$ ($y \neq 0$ since $-b$ is a non-cube), and set $A_k := \sigma^k(z_6(P)^2) = (u + (-1)^k v\gamma) - \beta^{ke}\alpha$. Expanding $A_4 A_3 - A_1 A_0$ in $\F_{p^2}[\alpha]/(\alpha^3 + b)$ using $\beta^{3e} = 1$ gives the $\alpha^1$-coefficient
+\[
+\bigl[A_4 A_3 - A_1 A_0\bigr]_{\alpha^1} = 2(\beta^e - 1)\,v\gamma = -\frac{4(\beta^e - 1)\,y(P)}{x(P)^2}\,\gamma \neq 0,
+\]
+because $\operatorname{char}(\F_p) \neq 2$ and $\beta^e \neq 1$. Hence $\tau_6(P)^2 = (A_4 A_3)/(A_1 A_0) \neq 1$, proving $\tau_6(P) \neq \pm 1$.
+\end{proof}
+
+Table~\ref{tab:tori_and_ranks} summarizes the complete four-torus Kummer hierarchy ($T_1, T_2, T_3, T_6$ corresponding to $\Phi_1, \Phi_2, \Phi_3, \Phi_6$) together with the exact bilinear ranks of the associated relations proved in Sections~\ref{sec:fermat_hessian}--\ref{sec:kummer_tori}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Unification of all four Rubin--Silverberg cyclotomic tori $T_d(\F_p)$ ($d \mid 6$) and associated bilinear ranks on $E_b(\F_p)$ ($\operatorname{char}(\F_p) \neq 2, 3$, $p \equiv 1 \pmod 3$, $\leg{b}{p} = -1$, $(-b)^{(p-1)/3} \neq 1$).}
+\label{tab:tori_and_ranks}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Torus & Field & Cyclotomic Order & Canonical Coordinate & $\mu_3$ Pollution & Relation / Rank \\
+\midrule
+$T_1(\F_p) = \F_p^\times$ & $\F_p$ & $\Phi_1(p) = p - 1$ & $x(P),\, y(P),\, s(P)$ & None (coords); $3$-fold $T_{\mathrm{Rk3}}$ & $T_{\mathrm{Rk3}}: 3$ (Weier.\ $4$) \\
+$T_2(\F_p)$ & $\F_{p^2}$ & $\Phi_2(p) = p + 1$ & $t(P),\, a(P)/\overline{a(P)}$ & $3$-branch ($9$ in $S_4^{(a)}$) & $S_4^{(a)}: 8$ ($T_+$-hyp: $2$) \\
+$T_3(\F_p)$ & $\F_{p^3}$ & $\Phi_3(p) = p^2 + p + 1$ & $\tau_3(P) = z_2(P)^p/z_2(P)$ & Zero ($2$ / $4$ sign-pairs) & $S_4^{(z_2)}: 6$ (max on $\Sym^2(K^3)$) \\
+$T_6(\F_p)$ & $\F_{p^6}$ & $\Phi_6(p) = p^2 - p + 1$ & $\tau_6(P) = \frac{\sigma^4(z_6)\sigma^3(z_6)}{\sigma(z_6)z_6}$ & Zero (preserves $3$-pt) & $z_6$ $3$-pt collinearity (rk~$3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Isogeny Volcanoes, Full \texorpdfstring{$\F_p$}{Fp}-Rational \texorpdfstring{$3$}{3}-Isogeny Quadruplet, Depth-\texorpdfstring{$2$}{2} Cyclic \texorpdfstring{$9$}{9}-Isogeny, and Split Degree-\texorpdfstring{$7$}{7} CM \texorpdfstring{$\alpha_7$}{alpha7}}
+\label{sec:isogeny_volcano}
+% ==============================================================================
+
+We now leave the $j = 0$ surface crater ($\End = \Z[\omega]$, discriminant $-3$) to classify the explicit non-endomorphism descending isogenies~\cite{velu1971isogenies,kohel1996endomorphism,sutherland2013isogeny} of $E_b$ at $\ell = 2$ and $\ell = 3$, prove exact cubic-residue criteria for both depth-$1$ ($\F_p$-rational $3$-isogeny quadruplet) and depth-$2$ (cyclic $9$-isogeny) volcanoes, and derive complete universal $(x, y)$ formulas for the split degree-$7$ CM endomorphisms $\alpha_7 = 3 + \omega$ and $\bar{\alpha}_7 = 2 - \omega$.
+
+\subsection{Half-Step \texorpdfstring{$2$}{2}-Isogeny (\texorpdfstring{$j = 54{,}000$}{j = 54000}) and Cyclic \texorpdfstring{$4$}{4}-Isogeny Volcano Descent (Discriminant \texorpdfstring{$-48$}{-48})}
+
+\begin{theorem}[Half-Step $2$-Isogeny $\phi_1$, Dual $\hat{\phi}_1$, Trace Identity, and Cyclic $4$-Isogeny Descent]
+\label{thm:halfstep_cyclic4}
+Let $K$ be a field of characteristic $\neq 2, 3$, $b \in K^\times$, $K_3 = K[\alpha]/(\alpha^3 + b)$, and $T_1 = (\alpha, 0) \in E_b[2](K_3)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Half-Step $2$-Isogeny and Exact Dual:} The V\'elu $2$-isogeny $\phi_1 : E_b \to E'_1$ with kernel $\langle T_1 \rangle$ lands on the discriminant $-12$ order curve $E'_1 : Y^2 = X^3 - 15\alpha^2 X + 22b$ of invariant $j(E'_1) = 54{,}000$ via
+\begin{align}
+\label{eq:phi1_dual}
+\phi_1(x, y) &= \left(x + \frac{3\alpha^2}{x - \alpha},\; y\!\left(1 - \frac{3\alpha^2}{(x - \alpha)^2}\right)\right), \nonumber\\
+\hat{\phi}_1(X, Y) &= \left(\frac{1}{4}\!\left(X - \frac{3\alpha^2}{X + 2\alpha}\right),\; \frac{Y}{8}\!\left(1 + \frac{3\alpha^2}{(X + 2\alpha)^2}\right)\right),
+\end{align}
+where $\ker(\hat{\phi}_1) = \langle(-2\alpha, 0)\rangle$ and $\hat{\phi}_1 \circ \phi_1 = [2]$ identically on $E_b$.
+\item \emph{Exact Cubic Trace Identity:} For every $P = (x, y) \in E_b(K)$ with $y \neq 0$,
+\begin{equation}
+\label{eq:phi1_trace}
+\Tr_{K_3/K}\bigl(X(\phi_1(P))\bigr) = 2 x(P) + 4 x([2]P).
+\end{equation}
+\item \emph{Cyclic $4$-Isogeny Volcano Descent:} Over $K_6 := K_3[\delta]/(\delta^2 - 3)$, the $2$-torsion point $T''_1 = (\alpha(1 + 2\delta), 0) \in E'_1[2](K_6)$ generates a descending $2$-isogeny $\phi_1^{(2)} : E'_1 \to E''_1$ (independent of $\hat{\phi}_1$) whose composition $\psi_4 := \phi_1^{(2)} \circ \phi_1 : E_b \to E''_1$ is a cyclic $4$-isogeny onto
+\begin{equation}
+\label{eq:E_double_prime}
+E''_1 : (Y'')^2 = (X'')^3 - \alpha^2(135 + 60\delta) X'' + b(694 + 420\delta),
+\end{equation}
+whose invariant $j'' := j(E''_1)$ satisfies the reduced modular equation $\Phi_2(54{,}000, j'')/j'' = j''^2 - 2{,}835{,}810{,}000\, j'' + 6{,}549{,}518{,}250{,}000 = 0$, i.e.\ the discriminant $-48$ order $\Z + 4\Z[\omega]$.
+\end{enumerate}
+\textup{(Cleared curve preservation of $\phi_1$, cleared dual-composition numerators and denominators for $\hat{\phi}_1 \circ \phi_1 = [2]$, the cleared trace identity~\eqref{eq:phi1_trace}, $T''_1 \in E'_1[2]$, and the cleared $j(E'_1) = 54{,}000$ identity are machine-checked over every commutative ring $R$ in \texttt{Three\allowbreak Isogeny\allowbreak Quadruplet\allowbreak AndVolcano.lean}, \texttt{halfstep\ub 2isog\ub curve\ub dual\ub and\ub trace} and \texttt{cyclic4\ub kernel\ub and\ub volcano\ub j\ub invariants}, axioms \texttt{[]}.)}
+\end{theorem}
+
+\begin{proof}
+(1)~For the $2$-torsion point $(\alpha, 0)$ on $y^2 = x^3 + b$, V\'elu's formulas~\cite{velu1971isogenies} give $v = 3\alpha^2$, $w = \alpha v = 3\alpha^3 = -3b$, hence $A' = -5 v = -15\alpha^2$, $B' = b - 7 w = 22b$, and $\phi_1$ as in~\eqref{eq:phi1_dual}, with $j(E'_1) = 1728\cdot 4(-15\alpha^2)^3 / (4(-15\alpha^2)^3 + 27(22b)^2) = 1728(-13500 b^2)/(-13500 b^2 + 13068 b^2) = 54{,}000$. Applying V\'elu's $2$-isogeny on $E'_1$ at $(-2\alpha, 0)$ (where $(-2\alpha)^3 - 15\alpha^2(-2\alpha) + 22b = 8b - 30b + 22b = 0$) gives $v' = 3(-2\alpha)^2 - 15\alpha^2 = -3\alpha^2$, yielding $A'' = 0$, $B'' = 64 b$, and rescaling $(X, Y) \mapsto (X/4, Y/8)$ lands back on $E_b$ with $\hat{\phi}_1 \circ \phi_1 = [2]$ (machine-checked in Lean theorem \texttt{halfstep\ub 2isog\ub curve\ub dual\ub and\ub trace}).
+
+(2)~In $K_3 = K[\alpha]/(\alpha^3 + b)$, $(x - \alpha)^{-1} = (x^2 + \alpha x + \alpha^2)/(x^3 + b)$, so $3\alpha^2/(x - \alpha) = (3\alpha^2 x^2 - 3 b x - 3 b\alpha)/(x^3 + b)$ has trace $-9 b x/(x^3 + b)$. Hence $\Tr_{K_3/K}(X(\phi_1(P))) = 3x - 9bx/(x^3 + b) = (3x^4 - 6bx)/(x^3 + b) = 2x + (x^4 - 8bx)/(x^3 + b) = 2x + 4 x([2]P)$.
+
+(3)~Dividing $X^3 - 15\alpha^2 X + 22b$ by $(X + 2\alpha)$ yields $X^2 - 2\alpha X - 11\alpha^2 = (X - \alpha)^2 - 12\alpha^2$, whose roots in $K_3(\delta)$ ($\delta^2 = 3$) are $\alpha(1 \pm 2\delta)$. Choosing $X_0 = \alpha(1 + 2\delta)$ gives V\'elu parameters $v_2 = 3 X_0^2 - 15\alpha^2 = 12\alpha^2(2 + \delta)$, $A'' = -15\alpha^2 - 5 v_2 = -\alpha^2(135 + 60\delta)$, and $B'' = 22b - 7 X_0 v_2 = b(694 + 420\delta)$. Because $T''_1 \neq (-2\alpha, 0) = \ker(\hat{\phi}_1)$, $\ker(\phi_1^{(2)} \circ \phi_1)$ is cyclic of order~$4$ and $j(E''_1)$ is a root of $\Phi_2(54{,}000, Y)/Y = 0$.
+\end{proof}
+
+\subsection{Full \texorpdfstring{$\F_p$}{Fp}-Rational \texorpdfstring{$3$}{3}-Isogeny Quadruplet and Depth-\texorpdfstring{$2$}{2} Cyclic \texorpdfstring{$9$}{9}-Isogeny Theorems}
+
+For $E_b : y^2 = x^3 + b$, the $3$-division polynomial is $\psi_3(x) = 3 x(x^3 + 4b)$~\cite{silverman2009arithmetic}. The root $x = 0$ corresponds to the vertical CM endomorphism $[\eta] : E_b \to E_b$ of degree~$3$, while the three roots of $x^3 + 4b = 0$ generate the three descending $3$-isogenies toward the discriminant $-27$ order $\Z + 3\Z[\omega]$.
+
+\begin{theorem}[Full $\F_p$-Rational $3$-Isogeny Quadruplet Theorem]
+\label{thm:3isog_quadruplet}
+Let $p \ge 5$ be an ordinary prime with $p \equiv 1 \pmod 3$, $b \in \F_p^\times$, and write the Frobenius conductor equation $4p - a_p(E_b)^2 = 3\, b_{\mathrm{cond}}^2$ ($b_{\mathrm{cond}} \in \Z_{>0}$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Cubic-Residue / Conductor Criterion:} All four cyclic degree-$3$ subgroups of $E_b[3]$ have $\F_p$-rational $x$-coordinates—and therefore all four degree-$3$ isogenies ($[\eta]$ plus three descending volcano isogenies $\phi_3^{(r)} : E_b \to E_r^{(3)}$, $r \in \{0, 1, 2\}$) together with their exact duals $\hat{\phi}_3^{(r)}$ are defined completely over $\F_p$—if and only if
+\begin{equation}
+\label{eq:cr_neg4b}
+(-4b)^{(p-1)/3} \equiv 1 \pmod p \quad \Longleftrightarrow \quad v_3(b_{\mathrm{cond}}) \ge 1.
+\end{equation}
+\item \emph{Explicit Quadruplet and Dual Formulas:} Under~\eqref{eq:cr_neg4b}, let $x_3 \in \F_p^\times$ satisfy $x_3^3 = -4b$ and set $x_{3,r} := \beta^r x_3$ ($r = 0, 1, 2$). Then each codomain is the discriminant $-27$ curve
+\begin{equation}
+\label{eq:E3_codomain}
+E_r^{(3)} : Y^2 = X^3 - 30 x_{3,r}^2 X + 253 b \qquad \bigl(j(E_r^{(3)}) = -12{,}288{,}000\bigr),
+\end{equation}
+with explicit $\F_p$-rational $3$-isogeny and dual ($\hat{\phi}_3^{(r)} \circ \phi_3^{(r)} = [3]$):
+\begin{align}
+\phi_3^{(r)}(x, y) &= \left(x + \frac{6 x_{3,r}^2}{x - x_{3,r}} - \frac{12 b}{(x - x_{3,r})^2},\;\; y\!\left(1 - \frac{6 x_{3,r}^2}{(x - x_{3,r})^2} + \frac{24 b}{(x - x_{3,r})^3}\right)\right), \label{eq:phi3_fwd}\\
+\hat{\phi}_3^{(r)}(X, Y) &= \left(\frac{1}{9}\!\left(X - \frac{6 x_{3,r}^2}{X + 3 x_{3,r}} + \frac{4 b}{(X + 3 x_{3,r})^2}\right),\;\; \frac{Y}{27}\!\left(1 + \frac{6 x_{3,r}^2}{(X + 3 x_{3,r})^2} - \frac{8 b}{(X + 3 x_{3,r})^3}\right)\right). \label{eq:phi3_dual}
+\end{align}
+\item \emph{Exact $4$-Isogeny Trace Identity:} For every $P \in E_b(\F_p)$ outside $E_b[3]$,
+\begin{equation}
+\label{eq:4isog_trace}
+\sum_{r=0}^2 X\bigl(\phi_3^{(r)}(P)\bigr) = 3 x(P) + 3 x([\eta]P) + 9 x([3]P).
+\end{equation}
+\item \emph{Exact $1 + 2 + 2 + 2 + 2$ Factorization and $5$-Factor $4$-Way $\F_p$-Weil Reciprocity:} If additionally $\leg{b}{p} = -1$, then $E_b[3] \subset E_b(\F_{p^2})$ with $E_b[3](\F_p) = \{\calO\}$. For any $Q = [3]P_0 \in E_b(\F_p)$ outside the ramification locus, the degree-$9$ tripling fiber polynomial $H_Q^{([3])}(X) = N_3(X) - x(Q) D_3(X)$ factors over $\F_p$ into one linear and four irreducible quadratic factors as
+\begin{equation}
+\label{eq:5factor_split}
+H_Q^{([3])}(X) = \bigl(X - x(P_0)\bigr)\, q_\eta(X)\, q_0(X)\, q_1(X)\, q_2(X),
+\end{equation}
+where $(X - x(P_0)) q_\eta(X) = X^3 + 3 x([\eta]P_0) X^2 + 4b$ and $(X - x(P_0)) q_r(X) = (X - x_{3,r})^2 (X - X(\phi_3^{(r)}(P_0))) + 6 x_{3,r}^2(X - x_{3,r}) - 12 b$. For any finite set $S_M \subset E_b(\F_p)$ of size $M$ disjoint from $E_b[3]$ with $\Pi_M(X) = \prod_{P \in S_M}(X - x(P))$,
+\begin{align}
+\Res_X\bigl(\Pi_M,\, (X - x(P_0)) q_\eta\bigr) &= 3^M\,\Pi_M(0)^2\, \Pi_{[\eta](S_M)}\bigl(x([\eta]P_0)\bigr), \label{eq:wr_eta}\\
+\Res_X\bigl(\Pi_M,\, (X - x(P_0)) q_r\bigr) &= (-1)^M\,\Pi_M(x_{3,r})^2\, \Pi_{\phi_3^{(r)}(S_M)}\bigl(X(\phi_3^{(r)}(P_0))\bigr) \quad (r = 0, 1, 2). \label{eq:wr_phir}
+\end{align}
+\end{enumerate}
+\textup{(Cleared curve preservation of~\eqref{eq:E3_codomain}--\eqref{eq:phi3_fwd}, the cleared $j(E_r^{(3)}) = -12{,}288{,}000$ identity, and the cleared $4$-isogeny trace identity~\eqref{eq:4isog_trace} are machine-checked over every commutative ring $R$ in \texttt{Three\allowbreak Isogeny\allowbreak Quadruplet\allowbreak And\allowbreak Volcano.\allowbreak lean}, \texttt{cyclic4\ub kernel\ub and\ub volcano\ub j\ub invariants} and \texttt{three\ub isogeny\ub curve\ub and\ub four\ub isogeny\ub trace}, axioms \texttt{[]}.)}
+\end{theorem}
+
+\begin{proof}
+(1)~The four cyclic subgroups of $E_b[3]$ have $x$-coordinates equal to the four roots of $\psi_3(x) = 3x(x^3 + 4b)$. A degree-$3$ subgroup $C \subset E_b[3]$ is $\Gal(\overline{\F}_p/\F_p)$-invariant (hence defines an $\F_p$-rational $3$-isogeny by V\'elu's theorem, which depends only on the symmetric functions of $C$) if and only if its unique $x$-coordinate $x_C$ lies in $\F_p$. Since $x = 0$ is always in $\F_p$ and $p \equiv 1 \pmod 3$, the cubic $x^3 + 4b$ splits in $\F_p[x]$ iff $(-4b)^{(p-1)/3} \equiv 1 \pmod p$. By Kohel's classification of $\ell$-isogeny volcanoes~\cite{kohel1996endomorphism,sutherland2013isogeny}, the crater $j = 0$ (discriminant $-3$) admits descending $\F_p$-rational $3$-isogenies to discriminant $-27$ iff the Frobenius order $\Z[\pi_p]$ is contained in $\Z + 3\Z[\omega]$, i.e.\ $3 \mid b_{\mathrm{cond}}$.
+
+(2)~For $P_3 = (x_{3,r}, y_3) \in E_b[3]$ with $x_{3,r}^3 = -4b$, we have $y_3^2 = x_{3,r}^3 + b = -3b$. V\'elu's $3$-isogeny parameters for $\{P_3, -P_3\}$ are $g_x = 3 x_{3,r}^2$, $v = 2 g_x = 6 x_{3,r}^2$, $u = 4 y_3^2 = -12b$, and $w = u + x_{3,r} v = -12b + 6(-4b) = -36b$, giving $A_1 = -5 v = -30 x_{3,r}^2$, $B_1 = b - 7 w = 253 b$, and~\eqref{eq:phi3_fwd}. Evaluating the $j$-invariant yields $1728\cdot 4(-30 x_{3,r}^2)^3 / (4(-30 x_{3,r}^2)^3 + 27(253 b)^2) = -12{,}288{,}000$. On $E_r^{(3)}$, the ascending dual kernel has $X_0 = -3 x_{3,r}$ (where $Y_0^2 = (-3 x_{3,r})^3 - 30 x_{3,r}^2(-3 x_{3,r}) + 253 b = 63(-4b) + 253 b = b$), giving V\'elu parameters $v' = 2(3 X_0^2 + A_1) = -6 x_{3,r}^2$, $u' = 4 b$, $A'' = 0$, $B'' = 729 b$; rescaling $(X, Y) \mapsto (X/9, Y/27)$ gives~\eqref{eq:phi3_dual} with $\hat{\phi}_3^{(r)} \circ \phi_3^{(r)} = [3]$.
+
+(3)~Summing over the three roots $x_{3,r} = \beta^r x_3$ of $x^3 + 4b = 0$: since $\sum_{r=0}^2 (x - x_{3,r})^{-1} = 3 x^2/(x^3 + 4b)$, multiplying by $x^2$ and subtracting shows $\sum_{r=0}^2 x_{3,r}^2/(x - x_{3,r}) = -12 b x / (x^3 + 4b)$, while differentiating gives $\sum_{r=0}^2 (x - x_{3,r})^{-2} = (3 x^4 - 24 b x)/(x^3 + 4b)^2$. Substituting into~\eqref{eq:phi3_fwd} and clearing $x^2(x^3 + 4b)^2$ matches $3x + 3x([\eta]P) + 9x([3]P)$ identically (Lean theorem \texttt{three\ub isogeny\ub curve\ub and\ub four\ub isogeny\ub trace}).
+
+(4)~When $\leg{b}{p} = -1$, since $\leg{-3}{p} = +1$ ($p \equiv 1 \pmod 3$), both $y^2 = b$ (for $x = 0$) and $y^2 = -3b$ (for $x = x_{3,r}$) are non-squares in $\F_p$, so all $8$ non-trivial $3$-torsion points lie in $E_b(\F_{p^2}) \setminus E_b(\F_p)$, forming $4$ conjugate pairs. For $Q = [3]P_0$, the $9$ roots of $H_Q^{([3])}$ are $P_0 + T$ ($T \in E_b[3]$), splitting as $1$ rational point $P_0$ plus $4$ conjugate quadratic pairs $\{P_0 \pm T_C\}$—one per cyclic subgroup $C \subset E_b[3]$, i.e.\ precisely the two remaining roots of $\phi_C(X) = \phi_C(P_0)$ after dividing out $(X - x(P_0))$. For~\eqref{eq:wr_eta}, write $f_\eta(X) := (X - x(P_0)) q_\eta(X) = X^3 + 3 x([\eta]P_0) X^2 + 4b$. Since $x(P)^3 + 4b = -3 x(P)^2 x([\eta]P)$, each factor evaluates to
+\[
+f_\eta(x(P)) = 3 x(P)^2\bigl(x([\eta]P_0) - x([\eta]P)\bigr) = 3\bigl(0 - x(P)\bigr)^2\bigl(x([\eta]P_0) - x([\eta]P)\bigr),
+\]
+so $\Res_X(\Pi_M, f_\eta) = \prod_{P \in S_M} f_\eta(x(P)) = +3^M \Pi_M(0)^2 \Pi_{[\eta](S_M)}(x([\eta]P_0))$ with positive constant $+3^M$. By contrast, for $f_r(X) := (X - x(P_0)) q_r(X)$, each factor evaluates to
+\[
+f_r(x(P)) = \bigl(x(P) - x_{3,r}\bigr)^2\Bigl(X\bigl(\phi_3^{(r)}(P)\bigr) - X\bigl(\phi_3^{(r)}(P_0)\bigr)\Bigr) = -\bigl(x_{3,r} - x(P)\bigr)^2\Bigl(X\bigl(\phi_3^{(r)}(P_0)\bigr) - X\bigl(\phi_3^{(r)}(P)\bigr)\Bigr),
+\]
+whose product over $P \in S_M$ carries the exact sign $(-1)^M$, proving~\eqref{eq:wr_phir}.
+\end{proof}
+
+We now descend one level deeper into the $3$-isogeny volcano to obtain an unconditional closed-form cubic-residue criterion for $\F_p$-rational cyclic $9$-isogenies.
+
+\begin{theorem}[Depth-$2$ Cubic-Residue Criterion and Closed-Form Cyclic $9$-Isogeny]
+\label{thm:depth2_cyclic9}
+Under the hypotheses of Theorem~\ref{thm:3isog_quadruplet} with $(-4b)^{(p-1)/3} \equiv 1 \pmod p$ ($x_{3,r}^3 = -4b$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Parameter-Free Descending Cubic:} On $E_r^{(3)} : Y^2 = X^3 - 30 x_{3,r}^2 X + 253 b$, the $3$-division polynomial factors over every commutative ring $R$ as
+\begin{equation}
+\label{eq:psi3_E3_factor}
+\psi_{3, E_r^{(3)}}(X) = 3\bigl(X + 3 x_{3,r}\bigr)\Bigl(X^3 - 3 x_{3,r} X^2 - 51 x_{3,r}^2 X - 100 x_{3,r}^3\Bigr).
+\end{equation}
+Setting $X = x_{3,r}(Z + 1)$ reduces the descending cubic to the \emph{universal parameter-free depressed cubic}
+\begin{equation}
+\label{eq:Z_depressed}
+Q_{\mathrm{desc}}(Z) := Z^3 - 54 Z - 153, \qquad \disc(Q_{\mathrm{desc}}) = -2187 = -3^7 = (-3)\cdot 27^2.
+\end{equation}
+\item \emph{Closed-Form Cardano-Cubic Kernel Roots and Exact Depth-$2$ Equivalence:} Because $-3$ is a square in $\F_p$ ($p \equiv 1 \pmod 3$), $Q_{\mathrm{desc}}$ is cyclic Galois over $\F_p$ and either remains irreducible (degree pattern $[(3, 1)]$) or splits completely ($[(1, 3)]$). Specifically, $E_b$ admits an $\F_p$-rational cyclic $9$-isogeny $\psi_9 : E_b \to E'''_{\disc -243}$ (equivalently $v_3(b_{\mathrm{cond}}) \ge 2$) if and only if \emph{both} $-4b$ and $3$ are cubic residues in $\F_p^\times$:
+\begin{equation}
+\label{eq:depth2_equiv}
+v_3(b_{\mathrm{cond}}) \ge 2 \quad \Longleftrightarrow \quad (-4b)^{(p-1)/3} \equiv 1 \pmod p \;\;\text{and}\;\; 3^{(p-1)/3} \equiv 1 \pmod p.
+\end{equation}
+Whenever $\theta \in \F_p^\times$ satisfies $\theta^3 = 3$, the three descending depth-$2$ $3$-isogeny kernel $X$-coordinates on $E_r^{(3)}$ are given in closed form by
+\begin{equation}
+\label{eq:depth2_roots}
+X_{\mathrm{desc}}^{(k)} = x_{3,r}\bigl(1 + 3 \beta^k \theta + 2 \beta^{2k} \theta^2\bigr) \qquad (k \in \{0, 1, 2\}).
+\end{equation}
+\end{enumerate}
+\textup{(Factorization~\eqref{eq:psi3_E3_factor} and the Cardano root verification $W^3 - 3 W^2 - 51 W - 100 = 0$ at $W = 1 + 3\theta + 2\theta^2$ for $\theta^3 = 3$ are machine-checked over every commutative ring $R$ in \texttt{Three\allowbreak Isogeny\allowbreak Quadruplet\allowbreak AndVolcano.lean}, \texttt{depth2\ub cyclic9\ub cubic\ub and\ub cardano\ub root}, axioms \texttt{[]}.)}
+\end{theorem}
+
+\begin{proof}
+Substituting $A_1 = -30 x_{3,r}^2$ and $12 B_1 = 3036 b = -759 x_{3,r}^3$ into $\psi_{3, E_r^{(3)}}(X) = 3 X^4 + 6 A_1 X^2 + 12 B_1 X - A_1^2$ directly yields~\eqref{eq:psi3_E3_factor} (Lean theorem \texttt{depth2\ub cyclic9\ub cubic\ub and\ub cardano\ub root}). Setting $W = X/x_{3,r} = Z + 1$ gives $W^3 - 3 W^2 - 51 W - 100 = Z^3 - 54 Z - 153$, whose discriminant is $-4(-54)^3 - 27(-153)^2 = 629856 - 632043 = -2187 = -3^7$. For $Z = 3\beta^k \theta + 2\beta^{2k}\theta^2$ with $\theta^3 = 3$, expanding via $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$ gives
+\[
+Z^3 = 27\theta^3 + 8\theta^6 + 18\theta^3 Z = 81 + 72 + 54 Z = 153 + 54 Z,
+\]
+confirming all three roots~\eqref{eq:depth2_roots} (which are pairwise distinct for $\operatorname{char}(K) \neq 2, 3$ since $\disc = -3^7 \neq 0$). Conversely, if $Q_{\mathrm{desc}}(Z)$ has a root $Z_0 \in \F_p$, then since $\disc(Q_{\mathrm{desc}}) = (-3)\cdot 27^2$ is a square in $\F_p$, $Q_{\mathrm{desc}}$ splits completely over $\F_p$ into three roots $(Z_0, Z_1, Z_2) \in \F_p^3$; their Lagrange resolvents $L_\pm := \frac{1}{3}(Z_0 + \beta^{\mp 1} Z_1 + \beta^{\pm 1} Z_2) \in \F_p$ satisfy $L_+ L_- = 18$ and $L_+^3 + L_-^3 = 153$ (by symmetric-polynomial reduction from $e_1 = 0$, $e_2 = -54$, $e_3 = 153$). Hence $\{L_+^3, L_-^3\} = \{81, 72\}$, and setting $\theta := L/3 \in \F_p$ for the resolvent with $L^3 = 81$ yields $\theta^3 = 3$. By Kohel's volcano theorem~\cite{kohel1996endomorphism}, $E_r^{(3)}$ has $\F_p$-rational descending $3$-isogenies iff $v_3(b_{\mathrm{cond}}) \ge 2$, establishing~\eqref{eq:depth2_equiv}.
+\end{proof}
+
+\begin{remark}[Live $256$-Bit \texttt{secp256k1} vs.\ Depth-$2$ Cyclic $9$-Isogeny Primes]
+\label{rem:volcano_cases}
+Theorem~\ref{thm:depth2_cyclic9} explains the exact volcano dichotomy audited in our verifier (Table~\ref{tab:volcano_spectrum}): on $256$-bit $E_7(\F_{p_{256}})$, $(-28)^{(p_{256}-1)/3} \equiv 1$ while $3^{(p_{256}-1)/3} \not\equiv 1$, placing $E_r^{(3)}$ ($j = -12{,}288{,}000$) on the exact depth-$1$ floor ($v_3(b_{\mathrm{cond}}) = 1$, irreducible descending cubic $[(3, 1)]$). By contrast, on the prime-order curves $E_7(\F_{741534187})$ and $E_7(\F_{9525658339})$, both $-28$ and $3$ are cubes ($v_3(b_{\mathrm{cond}}) = 2$), so each descending step $\tilde{\phi}_3^{(k)} : E_0^{(3)} \to E'''_{\disc -243}$ with kernel $X_{\mathrm{desc}}^{(k)}$ from~\eqref{eq:depth2_roots} composes to an explicit $\F_p$-rational cyclic $9$-isogeny $\psi_9 = \tilde{\phi}_3^{(k)} \circ \phi_3^{(0)} : E_7 \to E'''_{\disc -243}$ with exact dual $\hat{\psi}_9$ satisfying $\hat{\psi}_9 \circ \psi_9 = [9]$. As $k \in \{0, 1, 2\}$ varies (independent of the cube-root choice $x_3$), the three descending depth-$2$ codomains realize the exact $j$-invariant triples $\{431{,}011{,}933,\, 504{,}209{,}455,\, 660{,}935{,}778\}$ for $p = 741{,}534{,}187$ (with $\theta = 424{,}498{,}729$ sending $X_{\mathrm{desc}}^{(0)}$ to $j = 660{,}935{,}778$) and $\{5{,}842{,}306{,}305,\, 7{,}930{,}786{,}677,\, 9{,}440{,}311{,}155\}$ for $p = 9{,}525{,}658{,}339$ (with $\theta = 6{,}490{,}595{,}665$ sending $X_{\mathrm{desc}}^{(0)}$ to $j = 9{,}440{,}311{,}155$).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact $3$-isogeny volcano depth spectrum verified on $E_7 : y^2 = x^3 + 7$ via Theorems~\ref{thm:3isog_quadruplet}--\ref{thm:depth2_cyclic9}.}
+\label{tab:volcano_spectrum}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Prime $p$ & $n = \#E_7(\F_p)$ & $(-28)^{\frac{p-1}{3}}$ & $3^{\frac{p-1}{3}}$ & $v_3(b_{\mathrm{cond}})$ & $Q_{\mathrm{desc}}$ DDF & Maximal $\F_p$-Rational $3$-Map \\
+\midrule
+$27{,}427$ & $27{,}583$ & $\neq 1$ & $1$ & $0$ & --- & $[\eta]$ only (depth $0$) \\
+$p_{256}$ (\texttt{secp256k1}) & see~\eqref{eq:secp_p_n} & $1$ & $\neq 1$ & $1$ & $[(3, 1)]$ & All $4$ deg-$3$ ($\phi_3^{(0..2)}, [\eta]$) \\
+$741{,}534{,}187$ & $741{,}515{,}473$ & $1$ & $1$ & $2$ & $[(1, 3)]$ & Depth-$2$ $\psi_9$ ($j = 660{,}935{,}778$; $1$ of $3$) \\
+$9{,}525{,}658{,}339$ & $9{,}525{,}465{,}337$ & $1$ & $1$ & $2$ & $[(1, 3)]$ & Depth-$2$ $\psi_9$ ($j = 9{,}440{,}311{,}155$; $1$ of $3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal \texorpdfstring{$3$}{3}-Term Split Degree-\texorpdfstring{$7$}{7} CM Endomorphisms \texorpdfstring{$\alpha_7 = 3 + \omega$}{alpha7 = 3 + omega} and \texorpdfstring{$\bar{\alpha}_7 = 2 - \omega$}{alpha7bar = 2 - omega}}
+
+For the smallest split prime $7 = (3 + \omega)(2 - \omega)$ in $\Z[\omega]$, the GLV/CM endomorphism ring~\cite{gallant2001faster} admits remarkably compact $3$-term rational formulas over every field $K$ containing $\beta$.
+
+\begin{theorem}[Universal Explicit $(x, y)$ Formulas for Split Degree-$7$ CM Endomorphisms $\alpha_7, \bar{\alpha}_7$]
+\label{thm:alpha7}
+Let $K$ be a field of characteristic $\neq 2, 3, 7$ containing $\beta$ ($\beta^2 + \beta + 1 = 0$), and $b \in K^\times$. Set $u := x^3$ and define the universal integer-coefficient polynomials in $(u, b, \beta)$:
+\begin{align}
+N_7(u; b, \beta) &:= u^2 - 4 b(1 + 12\beta) u - 16 b^2(2 + 3\beta), \qquad D_7(u; b, \beta) := (3 + \beta) u + 4 b\beta, \label{eq:a7_ND}\\
+M_7(u; b, \beta) &:= u^3 + (12 + 108\beta) b u^2 + (480 + 432\beta) b^2 u + 64 b^3. \label{eq:a7_M}
+\end{align}
+Then the split degree-$7$ CM endomorphism $\alpha_7 = [3 + \omega] \in \End(E_b)$ acts on every $P = (x, y) \in E_b(K)$ outside $\ker(\alpha_7)$ (i.e.\ $D_7(x^3; b, \beta) \neq 0$) by
+\begin{equation}
+\label{eq:a7_xy}
+\alpha_7(x, y) = \left(\frac{x\, N_7(x^3; b, \beta)}{D_7(x^3; b, \beta)^2},\;\; \frac{y\, M_7(x^3; b, \beta)}{D_7(x^3; b, \beta)^3}\right),
+\end{equation}
+and its conjugate dual $\bar{\alpha}_7 = [2 - \omega]$ is obtained by replacing $\beta$ with $\beta^2$, satisfying $\bar{\alpha}_7 \circ \alpha_7 = [7]$ identically. At $b = 7$, writing $c_7 := -4(1 + 3\beta)$, we have $D_7(x^3; 7, \beta)^2 = (8 + 5\beta)(x^3 - c_7)^2$ and
+\begin{equation}
+\label{eq:a7_b7}
+x\bigl(\alpha_7(P)\bigr) = \frac{x\bigl(x^6 + (28 c_7 + 84) x^3 + (7 c_7^2 + 168 c_7)\bigr)}{(8 + 5\beta)(x^3 - c_7)^2}.
+\end{equation}
+\textup{(The cleared curve-preservation identity $u N_7^3 + b D_7^6 = (u + b) M_7^2$ and the $b = 7$ specialization coefficient identities in~\eqref{eq:a7_b7} are machine-checked over every commutative ring $R$ in \texttt{Split\allowbreak CM\allowbreak Alpha7\allowbreak AndSchwarzian.lean}, \texttt{split\ub deg7\ub norm\ub and\ub specialization} and \texttt{split\ub deg7\ub curve\ub preservation}, axioms \texttt{[]}; identification of~\eqref{eq:a7_xy} with $[3 + \omega]$ via kernel and differential pullback is proved below and audited against the group law in Suite~3.)}
+\end{theorem}
+
+\begin{proof}
+Because $\alpha_7 = 3 + \omega$ commutes with $[\omega](x, y) = (\beta x, y)$, its kernel $\ker(\alpha_7) \setminus \{\calO\}$ consists of $6$ points forming a single $\mu_6$-orbit $(x_0 \zeta_6^k, \pm y_0)$ with a unique cube $u_0 = x_0^3$. Setting $[3]P = -[\omega]P$ in $x([3]P) = \beta x(P)$ yields $N_3(x)/D_3(x) = \beta x$, whose irreducible $\mu_3$-orbit factor of degree~$1$ in $u = x^3$ is $(3 + \beta) u + 4b\beta = 0$ (unique kernel cube $u_0 = -4b\beta/(3 + \beta) = -\frac{4b}{7}(1 + 3\beta)$). By V\'elu's formulas over the $6$-point kernel $\{(\beta^r x_0, \pm y_0)\}$ (followed by scaling $(X, Y) \mapsto (\alpha_7^{-2} X, \alpha_7^{-3} Y)$ so the invariant differential pulls back as $\alpha_7^*\omega = (3 + \beta)\omega$), the denominator of $x(\alpha_7(P))$ is $((3 + \beta) u + 4b\beta)^2 = D_7^2$, and the unique numerator preserving $E_b$ with $\alpha_7^*\frac{dx}{2y} = (3 + \beta)\frac{dx}{2y}$ is~\eqref{eq:a7_ND}--\eqref{eq:a7_M}. Exact curve preservation $u N_7^3 + b D_7^6 = (u + b) M_7^2 \pmod{\beta^2 + \beta + 1}$ is machine-checked in Lean theorem \texttt{split\ub deg7\ub curve\ub preservation}; matching leading terms as $P \to \calO$ ($x = t^{-2} + \dots$, $y = t^{-3} + \dots$) gives $x(\alpha_7(P)) = (3 + \beta)^{-2} t^{-2} + \dots$ and $y(\alpha_7(P)) = (3 + \beta)^{-3} t^{-3} + \dots$, fixing the exact sign $+1$ in~\eqref{eq:a7_xy}. At $b = 7$, $(3 + \beta) c_7 = -28\beta$ and $(3 + \beta)^2 = 8 + 5\beta$ yield~\eqref{eq:a7_b7} (Lean theorem \texttt{split\ub deg7\ub norm\ub and\ub specialization}). Replacing $\beta \mapsto \beta^2$ conjugates $3 + \beta$ to $3 + \beta^2 = 2 - \beta$, giving $\bar{\alpha}_7$ with $\bar{\alpha}_7 \circ \alpha_7 = [(3+\omega)(2-\omega)] = [7]$.
+\end{proof}
+
+% ==============================================================================
+\section{Frobenius--Stickelberger Reciprocity, Multilinear Tucker Collapses, and the Elliptic--Latt\`es Schwarzian Identity}
+\label{sec:fs_tucker_schwarzian}
+% ==============================================================================
+
+We now establish exact finite-field algebraic identities governing the Frobenius--Stickelberger elliptic Cauchy matrix~\cite{frobenius1880additionstheorem}, prove a unified $m$-way Riemann--Roch Tucker rank-collapse theorem~\cite{kolda2009tensor}, and prove the universal projective-invariant Elliptic--Latt\`es Schwarzian differential identity~\cite{milnor2006lattes}.
+
+\subsection{Closed-Form Genus-\texorpdfstring{$1$}{1} Elliptic Cauchy Matrix and Chord-Line Cross-Ratio Theorem}
+
+Let $K$ be a field of characteristic $\neq 2, 3$ and $E_b : y^2 = x^3 + b$. Fix $H \ge 1$ and pairwise disjoint $x$-distinct pairs $\{P_{j,0}, P_{j,1}\}_{j=0}^{H-1} \subset E_b(K)$ with step vectors $G_j := P_{j,1} - P_{j,0}$ (for instance, binary steps $G_j = [2^j]G$ with doubling-covariant offsets $P_{j,0} = [3 \cdot 2^j]G$, $P_{j,1} = [4 \cdot 2^j]G$). Fix a reference point $R_{\mathrm{ref}} \in E_b(K)$ and define the anchor
+\begin{equation}
+\label{eq:anchor_Z}
+Z_* := -R_{\mathrm{ref}} - \sum_{j=0}^{H-1} P_{j,0} \in E_b(K),
+\end{equation}
+assuming $R_{\mathrm{ref}}$ and $Z_*$ have $x$-coordinates disjoint from $\{x(P_{j,0}), x(P_{j,1})\}$ and from each other.
+
+\begin{definition}[Genus-$1$ Elliptic Cauchy Matrix and Principal-Minor Ratio]
+\label{def:elliptic_cauchy}
+With anchor $Z_* = (x_Z, y_Z)$, define the two slope functions
+\begin{equation}
+\label{eq:mu_lam}
+\mu(P) := \frac{y(P) + y_Z}{x(P) - x_Z}, \qquad \lambda(P) := \frac{y_Z - y(P)}{x_Z - x(P)},
+\end{equation}
+and set $\lambda_i := \lambda(P_{i,0})$, $\lambda_H := \lambda(R_{\mathrm{ref}})$, $\mu_j := \mu(P_{j,1})$. Define the $H \times H$ \emph{Elliptic Cauchy Matrix} $\widetilde{L}$, vector $\tilde{\mathbf{w}} \in K^H$, and target vector $\tilde{\mathbf{u}}(Q') \in K^H$ for $Q \in E_b(K)$ (with shifted target $Q' := Q + \sum_{j=0}^{H-1} P_{j,0}$ in general position) by
+\begin{equation}
+\label{eq:L_tilde_def}
+\widetilde{L}_{i,j} := \frac{\mu_j + \lambda_i}{x(P_{i,0}) - x(P_{j,1})}, \qquad \tilde{w}_j := \frac{\mu_j + \lambda_H}{x(R_{\mathrm{ref}}) - x(P_{j,1})}, \qquad \tilde{u}_i(Q') := c(Q')^{-1}\frac{\mu(-Q') + \lambda_i}{x(P_{i,0}) - x(-Q')},
+\end{equation}
+where $c(Q') := (\mu(-Q') + \lambda_H)/(x(R_{\mathrm{ref}}) - x(-Q')) \neq 0$. For every subset $S \subseteq \{0, \dots, H - 1\}$ with partial sum $P_S := \sum_{j \in S} G_j$ and $\det(\widetilde{L}_{S,S}) \neq 0$, define the \emph{Frobenius--Stickelberger principal-minor ratio}
+\begin{equation}
+\label{eq:RS_def}
+\calR_S(Q') := \frac{\det\!\bigl(M(Q')_{S, S}\bigr)}{\det\!\bigl(\widetilde{L}_{S, S}\bigr)} = 1 - \tilde{\mathbf{w}}_S^T \widetilde{L}_{S,S}^{-1} \tilde{\mathbf{u}}(Q')_S, \qquad M(Q') := \widetilde{L} - \tilde{\mathbf{u}}(Q')\tilde{\mathbf{w}}^T,
+\end{equation}
+with $\calR_\emptyset(Q') := 1$.
+\end{definition}
+
+\begin{proposition}[Genus-Separating Displacement Rank $2$ and Frobenius--Stickelberger Representation]
+\label{prop:disp_and_fs}
+Under Definition~\ref{def:elliptic_cauchy}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Displacement Rank $2 = g + 1$:} Setting $X_0 = \diag(x(P_{i,0}))$ and $X_1 = \diag(x(P_{j,1}))$,
+\begin{equation}
+\label{eq:disp_rk2}
+X_0 \widetilde{L} - \widetilde{L} X_1 = \boldsymbol{\lambda}\mathbf{1}^T + \mathbf{1}\boldsymbol{\mu}^T
+\end{equation}
+has rank $2$ (for generic $H \ge 2$), strictly separating genus-$1$ Cauchy matrices from genus-$0$ Cauchy matrices $C_{i,j} = (x(P_{i,0}) - x(P_{j,1}))^{-1}$ ($X_0 C - C X_1 = \mathbf{1}\mathbf{1}^T$, rank~$1$).
+\item \emph{Frobenius--Stickelberger Representation and $\Z[1/6][b]$-Transfer:} Over $\C$, uniformizing $E_b(\C) \cong \C/\Lambda$ via $u \mapsto (\wp(u), \frac{1}{2}\wp'(u))$ and fixing complex lifts $\tilde{P}_{j,0}, \tilde{P}_{j,1}, \tilde{R}_{\mathrm{ref}}, \tilde{Q} \in \C$ with additive sums $\tilde{G}_j := \tilde{P}_{j,1} - \tilde{P}_{j,0}$, $\tilde{P}_S := \sum_{j \in S} \tilde{G}_j$, $\tilde{Z}_* := -\tilde{R}_{\mathrm{ref}} - \sum_{j=0}^{H-1} \tilde{P}_{j,0}$, and $\tilde{Q}' := \tilde{Q} + \sum_{j=0}^{H-1} \tilde{P}_{j,0}$, the Frobenius--Stickelberger determinant formula~\cite{frobenius1880additionstheorem} yields for every $S \subseteq \{0, \dots, H - 1\}$ (in general position with $P_S \neq Z_*$)
+\begin{equation}
+\label{eq:fs_sigma}
+\calR_S(Q') = \Gamma_Q(S)\,\frac{\sigma(\tilde{P}_S - \tilde{Q})\,\sigma(-\tilde{Z}_*)}{\sigma(\tilde{P}_S - \tilde{Z}_*)\,\sigma(-\tilde{Q})}, \qquad \Gamma_Q(S) := \prod_{j \in S} \gamma_j(Q),
+\end{equation}
+where $\sigma$ is the Weierstrass sigma function of $E_b$~\cite{silverman1994advanced} and each singleton gauge factor is given explicitly by
+\begin{equation}
+\label{eq:gamma_j_explicit}
+\gamma_j(Q) := \frac{\sigma(\tilde{P}_{j,0} - \tilde{R}_{\mathrm{ref}})\,\sigma(-\tilde{Q}' - \tilde{P}_{j,1})}{\sigma(\tilde{P}_{j,0} + \tilde{Q}')\,\sigma(\tilde{R}_{\mathrm{ref}} - \tilde{P}_{j,1})}.
+\end{equation}
+In particular, $\calR_\emptyset(Q') = 1$, and $\calR_S(Q') = 0$ if and only if $P_S = Q$. Furthermore, every cleared algebraic identity deduced from~\eqref{eq:fs_sigma} in the coordinates of $(P_{j,0}, P_{j,1}, R_{\mathrm{ref}}, Q)$ holds in the $\Z[1/6]$-flat coordinate ring of $\mathcal{E}_b^{2H+2}$ over $\Z[1/6][b]$ and therefore specializes unconditionally to every field $K$ of characteristic $\neq 2, 3$.
+\end{enumerate}
+\textup{(The entrywise scalar displacement identity $x_{i,0}\widetilde{L}_{i,j} - \widetilde{L}_{i,j} x_{j,1} = \lambda_i\cdot 1 + 1\cdot\mu_j$ and the $T_+$-anchor identity $(y - \gamma)(y + \gamma) = x^3$ are machine-checked in \texttt{Frobenius\allowbreak Stickelberger\allowbreak Reciprocity.lean}, \texttt{elliptic\ub cauchy\ub displacement\ub rank2\ub and\ub tplus\ub anchor}, axioms \texttt{[]}; the matrix rank separation $2$ vs.\ $1$ is audited directly in Suite~4.)}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is immediate from $(x(P_{i,0}) - x(P_{j,1}))\widetilde{L}_{i,j} = \lambda_i + \mu_j$. For part~(2), work first over $\C$ with $z := \tilde{Z}_*$ and consider the chord-slope kernel $K_{Z_*}(a, b) := (\lambda(a) + \mu(b))/(\wp(a) - \wp(b))$ for $a, b \in \C$. Using the Weierstrass zeta addition formula $\frac{1}{2}(\wp'(u) - \wp'(v))/(\wp(u) - \wp(v)) = \zeta(u + v) - \zeta(u) - \zeta(v)$ gives $\lambda(a) = \zeta(a + z) - \zeta(a) - \zeta(z)$ and $\mu(b) = \zeta(b - z) - \zeta(b) + \zeta(z)$, so $\lambda(a) + \mu(b) = \zeta(a + z) - \zeta(a) + \zeta(b - z) - \zeta(b)$. Holding $b, z$ fixed, $a \mapsto K_{Z_*}(a, b)$ is an elliptic function with divisor $(0) + (b - z) - (b) - (-z)$ (its zero of $\wp(a) - \wp(b)$ at $a = -b$ cancels against $\lambda(-b) + \mu(b) = 0$) and leading asymptotics $K_{Z_*}(a, b) \sim (-1/a)/(1/a^2) = -a$ as $a \to 0$. Comparing divisors and leading coefficients at $a \to 0$ (using $\sigma(-u) = -\sigma(u)$) yields the exact factorized kernel identity
+\begin{equation}
+\label{eq:K_Z_exact}
+K_{Z_*}(a, b) = \rho(a)\,\kappa(b)\,\Phi_z(a - b), \qquad \rho(a) := \frac{\sigma(a)}{\sigma(a + z)}, \quad \kappa(b) := -\frac{\sigma(b)\,\sigma(z)^2}{\sigma(b - z)}, \quad \Phi_z(u) := \frac{\sigma(u + z)}{\sigma(u)\,\sigma(z)}.
+\end{equation}
+Set $A_i := \tilde{P}_{i,0}$, $B_j := \tilde{P}_{j,1}$ ($i, j \in S$), $A_H := \tilde{R}_{\mathrm{ref}}$, and $B_H := -\tilde{Q}'$. By the Schur complement identity, the bordered $(k+1)\times(k+1)$ matrix $\widehat{L}_S$ adjoining row $A_H$ and column $B_H$ to $\widetilde{L}_{S,S}$ satisfies $\det(\widehat{L}_S) = c(Q')\,\det(M(Q')_{S,S})$, where $c(Q') = K_{Z_*}(A_H, B_H)$. Substituting~\eqref{eq:K_Z_exact} cancels the diagonal row and column gauges $\rho(A_i), \kappa(B_j), \rho(A_H), \kappa(B_H)$ identically between numerator and denominator, leaving
+\[
+\calR_S(Q') = \frac{\det(\widehat{L}_S)}{c(Q')\,\det(\widetilde{L}_{S,S})} = \frac{\det\bigl(\Phi_z(\widehat{A} - \widehat{B})\bigr)}{\Phi_z(A_H - B_H)\,\det\bigl(\Phi_z(A_S - B_S)\bigr)}.
+\]
+Applying the Frobenius--Stickelberger determinant formula~\cite{frobenius1880additionstheorem},
+\[
+\det_{1 \le r, s \le m}\bigl(\Phi_z(A_r - B_s)\bigr) = \frac{\sigma\!\bigl(z + \sum_{r=1}^m (A_r - B_r)\bigr)}{\sigma(z)}\,\frac{\prod_{1 \le r < s \le m} \sigma(A_r - A_s)\,\sigma(B_s - B_r)}{\prod_{r, s = 1}^m \sigma(A_r - B_s)},
+\]
+to both determinants (with index $H$ ordered last after $S$) cancels every intra-$S$ factor $\sigma(A_r - A_s)$, $\sigma(B_s - B_r)$, and $\sigma(A_r - B_s)$, as well as the extra factor $\sigma(A_H - B_H)$ from $\Phi_z(A_H - B_H)^{-1}$. Because $A_H - B_H + z = \tilde{R}_{\mathrm{ref}} + \tilde{Q}' + \tilde{Z}_* = \tilde{Q}$ and $\sum_{i \in S}(A_i - B_i) = -\tilde{P}_S$ identically in $\C$, the remaining cross-factors assemble into $\prod_{j \in S} \gamma_j(Q)$ with $\gamma_j(Q)$ as in~\eqref{eq:gamma_j_explicit}, while the sum-dependent quotient equals
+\[
+\frac{\sigma(\tilde{Q} - \tilde{P}_S)\,\sigma(z)}{\sigma(z - \tilde{P}_S)\,\sigma(\tilde{Q})} = \frac{\sigma(\tilde{P}_S - \tilde{Q})\,\sigma(-\tilde{Z}_*)}{\sigma(\tilde{P}_S - \tilde{Z}_*)\,\sigma(-\tilde{Q})}
+\]
+(negating all four odd $\sigma$-arguments leaves the sign unchanged). This proves~\eqref{eq:fs_sigma} over $\C$. For arbitrary fields $K$ of characteristic $\neq 2, 3$, observe that the smooth affine scheme $\mathcal{E}_b : y^2 = x^3 + b$ over $\Z[1/6][b]$ has coordinate ring $\Z[1/6][b, x, y]/(y^2 - x^3 - b)$, which is a free $\Z[1/6][b]$-module on $\{1, y\}$; hence the product coordinate ring $A_{2H+2} := \bigotimes_{r=1}^{2H+2} \Z[1/6][b, x_r, y_r]/(y_r^2 - x_r^3 - b)$ of $\mathcal{E}_b^{2H+2}$ is torsion-free over $\Z[1/6]$ and injects into $A_{2H+2} \otimes_{\Z[1/6]} \C$. Every rational identity among $\calR_S(Q')$, chord lines, $x$-coordinates, and $(m+1)\times(m+1)$ tensor minors clears denominators (products of non-zero-divisors $x(P_{i,0}) - x(P_{j,1})$, $\det(\widetilde{L}_{S,S})$, etc.) to an element of $A_{2H+2}$ vanishing in $A_{2H+2} \otimes_{\Z[1/6]} \C$, hence identically zero in $A_{2H+2}$ and under every specialization $\Z[1/6][b] \to K$.
+\end{proof}
+
+\begin{theorem}[Exact Closed-Form Chord-Line Frobenius--Stickelberger Cross-Ratio Theorem]
+\label{thm:chord_cross_ratio}
+Under Definition~\ref{def:elliptic_cauchy}, for any two disjoint non-empty subsets $S_A, S_B \subseteq \{0, \dots, H - 1\}$ in general position (with $\calR_{S_A}(Q'), \calR_{S_B}(Q') \neq 0$ and denominator nonzero), all separable gauge and $\sigma$-factors cancel identically, yielding the exact algebraic identity over every field $K$ of characteristic $\neq 2, 3$ with leading constant $c_0 \equiv 1$:
+\begin{equation}
+\label{eq:chord_cross_ratio}
+\calC_{S_A, S_B}(Q') := \frac{\calR_{S_A \cup S_B}(Q')}{\calR_{S_A}(Q')\,\calR_{S_B}(Q')} = \frac{\ell_{Q - P_{S_B},\, Z_*}(P_{S_A})}{\ell_{Z_* - P_{S_B},\, Q}(P_{S_A})},
+\end{equation}
+where $\ell_{U, V}(P) := (y(P) - y(U)) - \mathrm{slope}(U, V)(x(P) - x(U))$ denotes the monic chord (or tangent) line through $U, V \in E_b$ normalized with leading term $+1 \cdot y(P)$ as $P \to \calO$.
+\textup{(The cleared gauge-cancellation rearrangement and abelian third-zero cancellation $(Q - P_B) + Z_* = (Z_* - P_B) + Q$ are machine-checked over every commutative ring $R$ in \texttt{Frobenius\allowbreak Stickelberger\allowbreak Reciprocity.lean}, \texttt{chord\ub line\ub gauge\ub cancellation\ub and\ub third\ub zero}, axioms \texttt{[]}; the elliptic-function divisor proof of $c_0 \equiv 1$ is given below and audited over $\F_p$ in Suite~4.)}
+\end{theorem}
+
+\begin{proof}
+Work over $\C$ using the additive lifts of Proposition~\ref{prop:disp_and_fs}(2). Because $S_A \cap S_B = \emptyset$, $\tilde{P}_{S_A \cup S_B} = \tilde{P}_{S_A} + \tilde{P}_{S_B}$ and $\Gamma_Q(S_A \cup S_B) = \Gamma_Q(S_A)\Gamma_Q(S_B)$. Dividing~\eqref{eq:fs_sigma} for $S_A \cup S_B$ by the product for $S_A$ and $S_B$ cancels $\Gamma_Q$ identically and yields
+\[
+\calC_{S_A, S_B}(Q') = \frac{\sigma(\tilde{P}_A + \tilde{P}_B - \tilde{Q})\,\sigma(\tilde{P}_A - \tilde{Z}_*)\,\sigma(\tilde{P}_B - \tilde{Z}_*)\,\sigma(-\tilde{Q})}{\sigma(\tilde{P}_A + \tilde{P}_B - \tilde{Z}_*)\,\sigma(\tilde{P}_A - \tilde{Q})\,\sigma(\tilde{P}_B - \tilde{Q})\,\sigma(-\tilde{Z}_*)}
+\]
+(writing $\tilde{P}_A = \tilde{P}_{S_A}$, $\tilde{P}_B = \tilde{P}_{S_B}$). Viewing this expression as a function of $\tilde{P}_A \in \C$ with $\tilde{P}_B, \tilde{Q}, \tilde{Z}_*$ fixed, it is doubly periodic (the sum of arguments in numerator and denominator coincide: $(\tilde{P}_B - \tilde{Q}) + (-\tilde{Z}_*) = (\tilde{P}_B - \tilde{Z}_*) + (-\tilde{Q})$) and therefore defines an elliptic function $f(P_A) \in \C(E_b)$ with divisor
+\[
+\operatorname{div}(f) = (Q - P_B) + (Z_*) - (Z_* - P_B) - (Q),
+\]
+normalized to $f(\calO) = +1$ (evaluating at $\tilde{P}_A = 0$ cancels every factor identically to $+1$). On the other hand, the monic chord line $\ell_{Q - P_B, Z_*}(P_A)$ has divisor $(Q - P_B) + (Z_*) + (P_B - Q - Z_*) - 3(\calO)$, and $\ell_{Z_* - P_B, Q}(P_A)$ has divisor $(Z_* - P_B) + (Q) + (P_B - Z_* - Q) - 3(\calO)$. The third zero $W = P_B - Q - Z_*$ coincides identically in numerator and denominator and cancels. Hence $\ell_{Q - P_B, Z_*}(P_A) / \ell_{Z_* - P_B, Q}(P_A)$ has the exact same divisor as $f(P_A)$, and since both monic lines have leading term $+y(P_A)$ at $\calO$, their ratio also evaluates to $+1$ at $P_A = \calO$. Therefore~\eqref{eq:chord_cross_ratio} holds identically over $\C$ with $c_0 \equiv 1$, and transfers to every field $K$ of characteristic $\neq 2, 3$ by the $\Z[1/6][b]$-flatness principle of Proposition~\ref{prop:disp_and_fs}(2).
+\end{proof}
+
+\subsection{Frobenius--Stickelberger Quadratic Reciprocity and the \texorpdfstring{$T_1 \to z_2$}{T1 -> z2} Bridge}
+
+Reflecting the target $Q$ across the anchor $Z_*$ via $Q^* := [2]Z_* - Q$ symmetrizes the simple pole of $\calR_S(Q')$ at $Z_*$ into a double pole, collapsing the ratio into a rational function of $x(P_S - Z_*)$ alone and linking Frobenius--Stickelberger theory directly to Section~\ref{sec:kummer_tori}'s $2$-descent $z_2(P)$.
+
+\begin{theorem}[Frobenius--Stickelberger Quadratic Reciprocity, $3$-Target Syzygy, and $T_1 \to z_2$ Bridge]
+\label{thm:fs_quad_recip}
+Under Definition~\ref{def:elliptic_cauchy}, let $Q^* := [2]Z_* - Q$ be in general position (with $G_j \neq Z_*$ and $x(Q - Z_*) \notin \{x(Z_*),\, x(G_j - Z_*)\}$ for all $j$, so every singleton ratio below is finite and nonzero), and define the $O(H)$-computable singleton gauge $\Gamma_2(S; Q) := \prod_{j \in S} \gamma_{2, j}(Q)$, where for each singleton $\{j\}$,
+\[
+\gamma_{2, j}(Q) := \calR_{\{j\}}(Q')\,\calR_{\{j\}}((Q^*)') \cdot \frac{x(Z_*) - x(Q - Z_*)}{x(G_j - Z_*) - x(Q - Z_*)}.
+\]
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Quadratic Reciprocity Identity:} For \emph{every} subset $S \subseteq \{0, \dots, H - 1\}$ with $P_S \neq Z_*$,
+\begin{equation}
+\label{eq:fs_quad_recip}
+\widetilde{\calQ}_S(Q) := \frac{\calR_S(Q')\,\calR_S((Q^*)')}{\Gamma_2(S; Q)} = \frac{x(P_S - Z_*) - x(Q - Z_*)}{x(Z_*) - x(Q - Z_*)}.
+\end{equation}
+\item \emph{Exact $3$-Target Linear Syzygy:} For any three targets $Q_0, Q_1, Q_2 \in E_b(K)$ with $a_r := x(Q_r - Z_*)$, the normalized functions $\widetilde{\calQ}_S(Q_r)$ satisfy the subset-independent linear syzygy across all $2^H$ subsets:
+\begin{equation}
+\label{eq:3target_syzygy}
+(a_1 - a_2)(x(Z_*) - a_0)\widetilde{\calQ}_S(Q_0) + (a_2 - a_0)(x(Z_*) - a_1)\widetilde{\calQ}_S(Q_1) + (a_0 - a_1)(x(Z_*) - a_2)\widetilde{\calQ}_S(Q_2) = 0.
+\end{equation}
+\item \emph{Exact Torsion-Anchor $T_1 \to z_2$ Bridge:} Over $K_3 = K[\alpha]/(\alpha^3 + b)$, anchoring the Elliptic Cauchy matrix at the $2$-torsion point $Z_* = T_1 = (\alpha, 0) \in E_b[2](K_3)$ gives $Q^* = [2]T_1 - Q = -Q$ and, for every $S$ with $P_S \neq \calO$ and $Q \neq \calO$, collapses~\eqref{eq:fs_quad_recip} directly onto the canonical $2$-descent embedding $z_2$ of Theorem~\ref{thm:z2_embedding}:
+\begin{equation}
+\label{eq:t1_z2_bridge}
+\frac{\calR_S^{(T_1)}(Q')\,\calR_S^{(T_1)}((-Q)')}{\Gamma_2^{(T_1)}(S; Q)} = \frac{x(P_S) - x(Q)}{x(P_S) - \alpha} = 1 - \frac{z_2(Q)^2}{z_2(P_S)^2}.
+\end{equation}
+\end{enumerate}
+\textup{(The cleared $3$-target linear syzygy~\eqref{eq:3target_syzygy} and the cleared $T_1$-translation curve preservation and difference identities underlying~\eqref{eq:t1_z2_bridge} are machine-checked over every commutative ring $R$ in \texttt{Frobenius\allowbreak Stickel\allowbreak berger\allowbreak Reciprocity.\allowbreak lean}, \texttt{fs\ub quadratic\ub reciprocity\ub three\ub target\ub syzygy} and \texttt{torsion\ub t1\ub translation\ub and\ub z2\ub reciprocity\ub bridge}, axioms \texttt{[]}.)}
+\end{theorem}
+
+\begin{proof}
+(1)~Working over $\C$ with the exact additive lifts of Proposition~\ref{prop:disp_and_fs}(2) and choosing the lift $\tilde{Q}^* := 2\tilde{Z}_* - \tilde{Q}$ of $Q^* = [2]Z_* - Q$, multiplying~\eqref{eq:fs_sigma} for $\tilde{Q}$ and $\tilde{Q}^*$ gives
+\[
+\calR_S(Q')\,\calR_S((Q^*)') = \bigl(\Gamma_Q(S)\Gamma_{Q^*}(S)\bigr)\,\frac{\sigma(\tilde{P}_S - \tilde{Q})\,\sigma(\tilde{P}_S - 2\tilde{Z}_* + \tilde{Q})\,\sigma(-\tilde{Z}_*)^2}{\sigma(\tilde{P}_S - \tilde{Z}_*)^2\,\sigma(-\tilde{Q})\,\sigma(\tilde{Q} - 2\tilde{Z}_*)}.
+\]
+Applying the Weierstrass identity $\wp(u) - \wp(v) = -\sigma(u + v)\sigma(u - v)/(\sigma(u)^2\sigma(v)^2)$ to $(u, v) = (\tilde{P}_S - \tilde{Z}_*,\, \tilde{Q} - \tilde{Z}_*)$ and $(u_0, v) = (-\tilde{Z}_*,\, \tilde{Q} - \tilde{Z}_*)$ collapses the $\sigma$-ratio identically to
+\[
+\frac{\wp(\tilde{P}_S - \tilde{Z}_*) - \wp(\tilde{Q} - \tilde{Z}_*)}{\wp(-\tilde{Z}_*) - \wp(\tilde{Q} - \tilde{Z}_*)} = \frac{x(P_S - Z_*) - x(Q - Z_*)}{x(Z_*) - x(Q - Z_*)}
+\]
+(any shift of $\tilde{Q}^*$ by a period $\omega \in \Lambda$ merely multiplies by the product-separable Weierstrass quasi-period factor $\prod_{j \in S} e^{\eta_{\mathrm{wp}}(\omega)\tilde{G}_j}$). Evaluating at the $H$ singletons $S = \{j\}$ uniquely identifies $\Gamma_Q(S)\Gamma_{Q^*}(S) = \Gamma_2(S; Q)$, proving~\eqref{eq:fs_quad_recip} over $\C$ and hence over every field $K$ of characteristic $\neq 2, 3$ by the $\Z[1/6][b]$-flatness transfer of Proposition~\ref{prop:disp_and_fs}(2).
+
+(2)~Immediate from~\eqref{eq:fs_quad_recip} since $(x(Z_*) - a_r)\widetilde{\calQ}_S(Q_r) = x(P_S - Z_*) - a_r$ is affine-linear in $x(P_S - Z_*)$ (Lean theorem \texttt{fs\ub quadratic\ub reciprocity\ub three\ub target\ub syzygy}).
+
+(3)~When $Z_* = T_1 = (\alpha, 0)$, the square-root-free $2$-torsion translation formula on $E_b$ is $x(P + T_1) = (\alpha x(P) + 2\alpha^2)/(x(P) - \alpha)$, $y(P + T_1) = -3\alpha^2 y(P)/(x(P) - \alpha)^2$ (machine-checked in Lean theorem \texttt{torsion\ub t1\ub translation\ub and\ub z2\ub reciprocity\ub bridge}). Computing the numerator and denominator of~\eqref{eq:fs_quad_recip} yields
+\[
+x(P_S + T_1) - x(Q + T_1) = \frac{-3\alpha^2(x(P_S) - x(Q))}{(x(P_S) - \alpha)(x(Q) - \alpha)}, \qquad \alpha - x(Q + T_1) = \frac{-3\alpha^2}{x(Q) - \alpha},
+\]
+whose quotient is $(x(P_S) - x(Q))/(x(P_S) - \alpha) = 1 - (x(Q) - \alpha)/(x(P_S) - \alpha) = 1 - z_2(Q)^2 / z_2(P_S)^2$.
+\end{proof}
+
+\subsection{Unified \texorpdfstring{$m$}{m}-Way Multilinear Tucker Rank Collapses (\texorpdfstring{$D_3, T_{\mathrm{Rk3}}, D_4, D_5$}{D3, TRk3, D4, D5})}
+
+Partition $\{0, \dots, H - 1\} = I_1 \sqcup I_2 \sqcup \dots \sqcup I_m$ ($m \ge 2$) and consider the interior $m$-way tensor $\mathcal{T}^{\mathrm{raw}}_{S_1, \dots, S_m}(Q') := \calR_{S_1 \cup \dots \cup S_m}(Q')$ indexed over the $2^{|I_k|} - 1$ non-empty subsets $S_k \subseteq I_k$ ($1 \le |S_k| \le |I_k|$). Recall~\cite{kolda2009tensor} that the \emph{multilinear Tucker rank} (or mode-wise unfolding rank) of an $m$-way tensor $\mathcal{T}$ is the $m$-tuple $[\rk(\mathcal{T}_{(1)}), \dots, \rk(\mathcal{T}_{(m)})]$ of its $m$ matricizations.
+
+On genus-$0$ Cauchy matrices, $\mathcal{T}^{\mathrm{raw}}$ already has constant Tucker rank $[2, \dots, 2]$. On genus-$1$ $E_b$, the moving simple pole of~\eqref{eq:fs_sigma} at $P_{S_1} + \dots + P_{S_m} = Z_*$ destroys separability and drives $\mathcal{T}^{\mathrm{raw}}$ to full Tucker rank $[2^{|I_1|} - 1, \dots, 2^{|I_m|} - 1]$. Clearing that single pole entrywise by an $(m+1)$-point Riemann--Roch determinant restores constant Tucker rank—with a razor-sharp $m$-versus-$(m+1)$ distinction explained by Riemann--Roch.
+
+\begin{definition}[Riemann--Roch Determinants $D_{m+1}$]
+\label{def:Dm}
+For $m \in \{2, 3, 4\}$, let $\mathbf{v}_{m+1}(P)$ be the standard basis vector of $\calL((m + 1)\calO)$ on $E_b$:
+\begin{align*}
+\mathbf{v}_3(P) &= (1, x, y), & D_3(P_1, P_2, P_3) &= \det[\mathbf{v}_3(P_1), \mathbf{v}_3(P_2), \mathbf{v}_3(P_3)],\\
+\mathbf{v}_4(P) &= (1, x, y, x^2), & D_4(P_1, P_2, P_3, P_4) &= \det[\mathbf{v}_4(P_1), \dots, \mathbf{v}_4(P_4)],\\
+\mathbf{v}_5(P) &= (1, x, y, x^2, xy), & D_5(P_1, \dots, P_5) &= \det[\mathbf{v}_5(P_1), \dots, \mathbf{v}_5(P_5)].
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Unified $m$-Way Cleared Frobenius--Stickelberger Tucker Collapse]
+\label{thm:tucker_collapse}
+Fix any partition $\{0, \dots, H - 1\} = I_1 \sqcup \dots \sqcup I_m$ ($m \in \{2, 3, 4\}$) and target $Q \in E_b(K) \setminus \{\calO\}$ in general position (whether $Q \in \{P_S\}$ or $Q \notin \{P_S\}$), assuming $P_{S_k} \neq \calO$ and $P_{S_1} + \dots + P_{S_m} \neq Z_*$ across all non-empty $S_k \subseteq I_k$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $D_{m+1}$-Cleared Tucker Collapse to $[m, \dots, m]$:} The entrywise-cleared $m$-way tensor
+\begin{equation}
+\label{eq:T_cleared_Dm}
+\mathcal{T}^{(D_{m+1})}_{S_1, \dots, S_m}(Q') := \calR_{S_1 \cup \dots \cup S_m}(Q') \cdot D_{m+1}\bigl(P_{S_1}, \dots, P_{S_m}, -Z_*\bigr)
+\end{equation}
+has multilinear Tucker rank at most $[m, \dots, m]$ over every field $K$ of characteristic $\neq 2, 3$: specifically $\le [2, 2]$ for $m = 2$ ($D_3$), $\le [3, 3, 3]$ for $m = 3$ ($D_4$), and $\le [4, 4, 4, 4]$ for $m = 4$ ($D_5$), with generic exactness $[m, \dots, m]$ whenever $2^{|I_k|} - 1 \ge m$ (certified by the explicit full-rank $m \times m$ specializations in Table~\ref{tab:tucker_ranks}).
+\item \emph{Exact $T_{\mathrm{Rk3}}$-Cleared Rank-$3$ Contrast ($m = 2$):} Clearing the $2$-way matrix by the Rank-$3$ collinearity form $T_{\mathrm{Rk3}}^{(b)}(P_{S_1}, P_{S_2}; Z_*)$ instead of $D_3(P_{S_1}, P_{S_2}, -Z_*)$ collapses the rank to at most $[3, 3]$ (generically exact $[3, 3]$ rather than $[2, 2]$), because $T_{\mathrm{Rk3}}^{(b)}(P_{S_1}, P_{S_2}; Z_*)$ cancels the moving pole at $P_{S_1} + P_{S_2} = Z_*$ without vanishing at the fixed anchor $P_{S_1} = -Z_*$.
+\item \emph{Anchor Sharpness:} Replacing $-Z_*$ by a generic wrong anchor $-Z_{\mathrm{rand}} \neq -Z_*$ leaves the moving pole uncancelled and preserves maximal Tucker rank $[2^{|I_1|} - 1, \dots, 2^{|I_m|} - 1]$.
+\end{enumerate}
+\textup{(The cleared fixed-anchor determinant and linear-functional reductions for $D_3$, $T_{\mathrm{Rk3}}$, $D_4$, and $D_5$ themselves, together with $D_4$ anchor vanishing, are machine-checked over every commutative ring $R$ in \texttt{Multilinear\allowbreak Tucker\allowbreak Riemann\allowbreak Roch.\allowbreak lean}, \texttt{d3\ub rank2\ub reduction\ub and\ub rk3\ub decomp\allowbreak osition}, \texttt{d4\ub tucker3\ub and\ub d5\ub tucker4\ub subspace\ub reduction}, and \texttt{d4\ub anchor\ub vanishing\ub and\ub rank6\ub non\allowbreak degeneracy}, axioms \texttt{[]}; the Riemann--Roch rank-collapse proof for the Hadamard-cleared tensors $\mathcal{T}^{(D_{m+1})}$ is given below and audited directly in Suite~4.)}
+\end{theorem}
+
+\begin{proof}
+Work first over $\C$ with the fixed additive lifts of Proposition~\ref{prop:disp_and_fs}(2). Fix mode~$1$ and hold $(S_2, \dots, S_m)$ constant; write $u_1 := \tilde{P}_{S_1}$, $r := \tilde{P}_{\mathrm{rest}} = \sum_{k=2}^m \tilde{P}_{S_k}$, $q := \tilde{Q}$, and $z := \tilde{Z}_*$. By~\eqref{eq:fs_sigma}, dividing the mode-$1$ unfolding $\mathcal{T}^{(D_{m+1})}_{(1)}$ on the left by the $(S_2, \dots, S_m)$-independent nonzero row scaling $\Gamma_Q(S_1)\,\frac{\sigma(u_1 - q)}{\sigma(u_1 - z)}$ and on the right by the $S_1$-independent nonzero column scaling $\Gamma_Q(S_2 \cup \dots \cup S_m)\,\frac{\sigma(-z)}{\sigma(-q)}$ preserves matrix rank identically and replaces entry $(S_1, (S_2, \dots, S_m))$ by $f_r(P_{S_1})$, where
+\[
+f_r(u_1) := \frac{\sigma(u_1 + r - q)\,\sigma(u_1 - z)}{\sigma(u_1 + r - z)\,\sigma(u_1 - q)} \cdot D_{m+1}\bigl(P(u_1),\, P_{S_2}, \dots, P_{S_m},\, -Z_*\bigr).
+\]
+Under any lattice translation $u_1 \mapsto u_1 + \omega$ ($\omega \in \Lambda$), the quasi-periodicity law $\sigma(u + \omega) = \varepsilon(\omega)\,e^{\eta_{\mathrm{wp}}(\omega)(u + \omega/2)}\,\sigma(u)$ ($\varepsilon(\omega) \in \{\pm 1\}$) gives
+\[
+\frac{\sigma(u_1 + \omega + r - q)}{\sigma(u_1 + \omega + r - z)} = e^{\eta_{\mathrm{wp}}(\omega)(z - q)}\,\frac{\sigma(u_1 + r - q)}{\sigma(u_1 + r - z)}, \qquad \frac{\sigma(u_1 + \omega - z)}{\sigma(u_1 + \omega - q)} = e^{\eta_{\mathrm{wp}}(\omega)(q - z)}\,\frac{\sigma(u_1 - z)}{\sigma(u_1 - q)},
+\]
+in which both $r = \tilde{P}_{\mathrm{rest}}$ and the Legendre multiplier $e^{\pm\eta_{\mathrm{wp}}(\omega)(z - q)}$ cancel identically! Because $D_{m+1}(P(u_1), \dots)$ is also doubly periodic, $f_r \in \C(E_b)$ is a genuine elliptic function of $P_1 = P(u_1) \in E_b$ with no $(r, P_1)$-dependent transition factor. Now inspect $\operatorname{div}(f_r)$: as a function of $P_1$, $D_{m+1}(P_1, P_{S_2}, \dots, P_{S_m}, -Z_*) \in \calL((m + 1)\calO)$ has a pole of order at most $m + 1$ at $\calO$, vanishes at the $m$ points $P_{S_2}, \dots, P_{S_m}, -Z_*$ (repeated rows), and by Abel's theorem vanishes at the unique remaining zero $P_1 = -(P_{S_2} + \dots + P_{S_m} - Z_*) = Z_* - P_{\mathrm{rest}}$. Multiplying by $\sigma(u_1 + r - q)/\sigma(u_1 + r - z)$ cancels the simple pole at $P_1 = Z_* - P_{\mathrm{rest}}$ and introduces a zero at $Q - P_{\mathrm{rest}}$, while $\sigma(u_1 - z)/\sigma(u_1 - q)$ introduces a fixed simple zero at $Z_*$ and a fixed simple pole at $Q$. Discarding the column-dependent zeros at $P_{S_2}, \dots, P_{S_m}$ and $Q - P_{\mathrm{rest}}$ leaves every column fiber $f_r$ inside the single fixed Riemann--Roch space
+\begin{equation}
+\label{eq:RR_space_Fm}
+H^0\Bigl(E_b,\; \calO_{E_b}\bigl((m + 1)\calO - (-Z_*) + (Q) - (Z_*)\bigr)\Bigr).
+\end{equation}
+Because the divisor $(m + 1)\calO - (-Z_*) + (Q) - (Z_*)$ has degree $(m + 1) - 1 + 1 - 1 = m \ge 1$ on the genus-$1$ curve $E_b$, the Riemann--Roch theorem gives exact dimension $h^0 = m$. Thus every $(m + 1) \times (m + 1)$ minor of $\mathcal{T}^{(D_{m+1})}_{(1)}$ vanishes identically over $\C$; by the $\Z[1/6][b]$-flatness minor transfer of Proposition~\ref{prop:disp_and_fs}(2), every $(m + 1) \times (m + 1)$ minor vanishes identically over every field $K$ of characteristic $\neq 2, 3$, proving $\rk(\mathcal{T}^{(D_{m+1})}_{(1)}) \le m$ (and symmetrically across all $m$ modes). Conversely, the explicit rank-$m$ specializations in Table~\ref{tab:tucker_ranks} show that the $m \times m$ minors are not identically zero on the irreducible scheme $\mathcal{E}_b^{2H+2}$, certifying generic exactness $[m, \dots, m]$.
+
+For part~(2), applying the identical row/column scaling to $T_{\mathrm{Rk3}}^{(b)}(P_1, P_2; Z_*) \in \calL(3\calO)$ cancels the moving pole at $P_1 = Z_* - P_2$ without vanishing at $P_1 = -Z_*$, placing every column inside the degree-$3$ Riemann--Roch space $H^0(E_b, \calO_{E_b}(3\calO + (Q) - (Z_*)))$ of exact dimension~$3$. Part~(3) follows because $D_{m+1}(\cdot, P_{S_2}, \dots, P_{S_m}, -Z_{\mathrm{rand}})$ fails to cancel the moving pole at $Z_* - P_{\mathrm{rest}}$, leaving a full-rank elliptic Cauchy pole structure.
+\end{proof}
+
+Table~\ref{tab:tucker_ranks} records the exact Tucker ranks verified deterministically in our verifier across both target-hit (SAT) and target-miss (UNSAT) instances on $E_7(\F_{27427})$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact multilinear Tucker ranks of $\calR_{S_1, \dots, S_m}(Q')$ on $E_7(\F_{27427})$ verified via direct Schur-complement determinants in \texttt{verify\ub twisted\ub fermat\ub hessian\ub kummer\ub isogeny.py}.}
+\label{tab:tucker_ranks}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Way $m$ & Shape ($H$) & Raw $\calR$ & $D_{m+1}$-Cleared & $T_{\mathrm{Rk3}}$-Cleared & Anchor $Z_{\mathrm{rand}}$ \\
+\midrule
+$2$-way (SAT \& UNSAT) & $15 \times 15$ ($H = 8$) & $[15, 15]$ & $[2, 2]$ ($D_3$) & $[3, 3]$ & $[15, 15]$ \\
+$3$-way (SAT \& UNSAT) & $15 \times 15 \times 15$ ($H = 12$) & $[15, 15, 15]$ & $[3, 3, 3]$ ($D_4$) & --- & $[15, 15, 15]$ \\
+$4$-way (SAT \& UNSAT) & $7 \times 7 \times 7 \times 7$ ($H = 12$) & $[7, 7, 7, 7]$ & $[4, 4, 4, 4]$ ($D_5$) & --- & $[7, 7, 7, 7]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal Elliptic--Latt\`es Schwarzian Differential Identity}
+
+Finally, we connect the rational endomorphism and isogeny maps of Sections~\ref{sec:fermat_hessian}--\ref{sec:isogeny_volcano} ($[2]$, $[\eta]$, $[3]$, $\alpha_7$, $\phi_3^{(r)}$) via a single projective-invariant third-order differential identity valid in every characteristic $\neq 2, 3$. Recall that the \emph{Schwarzian derivative} of a rational function $F(x) \in K(x)$ with $F'(x) \neq 0$ is $\calS(F) := \frac{F'''}{F'} - \frac{3}{2}\bigl(\frac{F''}{F'}\bigr)^2 = \bigl(\frac{F''}{F'}\bigr)' - \frac{1}{2}\bigl(\frac{F''}{F'}\bigr)^2$, invariant under post-composition by $\mathrm{PGL}_2$ and obeying Cayley's chain rule $\calS(g \circ f) = \calS(f) + (\calS(g) \circ f)(f')^2$.
+
+\begin{theorem}[Universal Elliptic--Latt\`es Schwarzian Identity on $E_b$]
+\label{thm:schwarzian_lattes}
+Let $K$ be a field of characteristic $\neq 2, 3$ and $E_b : y^2 = x^3 + b$ ($b \in K^\times$). Define the rational Schwarzian potential
+\begin{equation}
+\label{eq:Q_Eb}
+Q_{E_b}(x) := \frac{3 x^4 - 24 b x}{8(x^3 + b)^2}.
+\end{equation}
+Then \emph{every} separable endomorphism $\alpha \in \End(E_b)$ (equivalently $\alpha^*\omega_{E_b} \neq 0$, in particular every nonzero endomorphism with $\operatorname{char}(K) \nmid \deg(\alpha)$), with induced Latt\`es rational map $F_\alpha(x) := x([\alpha]P) \in K(x)$~\cite{milnor2006lattes}, satisfies $F'_\alpha(x) \neq 0$ and the exact third-order differential identity in $K(x)$,
+\begin{equation}
+\label{eq:lattes_schwarzian}
+\calS(F_\alpha)(x) + Q_{E_b}\bigl(F_\alpha(x)\bigr)\,\bigl(F'_\alpha(x)\bigr)^2 = Q_{E_b}(x).
+\end{equation}
+In particular, writing $u = x^3$, the cleared numerators of~\eqref{eq:lattes_schwarzian} for $[\eta]$ ($F_\eta(x) = -(x^3 + 4b)/(3 x^2)$) and $[2]$ ($F_2(x) = (x^4 - 8bx)/(4(x^3 + b))$) reduce identically over every commutative ring $R$ to
+\begin{align}
+-768 b(u + b)^3 + 3(u + 4b)(u^3 + 228 b u^2 + 48 b^2 u + 64 b^3) &= 3 u(u - 8b)^3, \label{eq:schwarz_eta}\\
+576 b(u + b)^3 + (u^4 - 536 b u^3 - 1344 b^2 u^2 - 2048 b^3 u - 512 b^4) &= (u^2 + 20 b u - 8 b^2)^2. \label{eq:schwarz_dbl}
+\end{align}
+More generally, every separable isogeny $\phi : E_b \to E'_{A, B}$ onto $E'_{A, B} : Y^2 = X^3 + A X + B$ with $x$-coordinate map $F_\phi \in K(x)$ satisfies
+\begin{equation}
+\label{eq:lattes_schwarzian_isog}
+\calS(F_\phi)(x) + Q_{E'_{A, B}}\bigl(F_\phi(x)\bigr)\bigl(F'_\phi(x)\bigr)^2 = Q_{E_b}(x),
+\qquad Q_{E'_{A,B}}(X) := \frac{3 X^4 - 6 A X^2 - 24 B X + 3 A^2}{8(X^3 + A X + B)^2}.
+\end{equation}
+\textup{(Cayley's cleared chain rule, the cleared numerator of $Q_{E_b}(x)$, and both cleared identities~\eqref{eq:schwarz_eta}--\eqref{eq:schwarz_dbl} for $[\eta]$ and $[2]$ are machine-checked over every commutative ring $R$ in \texttt{Split\allowbreak CM\allowbreak Alpha7\allowbreak AndSchwarzian.lean}, \texttt{cayley\ub schwarzian\ub chain\ub rule\ub and\ub eb\ub potential} and \texttt{elliptic\ub lattes\ub schwarzian\ub eta\ub and\ub doubling}, axioms \texttt{[]}; the general separable-isogeny theorem is proved below purely algebraically in $K(x)$ and audited mod $t^{30}$ for $[2], [\eta], [3], \alpha_7$, and $\phi_3^{(0)}$ in Suite~4.)}
+\end{theorem}
+
+\begin{proof}
+Let $\phi : E_b \to E'_{A, B}$ ($E'_{A, B} : Y^2 = f(X) := X^3 + A X + B$) be any separable isogeny with $x$-map $F := F_\phi \in K(x)$. Because $\phi$ is separable, $\phi^*\!\bigl(\frac{dX}{2Y}\bigr) = c_\phi\,\frac{dx}{2y}$ for a nonzero scalar $c_\phi \in K^\times$, so $F'(x) = c_\phi Y/y \neq 0$, and squaring gives the exact identity in $K(x)$:
+\[
+(F')^2 = c_\phi^2\,\frac{f(F)}{x^3 + b}.
+\]
+Setting $g_1(x) := -\frac{3 x^2}{2(x^3 + b)}$ and $g_2(X) := -\frac{f'(X)}{2 f(X)} = -\frac{3 X^2 + A}{2(X^3 + A X + B)}$, logarithmic differentiation in $K(x)$ (valid in every characteristic $\neq 2, 3$ with zero formal integration) yields
+\[
+u := \frac{F''}{F'} = g_1(x) - g_2(F)\,F'.
+\]
+Differentiating $u$ once more and substituting $F'' = F' u = F'(g_1 - g_2(F) F')$ gives
+\[
+u' = g_1' - g_2'(F)(F')^2 - g_2(F) F'' = g_1' - g_2'(F)(F')^2 - g_1 g_2(F) F' + g_2(F)^2 (F')^2.
+\]
+Subtracting $\frac{1}{2} u^2 = \frac{1}{2} g_1^2 - g_1 g_2(F) F' + \frac{1}{2} g_2(F)^2 (F')^2$ cancels the cross terms $\mp g_1 g_2(F) F'$ identically and yields
+\[
+\calS(F) = u' - \frac{1}{2} u^2 = \Bigl(g_1' - \frac{1}{2} g_1^2\Bigr) - \Bigl(g_2'(F) - \frac{1}{2} g_2(F)^2\Bigr)(F')^2.
+\]
+Direct expansion gives $g_2'(X) - \frac{1}{2} g_2(X)^2 = \frac{3(f')^2 - 4 f'' f}{8 f^2} = \frac{3 X^4 - 6 A X^2 - 24 B X + 3 A^2}{8(X^3 + A X + B)^2} = Q_{E'_{A, B}}(X)$ (matching $\calS(\frac{1}{2}\!\int f(X)^{-1/2}\,dX)$ over $\C$) and $g_1'(x) - \frac{1}{2} g_1(x)^2 = Q_{E_b}(x)$, establishing~\eqref{eq:lattes_schwarzian_isog} and its endomorphism specialization~\eqref{eq:lattes_schwarzian}. Direct substitution of $F_\eta$ and $F_2$ into~\eqref{eq:lattes_schwarzian} reduces identically to~\eqref{eq:schwarz_eta}--\eqref{eq:schwarz_dbl} (Lean theorem \texttt{elliptic\ub lattes\ub schwarzian\ub eta\ub and\ub doubling}).
+\end{proof}
+
+% ==============================================================================
+\section{Formal Verification in Bare-Kernel Lean 4.37.1 and Computational Audit}
+\label{sec:verification}
+% ==============================================================================
+
+Twenty-four core cleared polynomial and commutative-ring sub-identities underpinning Sections~\ref{sec:fermat_hessian}--\ref{sec:fs_tucker_schwarzian} have been machine-checked in Lean~4.37.1~\cite{demoura2021lean4} under bare-kernel discipline, while the surrounding geometric, rank, determinant, torus, volcano, and Riemann--Roch arguments are proved unconditionally in the text and audited over finite fields by our standalone Python verifier:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Zero explicit imports} (implicit core \texttt{Init} only; zero Mathlib, zero external libraries);
+\item \emph{Zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\ub decide}, zero \texttt{ofReduceBool}};
+\item \emph{Modular file discipline:} $6$ standalone leaves, each strictly $\le 231$ active non-comment lines ($1{,}230$ active lines total, consisting of six self-contained copies of a verified $\approx 140$-line polynomial reflection normalizer plus $\approx 390$ lines of theorem statements and proofs so that every leaf compiles independently with zero imports), $0$ compiler errors, $0$ warnings;
+\item \emph{Literal empty-axiom footprint \texttt{[]}:} running \texttt{\#print axioms PaperXXXVI.\allowbreak\textit{Leaf}.\allowbreak CRing.\allowbreak\textit{theorem\ub name}} directly with \texttt{lean} on all $24$ exported theorems confirms that \emph{none} depends on \texttt{propext}, \texttt{Classical.choice}, or \texttt{Quot.sound}.
+\end{itemize}
+Every theorem name cited in Sections~\ref{sec:fermat_hessian}--\ref{sec:fs_tucker_schwarzian} is the exact Lean declaration in the namespace \texttt{PaperXXXVI.\allowbreak\textit{Leaf}.\allowbreak CRing}. Each leaf embeds a verified multivariate polynomial reflection normalizer over an abstract commutative unital ring class \texttt{CRing R}, proving soundness by structural induction and closing ring equalities purely via kernel definitional equality (\texttt{rfl}). Table~\ref{tab:lean_ledger} records the complete module-by-module audit.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete Lean~4.37.1 bare-kernel formalization ledger: zero imports, zero warnings, $24$ public cleared-ring theorems, and a literal \texttt{[]} axiom footprint across $100\%$ of them.}
+\label{tab:lean_ledger}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Leaf (\texttt{.lean}) & LOC & Thms & Axioms & Machine-Checked Cleared Ring Sub-Identities \\
+\midrule
+\texttt{TwistedFermatHessianBilinear} & $227$ & $4$ & \texttt{[]} & Belyi cover, $t \to s$ dbl, Vieta/$T_{\mathrm{Rk3}}$, $S_4^{(a)}$ $8$-term \\
+\texttt{KummerTwoSixDescentTori} & $198$ & $4$ & \texttt{[]} & $z_2$ norm/dbl, $[\eta]$ num/den ($\eta^3=-3\eta$), $S_4^{(z_2)}$ $6$-term, $z_6$ \\
+\texttt{ThreeIsogenyQuadrupletAndVolcano} & $198$ & $4$ & \texttt{[]} & $\phi_1/\hat{\phi}_1$/trace, $j = 54{,}000$, $-12{,}288{,}000$, Cardano \\
+\texttt{SplitCMAlpha7AndSchwarzian} & $191$ & $4$ & \texttt{[]} & $\alpha_7$ curve eq., Cayley rule, $Q_{E_b}$, $[\eta], [2]$ Schw. \\
+\texttt{FrobeniusStickelbergerReciprocity} & $185$ & $4$ & \texttt{[]} & Entry disp., $3$-target syzygy, $T_1 \to z_2$, gauge/abelian id. \\
+\texttt{MultilinearTuckerRiemannRoch} & $231$ & $4$ & \texttt{[]} & $D_3/D_4/D_5$ shifted red., $T_+$-hyp, Weier.\ $S_4$, $\det$ prod.\ $-16$ \\
+\midrule
+\textbf{Total ($6$ zero-import leaves)} & $\mathbf{1{,}230}$ & $\mathbf{24}$ & \texttt{[]} & \textbf{$0$ errors, $0$ warnings, $0$} \texttt{sorry}\textbf{/}\texttt{axiom} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Standalone Deterministic Verifier.}
+Our pure-Python verifier \texttt{verifiers/\allowbreak verify\ub twisted\ub fermat\ub hessian\ub kummer\ub isogeny.py} uses only the Python standard library, replaces all bare \texttt{assert} statements with explicit failure-accumulating \texttt{check(cond, msg)} guards so it executes identically under \texttt{python3 -O}, always emits \texttt{twisted\ub fermat\ub hessian\ub kummer\ub isogeny\ub receipt.\allowbreak json} recording exact pass/fail counts (exiting non-zero if any check fails), and completes $3{,}615$ non-circular checks in $\sim 1\text{--}2\text{ s}$ with \texttt{"all\ub passed": true} and \texttt{"checks\ub failed": 0}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Suite~1 (Twisted Fermat--Hessian \& Belyi Cover):} Verifies primality of $p_{256}, n$, $[n]G = \calO$, all SEC~2 \texttt{secp256k1} conductor relations~\eqref{eq:secp_p_n}--\eqref{eq:secp_bcond}, and a complete sieve confirming $\{3, 79, 349\}$ are the only primes $< 10^5$ dividing $b_{\mathrm{cond}}$; computes $[\eta]P = P + [2]([\omega]P)$ directly from the group law (cross-checking~\eqref{eq:eta_xy} and $[\eta]^2 = [-3]$) and verifies all identities of Theorems~\ref{thm:belyi_t_s}--\ref{thm:semaev4_a} with exact signs (zero disjunction fallbacks) across $E_7(\F_{27427})$, general-$b$ $E_5(\F_{27427})$, and canonical SEC~2 multiples $[k]G$ on $256$-bit $E_7(\F_{p_{256}})$, exact bilinear ranks ($T_{\mathrm{Rk3}} = 3$, Weierstrass $x$-add $= 4$, $T_+$-hyperbola $= 2$, $S_4^{(a)} = 8$ on both generic and curve-point pairs, Weierstrass $S_4 = 6$), and exact $9$-branch $\mu_3 \times \mu_3$ multiplicity.
+\item \emph{Suite~2 (Kummer $2$- and $6$-Descents Across All Four Tori):} Verifies all laws of Theorems~\ref{thm:z2_embedding}--\ref{thm:z6_torus} (including $O(\log p)$ Frobenius-factored radical equality, Frobenius-equals-CM, binomial doubling, exact $+$-sign holomorphic $[\eta]$-Latt\`es, zero $\mu_3$ pollution, exact $4$-sign-pair $S_4^{(z_2)}$ of rank~$6$ on both generic and curve-point pairs, independent $\F_{p^2}$ group-law validation of~\eqref{eq:Tplus_trans}, $z_6$ collinearity, and nontrivial $\tau_3 \in T_3(\F_p)$, $\tau_6 \in T_6(\F_p) \setminus \{\pm 1\}$) on $E_7(\F_{27427})$ and $256$-bit $E_7(\F_{p_{256}})$.
+\item \emph{Suite~3 (Isogeny Volcanoes, $3$-Isogeny Quadruplet, Cyclic $9$-Isogeny, and $\alpha_7$):} Verifies $\phi_1, \hat{\phi}_1$, trace~\eqref{eq:phi1_trace}, and cyclic $\psi_4$ ($\Phi_2(54{,}000, j'')/j'' = 0$) on $E_7(\F_{27427})$ and $256$-bit $E_7(\F_{p_{256}})$; verifies all four Table~\ref{tab:volcano_spectrum} primes (including depth-$0$ $p = 27{,}427$, primality, and $[n]G = \calO$); verifies all four $\F_p$-rational $3$-isogenies, duals, $4$-isogeny trace~\eqref{eq:4isog_trace}, $1 + 2 + 2 + 2 + 2$ DDF factorization, and $5$-factor $4$-way Weil reciprocity~\eqref{eq:wr_eta}--\eqref{eq:wr_phir} across both odd ($M \in \{3, 5, 7\}$) and even ($M = 6$) sizes on $256$-bit $E_7(\F_{p_{256}})$, $E_7(\F_{741534187})$, and $E_7(\F_{9525658339})$; verifies all three descending depth-$2$ $j$-invariants and constructs explicit cyclic $9$-isogenies $\psi_9, \hat{\psi}_9$ ($\hat{\psi}_9 \circ \psi_9 = [9]$) via~\eqref{eq:depth2_roots}; and verifies full $(x, y)$ formulas~\eqref{eq:a7_xy} for $\alpha_7, \bar{\alpha}_7$ ($\bar{\alpha}_7 \circ \alpha_7 = [7]$) across $E_7(\F_{27427})$, $E_2(\F_{27427})$, and $256$-bit $E_7(\F_{p_{256}})$.
+\item \emph{Suite~4 (Frobenius--Stickelberger Reciprocity, Multilinear Tucker Collapses, and Schwarzian):} Verifies displacement rank~$2$ on $\widetilde{L}$ vs.\ rank~$1$ on a full-rank genus-$0$ Cauchy matrix $C_{i,j} = (x_{i,0} - x_{j,1})^{-1}$; exhaustively verifies chord-line cross-ratio~\eqref{eq:chord_cross_ratio}, quadratic reciprocity~\eqref{eq:fs_quad_recip}, and $3$-target syzygy~\eqref{eq:3target_syzygy} across all $2^6 = 64$ ($49$ pairs) and $2^8 = 256$ ($225$ pairs) subsets for both SAT and UNSAT, plus the $64$-subset $T_1 \to z_2$ bridge~\eqref{eq:t1_z2_bridge} and $H = 10$ slices on $256$-bit $E_7(\F_{p_{256}})$; directly computes all $4{,}096$ principal minors via exact Schur-complement recursion (cross-checked against direct determinants) to certify $D_3 \to [2, 2]$, $T_{\mathrm{Rk3}} \to [3, 3]$, $D_4 \to [3, 3, 3]$ ($15^3$), and $D_5 \to [4, 4, 4, 4]$ ($7^4$) for both SAT and UNSAT vs.\ full rank on $Z_{\mathrm{rand}}$; and confirms the Elliptic--Latt\`es Schwarzian identities~\eqref{eq:lattes_schwarzian} and~\eqref{eq:lattes_schwarzian_isog} mod $t^{30}$ for $[2], [\eta], [3], \alpha_7$ on $E_7$ and $E_2$ and for $\phi_3^{(0)} : E_7 \to E_0^{(3)}$.
+\end{itemize}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
