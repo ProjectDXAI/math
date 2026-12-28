@@ -1,6 +1,6 @@
 # Paper XXXI: Logarithmic-Time $p$-Adic Coleman Integrals, Hypergeometric Koenigs-Schroder Linearizers, Order-Free $K_6$ Six-Descent, Level-2 Theta and Cubic Borwein $\mathrm{AGM}_3$ Ladders, and Genus-4 Prym Splitting on $j = 0$ Elliptic Curves
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.NT, math.AG, cs.SC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.NT, math.AG, cs.SC, cs.LO`) · [hexagon:2612.10549](https://hexagonmath.org/abs/2612.10549)
 
 ## Summary
 
