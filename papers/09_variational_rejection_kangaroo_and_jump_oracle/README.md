@@ -3,6 +3,7 @@
 **Title:** *Bellman-Optimal Rejection Kangaroo Walks, Exact Karamata Barriers, and the `EllipticJumpOracle` Reduction for Bounded-Interval ECDLP*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.08562](https://hexagonmath.org/abs/2612.08562)
 
 ## Summary of Contributions
 

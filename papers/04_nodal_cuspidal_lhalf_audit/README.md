@@ -2,7 +2,7 @@
 
 **Author:** T.J. Barton (DX Research Group, [`dxrg.ai`](https://dxrg.ai))
 **Date:** December 2026 · 6 pages
-**Links:** [PDF](main.pdf) · [Download](main.pdf?raw=1) · [TeX](main.tex) · [Executable Verifier](../../verifiers/verify_nodal_cuspidal_lhalf_audit.py)
+**Links:** [hexagon:2612.08561](https://hexagonmath.org/abs/2612.08561) · [PDF](main.pdf) · [Download](main.pdf?raw=1) · [TeX](main.tex) · [Executable Verifier](../../verifiers/verify_nodal_cuspidal_lhalf_audit.py)
 
 ## Overview
 

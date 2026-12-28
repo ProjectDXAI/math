@@ -1,5 +1,7 @@
 # Paper XIV: Exact Volterra-Jensen Kangaroo Infimum, Diffusion-Mixing Jump Scaling, and Zero-Divergence 3-Pass Stream-Compacted SIMT GPU Solver
 
+**Hexagon:** [hexagon:2612.09741](https://hexagonmath.org/abs/2612.09741)
+
 ## Summary
 
 - **Exact Global Volterra-Jensen Infimum (Section 2):** Proves `K_avg >= sqrt(3*pi/8) = 1.085401881837...` across all static and pre-collision adaptive `m = 2` parity negation Kangaroo schedules in the continuum Poisson collision-hazard model, with equality at `alpha* = 1/3`, Dirac Tame `rho_T* = (1/3) delta_0` (under full Wild span), and the unique nonnegative `C^1([0,1])` solution `f*` of `f*(x) + (3/2) int_0^{1-x} f*(x+s) f*(|x-s|) ds = 1` (proved via L^1 Markov positivity uniqueness, certified Newton-Kantorovich existence `h_K < 3e-4`, boundary slopes `3/2`, interior negative slope `-0.27137`, and exact corner jump `f''(1/2+) - f''(1/2-) = +18`). A mass-preserving 256-entry inverse-CDF LUT achieves `K_avg = 1.0854024` (`> sqrt(3*pi/8)`) and `K_max = 1.088547`.

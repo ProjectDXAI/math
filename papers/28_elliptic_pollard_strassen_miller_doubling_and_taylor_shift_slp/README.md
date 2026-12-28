@@ -1,6 +1,7 @@
 # Paper XXVIII: Elliptic Pollard-Strassen Evaluation in L((q + 1) O): Riemann-Roch Miller Product-Doubling, Stange Midpoint Folding, GCD-Free Taylor-Shift Straight-Line Programs, and Exact Cut-and-Jet Conservation
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.10325](https://hexagonmath.org/abs/2612.10325)
 **Pages:** 13
 **Lean 4.37.1 Formalization:** 5 standalone zero-explicit-import leaves (`526` active lines, max `160 <= 250` active lines per leaf, `35` exported theorems, literal `[]` axiom footprint across all 4 checking passes) in [`../../lean_bundle/elliptic_pollard_strassen/`](../../lean_bundle/elliptic_pollard_strassen/)
 **Deterministic Verifier:** [`../../verifiers/verify_elliptic_pollard_strassen_taylor_slp.py`](../../verifiers/verify_elliptic_pollard_strassen_taylor_slp.py) (replays offline under `python3 -O` in `~0.6s`, writing [`../../verifiers/elliptic_pollard_strassen_taylor_slp_receipt.json`](../../verifiers/elliptic_pollard_strassen_taylor_slp_receipt.json))

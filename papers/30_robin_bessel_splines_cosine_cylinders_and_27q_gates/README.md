@@ -1,6 +1,7 @@
 # Paper XXX: Continuous-Radius Robin-Bessel Splines, Nonnegative Cosine Bandlimited Cylinders, Busemann-Grinberg Moment Lifts, and Conditional Concrete Multi-Quadrillion Depth-2 Threshold Lower Bounds on `secp256k1`
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.10466](https://hexagonmath.org/abs/2612.10466)
 **Pages:** 18
 **Lean 4.37.1 Formalization:** 6 standalone zero-explicit-import leaves (`855` active lines, max `161 <= 250` active lines per leaf, `45` exported theorems, literal `[]` axiom footprint across all 4 checking passes) in [`../../lean_bundle/robin_bessel_cosine_cylinders_27q/`](../../lean_bundle/robin_bessel_cosine_cylinders_27q/)
 **Deterministic Verifier:** [`../../verifiers/verify_robin_bessel_cosine_cylinders_27q.py`](../../verifiers/verify_robin_bessel_cosine_cylinders_27q.py) (stdlib-only, $90$-digit directed interval arithmetic, replays offline under `python3 -O` in `~54s` against the `162` archived scalar inputs in [`../../verifiers/secp256k1_k_certificates_p30.json`](../../verifiers/secp256k1_k_certificates_p30.json), writing [`../../verifiers/robin_bessel_cosine_cylinders_27q_receipt.json`](../../verifiers/robin_bessel_cosine_cylinders_27q_receipt.json))

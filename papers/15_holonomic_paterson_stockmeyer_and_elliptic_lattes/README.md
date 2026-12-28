@@ -1,5 +1,6 @@
 # Paper XV: Polynomial-Time Holonomic Annihilators for Multiplier-Augmented Power Sums, Paterson-Stockmeyer Compositions, Zero-Root Wronskian Lattes Linearization, and Elliptic Coordinate-Ring Pullbacks
 
+- **Hexagon:** [hexagon:2612.09742](https://hexagonmath.org/abs/2612.09742)
 - **PDF:** [`main.pdf`](main.pdf)
 - **LaTeX source:** [`main.tex`](main.tex) · [`references.bib`](references.bib)
 - **Zero-explicit-import Lean 4.37.1 formalization:** [`../../lean_bundle/holonomic_paterson_stockmeyer_lattes/`](../../lean_bundle/holonomic_paterson_stockmeyer_lattes/) (`4` modular leaves, `862` comment-stripped active lines, max leaf `244 <= 250` active LOC, `25` exported theorems, literal empty axiom footprint `[]`, 4-stage multi-kernel verified)

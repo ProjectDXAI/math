@@ -1,5 +1,6 @@
 # Paper XX: Sparse Carry-Coupled Boolean-Quadratic Systems over Finite Fields: Riemann-Roch Divisor Compression, Non-Ideal Slope-Window Lifts, Unreduced Projective-RNS Subcube Pruning, and Quotient-Saturation Laws
 
+- **Hexagon:** [hexagon:2612.09799](https://hexagonmath.org/abs/2612.09799)
 - **PDF:** [`main.pdf`](main.pdf)
 - **LaTeX source:** [`main.tex`](main.tex) · [`references.bib`](references.bib) · [`main.bbl`](main.bbl) · [`figures/`](figures/)
 - **Zero-explicit-import Lean 4.37.1 formalization:** [`../../lean_bundle/sparse_carry_mq_projective_rns/`](../../lean_bundle/sparse_carry_mq_projective_rns/) (`6` modular leaves, `1,262` comment-stripped active lines, max leaf `243 <= 250` active LOC, `35` exported parametric theorems, literal empty axiom footprint `[]`, 4-stage multi-kernel verified across `lean`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`; receipt at [`../../verifiers/multikernel_verification_receipt.json`](../../verifiers/multikernel_verification_receipt.json))

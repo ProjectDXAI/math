@@ -3,6 +3,7 @@
 **Title:** *Finite-Scale Sub-Quadratic Modular Pair Filtering, Non-Natural Algebraic Folding and Border-VBP Obstructions, Secondary Complexity Exponents, and Four-Kernel Zero-Import Verification: Quantitative Complements to `anthropics/crypto-notes`*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.08875](https://hexagonmath.org/abs/2612.08875)
 
 ## Summary of Contributions
 

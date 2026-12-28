@@ -1,5 +1,6 @@
 # Paper XIII: Curve-Fiber Reduction, Tame Arrangement Cohomology Vanishing, and the Unconditional Multi-Limb Tower Beyond $p^{5/16}$ on `secp256k1`
 
+- **Hexagon:** [hexagon:2612.08881](https://hexagonmath.org/abs/2612.08881)
 - **PDF:** [main.pdf](main.pdf)
 - **LaTeX Source:** [main.tex](main.tex)
 - **Lean 4.37.1 Empty-Axiom Bundle (`23` modules, `20,712` lines, `1,514` exported `[]` theorems):** [`lean_bundle/curve_fiber_cohomology_tower/`](../../lean_bundle/curve_fiber_cohomology_tower/)

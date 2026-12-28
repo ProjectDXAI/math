@@ -3,6 +3,7 @@
 **Title:** *Closed-Independent Duality, Quotient-Matroid Circuit Filtrations, and Edmonds Intersection Bounds for Representable Matroids*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Hexagon:** [hexagon:2612.09969](https://hexagonmath.org/abs/2612.09969)
 
 ## Summary of contributions
 

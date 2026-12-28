@@ -1,6 +1,7 @@
 # Paper XXVI: Partial-Overlap Representation-Tree Reductions and a Four-Pillar Complexity Anatomy of Non-Homomorphic Elliptic Pair Predicates
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.10247](https://hexagonmath.org/abs/2612.10247)
 **Pages:** 18
 **Lean 4.37.1 Formalization:** 6 standalone zero-explicit-import leaves (`823` active lines, max `233 <= 250` active lines per leaf, `40` exported theorems, literal `[]` axiom footprint across all 4 checking passes) in [`../../lean_bundle/tau_hgj_four_pillar_anatomy/`](../../lean_bundle/tau_hgj_four_pillar_anatomy/)
 **Deterministic Verifier:** [`../../verifiers/verify_tau_hgj_four_pillar_anatomy.py`](../../verifiers/verify_tau_hgj_four_pillar_anatomy.py) (replays offline under `python3 -O` in `~5.4s`, writing [`../../verifiers/tau_hgj_four_pillar_receipt.json`](../../verifiers/tau_hgj_four_pillar_receipt.json))

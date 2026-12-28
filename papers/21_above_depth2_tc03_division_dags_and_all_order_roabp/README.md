@@ -3,6 +3,7 @@
 **Title:** *Above-Depth-2 Threshold Wires, Rational Division-DAGs, and All-Order ROABP Separations on Elliptic-Curve Windows*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Hexagon:** [hexagon:2612.09828](https://hexagonmath.org/abs/2612.09828)
 
 ## Summary of contributions
 

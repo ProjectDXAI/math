@@ -3,6 +3,7 @@
 **Title:** *Quartic and Octic Character Autocorrelations on Elliptic Curves with $j = 1728$*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Hexagon:** [hexagon:2612.09829](https://hexagonmath.org/abs/2612.09829)
 
 ## Summary of contributions
 

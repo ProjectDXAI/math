@@ -1,6 +1,7 @@
 # Paper XXVII: Zero-Root Logarithmic-Bell and Syzygy-Graded Bilinear-Macaulay Linearization of Multiplier-Augmented Lattes Pullbacks, Characteristic-q Cofactor-Painleve Phase Transitions, and Endomorphism-Tower Bases
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.10312](https://hexagonmath.org/abs/2612.10312)
 **Pages:** 18
 **Lean 4.37.1 Formalization:** 5 standalone zero-explicit-import leaves (`543` active lines, max `131 <= 250` active lines per leaf, `36` exported theorems, literal `[]` axiom footprint across all 4 checking passes) in [`../../lean_bundle/multiplier_lattes_painleve/`](../../lean_bundle/multiplier_lattes_painleve/)
 **Deterministic Verifier:** [`../../verifiers/verify_multiplier_lattes_painleve_towers.py`](../../verifiers/verify_multiplier_lattes_painleve_towers.py) (replays offline under `python3 -O` in `~28s`, writing [`../../verifiers/multiplier_lattes_painleve_towers_receipt.json`](../../verifiers/multiplier_lattes_painleve_towers_receipt.json))

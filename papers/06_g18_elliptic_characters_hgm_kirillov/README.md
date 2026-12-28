@@ -2,7 +2,7 @@
 
 **Author:** T.J. Barton (DX Research Group, [`dxrg.ai`](https://dxrg.ai))
 **Date:** December 2026 · 13 pages
-**Links:** [PDF](main.pdf) · [Download](main.pdf?raw=1) · [TeX](main.tex) · [Lean 4 Bundle](../../lean_bundle/elliptic_hgm_kirillov/) · [Executable Verifier](../../verifiers/verify_g18_hgm_kirillov.py)
+**Links:** [hexagon:2612.08589](https://hexagonmath.org/abs/2612.08589) · [PDF](main.pdf) · [Download](main.pdf?raw=1) · [TeX](main.tex) · [Lean 4 Bundle](../../lean_bundle/elliptic_hgm_kirillov/) · [Executable Verifier](../../verifiers/verify_g18_hgm_kirillov.py)
 
 ## Overview
 

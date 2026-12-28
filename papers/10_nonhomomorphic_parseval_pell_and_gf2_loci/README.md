@@ -3,6 +3,7 @@
 **Title:** *Absorbed-Target Non-Homomorphic Overcomplete Filtering, Parseval Correlation Duality, Universal $K_3$ Square-Class and Radix-3 Pell Divisors, and Zero-Known-Bit $\mathbb{F}_2$-Affine Subgroup Search*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.08874](https://hexagonmath.org/abs/2612.08874)
 
 ## Summary of contributions
 

@@ -1,6 +1,7 @@
 # Paper XXIX: Surpassing the 1/2 Single-Conic Small-Root Ceiling on Rationalized Elliptic Transitions: Twisted Cubics (9/14), Mobius Cubes (11/16), Dual-Vieta Staircases, GLV Pell-Torus Bijections, and Semaev 7/60 Phase Transitions
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc.)
+**Hexagon:** [hexagon:2612.10390](https://hexagonmath.org/abs/2612.10390)
 **Pages:** 17
 **Lean 4.37.1 Formalization:** 5 standalone zero-explicit-import leaves (`568` active lines, max `186 <= 250` active lines per leaf, `35` exported theorems, literal `[]` axiom footprint across all 4 checking passes) in [`../../lean_bundle/dual_vieta_conics_pell_torus/`](../../lean_bundle/dual_vieta_conics_pell_torus/)
 **Deterministic Verifier:** [`../../verifiers/verify_dual_vieta_conics_pell_torus_semaev.py`](../../verifiers/verify_dual_vieta_conics_pell_torus_semaev.py) (replays offline under `python3 -O` in `~159s`, writing [`../../verifiers/dual_vieta_conics_pell_torus_semaev_receipt.json`](../../verifiers/dual_vieta_conics_pell_torus_semaev_receipt.json))

@@ -3,6 +3,7 @@
 **Title:** *Sextic Character Autocorrelations on Elliptic Curves with $j = 0$: Trigonal Prym Threefolds, Weyl Galois Maximality, and Cardano-Lucas Differential Systems*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Hexagon:** [hexagon:2612.09831](https://hexagonmath.org/abs/2612.09831)
 
 ## Summary of contributions
 

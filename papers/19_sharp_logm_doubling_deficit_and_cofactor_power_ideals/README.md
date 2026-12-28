@@ -3,6 +3,7 @@
 **Title:** *The Sharp $\Theta(\log m)$ Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Hexagon:** [hexagon:2612.09798](https://hexagonmath.org/abs/2612.09798)
 
 ## Summary of contributions
 

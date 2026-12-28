@@ -1,5 +1,6 @@
 # Paper XVI: Log-Free Binary Schatten Bounds, Antipodal Brascamp-Lieb Symmetrization, Dual-Fourier Cube Slicing, and Concrete Multi-Quadrillion Depth-2 Threshold Lower Bounds on `secp256k1`
 
+- **Hexagon:** [hexagon:2612.09743](https://hexagonmath.org/abs/2612.09743)
 - **PDF:** [`main.pdf`](main.pdf)
 - **LaTeX source:** [`main.tex`](main.tex) · [`references.bib`](references.bib)
 - **Standalone zero-explicit-import Lean 4.37.1 formalization:** [`../../lean_bundle/antipodal_bl_quotient_towers/`](../../lean_bundle/antipodal_bl_quotient_towers/) (`6` leaves, `1,234` active LOC, `146–249 <= 250` per leaf, `37` exported lemmas/theorems with literal empty axiom footprint `[]`, 4-stage multi-kernel verified)

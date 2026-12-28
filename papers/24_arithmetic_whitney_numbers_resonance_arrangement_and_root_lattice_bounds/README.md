@@ -3,6 +3,7 @@
 **Title:** *Arithmetic Whitney Numbers of the Resonance Arrangement via Primitive Plucker Heights and Root-Lattice Bounds*
 
 **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Hexagon:** [hexagon:2612.09834](https://hexagonmath.org/abs/2612.09834)
 
 ## Summary of contributions
 

@@ -1,5 +1,6 @@
 # Paper XVIII: Galois-Cesaro-Parseval Fixed-Character Vanishing, Zero-Free Basis Matroid Dichotomy, Semistable Chow-Trace Cancellation, and Log-Free Multi-Limb Character-Sum Bounds on Elliptic Curves
 
+- **Hexagon:** [hexagon:2612.09756](https://hexagonmath.org/abs/2612.09756)
 - **PDF:** [`main.pdf`](main.pdf)
 - **LaTeX source:** [`main.tex`](main.tex) · [`references.bib`](references.bib)
 - **Standalone zero-explicit-import Lean 4.37.1 formalization:** [`../../lean_bundle/galois_cesaro_zfb_logfree/`](../../lean_bundle/galois_cesaro_zfb_logfree/) (`11` leaves, `1,850` active non-comment LOC, `129–243 <= 250` per leaf, `90` exported theorems/lemmas with literal empty axiom footprint `[]`, 4-stage multi-kernel verified across `lean`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`; general representable-matroid contraction-hitting modules live in companion Paper XXI)

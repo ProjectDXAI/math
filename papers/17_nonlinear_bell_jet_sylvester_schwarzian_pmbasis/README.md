@@ -1,5 +1,6 @@
 # Paper XVII: Nonlinear Bell-Jet and Sylvester-Schwarzian Differential-Algebraic Annihilators for Iterated Power Circuits and Sub-Quadratic Multi-Prime Order-Basis Reconstruction
 
+- **Hexagon:** [hexagon:2612.09755](https://hexagonmath.org/abs/2612.09755)
 - **PDF:** [`main.pdf`](main.pdf)
 - **LaTeX source:** [`main.tex`](main.tex) · [`references.bib`](references.bib)
 - **Standalone zero-explicit-import Lean 4.37.1 formalization:** [`../../lean_bundle/nonlinear_bell_jet_pmbasis/`](../../lean_bundle/nonlinear_bell_jet_pmbasis/) (`6` zero-import leaves of `140` to `227 <= 250` comment-stripped active lines totaling `1,142` active lines, `54` exported theorems with literal empty axiom footprint `[]`, verified across `4` verification stages)
