@@ -1,0 +1,791 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Closed-Independent Duality, Quotient-Matroid Circuit Filtrations, and Edmonds Intersection Bounds for Representable Matroids},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\si}{\operatorname{si}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\dcl}{d_{\mathrm{cl}}}
+\newcommand{\dzfb}{d_{\mathrm{zfb}}}
+\newcommand{\seff}{s_{\mathrm{eff}}}
+
+\title{\Large\textbf{Closed-Independent Duality, Quotient-Matroid Circuit Filtrations,}\\
+\Large\textbf{and Edmonds Intersection Bounds for Representable Matroids}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M = (E, \rk)$ be a finite simple matroid of rank $R \ge 2$ with maximum independent flat size $s = \dcl(M)$ (the maximum claw size of Nelson and Norin), and let $S = \{w_1, \dots, w_m\} \subset K^R$ represent $M$ over an arbitrary field $K$. Filtering the dependency space $\ker(S) \subseteq K^m$ by circuit rank yields the circuit-quotient matroids $\mathcal{M}_k(S) = K^m / W_{\le k}(S)$ of rank $b_k^*(S) = m - \dim_K W_{\le k}(S)$ and the filtration potential $\Phi_U(S; u_0) = \sum_{k=1}^{R-1} \max(0, u_0 - b_k^*(S))$. We develop a characteristic-free combinatorial and algebraic theory linking $\dcl(M)$, circuit-quotient filtrations, and Edmonds matroid-intersection peeling.
+
+First, we introduce the zero-free-basis invariant $\dzfb(M)$, prove the sharp sandwich $\dcl(M) \le \dzfb(M) \le \dcl(M) + 1$, establish a contraction-hitting lower bound $\tau(\mathcal{F}_J) \ge k$, separate static frozen-basis averages from dynamic prefix averages on explicit rank-$5$ and rank-$6$ sparse paving matroids, and prove an all-rank inductive ordering-drop theorem $\Delta_{\max}^{(r)}(M) \ge (n - r - 1)(r - s - 1)$ (sharpened to $r(r - s - 1) + (r - s)$ at $n = 2r + 1$). Second, we prove a pivot-corrected characteristic-free fiber-Jacobian local codimension bound via Jacobi's adjugate formula, triangular Abel summation, and bipartite kernel cancellation. Third, we prove local rank preservation $\rk_{\mathcal{M}_k}(A) = \rk_S(A)$ for $|A| \le k + 1$, deducing $\dcl(\mathcal{M}_k) \le s$ and, via Nelson--Norin's extremal theorem, the universal spanning bounds $2 b_k^*(S) \le m + s$, $b_k^*(S) \le s + \lfloor m/3 \rfloor$, and $b_k^*(S)^2 + s b_k^*(S) \le 2 m s$ for every $k \ge s + 1$, whereas $S = \PG(3, 2) \cup \{x\} \subset \F_{16}^4$ satisfies $b_{s+1}^*(S) = R + 1 > R$. Fourth, combining single-stage basis-rank fundamental-circuit isolation ($\rk_S(U) \le \seff$), Edmonds matroid intersection against degree-$\le 1$ partition matroids ($2 b_j^*(S) + R_W \le d_{2L} + 3\seff$), $2$-core feedback vertex sets with Jordan centroid splitting, and a basis-complement submodular collapse ($R_W + q \le \seff$), we formulate a proposed conditional algebraic four-bound filtration envelope. In the final section we study this conditional integer filtration system directly, proving exact $-r^2/12$ and $-r^2/6$ truncation obstructions, an unrestricted $V$-side reduction, exact $(d_L, e_0)$ elimination, and an all-$r$ symbolic closure on balanced $m = 3r, R = r$ parameters, while formulating both the general matroid-to-envelope derivation and off-diagonal symbolic closure as explicit open problems backed by reproducible verification through $r \le 30$.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Combinatorics (\texttt{math.CO}); Discrete Mathematics (\texttt{cs.DM}); Algebraic Geometry (\texttt{math.AG}).
+\end{center}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $M = (E, \rk)$ be a finite simple matroid of rank $R = \rk(E) \ge 2$ with closure operator $\cl_M : 2^E \to 2^E$, $\cl_M(A) = \{e \in E : \rk(A \cup \{e\}) = \rk(A)\}$~\cite{oxley2011matroid}. Every flat $F = \cl_M(F)$ of rank $k$ contains a basis $I$ of size $k$, yet in dense projective geometries such as $\PG(R - 1, q)$ every flat of rank $k \ge 2$ strictly contains its basis. At the opposite extreme, in the uniform matroid $U_{R, n}$ every subset of size at most $R - 1$ is both independent and closed. Following Nelson and Norin~\cite{nelson2021smallest}, an independent flat is called a \emph{claw}. Measuring the largest independent flat alongside the largest independent set whose proper facets are all closed yields two closely coupled invariants.
+
+\begin{definition}[Closed-Independent and Zero-Free-Basis Invariants]
+\label{def:dcl_dzfb}
+For any finite simple matroid $M = (E, \rk)$ of rank $R \ge 1$ (with the convention $\dcl(\emptyset) = \dzfb(\emptyset) = 0$ on the empty rank-$0$ matroid):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The \emph{closed-independent number} (maximum claw size) of $M$ is
+\begin{equation}
+\label{eq:def_dcl}
+\dcl(M) \;:=\; \max\bigl\{|I| : I \subseteq E,\ \rk(I) = |I|,\ \cl_M(I) = I\bigr\}.
+\end{equation}
+\item The \emph{zero-free-basis number} of $M$ is
+\begin{equation}
+\label{eq:def_dzfb}
+\dzfb(M) \;:=\; \max\bigl\{|J| : J \subseteq E,\ \rk(J) = |J|,\ \cl_M(J \setminus \{j\}) = J \setminus \{j\}\ \text{for all } j \in J\bigr\}.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+When $M = M(S)$ is represented by nonzero vectors $S = \{w_1, \dots, w_m\} \subset K^R$ over a field $K$, an independent set $J \subseteq E$ satisfies $\cl_M(J \setminus \{j\}) = J \setminus \{j\}$ for every $j \in J$ if and only if every element $e \in \cl_M(J) \setminus J$ has a coordinate expansion in the basis $J$ with every coefficient nonzero (equivalently, its unique fundamental circuit $C(e, J)$ equals $J \cup \{e\}$).
+
+Nelson and Norin~\cite{nelson2021smallest} determined the exact minimum ground-set size of a simple matroid of rank $R$ with $\dcl(M) \le s$: writing $R = q s + a$ with $0 \le a < s$, their Theorem~1 (arXiv Theorem~1.1) gives
+\begin{equation}
+\label{eq:nelson_norin}
+|E| \;\ge\; (s - a)(2^q - 1) + a(2^{q+1} - 1),
+\end{equation}
+attained by a direct sum of $s$ binary projective geometries whose ranks differ by at most one. They also proved contraction monotonicity $\dcl(\si(M/X)) \le \dcl(M)$ (Lemma~4; arXiv Lemma~2.1) and the linear floor $|E| \ge 2R - \dcl(M)$ (Lemma~7; arXiv Lemma~3.2).
+
+Our main focus is the interaction between $\dcl(M(S))$ and the linear dependency filtration of a loopless $K$-represented vector configuration $S = (w_1, \dots, w_m) \in (K^R \setminus \{0\})^m$ (allowing parallel elements when needed, as in Section~\ref{sec:jacobian}). Let $\ker(S) := \{c \in K^m : \sum_{i=1}^m c_i w_i = 0\}$. Each circuit $C$ of the vector matroid $M(S)$ has rank $\rk_S(C) = |C| - 1$ and defines a unique (up to nonzero scalar) circuit vector $c^{(C)} \in \ker(S)$ with $\supp(c^{(C)}) = C$.
+
+\begin{definition}[Quotient-Matroid Circuit Filtration]
+\label{def:quotient_matroid}
+Let $S = (w_1, \dots, w_m) \in (K^R \setminus \{0\})^m$ be a loopless indexed vector configuration of rank $R$ over a field $K$. For each integer $k \ge 0$, set
+\begin{equation}
+\label{eq:def_Wk}
+W_{\le k}(S) \;:=\; \operatorname{span}_K\bigl\{c^{(C)} \in \ker(S) : C \text{ is a circuit of } M(S) \text{ with } \rk_S(C) \le k\bigr\} \;\subseteq\; K^m.
+\end{equation}
+Since $S$ is loopless, $\{0\} = W_{\le 0}(S) \subseteq W_{\le 1}(S) \subseteq W_{\le 2}(S) \subseteq \dots \subseteq W_{\le R}(S) = \ker(S)$, with $W_{\le 1}(S) = \{0\}$ (and hence $b_1^*(S) = m$) whenever $M(S)$ is simple. Define the \emph{$k$-th circuit-quotient matroid} $\mathcal{M}_k(S)$ on ground set $E = \{1, \dots, m\}$ as the vector matroid of the standard basis images $\{e_1 + W_{\le k}(S), \dots, e_m + W_{\le k}(S)\}$ in $K^m / W_{\le k}(S)$, with rank
+\begin{equation}
+\label{eq:def_bk_star}
+b_k^*(S) \;:=\; \rk\bigl(\mathcal{M}_k(S)\bigr) \;=\; \dim_K\bigl(K^m / W_{\le k}(S)\bigr) \;=\; m - \dim_K W_{\le k}(S).
+\end{equation}
+For any target threshold $u_0 \in \Z_{\ge 0}$, define the \emph{quotient-matroid filtration potential}
+\begin{equation}
+\label{eq:def_Phi_U}
+\Phi_U(S; u_0) \;:=\; \sum_{k=1}^{R - 1} \max\bigl(0,\, u_0 - b_k^*(S)\bigr).
+\end{equation}
+\end{definition}
+
+The spaces $W_{\le k}(S)$ and their quotients $\mathcal{M}_k(S)$ fit into the arrangement-formality lineage initiated by Yuzvinsky~\cite{yuzvinsky1993first}, the weight-$3$ formalization construction discussed by Falk~\cite[Section~3]{falk2002lineclosed} (where $W_{\le 2}(S) = \ker(S)$ characterizes formal arrangements), and the $k$-generation and weak-representation quotients studied by DiPasquale, Sidman, and Traves~\cite[Remark~2.4 and Section~3]{dipasquale2025geometric} (note the index shift by $1$: circuits of rank $k$ correspond to linear relations of support size $k + 1$). In contrast to arrangement formality, where one asks whether $W_{\le k}(S)$ equals all of $\ker(S)$, our work bounds the quantitative rank drop $b_k^*(S)$ across all levels $k$ using only $s = \dcl(M(S))$.
+
+\paragraph{Organization and Scope.}
+The paper is divided into two clearly separated parts:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Part I (Sections~\ref{sec:duality}--\ref{sec:fvs}, unconditional matroid and algebraic results):} Section~\ref{sec:duality} establishes $\dcl \le \dzfb \le \dcl + 1$, the contraction-hitting bound $\tau(\mathcal{F}_J) \ge k$, the static-versus-dynamic sparse-paving separation, and the complete inductive proof of the all-rank ordering-drop theorem. Section~\ref{sec:jacobian} establishes the pivot-corrected characteristic-free fiber-Jacobian local codimension bound over arbitrary fields and constructs the $\F_{16}^4$ witness $S = \PG(3, 2) \cup \{x\}$ where $b_{s+1}^*(S) = R + 1 > R$. Section~\ref{sec:edmonds} proves local rank preservation for $\mathcal{M}_k(S)$, derives universal spanning bounds for all $k \ge s + 1$ via Nelson--Norin alongside elementary Tur\'an arguments, isolates single-stage fundamental-circuit supports, and proves the Edmonds matroid-intersection peeling inequality $2 b_j^*(S) + R_W \le d_{2L} + 3\seff$. Section~\ref{sec:fvs} proves $2$-core feedback vertex set bounds, Jordan centroid-corrected $k$-bucket submodular telescoping, and the basis-complement collapse $R_W + q \le \seff$, together with conditional rank-budget elimination and three-shell conservation identities.
+\item \emph{Part II (Section~\ref{sec:balanced}, conditional arithmetic filtration system, and Section~\ref{sec:verification}, verification appendix):} Section~\ref{sec:balanced} analyzes the four-bound integer filtration envelope $(B_{\mathrm{nom}}, B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}})$ as a self-contained conditional arithmetic system, proving exact $-r^2/12$ and $-r^2/6$ truncation deficits, the unrestricted $V$-side identity, exact $(d_L, e_0)$ elimination, and an all-$r$ symbolic proof on balanced $m = 3r, R = r$ parameters, while formulating both the derivation of the four envelope inequalities from representable matroids and the off-diagonal symbolic extension as Open Problem~\ref{prob:offdiag_gnz}. Section~\ref{sec:verification} documents the scope of our standalone Python verifier and zero-import Lean~4.37.1 arithmetic certificates.
+\end{itemize}
+Unlike our earlier analytic and geometric papers~\cite{barton2026paper13,barton2026paper16} (which use $\ell$-adic perverse-sheaf vanishing or Edmonds matroid partition for Brascamp--Lieb lattice bounds), the present paper is self-contained in matroid theory, linear algebra, and discrete inequalities.
+
+\section{Closed-Independent Duality, Contraction Hitting, and All-Rank Ordering Drops}
+\label{sec:duality}
+
+Throughout this section, $M = (E, \rk)$ is a finite simple matroid of rank $R = \rk(E) \ge 2$ on $n = |E|$ elements, and $r := R - 1 \ge 1$. For $X \subseteq E$, the contraction $M / X$ has rank function $\rk_{M/X}(A) = \rk(A \cup X) - \rk(X)$, and its simplification $\si(M / X)$ deletes all loops of $M / X$ and retains one representative from each parallel class~\cite[Sections~1.7 and~3.1]{oxley2011matroid}.
+
+\begin{theorem}[Closed-Independent Duality and Elementary Structural Floors]
+\label{thm:duality_contraction}
+Every finite simple matroid $M = (E, \rk)$ of rank $R \ge 1$ on $n = |E|$ elements satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sharp two-sided sandwich:}
+\begin{equation}
+\label{eq:dcl_dzfb_sandwich}
+\dcl(M) \;\le\; \dzfb(M) \;\le\; \dcl(M) + 1.
+\end{equation}
+Both endpoints are sharp: $\dzfb(M) = \dcl(M)$ holds on the punctured binary $3$-cube $\F_2^3 \setminus \{0\}$ embedded affinely in $\F_2^4$ ($R = 4, n = 7, \dcl = \dzfb = 3$) and on $\PG(3, 2) \cup \{x\} \subset \F_{16}^4$ ($R = 4, n = 16, \dcl = \dzfb = 2$), whereas $\dzfb(M) = \dcl(M) + 1$ holds on every $\PG(R - 1, 2)$ ($R \ge 2, \dcl = 1, \dzfb = 2$) and on $\AG(3, 2)$ ($R = 4, n = 8, \dcl = 2, \dzfb = 3$).
+\item \emph{Simple-contraction monotonicity} (\cite[Lemma~4]{nelson2021smallest}): For every subset $X \subseteq E$, $\dcl(\si(M / X)) \le \dcl(M)$.
+\item \emph{Free-basis linear floor} (\cite[Lemma~7]{nelson2021smallest}): $2R \le n + \dcl(M)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $I \subseteq E$ is a closed independent set of size $s = \dcl(M)$, then for any $i \in I$ and $e \in \cl_M(I \setminus \{i\}) \setminus (I \setminus \{i\})$, monotonicity gives $e \in \cl_M(I) = I$, forcing $e = i$ and contradicting $\rk(I) = |I|$. Thus every $(s - 1)$-facet of $I$ is closed, giving $\dzfb(M) \ge \dcl(M)$. Conversely, if $J$ attains $t = \dzfb(M)$ and $j_0 \in J$, then $J \setminus \{j_0\}$ is independent and closed of size $t - 1$, so $\dzfb(M) \le \dcl(M) + 1$.
+
+For sharpness, on $\PG(R - 1, 2)$ ($R \ge 2$) every pair spans a $3$-point line ($\dcl = 1$) while singletons are closed ($\dzfb = 2$). On $\AG(3, 2)$ every $2$-subset is closed ($\dcl = 2$) and every $3$-subset spans a $4$-point affine plane with closed $2$-facets ($\dzfb = 3$). On the punctured binary $3$-cube $E = \{(1, v) : v \in \F_2^3 \setminus \{0\}\} \subset \F_2^4$ ($R = 4, n = 7$), the three points $(1, 1, 0, 0)$, $(1, 0, 1, 0)$, $(1, 1, 1, 0)$ form an independent triple whose unique $4$-point affine-plane completion in $\AG(3, 2)$ is the deleted origin $(1, 0, 0, 0) \notin E$, so this triple is closed ($\dcl \ge 3$); since $n = 7 > 4 = R$ prevents any spanning basis from being closed, $\dcl = 3$. Moreover, any $4$-element basis $J$ of $E$ has sum of coordinates determining a $3$-subset whose affine completion lies in $E$ whenever that sum is nonzero, and at least one of its four $3$-subsets has nonzero sum in $\F_2^3$ (as the four vectors are linearly independent in $\F_2^4$, their $\F_2^3$-parts cannot all have equal sum), so at least one $3$-facet of $J$ is not closed; hence $\dzfb = 3 = \dcl$. On $\PG(3, 2) \cup \{x\} \subset \F_{16}^4$ ($x = (1, \alpha, \alpha^2, \alpha^3)$), $\{p, x\}$ is closed ($\dcl = 2$), while every $3$-subset contains two points of $\PG(3, 2)$ whose pair is not closed, so $\dzfb = 2$.
+
+(2) If $\rk(X) = R$, then $\si(M / X) = \emptyset$ and $\dcl(\emptyset) = 0 \le \dcl(M)$. Otherwise let $J \subseteq E \setminus \cl_M(X)$ represent a closed independent set of $\si(M / X)$ of size $k$. Rank submodularity on $\cl_M(X)$ and $\cl_M(J)$ gives $\rk(\cl_M(X) \cap \cl_M(J)) = 0$, so $\cl_M(X) \cap \cl_M(J) = \emptyset$. Any $y \in \cl_M(J) \setminus J$ maps to a non-loop in $\cl_{\si(M/X)}(J) = J$, so $y \in \cl_M(X \cup \{j\})$ for some $j \in J$; submodularity on $\cl_M(X \cup \{j\})$ and $\cl_M(J)$ gives $\rk(\cl_M(X \cup \{j\}) \cap \cl_M(J)) \le 1$, forcing $y = j$ by simplicity. Hence $\cl_M(J) = J$ and $k \le \dcl(M)$.
+
+(3) Fix a basis $B$ of $M$. Picking one element $\pi(e) \in C(e, B) \setminus \{e\}$ from the fundamental circuit of each $e \in E \setminus B$ leaves $I_{\mathrm{free}} := B \setminus \{\pi(e) : e \in E \setminus B\}$ independent and closed of size at least $2R - n$.
+\end{proof}
+
+\begin{remark}[Elementary Doubling Companion to Nelson--Norin~\eqref{eq:nelson_norin}]
+\label{rem:elementary_doubling}
+Although Nelson and Norin's Theorem~1~\cite{nelson2021smallest} establishes the sharp bound~\eqref{eq:nelson_norin}, a short self-contained doubling argument gives the weaker inequality $|E| \ge 2^{\lfloor (R-1)/s \rfloor + 1} - 1$ (sharp at $s = 1$ on $\PG(R - 1, 2)$, though strictly weaker for $s \ge 2$, e.g.\ $15$ versus $45$ at $R = 12, s = 3$). Indeed, by induction on $t \ge 1$, any flat $F$ of rank at least $(t - 1)s + 1$ satisfies $|F| \ge 2^t - 1$: choosing an inclusion-maximal closed independent set $I_* \subseteq F$ ($1 \le |I_*| \le s$), extending $I_*$ to a basis $I_* \sqcup B_1$ of $F$, and setting $F_1 := \cl_M(B_1)$ ($\rk(F_1) \ge (t - 2)s + 1$), maximality of $I_*$ provides for each $p \in F_1$ an element $q(p) \in \cl_M(I_* \cup \{p\}) \setminus (I_* \cup \{p\})$. By rank submodularity and the Mac Lane--Steinitz exchange axiom, $q : F_1 \to F \setminus (F_1 \cup I_*)$ is injective, giving $|F| \ge 2|F_1| + |I_*| \ge 2|F_1| + 1$.
+\end{remark}
+
+We next prove the contraction-hitting lower bound needed for our all-rank ordering-drop theorem.
+
+\begin{lemma}[Contraction-Hitting Duality and Hitting-Complement Sum]
+\label{lem:contraction_hitting}
+Let $M = (E, \rk)$ be a simple matroid with $s = \dcl(M) \ge 1$, and let $I \subseteq E$ be a closed independent set of size $|I| = s$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Let $J \subseteq E \setminus I$ be a set of representatives of a closed independent set of size $k \ge 1$ in $\si(M / I)$. For each secondary element $y \in \cl_M(I \cup J) \setminus (I \cup J)$, let $H(y) := C(y, I \cup J) \cap I \subseteq I$ be the $I$-support of its unique fundamental circuit in the independent set $I \cup J$. Then every $H(y)$ is nonempty, and the family $\mathcal{F}_J := \{H(y) : y \in \cl_M(I \cup J) \setminus (I \cup J)\}$ has hitting number
+\begin{equation}
+\label{eq:tau_FJ}
+\tau(\mathcal{F}_J) \;:=\; \min\bigl\{|T| : T \subseteq I,\ T \cap H(y) \neq \emptyset \text{ for all } y \in \cl_M(I \cup J) \setminus (I \cup J)\bigr\} \;\ge\; k.
+\end{equation}
+\item Let $\mathcal{F} = \{A_1, \dots, A_q\}$ be any finite family of \emph{nonempty} subsets of a finite ground set $I$ of size $s$ with hitting number $\tau(\mathcal{F}) \ge k$. Then the complement degrees $\bar{d}(i) := |\{j \in [q] : i \notin A_j\}|$ satisfy $\bar{d}(i) \ge k - 1$ for every $i \in I$, and hence
+\begin{equation}
+\label{eq:hitting_complement}
+\sum_{j=1}^q (s - |A_j|) \;=\; \sum_{i \in I} \bar{d}(i) \;\ge\; s(k - 1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $J$ is closed in $\si(M / I)$, every $y \in \cl_M(I \cup J) \setminus (I \cup J)$ belongs to the parallel class of a unique $j_y \in J$ in $M / I$, meaning $y \in \cl_M(I \cup \{j_y\})$. Because $M$ is simple, $\{j_y, y\}$ is independent, so $C(y, I \cup J) = C(y, I \cup \{j_y\})$ must meet $I$, proving $H(y) \neq \emptyset$. Now let $T \subseteq I$ be any hitting set of $\mathcal{F}_J$, and put $I_0 := I \setminus T$. The set $I_0 \cup J$ is independent of size $(s - |T|) + k$. If some $y \in E \setminus (I_0 \cup J)$ lay in $\cl_M(I_0 \cup J) \subseteq \cl_M(I \cup J)$, then $y \notin I$ (since $I \cup J$ is independent), so $y \in \cl_M(I \cup J) \setminus (I \cup J)$; yet its unique fundamental circuit $C(y, I \cup J)$ meets $T = I \setminus I_0$ (as $T$ hits $H(y)$), contradicting $C(y, I \cup J) \subseteq I_0 \cup J \cup \{y\}$. Hence $I_0 \cup J$ is closed and independent in $M$, so $(s - |T|) + k \le \dcl(M) = s$, giving $|T| \ge k$.
+
+(2) Fix $i \in I$. Because every $A_j \in \mathcal{F}$ is nonempty, picking one element from each of the $\bar{d}(i)$ sets $A_j$ not containing $i$ and adjoining $i$ produces a hitting set of $\mathcal{F}$ of size at most $1 + \bar{d}(i)$. Thus $1 + \bar{d}(i) \ge \tau(\mathcal{F}) \ge k$, and summing $\bar{d}(i) \ge k - 1$ over $i \in I$ yields~\eqref{eq:hitting_complement}.
+\end{proof}
+
+We now examine ordering closure drops on general simple matroids and sparse paving matroids. Recall that a rank-$R$ matroid $M$ on $n$ elements is \emph{sparse paving} if and only if its non-bases form a collection $\mathcal{H} \subseteq \binom{E}{R}$ of circuit-hyperplanes with $|H \cap H'| \le R - 2$ for all distinct $H, H' \in \mathcal{H}$~\cite[Lemma~2]{pendavingh2015number}. For an ambient parameter $r + 1 \ge R$ and an ordering $\pi = (e_1, \dots, e_n)$ of $E$, define the \emph{dynamic prefix closure drop}
+\begin{equation}
+\label{eq:def_delta_max}
+\Delta^{(r)}(M, \pi) \;:=\; \sum_{t=1}^n \max\bigl(0,\, (r + 1) - r_{\mathrm{cl}}(e_t \mid \{e_1, \dots, e_{t-1}\})\bigr),
+\end{equation}
+where $r_{\mathrm{cl}}(e_t \mid P_t) := \min\{\rk(A) : A \subseteq P_t,\ e_t \in \cl_M(A)\}$ if $e_t \in \cl_M(P_t)$ and $r_{\mathrm{cl}}(e_t \mid P_t) := r + 1$ otherwise; equivalently, $\Delta^{(r)}(M, \pi) = (r + 1)(n - R) - C(M, \pi)$, where $C(M, \pi) := \sum_{e_t \in \cl_M(P_t)} r_{\mathrm{cl}}(e_t \mid P_t)$ is the \emph{dependent ordering cost}. Set $\Delta_{\max}^{(r)}(M) := \max_\pi \Delta^{(r)}(M, \pi)$.
+
+It is important to distinguish the dynamic prefix statistic~\eqref{eq:def_delta_max} from the \emph{static frozen-basis drop} $\Delta_{\mathrm{stat}}(M, B) := \sum_{e \in E \setminus B} \max(0, (r + 1) - r_{\mathrm{cl}}(e \mid B))$, which tests closure of each $e \in E \setminus B$ against the initial basis $B \in \mathcal{B}(M)$ alone without adding previously placed tail elements to the prefix. On a rank-$R$ ($R = r + 1$) sparse paving matroid, each $H \in \mathcal{H}$ has $R$ facets of size $R - 1$, each extending to $n - R$ bases $B \notin \mathcal{H}$ (since $|H' \cap H| \le R - 2$ prevents $F \cup \{b\}$ from lying in $\mathcal{H}$), so the exact uniform average of the static frozen-basis drop is
+\begin{equation}
+\label{eq:avg_stat_exact}
+\mathrm{avg}_{\mathrm{stat}}(M) \;:=\; \frac{1}{|\mathcal{B}(M)|} \sum_{B \in \mathcal{B}(M)} \Delta_{\mathrm{stat}}(M, B) \;=\; \frac{|\mathcal{H}|\, R\, (n - R)}{\binom{n}{R} - |\mathcal{H}|}.
+\end{equation}
+By contrast, once tail elements are inserted sequentially after $B$, new $(R - 1)$-facets of circuit-hyperplanes can close dynamically, raising the uniform basis-first dynamic average $\mathrm{avg}_{\mathrm{dyn}}(M)$ strictly above $\mathrm{avg}_{\mathrm{stat}}(M)$.
+
+\begin{lemma}[Inductive Ordering Cost Bound]
+\label{lem:inductive_cost}
+Every simple matroid $N$ of rank $D \ge 0$ on $m$ elements with $k = \dcl(N)$ admits an ordering $\sigma$ that begins with a maximum closed independent set $J$ of $N$ ($|J| = k$) and has dependent ordering cost
+\begin{equation}
+\label{eq:inductive_cost}
+C(N, \sigma) \;\le\; (2k + 1)(m - D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We induct on $D$. If $D = 0$ or $m = D$ (in particular whenever $k = D$, where $N$ is free), $m - D = 0$ and any ordering starting with $J$ has cost $0$. Now suppose $1 \le k < D$ and $m > D$. Fix a maximum closed independent set $J$ of $N$ ($|J| = k$) and form $N' := \si(N / J)$ of rank $D' = D - k < D$, size $m'$, and $k' := \dcl(N') \le k$ (Theorem~\ref{thm:duality_contraction}(2)). Because $J$ is a maximum closed independent set of $N$, every parallel class $Q_z$ ($z \in E(N')$) of $N / J$ has size at least $2$ (otherwise $J \cup Q_z$ would be a closed independent set of size $k + 1$). Hence $2 m' \le m - k$, which implies
+\[
+2(m' - D') \;=\; 2 m' - 2(D - k) \;\le\; (m - k) - 2D + 2k \;=\; m - 2D + k \;\le\; m - D.
+\]
+By induction, $N'$ admits an ordering $\sigma'$ with $C(N', \sigma') \le (2k' + 1)(m' - D') \le (2k + 1)(m' - D')$. Construct an ordering $\sigma$ of $N$ by placing $J$ first (cost $0$), then walking through $\sigma'$ and placing the secondary members of each parallel class $Q_z$ immediately after its representative $z$.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item The $D'$ independent elements of $\sigma'$ extend $J$ to a basis of $N$ (cost $0$).
+\item Each of the $(m - k) - m'$ secondary elements $y \in Q_z \setminus \{z\}$ lies in $\cl_N(J \cup \{z\})$, hence has closure rank at most $k + 1$.
+\item Each of the $m' - D'$ dependent elements $z$ of $\sigma'$ with closure rank $c_z$ in $(N', \sigma')$ satisfies $z \in \cl_N(J \cup F_z)$ for some prefix subset $F_z$ of rank $c_z$ in $N'$, hence has closure rank at most $c_z + k$ in $(N, \sigma)$.
+\end{itemize}
+Since $((m - k) - m') + (m' - D') = m - D$ and $2(m' - D') \le m - D$, summing gives
+\begin{align*}
+C(N, \sigma) &\;\le\; (k + 1)(m - k - m') + C(N', \sigma') + k(m' - D') \\
+&\;\le\; (k + 1)(m - D) + 2k(m' - D') \;\le\; (2k + 1)(m - D),
+\end{align*}
+completing the induction (arithmetic step verified in \texttt{MatroidContraction.lean}).
+\end{proof}
+
+\begin{theorem}[Sparse-Paving Separation and Universal All-Rank Ordering Drop]
+\label{thm:sparse_paving}
+Let $r \ge 1$ and $R \le r + 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sparse-paving closed-independent floor:} Every simple sparse paving matroid $M$ of rank $R \ge 2$ satisfies $\dcl(M) \ge R - 2$ and $\dzfb(M) \ge R - 1$, both attained with equality on $\AG(3, 2)$ ($R = 4, n = 8, \dcl = 2, \dzfb = 3$).
+\item \emph{Static frozen-basis versus dynamic prefix separation on $n = 2r + 1$:} Table~\ref{tab:sparse_paving} exhibits explicit rank-$(r + 1)$ sparse paving matroids at $r = 4$ ($R = 5, n = 9, |\mathcal{H}| = 11$) and $r = 5$ ($R = 6, n = 11$, inclusion-maximal $|\mathcal{H}| = 35$) whose static frozen-basis averages~\eqref{eq:avg_stat_exact} fall strictly below $r/2$ ($44/23 < 2$ and $150/61 < 5/2$), while exhaustive enumeration over all $2{,}760$ and $51{,}240$ basis-first orderings shows that their dynamic uniform-tail averages ($2339/690 \approx 3.39$ and $9497/2135 \approx 4.45$), worst-tail basis averages ($327/115 \approx 2.84$ and $1713/427 \approx 4.01$), and optimal drops ($\Delta_{\max}^{(4)} = 4, \Delta_{\max}^{(5)} = 5$) all remain strictly above $r/2$. (By contrast, a sparse paving matroid with only one circuit-hyperplane $H$ has $\Delta_{\max}^{(r)}(M) = 1$, so dynamic drops above $r/2$ rely on having multiple circuit-hyperplanes, or more generally on the unconditional bound of part~(3) below.)
+\item \emph{Universal all-rank ordering-drop lower bound:} For every simple matroid $M$ on $n \in [r + 1, 2r + 1]$ elements of rank $R \le r + 1$ and $s = \dcl(M) \le r - 1$,
+\begin{equation}
+\label{eq:all_rank_drop}
+\Delta_{\max}^{(r)}(M) \;\ge\; (n - r - 1)(r - s - 1),
+\end{equation}
+and at $n = 2r + 1$,
+\begin{equation}
+\label{eq:refined_drop}
+\Delta_{\max}^{(r)}(M) \;\ge\; r(r - s - 1) + (r - s).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every circuit of a rank-$R$ paving matroid has size at least $R$, so every $(R - 2)$-subset is independent and closed ($\dcl \ge R - 2$) and every $(R - 1)$-subset has closed $(R - 2)$-facets ($\dzfb \ge R - 1$). On $\AG(3, 2)$ every $3$-subset spans a $4$-point affine plane, giving $\dcl = 2$ and $\dzfb = 3$.
+
+(2) The exact block lists, static averages~\eqref{eq:avg_stat_exact}, exhaustive dynamic averages, score distributions, and maximizing permutations are certified in Suite~1 of our verifier (with the exact cross-multiplied inequalities verified in \texttt{MatroidContraction.lean}). Note that the $r = 5$ packing of $35$ blocks is inclusion-maximal, whereas the $r = 4$ packing of $11$ blocks admits two individually compatible additional blocks.
+
+(3) Write $d := r - s \ge 1$, $\delta := r + 1 - R \ge 0$, $\ell := n - r - 1 \in [0, r]$, and $D := R - s = d + 1 - \delta$, so $n - R = \ell + \delta$ and $n - s = \ell + d + 1$.
+
+If $D \le 1$ (so $\delta \ge d \ge 1$ and $R \le s + 1 = r + 1 - d$), placing any basis $B$ of $M$ first gives every element of $E \setminus B$ closure rank at most $R \le r + 1 - d$, hence drop at least $d$. Thus $\Delta_{\max}^{(r)}(M) \ge (\ell + \delta) d$, which immediately exceeds $\ell(d - 1)$ for general $n$ and $(r + \delta)d \ge r(d - 1) + d$ for $\ell = r$.
+
+Now assume $D \ge 2$ (so $0 \le \delta \le d - 1$). Fix a maximum closed independent set $I$ of $M$ ($|I| = s$) and form $N := \si(M / I)$ of rank $D \ge 2$, size $m$, and $k := \dcl(N) \in [1, \min(s, D)]$. Every parallel class of $M / I$ has size at least $2$, giving $2m \le n - s = \ell + d + 1$ and hence
+\begin{equation}
+\label{eq:2m_minus_D}
+2(m - D) \;\le\; (\ell + d + 1) - 2(d + 1 - \delta) \;=\; \ell + 2\delta - d - 1.
+\end{equation}
+Fix a maximum closed independent set $J$ of $N$ ($|J| = k$). Consider two orderings $\pi_1, \pi_2$ of $M$ that both begin by placing $I$, then one representative of each element of $J$, and immediately thereafter all secondary elements $y \in \cl_M(I \cup J) \setminus (I \cup J)$. Each such $y$ lies in $\cl_M(H(y) \cup \{j_y\})$ (where $H(y) = C(y, I \cup J) \cap I$), so its closure rank is at most $|H(y)| + 1 = (s + 1) - (s - |H(y)|)$. By Lemma~\ref{lem:contraction_hitting}, these secondary elements save at least $\sum_y (s - |H(y)|) \ge s(k - 1)$ below the baseline cost $(s + 1)$ per secondary element.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item For $\pi_1$, order the remaining representatives of $N \setminus J$ according to the ordering $\sigma$ of Lemma~\ref{lem:inductive_cost} (which starts with $J$) and place secondary elements of each class immediately after its representative. The $(n - s - m)$ secondary elements cost at most $(s + 1)(n - s - m) - (k - 1)s$, while the $m - D$ dependent representatives of $N$ cost at most $s(m - D) + C(N, \sigma) \le (s + 1 + 2k)(m - D)$. Since $(n - s - m) + (m - D) = \ell + \delta$, we obtain $C(M, \pi_1) \le (s + 1)(\ell + \delta) - (k - 1)s + 2k(m - D)$.
+\item For $\pi_2$, extend $J$ to a basis $B_N$ of $N$ ($|B_N| = D$), place $B_N \setminus J$ and their secondary elements, and then place the $m - D$ remaining representatives of $N$ (each having closure rank at most $R = s + D = (s + 1) + (D - 1)$) followed by their secondary elements. This gives $C(M, \pi_2) \le (s + 1)(\ell + \delta) - (k - 1)s + (D - 1)(m - D)$.
+\end{itemize}
+Setting $w := \min(2k, D - 1) \le \min(2k, d)$ (since $D - 1 = d - \delta \le d$), because $\pi_1$ and $\pi_2$ are feasible orderings of $E$ we obtain $\Delta_{\max}^{(r)}(M) \ge (r + 1)(\ell + \delta) - \min(C(M, \pi_1), C(M, \pi_2)) \ge (\ell + \delta) d + (k - 1)s - w(m - D)$. If $m = D$, then $\Delta_{\max}^{(r)}(M) \ge (\ell + \delta) d + (k - 1)s$ clears both~\eqref{eq:all_rank_drop} and~\eqref{eq:refined_drop} immediately. Otherwise $m > D$ implies $\ell + 2\delta \ge d + 1$ by~\eqref{eq:2m_minus_D}, and doubling gives
+\[
+2\Delta_{\max}^{(r)}(M) \;\ge\; 2(\ell + \delta)d + 2(k - 1)s - w(\ell + 2\delta - d - 1).
+\]
+For $n = 2r + 1$ ($\ell = r = s + d$), subtracting $2(r(d - 1) + d) = 2 r d - 2s$ leaves
+\[
+2\delta(d - w) + (2k - w)s + w \;\ge\; 0,
+\]
+proving~\eqref{eq:refined_drop}. For general $n \in [r + 1, 2r + 1]$ ($\ell \le s + d$), subtracting $2\ell(d - 1)$ leaves
+\[
+2\delta(d - w) + (2 - w)\ell + 2(k - 1)s + w(d + 1),
+\]
+which is immediately nonnegative for $w \le 2$; for $w \ge 2$, using $\ell \le s + d$ bounds it below by $2\delta(d - w) + (2k - w)s + w + 2d \ge 0$, proving~\eqref{eq:all_rank_drop} (Theorems~7--8 of \texttt{MatroidContraction.lean}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Static frozen-basis average $\mathrm{avg}_{\mathrm{stat}}(M)$~\eqref{eq:avg_stat_exact} versus exhaustive dynamic basis-first uniform-tail average $\mathrm{avg}_{\mathrm{dyn}}(M)$, worst-tail basis average $\mathrm{avg}_{\min}(M)$, and maximum drop $\Delta_{\max}^{(r)}(M)$ on rank-$(r+1)$ sparse paving matroids on $n = 2r + 1$ elements.}
+\label{tab:sparse_paving}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$r$ & $R$ & $n$ & $|\mathcal{H}|$ & $|\mathcal{B}|$ & $\mathrm{avg}_{\mathrm{stat}}(M)$ & $\mathrm{avg}_{\mathrm{dyn}}(M)$ & $\mathrm{avg}_{\min}(M)$ & $\Delta_{\max}^{(r)}(M)$ \\
+\midrule
+$2$ & $3$ & $5$ & $2$ (max.) & $8$ & $3/2 = 1.5000$ & $7/4 = 1.7500$ & $3/2 = 1.5000$ & $2$ \\
+$3$ & $4$ & $7$ & $5$ (max.) & $30$ & $2 = 2.0000$ & $8/3 \approx 2.6667$ & $11/5 = 2.2000$ & $3$ \\
+$4$ & $5$ & $9$ & $11$ & $115$ & $44/23 \approx 1.9130 < 2.0$ & $2339/690 \approx 3.3899$ & $327/115 \approx 2.8435$ & $4$ \\
+$5$ & $6$ & $11$ & $35$ (max.) & $427$ & $150/61 \approx 2.4590 < 2.5$ & $9497/2135 \approx 4.4482$ & $1713/427 \approx 4.0117$ & $5$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Pivot-Corrected Fiber-Jacobian Codimension and Sharpness at \texorpdfstring{$k = s + 1$}{k = s + 1}}
+\label{sec:jacobian}
+
+We now relate the quotient-matroid filtration $\Phi_U(S; u_0)$ of Definition~\ref{def:quotient_matroid} to determinantal fiber varieties over an algebraically closed field $K$ of arbitrary characteristic $p \ge 0$, and we exhibit an explicit $\F_{16}^4$ configuration showing that circuits of rank at most $s + 1$ need not span $\ker(S)$.
+
+Let $G = (U_0 \sqcup V_0, E)$ be a finite bipartite graph without isolated vertices, with $|U_0| = n_u$, $|V_0| = n_v$, $|E| = e$, and $c_{\mathrm{comp}}$ connected components. Let $B_U \in K^{n_u \times e}$ and $B_V \in K^{n_v \times e}$ be its left and right incidence matrices (each edge column $\alpha = (u_i, v_j)$ has $1$ in row $i$ of $B_U$ and $1$ in row $j$ of $B_V$; over any field $K$, flipping signs on $V_0$ identifies $\ker(B_U) \cap \ker(B_V)$ with the cycle space of $G$ of dimension $e - n_u - n_v + c_{\mathrm{comp}}$). Fix $r \ge 1$ and $V$-side points $V = (v_1, \dots, v_{n_v}) \in (K^r)^{n_v}$ whose affine lift $\widetilde{V} = \{(1, v_j)\}_{j=1}^{n_v} \subset K^{r+1}$ spans a subspace of dimension $r_V \le r + 1$. Write $\mathcal{E}_V : K^e \to K^{r+1}$ for the $V$-projection map sending $e_\alpha$ ($\alpha = (u_i, v_j)$) to $(1, v_j)$. Choose a subset $B \subseteq E$ of $|B| = r_V$ edges whose images under $\mathcal{E}_V$ form a basis of $\operatorname{im}(\mathcal{E}_V)$, put $E' := E \setminus B$ ($m := |E'| = e - r_V$), and let $A \in K^{r_V \times m}$ be the unique coefficient matrix expressing the columns of $\mathcal{E}_{V, E'}$ in the basis $\mathcal{E}_{V, B}$, so $\mathcal{E}_{V, E'} = \mathcal{E}_{V, B} A$. Then the linear lifting map
+\begin{equation}
+\label{eq:lift_map}
+\iota_V : K^m \xrightarrow{\;\sim\;} \ker(\mathcal{E}_V) \subseteq K^e, \qquad \iota_V(c) := \begin{pmatrix} -A c \\ c \end{pmatrix} \text{ on } B \sqcup E',
+\end{equation}
+is an isomorphism, and for any variable left configuration $U = (u_1, \dots, u_{n_u}) \in (K^r)^{n_u}$ (viewed as an $n_u \times r$ matrix), eliminating the $(1, v_j)$-coordinates against $B$ yields the contracted difference vectors
+\begin{equation}
+\label{eq:pivot_corrected_S}
+S(U) \;:=\; U^\top P_U \in K^{r \times m}, \qquad P_U \;:=\; B_{U, E'} - B_{U, B} A \in K^{n_u \times m},
+\end{equation}
+satisfying $P_U c = B_U \iota_V(c)$ for every $c \in K^m$.
+
+\begin{theorem}[Pivot-Corrected Characteristic-Free Fiber-Jacobian Local Codimension]
+\label{thm:fiber_jacobian}
+Let $K$ be an algebraically closed field of arbitrary characteristic, let $G = (U_0 \sqcup V_0, E)$ have $n_u$ left vertices, $e$ edges, $c_{\mathrm{comp}}$ connected components, and $u_0 := n_u - c_{\mathrm{comp}}$, and let $P_U = B_{U, E'} - B_{U, B} A$ and $S(U) = U^\top P_U \in K^{r \times m}$ be as in~\eqref{eq:pivot_corrected_S} with $m = e - r_V$. Let $Z_0 \subseteq (K^r)^{n_u}$ be an irreducible reduced subvariety, and let $U \in Z_0$ be a smooth point at which $S = S(U)$ is loopless of rank $R \le r$ and every circuit $C$ of $M(S)$ remains linearly dependent in $S(U')$ for all $U' \in Z_0$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Pivot-corrected Jacobi adjugate differentiation:} For every circuit $C$ of $M(S)$ with circuit relation $c^{(C)} \in \ker(S) \subseteq K^m$ and every $w \in \ker(S_C^\top) \subseteq K^r$ (where $S_C \in K^{r \times |C|}$ restricts $S$ to $C$), the pure tensor $(P_U c^{(C)}) \otimes w \in K^{n_u} \otimes_K K^r$ annihilates the Zariski tangent space $T_U(Z_0) \subseteq K^{n_u r}$. Writing $\mathcal{T}_U^{\mathrm{fib}} \subseteq K^{n_u} \otimes_K K^r$ for the $K$-span of all such tensors,
+\begin{equation}
+\label{eq:codim_jacobian}
+\codim_{(K^r)^{n_u}}(Z_0) \;\ge\; \dim_K \mathcal{T}_U^{\mathrm{fib}}.
+\end{equation}
+\item \emph{Triangular Abel summation by parts:} Setting $d_k := \dim_K P_U(W_{\le k}(S))$ for $0 \le k \le r - 1$ (with $d_0 = 0$ since $S$ is loopless),
+\begin{equation}
+\label{eq:abel_sum}
+\dim_K \mathcal{T}_U^{\mathrm{fib}} \;\ge\; \sum_{k=1}^{r - 1} (r - k)(d_k - d_{k-1}) \;=\; \sum_{k=1}^{r - 1} d_k - (r - 1) d_0 \;=\; \sum_{k=1}^{r - 1} \dim_K P_U\bigl(W_{\le k}(S)\bigr).
+\end{equation}
+\item \emph{Universal $B_U^\top$-kernel cancellation:} Under the isomorphism $\iota_V : K^m \xrightarrow{\sim} \ker(\mathcal{E}_V)$ of~\eqref{eq:lift_map}, $\ker(P_U) \cong \ker(B_U) \cap \ker(\mathcal{E}_V)$ has dimension $T := \dim_K(\ker(B_U) \cap \ker(\mathcal{E}_V)) \le m - u_0$. Consequently, $d_k \ge \dim_K W_{\le k}(S) - T \ge (m - b_k^*(S)) - (m - u_0) = u_0 - b_k^*(S)$ for all $k \ge 1$, yielding the single-tail filtration bound
+\begin{equation}
+\label{eq:universal_kernel_cancel}
+\dim_K \mathcal{T}_U^{\mathrm{fib}} \;\ge\; \sum_{k=1}^{r - 1} \max\bigl(0,\, u_0 - b_k^*(S)\bigr) \;=\; \Phi_U(S; u_0) + (r - R)\max(0,\, u_0 - R).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $C$ be a circuit of $M(S)$ of size $q = k + 1$ ($1 \le k \le R$), choose $\alpha_* \in C$, and set $C_0 := C \setminus \{\alpha_*\}$, so $\rk(S_{C_0}) = k$. Choose $k$ coordinate rows $I_{\mathrm{row}} \subset [r]$ with $\det S_{I_{\mathrm{row}}, C_0}(U) \neq 0$, and fix any $w \in \ker(S_C^\top) \subseteq K^r$. Define the $q \times q$ polynomial matrix $M_C(U')$ whose first $k$ rows are $S_{I_{\mathrm{row}}, C}(U')$ and whose last row is $w^\top S_C(U')$. Because $\rk(S_C(U')) \le k$ identically on $Z_0$, the polynomial $f(U') := \det M_C(U')$ vanishes on $Z_0$, so its differential $df_U$ annihilates $T_U(Z_0)$. By the characteristic-free Jacobi adjugate identity $d(\det M) = \tr(\adj(M)\, dM)$ (holding over $\Z$ in the matrix entries), we compute $\adj(M_C(U))$ directly: the last row of $M_C(U)$ is $w^\top S_C(U) = 0$, so every $(q - 1) \times (q - 1)$ minor deleting any row other than row $q$ vanishes identically. Hence $\adj(M_C(U))$ is supported purely in its $q$-th column, with $(j, q)$-entry equal to $(-1)^{q + j} \det S_{I_{\mathrm{row}}, C \setminus \{j\}}(U)$. By Cramer's rule, this column vector is a nonzero scalar multiple $\lambda \neq 0$ of the unique circuit vector $c^{(C)}|_C$ (as $\det S_{I_{\mathrm{row}}, C_0}(U) \neq 0$). Therefore, for any tangent vector $\dot{U} \in K^{n_u \times r}$,
+\[
+df_U(\dot{U}) \;=\; \lambda \sum_{\alpha \in C} c^{(C)}_\alpha \, w^\top (\dot{U}^\top P_{U, \alpha}) \;=\; \lambda \, \langle (P_U c^{(C)}) \otimes w,\, \dot{U} \rangle.
+\]
+Canceling $\lambda \neq 0$, every $(P_U c^{(C)}) \otimes w$ annihilates $T_U(Z_0)$. Since $U$ is a smooth point of the irreducible reduced variety $Z_0$, $\dim Z_0 = \dim_K T_U(Z_0)$~\cite[Theorem~I.5.1]{hartshorne1977algebraic}, giving~\eqref{eq:codim_jacobian}.
+
+(2) Build a nested basis of $P_U(W_{\le r - 1}(S))$ by extending a basis of $P_U(W_{\le k - 1}(S))$ to $P_U(W_{\le k}(S))$ using $d_k - d_{k-1}$ circuit images $P_U c^{(C_j)}$ of circuits $C_j$ of rank $k$. For each such $C_j$, $\dim_K \ker(S_{C_j}^\top) = r - k$, contributing $(r - k)$ linearly independent right factors to a block-triangular basis of $\mathcal{T}_U^{\mathrm{fib}}$. Summing over $k = 1, \dots, r - 1$ gives $\dim_K \mathcal{T}_U^{\mathrm{fib}} \ge \sum_{k=1}^{r-1} (r - k)(d_k - d_{k-1})$, and Abel summation by parts (\texttt{fiber\_\allowbreak jacobian\_\allowbreak abel\_\allowbreak summation\_\allowbreak by\_\allowbreak parts} in \texttt{FiberJacobianSpanning.lean}) equals $\sum_{k=1}^{r-1} d_k - (r - 1) d_0$.
+
+(3) Factor $\mathcal{E}_V = P_V B_V$ where $P_V : K^{n_v} \to K^{r+1}$ maps $e_j$ to $(1, v_j)$ ($\rk P_V = r_V$, $\dim \ker P_V = n_v - r_V$). The cycle space $\ker(B_U) \cap \ker(B_V)$ has dimension $e - n_u - n_v + c_{\mathrm{comp}}$, and restricting $P_V$ to $B_V(\ker B_U)$ adds at most $\dim \ker P_V = n_v - r_V$ kernel dimensions, so
+\[
+T \;=\; \dim_K\bigl(\ker(B_U) \cap \ker(\mathcal{E}_V)\bigr) \;\le\; (e - n_u - n_v + c_{\mathrm{comp}}) + (n_v - r_V) \;=\; m - u_0.
+\]
+Since $P_U = B_U \circ \iota_V$ with $\iota_V$ injective, $\dim_K \ker(P_U) = T \le m - u_0$, so $d_k = \dim_K P_U(W_{\le k}(S)) \ge \dim_K W_{\le k}(S) - T \ge (m - b_k^*(S)) - (m - u_0) = u_0 - b_k^*(S)$. Because $b_k^*(S) = R$ for all $R \le k \le r - 1$, splitting the sum at $k = R$ gives the exact single-tail identity~\eqref{eq:universal_kernel_cancel}.
+\end{proof}
+
+\begin{remark}[Necessity of the Pivot Correction and Absence of Contraction Subtraction]
+\label{rem:pivot_and_k22}
+Three concrete witnesses audited in Suite~2 of our verifier illustrate the sharpness of Theorem~\ref{thm:fiber_jacobian}:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Pivot correction and single tail:} On the $4$-leaf star ($n_u = 4, n_v = 1, r = 3, R = 2, u_0 = 3$) with left points $0, e_1, e_2, e_1 + e_2 \in \F_5^3$ and pivot edge at $0$, the contracted circuit $(1, 1, -1)$ and $w = e_3$ yield pivot-corrected vector $P_U c = (-1, 1, 1, -1)^\top$, which annihilates simultaneous translation by $e_3$ on all four vertices, whereas omitting $-B_{U, B} A$ gives $(0, 1, 1, -1)^\top$ whose pairing with the translation is $1 \neq 0$. Moreover, $b_1^* = 3, b_2^* = 2$, so $\Phi_U = 0$ and $\dim_K \mathcal{T}_U^{\mathrm{fib}} = 1 = \Phi_U + (r - R)(u_0 - R)_+$ holds with exact equality.
+\item \emph{Cycle witness $C_{10}$:} On the $10$-edge cycle $C_{10}$ over $\F_3^2$ with pivot edges $\{0, 2, 4\}$ ($m = 7, R = 2, u_0 = 4$), exact pivot-corrected elimination gives $\dim_K \mathcal{T}_U^{\mathrm{fib}} = \sum_{k=1}^1 d_k = 2 \ge \Phi_U = 1$.
+\item \emph{Contraction bound on $\dcl$:} Let $M_E$ be the vector matroid of the joint edge-lift columns $\{(1, u_i, v_j) : (u_i, v_j) \in E\} \subset K^{2r + 1}$, and write $s_E := \dcl(M_E)$ and $s_v := \dcl(M(\widetilde{V}))$. One has $\dcl(\si(M_E / B)) \le s_E$ by Theorem~\ref{thm:duality_contraction}(2), but no stronger additive subtraction $s_E - s_v$ holds in general: on $G = K_{2,2}$ with distinct left and right coordinates in $\F_5^2$, $M_E \cong U_{3,4}$ has $s_E = 2$, $\widetilde{V}$ has $s_v = 2$, and contracting two edges sharing a left vertex leaves a rank-$1$ simplification with $\dcl(\si(M_E / B)) = 1 > 0 = s_E - s_v$.
+\end{enumerate}
+\end{remark}
+
+We conclude this section with the sharp $\F_{16}^4$ configuration showing that circuits of rank $s + 1$ need not generate $\ker(S)$, together with a $9$-point $\F_{11}$ example confirming that $b_k^*(S)$ cannot in general be replaced by purely combinatorial closure-generation counts.
+
+\begin{proposition}[Sharp $\F_{16}^4$ Witness at Circuit Rank $s + 1$]
+\label{prop:pg32_counterexample}
+Let $\F_{16} = \F_2[\alpha]/(\alpha^4 + \alpha + 1)$, and set $S := \PG(3, 2) \cup \{x\} \subset \F_{16}^4$, where $\PG(3, 2) = \F_2^4 \setminus \{0\}$ and $x = (1, \alpha, \alpha^2, \alpha^3)$. Then $S$ is simple of size $m = 16$ and rank $R = 4$ with $\dcl(M(S)) = \dzfb(M(S)) = s = 2$, has circuit counts $(0, 35, 105, 1008)$ at ranks $(1, 2, 3, 4)$, cumulative span dimensions $\dim_{\F_{16}} W_{\le k}(S) = (0, 11, 11, 12)$, and quotient ranks
+\begin{equation}
+\label{eq:pg32_b3}
+b_1^*(S) = 16, \qquad b_2^*(S) = b_3^*(S) = b_{s+1}^*(S) = 5 = R + 1 > R, \qquad b_4^*(S) = 4.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $\{1, \alpha, \alpha^2, \alpha^3\}$ is an $\F_2$-basis of $\F_{16}$, any linear relation $c_0 x + \sum_{j=1}^k c_j p_j = 0$ with $c_0 \in \F_{16}^\times$ and $p_j \in \F_2^4 \setminus \{0\}$ forces the $\F_2$-span of $\{c_1 c_0^{-1}, \dots, c_k c_0^{-1}\}$ to contain $\{1, \alpha, \alpha^2, \alpha^3\}$, whence $k \ge 4$. Thus $x$ lies in no circuit of rank at most $3$. Meanwhile $\PG(3, 2)$ is spanned by its $3$-point lines (circuit rank $2$) down to rank $4$, so $\dim_{\F_{16}} W_{\le 2}(S) = \dim_{\F_{16}} W_{\le 3}(S) = 15 - 4 = 11$, giving $b_2^*(S) = b_3^*(S) = 16 - 11 = 5 > 4$. At rank $4$, $x = e_1 + \alpha e_2 + \alpha^2 e_3 + \alpha^3 e_4$ enters $W_{\le 4}(S)$ and gives $b_4^*(S) = 4$. For the circuit counts, $\PG(3, 2)$ has $\binom{15}{2}/3 = 35$ lines (rank-$2$ circuits); of the $\binom{15}{3} = 455$ triples in $\PG(3, 2)$, $35$ are collinear and each of the remaining $420$ non-collinear triples determines a unique $4$-element circuit (an affine plane), with each $4$-circuit containing $4$ triples, giving $(\binom{15}{3} - 35)/4 = 105$ rank-$3$ circuits. Moreover, $\PG(3, 2)$ has $15 \cdot 14 \cdot 12 \cdot 8 / 4! = 840$ bases. Every basis of $\PG(3, 2)$ extends by $x$ to a unique rank-$4$ circuit of size $5$ (since $x$ lies in no smaller circuit), while the rank-$4$ circuits internal to $\PG(3, 2)$ number $840 / 5 = 168$ (each such $5$-circuit contains $5$ bases, and each basis $B$ of $\PG(3, 2)$ has a unique element $\sum_{b \in B} b \in \PG(3, 2)$ completing it to a $5$-circuit), giving $840 + 168 = 1008$ rank-$4$ circuits in total.
+\end{proof}
+
+\begin{remark}[Linear-Algebraic Quotient Rank vs.\ Combinatorial Closure Count]
+\label{rem:f11_separation}
+The quotient rank $b_k^*(S) = m - \dim_K W_{\le k}(S)$ is a linear-algebraic invariant of the representation $S$ and can be strictly smaller than the minimum number of elements needed to generate $E$ by iterated rank-$\le k$ closures. For instance, on the nine points $(1, x, y) \in \F_{11}^3$ with $(x, y)$ equal to $(9,9)$, $(8,8)$, $(4,4)$, $(8,4)$, $(3,8)$, $(9,1)$, $(3,1)$, $(7,8)$, $(5,10)$, the six collinear triples $\{012, 036, 147, 258, 345, 678\}$ have linearly independent circuit vectors over $\F_{11}$ (verified in Suite~2), so $b_2^*(S) = 9 - 6 = 3$, whereas iterated rank-$2$ closure requires $4$ generators.
+\end{remark}
+
+\section{Quotient-Matroid Duality, Universal Spanning Bounds, and Edmonds Peeling}
+\label{sec:edmonds}
+
+Proposition~\ref{prop:pg32_counterexample} shows that $b_{s+1}^*(S)$ can exceed $R$. Nevertheless, local rank preservation transfers $\dcl(M(S)) = s$ directly to every quotient matroid $\mathcal{M}_k(S)$ for $k \ge s + 1$, immediately unlocking Nelson--Norin's extremal bound across all $k \ge s + 1$.
+
+\begin{theorem}[Local Rank Preservation, Quotient-Matroid Duality, and Universal Spanning Bounds]
+\label{thm:quotient_duality}
+Let $S = \{w_1, \dots, w_m\} \subset K^R$ be a simple $K$-representable matroid on $E = [m]$ with $s = \dcl(M(S)) \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Local rank preservation and claw bound:} For every $k \ge 1$ and every subset $A \subseteq E$ with $|A| \le k + 1$,
+\begin{equation}
+\label{eq:local_rank_pres}
+\rk_{\mathcal{M}_k(S)}(A) \;=\; \rk_S(A).
+\end{equation}
+In particular, $\mathcal{M}_k(S)$ is simple for every $k \ge 1$, and for every $k \ge s + 1$ one has $\dcl(\mathcal{M}_k(S)) \le s$.
+\item \emph{Universal spanning bounds for all $k \ge s + 1$:} Applying Nelson and Norin's extremal bound~\eqref{eq:nelson_norin} to $\mathcal{M}_k(S)$ yields, for every $k \ge s + 1$,
+\begin{equation}
+\label{eq:quotient_duality}
+2 b_k^*(S) \;\le\; m + s, \qquad b_k^*(S) \;\le\; s + \lfloor m / 3 \rfloor, \qquad b_k^*(S)^2 + s\, b_k^*(S) \;\le\; 2 m s.
+\end{equation}
+\item \emph{Single-stage basis-rank fundamental-circuit isolation:} Fix $L \ge 1$ and greedily peel elements of $E$ belonging to a circuit of rank at most $2L$ in the remaining set until no circuit of rank at most $2L$ remains, partitioning $E = D_{2L} \sqcup T_{2L}$ ($d_{2L} := |D_{2L}|$). Each $y \in D_{2L}$ admitting a minimal spanning support $C_y \subseteq T_{2L}$ ($y \in \cl_S(C_y)$) of size $2 \le |C_y| \le L$ has a \emph{unique} such support $C_y$. Forming a graph $G_{\mathrm{low}}$ on $T_{2L}$ with $|E(G_{\mathrm{low}})| \le d_{2L}$ by placing one edge inside each such $C_y$, every independent set $U \subseteq T_{2L}$ of $G_{\mathrm{low}}$ satisfies
+\begin{equation}
+\label{eq:basis_union_power}
+\bigl(\rk_S(U)\bigr)^{L + 1} \;\le\; m\,(s + 1)^{L + 1}.
+\end{equation}
+Hence for any integers $M \ge 1$ and $\Delta_s \ge 1$ with $m M^{L+1} \le (M + 1)^{L+1}$ and $s + 1 + M \le M \Delta_s$, one has $\rk_S(U) \le \seff := s + \Delta_s$ (at $L = \Theta(\sqrt{r \log m})$ and $M = \Theta(L / \log m)$, this yields $\Delta_s = O(1 + s\sqrt{(\log m)/r})$, which specializes to $O(\sqrt{r \log r})$ when $s = O(r)$ and $m = r^{O(1)}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write $\pi_k : K^m \to K^m / W_{\le k}(S)$ for the canonical projection. Since $W_{\le k}(S) \subseteq \ker(S)$, the evaluation map $S$ factors through $\pi_k$, so $\rk_{\mathcal{M}_k(S)}(A) \ge \rk_S(A)$ for all $A \subseteq E$. Conversely, if $|A| \le k + 1$, every dependency $c \in \ker(S|_A)$ is a linear combination of circuit vectors $c^{(C)}$ supported inside $A$; each such circuit has $\rk_S(C) = |C| - 1 \le k$, so $c \in W_{\le k}(S)$, proving $\ker(S|_A) = \ker(\pi_k|_A)$ and~\eqref{eq:local_rank_pres}.
+
+For $k \ge 1$,~\eqref{eq:local_rank_pres} on $|A| \le 2$ implies $\mathcal{M}_k(S)$ is simple. Now suppose $k \ge s + 1$ and $I \subseteq E$ is a closed independent set of $\mathcal{M}_k(S)$ of size $t \ge s + 1$. Pick $I_0 \subseteq I$ of size $s + 1 \le k$. By~\eqref{eq:local_rank_pres}, $\rk_S(I_0) = s + 1$. Since $\dcl(M(S)) = s$, there exists $e \in \cl_S(I_0) \setminus I_0$. Because $|I_0 \cup \{e\}| = s + 2 \le k + 1$,~\eqref{eq:local_rank_pres} yields $\rk_{\mathcal{M}_k(S)}(I_0 \cup \{e\}) = \rk_S(I_0 \cup \{e\}) = s + 1 = \rk_{\mathcal{M}_k(S)}(I_0)$, so $e \in \cl_{\mathcal{M}_k(S)}(I) = I$, contradicting $\mathcal{M}_k(S)$-independence of $I$. Thus $\dcl(\mathcal{M}_k(S)) \le s$.
+
+(2) Let $b := b_k^*(S)$ ($k \ge s + 1$). Applying~\eqref{eq:nelson_norin} to the simple rank-$b$ matroid $\mathcal{M}_k(S)$ on $m$ elements with $\dcl(\mathcal{M}_k(S)) \le s$ writes $b = a_1 + \dots + a_s$ ($a_i \in \Z_{\ge 0}$ differing by at most $1$) with $m \ge \sum_{i=1}^s (2^{a_i} - 1)$. Using the elementary inequalities $2^j - 1 \ge 2j - 1$, $2^j - 1 \ge 3j - 3$, and $2^j - 1 \ge j(j + 1)/2$ (valid for all $j \in \Z_{\ge 0}$), we obtain $m \ge 2b - s$, $m \ge 3b - 3s$, and by Cauchy--Schwarz
+\[
+2m \;\ge\; \sum_{i=1}^s a_i^2 + b \;\ge\; \frac{b^2}{s} + b \quad\Longrightarrow\quad b^2 + s b \;\le\; 2 m s,
+\]
+establishing all three inequalities in~\eqref{eq:quotient_duality}.
+
+(3) If $y \in D_{2L}$ had two distinct minimal supports $C_y, C_y' \subseteq T_{2L}$ of size at most $L$, circuit elimination at $y$ would produce a circuit inside $C_y \cup C_y' \subseteq T_{2L}$ of size at most $2L$ (rank at most $2L - 1$), contradicting the peeling termination condition on $T_{2L}$. Now let $U \subseteq T_{2L}$ be independent in $G_{\mathrm{low}}$ and pick a basis $B_U \subseteq U$ of $M(S)|_U$ ($b := |B_U| = \rk_S(U)$). If $b \le s + 1$,~\eqref{eq:basis_union_power} is trivial. Assume $b \ge s + 2$. Every $y \in \cl_S(B_U) \setminus B_U$ has a unique fundamental circuit $C(y, B_U)$ with support $S_y := C(y, B_U) \cap B_U$, and $|S_y| \ge L + 1$: if $y \in T_{2L} \setminus B_U$ then $|S_y| \ge 2L + 1 > L + 1$, while if $y \in D_{2L}$ and $|S_y| \le L$ then $G_{\mathrm{low}}$ placed an edge inside $S_y \subseteq U$, impossible. Every $(s + 1)$-subset $A \subseteq B_U$ is independent and hence not closed in $M(S)$, so some $y \in \cl_S(A) \setminus A \subseteq \cl_S(B_U) \setminus B_U$ has $S_y \subseteq A$. Each fixed $y$ with $L + 1 \le |S_y| \le s + 1$ lies in at most $\binom{b - L - 1}{s - L}$ subsets of size $s + 1$ (if $s < L$, no such $y$ can exist, contradicting $b \ge s + 2$). Union-bounding over $|\cl_S(B_U) \setminus B_U| \le m - b < m$ yields
+\[
+\binom{b}{s + 1} \;\le\; (m - b)\binom{b - L - 1}{s - L} \;\Longrightarrow\; \left(\frac{b}{s + 1}\right)^{L + 1} \;\le\; \prod_{j=0}^L \frac{b - j}{s + 1 - j} \;<\; m,
+\]
+giving~\eqref{eq:basis_union_power}; the integer contraction to $\seff = s + \Delta_s$ is verified in \texttt{QuotientDuality.lean}.
+\end{proof}
+
+\begin{remark}[Self-Contained Elementary Proofs Without Nelson--Norin]
+\label{rem:elementary_spanning}
+Direct graph-theoretic arguments also prove weaker threshold versions of~\eqref{eq:quotient_duality} without invoking~\eqref{eq:nelson_norin}:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item At $k \ge 2s + 1$, any basis $B_k$ of $\mathcal{M}_k(S)$ contains no rank-$\le 2s + 1$ circuit of $M(S)$, so each $y \in E \setminus B_k$ has at most one rank-$\le (s + 1)$ circuit in $B_k \cup \{y\}$; placing one edge inside each support forms a graph $G_B$ on $B_k$ with $|E(G_B)| \le m - b$ and $\alpha(G_B) \le s$, so Tur\'an's theorem~\cite{turan1941external,caro1979new,wei1981lower} gives $b^2 + s b \le 2 m s$.
+\item At $k \ge s + 3$, contracting a maximum claw $I^*$ ($|I^*| = s$) splits $N' = \si(M(S) / I^*)$ into $m_1$ size-$2$ classes (Type~1) and $m_2$ size-$\ge 3$ classes (Type~2), with $s + 2 m_1 + 3 m_2 \le m$. Two Type-1 classes forming a closed pair in $N'$ must have disjoint fundamental $I^*$-supports $H_{z_1} \cap H_{z_2} = \emptyset$. Peeling rank-$\le 3$ circuits of $N'$ leaves $Z = Z_1 \sqcup Z_2$ ($|Z_i| = n_i \le m_i$); if $n_1 = 0$, $3 n_2 \le 3 m_2 \le m$ immediately gives $b_{s+3}^* \le s + \lfloor m/3 \rfloor$, while if $n_1 \ge 1$, joining non-closed pairs in $Z_1$ yields a graph $G_1$ with $\alpha(G_1) \le s$ and $|E(G_1)| \le m_1 + m_2 - n_1 - n_2$, so Tur\'an and completing the square (\texttt{FiberJacobianSpanning.lean}) again yield $3(n_1 + n_2) \le m$.
+\end{enumerate}
+Note also that on Proposition~\ref{prop:pg32_counterexample} ($S = \PG(3, 2) \cup \{x\}$, $m = 16, R = 4, s = 2$), Theorem~\ref{thm:quotient_duality}(2) yields $b_3^*(S) \le 2 + \lfloor 16/3 \rfloor = 7$, consistent with the exact value $b_3^*(S) = 5 = R + 1$.
+\end{remark}
+
+We now apply Edmonds's matroid intersection theorem~\cite{edmonds1970submodular} (see~\cite[Theorem~41.1]{schrijver2003combinatorial}) to peel $T_{2L}$ against the conflict graph $G_{\mathrm{low}}$.
+
+\begin{theorem}[Degree-$\le 1$ Decomposition and Edmonds Matroid-Intersection Peeling]
+\label{thm:edmonds_peeling}
+Let $S \subset K^R$ be a simple $K$-representable matroid on $m$ elements, and let $E = D_{2L} \sqcup T_{2L}$ ($|D_{2L}| = d_{2L}$) and $G_{\mathrm{low}}$ on $T_{2L}$ ($|E(G_{\mathrm{low}})| \le d_{2L}$) be as in Theorem~\ref{thm:quotient_duality}(3), with every independent set $U$ of $G_{\mathrm{low}}$ obeying $\rk_S(U) \le \seff$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Degree-$\le 1$ deletion:} Repeatedly deleting from $G_{\mathrm{low}}$ any vertex of current degree at least $2$ partitions $T_{2L} = Z \sqcup V_0 \sqcup \bigsqcup_{i=1}^p P_i$, where $|Z| = z$, $V_0$ consists of $n_0$ isolated vertices, $P_1, \dots, P_p$ are disjoint edges in $T_{2L} \setminus Z$, and
+\begin{equation}
+\label{eq:deg1_budget}
+2z + p \;\le\; |E(G_{\mathrm{low}})| \;\le\; d_{2L}.
+\end{equation}
+\item \emph{Edmonds intersection peeling:} Let $\mathcal{P}$ be the partition matroid on $E' := T_{2L} \setminus Z$ taking at most one element from each singleton $\{v\}$ ($v \in V_0$) and at most one endpoint from each edge $P_i$ ($1 \le i \le p$). Then there exists $W^* \subseteq E'$ of rank $R_W := \rk_S(W^*) \in [0, \seff]$ such that for every circuit-rank level $j \ge \max(2L, R_W)$,
+\begin{equation}
+\label{eq:edmonds_two_line}
+2 b_j^*(S) + R_W \;\le\; d_{2L} + 3\seff.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Each deletion into $Z$ removes at least $2$ edges of $G_{\mathrm{low}}$, leaving $p$ disjoint edges, so $2z + p \le |E(G_{\mathrm{low}})| \le d_{2L}$.
+
+(2) Every $\mathcal{P}$-independent subset $U \subseteq E'$ is an independent set of $G_{\mathrm{low}}$, so $\max\{|U| : U \in \mathcal{I}(M(S)|_{E'}) \cap \mathcal{I}(\mathcal{P})\} \le \seff$. By Edmonds's matroid intersection theorem~\cite[Theorem~41.1]{schrijver2003combinatorial}, there exists $W^* \subseteq E'$ with $\rk_S(W^*) + \rk_{\mathcal{P}}(E' \setminus W^*) \le \seff$. If any edge $P_i$ has $|P_i \cap W^*| = 1$, removing its remaining endpoint from $W^*$ leaves $\rk_{\mathcal{P}}(E' \setminus W^*)$ unchanged and cannot increase $\rk_S(W^*)$. Hence we may assume $E' \setminus W^*$ consists of $u_0 \le n_0$ singletons of $V_0$ and $u_2 \le p$ complete edges $P_i$, giving $R_W + u_0 + u_2 \le \seff$ where $R_W := \rk_S(W^*)$.
+
+Choose a basis $B_W \subseteq W^*$ of $M(S)|_{W^*}$ ($|B_W| = R_W$). Every $w \in W^* \setminus B_W$ forms a fundamental circuit with $B_W$ of rank at most $R_W$, and every peeled element of $D_{2L}$ is eliminated in reverse peeling order by a circuit of rank at most $2L$. Hence for every $j \ge \max(2L, R_W)$, the set $Z \cup (E' \setminus W^*) \cup B_W$ spans $\mathcal{M}_j(S)$, yielding $b_j^*(S) \le z + (u_0 + 2 u_2) + R_W$. Doubling and adding $R_W$ (\texttt{EdmondsIntersection.lean}) yields
+\[
+2 b_j^*(S) + R_W \;\le\; (2z + u_2) + 2(R_W + u_0 + u_2) + (R_W + u_2) \;\le\; d_{2L} + 3\seff,
+\]
+since $u_2 \le p$, $2z + p \le d_{2L}$, and $R_W + u_2 \le R_W + u_0 + u_2 \le \seff$.
+\end{proof}
+
+\section{\texorpdfstring{$2$}{2}-Core Feedback Vertex Sets, Centroid-Split Buckets, and Basis-Complement Collapse}
+\label{sec:fvs}
+
+Deleting all vertices of degree $\ge 2$ in Theorem~\ref{thm:edmonds_peeling}(1) discards centers of induced trees such as disjoint $P_3$ paths. We refine that step using a greedy $2$-core feedback vertex set, Jordan tree-centroid splitting with explicit vertex accounting, and a submodular basis-complement collapse.
+
+\begin{theorem}[$2$-Core Feedback Vertex Sets and Centroid-Split $k$-Bucket Telescoping]
+\label{thm:fvs_buckets}
+Let $G = (V, E_G)$ be a simple graph on $N$ vertices and $e$ edges, and let $M(S)$ be a simple $K$-representable matroid on $E \supseteq V$ such that every independent set $U \subseteq V$ of $G$ satisfies $\rk_S(U) \le s$ (writing $s$ for $\seff$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$2$-Core feedback vertex set:} Repeatedly pruning vertices of degree $\le 1$ into an induced forest and deleting into $Z$ a maximum-degree vertex of the surviving $2$-core partitions $V = Z \sqcup F$, where $F = G[V \setminus Z]$ is an induced forest with $e_f := |E(F)|$ edges, $|Z| = z = z_3 + z_2$ ($z_2 \le e_f$), and
+\begin{equation}
+\label{eq:fvs_bounds}
+2z + e_f \;\le\; e, \qquad 3z \;\le\; e.
+\end{equation}
+\item \emph{Jordan centroid splitting and $k$-bucket submodular telescoping:} Write $F = V_0 \sqcup F_+$ where $V_0$ are the isolated vertices of $F$ and $F_+$ has $N_+ := |V(F_+)|$ vertices. For any integer $K \ge 1$, iteratively rooting any component of $F_+$ with at least $K + 1$ vertices and deleting a deepest vertex $v$ whose rooted subtree $T_v$ satisfies $|V(T_v)| \ge K + 1$ produces a centroid set $C_K \subseteq V(F_+)$ of size $z_{\mathrm{cent}} := |C_K|$ satisfying
+\begin{equation}
+\label{eq:centroid_budget}
+(K + 1)\, z_{\mathrm{cent}} \;\le\; N_+,
+\end{equation}
+such that every connected component of $F'_+ := F_+ \setminus C_K$ has at most $K$ vertices. Properly $2$-coloring each component of $F'_+$ into $V(F'_+) = A' \sqcup B'$ with $|B'| \le |A'|$ ($N'_+ := |A'| + |B'| \le N_+ - z_{\mathrm{cent}}$) and greedily packing components by their $A'$-weight into $k \ge 1$ component-aligned buckets $A' = A'_1 \sqcup \dots \sqcup A'_k$, $B' = B'_1 \sqcup \dots \sqcup B'_k$ ensures that every $B'_\ell$ has neighbors only in $A'_\ell$, every $U_\ell := V_0 \cup (A' \setminus A'_\ell) \cup B'_\ell$ is independent in $G$, and $m_{\max} := \max_\ell |A'_\ell|$ obeys $k m_{\max} \le |A'| + k K$. Setting $F_0 := V_0 \cup A'$ ($R_{A'} := \rk_S(F_0) \le s$) and $F_\ell := F_{\ell - 1} \cup B'_\ell$ ($R'_{\mathrm{all}} := \rk_S(V_0 \cup V(F'_+))$), matroid rank submodularity on $F_{\ell - 1}$ and $U_\ell$ telescopes to
+\begin{equation}
+\label{eq:exact_telescope}
+R'_{\mathrm{all}} + \sum_{\ell=1}^k \rk_S\bigl(V_0 \cup (A' \setminus A'_\ell)\bigr) \;\le\; R_{A'} + k s \;\le\; (k + 1) s.
+\end{equation}
+Consequently $r_{\min} := \min_\ell \rk_S(V_0 \cup (A' \setminus A'_\ell))$ obeys $R'_{\mathrm{all}} + k r_{\min} \le (k + 1)s$. Choosing a minimizing index $\ell^*$, for every level $j \ge \max(2L, r_{\min})$ (when $V = T_{2L}$), peeling from $V_0 \cup (A' \setminus A'_{\ell^*})$ leaves $Z \cup C_K \cup B' \cup A'_{\ell^*}$ outside, giving $b_j^*(S) \le z + z_{\mathrm{cent}} + |B'| + m_{\max} + r_{\min}$ and
+\begin{equation}
+\label{eq:larger_side_kbucket}
+2 k\, b_j^*(S) \;\le\; 2 k z + (k + 1) N'_+ + 2 k r_{\min} + 2 k(K + z_{\mathrm{cent}}).
+\end{equation}
+\item \emph{Excess-degree Edmonds coupling and conditional elimination identities (for $V = T_{2L}$):} Assume now that $V = T_{2L}$ and $G = G_{\mathrm{low}}$ arise from the reverse-peeling construction of Theorem~\ref{thm:quotient_duality}(3) (so every element of $E \setminus V = D_{2L}$ is eliminated at circuit rank at most $2L$). Let $Z_+ \subseteq V(F_+)$ be the vertices of degree $\ge 2$ in $F$, so $|Z_+| + N_+ \le 2 e_f$. Applying Theorem~\ref{thm:edmonds_peeling}(2) to the degree-$\le 1$ forest $F \setminus Z_+$ produces $W^* \subseteq F \setminus Z_+$ of rank $R_W \in [0, s]$ ($t := s - R_W$) such that for every $j_1 \ge \max(2L, R_W)$, $b_{j_1}^*(S) + N_+ \le z + s + 2 e_f + t$. Moreover, for any $j_2 \ge \max(2L, R_0)$ ($R_0 := \rk_S(V_0)$) one has $b_{j_2}^*(S) \le z + N_+ + R_0$. If in addition a shared-basis level $j_{\mathrm{sh}} \ge 2L$ satisfies $b_{\mathrm{sh}} + R_0 \le z + 2s$ where $b_{\mathrm{sh}} := b_{j_{\mathrm{sh}}}^*(S)$ (for instance whenever $j_{\mathrm{sh}} \ge \max(2L, s)$, since extending a basis $B_0$ of $V_0$ to bases $B_A$ of $V_0 \cup A$ and $B_B$ of $V_0 \cup B$ for a proper $2$-coloring $V(F_+) = A \sqcup B$ yields $|B_A|, |B_B| \le s$, $|B_A \cup B_B| \le 2s - R_0$, and collapses $V_0 \cup V(F_+)$ at circuit rank at most $s$), eliminating $(e_f, N_+, R_0)$ yields Identity~A:
+\begin{equation}
+\label{eq:identity_A}
+b_{j_2}^*(S) + b_{\mathrm{sh}} + b_{j_1}^*(S) + z \;\le\; 2 e + 3s + t.
+\end{equation}
+Similarly, if $R'_{\mathrm{all}} \ge s + h$, combining~\eqref{eq:larger_side_kbucket} (with $N'_+ \le N_+$) and $b_{j_1}^*(S) + N_+ \le z + s + 2 e_f + t$ eliminates $(e_f, N_+, r_{\min})$ identically to yield Identity~B with explicit centroid overhead $K_{\mathrm{eff}} := K + z_{\mathrm{cent}}$:
+\begin{equation}
+\label{eq:identity_B}
+2 k b_j^*(S) + (k + 1) b_{j_1}^*(S) + (k + 3) z + 2 h \;\le\; 2(k + 1) e + (3k + 1) s + (k + 1) t + 2 k K_{\mathrm{eff}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Each degree-$\ge 3$ deletion removes at least $3$ edges; each degree-$2$ deletion breaks a cycle of the $2$-core and removes $2$ edges while leaving at least one surviving forest edge on that cycle, giving $z_2 \le e_f$ and $3 z_3 + 2 z_2 + e_f \le e$, whence $2z + e_f \le e$ and $3z \le e$.
+
+(2) Each centroid deletion $v \in C_K$ removes the entire rooted subtree $T_v$ of size at least $K + 1$ from the active pool, while every component of $T_v \setminus \{v\}$ has size at most $K$ by deepest choice of $v$, proving~\eqref{eq:centroid_budget} and ensuring every surviving component of $F'_+$ has size at most $K$ (for example, on the star $K_{1,5}$ at $K = 1$, deleting the center gives $z_{\mathrm{cent}} = 1 \le 3$ and five isolated leaves). Greedy $k$-bin packing of components of $A'$-weight at most $K$ keeps $m_{\max} \le m_{\min} + K$, so $k m_{\max} \le |A'| + k K$. Since $F_{\ell - 1} \cup U_\ell = F_\ell$ and $F_{\ell - 1} \cap U_\ell = V_0 \cup (A' \setminus A'_\ell)$, matroid rank submodularity gives $\rk_S(F_\ell) + \rk_S(V_0 \cup (A' \setminus A'_\ell)) \le \rk_S(F_{\ell - 1}) + s$, telescoping to~\eqref{eq:exact_telescope}. Combining $2k|B'| + 2|A'| \le (k + 1) N'_+$ (as $|B'| \le |A'|$) with $k(m_{\max} + z_{\mathrm{cent}}) \le |A'| + k(K + z_{\mathrm{cent}})$ gives~\eqref{eq:larger_side_kbucket}.
+
+(3) Since $\sum_{v \in V(F_+)} \deg_F(v) = 2 e_f$ with $\deg_F(v) \ge 1$ on $V(F_+)$ and $\deg_F(v) \ge 2$ on $Z_+$, we have $|Z_+| + N_+ \le 2 e_f$. Applying Theorem~\ref{thm:edmonds_peeling}(2) to $F \setminus Z_+$ yields $b_{j_1}^*(S) \le z + |Z_+| + u_0 + 2 u_2 + R_W$; adding $N_+$ and using $|Z_+| + N_+ \le 2 e_f$, $R_W + u_0 + u_2 \le s$, and $u_2 \le s - R_W = t$ gives $b_{j_1}^*(S) + N_+ \le z + s + 2 e_f + t$. Eliminations~\eqref{eq:identity_A} and~\eqref{eq:identity_B} are verified in \texttt{FvsBuckets.lean} (Theorems~1--8).
+\end{proof}
+
+\begin{theorem}[Basis-Complement Submodular Collapse, Edgeless Bound, and Conservation Identities]
+\label{thm:basis_complement}
+Let $S \subset K^R$ be a simple $K$-representable matroid on $E = [m]$, and let $G_{\mathrm{low}}$ be a conflict graph on $T \subseteq E$ such that every independent set $U \subseteq T$ of $G_{\mathrm{low}}$ satisfies $\rk_S(U) \le s$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Basis-complement submodular collapse:} Let $I \subseteq T$ be independent in $G_{\mathrm{low}}$ of rank $R_I := \rk_S(I) \le s$, and let $X' \subseteq T \setminus \cl_S(I)$ be independent in $G_{\mathrm{low}}$ of size $q := |X'|$ satisfying $\rk_S(I \cup X') = R_I + q$. Then $W := I \setminus N_{G_{\mathrm{low}}}(X')$ has rank $R_W := \rk_S(W)$ satisfying
+\begin{equation}
+\label{eq:basis_complement_collapse}
+R_W + q \;\le\; s.
+\end{equation}
+Consequently, substituting~\eqref{eq:basis_complement_collapse} yields two direct implications: if $b \le z + m_{AB} + 2q + R_W$ then $b \le z + m_{AB} + s + q$, and if $b + R_0 \le z + s + 3q + R_W$ then $b + R_0 \le z + 2s + 2q$.
+\item \emph{Edgeless-subset filtration bound:} For any subset $T_0 \subseteq E$ with $|E \setminus T_0| = d_0$ and $R_0^* := \rk_S(T_0) \le s$, every element of $T_0$ outside a basis collapses at circuit rank $R_0^*$, yielding
+\begin{equation}
+\label{eq:edgeless_bound}
+\Phi_U(S; u_0) \;\ge\; \max\bigl(0,\, R - \max(1, R_0^*)\bigr)\max(0,\, u_0 - d_0 - R_0^*).
+\end{equation}
+In particular, whenever $T_0 \neq \emptyset$ (so $R_0^* \ge 1$), $\Phi_U(S; u_0) \ge (R - R_0^*)\max(0, u_0 - d_0 - R_0^*) \ge \max(0, R - s)\max(0, u_0 - d_0 - s)$ (whereas at $T_0 = \emptyset$ and $R_0^* = 0$, the sum~\eqref{eq:def_Phi_U} starts at $k = 1$ and contributes $R - 1$ levels, attained with equality on $U_{2,2}$ at $u_0 = 3$).
+\item \emph{Three-shell nested and independent-union polynomial conservation identities:} For arbitrary nonnegative integers $s, \delta_U, h_F, h_2, h_3, h_4, d_2, d_3, d_4, w_G$ with $h_Z := h_2 + h_3 + h_4$, $r := s + \delta_U + h_F + h_Z + w_G$, $R_{\mathrm{all}} := s + h_F$, $R_2 := R_{\mathrm{all}} + h_2$, $R_3 := R_2 + h_3$, $R_G := R_3 + h_4$, $B_0 := r^2 + r s + \delta_U(r + \delta_U)$, $\Sigma_{24} := (h_2 + d_2) + (h_3 + d_3) + (h_4 + d_4)$, and $\Sigma_{34} := (h_3 + d_3) + (h_4 + d_4)$,
+\begin{align}
+\label{eq:3shell_nested}
+&B_0 + 2 r (h_Z + w_G) + \bigl(h_2(d_2 + d_3 + d_4) + h_3(d_3 + d_4) + h_4 d_4\bigr) + r h_F \nonumber \\
+&\quad =\; 2 r^2 + \delta_U(\delta_U + h_Z + w_G) + w_G(h_Z + w_G) + h_2(\Sigma_{24} + R_{\mathrm{all}}) \nonumber \\
+&\qquad\quad + h_3(\Sigma_{34} + R_2) + h_4(h_4 + d_4 + R_3) + w_G R_G.
+\end{align}
+Similarly, for nonnegative integers $x_2, x_3, x_4, b_3, b_4, \gamma, d_B$ with $b_3 + b_4 = \gamma + d_B$, $x_Z := x_2 + x_3 + x_4$, $h_Z := x_Z + \gamma$, $r := s + \delta_U + h_F + h_Z + w_G$, $R_{2*} := R_{\mathrm{all}} + x_2$, $R_{3*} := R_{2*} + x_3$, $R_{4*} := R_{3*} + x_4$, $R_{G*} := R_{4*} + \gamma$, and $\Sigma'_{24} := (x_2 + d_2) + (x_3 + b_3 + d_3) + (x_4 + b_4 + d_4)$, $\Sigma'_{34} := (x_3 + b_3 + d_3) + (x_4 + b_4 + d_4)$,
+\begin{align}
+\label{eq:3shell_iu}
+&B_0 + 2 r (h_Z + w_G) + \bigl(x_2(d_2 + d_3 + d_4) + x_3(d_3 + d_4) + x_4 d_4 + h_Z d_B\bigr) + r h_F \nonumber \\
+&\quad =\; 2 r^2 + \delta_U(\delta_U + h_Z + w_G) + w_G(h_Z + w_G) + x_2(\Sigma'_{24} + R_{\mathrm{all}}) \nonumber \\
+&\qquad\quad + x_3(\Sigma'_{34} + R_{2*}) + x_4(x_4 + b_4 + d_4 + b_3 + R_{3*}) + \gamma(b_3 + b_4 + R_{4*}) + w_G R_{G*}.
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $I$ and $X'$ are independent in $G_{\mathrm{low}}$ and $W = I \setminus N_{G_{\mathrm{low}}}(X')$ has no edges to $X'$, $W \cup X'$ is independent in $G_{\mathrm{low}}$, so $\rk_S(W \cup X') \le s$. Applying matroid rank submodularity to $I$ and $W \cup X'$ ($I \cup (W \cup X') = I \cup X'$, $I \cap (W \cup X') = W$) gives $(R_I + q) + R_W \le R_I + s$, and canceling $R_I$ yields~\eqref{eq:basis_complement_collapse}. Part~(2) follows because $b_k^*(S) \le d_0 + R_0^*$ for all $\max(1, R_0^*) \le k \le R - 1$, giving $\max(0, R - \max(1, R_0^*))$ levels in~\eqref{eq:def_Phi_U} (note that the unpenalized expression $R(m - R - \seff)$ fails in general: on $\PG(3, 2)$ with $R = 4, m = 15, \seff = 4$, $\Phi_U(\PG(3, 2); 11) = 14 < 28$). Part~(3) is proved by direct polynomial expansion (verified in \texttt{BasisComplementCollapse.lean}, Theorems~4--5).
+\end{proof}
+
+\section{Conditional Arithmetic Filtration Envelopes, Quadratic Obstructions, and Balanced All-\texorpdfstring{$r$}{r} Closure}
+\label{sec:balanced}
+
+In this section we study the algebraic filtration system motivated by Sections~\ref{sec:edmonds}--\ref{sec:fvs} as a self-contained conditional system over $\N$. Separating these arithmetic theorems cleanly from the matroid results of Sections~\ref{sec:duality}--\ref{sec:fvs} clarifies both what is unconditionally proved algebraically for all $r \ge 1$ and exactly what bridging derivation from representable matroids remains open (Open Problem~\ref{prob:offdiag_gnz}).
+
+\begin{proposition}[Unrestricted $V$-Side Reduction and Exact $-r^2/12$ and $-r^2/6$ Truncation Deficits]
+\label{prop:deficits_and_vside}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unrestricted $V$-side identity:} For all integers $r \ge 1$, $0 \le s_v \le r_V \le r$, and $r_V \le v_0 \le 2r$, setting $d_V := (v_0 - r_V)(r - s_v)$ yields
+\begin{equation}
+\label{eq:vside_unrestricted}
+d_V + r s_v + r^2 - r v_0 \;=\; (r - r_V)(r - s_v) + (2r - v_0) s_v \;\ge\; 0.
+\end{equation}
+By contrast, the doubled bracket $d_V + r s_v + r r_V + 2 r^2 - 2 r v_0 = r(2r - v_0) + s_v(r + r_V - v_0)$ can be positive when $v_0 > r + r_V$ (e.g.\ $+2$ at $r = 3, r_V = s_v = 1, v_0 = 5$), yet turns strictly negative when $v_0 > r + r_V$ and $s_v$ is sufficiently large (e.g.\ $-54$ at $r = 25, r_V = 15, s_v = 13, v_0 = 48$).
+\item \emph{Exact $-r^2/12$ deficit of linear-in-$h$ nominal truncation:} For $u_0 = 2r, R = r$, $s_1 \in [0, r]$, and $a_g := r - s_1$, define
+\[
+L_{\mathrm{lin}}(r, s_1) \;:=\; \min_{0 \le h \le \min(a_g, s_1)} \max\Bigl(0,\; a_g(2r - s_1) + h\bigl(2\max(0, 2r - 2s_1) - 3r + 2s_1\bigr)\Bigr).
+\]
+For every $k \ge 1$, setting $r = 6k$ and $s_1 = 5k$ ($a_g = k, h = k$) yields $L_{\mathrm{lin}}(6k, 5k) = 7k^2 - 4k^2 = 3k^2 = r^2 / 12$, falling short of the target $r a_g = 6k^2$ by $3k^2 = r^2 / 12$ (giving discrete arithmetic margins $-1$ at the parameter witness $(r, c, n_u, n_v, e, s_E) = (4, 0, 8, 8, 16, 7)$ and $-2, -15, -180$ at $r = 25, 30, 60$ with $c = 1$).
+\item \emph{Exact $-r^2/6$ deficit of pure Tur\'an clique bounds:} For every $k \ge 1$, at $r = 3k, u_0 = 6k, m = 9k, s_1 = 2k$ ($a_g = k$), the maximum of the three expressions $\frac{1}{q(q+1)}\min(q r, (q+1)a_g)\bigl((q+1)u_0 - m - \binom{q+1}{2} s_1\bigr)_+$ ($q \in \{1, 2, 3\}$) equals $\max(k^2, \frac{3}{2} k^2, k^2) = \frac{3}{2} k^2$, falling short of $r a_g = 3 k^2$ by $\frac{3}{2} k^2 = r^2 / 6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $(v_0 - r_V)(r - s_v) + r s_v + r^2 - r v_0 = r^2 - r r_V - r s_v + r_V s_v + 2 r s_v - v_0 s_v = (r - r_V)(r - s_v) + (2r - v_0) s_v \ge 0$ proves~\eqref{eq:vside_unrestricted}; adding $r(r + r_V - v_0)$ gives $r(2r - v_0) + s_v(r + r_V - v_0)$. Parts~(2) and~(3) follow by direct substitution (Suite~5 checks all three parts including $r = 60$, while \texttt{GnzRefutationAndVSide.lean} certifies the auxiliary-variable $V$-side inequality and bipartite combination, the concrete $r \in \{4, 25, 30\}$ nominal refutations, the substituted $-r^2/12$ identity, and the $-r^2/6$ pure-Tur\'an deficit).
+\end{proof}
+
+We next prove exact integer elimination of the auxiliary peeling parameters $(d_L, e_0)$ under the baseline hypothesis $r_U e_0 \le \phi$.
+
+\begin{theorem}[Unclamped Square Cancellation and Rational/Integer $(d_L, e_0)$ Elimination]
+\label{thm:zero_div_elim}
+Suppose $r_U, s_1, h, t, m, u_0, d_L, e_0, \phi \in \N$ satisfy $2h \le s_1$, $t \le s_1$, $d_L + u_0 \le m + e_0$, and $r_U e_0 \le \phi$, and let $A_{\mathrm{clo}}, A_{\mathrm{ac}}, A_{\mathrm{ed}} \in \Q$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unclamped square inequality and linear-in-$h$ identity:} For all $b \le K$ in $\N$ with $q_2 := \min(2h, b)$, one has $4 h K \le q_2(2b - q_2) + 4 h(K - b) + 4 h^2$, and for $a_g = a_{\mathrm{rem}} + h$, $r_U = s_1 + a_g$, $u_0 = u_{\mathrm{rem}} + r_U$,
+\begin{equation}
+\label{eq:linear_h_cancel}
+\bigl(a_g(u_{\mathrm{rem}} + a_g) + 2 h u_0\bigr) + h(2 d_L + 3 s_1 + t + h) \;=\; \bigl(3 h u_0 + a_{\mathrm{rem}}(u_{\mathrm{rem}} + a_{\mathrm{rem}})\bigr) + h(2 d_L + s_1 + t + r_U).
+\end{equation}
+\item \emph{Closure-peeling elimination ($B_{\mathrm{clo}}$):} If $A_{\mathrm{clo}} + 2 e_0(s_1 - h) \le 2\phi + h d_L$, then
+\begin{equation}
+\label{eq:elim_clo}
+A_{\mathrm{clo}} + h u_0 \;\le\; 2\phi + h m.
+\end{equation}
+\item \emph{Anti-clique elimination ($B_{\mathrm{ac}}$):} If $A_{\mathrm{ac}} + (s_1 - 2h) e_0 \le \phi + 2 h d_L$, then
+\begin{align}
+4h \le s_1 &\;\Longrightarrow\; A_{\mathrm{ac}} + 2 h u_0 \;\le\; \phi + 2 h m, \label{eq:elim_ac1} \\
+s_1 \le 4h &\;\Longrightarrow\; r_U(A_{\mathrm{ac}} + 2 h u_0) \;\le\; \bigl(r_U + (4h - s_1)\bigr)\phi + r_U(2 h m). \label{eq:elim_ac2}
+\end{align}
+\item \emph{Excess-coupled Edmonds elimination ($B_{\mathrm{ed}}$):} If $A_{\mathrm{ed}} + 2 e_0(s_1 - t) \le 2\phi + (t + h) d_L$, then
+\begin{align}
+3t + h \le 2 s_1 &\;\Longrightarrow\; A_{\mathrm{ed}} + (t + h) u_0 \;\le\; 2\phi + (t + h) m, \label{eq:elim_ed1} \\
+2 s_1 \le 3t + h &\;\Longrightarrow\; r_U\bigl(A_{\mathrm{ed}} + (t + h) u_0\bigr) \;\le\; \bigl(2 r_U + (3t + h - 2 s_1)\bigr)\phi + r_U\bigl((t + h) m\bigr). \label{eq:elim_ed2}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because every step consists solely of multiplying valid inequalities by nonnegative integers ($h, 2h, t + h, r_U, 4h - s_1, 3t + h - 2 s_1 \ge 0$), adding inequalities, and canceling identical terms from both sides, the proof holds verbatim for arbitrary signed rational quantities $A_{\mathrm{clo}}, A_{\mathrm{ac}}, A_{\mathrm{ed}} \in \Q$ (while \texttt{GnzElementElimination.lean} verifies the natural-number projection $A_{\mathrm{clo}}, A_{\mathrm{ac}}, A_{\mathrm{ed}} \in \N$, to which any rational instance reduces after clearing denominators and transferring negative summands to the right-hand side):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item For~\eqref{eq:elim_clo}, add $h(d_L + u_0) \le h(m + e_0)$ and use $2(s_1 - h) \ge 2h \ge h$ to cancel $h(e_0 + d_L)$.
+\item For~\eqref{eq:elim_ac1}, $4h \le s_1$ gives $s_1 - 2h \ge 2h$; add $2h(d_L + u_0) \le 2h(m + e_0)$ and cancel $2h(e_0 + d_L)$. For~\eqref{eq:elim_ac2}, put $d := 4h - s_1 \ge 0$, so $(s_1 - 2h) + d = 2h$; multiply the sum by $r_U$, add $d \cdot (r_U e_0) \le d \cdot \phi$, and cancel $r_U \cdot 2h(e_0 + d_L)$.
+\item For~\eqref{eq:elim_ed1}, $3t + h \le 2 s_1$ gives $2(s_1 - t) \ge t + h$; add $(t + h)(d_L + u_0) \le (t + h)(m + e_0)$ and cancel $(t + h)(e_0 + d_L)$. For~\eqref{eq:elim_ed2}, put $d := 3t + h - 2 s_1 \ge 0$, multiply by $r_U$, add $d \cdot (r_U e_0) \le d \cdot \phi$, and cancel $r_U(t + h)(e_0 + d_L)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Envelope Instantiation and Baseline Peeling Offset on Actual Matroids]
+\label{rem:u26_offset}
+In Theorem~\ref{thm:zero_div_elim}, substituting the explicit algebraic combinations
+\begin{align*}
+A_{\mathrm{clo}} &:= \tfrac{1}{2} q_2(2 b_{R_0} - q_2) + 2(a_g - h)(u_0 - s_1 - h) + h(2 u_0 - 2 s_1 - t), \\
+A_{\mathrm{ac}} &:= a_g(u_0 - s_1) + h(2 u_0 - s_1 - t - r_U), \\
+A_{\mathrm{ed}} &:= (t + h)(2 u_0 - 2 s_1 - t) + 2(a_g - h)(u_0 - s_1 - h)
+\end{align*}
+into~\eqref{eq:elim_clo}--\eqref{eq:elim_ed2} yields precisely the rational expressions $B_{\mathrm{clo}}, B_{\mathrm{ac}}, B_{\mathrm{ed}}$ of Open Problem~\ref{prob:offdiag_gnz}(2) and their balanced ($u_0 = 2r, m = 3r, r_U = r$) specializations in~\eqref{eq:branchB_hyp}.
+
+On an actual representable matroid $S$ after peeling $d_{2L}$ elements of rank $\le 2L$, the natural peeling excess is $e_0 := (u_0 - (m - d_{2L}))_+ = (d_{2L} + u_0 - m)_+$, which satisfies $d_{2L} + u_0 \le m + e_0$ and gives $(u_0 - b_k^*(S))_+ \ge e_0$ for all $2L \le k \le R - 1$. However, this yields only $\Phi_U(S; u_0) \ge (R - 2L)_+ e_0$ rather than the arithmetic hypothesis $r_U e_0 \le \phi$ of Theorem~\ref{thm:zero_div_elim}. For example, on $U_{2,6}$ over $\F_7$ with $r = R = 2, u_0 = 4, L = 1, d_2 = 4, e_0 = 2$, one has $b_1^* = 6$ and $\Phi_U = 0 < 4 = R e_0$, whereas $(R - 2L)_+ e_0 = 0$. Absorbing this $2L e_0$ boundary offset is part of Open Problem~\ref{prob:offdiag_gnz}(1).
+\end{remark}
+
+We now prove that the exact four-bound integer envelope specialized to balanced parameters ($u_0 = 2r, m = 3r, r_U = r$) forces $\phi \ge r(r - s_1)$ symbolically for every $r \ge 1$.
+
+\begin{theorem}[Conditional All-$r$ Balanced Arithmetic Filtration Closure]
+\label{thm:balanced_master}
+Let $s_1, h, d_a, t, \phi \in \N$ satisfy $h \le s_1$, $t \le s_1$, $a_g := h + d_a$, and $r := s_1 + a_g$. Suppose $\phi$ satisfies either Branch~A:
+\begin{equation}
+\label{eq:branchA_hyp}
+\bigl(2h \le s_1 \implies a_g(r + a_g) + h r \le \phi + 4 h^2\bigr) \;\wedge\; \bigl(s_1 \le 2h \implies a_g(r + a_g) + h r \le \phi + 2 h s_1\bigr),
+\end{equation}
+or Branch~B ($2h \le s_1$ together with the four eliminated inequalities matching $B_{\mathrm{nom}}, B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}}$ of Open Problem~\ref{prob:offdiag_gnz}(2) at $u_0 = 2r, m = 3r, r_U = r, R_0 = 0$):
+\begin{equation}
+\label{eq:branchB_hyp}
+\begin{aligned}
+s_1 \le 2 a_g &\implies a_g(r + a_g) + h a_g \le \phi + h s_1, \\
+4h \le s_1 &\implies a_g(r + a_g) + h a_g \le \phi + h t, \\
+s_1 \le 4h &\implies r\bigl(a_g(r + a_g) + h a_g\bigr) \le \bigl(r + (4h - s_1)\bigr)\phi + r(h t), \\
+\text{(all $2h \le s_1$)} &\implies 2 a_g(r + a_g) + 2 h a_g \le 2\phi + h(r + t), \\
+3t + h \le 2 s_1 &\implies (t + h)(r + 2 a_g) + 2 d_a(r + d_a) \le 2\phi + (t + h) t, \\
+2 s_1 \le 3t + h &\implies r\bigl((t + h)(r + 2 a_g) + 2 d_a(r + d_a)\bigr) \le \bigl(2r + (3t + h - 2 s_1)\bigr)\phi + r(t + h) t.
+\end{aligned}
+\end{equation}
+Then for every $r \ge 1$ and all admissible $(s_1, h, d_a, t)$,
+\begin{equation}
+\label{eq:balanced_master_conclusion}
+\phi \;\ge\; r a_g \;=\; r(r - s_1), \qquad \phi + r(r + s_1) + 2 r^2 \;\ge\; 4 r^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The proof factors into four exact polynomial and concave-quadratic steps over $\N$, formalized across \texttt{GnzDiagonalBranches.lean}, \texttt{GnzDiagonalSub1.lean}, \texttt{GnzDiagonalSub2.lean}, and \texttt{GnzDiagonalMaster.lean} (and composed end-to-end in \texttt{verify\_lean\_multikernel.py}).
+
+\emph{Step 1 (Branch~A):} Write $a_g = h + d_a$. If $s_1 = 2h + d_s \ge 2h$, then $a_g(r + a_g) + h r - (r a_g + 4 h^2) = a_g^2 + h(s_1 + a_g) - 4 h^2 = 3 h d_a + d_a^2 + h d_s \ge 0$. If $2h = s_1 + d_s \ge s_1$, then $a_g(r + a_g) + h r - (r a_g + 2 h s_1) = a_g^2 + h(a_g - s_1) = a_g^2 + h(a_g - 2h + d_s) = 3 h d_a + d_a^2 + h d_s \ge 0$.
+
+\emph{Step 2 (Nominal kink $s_1 \le 2 a_g$ and universal Edmonds upper segment $2 s_1 \le 3t + h$):} In Branch~B, if $s_1 \le 2 a_g$, then $h \le a_g$ implies $a_g^2 + h(a_g - s_1) \ge a_g^2 - h a_g = a_g(a_g - h) \ge 0$, so $r a_g + h s_1 \le a_g(r + a_g) + h a_g \le \phi + h s_1$, giving $r a_g \le \phi$. Assume henceforth $s_1 = 2 a_g + d_1 \ge 2(h + d_a)$. At the denominator kink $3 t = 2 s_1 - h$, substituting $s_1 = 2(h + d_a) + d_1$ into $(2 s_1 + 2h)(s_1 + 9 a_g + h) + 18 d_a(r + d_a) - 18 r a_g$ yields the strictly nonnegative polynomial
+\[
+18 h^2 + 60 h d_a + 62 d_a^2 + 12 h d_1 + 26 d_a d_1 + 2 d_1^2 \;\ge\; 0.
+\]
+At the upper endpoint $t = s_1$, $(s_1 + h)(r + 2 a_g) + 2 d_a(r + d_a) - \bigl((2 a_g + 3 s_1 + h) a_g + (s_1 + h) s_1\bigr) = 2 d_a s_1 + 2 d_a^2 \ge 0$. Because the difference in the last line of~\eqref{eq:branchB_hyp} is concave quadratic in $T = 3t \in [2 s_1 - h, 3 s_1]$, endpoint nonnegativity closes the entire segment $2 s_1 \le 3t + h \le 3 s_1 + h$.
+
+\emph{Step 3 (Branch~B Subcase~1: $4h \le s_1$):} If $t \le a_g$, the second line of~\eqref{eq:branchB_hyp} gives $a_g(r + a_g) + h a_g - (r a_g + h t) = a_g^2 + h(a_g - t) \ge 0$. If $a_g \le t$ and $3t + h \le 2 s_1$, the fifth line of~\eqref{eq:branchB_hyp} is concave quadratic on $T = 3t \in [3 a_g, 2 s_1 - h]$: the upper endpoint holds by Step~2, and at $t = a_g$ the excess equals $d_a r + a_g(a_g + h) + 2 d_a^2 \ge 0$.
+
+\emph{Step 4 (Branch~B Subcase~2: $2 a_g \le s_1 \le 4h$):} Split at $8t \le r$ versus $r \le 8t$.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $8t \le r$ and $7 s_1 \le 5 r$ (i.e.\ $2 s_1 \le 5 a_g$), the fourth line of~\eqref{eq:branchB_hyp} yields $16(2 a_g(r + a_g) + 2 h a_g) - 16(2 r a_g + h(r + t)) \ge 32 a_g^2 + 14 h a_g - 9 h(2 s_1) \ge 32 a_g^2 - 31 h a_g = h^2 + 33 h d_a + 32 d_a^2 \ge 0$.
+\item If $8t \le r$ and $5 r \le 7 s_1$ (i.e.\ $5 a_g \le 2 s_1$), multiplying the branch inequality $(r + (4h - s_1)) a_g + h t \le a_g(r + a_g) + h a_g$ by $r$ and chaining with the third line of~\eqref{eq:branchB_hyp} gives $(r + (4h - s_1))(r a_g) \le (r + (4h - s_1))\phi$, whence $r a_g \le \phi$. To verify $(r + (4h - s_1)) a_g + h t \le a_g(r + a_g) + h a_g$, multiply by $16$ and use $8t \le r$ and $5 a_g \le 2 s_1$:
+\begin{align*}
+16\bigl(a_g(r + a_g) + h a_g + s_1 a_g &- (r + 4h) a_g - h t\bigr) \\
+&\;\ge\; 16 a_g^2 - 50 h a_g + 16 s_1 a_g - 2 h s_1 \\
+&\;\ge\; 16 a_g^2 - 50 h a_g + 14 s_1 a_g + 2 d_a s_1 \\
+&\;\ge\; 51 a_g^2 - 50 h a_g + 5 d_a a_g \;=\; (h + 56 d_a) a_g \;\ge\; 0.
+\end{align*}
+\item If $r \le 8t$ and $3t + h \le 2 s_1$, writing $s_1 = 2 a_g + d_1$ and $4h = s_1 + d_3$ gives $2h = 2 d_a + d_1 + d_3$, under which the lower endpoint $8t = r$ of the fifth line of~\eqref{eq:branchB_hyp} reduces to a nonnegative polynomial in $(d_1, d_a, d_3)$ (\texttt{sub2\_r8\_pair} in \texttt{GnzDiagonalSub2.lean}), while the upper endpoint $3t = 2 s_1 - h$ holds by Step~2, closing $[r/8, (2 s_1 - h)/3]$ by concave interpolation.
+\end{itemize}
+Finally, $r a_g + r(r + s_1) + 2 r^2 = 4 r^2$ gives the second inequality of~\eqref{eq:balanced_master_conclusion}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Summary of conditional all-$r$ algebraic filtration lower bounds verified in Lean~4.37.1 under $s_1 + a + \delta_U = r$ and $B_0 := r^2 + r s_1 + \delta_U(r + \delta_U)$, showing the exact lower bound assumed on $\phi_{\mathrm{alg}}$ in each cited Lean theorem and the resulting constant $c_{\mathrm{norm}}$ in $B_0 + \phi_{\mathrm{alg}} \ge c_{\mathrm{norm}}\, 2 r^2$. (At $\delta_U = 0$, Row~1 assumes $\phi_{\mathrm{alg}} \ge a^2$, matching Proposition~\ref{prop:deficits_and_vside}(3)'s $q = 1$ formula $\frac{1}{2}\min(r, 2a)a$ when $2a \le r$.)}
+\label{tab:quadratic_progression}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Exact Algebraic Lower Bound on $\phi_{\mathrm{alg}}$ & Proved Conclusion & $c_{\mathrm{norm}}$ & Lean~4.37.1 Theorem \\
+\midrule
+$\phi_{\mathrm{alg}} \ge a\bigl(a + \frac{2}{3}\delta_U\bigr)$ & $B_0 + \phi_{\mathrm{alg}} \ge \frac{7}{8}(2r^2)$ & $7/8 = 0.875000$ & \texttt{QuotientDuality.lean} (Thm~4) \\
+$\phi_{\mathrm{alg}} \ge \frac{1}{2}(a + t)(3a + 2\delta_U + R_W)$ ($R_W + t = s_1$) & $B_0 + \phi_{\mathrm{alg}} \ge \frac{31}{32}(2r^2)$ & $31/32 = 0.968750$ & \texttt{EdmondsQuadraticClosure.lean} (Thm~4) \\
+$\phi_{\mathrm{alg}} \ge \frac{1}{3}(s_1 + a)(3a + 2\delta_U + R_W)$ & $B_0 + \phi_{\mathrm{alg}} \ge \frac{95}{96}(2r^2)$ & $95/96 \approx 0.989583$ & \texttt{EdmondsQuadraticClosure.lean} (Thm~3) \\
+Balanced four-bound envelope~\eqref{eq:branchA_hyp}--\eqref{eq:branchB_hyp} ($\delta_U = 0$) & $B_0 + \phi \ge 2 r^2$ & $1 = 1.000000$ & \texttt{GnzDiagonalMaster.lean} (Thm~2) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{openproblem}[Matroid-to-Envelope Derivation and Off-Diagonal All-$r$ Closure]
+\label{prob:offdiag_gnz}
+Two explicit problems remain open to connect Section~\ref{sec:balanced} unconditionally to arbitrary representable matroids and general bipartite circulation graphs:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Matroid-to-envelope derivation:} Derive the four conditional filtration hypotheses of Theorems~\ref{thm:zero_div_elim} and~\ref{thm:balanced_master} directly from arbitrary simple $K$-representable matroids $S$ of rank $R \le r$ on $m = 3r + O(1)$ elements, accounting rigorously for the $(R - 2L)_+ e_0$ baseline offset (Remark~\ref{rem:u26_offset}), the exact filtration level indices of $(B_{\mathrm{nom}}, B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}})$, the regime $R_{\mathrm{all}} < s_1$, and single-edge deletions from $m = 3r + 1$ to $m = 3r$.
+\item \emph{Off-diagonal all-$r$ symbolic closure:} On the admissible integer parameter domain $r \ge 2$, $1 \le u_0, v_0 \le 2r$, $\max(2u_0, 2v_0) \le e \le 4r$, $2B := 2 u_0 + 2 v_0 - e > 2r$, $1 \le r_U \le \min(r, u_0)$, $1 \le r_V \le \min(r, v_0)$, $\max(0, 2 r_U - u_0) \le s_u \le r_U$, $\max(0, 2 r_V - v_0) \le s_v \le r_V$, and $\max(s_u, s_v) \le s_E \le \min(r_U + r_V, B)$, set $s_1 = \min(r_U, (s_E - s_v)_+)$, $s_2 = \min(r_V, (s_E - s_u)_+)$, $d_U = (u_0 - r_U)(r - s_u)$, and $d_V = (v_0 - r_V)(r - s_v)$. For any $(r, u_0, m, r_U, s_1)$ (with $a_g = (r_U - s_1)_+$), define $\Phi^{\mathrm{env}}(r, u_0, m, r_U, s_1)$ to be $r u_0$ if $s_1 = 0$, $(r - r_U)(u_0 - r_U)_+$ if $u_0 \le r_U$ or $r_U = 0$, and otherwise $(r - r_U)(u_0 - r_U)_+$ plus the minimum over $0 \le h \le \min(a_g, s_1)$, $0 \le R_0 \le s_1 - h$, and $0 \le t \le s_1$ of $\max(B_{\mathrm{nom}}, B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}})$ (with $B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}}$ included only when $2h \le s_1$), where $b_{R_0} := (u_0 - 2 s_1 + R_0)_+$, $q_2 := \min(2h, b_{R_0})$, and
+\begin{align*}
+B_{\mathrm{nom}} &:= \bigl(a_g(u_0 - s_1) + h(2 b_{R_0} - u_0 - r_U + 2 s_1)\bigr)_+, \\
+B_{\mathrm{ac}} &:= \frac{r_U\bigl(a_g(u_0 - s_1) + h(4 u_0 - 2m - s_1 - t - r_U)\bigr)}{r_U + (4h - s_1)_+}, \\
+B_{\mathrm{clo}} &:= \frac{q_2(2 b_{R_0} - q_2)}{4} + \frac{h(3 u_0 - m - 2 s_1 - t)}{2} + (a_g - h)(u_0 - s_1 - h), \\
+B_{\mathrm{ed}} &:= \frac{r_U\bigl((t + h)(3 u_0 - m - 2 s_1 - t) + 2(a_g - h)(u_0 - s_1 - h)\bigr)}{2 r_U + (3t + h - 2 s_1)_+}.
+\end{align*}
+Setting $\Phi_U^{\mathrm{env}} := \Phi^{\mathrm{env}}(r, u_0, e - r_V, r_U, s_1)$ and $\Phi_V^{\mathrm{env}} := \Phi^{\mathrm{env}}(r, v_0, e - r_U, r_V, s_2)$, does
+\[
+\max\bigl(d_U + d_V,\ d_V + \Phi_U^{\mathrm{env}},\ d_U + \Phi_V^{\mathrm{env}}\bigr) + r s_E + 2 r^2 \;\ge\; r(2 u_0 + 2 v_0 - e)
+\]
+hold for all $r \ge 2$? Note that exact equality (zero full margin) holds for every $r \ge 2$ along the admissible boundary family $u_0 = v_0 = 2r, e = 4r, r_U = r_V = s_u = s_v = r, s_E = 2r$ (where all three competing terms vanish and both sides equal $4 r^2$), as well as at nontrivial positive-envelope tuples such as $(r, u_0, v_0, e, r_U, r_V, s_u, s_v, s_E) = (3, 6, 6, 12, 3, 3, 2, 2, 4)$ where $d_U = d_V = \Phi_U^{\mathrm{env}} = \Phi_V^{\mathrm{env}} = 3$. In Suite~5 of our verifier, exact reduced exhaustive integer verification (using monotonicity in $R_0 \to 0$, monotonicity in $e \to \max(2u_0, 2v_0)$, and affine endpoint minimization in $s_v$) confirms this inequality with zero failures and exact minimum full margin $0$ across the entire admissible domain for all $2 \le r \le 30$.
+\end{enumerate}
+\end{openproblem}
+
+\section{Reproducibility and Formal Verification Scope}
+\label{sec:verification}
+
+We accompany the paper with two standalone verification artifacts in \texttt{verifiers/} and thirteen standalone zero-explicit-import Lean~4.37.1 modules~\cite{demoura2021lean4} in \texttt{lean\_bundle/\allowbreak closed\_\allowbreak independent\_\allowbreak quotient\_\allowbreak matroids/}.
+
+\paragraph{Scope of the Lean~4.37.1 Arithmetic Certificates.}
+The thirteen Lean modules ($51$ exported theorems, $2{,}980$ total lines, $2{,}659$ active non-comment lines, $95$--$243$ active lines per leaf) use only implicit \texttt{Init} with zero explicit imports and literal empty axiom footprint \texttt{[]}. Every leaf, the end-to-end conditional composition \texttt{composed\_\allowbreak conditional\_\allowbreak balanced\_\allowbreak all\_r}, and two concrete kernel-checked interface regressions (\texttt{regression\_\allowbreak b72\_\allowbreak anticlique\_\allowbreak tuple\_\allowbreak ok} at $(r, s_1, h, d_a, t, \phi) = (4, 3, 1, 0, 0, 5)$ and \texttt{regression\_\allowbreak b5\_\allowbreak nominal\_\allowbreak tuple\_\allowbreak ok} at $(5, 3, 1, 1, 1, 14)$) are checked by \texttt{verify\_\allowbreak lean\_\allowbreak multikernel.py} across four verification passes spanning three independent kernel implementations: \texttt{lean} (Lean~4.37.1 C++ kernel), \texttt{leanchecker-paranoid} (Lean paranoid C++ replay stage), \texttt{con-leche --verified} (a formally verified external Lean kernel), and \texttt{nanoda\_bin} (an external Rust kernel configured with \texttt{permitted\_axioms = []}), together with planted-fault checks (rejecting \texttt{sorryAx} and custom axioms in \texttt{nanoda\_bin}, and corrupted proof terms in both \texttt{con-leche --verified} and \texttt{nanoda\_bin}) and explicit checks that every target theorem name appears in the exported NDJSON.
+
+Crucially, these Lean modules certify the \emph{discrete arithmetic, inductive recurrence, variable-elimination, and polynomial inequalities} underlying our proofs (Table~\ref{tab:lean_modules}). They do \emph{not} formalize general matroid axiomatics, finite-field representability, quotient vector spaces, graph theory, or algebraic varieties; those geometric and combinatorial arguments are proved in Sections~\ref{sec:duality}--\ref{sec:fvs} and independently audited in Python. Likewise, in \texttt{GnzRefutationAndVSide.lean}, Theorem~1 verifies the concrete refutation margins directly from \texttt{nominalLinearTrunc} and certifies the symbolic $-r^2/12$ identity upon substituting $L_{\mathrm{lin}}(6k, 5k) = 3k^2$ (whose minimization is proved in Proposition~\ref{prop:deficits_and_vside}(2) and checked numerically in Suite~5), while Theorem~3 proves the unrestricted $V$-side inequality and bipartite combination in auxiliary natural-number difference variables rather than exporting the signed integer identity~\eqref{eq:vside_unrestricted} directly; similarly, \texttt{MatroidContraction.lean} checks the exact cross-multiplied static/dynamic ratios for Table~\ref{tab:sparse_paving} and the elementary arithmetic step $r \le 2q + 1 \implies r < 2(1 + q)$.
+
+\begin{table}[t]
+\centering
+\caption{Thirteen zero-explicit-import Lean~4.37.1 arithmetic modules (\texttt{permitted\_axioms = []}) verified across four checking passes by \texttt{verifiers/verify\_lean\_multikernel.py}.}
+\label{tab:lean_modules}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Leaf Module & Total & Active & Thms & Arithmetic Scope Verified (\texttt{[]}) \\
+\midrule
+\texttt{MatroidContraction.lean} & $245$ & $211$ & $8$ & Hitting, $2^t-1$ doubling, Table~\ref{tab:sparse_paving} ratios, ordering-drop steps \\
+\texttt{FiberJacobianSpanning.lean} & $197$ & $172$ & $4$ & Abel sum, kernel subtraction, Type-1/2 square completion, $2b_k^* \le m+s$ \\
+\texttt{QuotientDuality.lean} & $214$ & $188$ & $4$ & Consecutive-integer Tur\'an, integer power contraction, $7/8$ floor \\
+\texttt{EdmondsIntersection.lean} & $114$ & $95$ & $4$ & Degree-$\le 1$ budget, $2b + R_W \le d_{2L} + 3\seff$, concave identity \\
+\texttt{EdmondsQuadraticClosure.lean} & $226$ & $202$ & $4$ & $t=0, s_1$ SOS, $95/96$ crossover, all-$R_W$ $31/32$ closure \\
+\texttt{FvsBuckets.lean} & $269$ & $226$ & $8$ & $2$-Core FVS, centroid-accounted $k$-bucket bounds, Identities~A \& B \\
+\texttt{BasisComplementCollapse.lean} & $265$ & $238$ & $5$ & Submodular cancellation $R_W + q \le s$, $3$-shell nested \& IU identities \\
+\texttt{GnzRefutationAndVSide.lean} & $258$ & $234$ & $3$ & Auxiliary-variable $V$-side bound, substituted $-r^2/12$ \& $-r^2/6$ deficits \\
+\texttt{GnzElementElimination.lean} & $264$ & $241$ & $4$ & Unclamped square, exact integer $(d_L, e_0)$ elimination laws \\
+\texttt{GnzDiagonalBranches.lean} & $251$ & $229$ & $3$ & Universal kink $t_k$, upper $B_{\mathrm{ed}}$ segment, Branch~A all-$r$ \\
+\texttt{GnzDiagonalSub1.lean} & $221$ & $204$ & $1$ & Conditional Branch~B Subcase~1 ($4h \le s_1$) all-$r$ \\
+\texttt{GnzDiagonalSub2.lean} & $261$ & $243$ & $1$ & Conditional Branch~B Subcase~2 ($s_1 \le 4h$) all-$r$ \\
+\texttt{GnzDiagonalMaster.lean} & $195$ & $176$ & $2$ & Exact $B_{\mathrm{nom}}$ kink $s_1 \le 2 a_g$, conditional balanced all-$r$ assembly \\
+\midrule
+\textbf{Total (13 leaves)} & $2{,}980$ & $2{,}659$ & $51$ & \textbf{\texttt{[]}} across all $4$ passes + composed master \& 2 regressions \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Standalone Python Verification (\texttt{python3 -O}).}
+Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak closed\_\allowbreak independent\_\allowbreak quotient\_\allowbreak matroids.py} executes five deterministic, standard-library-only suites without relying on \texttt{assert} or wall-clock thresholds and records full receipts in \texttt{verifiers/\allowbreak closed\_\allowbreak independent\_\allowbreak quotient\_\allowbreak matroids\_\allowbreak receipt.json}:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Suite~1:} Verifies $\dcl \le \dzfb \le \dcl + 1$, Nelson--Norin's bound~\eqref{eq:nelson_norin}, $2R \le n + \dcl$, and the maximum-claw-first ordering cost bound of Lemma~\ref{lem:inductive_cost} across $316$ representable matroids over $\F_2, \F_3, \F_5$ plus $5$ sharp witnesses ($321$ constrained maximum-claw-first checks, $661$ non-empty contractions tracked separately from $59$ rank-$0$ contractions; $40$ applicable general-$n$ checks of~\eqref{eq:all_rank_drop} with $s \le r - 1$, split explicitly into $10$ strictly positive lower-bound checks with $(n - r - 1)(r - s - 1) > 0$ and $30$ boundary zero-RHS checks, alongside $26$ refined $n = 2r + 1$ checks of~\eqref{eq:refined_drop}, all $26$ strictly positive), sharpness on $\PG(1..3, 2)$, $\AG(3, 2)$, and punctured $\AG(3, 2)$, $360$ nonempty hitting-complement families, and exhaustive static-versus-dynamic sparse-paving enumeration across $r \in \{2, 3, 4, 5\}$ (saving explicit block lists and maximizing orderings).
+\item \emph{Suite~2:} Verifies Jacobi's adjugate formula across $96$ polynomial matrices over $\F_2, \F_3, \F_5, \F_{17}$ ($48$ forced singular at $t = 0$ by equal constant-term rows, $65$ singular at $t = 0$ in total, and $2$ identically singular over $\F_p[t]$), $B_U^\top$-kernel cancellation across $5$ fixed graphs $\times 24$ trials, exact pivot-corrected fiber-Jacobian tensors on the $4$-leaf star and $C_{10}$ ($\dim \mathcal{T} = \text{Abel} = 2 \ge \Phi_U = 1$), the $K_{2,2}$ refutation of $s_{U \mid V} \le s_E - s_v$, the $9$-point $\F_{11}$ separation ($b_2^* = 3$ vs.\ closure count $4$), and exact $\F_{16}$ circuit-vector elimination on $\PG(3, 2) \cup \{x\}$.
+\item \emph{Suite~3:} Constructs exact linear-algebra quotient matroids $\mathcal{M}_k(S)$ across $46$ matroids ($39{,}330$ subset-rank agreements, $53$ quotient-duality and Nelson--Norin all-$k \ge s + 1$ checks), the $\AG(4, 2)$ support witness, and $92$ end-to-end Edmonds peeling checks including $2$ nontrivial witnesses with $b_j^* > R$ ($b_4^* = 8 > 7$ with $R_W = 4$, and $b_4^* = 9 > 8$ with $R_W = 3$).
+\item \emph{Suite~4:} Verifies $2$-core FVS bounds on $300$ graphs, Jordan centroid splitting on $K_{1,5}$ ($C_1 = \{0\}$) and $300$ FVS forests, $132$ genuine graph-aligned centroid-split $k$-bucket submodular telescopes implementing Theorem~\ref{thm:fvs_buckets}(2)'s exact pre-centroid $V_0$ convention (including $24$ dense conflict-graph fixtures where the independent-set rank cap $\seff < R$ is strictly restrictive), $628$ basis-complement collapses, the $\PG(3, 2)$ refutation ($14 < 28$), $4{,}625$ exhaustive checks of the repaired edgeless-subset bound~\eqref{eq:edgeless_bound} across all subsets $T_0 \subseteq E$ including $T_0 = \emptyset$ on $U_{2,2}$, and separate $500$-tuple checks of both~\eqref{eq:3shell_nested} and~\eqref{eq:3shell_iu}.
+\item \emph{Suite~5:} Verifies all truncation refutations ($-r^2/12, -r^2/6, -54, +2$), the $U_{2,6}$ baseline offset, both repaired Python--Lean interface tuples $(r = 4, s_1 = 3, h = 1, d_a = 0, t = 0, \phi = 5)$ and $(r = 5, s_1 = 3, h = 1, d_a = 1, t = 1, \phi = 14)$, $169{,}135$ unrestricted $V$-side tuples, $272{,}237$ balanced $r \le 55$ tuples ($15{,}833$ nominal Branch~A threshold checks at $R_0 = (s_1 - 2h)_+$ and $256{,}404$ Branch~B full-envelope checks at $R_0 = 0$, verifying exact two-sided pointwise equivalence on all $256{,}404$ Branch~B tuples: every $\lceil \Phi^{\mathrm{env}} \rceil$ satisfies the Branch~B Lean hypotheses and every positive $\lceil \Phi^{\mathrm{env}} \rceil - 1$ is rejected), and the exact reduced exhaustive check of Open Problem~\ref{prob:offdiag_gnz}(2) across all admissible tuples for $2 \le r \le 30$ ($4{,}598{,}618$ reduced U-side checks, $11{,}003$ two-side fallbacks, exact minimum full margin $0$, with all $29$ instances of the all-$r$ zero-term equality family and $7$ nontrivial full-margin-zero witnesses verified under the full three-term maximum).
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

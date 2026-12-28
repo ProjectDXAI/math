@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper13}
+T.~J. Barton.
+\newblock Curve-fiber reduction, tame arrangement cohomology vanishing, and the
+  unconditional multi-limb tower beyond $p^{5/16}$ on \texttt{secp256k1}.
+\newblock Preprint,
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/13_curve_fiber_cohomology_tower},
+  2026.
+
+\bibitem{barton2026paper16}
+T.~J. Barton.
+\newblock Log-free binary {Schatten} bounds, antipodal {Brascamp--Lieb}
+  symmetrization, dual-{Fourier} cube slicing, and concrete multi-quadrillion
+  depth-2 threshold lower bounds on \texttt{secp256k1}.
+\newblock Preprint,
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/16_antipodal_brascamp_lieb_quotient_towers_and_secp256k1_gates},
+  2026.
+
+\bibitem{caro1979new}
+Yair Caro.
+\newblock New results on the independence number.
+\newblock Technical report, Tel-Aviv University, 1979.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{dipasquale2025geometric}
+Michael DiPasquale, Jessica Sidman, and Will Traves.
+\newblock Geometric aspects of the {Jacobian} of a hyperplane arrangement.
+\newblock {\em International Mathematics Research Notices}, 2025(13):rnaf172,
+  2025.
+\newblock arXiv:2209.04929.
+
+\bibitem{edmonds1970submodular}
+Jack Edmonds.
+\newblock Submodular functions, matroids, and certain polyhedra.
+\newblock In {\em Combinatorial Structures and Their Applications}, pages
+  69--87. Gordon and Breach, 1970.
+
+\bibitem{falk2002lineclosed}
+Michael~J. Falk.
+\newblock Line-closed matroids, quadratic algebras, and formal arrangements.
+\newblock {\em Advances in Applied Mathematics}, 28(2):250--271, 2002.
+\newblock arXiv:math/0010167.
+
+\bibitem{hartshorne1977algebraic}
+Robin Hartshorne.
+\newblock {\em Algebraic Geometry}, volume~52 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, 1977.
+
+\bibitem{nelson2021smallest}
+Peter Nelson and Sergey Norin.
+\newblock The smallest matroids with no large independent flat.
+\newblock {\em The Electronic Journal of Combinatorics}, 28(1):P1.31, 2021.
+\newblock arXiv:1909.02045.
+
+\bibitem{oxley2011matroid}
+James Oxley.
+\newblock {\em Matroid Theory}, volume~21 of {\em Oxford Graduate Texts in
+  Mathematics}.
+\newblock Oxford University Press, 2nd edition, 2011.
+
+\bibitem{pendavingh2015number}
+Rudi Pendavingh and Jorn van~der Pol.
+\newblock On the number of matroids compared to the number of sparse paving
+  matroids.
+\newblock {\em The Electronic Journal of Combinatorics}, 22(2):P2.51, 2015.
+
+\bibitem{schrijver2003combinatorial}
+Alexander Schrijver.
+\newblock {\em Combinatorial Optimization: Polyhedra and Efficiency}, volume~24
+  of {\em Algorithms and Combinatorics}.
+\newblock Springer, 2003.
+
+\bibitem{turan1941external}
+Paul Tur{\'a}n.
+\newblock On an extremal problem in graph theory.
+\newblock {\em Matematikai {\'e}s Fizikai Lapok}, 48:436--452, 1941.
+\newblock In Hungarian, with German summary.
+
+\bibitem{wei1981lower}
+Victor~K. Wei.
+\newblock A lower bound on the stability number of a simple graph.
+\newblock Technical Report TM 81-11217-9, Bell Laboratories, 1981.
+
+\bibitem{yuzvinsky1993first}
+Sergey Yuzvinsky.
+\newblock The first two obstructions to the freeness of arrangements.
+\newblock {\em Transactions of the American Mathematical Society},
+  335(1):231--244, 1993.
+
+\end{thebibliography}
