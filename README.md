@@ -28,8 +28,9 @@
   <a href="papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.pdf">Paper XXIII (Sextic j=0 Trigonal Pryms, Weyl Maximality &amp; Cardano-Lucas ODEs)</a> ·
   <a href="papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.pdf">Paper XXIV (Resonance Arithmetic Whitney Numbers &amp; Root-Lattice Bounds)</a> ·
   <a href="papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/main.pdf">Paper XXV (Closed-Independent Duality, Quotient Matroids &amp; Edmonds Intersection)</a> ·
+  <a href="papers/26_partial_overlap_tau_hgj_and_four_pillar_pair_anatomy/main.pdf">Paper XXVI (Partial-Overlap tau-HGJ &amp; Four-Pillar Elliptic Pair Anatomy)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (6,651 Theorems · 4 Stages)</a><br>
+  <a href="lean_bundle/">Lean 4 (6,691 Theorems · 4 Stages)</a><br>
   <a href="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml"><img src="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml/badge.svg" alt="Verify Lean 4 and Certificates"></a>
   <a href="https://arxiv.org/abs/2612.29654"><img src="https://img.shields.io/badge/arXiv-2612.29654-B31B1B?style=flat" alt="arXiv 2612.29654"></a>
   <a href="https://arxiv.org/abs/2612.29781"><img src="https://img.shields.io/badge/arXiv-2612.29781-B31B1B?style=flat" alt="arXiv 2612.29781"></a>
@@ -68,6 +69,7 @@
 | **XXIII. Sextic Character Autocorrelations on Elliptic Curves with $j = 0$: Trigonal Prym Threefolds, Weyl Galois Maximality, and Cardano-Lucas Differential Systems**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 17 pages (`math.NT, math.AG, cs.SC, cs.LO`)<br>[PDF](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.pdf) · [Download](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.pdf?raw=1) · [TeX](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.tex) · [Summary](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/README.md) · [Verifier](verifiers/verify_sextic_prym_lucas_odes.py) | **7 standalone zero-import Lean 4.37.1 leaves** (`1,575` active lines, max `248 <= 250`, `25` exported declarations, `100%` empty axiom footprint `[]` in [`lean_bundle/sextic_prym_lucas_odes/`](lean_bundle/sextic_prym_lucas_odes/)) + exact $\mathbb{Z}[\zeta_6]$ Python verifier (`~8.6s`): smooth genus-6 double cover $C_6^{\mathrm{quot}} \to C_3^{\mathrm{quot}}$ isolating $3$-dimensional Prym $P_Q$ with $A_6^{(D)}(Q) = -\operatorname{Tr}(\operatorname{Frob}_p \mid H^1(P_Q))$ (`12,376` shifts), explicit $2$-torsion splitting $P_{(a,0)} \sim E_Q^+ \times A_Q^-$, and distinguished $a = 0$ reduction to $-a_p(E_{108 D}) - (3/p)$; unconditional $W(C_3)$ Weyl absolute-simplicity criterion (cf. Chai-Oort & Howe-Zhu) certifying `15` CM threefolds on $E_7$ (`14` $p$-rank `3`, `1` $p$-rank `2`) with 3-prime cycle certificates; and characteristic-0 $2 \times 2$ Cardano-Lucas ODEs yielding fixed-precision $\mathbb{Z}/p^4\mathbb{Z}$ $14 \times 14$ BGS recovery ($p > 144$) |
 | **XXIV. Arithmetic Whitney Numbers of the Resonance Arrangement via Primitive Plucker Heights and Root-Lattice Bounds**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 21 pages (`math.CO, math.MG, math.NT, cs.LO`)<br>[PDF](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.pdf) · [Download](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.pdf?raw=1) · [TeX](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.tex) · [Summary](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/README.md) · [Verifier](verifiers/verify_resonance_whitney_root_lattices.py) | **7 standalone zero-import Lean 4.37.1 leaves** (`1,191` active lines, max `245 <= 250`, `32` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/resonance_whitney_root_lattices/`](lean_bundle/resonance_whitney_root_lattices/)) + pure-Python verifier (`~49s`, incl. rank-5 orbit enumeration): all-dimension primitive Plucker-height Stirling expansions $W_{m,h}(n)$ for ranks $m = 2, 3, 4$ and initial $m = 5$ ($W_5(6) = 28{,}875$, $W_5(7) = 4{,}735{,}983$, permanent rank-3 dominance $W_{3,2}(n) > W_{3,1}(n)$ for $n \ge 8$, rank-4 growth rates $11^n, 13^n, 16^n$, and $j_{\max}(4, 2) = 13$ via `30` $P_3 \sqcup K_2$ covers); sharp four-block crossing bound $N_M(S) \le \frac{3}{4} M^2 (M - \delta)$; root-sublattice determinant floor $\det(\Lambda)^2 \ge c + 1$ in $A_{r-1}$; and projected covering radius $\rho(P_W \mathbb{Z}^r)^2 \le \min((r^2-1)/(12r), d/6)$ |
 | **XXV. Closed-Independent Duality, Quotient-Matroid Circuit Filtrations, and Edmonds Intersection Bounds for Representable Matroids**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 23 pages (`math.CO, cs.DM, math.AG`)<br>[PDF](papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/main.pdf) · [Download](papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/main.pdf?raw=1) · [TeX](papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/main.tex) · [Summary](papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/README.md) · [Verifier](verifiers/verify_closed_independent_quotient_matroids.py) | **13 standalone zero-import Lean 4.37.1 arithmetic leaves** (`2,659` active lines, max `243 <= 250`, `51` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/closed_independent_quotient_matroids/`](lean_bundle/closed_independent_quotient_matroids/)) + stdlib-only Python verifier (`~18s`): sharp closed-independent vs. zero-free-basis sandwich $d_{\mathrm{cl}}(M) \le d_{\mathrm{zfb}}(M) \le d_{\mathrm{cl}}(M) + 1$, contraction-hitting $\tau(\mathcal{F}_J) \ge k$, static vs. dynamic sparse-paving separation at $r = 4, 5$ ($44/23$ vs. $2339/690$; $150/61$ vs. $9497/2135$), and all-rank inductive ordering drop $\Delta_{\max}^{(r)}(M) \ge (n - r - 1)(r - s - 1)$ ($r(r - s - 1) + (r - s)$ at $n = 2r + 1$); pivot-corrected characteristic-free fiber-Jacobian local codimension and $\mathrm{PG}(3,2)\cup\{x\} \subset \mathbb{F}_{16}^4$ ($b_3^* = 5 > 4$); local rank preservation and Nelson-Norin quotient spanning bounds ($2b_k^* \le m + s$, $b_k^* \le s + \lfloor m/3 \rfloor$, $(b_k^*)^2 + s b_k^* \le 2ms$ for all $k \ge s + 1$); Edmonds intersection peeling ($2b_j^* + R_W \le d_{2L} + 3s_{\mathrm{eff}}$), 2-core FVS + Jordan centroid $k$-bucket submodular telescoping, basis-complement collapse ($R_W + q \le s_{\mathrm{eff}}$), and conditional balanced all-$r$ symbolic closure plus off-diagonal envelope verification ($r \le 30$, exact min full margin `0`) |
+| **XXVI. Partial-Overlap Representation-Tree Reductions and a Four-Pillar Complexity Anatomy of Non-Homomorphic Elliptic Pair Predicates**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 18 pages (`cs.CC, cs.DS, math.NT, math.CO`)<br>[PDF](papers/26_partial_overlap_tau_hgj_and_four_pillar_pair_anatomy/main.pdf) · [Download](papers/26_partial_overlap_tau_hgj_and_four_pillar_pair_anatomy/main.pdf?raw=1) · [TeX](papers/26_partial_overlap_tau_hgj_and_four_pillar_pair_anatomy/main.tex) · [Summary](papers/26_partial_overlap_tau_hgj_and_four_pillar_pair_anatomy/README.md) · [Verifier](verifiers/verify_tau_hgj_four_pillar_anatomy.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`823` active lines, max `233 <= 250`, `40` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/tau_hgj_four_pillar_anatomy/`](lean_bundle/tau_hgj_four_pillar_anatomy/)) + deterministic Python verifier (`~5.4s`): non-heuristic $\tau$-HGJ reduction ($\alpha < 2 \implies E_{\mathrm{HGJ}}(\alpha) = \alpha/(8(c_r + \alpha c_u)) < 1/2$) and pure 1D progression-grid optimum $\tau_{\mathrm{grid}}^*(\alpha) = (2 - \alpha)/(4 - \alpha)$ with live smooth-order control up to $n = 36$; separated Forster sign-rank ($\min(\rho, 1-\rho)L/\|W\|_{\mathrm{op}}$) vs. Linial-Shraibman $\gamma_2^\infty$ ($2\rho(1-\rho)L/\|W\|_{\mathrm{op}}$) and boundary-free `MOD_ADD` sign-rank $\le 3$; linear Expander Mixing wire bound ($2\rho(1-\rho)L^2/\|W\|_{\mathrm{op}}$) and exact bitset $K_{4,4}$-free Zarankiewicz separation on live $256$-bit `secp256k1` at $L = 512$ ($5{,}422.67$--$5{,}531.33 > 5{,}163$ dyadic UB); small-prime $\mathbb{F}_2/\mathbb{F}_3/\mathbb{F}_5/\mathbb{F}_7$ full rank vs. $\mathrm{IP}_2$ ($\rk_{\mathbb{F}_2} = 9$) and EYM bounded-entry rigidity; commutative-ring quartic slope-discriminant identity $D = \lambda^4 - 6x_R\lambda^2 - 8y_R\lambda - (3x_R^2 + 4a)$ forcing general polynomial degree $\ge \min(|S_X|, \lceil(|E(\mathbb{F}_p)| - 6)/8\rceil)$ (exact sharp multiplicity $8$ across all $10{,}636$ fiber pairs on $E_0(\mathbb{F}_{10477})$), universal $N$-torsion vanishing, `secp256k1` Kummer $p - 1 = 564{,}522 \cdot q_{237}$, and exact 12-class taxonomy ($10$ eliminated vs. $\mathcal{C}^* = \mathcal{C}_1^* \cup \mathcal{C}_2^*$) |
 
 ---
 
@@ -75,7 +77,7 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (457 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (475 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
@@ -100,8 +102,9 @@ ProjectDXAI/math/
 │   ├── 22_quartic_and_octic_character_autocorrelations_j1728/
 │   ├── 23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/
 │   ├── 24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/
-│   └── 25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/
-├── lean_bundle/                               # 127 zero-import Lean 4.37.x modules (6,600 theorems)
+│   ├── 25_closed_independent_duality_quotient_matroids_and_edmonds_intersection/
+│   └── 26_partial_overlap_tau_hgj_and_four_pillar_pair_anatomy/
+├── lean_bundle/                               # 146 zero-import Lean 4.37.x modules (6,691 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
 │   ├── plucker_channels/                      # 3 modules: PluckerQuartic, DynamicalChannels, CauchyLoewnerHLCP
@@ -125,9 +128,10 @@ ProjectDXAI/math/
 │   ├── quartic_octic_j1728/                   # 6 leaves: CyclotomicEight..RationalSquareAndInvolutions (Paper XXII, 37 [] theorems)
 │   ├── sextic_prym_lucas_odes/                # 7 leaves: CardanoWronskian..WeylGaloisAndHoweZhuSimplicity (Paper XXIII, 25 [] decls)
 │   ├── resonance_whitney_root_lattices/       # 7 leaves: FourBlock..RootSublatticeDeterminantFloor (Paper XXIV, 32 [] theorems)
-│   └── closed_independent_quotient_matroids/  # 13 leaves: MatroidContraction..GnzDiagonalMaster (Paper XXV, 51 [] theorems)
+│   ├── closed_independent_quotient_matroids/  # 13 leaves: MatroidContraction..GnzDiagonalMaster (Paper XXV, 51 [] theorems)
+│   └── tau_hgj_four_pillar_anatomy/           # 6 leaves: TauHGJReduction..AlgorithmicTaxonomy (Paper XXVI, 40 [] theorems)
 ├── verifiers/                                 # Deterministic multi-ring verifiers + 4-stage multi-kernel Lean replay harness
-│   ├── run_all.py                             # Single-command runner for all 140 Lean modules and 24 Python verifiers
+│   ├── run_all.py                             # Single-command runner for all 146 Lean modules and 25 Python verifiers
 │   ├── verify_multikernel.py                  # Independent 4-kernel audit (lean, paranoid, con-leche, nanoda_bin)
 │   └── verify_*.py                            # Individual paper certificate verifiers + JSON verification receipts
 ├── certificates/                              # Monic weight-graded Groebner staircase JSON bases (graph0..4.json)
@@ -162,13 +166,13 @@ ProjectDXAI/math/
 
 ## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `140` modules (`6,651` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `146` modules (`6,691` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
 
 ```bash
-# Replay all 140 zero-import Lean 4 modules + all 24 Python verifiers in one command
+# Replay all 146 zero-import Lean 4 modules + all 25 Python verifiers in one command
 python3 verifiers/run_all.py
 
-# Also replay all 140 modules across 4 verification stages (planted-fault tested)
+# Also replay all 146 modules across 4 verification stages (planted-fault tested)
 python3 verifiers/verify_multikernel.py
 
 # Or run the deterministic Python certificate suite alone (requires sympy & numpy)

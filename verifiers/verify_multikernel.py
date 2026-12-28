@@ -53,11 +53,12 @@ LEAN_PATTERNS = [
     "lean_bundle/sextic_prym_lucas_odes/*.lean",
     "lean_bundle/resonance_whitney_root_lattices/*.lean",
     "lean_bundle/closed_independent_quotient_matroids/*.lean",
+    "lean_bundle/tau_hgj_four_pillar_anatomy/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
 # standard Lean prelude axioms (propext / Classical.choice / Quot.sound); zero custom axioms
-# and zero sorryAx anywhere. All other 133 modules (including 100% of Papers III, VI..XXV)
+# and zero sorryAx anywhere. All other 139 modules (including 100% of Papers III, VI..XXVI)
 # enforce literal `permitted_axioms = []` in nanoda_bin.
 STANDARD_AXIOM_MODULES = {
     "lean_bundle/CurveSections.lean",

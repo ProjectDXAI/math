@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Partial-Overlap Representation-Tree Reductions and a Four-Pillar Complexity Anatomy of Non-Homomorphic Elliptic Pair Predicates},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\rankpm}{\operatorname{rank}_{\pm}}
+\newcommand{\mc}{\operatorname{mc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cO}{\mathcal{O}}
+
+\title{\Large\textbf{Partial-Overlap Representation-Tree Reductions and a Four-Pillar}\\
+\Large\textbf{Complexity Anatomy of Non-Homomorphic Elliptic Pair Predicates}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paper~X (Open Problem~1) established that the absence of a group homomorphism is not the root obstruction to overcomplete representation filtering on prime-order elliptic curves, and asked whether any non-homomorphic pair-acceptance locus admits sub-quadratic $o(L^2)$ pair generation on a genus-$1$ curve. We resolve both the combinatorial reduction threshold and the fine-grained matrix-algebraic anatomy of this question.
+
+First, we prove a non-heuristic partial-overlap representation-tree reduction ($\tau$-HGJ) for $n$-bit short-interval discrete logarithms in any cyclic group $G$ of prime order $N > 2^n$: combining random sign-flip rebalancing, fixed-sign binary-sum injectivity, unconditional linearity of expectation over random translations, and a Paley--Zygmund second-moment survival bound under an explicit pairwise autocorrelation ceiling $\mathcal{E}_\Pi \le C\rho^2$, any implicit pair filter running in $O(L^\alpha + L^2\rho)$ with $\alpha < 2$ yields total complexity $\tilde{O}(C^2 \cdot 2^{E_{\mathrm{HGJ}}(\alpha) n})$ with closed-form exponent $E_{\mathrm{HGJ}}(\alpha) = \alpha / (8(c_r + \alpha c_u)) < 1/2$ for every $\alpha \in [1, 2)$, where $c_r = 1 - H(1/4) > 0$ (certified by $2^4 < 3^3$) and $c_r + 2 c_u = 1/2$. Specializing the four private blocks to contiguous bit intervals decomposes the filter into pure one-dimensional progression grids with exact closed-form optimal overlap $\tau_{\mathrm{grid}}^*(\alpha) = (2 - \alpha)/(4 - \alpha)$ and exponent $E_{\mathrm{grid}}(\alpha) = 1/2 - c_r \tau_{\mathrm{grid}}^*(\alpha) < 1/2$.
+
+Second, we establish a four-pillar complexity anatomy of the $L \times L$ indicator matrix $M_\Pi$ and projective chord coordinates $(N, D)$ of any elliptic pair predicate of empirical density $\rho \in (0, 1)$ with centered matrix $W = M_\Pi - \rho J$: (1)~separating the weighted minimum-magnitude Forster sign-rank lower bound $\rankpm(2 M_\Pi - J) \ge \min(\rho, 1 - \rho) L / \|W\|_\op$ from the Linial--Shraibman factorization-norm and margin-complexity bound $\min(\gamma_2, \mc) \ge \gamma_2^\infty \ge 2\rho(1-\rho)L / \|W\|_\op$, contrasted against an exact boundary-free sign-rank $\le 3$ trigonometric realization of modular addition; (2)~proving both the linear Expander Mixing monochromatic rectangle wire lower bound $W_0(M_\Pi), W_1(M_\Pi) \ge 2\rho(1-\rho)L^2 / \|W\|_\op$ and unbalanced $K_{s+1,t+1}$-free (plus sharpened nonempty) Zarankiewicz wire bounds; (3)~small-prime $\F_q$-rank, two-dimensional Walsh--Hadamard flatness, and Eckart--Young--Mirsky bounded-entry real rigidity $s \ge E_{\mathrm{tail}}(W, r)/B^2$; and (4)~an exact commutative-ring monic degree-$4$ chord slope-discriminant identity $D(P, R - P) = \lambda^4 - 6 x_R \lambda^2 - 8 y_R \lambda - (3 x_R^2 + 4a)$, forcing every nonzero homogeneous or non-homogeneous bivariate test $F(N, D) = 0$ over $\F_p$ to obey $\deg(F) \ge \min(|S_X|, \lceil (|E(\F_p)| - 6)/8 \rceil)$, alongside a universal functorial $N$-torsion vanishing theorem and the exact Kummer smooth-part factorization $p - 1 = 564{,}522 \cdot q_{237}$ on \texttt{secp256k1}.
+
+Third, we audit twelve explicit algorithmic families and prove that Pillars~1--4 partition them into ten eliminated families and strictly two surviving branches $\cC^* = \cC_1^* \cup \cC_2^*$: heavy global Bohr/Fourier modes on $\Z/N\Z$ ($\cC_1^*$) and non-monotone, high-rank, rigid direct-sum circuit compression ($\cC_2^*$), which shares its empirical matrix universality class with scalar modular products $\mathbf{1}[a_i b_j \bmod p < \rho p]$ at $p \gg L^2$. On live $256$-bit \texttt{secp256k1} up to $L = 512$ ($262{,}144$ pairs per predicate), exact arbitrary-precision bitset search certifies all sixteenth-density elliptic predicates $K_{4,4}$-free, pushing their Zarankiewicz wire lower bounds ($5{,}422.67$ to $5{,}531.33$) strictly above the constructive dyadic cover upper bound ($5{,}163$) for modular addition, while exhaustive evaluation over all $10{,}636$ chord pairs of a fiber on $E_0(\F_{10477})$ attains exact multiplicity $8$. All core algebraic, combinatorial, ring-theoretic, and $256$-bit arithmetic theorems ($40$ exported theorems across $6$ zero-explicit-import leaves, $823$ active lines) are machine-verified in Lean~4.37.1 with literal empty axiom footprint \texttt{[]}.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Computational Complexity (\texttt{cs.CC}); Data Structures and Algorithms (\texttt{cs.DS}); Number Theory (\texttt{math.NT}); Combinatorics (\texttt{math.CO}).
+\end{center}
+
+\section{Introduction}
+\label{sec:intro}
+
+In the representation method of Howgrave-Graham and Joux~\cite{howgravegraham2010generic} and Becker, Coron, and Joux~\cite{becker2011improved}, breaking the generic $2^{n/2}$ meet-in-the-middle barrier for $n$-bit modular subset sum proceeds by creating $R_1 = 2^{\Omega(n)}$ redundant representations $s = s^{(1)} + s^{(2)}$ of the target and filtering intermediate partial sums $s^{(1)}$ onto a congruence class modulo $M \approx R_1$ before colliding left and right lists. On a prime-order elliptic curve $E_0(\F_p)$ such as \texttt{secp256k1} ($Y^2 = X^3 + 7$ over $p = 2^{256} - 2^{32} - 977$, prime group order $N$), no non-trivial group homomorphism $E_0(\F_p) \to \Z/M\Z$ exists for $1 < M < N$. Yet Paper~X~\cite{barton2026paper10} observed that homomorphism absence is \emph{not} the root obstruction at the top level of a representation tree: because the left partial sum $P^{(1)} + R$ and the complementary right partial sum $T + R - P^{(2)}$ are literally the \emph{same} group element whenever $P^{(1)} + P^{(2)} = T$, any arbitrary indicator predicate $\Pi : E_0(\F_p) \to \{0, 1\}$ filters both sides consistently. Open Problem~1 of Paper~X asked whether any non-homomorphic pair-acceptance locus can achieve sub-quadratic $o(L^2)$ pair generation on a genus-$1$ curve.
+
+This paper supplies both the exact threshold theorem explaining why \emph{any} sub-quadratic exponent $\alpha < 2$ suffices and a four-pillar complexity anatomy mapping the exact mathematical barriers confronting every candidate architecture for achieving $\alpha < 2$. Our main contributions fall into four parts.
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact $\alpha < 2$ Partial-Overlap Representation-Tree Reductions (Section~\ref{sec:tauhgj}).}
+In Theorem~\ref{thm:tau_hgj} we prove a non-heuristic reduction from $n$-bit bounded-interval discrete logarithms in any cyclic group $G$ of prime order $N > 2^n$ to an implicit pair filter for a single non-homomorphic predicate $\Pi$ of density $\rho$. Using random sign-flip masks $\sigma \in \{0,1\}^{J_1 \cup J_2}$ to handle arbitrary unbalanced keys, fixed-sign binary-sum injectivity (Lemma~\ref{lem:fixed_sign_inj}), unconditional linearity of expectation over random translations $R_{\mathrm{rand}} \in G$, and a Paley--Zygmund plus Markov survival bound under an explicit pairwise autocorrelation ceiling $\mathcal{E}_\Pi(U) \le C \rho^2$, any pair filter running in $O(L^\alpha + K_{\mathrm{out}})$ with $\alpha \in [1, 2)$ solves the discrete logarithm in $\tilde{O}(C^2 \cdot 2^{E_{\mathrm{HGJ}}(\alpha) n})$ time with closed-form exponent
+\[
+E_{\mathrm{HGJ}}(\alpha) \;=\; \frac{\alpha}{8\bigl(c_r + \alpha c_u\bigr)} \;=\; \frac{\alpha}{2\alpha + 4 c_r(2 - \alpha)} \;<\; \frac{1}{2},
+\]
+where $c_r = 1 - H(1/4) \approx 0.188722 > 0$ (certified by $2^4 < 3^3$) and $c_u = H(1/4)/2 - 1/4$ satisfy $c_r + 2 c_u = 1/2$. In Theorem~\ref{thm:1d_grid}, specializing the four private bit blocks to contiguous intervals decomposes the filter into pure one-dimensional arithmetic progression grids with exact closed-form rational optimal overlap $\tau_{\mathrm{grid}}^*(\alpha) = (2 - \alpha)/(4 - \alpha)$ (independent of $H(1/4)$!) and strict sub-half exponent $E_{\mathrm{grid}}(\alpha) = 1/2 - c_r \tau_{\mathrm{grid}}^*(\alpha) < 1/2$. We validate the exact tree mechanics and sign-flip rebalancing on live smooth-order $j = 0$ curves from $n = 16$ through $n = 36$ ($2^{36} = 68.7\text{B}$ keys), explicitly noting that smooth-order divisors yield a subgroup filter (where Pohlig--Hellman also applies), whereas Theorems~\ref{thm:tau_hgj}--\ref{thm:1d_grid} require zero homomorphism on prime-order curves.
+
+\item \textbf{Pillars~1--3: Sign-Rank, $\gamma_2^\infty$, Spectral/Zarankiewicz Wire Bounds, $\F_q$-Rank, and Real Rigidity (Sections~\ref{sec:pillar1}--\ref{sec:pillar3}).}
+For any binary indicator matrix $M_\Pi \in \{0, 1\}^{L \times L}$ with empirical density $\rho = N_1/L^2 \in (0, 1)$, sign matrix $S = 2 M_\Pi - J$, and centered matrix $W = M_\Pi - \rho J$, we prove cleanly separated lower bounds:
+\begin{align}
+\rankpm(S) &\;\ge\; \frac{\min(\rho, 1 - \rho)\, L}{\|W\|_\op}, \label{eq:intro_forster}\\
+\min\bigl(\gamma_2(S),\, \mc(S)\bigr) &\;\ge\; \gamma_2^\infty(S) \;\ge\; \frac{2\rho(1 - \rho)\, L}{\|W\|_\op}, \label{eq:intro_gamma2}\\
+\min\bigl(W_0(M_\Pi),\, W_1(M_\Pi)\bigr) &\;\ge\; \frac{2\rho(1 - \rho)\, L^2}{\|W\|_\op}, \label{eq:intro_eml}
+\end{align}
+where $W_0, W_1$ are the monochromatic zero- and one-rectangle cover wire complexities. Notice why distinguishing~\eqref{eq:intro_forster} from~\eqref{eq:intro_gamma2} is essential: for $\rho < 1/2$, $\gamma_2^\infty$ enjoys the sharper $2\rho(1-\rho)$ numerator from $\|W\|_1$, whereas Forster's radial-balancing proof for $\rankpm$ uses $\min_{i,j}|W_{ij}| = \min(\rho, 1-\rho)$ (coinciding with $2\rho(1-\rho)$ at $\rho = 1/2$), and $\gamma_2(S) \le \sqrt{L}$ can be far smaller than $\rankpm(S) = \Theta(L)$ on generic matrices. We complement~\eqref{eq:intro_forster} with a boundary-free trigonometric proof that modular addition $\mathbf{1}[(a_i + b_j)\bmod p < T]$ has $\rankpm \le 3$ for every $1 \le T \le p - 1$ (Proposition~\ref{prop:mod_add_sr3}), and complement~\eqref{eq:intro_eml} with unbalanced $K_{s+1,t+1}$-free and sharpened nonempty-rectangle Zarankiewicz wire bounds (Theorem~\ref{thm:zarankiewicz}). In Pillar~3 (Section~\ref{sec:pillar3}), we prove the Eckart--Young--Mirsky bounded-entry real rigidity lower bound $s \ge E_{\mathrm{tail}}(W, r)/B^2$ and show why the binary inner-product control $\mathrm{IP}_2$ survives Pillars~1--2 yet collapses in Pillar~3 via $\rk_{\F_2} = \log_2 L$.
+
+\item \textbf{Pillar~4: Commutative-Ring Chord Slope-Discriminant Rigidity and Functorial Torsion Vanishing (Section~\ref{sec:pillar4}).}
+For any short Weierstrass curve $E: Y^2 = X^3 + a X + b$ over a field of characteristic $\neq 2$ and any affine target $R = (x_R, y_R) \in E(\F_p) \setminus \{\cO\}$, we prove that the chord denominator $D(P, R - P) = (x(R - P) - x(P))^2$ satisfies the exact monic degree-$4$ polynomial identity in the chord slope $\lambda$:
+\begin{equation}
+\label{eq:intro_quartic}
+D(P, R - P) \;=\; \lambda^4 - 6 x_R \lambda^2 - 8 y_R \lambda - (3 x_R^2 + 4a).
+\end{equation}
+Consequently, $D$ is at most $8$-to-$1$ on the equal-sum chord fiber $\cF_R$, taking at least $\lceil (|E(\F_p)| - 6)/8 \rceil$ distinct nonzero values (Theorem~\ref{thm:nonhomog_degree}). This upgrades projective square-homogeneity from homogeneous forms to \emph{arbitrary} (possibly non-homogeneous) nonzero polynomials $F(N, D) \in \F_p[N, D]$, forcing $\deg(F) \ge \min(|S_X|, \lceil (|E(\F_p)| - 6)/8 \rceil)$ where $|S_X| = \frac{1}{2}\rho N$ on odd-order curves. Alongside this, we prove a universal functorial torsion-vanishing theorem (Theorem~\ref{thm:functorial_vanish}) eliminating scalar-preserving maps from $N$-torsion groups such as canonical lifts $E_0(\Z_p)[N]$ into $N$-torsion-free targets, and certify the exact \texttt{secp256k1} Kummer factorization $p - 1 = 2 \cdot 3 \cdot 7 \cdot 13441 \cdot q_{237}$ ($564{,}522 < 2^{20}$).
+
+\item \textbf{Exact 12-Class Taxonomy $\cC^* = \cC_1^* \cup \cC_2^*$, Live $256$-Bit Audits, and Zero-Axiom Lean~4.37.1 Verification (Sections~\ref{sec:taxonomy}--\ref{sec:repro}).}
+Pillars~1--4 partition twelve explicitly defined algorithmic classes into ten eliminated families and strictly two surviving branches $\cC^* = \cC_1^* \cup \cC_2^*$ (Theorem~\ref{thm:taxonomy}). Live $256$-bit \texttt{secp256k1} experiments up to $L = 512$ ($262{,}144$ pairs per predicate) certify all sixteenth-density elliptic predicates $K_{4,4}$-free ($W_1^{\mathrm{Zar}} \in [5{,}422.67, 5{,}531.33] > 5{,}163 = W_1^{\mathrm{UB}}(\mathrm{MOD\_ADD})$), confirm full small-prime ranks across $\F_2, \F_3, \F_5, \F_7$, and show that all $10{,}636$ chord pairs in a fiber on $E_0(\F_{10477})$ satisfy~\eqref{eq:intro_quartic} with exact sharp maximum multiplicity $8$ ($3{,}289$ distinct $D$-values). We emphasize honestly that our taxonomy does \emph{not} prove $\cC^* = \emptyset$ and makes no conditional $\mathrm{SETH}$ or $\mathrm{OV}$ hardness claim for elliptic discrete logarithms; rather, it isolates $\cC_1^*$ and $\cC_2^*$ as the exact remaining algorithmic frontier.
+\end{enumerate}
+
+\section{Partial-Overlap Representation-Tree Reductions (\texorpdfstring{$\tau$}{tau}-HGJ and 1D Grids)}
+\label{sec:tauhgj}
+
+Let $G = \langle g \rangle$ be a cyclic group of prime order $N > 2^n$ (written additively), and let $T = [k]g$ for an unknown $n$-bit integer $k = \sum_{i=0}^{n-1} k_i 2^i \in \{0, \dots, 2^n - 1\}$. Padding $k$ with at most three zero bits (at an $O(1)$ constant-factor cost, provided $N > 2^{n+3}$) allows us to assume $4 \mid n$ and $n \ge 12$. Fix an overlap parameter $\tau \in (0, 1)$ such that $b_p := (1 - \tau)n / 4 \in \Z_{\ge 1}$ and $b_j := \tau n / 2 \in 4 \Z_{\ge 1}$ (rounding any real target $\tau^* \in (0, 1)$ to the nearest multiple of $8/n$ alters $b_j$ by at most $4$ bits and changes the asymptotic complexity by at most a constant factor), and partition $\{0, \dots, n - 1\}$ into four disjoint private blocks $I_{11}, I_{12}, I_{21}, I_{22}$ of size $b_p$ and two disjoint shared overlap blocks $J_1, J_2$ of size $b_j$, so $4 b_p + 2 b_j = n$.
+
+\begin{definition}[Implicit Non-Homomorphic Pair Filter]
+\label{def:pair_filter}
+Let $\Pi : G \to \{0, 1\}$ be an indicator predicate with acceptance set $S_\Pi = \{P \in G : \Pi(P) = 1\}$ and exact group density $\rho = |S_\Pi| / N \in (0, 1)$. An \emph{implicit pair filter} for $\Pi$ with exponent $\alpha \in [1, 2]$ is an algorithm that, given two lists $A, B \subset G$ of size $|A| = |B| = L$ (or, in the 1D progression-grid model, two arithmetic progressions $A = \{P_0 + [i] g_1 : 0 \le i < L\}$ and $B = \{Q_0 + [j] g_2 : 0 \le j < L\}$), outputs all pairs $(a, b) \in A \times B$ satisfying $a + b \in S_\Pi$ in time $O(L^\alpha + K_{\mathrm{out}})$ (up to $\operatorname{poly}(\log N)$ factors), where $K_{\mathrm{out}} = |\{(a, b) \in A \times B : a + b \in S_\Pi\}|$.
+\end{definition}
+
+\begin{lemma}[Fixed-Sign Binary-Sum Injectivity]
+\label{lem:fixed_sign_inj}
+Let $N > 2^n$ and let $\sigma \in \{0, 1\}^n$ be any fixed sign-flip vector, defining signed basis points $S'_i := (-1)^{\sigma_i} [2^i] g \in G$ for $0 \le i < n$. Then the map $\psi_\sigma : \{0, 1\}^n \to G$ given by $\psi_\sigma(x) = \sum_{i=0}^{n-1} x_i S'_i$ is injective.
+\end{lemma}
+
+\begin{proof}
+Suppose $x, y \in \{0, 1\}^n$ with $x \neq y$, and let $j_0 = \min\{i : x_i \neq y_i\}$. Put $\Delta := \sum_{i=0}^{n-1} (x_i - y_i)(-1)^{\sigma_i} 2^i \in \Z$. Since $x_i - y_i = 0$ for $i < j_0$ and $|x_{j_0} - y_{j_0}| = 1$, writing $\Delta = \pm (2q + 1) 2^{j_0}$ for an integer $q$ shows $\Delta \neq 0$ (verified in Lean as \texttt{odd\_times\_pow2\_ne\_zero}). Moreover, $|\Delta| \le \sum_{i=0}^{n-1} 2^i = 2^n - 1 < N$. Because $g$ has order $N$, $\psi_\sigma(x) - \psi_\sigma(y) = [\Delta]g \neq \cO$.
+\end{proof}
+
+\begin{lemma}[Binary Entropy Gap and Closed-Form Denominator Identity]
+\label{lem:entropy_cancel}
+Let $H(p) = -p\log_2 p - (1-p)\log_2(1-p)$ be binary entropy, $h_{1/4} := H(1/4) = 2 - \frac{3}{4}\log_2 3$, $c_r := 1 - h_{1/4}$, and $c_u := \frac{1}{2} h_{1/4} - \frac{1}{4}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item $c_r > 0$ (equivalently $h_{1/4} < 1$, certified by $2^4 = 16 < 27 = 3^3$) and $c_r + 2 c_u = 1/2$.
+\item For every $\alpha \in [1, 2)$, the optimal $\tau$-HGJ overlap $\tau_{\mathrm{HGJ}}^*(\alpha) := \frac{\frac{1}{2} - \frac{\alpha}{4}}{c_r + \alpha c_u}$ lies strictly in $(0, 1)$, satisfies the exact balance $\alpha(\frac{1}{4} + c_u \tau_{\mathrm{HGJ}}^*(\alpha)) = \frac{1}{2} - c_r \tau_{\mathrm{HGJ}}^*(\alpha)$, and evaluates to
+\begin{equation}
+\label{eq:ehgj_closed}
+E_{\mathrm{HGJ}}(\alpha) \;=\; \frac{\alpha}{8(c_r + \alpha c_u)} \;=\; \frac{\alpha}{2\alpha + 4 c_r(2 - \alpha)} \;<\; \frac{1}{2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $3^3 = 27 > 16 = 2^4$, taking $\log_2$ gives $\frac{3}{4}\log_2 3 > 1$, so $h_{1/4} = 2 - \frac{3}{4}\log_2 3 < 1$ and $c_r = 1 - h_{1/4} > 0$. Immediately $c_r + 2 c_u = (1 - h_{1/4}) + (h_{1/4} - 1/2) = 1/2$. Multiplying by $4$:
+\begin{equation}
+\label{eq:denom_id}
+4(c_r + \alpha c_u) \;=\; 4 c_r + \alpha(1 - 2 c_r) \;=\; \alpha + 2 c_r (2 - \alpha).
+\end{equation}
+For $\alpha \in [1, 2)$ we have $2 - \alpha > 0$ and $c_r > 0$, hence $4(c_r + \alpha c_u) > \alpha$. Furthermore, $2 - \alpha \le 1 \le \alpha < 4(c_r + \alpha c_u)$, so $0 < \tau_{\mathrm{HGJ}}^*(\alpha) = \frac{2 - \alpha}{4(c_r + \alpha c_u)} < 1$. Finally,
+\[
+\frac{1}{2} - c_r \tau_{\mathrm{HGJ}}^*(\alpha)
+= \frac{2(c_r + \alpha c_u) - c_r(2 - \alpha)}{4(c_r + \alpha c_u)}
+= \frac{\alpha(c_r + 2 c_u)}{4(c_r + \alpha c_u)}
+= \frac{\alpha}{8(c_r + \alpha c_u)}
+= \frac{\alpha}{2\alpha + 4 c_r(2 - \alpha)} < \frac{1}{2},
+\]
+and the left branch $\alpha(\frac{1}{4} + c_u \tau_{\mathrm{HGJ}}^*(\alpha))$ equals the same expression by definition of $\tau_{\mathrm{HGJ}}^*(\alpha)$.
+\end{proof}
+
+To state the reduction without heuristic assumptions, define for any finite set $U \subset G$ of size $R_1 \ge 2$ the normalized off-diagonal autocorrelation of a predicate $\Pi$ of density $\rho = |S_\Pi|/N$:
+\begin{equation}
+\label{eq:autocorr}
+\mathcal{E}_\Pi(U) \;:=\; \frac{1}{R_1 (R_1 - 1)} \sum_{\substack{u, u' \in U \\ u \neq u'}} \frac{\bigl|S_\Pi \cap (S_\Pi + u - u')\bigr|}{N}.
+\end{equation}
+Observe by Parseval's identity on $G$ that
+\[
+\mathcal{E}_\Pi(U) \;=\; \rho^2 + \frac{1}{R_1(R_1-1) N^2} \sum_{\xi \neq 0} \bigl|\widehat{\mathbf{1}_{S_\Pi}}(\xi)\bigr|^2 \left(\left|\sum_{u \in U} \chi_\xi(u)\right|^2 - R_1\right)
+\;\le\; \rho^2 + \frac{\Phi_\Pi^2 (N - R_1)}{(R_1 - 1) N^2},
+\]
+where $\Phi_\Pi := \max_{\xi \neq 0} |\widehat{\mathbf{1}_{S_\Pi}}(\xi)|$ and we used $\sum_{\xi \neq 0} |\sum_{u \in U} \chi_\xi(u)|^2 = R_1(N - R_1)$. Hence $\mathcal{E}_\Pi(U) \le C \rho^2$ holds with $C = 1 + o(1)$ for a random set of density $\rho$ and holds unconditionally with $C \le 2$ whenever $\Phi_\Pi \le \sqrt{\rho^2 N (R_1 - 1)}$ (i.e., whenever $\Pi$ does not lie in the heavy-Fourier branch $\cC_1^*$).
+
+\begin{theorem}[Non-Heuristic Partial-Overlap $\tau$-HGJ Reduction]
+\label{thm:tau_hgj}
+Let $G = \langle g \rangle$ have prime order $N > 2^n$, let $k \in \{0, \dots, 2^n - 1\}$ be arbitrary, and suppose we are given an implicit pair filter (Definition~\ref{def:pair_filter}) with exponent $\alpha \in [1, 2)$ for a predicate $\Pi : G \to \{0, 1\}$ of density $\rho = |S_\Pi|/N \in [R_1^{-1}, 2 R_1^{-1}]$, where $R_1 = \binom{b_j/2}{b_j/4}^2 = \tilde{\Theta}(2^{\frac{1}{2}\tau n})$ at $\tau = \tau_{\mathrm{HGJ}}^*(\alpha)$ (rounded to the nearest admissible multiple of $8/n$). Assume that on the set $U$ of $R_1$ valid left partial sums, $\Pi$ satisfies the pairwise autocorrelation bound $\mathcal{E}_\Pi(U) \le C \rho^2$ for some $C \ge 1$. Then $k$ is recovered with constant probability in worst-case time
+\begin{equation}
+\label{eq:tau_hgj_time}
+\tilde{O}\!\left(C^2 \cdot n \cdot 2^{E_{\mathrm{HGJ}}(\alpha) n}\right), \qquad E_{\mathrm{HGJ}}(\alpha) = \frac{\alpha}{8(c_r + \alpha c_u)} < \frac{1}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Random sign-flip rebalancing).}
+Draw a uniformly random mask $\sigma \in \{0, 1\}^n$ supported on $J_1 \cup J_2$. Set $S'_i := (-1)^{\sigma_i} [2^i] g$ and $T' := T - \sum_{i : \sigma_i = 1} [2^i] g$. Writing $k'_i := k_i \oplus \sigma_i \in \{0, 1\}$, we have $k'_i (-1)^{\sigma_i} = k_i - \sigma_i$ for every $i$, so $\sum_{i=0}^{n-1} k'_i S'_i = T'$. Because $\sigma|_{J_1}$ and $\sigma|_{J_2}$ are independent uniform strings in $\{0, 1\}^{b_j}$, the transformed blocks $k'|_{J_1}$ and $k'|_{J_2}$ are independent uniform strings; by Stirling's approximation, both simultaneously attain exact Hamming weight $b_j / 2$ with probability $\bigl(2^{-b_j}\binom{b_j}{b_j/2}\bigr)^2 = \Theta(b_j^{-1}) = \Omega(n^{-1})$. Repeating over $O(n)$ masks $\sigma$ achieves exact balance with constant probability.
+
+\textbf{Step 2 (Level-2 lists and homomorphism-free matching).}
+Condition on a balanced mask $\sigma$. Any decomposition $k' = k^{(1)} + k^{(2)}$ with $k^{(1)}|_{I_{11} \cup I_{12}} = k'|_{I_{11} \cup I_{12}}$, $k^{(1)}|_{I_{21} \cup I_{22}} = 0$, $k^{(2)} = k' - k^{(1)}$, and disjoint weight-$b_j/4$ supports on both $J_1$ and $J_2$ can be chosen in exactly $R_1 = \binom{b_j/2}{b_j/4}^2$ ways. By Lemma~\ref{lem:fixed_sign_inj}, the resulting left partial sums $U = \{\psi_\sigma(k^{(1)})\}$ consist of $R_1$ strictly distinct elements of $G$.
+
+Draw a uniformly random translation $R_{\mathrm{rand}} \in G$ and build the four Level-2 lists of common size $L_2 = 2^{b_p}\binom{b_j}{b_j/4} = \tilde{\Theta}(2^{(0.25 + c_u \tau) n})$:
+\begin{align*}
+A_1 &= \bigl\{\psi_\sigma(a_1) : \supp(a_1) \subseteq I_{11} \cup J_1,\ |a_1|_{J_1}| = b_j/4\bigr\}, \\
+B_1 &= \bigl\{\psi_\sigma(b_1) + R_{\mathrm{rand}} : \supp(b_1) \subseteq I_{12} \cup J_2,\ |b_1|_{J_2}| = b_j/4\bigr\}, \\
+A_2 &= \bigl\{-\psi_\sigma(a_2) : \supp(a_2) \subseteq I_{21} \cup J_1,\ |a_2|_{J_1}| = b_j/4\bigr\}, \\
+B_2 &= \bigl\{T' + R_{\mathrm{rand}} - \psi_\sigma(b_2) : \supp(b_2) \subseteq I_{22} \cup J_2,\ |b_2|_{J_2}| = b_j/4\bigr\}.
+\end{align*}
+For every valid representation $k' = (a_1 + b_1) + (a_2 + b_2)$, the left sum $P_L = \psi_\sigma(a_1 + b_1) + R_{\mathrm{rand}}$ and right sum $P_R = T' + R_{\mathrm{rand}} - \psi_\sigma(a_2 + b_2)$ are identically equal in $G$, so $\Pi(P_L) = \Pi(P_R)$ with \emph{zero} homomorphism requirement on $\Pi$.
+
+\textbf{Step 3 (Unconditional expected output size and Paley--Zygmund survival).}
+Let $L_1^{\mathrm{left}} = \{(a, b) \in A_1 \times B_1 : a + b \in S_\Pi\}$ and $L_1^{\mathrm{right}} = \{(a, b) \in A_2 \times B_2 : a + b \in S_\Pi\}$. For every fixed $(a, b) \in A_1 \times B_1$, the translated sum $a + b$ is uniformly distributed over $G$ as $R_{\mathrm{rand}}$ varies uniformly in $G$, so by exact linearity of expectation,
+\[
+\E_{R_{\mathrm{rand}}}\bigl[|L_1^{\mathrm{left}}| + |L_1^{\mathrm{right}}|\bigr] \;=\; 2 L_2^2 \rho
+\]
+holds unconditionally. Now let $X = |\{u \in U : u + R_{\mathrm{rand}} \in S_\Pi\}|$ be the number of surviving valid representations. Then $\E[X] = \rho R_1 \ge 1$ and, using $\mathcal{E}_\Pi(U) \le C \rho^2$,
+\[
+\E[X^2] \;=\; \rho R_1 + R_1(R_1 - 1)\mathcal{E}_\Pi(U) \;\le\; \rho R_1 + C \rho^2 R_1^2.
+\]
+By the Paley--Zygmund inequality,
+\[
+\Prb[X \ge 1] \;\ge\; \frac{(\E[X])^2}{\E[X^2]} \;\ge\; \frac{\rho^2 R_1^2}{\rho R_1 + C \rho^2 R_1^2} \;=\; \frac{1}{C + (\rho R_1)^{-1}} \;\ge\; \frac{1}{C + 1}.
+\]
+Applying Markov's inequality with cutoff $M_{\mathrm{cut}} = 4(C + 1) L_2^2 \rho$ yields $\Prb[|L_1^{\mathrm{left}}| + |L_1^{\mathrm{right}}| > M_{\mathrm{cut}}] \le \frac{1}{2(C+1)}$. By the union bound, with probability at least $\frac{1}{2(C+1)}$, simultaneously $X \ge 1$ and $|L_1^{\mathrm{left}}| + |L_1^{\mathrm{right}}| \le M_{\mathrm{cut}}$. Moreover, because $I_{11}, I_{12}, J_1, J_2$ are pairwise disjoint (and likewise $I_{21}, I_{22}, J_1, J_2$), Lemma~\ref{lem:fixed_sign_inj} implies that distinct pairs $(a_1, b_1) \in A_1 \times B_1$ produce strictly distinct group elements $a_1 + b_1 \in G$ (and likewise on the right), so every hash-table bucket in $L_1^{\mathrm{left}}$ has size at most $1$ and collision lookup runs in worst-case time $O(|L_1^{\mathrm{left}}| + |L_1^{\mathrm{right}}|) = O(M_{\mathrm{cut}})$ with zero bucket blowup. Aborting any trial whose output exceeds $M_{\mathrm{cut}}$ and checking disjoint overlap masks plus $[\hat{k}]g = T$ therefore succeeds with probability $\ge \frac{1}{2(C+1)}$ per shift $R_{\mathrm{rand}}$ in worst-case time $\tilde{O}(L_2^\alpha + C L_2^2 \rho)$. Repeating $O(C)$ shift trials per mask $\sigma$ over $O(n)$ masks yields total time $\tilde{O}(n C (L_2^\alpha + C L_2^2 \rho)) = \tilde{O}(C^2 n \cdot 2^{E_{\mathrm{HGJ}}(\alpha) n})$ upon balancing $L_2^\alpha$ against $L_2^2 / R_1$ via Lemma~\ref{lem:entropy_cancel}.
+\end{proof}
+
+\begin{theorem}[Pure 1D Progression-Grid Specialization]
+\label{thm:1d_grid}
+Under the hypotheses of Theorem~\ref{thm:tau_hgj}, suppose the implicit pair filter of exponent $\alpha \in [1, 2)$ is available only on pure one-dimensional arithmetic progression grids $A = \{P_0 + [i] g_1 : 0 \le i < L_0\}$ and $B = \{Q_0 + [j] g_2 : 0 \le j < L_0\}$. Choosing $I_{11}, I_{12}, I_{21}, I_{22}$ to be four contiguous intervals of $b_p$ bit positions (with steps $g, [2^{b_p}]g, -[2^{2b_p}]g, -[2^{3b_p}]g$) yields exact optimal overlap and strictly sub-half exponent
+\begin{equation}
+\label{eq:grid_opt}
+\tau_{\mathrm{grid}}^*(\alpha) \;=\; \frac{2 - \alpha}{4 - \alpha} \;\in\; \left(0, \frac{1}{3}\right],
+\qquad
+E_{\mathrm{grid}}(\alpha) \;=\; \frac{1}{2} - c_r \frac{2 - \alpha}{4 - \alpha} \;<\; \frac{1}{2}
+\qquad \forall \alpha \in [1, 2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fixing each pair $(m_1, m_2)$ of weight-$b_j/4$ masks on $(J_1, J_2)$ ($\binom{b_j}{b_j/4}^2 = \tilde{\Theta}(2^{h_{1/4}\tau n})$ choices) restricts $A_1 \times B_1$ (and $A_2 \times B_2$) to a single 1D progression grid of side length $L_0 = 2^{b_p} = 2^{(1-\tau)n/4}$, because the sign-flip mask $\sigma$ is supported strictly on $J_1 \cup J_2$ and $R_{\mathrm{rand}}$ is absorbed into the grid base point $Q_0$. Running the 1D grid filter over all $\binom{b_j}{b_j/4}^2$ grids (aborting a shift trial once cumulative reported pairs exceed $M_{\mathrm{cut}} = 4(C+1) L_2^2 \rho$) costs $\tilde{O}(2^{h_{1/4}\tau n} L_0^\alpha + C L_2^2 \rho)$ per shift trial. Equating the two exponents,
+\[
+h_{1/4}\tau + \frac{\alpha(1 - \tau)}{4} \;=\; \frac{1}{2} - (1 - h_{1/4})\tau,
+\]
+cancels $h_{1/4}\tau$ identically from both sides, leaving $\frac{\alpha(1-\tau)}{4} = \frac{1}{2} - \tau$, i.e., $\tau_{\mathrm{grid}}^*(\alpha) = \frac{2-\alpha}{4-\alpha}$. Substituting back yields $E_{\mathrm{grid}}(\alpha) = \frac{1}{2} - c_r \frac{2-\alpha}{4-\alpha} < \frac{1}{2}$ (formally verified in Lean as \texttt{grid\_strict\_sub\_half}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$\alpha$ & $\tau_{\mathrm{HGJ}}^*$ & $E_{\mathrm{HGJ}}$ & $n{=}138$ ops & $\tau_{\mathrm{grid}}^*$ & $E_{\mathrm{grid}}$ & $n{=}138$ grid & $\log_2|S_\Pi|$ & Williams cap \\
+\midrule
+$1.00$ & $0.725982$ & $0.362991$ & $2^{50.09}$ & $0.333333$ & $0.437093$ & $2^{60.32}$ & $205.91$ & $15.68$ \\
+$1.25$ & $0.489210$ & $0.407675$ & $2^{56.26}$ & $0.272727$ & $0.448530$ & $2^{61.90}$ & $222.24$ & $14.09$ \\
+$1.50$ & $0.296082$ & $0.444123$ & $2^{61.29}$ & $0.200000$ & $0.462256$ & $2^{63.79}$ & $235.57$ & $12.79$ \\
+$1.75$ & $0.135548$ & $0.474419$ & $2^{65.47}$ & $0.111111$ & $0.479031$ & $2^{66.11}$ & $246.65$ & $11.71$ \\
+$1.90$ & $0.051606$ & $0.490261$ & $2^{67.66}$ & $0.047619$ & $0.491013$ & $2^{67.76}$ & $252.44$ & $11.15$ \\
+$1.95$ & $0.025395$ & $0.495207$ & $2^{68.34}$ & $0.024390$ & $0.495397$ & $2^{68.36}$ & $254.25$ & $10.97$ \\
+$1.99$ & $0.005016$ & $0.499053$ & $2^{68.87}$ & $0.004975$ & $0.499061$ & $2^{68.87}$ & $255.65$ & $10.83$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $\alpha < 2$ reduction curves from Theorems~\ref{thm:tau_hgj} and~\ref{thm:1d_grid} (reproduced offline by \texttt{verify\_tau\_hgj\_four\_pillar\_anatomy.py}), evaluated at bounded-interval length $n = 138$ ($2^{69}$ generic BSGS benchmark) on $256$-bit \texttt{secp256k1}. The last two columns compare the target acceptance-set size $\log_2|S_\Pi| = 256 - \frac{1}{2}\tau_{\mathrm{HGJ}}^* n$ against the Williams rectangular matrix-multiplication polynomial-method rank ceiling $0.313\log_2 L_2$~\cite{williams2014faster}, exhibiting a gap exceeding $190$ bits.}
+\label{tab:tau_hgj_curve}
+\end{table}
+
+\begin{remark}[Ternary BCJ Refinement and Live Smooth-Order Positive Control]
+\label{rem:smooth_control}
+Allowing signed $\{-1, 0, +1\}$ representations on $J_1, J_2$ following Becker--Coron--Joux~\cite{becker2011improved} yields only a tiny two-level improvement at $\epsilon^* \approx 0.001$ ($E_{\mathrm{BCJ2}}(1.00) = 0.362797$ vs.\ $0.362991$), while three-level BCJ reaches $0.2910 n$ at $\alpha = 1$. To validate the exact representation-tree mechanics, sign-flip rebalancing on deliberately unbalanced keys, and exact list sizes $L_2, L_1$ end-to-end, our verifier runs a live smooth-divisor control on supersingular $j = 0$ curves $Y^2 = X^3 + 7$ ($p \equiv 11 \pmod{12}$, odd smooth divisor $d \mid (p + 1)$ so $\gcd(2, d) = 1$) across $n = 16, 20, 24, 28, 32, 36$ (Table~\ref{tab:smooth_control}). We emphasize explicitly that this positive control uses the subgroup homomorphism $\Pi(P) = \mathbf{1}[[m]P = \cO]$ (on smooth-order curves Pohlig--Hellman independently achieves $2^{(0.5 - \frac{1}{2}\log_2 d/n)n}$); its sole purpose is end-to-end verification of the combinatorial tree, whereas Theorems~\ref{thm:tau_hgj}--\ref{thm:1d_grid} apply to prime-order curves with zero subgroup structure.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $(b_p, b_j)$ & $\tau$ & $d$ & $R_1$ & $L_2$ & $|L_1^{\mathrm{left}}|$ & $2^{n/2}$ & Speedup & $(\text{flips}, \text{shifts})$ \\
+\midrule
+$16$ & $(2, 4)$  & $0.5000$ & $5$     & $4$     & $16$    & $53$    & $256$     & $4.83\times$  & $(7, 2)$ \\
+$20$ & $(1, 8)$  & $0.8000$ & $35$    & $36$    & $56$    & $94$    & $1{,}024$ & $10.89\times$ & $(9, 1)$ \\
+$24$ & $(2, 8)$  & $0.6667$ & $35$    & $36$    & $112$   & $354$   & $4{,}096$ & $11.57\times$ & $(4, 1)$ \\
+$28$ & $(1, 12)$ & $0.8571$ & $399$   & $400$   & $440$   & $472$   & $16{,}384$ & $34.71\times$ & $(8, 2)$ \\
+$32$ & $(2, 12)$ & $0.7500$ & $399$   & $400$   & $880$   & $1{,}988$ & $65{,}536$ & $32.97\times$ & $(31, 2)$ \\
+$36$ & $(1, 16)$ & $0.8889$ & $4{,}899$ & $4{,}900$ & $3{,}640$ & $2{,}699$ & $262{,}144$ & $97.13\times$ & $(5, 1)$ \\
+\bottomrule
+\end{tabular}
+\caption{Live smooth-order positive control of the $\tau$-HGJ representation tree on $50$-bit supersingular $j = 0$ curves $Y^2 = X^3 + 7$ ($p \equiv 11 \pmod{12}$) with deliberately unbalanced keys rebalanced via random sign-flip masks $\sigma$. Every rung recovers the exact key $k$ with $|L_1^{\mathrm{left}}| \ll 2^{n/2}$ ($97.13\times$ list compression at $n = 36$, $2^{36} = 68.7\text{B}$ keys).}
+\label{tab:smooth_control}
+\end{table}
+
+\section{Pillar 1: Weighted Forster Sign-Rank and Linial--Shraibman \texorpdfstring{$\gamma_2^\infty$}{gamma\_2\^{}infty} Bounds}
+\label{sec:pillar1}
+
+Theorems~\ref{thm:tau_hgj} and~\ref{thm:1d_grid} isolate $\alpha < 2$ on 1D elliptic progression grids as the sharp algorithmic threshold. For two lists $P_0, \dots, P_{L-1}$ and $Q_0, \dots, Q_{L-1}$ in $E_0(\F_p)$ and a predicate $\Pi : E_0(\F_p) \to \{0, 1\}$, let $M_\Pi \in \{0, 1\}^{L \times L}$ be the indicator matrix $(M_\Pi)_{ij} = \Pi(P_i + Q_j)$ with empirical density $\rho = N_1 / L^2 \in (0, 1)$ ($N_1 = \sum_{i,j} (M_\Pi)_{ij}$, $Z = L^2 - N_1$), sign matrix $S = 2 M_\Pi - J \in \{\pm 1\}^{L \times L}$, and mean-centered matrix $W = M_\Pi - \rho J$. Note that $\sgn(W_{ij}) = S_{ij}$ for every $(i, j)$ since $0 < \rho < 1$, and $\|W\|_1 = N_1(1 - \rho) + Z\rho = 2\rho(1-\rho)L^2$.
+
+Recall the standard matrix-complexity invariants~\cite{forster2002linear,linial2009lower,paturi1986probabilistic}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item The \emph{sign-rank} $\rankpm(S)$ is the least integer $r \ge 1$ admitting vectors $u_1, \dots, u_L, v_1, \dots, v_L \in \R^r$ with $S_{ij} \langle u_i, v_j \rangle > 0$ for all $i, j$.
+\item The \emph{factorization norm} is $\gamma_2(B) := \min_{B = U V^\top} \|U\|_{2\to\infty} \|V\|_{2\to\infty}$, where $\|U\|_{2\to\infty} = \max_i \|u_i\|_2$, and the \emph{approximate sign-factorization norm} is $\gamma_2^\infty(S) := \inf\{\gamma_2(B) : S_{ij} B_{ij} \ge 1\ \forall i, j\}$.
+\item The \emph{margin complexity} is $\mc(S) := \inf_{u_i, v_j \in S^{d-1}} \bigl(\min_{i,j} S_{ij} \langle u_i, v_j \rangle\bigr)^{-1}$.
+\end{itemize}
+
+\begin{theorem}[Separated Weighted Forster Sign-Rank and $\gamma_2^\infty$ Lower Bounds]
+\label{thm:pillar1}
+For every binary matrix $M \in \{0, 1\}^{L \times L}$ with empirical density $\rho = N_1/L^2 \in (0, 1)$, sign matrix $S = 2 M - J$, and centered matrix $W = M - \rho J$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{(Weighted Minimum-Magnitude Forster Sign-Rank Bound)}
+\begin{equation}
+\label{eq:forster_lb}
+\rankpm(S) \;\ge\; \frac{\min(\rho, 1 - \rho)\, L}{\|W\|_\op}.
+\end{equation}
+\item \textbf{(Linial--Shraibman Factorization-Norm and Margin-Complexity Bound)}
+\begin{equation}
+\label{eq:gamma2_lb}
+\min\bigl(\gamma_2(S),\, \mc(S)\bigr) \;\ge\; \gamma_2^\infty(S) \;\ge\; \frac{\|W\|_1}{L \|W\|_\op} \;=\; \frac{2 \rho(1 - \rho)\, L}{\|W\|_\op}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\rho \in (0, 1)$, we have $\|W\|_F^2 = \rho(1 - \rho) L^2 > 0$, so $\|W\|_\op \ge \|W\|_F / \sqrt{L} = \sqrt{\rho(1 - \rho) L} > 0$.
+
+\emph{Proof of (1).} Let $r = \rankpm(S)$. If $r > L$, then~\eqref{eq:forster_lb} holds automatically because $\min(\rho, 1-\rho)^2 \le \rho(1-\rho)$ implies $\frac{\min(\rho,1-\rho)L}{\|W\|_\op} \le \sqrt{L} \le L < r$. Assume $r \le L$ and take $u_1, \dots, u_L, v_1, \dots, v_L \in \R^r$ with $S_{ij} \langle u_i, v_j \rangle > 0$ for all $i, j$. Perturbing $u_1, \dots, u_L$ infinitesimally preserves all $L^2$ strict inequalities and places $u_1, \dots, u_L$ in general position in $\R^r$. By Forster's radial isotropic balancing lemma~\cite[Lemma~2.1]{forster2002linear}, there exists $A \in \mathrm{GL}_r(\R)$ such that the unit vectors $\tilde{u}_i = A u_i / \|A u_i\|_2 \in S^{r-1}$ satisfy $\sum_{i=1}^L \tilde{u}_i \tilde{u}_i^\top = \frac{L}{r} I_r$. Setting $\tilde{v}_j = A^{-\top} v_j / \|A^{-\top} v_j\|_2 \in S^{r-1}$ preserves every sign ($\sgn(\langle \tilde{u}_i, \tilde{v}_j \rangle) = S_{ij} = \sgn(W_{ij})$) and satisfies $|\langle \tilde{u}_i, \tilde{v}_j \rangle| \le 1$. Hence for every $(i, j)$,
+\[
+W_{ij} \langle \tilde{u}_i, \tilde{v}_j \rangle \;=\; |W_{ij}| |\langle \tilde{u}_i, \tilde{v}_j \rangle| \;\ge\; \min(\rho, 1 - \rho)\, \langle \tilde{u}_i, \tilde{v}_j \rangle^2.
+\]
+Summing over $i, j \in \{1, \dots, L\}$ yields the lower bound
+\[
+\sum_{i,j=1}^L W_{ij} \langle \tilde{u}_i, \tilde{v}_j \rangle
+\;\ge\; \min(\rho, 1 - \rho) \sum_{j=1}^L \tilde{v}_j^\top \!\left(\sum_{i=1}^L \tilde{u}_i \tilde{u}_i^\top\right)\! \tilde{v}_j
+\;=\; \min(\rho, 1 - \rho)\, \frac{L^2}{r}.
+\]
+Conversely, letting $\tilde{U}, \tilde{V} \in \R^{L \times r}$ have rows $\tilde{u}_i^\top, \tilde{v}_j^\top$ and columns $c_k, d_k \in \R^L$, Cauchy--Schwarz gives
+\[
+\sum_{i,j=1}^L W_{ij} \langle \tilde{u}_i, \tilde{v}_j \rangle
+\;=\; \sum_{k=1}^r c_k^\top W d_k
+\;\le\; \|W\|_\op \sum_{k=1}^r \|c_k\|_2 \|d_k\|_2
+\;\le\; \|W\|_\op \|\tilde{U}\|_F \|\tilde{V}\|_F
+\;=\; L \|W\|_\op.
+\]
+Comparing the two bounds gives $\min(\rho, 1 - \rho) L^2 / r \le L \|W\|_\op$, proving~\eqref{eq:forster_lb}.
+
+\emph{Proof of (2).} Taking $B = S$ gives $S_{ij} B_{ij} = 1$, so $\gamma_2(S) \ge \gamma_2^\infty(S)$. For any unit-sphere realization $u_i, v_j \in S^{d-1}$ with margin $\mu = \min_{i,j} S_{ij}\langle u_i, v_j \rangle > 0$, rescaling $U' = \mu^{-1/2} U$ and $V' = \mu^{-1/2} V$ gives $B = U' V'^\top$ with $S_{ij} B_{ij} \ge 1$ and $\gamma_2(B) \le \mu^{-1}$, so $\mc(S) \ge \gamma_2^\infty(S)$. Finally, for any $B = U V^\top$ with $S_{ij} B_{ij} \ge 1$, we have $\|U\|_F \le \sqrt{L}\|U\|_{2\to\infty}$ and $\|V\|_F \le \sqrt{L}\|V\|_{2\to\infty}$, whence
+\begin{align*}
+2\rho(1 - \rho) L^2 \;=\; \|W\|_1 &\;\le\; \sum_{i,j=1}^L W_{ij} B_{ij} \;=\; \tr(U^\top W V) \\
+&\;\le\; \|W\|_\op \|U\|_F \|V\|_F \;\le\; L \|W\|_\op \|U\|_{2\to\infty} \|V\|_{2\to\infty}.
+\end{align*}
+Taking the infimum over factorizations of $B$ proves~\eqref{eq:gamma2_lb}.
+\end{proof}
+
+\begin{remark}[Scope of Pillar~1 Eliminations]
+\label{rem:pillar1_scope}
+Theorem~\ref{thm:pillar1} directly rules out four concrete families whenever $\|W\|_\op = O(\sqrt{\rho(1-\rho)L})$ (so both bounds scale as $\Omega(\sqrt{\min(\rho,1-\rho)L})$): (i)~any single-inequality degree-$D$ polynomial threshold function in $\R^m$ features (whose Veronese lifting satisfies $\binom{m+D}{D} \ge \rankpm(S)$), (ii)~any bounded-margin kernel or linear/spectral LSH scheme ($\gamma_2^\infty(S) \le \varepsilon^{-1}$), (iii)~any unbounded-error communication protocol of cost $c$ ($\mathrm{UPP}(S) = \log_2 \rankpm(S) \pm O(1)$~\cite{paturi1986probabilistic}), and (iv)~any single-inequality semialgebraic range predicate in $\R^d$ (while multi-inequality semialgebraic range-searching trees are ruled out directly by Pillar~2 via their induced monochromatic rectangle covers, consistent with~\cite{fox2017zarankiewicz}). Notice that Theorem~\ref{thm:pillar1} does \emph{not} assert $\gamma_2(S) \ge \rankpm(S)$ (which fails for generic matrices where $\gamma_2(S) \le \sqrt{L} \ll \rankpm(S) = \Theta(L)$) and does not claim to kill arbitrary unbounded-margin depth-$2$ threshold circuits; it separates $\rankpm$ and $\gamma_2^\infty$ cleanly.
+\end{remark}
+
+\begin{proposition}[Exact Boundary-Free Sign-Rank $\le 3$ of Modular Addition]
+\label{prop:mod_add_sr3}
+For every integer modulus $p \ge 2$, every threshold $1 \le T \le p - 1$, and any sequences $a_1, \dots, a_L, b_1, \dots, b_L \in \{0, \dots, p - 1\}$, the modular-addition indicator matrix $M_{ij} = \mathbf{1}[(a_i + b_j) \bmod p < T]$ satisfies $\rankpm(2 M - J) \le 3$.
+\end{proposition}
+
+\begin{proof}
+Set $\alpha := \frac{\pi(T - 1)}{p}$, $\beta := \frac{\pi(T - 1/2)}{p} \in (0, \pi)$, $\theta_i := \frac{2\pi a_i}{p}$, and $\phi_j := \frac{2\pi b_j}{p}$. For every integer $s = (a_i + b_j) \bmod p \in \{0, \dots, p - 1\}$, the signed circular distance from $\frac{2\pi s}{p}$ to $\alpha$ obeys: if $0 \le s \le T - 1$, then $\bigl|\frac{2\pi s}{p} - \alpha\bigr| = \frac{\pi|2s - T + 1|}{p} \le \frac{\pi(T - 1)}{p} < \beta$; if $T \le s \le p - 1$, then $\frac{2\pi s}{p} - \alpha = \frac{\pi(2s - T + 1)}{p} \in \bigl[\frac{\pi(T + 1)}{p},\, 2\pi - \frac{\pi(T + 1)}{p}\bigr]$, whose circular distance from $0$ is at least $\frac{\pi(T+1)}{p} > \beta$ (note $\frac{\pi(T+1)}{p} \le \pi$ since $T \le p - 1$). Because $\cos$ is strictly decreasing on $[0, \pi]$, we have $s < T \iff \cos(\theta_i + \phi_j - \alpha) - \cos\beta > 0$ strictly with zero boundary degeneracies. Expanding $\cos(\theta_i + \phi_j - \alpha) - \cos\beta = \langle u_i, v_j \rangle$ with
+\[
+u_i = \bigl(\cos(\theta_i - \alpha),\, -\sin(\theta_i - \alpha),\, 1\bigr) \in \R^3,
+\qquad
+v_j = \bigl(\cos\phi_j,\, \sin\phi_j,\, -\cos\beta\bigr) \in \R^3
+\]
+exhibits an exact sign-rank-$3$ realization.
+\end{proof}
+
+\section{Pillar 2: Linear Expander Mixing and Zarankiewicz Wire Bounds}
+\label{sec:pillar2}
+
+Any monotone empty-rectangle pruner, branch-and-bound box eliminator, monotone DNF reporting circuit, or semialgebraic range-searching partition tree covers either the $Z = (1 - \rho) L^2$ zeros or the $N_1 = \rho L^2$ ones of $M_\Pi$ by a family $\mathcal{R} = \{U_r \times V_r\}_{r=1}^R$ of monochromatic rectangles (not necessarily disjoint). Define the \emph{wire complexity} of $\mathcal{R}$ by $\mathrm{Wire}(\mathcal{R}) := \sum_{r=1}^R (|U_r| + |V_r|)$, and let $W_0(M_\Pi)$ (resp.\ $W_1(M_\Pi)$) be the minimum wire complexity over all zero-covers (resp.\ one-covers) of $M_\Pi$.
+
+\begin{theorem}[Linear Expander Mixing and Unbalanced Zarankiewicz Wire Bounds]
+\label{thm:zarankiewicz}
+Let $M \in \{0, 1\}^{L \times L}$ have empirical density $\rho = N_1/L^2 \in (0, 1)$, zero count $Z = L^2 - N_1$, and centered matrix $W = M - \rho J$ with $\|W\|_\op > 0$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{(Unconditional Linear Spectral Wire Bound)}
+\begin{equation}
+\label{eq:eml_linear}
+W_0(M) \;\ge\; \frac{2 \rho Z}{\|W\|_\op} \;=\; \frac{2\rho(1-\rho)L^2}{\|W\|_\op},
+\qquad
+W_1(M) \;\ge\; \frac{2 (1 - \rho) N_1}{\|W\|_\op} \;=\; \frac{2\rho(1-\rho)L^2}{\|W\|_\op}.
+\end{equation}
+\item \textbf{(Unbalanced $K_{s+1,t+1}$-Free Zarankiewicz Wire Bound)}
+If the zero-graph (resp.\ one-graph) of $M$ contains no complete bipartite subgraph $K_{s+1,t+1}$ ($s, t \ge 1$), then every zero-cover (resp.\ one-cover) $\mathcal{R} = \{U_r \times V_r\}_{r=1}^R$ satisfies
+\begin{equation}
+\label{eq:zar_unbal}
+Z \;\le\; s \sum_{r=1}^R |V_r| + t \sum_{r=1}^R |U_r|
+\qquad \text{(resp.\ } N_1 \le s \sum_{r=1}^R |V_r| + t \sum_{r=1}^R |U_r|\text{)}.
+\end{equation}
+In the symmetric $K_{s+1,s+1}$-free case ($s = t$), $W_0(M) \ge Z / s$ (resp.\ $W_1(M) \ge N_1 / s$), and every cover $\mathcal{R}$ of $R$ nonempty rectangles ($|U_r|, |V_r| \ge 1$) satisfies $\mathrm{Wire}(\mathcal{R}) \ge Z/s + R$ (resp.\ $\mathrm{Wire}(\mathcal{R}) \ge N_1/s + R$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1).} On any zero-monochromatic rectangle $U \times V$ of dimensions $a \times b$, every entry satisfies $W_{ij} = -\rho$, so $\rho a b = |\mathbf{1}_U^\top W \mathbf{1}_V| \le \|W\|_\op \|\mathbf{1}_U\|_2 \|\mathbf{1}_V\|_2 = \|W\|_\op \sqrt{a b}$, i.e., $\rho^2 a b \le \|W\|_\op^2$. Multiplying by the AM--GM inequality $4 a b \le (a + b)^2$ gives $(2 \rho a b)^2 \le (\|W\|_\op (a + b))^2$, hence the exact linear inequality $2 \rho a b \le \|W\|_\op (a + b)$. Summing over any zero-cover $\mathcal{R}$ (with $\sum_r a_r b_r \ge Z$) gives $2 \rho Z \le \|W\|_\op \mathrm{Wire}(\mathcal{R})$. Replacing $-\rho$ by $1 - \rho$ and $Z$ by $N_1$ gives the identical bound for $W_1(M)$ (both proved linearly in Lean in \texttt{eml\_linear\_cover\_wire\_lb}).
+
+\emph{Proof of (2).} Because $U_r \times V_r$ contains no $K_{s+1,t+1}$, we have $|U_r| \le s$ or $|V_r| \le t$. In either case, $|U_r| |V_r| \le s |V_r| + t |U_r|$. Summing over $r = 1, \dots, R$ yields~\eqref{eq:zar_unbal}. When $s = t$ and $|U_r|, |V_r| \ge 1$, if $|U_r| \le s$ then $|U_r||V_r| + s \le s|V_r| + s|U_r| = s(|U_r| + |V_r|)$ (and symmetrically if $|V_r| \le s$), summing to $Z + s R \le s\,\mathrm{Wire}(\mathcal{R})$ (proved in Lean as \texttt{sharpened\_nonempty\_zarankiewicz\_wire\_lb}).
+\end{proof}
+
+For a flat-spectrum predicate ($\|W\|_\op = \Theta(\sqrt{\rho(1-\rho)L})$ and $s_{\max} = O(\log L / \log(1/\rho))$), Theorem~\ref{thm:zarankiewicz} forces $W_0, W_1 = \Omega(\sqrt{\rho(1-\rho)} L^{3/2})$ unconditionally from~\eqref{eq:eml_linear} and $\Omega(\rho L^2 / \log L)$ from~\eqref{eq:zar_unbal}. Thus every monotone pruner or monotone rectangle cover fails to reach $\alpha < 2$, proving that \emph{non-monotone cancellation} across mixed blocks is strictly mandatory inside $\cC^*$.
+
+\section{Pillar 3: Small-Prime \texorpdfstring{$\F_q$}{Fq}-Rank, 2D WHT Flatness, and Real Rigidity}
+\label{sec:pillar3}
+
+Why do Pillars~1 and~2 alone not characterize the surviving class? Consider the binary inner-product matrix $(\mathrm{IP}_2)_{ij} = \langle i, j \rangle_{\F_2}$ on $\{0, \dots, L - 1\}^2$ for $L = 2^m$. Because $2\,\mathrm{IP}_2 - J$ is a Walsh--Hadamard matrix (up to its zero first row and column), it satisfies $\|W\|_\op \approx \frac{1}{2}\sqrt{L}$, hence $\rankpm \ge \Omega(\sqrt{L})$ and $W_0, W_1 \ge \Omega(L^{3/2})$, surviving Pillars~1 and~2 completely. Yet $\mathrm{IP}_2$ admits $O(L \log L)$ batch evaluation because $\rk_{\F_2}(\mathrm{IP}_2) = \log_2 L$, enabling $\F_2$ Gaussian cancellation!
+
+Pillar~3 closes this gap through three complementary invariants:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Small-Prime Finite-Field Ranks $\rk_{\F_q}(M_\Pi)$ ($q \in \{2, 3, 5, 7\}$).} Any $\F_q$-bilinear factorization $M_\Pi = U V^\top$ over $\F_q$ requires inner dimension at least $\rk_{\F_q}(M_\Pi)$, separating $\mathrm{IP}_2$ ($\rk_{\F_2} = \log_2 L$, $\rk_{\F_3} = L - 1$) from live $256$-bit \texttt{secp256k1} matrices ($\rk_{\F_q} \ge L - 2$ across all four primes).
+\item \textbf{Two-Dimensional Walsh--Hadamard Flatness.} For $L = 2^m$, the normalized 2D Walsh--Hadamard peak $\max_{(u,v) \neq (0,0)} |\widehat{W}_{\mathrm{WHT}}(u, v)| / (L\sqrt{\rho(1-\rho)})$ detects correlation with dyadic affine-XOR characters on $\F_2^m \times \F_2^m$.
+\item \textbf{Bounded-Entry Real Rigidity.} Following Valiant~\cite{valiant1977graph} and Lokam~\cite{lokam2009complexity}, define the spectral tail energy of $W = M_\Pi - \rho J$ at rank budget $r \in \{0, \dots, L - 1\}$ by $E_{\mathrm{tail}}(W, r) := \sum_{k=r+1}^L \sigma_k(W)^2$, where $\sigma_1 \ge \dots \ge \sigma_L \ge 0$ are the singular values of $W$, and put $\eta_r(W) := E_{\mathrm{tail}}(W, r) / \|W\|_F^2$.
+\end{enumerate}
+
+\begin{proposition}[Bounded-Entry Real Rigidity Lower Bound]
+\label{prop:rigidity}
+Suppose $W = A + S \in \R^{L \times L}$ where $\rk_\R(A) \le r$ and $S$ has at most $s$ nonzero entries, each bounded in magnitude by $|S_{ij}| \le B$. Then
+\begin{equation}
+\label{eq:rigidity_lb}
+s \;\ge\; \frac{E_{\mathrm{tail}}(W, r)}{B^2} \;=\; \frac{\eta_r(W)\, \rho(1 - \rho)\, L^2}{B^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the Eckart--Young--Mirsky theorem~\cite{eckart1936approximation}, $E_{\mathrm{tail}}(W, r) = \min_{\rk_\R(A') \le r} \|W - A'\|_F^2 \le \|W - A\|_F^2 = \|S\|_F^2 \le s B^2$, and $\|W\|_F^2 = \rho(1-\rho)L^2$.
+\end{proof}
+
+We emphasize that Proposition~\ref{prop:rigidity} applies specifically to \emph{bounded-entry} low-rank plus sparse decompositions ($|S_{ij}| \le B$, such as $0$-$1$ or bounded-integer corrections), not Valiant's unrestricted-entry rigidity.
+
+\section{Pillar 4: Projective Chord Slope-Discriminant Rigidity and Functorial Torsion Vanishing}
+\label{sec:pillar4}
+
+Pillars~1--3 analyze the $L \times L$ indicator matrix $M_\Pi$; Pillar~4 exploits the explicit projective geometry of elliptic chord addition and the arithmetic of $E_0(\F_p)$. Let $E: Y^2 = X^3 + a X + b$ be a smooth short Weierstrass curve over a prime field $\F_p$ ($p > 3$). For any two affine points $P_1 = (x_1, y_1)$ and $P_2 = (x_2, y_2)$ in $E(\F_p)$ with $x_1 \neq x_2$, the chord sum $R = P_1 + P_2 = (x_R, y_R)$ has abscissa $x_R = N(P_1, P_2) / D(P_1, P_2)$, where
+\[
+D(P_1, P_2) := (x_2 - x_1)^2 \in (\F_p^\times)^2,
+\qquad
+N(P_1, P_2) := (y_2 - y_1)^2 - (x_1 + x_2)(x_2 - x_1)^2.
+\]
+For a fixed affine point $R = (x_R, y_R) \in E(\F_p) \setminus \{\cO\}$, define the equal-sum chord fiber
+\[
+\cF_R \;:=\; \bigl\{(P_1, P_2) \in (E(\F_p) \setminus \{\cO\})^2 : P_1 + P_2 = R,\ x(P_1) \neq x(P_2)\bigr\}.
+\]
+
+\begin{theorem}[Projective Square-Homogeneity and Exact Monic Quartic Slope-Discriminant Identity]
+\label{thm:nonhomog_degree}
+Let $E: Y^2 = X^3 + a X + b$ over $\F_p$ ($p > 3$) and let $R = (x_R, y_R) \in E(\F_p) \setminus \{\cO\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{(Exact Square-Scaling on $\cF_R$)} Any two chord pairs $(P_1, P_2), (P'_1, P'_2) \in \cF_R$ satisfy $(N', D') = (t^2 N, t^2 D)$ for $t = (x'_2 - x'_1)/(x_2 - x_1) \in \F_p^\times$. Consequently, every degree-$d$ homogeneous polynomial $F(N, D)$ satisfies $F(t^2 N, t^2 D) = t^{2d} F(N, D)$ over any commutative ring.
+\item \textbf{(Exact Monic Degree-$4$ Slope-Discriminant Identity)} For every $(P_1, P_2) \in \cF_R$ with chord slope $\lambda = (y_2 - y_1)/(x_2 - x_1)$,
+\begin{equation}
+\label{eq:quartic_disc}
+D(P_1, P_2) \;=\; (x_2 - x_1)^2 \;=\; \lambda^4 - 6 x_R \lambda^2 - 8 y_R \lambda - (3 x_R^2 + 4a).
+\end{equation}
+\item \textbf{(Fiber Multiplicity and General Polynomial Degree Floor)} Assume $|E(\F_p)| > 6$ (guaranteed for all $p \ge 17$ by Hasse's bound). Then $|\cF_R| \ge |E(\F_p)| - 6$ (with exact equality $|\cF_R| = |E(\F_p)| - 3$ whenever $|E(\F_p)|$ is odd), and $D : \cF_R \to (\F_p^\times)^2$ is at most $8$-to-$1$, hence takes at least $\lceil |\cF_R|/8 \rceil$ distinct values. Therefore, if $S_X \subseteq \{x(R) : R \in E(\F_p) \setminus \{\cO\}\}$ is any abscissa acceptance set and $F(N, D) \in \F_p[N, D]$ is any nonzero formal polynomial (homogeneous or non-homogeneous) vanishing on $(N(P_1, P_2), D(P_1, P_2))$ for every $(P_1, P_2) \in \cF_R$ whenever $x(R) \in S_X$, then:
+\begin{equation}
+\label{eq:nonhomog_deg_lb}
+\deg(F) \;\ge\; \min\!\left(|S_X|,\; \left\lceil \frac{|E(\F_p)| - 6}{8} \right\rceil\right),
+\end{equation}
+and if $F$ is homogeneous then $\deg(F) \ge |S_X|$ unconditionally. On any odd-order curve with symmetric abscissa predicate $\Pi(P) = \mathbf{1}[x(P) \in S_X]$ of density $\rho = |S_\Pi|/N$, $|S_X| = \frac{1}{2}\rho N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately from $D' = t^2 D$, $N' = x_R D' = t^2 N$, and the monomial scaling identity $(t^2 N)^j (t^2 D)^k = t^{2(j+k)} N^j D^k$ (formalized over arbitrary commutative rings in Lemma~\texttt{evalHomog\_square\_scale}).
+
+For Part~(2), since $P_1, P_2$, and $-R = (x_R, -y_R)$ lie on the line $Y = \lambda(X - x_R) - y_R$ and $y_R^2 = x_R^3 + a x_R + b$, subtracting $(X - x_R)$ from the cubic intersection polynomial yields the exact polynomial identity
+\[
+X^3 + a X + b - \bigl(\lambda(X - x_R) - y_R\bigr)^2
+\;=\; (X - x_R)\Bigl(X^2 + (x_R - \lambda^2) X + (x_R^2 + \lambda^2 x_R + 2\lambda y_R + a)\Bigr).
+\]
+Hence $x_1, x_2$ are the two roots of the right-hand quadratic (including the tangency case $P_1 = -R, P_2 = [2]R$ where $X = x_R$ is a double root of the cubic and a simple root of the quotient quadratic): $x_1 + x_2 = \lambda^2 - x_R$ and $x_1 x_2 = x_R^2 + \lambda^2 x_R + 2\lambda y_R + a$. Computing $(x_2 - x_1)^2 = (x_1 + x_2)^2 - 4 x_1 x_2$ gives
+\[
+(x_2 - x_1)^2 \;=\; (x_R - \lambda^2)^2 - 4(x_R^2 + \lambda^2 x_R + 2\lambda y_R + a) \;=\; \lambda^4 - 6 x_R \lambda^2 - 8 y_R \lambda - (3 x_R^2 + 4a),
+\]
+which is formalized over every commutative ring in the Lean module \texttt{ProjectiveChordHomogeneity}.
+
+For Part~(3), a point $P_1 \in E(\F_p)$ fails to yield a pair $(P_1, R - P_1) \in \cF_R$ only if $P_1 = \cO$ ($1$ point), $P_1 = R$ ($1$ point), or $x(P_1) = x(R - P_1)$. Since $R \neq \cO$, $R - P_1 = -P_1$ is impossible, leaving $[2]P_1 = R$, which has at most $4$ solutions in $E(\F_p)$ (and exactly $1$ solution distinct from $\cO, R$ when $|E(\F_p)|$ is odd). Thus $|\cF_R| \ge |E(\F_p)| - 6$ (exact equality $|E(\F_p)| - 3$ for odd order). For each $c \in \F_p^\times$, the monic quartic~\eqref{eq:quartic_disc} equals $c$ for at most $4$ slopes $\lambda \in \F_p$, and each slope line through $-R$ meets $E$ in at most $2$ ordered pairs $(P_1, P_2)$ with $x_1 \neq x_2$; hence $D$ is at most $8$-to-$1$ and attains $V \ge \lceil |\cF_R|/8 \rceil$ distinct nonzero values.
+
+Now decompose $F(N, D) = \sum_{k=0}^d F_k(N, D)$ into homogeneous components of degree $k$ ($d = \deg F$). For any $R$ with $x(R) \in S_X$ and every attained $c = D(P_1, P_2)$ on $\cF_R$, we have $0 = F(c x_R, c) = \sum_{k=0}^d c^k F_k(x_R, 1)$. If $d < V$, this univariate polynomial in $c$ has more roots than its degree, forcing $F_k(x_R, 1) = 0$ for every $k = 0, \dots, d$. Choosing any $k_0 \le d$ with $F_{k_0} \not\equiv 0$ in $\F_p[N, D]$, the univariate polynomial $F_{k_0}(x, 1) \in \F_p[x]$ is nonzero (its coefficients are precisely those of $F_{k_0}(N, D)$) and has degree at most $k_0 \le d$, so it has at most $d$ roots in $\F_p$, forcing $|S_X| \le d$. Combining the two cases ($d \ge V$ or $d \ge |S_X|$) proves~\eqref{eq:nonhomog_deg_lb}. If $F$ is homogeneous, $F(c x_R, c) = c^d F(x_R, 1) = 0$ directly forces $F(x_R, 1) = 0$ for all $x_R \in S_X$, so $d \ge |S_X|$ unconditionally. Finally, when $N = |E(\F_p)|$ is odd, $E(\F_p)$ has no affine $2$-torsion, so every affine abscissa $x_R$ has exact fiber size $2$ ($\pm y_R$) and $|S_\Pi| = 2|S_X|$.
+\end{proof}
+
+\begin{remark}[Sharpness of the Non-Homogeneous Cap]
+Because $D(P_1, P_2) = (x_2 - x_1)^2$ always lies in $(\F_p^\times)^2$, the non-homogeneous polynomial $F(N, D) = D^{(p-1)/2} - 1$ of degree $(p-1)/2$ vanishes identically on every chord pair of $E(\F_p)$, showing why any non-homogeneous degree floor must cap at $O(p)$ as in~\eqref{eq:nonhomog_deg_lb}.
+\end{remark}
+
+Alongside polynomial zero-sets, two arithmetic routes could attempt to bypass projective inversion: Kummer multiplicative subgroup splitting on $\F_p^\times$, and $p$-adic lifting to the Serre--Tate canonical lift $E_0(\Z_p)[N]$. Both are closed unconditionally.
+
+\begin{theorem}[Universal Functorial Torsion-Vanishing and \texttt{secp256k1} Kummer Barrier]
+\label{thm:functorial_vanish}
+The following arithmetic obstructions hold unconditionally:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Let $G, A$ be sets equipped with $\N$-scalar actions $\cdot_G, \cdot_A$ and basepoints $0_G, 0_A$, and let $f : G \to A$ satisfy $f(0_G) = 0_A$ and $f(k \cdot_G x) = k \cdot_A f(x)$ for all $k \in \N, x \in G$. If $N \cdot_G x = 0_G$ for all $x \in G$ and $N \cdot_A a = 0_A$ implies $a = 0_A$, then $f(x) = 0_A$ identically on $G$. In particular, every additive $p$-adic logarithm, Coleman integral, or scalar-preserving Buium arithmetic differential character into an $N$-torsion-free $\Z_p$-module vanishes identically on the canonical lift $E_0(\Z_p)[N]$.
+\item For \texttt{secp256k1} ($p = 2^{256} - 2^{32} - 977$, odd prime order $N$), the multiplicative group order factors exactly as
+\[
+p - 1 \;=\; 2 \cdot 3 \cdot 7 \cdot 13441 \cdot q_{237} \;=\; 564{,}522 \cdot q_{237},
+\]
+where $q_{237}$ is a $237$-bit strong probable prime (passing $25$-base Miller--Rabin). Hence no divisor $k \mid (p - 1)$ lies in $[2^{20}, 2^{236}]$, ruling out medium-sized $k$-th power Kummer subgroup splitting on $\F_p^\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), $N \cdot_A f(x) = f(N \cdot_G x) = f(0_G) = 0_A$, so $N$-torsion-freeness yields $f(x) = 0_A$ (formalized in Lean leaf~5 of Table~\ref{tab:lean_summary}). Part~(2) follows from exact $256$-bit multiplication in the same Lean module together with $25$-base Miller--Rabin verification of $q_{237}$ in our Python verifier.
+\end{proof}
+
+\section{Exact Twelve-Class Taxonomy \texorpdfstring{$\cC^* = \cC_1^* \cup \cC_2^*$}{C* = C1* U C2*} and Live \texorpdfstring{$256$}{256}-Bit Audits}
+\label{sec:taxonomy}
+
+Collecting the structural obstructions of Pillars~1--4 partitions twelve explicitly defined algorithmic classes for implicit pair filtering on prime-order elliptic curves into ten eliminated families and strictly two surviving branches.
+
+\begin{theorem}[Four-Pillar Partition into Ten Eliminated Classes and $\cC^* = \cC_1^* \cup \cC_2^*$]
+\label{thm:taxonomy}
+For flat-spectrum non-homomorphic elliptic pair predicates $M_\Pi \in \{0, 1\}^{L \times L}$ of density $\rho \in (0, 1/2]$ on prime-order $E_0(\F_p)$ with $\|W\|_\op = \Theta(\sqrt{\rho L})$, $s_{\max} = O(\log L / \log(1/\rho))$, $\rk_{\F_q}(M_\Pi) = \Omega(L)$ ($q \in \{2,3,5,7\}$), and $\eta_{L/8}(W) = \Omega(1)$, the twelve algorithmic models partition exhaustively into ten eliminated families and two surviving branches:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Eliminated by Pillar~1 (4 classes):} (1)~low sign-rank real embeddings and degree-$D$ PTFs in $\R^m$ with $\binom{m+D}{D} = o(\sqrt{\rho L})$; (2)~bounded-margin kernel and linear/spectral LSH schemes with $\gamma_2^\infty = o(\sqrt{\rho L})$; (3)~unbounded-error communication protocols with cost $o(\log(\rho L))$; (4)~single-inequality semialgebraic range predicates in $\R^d$ with $\binom{d+D}{D} = o(\sqrt{\rho L})$.
+\item \textbf{Eliminated by Pillar~2 (2 classes):} (5)~monotone empty-rectangle pruners and branch-and-bound box eliminators ($W_0 = \Omega(\max(\sqrt{\rho}L^{3/2}, L^2/\log L))$); (6)~monotone positive rectangle covers, monotone DNFs, and multi-inequality range-searching partition trees ($W_1 = \Omega(\max(\sqrt{\rho}L^{3/2}, \rho L^2/\log L))$).
+\item \textbf{Eliminated by Pillar~3 (2 classes):} (7)~small-prime $\F_q$-bilinear low-rank schemes ($q \in \{2,3,5,7\}$); (8)~bounded-entry real low-rank plus sparse decompositions ($s = \Omega(\rho L^2/B^2)$ at $r = L/8$, plus flat 2D WHT spectra).
+\item \textbf{Eliminated by Pillar~4 (2 classes):} (9)~homogeneous or non-homogeneous projective zero-set polynomial predicates $F(N, D) = 0$ over $\F_p$ (degree $\ge \min(\frac{1}{2}\rho N, \lceil (N-3)/8\rceil)$); (10)~Kummer $k$-th power subgroup splitting ($k \in [2^{20}, 2^{236}]$ on \texttt{secp256k1}) and functorial $p$-adic canonical-lift maps into $N$-torsion-free targets.
+\item \textbf{Surviving Frontier $\cC^* = \cC_1^* \cup \cC_2^*$ (2 branches):}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+  \item \emph{$\cC_1^*$ (Heavy Global Bohr / Fourier Mode on $\Z/N\Z$):} abandon flat-spectrum predicates and construct an efficiently evaluable predicate $\mathbf{1}_{S_\Pi}$ carrying a heavy non-trivial additive character mode $|\widehat{\mathbf{1}_{S_\Pi}}(\xi)| = \Omega(\rho N)$ on $E_0(\F_p)$, which immediately induces low trigonometric sign-rank (analogous to Proposition~\ref{prop:mod_add_sr3}) and leaks linear discrete-logarithm bias.
+  \item \emph{$\cC_2^*$ (Non-Monotone, High-Rank, Rigid Direct-Sum Circuit Compression):} retain flat-spectrum predicates (such as $x(P_i + Q_j) < \rho p$ or $x(P_i + Q_j) \bmod 16 = 0$) and batch-evaluate $L^2$ correlated chord instances in $O(L^{2-\varepsilon})$ gates using non-monotone cancellation across mixed blocks despite full small-prime rank, $\Omega(\sqrt{\rho L})$ sign-rank and $\gamma_2^\infty$, $\Omega(\rho L^2/\log L)$ monotone wire cost, and $\Omega(\rho L^2/B^2)$ bounded-entry rigidity.
+  \end{enumerate}
+\end{itemize}
+\end{theorem}
+
+\begin{remark}[Honest Scope and Relation to Modular Multiplication]
+\label{rem:honest_scope}
+Theorem~\ref{thm:taxonomy} is an exact architectural partition of twelve explicitly modeled classes; it does \emph{not} claim $\cC^* = \emptyset$ and makes no conditional $\mathrm{SETH}$ or $\mathrm{OV}$ hardness claim for elliptic discrete logarithms. (We also note that single-point bit-level circuit lower bounds for compressed SEC1 elliptic coordinates in $\mathrm{AC}^0$, depth-$2$ and depth-$3$ $\mathrm{TC}^0$, and division-DAG models are established separately in Papers~VIII and~XXI~\cite{barton2026paper08,barton2026paper21}.) Strikingly, Tables~\ref{tab:anatomy_l512}--\ref{tab:zarankiewicz_l512} demonstrate that live $256$-bit \texttt{secp256k1} predicates occupy the same empirical spectral, sign-rank, $\F_q$-rank, WHT, and rigidity universality class as the simpler open scalar modular-product problem $\mathbf{1}[a_i b_j \bmod p < \rho p]$ in the large-prime regime $p \gg L^2$, making large-prime scalar modular products the cleanest stripped testbed for $\cC_2^*$.
+\end{remark}
+
+\subsection{Live \texorpdfstring{$256$}{256}-Bit \texttt{secp256k1} Empirical Audits up to \texorpdfstring{$L = 512$}{L = 512}}
+
+Tables~\ref{tab:anatomy_l512} and~\ref{tab:zarankiewicz_l512} summarize the deterministic live $256$-bit \texttt{secp256k1} experiments replayed offline in \texttt{verify\_tau\_hgj\_four\_pillar\_anatomy.py} across $L \in \{64, 128, 256, 512\}$ ($262{,}144$ curve pairs per predicate at $L = 512$). On Grid~A (Table~\ref{tab:anatomy_l512}), every audited elliptic predicate exhibits near-full rank across $\F_2$ and $\F_3$ ($510$--$512$ at $L = 512$, and $254$--$256$ across $\F_2, \F_3, \F_5, \F_7$ at $L = 256$), Forster sign-rank and $\gamma_2^\infty$ lower bounds scaling cleanly as $\Theta(\sqrt{L})$ (fitted log-log slopes $0.4863$ to $0.4982$), bounded-entry rigidity tail fractions $\eta_{L/8} \in [0.6193, 0.6253]$, and flat 2D WHT peaks ($4.80$--$5.04$). In sharp contrast, $\mathrm{MOD\_ADD\_CONTROL}$ stays flat at Forster LB $1.01$ (slope $0.0172$, exact sign-rank $\le 3$ verified on $100\%$ of entries in Proposition~\ref{prop:mod_add_sr3}), rigidity $0.0434$, and WHT peak $112.81$, while $\mathrm{IP2\_CONTROL}$ survives Pillars~1--2 (Forster LB $22.11$, $W_{\mathrm{EML}} = 11{,}342.86$) yet collapses to $\rk_{\F_2} = 9 = \log_2 512$ in Pillar~3.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Predicate ($L = 512$, Grid~A) & $\rk_{\F_2}$ & $\rk_{\F_3}$ & Forster LB & $\gamma_2^\infty$ LB & $W_{\mathrm{EML}}$ LB & $\eta_{L/8}$ & 2D WHT \\
+\midrule
+\texttt{secp\_x\_interval\_1/2}       & $510$ & $512$ & $11.49$ & $11.49$ & $5{,}883.82$ & $0.6242$ & $4.80$ \\
+\texttt{secp\_x\_lsb\_1/2}            & $512$ & $512$ & $11.51$ & $11.51$ & $5{,}894.05$ & $0.6253$ & $4.83$ \\
+\texttt{secp\_x\_interval\_1/16}      & $511$ & $511$ & $2.90$  & $5.44$  & $2{,}787.53$ & $0.6193$ & $4.80$ \\
+\texttt{secp\_x\_lsb\_mod16}          & $510$ & $511$ & $2.92$  & $5.47$  & $2{,}803.19$ & $0.6202$ & $5.04$ \\
+\texttt{secp\_j0\_x3\_interval\_1/16} & $510$ & $511$ & $2.90$  & $5.45$  & $2{,}788.65$ & $0.6195$ & $5.02$ \\
+\texttt{SCALAR\_MOD\_MUL\_1/16}       & $506$ & $508$ & $3.00$  & $5.63$  & $2{,}880.56$ & $0.6405$ & $4.63$ \\
+\midrule
+\texttt{IP2\_CONTROL\_1/2}            & $9$   & $511$ & $22.11$ & $22.15$ & $11{,}342.86$ & $0.8749$ & $1.00$ \\
+\texttt{MOD\_ADD\_CONTROL\_1/16}      & $508$ & $509$ & $1.01$  & $1.89$  & $967.61$     & $0.0434$ & $112.81$ \\
+\bottomrule
+\end{tabular}
+\caption{Live $256$-bit \texttt{secp256k1} multi-scale matrix anatomy at $L = 512$ ($262{,}144$ pairs per predicate, Grid~A). Forster LB denotes $\min(\rho, 1-\rho)L/\|W\|_\op$~\eqref{eq:forster_lb}, while $\gamma_2^\infty$ LB denotes $2\rho(1-\rho)L/\|W\|_\op$~\eqref{eq:gamma2_lb}. Across $L \in \{64, 128, 256, 512\}$, \texttt{secp\_x\_interval\_1/16} has Forster slope $0.4967$ and $\gamma_2^\infty$ slope $0.4982$, vs.\ $0.0172$ for \texttt{MOD\_ADD\_CONTROL\_1/16}. At $L = 256$, all five \texttt{secp256k1} predicates also retain $\rk_{\F_5}, \rk_{\F_7} \in \{255, 256\}$.}
+\label{tab:anatomy_l512}
+\end{table}
+
+On Grid~B (Table~\ref{tab:zarankiewicz_l512}), our arbitrary-precision Python bitset branch-and-bound certifier finds both an exact $K_{s_{\max}, s_{\max}}$ witness and an exhaustive absence proof for $K_{s_{\max}+1, s_{\max}+1}$. Every sixteenth-density \texttt{secp256k1} predicate at $L = 512$ is exhaustively certified $K_{4,4}$-free ($s_{\max} = 3$, visiting $511$--$519$ branch nodes), pushing $W_1^{\mathrm{Zar}} = N_1/3 \in [5{,}422.67, 5{,}531.33]$ (log-log slopes $1.7665$ to $1.8853$) strictly above the constructively verified canonical dyadic rectangle cover upper bound $W_1^{\mathrm{UB}} = 5{,}163$ (slope $1.4347$) on sorted modular addition. Meanwhile, the bilinear arithmetic-progression scalar control $\mathrm{SCALAR\_MOD\_MUL\_1/16}$ already exhibits slightly larger bicliques ($s_{\max} = 5$) from small bilinear convergents, while $W_{\mathrm{EML}}$ on \texttt{secp\_x\_interval\_1/16} scales with empirical exponent $1.5026$ (matching $3/2$ to three decimal places) and zero-biclique covers on $\rho = 3/4$ stay at $s_{\max} = 4, 5, 6$ across $L = 64, 128, 256$.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Predicate ($L = 512$, Grid~B) & Target & Exact $s_{\max}$ & $W_{\mathrm{Zar}}$ LB & $W_{\mathrm{EML}}$ LB & $W_1$ Dyadic UB & Slope \\
+\midrule
+\texttt{secp\_x\_interval\_1/16}      & $16{,}271$ & $3$ ($K_{4,4}$-free) & $5{,}423.67$ & $2{,}791.34$ & --- & $1.7665$ \\
+\texttt{secp\_x\_lsb\_mod16}          & $16{,}594$ & $3$ ($K_{4,4}$-free) & $5{,}531.33$ & $2{,}827.87$ & --- & $1.8853$ \\
+\texttt{secp\_j0\_x3\_interval\_1/16} & $16{,}268$ & $3$ ($K_{4,4}$-free) & $5{,}422.67$ & $2{,}782.21$ & --- & $1.8036$ \\
+\texttt{SCALAR\_MOD\_MUL\_1/16}       & $16{,}280$ & $5$ ($K_{6,6}$-free) & $3{,}256.00$ & $2{,}880.56$ & --- & $1.5712$ \\
+\midrule
+\texttt{MOD\_ADD\_CONTROL\_1/16}      & $15{,}904$ & $16$ (band $32$)     & $994.00$     & $967.61$     & $5{,}163$ & $1.4347$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact bitset $K_{s,s}$ biclique certification and monochromatic wire separation at $L = 512$ (Grid~B). All three sixteenth-density \texttt{secp256k1} predicates are exhaustively certified $K_{4,4}$-free, placing their Zarankiewicz lower bounds ($5{,}422.67$--$5{,}531.33$) strictly above the constructive dyadic rectangle cover upper bound ($5{,}163$) for modular addition. Slopes are log-log fits across $L \in \{64, 128, 256, 512\}$ ($W_{\mathrm{Zar}}$ for rows 1--4, $W_1$ dyadic UB for row 5; $W_{\mathrm{EML}}$ slope on \texttt{secp\_x\_interval\_1/16} is $1.5026$).}
+\label{tab:zarankiewicz_l512}
+\end{table}
+
+For Pillar~4, all $2{,}000$ live $256$-bit \texttt{secp256k1} equal-sum chord pairs $(P_k, R - P_k)$ verified both exact $(t^2 N_0, t^2 D_0)$ scaling and the exact monic quartic slope-discriminant identity~\eqref{eq:quartic_disc} modulo $p$. On the certified prime-order $j = 0$ curve $E_0(\F_{10477})$ (prime group order $N = 10{,}639$), exhaustive evaluation across all $N - 3 = 10{,}636$ affine chord pairs in $\cF_R$ confirmed~\eqref{eq:quartic_disc} on $100\%$ of pairs, attained exact maximum multiplicity $8$ (proving the $8$-to-$1$ constant in Theorem~\ref{thm:nonhomog_degree} sharp!), and produced $3{,}289$ distinct $D$-values (strictly exceeding $\lceil 10{,}636/8 \rceil = 1{,}330$). Exhaustive evaluation over all $10{,}478$ points of $\PP^1(\F_{10477})$ also verified $|Z(F)| \le d$ and exact $t^{2d}$ homogeneity across $d \in \{1, 2, 4, 8, 16, 64\}$.
+
+Table~\ref{tab:n138_scaling} records the resulting quantitative lower bounds at bounded-interval scale $n = 138$ ($L = 2^{35}$) on \texttt{secp256k1}, cleanly distinguishing the unconditional polynomial-degree bounds of Theorem~\ref{thm:nonhomog_degree} from the flat-spectrum matrix scaling benchmarks (where $\|W\|_\op \approx 2\sqrt{\rho(1-\rho)L}$ and $s_{\max} \approx 2\log_2 L / \log_2(1/\rho)$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Density $\rho$ & Forster $\rankpm$ (flat) & $\gamma_2^\infty$ (flat) & $W_{\mathrm{EML}}$ (flat) & Homog.\ deg.\ (uncond.) & General deg.\ (uncond.) \\
+\midrule
+$2^{-1}$  & $\approx 2^{16.5}$ & $\approx 2^{16.5}$ & $\approx 2^{51.5}$ & $\ge 2^{253}$ & $\ge 2^{252}$ \\
+$2^{-17}$ & $\approx 2^{8.0}$  & $\approx 2^{9.0}$  & $\approx 2^{43.5}$ & $\ge 2^{237}$ & $\ge 2^{237}$ \\
+$2^{-34}$ & $\approx O(1)$     & $\approx 2^{0.5}$  & $\approx 2^{35.0}$ & $\ge 2^{220}$ & $\ge 2^{220}$ \\
+$2^{-51}$ & $\approx O(1)$     & $\approx O(1)$     & $\approx 2^{26.5}$ & $\ge 2^{203}$ & $\ge 2^{203}$ \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative lower bounds on $256$-bit \texttt{secp256k1} at bounded-interval list scale $L = 2^{35}$ ($n = 138$). Columns 2--4 evaluate Theorems~\ref{thm:pillar1} and~\ref{thm:zarankiewicz} under the flat-spectrum benchmark $\|W\|_\op \approx 2\sqrt{\rho(1-\rho)L}$; Columns 5--6 are unconditional lower bounds from Theorem~\ref{thm:nonhomog_degree} and Lemma~\texttt{secp256k1\_abscissa\_degree\_floors} (accounting for exact odd-order abscissa fiber size $|S_X| = \lfloor \rho N / 2 \rfloor$ and $(N-3)/8 > 2^{252}$).}
+\label{tab:n138_scaling}
+\end{table}
+
+\section{Formal Verification, Reproducibility, and Open Problems}
+\label{sec:repro}
+
+All core algebraic, combinatorial, ring-theoretic, and exact $256$-bit arithmetic theorems of Sections~\ref{sec:tauhgj}--\ref{sec:taxonomy} are formalized in Lean~4.37.1~\cite{demoura2021lean4} across six standalone zero-explicit-import modules totaling $823$ active non-comment lines ($40$ exported theorems, maximum $233 \le 250$ lines per module, literal empty axiom footprint \texttt{[]}; Table~\ref{tab:lean_summary}). We explicitly state formalization scope: the Lean modules machine-verify the exact combinatorial/integer reduction laws, integer-scaled Forster/$\gamma_2^\infty$/rigidity chains, exact linear EML and Zarankiewicz cover bounds over arbitrary rectangle lists, commutative-ring square-homogeneity and monic quartic slope-discriminant identities, universal functorial torsion vanishing, exact $256$-bit \texttt{secp256k1} Kummer and abscissa-floor certificates, and the formal $12$-class taxonomy partition, while continuous real-analytic steps (Forster's isotropic balancing lemma, Eckart--Young--Mirsky, Stirling asymptotics, and probabilistic Paley--Zygmund/Markov arguments) are proved in prose and independently exercised numerically in Python.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+Lean~4.37.1 Module & LOC & Thms & Formalized Core Content \\
+\midrule
+\texttt{TauHGJReduction.lean} & $141$ & $9$ & $2^4 < 3^3$, $c_r + 2c_u = S$, $E_{\mathrm{HGJ}} < 1/2$, $\tau_{\mathrm{HGJ}}^* < 1$, 1D-grid balance, parity non-collision \\
+\texttt{ForsterAndMarginBounds.lean} & $87$ & $9$ & $\|W\|_1$ identity, $\rankpm$ vs.\ $\gamma_2^\infty$ separation, Frobenius floor, EYM rigidity \\
+\texttt{SpectralAndZarankiewiczWire.lean} & $215$ & $8$ & $\N$-sqrt monotonicity, linear $2\rho Z \le \lambda W_0$, unbalanced \& nonempty Zarankiewicz \\
+\texttt{ProjectiveChordHomogeneity.lean} & $233$ & $5$ & Commutative-ring $F(t^2 N, t^2 D) = t^{2d} F(N,D)$, quartic~\eqref{eq:quartic_disc}, $8$-to-$1$ pigeonhole \\
+\texttt{FunctorialTorsionAndSecpInvariants.lean} & $49$ & $5$ & Universal $N$-torsion vanishing, $p - 1 = 564{,}522 \cdot q_{237}$, odd $N$, abscissa floors \\
+\texttt{AlgorithmicTaxonomy.lean} & $98$ & $4$ & $12$-class exhaustive partition ($10$ vs.\ $\cC_1^* \cup \cC_2^*$), $L{=}512$ separation certs \\
+\midrule
+\textbf{Total (4-kernel literal \texttt{[]} axioms)} & \textbf{823} & \textbf{40} & Max $233 \le 250$ active LOC/leaf; zero \texttt{sorry}, zero custom axioms \\
+\bottomrule
+\end{tabular}
+\caption{Zero-explicit-import Lean~4.37.1 verification summary for Paper~XXVI (located in the repository directory \texttt{lean\_bundle/\allowbreak tau\_hgj\_four\_pillar\_anatomy/}).}
+\label{tab:lean_summary}
+\end{table}
+
+\noindent All numerical, bitset $K_{s,s}$, live $256$-bit \texttt{secp256k1}, exhaustive $E_0(\F_{10477})$ fiber, and smooth-order $\tau$-HGJ certificates replay offline in $\approx 5.4\text{ s}$ via:
+\begin{verbatim}
+python3 -O verifiers/verify_tau_hgj_four_pillar_anatomy.py
+python3 -O verifiers/verify_multikernel.py --filter tau_hgj_four_pillar_anatomy
+\end{verbatim}
+
+\begin{openproblem}[The $\cC_2^*$ Large-Prime Modular-Product Testbed]
+Determine whether there exists a constant $\varepsilon > 0$ and a non-monotone arithmetic or Boolean batch algorithm that, given unstructured $a_1, \dots, a_L, b_1, \dots, b_L \in \F_p$ with prime $p \gg L^2$ and density $\rho \in (0, 1/2)$, reports all pairs $(i, j)$ satisfying $(a_i b_j) \bmod p < \rho p$ in time $O(L^{2 - \varepsilon} + \rho L^2)$. Any positive resolution would supply the first concrete non-monotone direct-sum compression mechanism inside $\cC_2^*$, while any unconditional lower bound for this scalar predicate would directly constrain the elliptic $\cC_2^*$ frontier.
+\end{openproblem}
+
+\begin{openproblem}[$\cC_1^*$ Global Bohr-Mode Existence vs.\ Rigidity on Prime-Order Curves]
+Establish whether any polynomial-time computable indicator predicate $\Pi : E_0(\F_p) \to \{0, 1\}$ of density $\rho = N^{-o(1)}$ on a prime-order elliptic curve can achieve a heavy additive Fourier mode $|\widehat{\mathbf{1}_{S_\Pi}}(\xi)| = \Omega(\rho N)$ at a non-zero frequency $\xi \in (\Z/N\Z) \setminus \{0\}$, or unconditionally separate polynomial-time predicates from heavy Bohr sets on $E_0(\F_p)$.
+\end{openproblem}
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\end{document}
