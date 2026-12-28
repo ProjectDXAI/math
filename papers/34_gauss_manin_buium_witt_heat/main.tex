@@ -10,7 +10,7 @@
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Equicharacteristic Gauss-Manin Closure, Buium-Witt Towers, Finite-Field Weierstrass Heat Equations, Rank-3 Appell-Lerch BVPs, Atkin-Ruelle Unitarity, and Pole-Laurent Recovery},
+  pdftitle={Equicharacteristic Gauss-Manin Closure, Buium-Witt Towers, Finite-Field Weierstrass Heat Equations, Rank-3 Upper Bounds for Appell-Lerch BVPs, Atkin-Ruelle Unitarity, and Pole-Laurent Recovery},
   pdfauthor={T.J. Barton}]{hyperref}
 
 \emergencystretch=2em
@@ -61,8 +61,8 @@
 \newcommand{\ub}{\_\allowbreak}
 
 \title{\Large\textbf{Equicharacteristic Gauss--Manin Closure, Buium--Witt Towers,}\\
-\Large\textbf{Finite-Field Weierstrass Heat Equations, Rank-$3$ Appell--Lerch}\\
-\Large\textbf{BVPs, Atkin--Ruelle Unitarity, and Pole--Laurent Recovery}}
+\Large\textbf{Finite-Field Weierstrass Heat Equations, Rank-$3$ Upper Bounds for}\\
+\Large\textbf{Appell--Lerch BVPs, Atkin--Ruelle Unitarity, and Pole--Laurent Recovery}}
 \author{T.J.\ Barton\\
 DX Research Group (DXRG Inc.)\\
 ORCID: \texttt{0009-0002-1182-9992}\\
@@ -76,13 +76,13 @@ ORCID: \texttt{0009-0002-1182-9992}\\
 We prove four linked families of structural theorems in arithmetic geometry, differential algebra, and finite-field elliptic boundary value problems (BVPs) on ordinary $j=0$ curves $E_b : y^2 = x^3 + b$ over prime fields $\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$). Every core algebraic identity and inductive recurrence is formally verified in zero-import, literal empty-axiom (\texttt{[]}) Lean~4.37.1 ($6$ modules, $28$ theorems, each $\le 241$ active lines) and independently verified computationally ($13{,}168$ checks in $3.49\,\mathrm{s}$) up to $256$-bit characteristic:
 \begin{enumerate}[leftmargin=1.5em]
 \item \textbf{Equicharacteristic Gauss--Manin Closure vs.\ Mixed-Characteristic Buium--Witt Towers (Sections~\ref{sec:gm_closure}--\ref{sec:buium_witt}):}
-Over $\F_q[\varepsilon]/(\varepsilon^k)$ ($1 \le k \le q$), an explicit polynomial Gauss--Manin ODE on $\A^3_{(x,y,\zeta)}$ closes the canonical $n$-torsion lift of $E_{b,\varepsilon}: y^2=x^3+\varepsilon x+b$ inside $\F_q[x,y,\zeta_{\F_q}]$, characterizing $\zeta_{\F_q}$ via a Triple Equivalence (Kodaira--Spencer, $E_b^\natural$, Barsotti--Weil $\Theta$-log-derivative). Conversely, on the Serre--Tate lift over $\Z/q^r\Z$, the $q$-adic Buium--Witt jets $(\beta_q,\beta_{q,2},\zeta_{q,1})$ split orthogonally from $\zeta_{\F_q}$ in $\mu_6$-eigenspaces ($\omega$ vs.\ $\omega^2$), fail degree-$\le 3$ closure at order~$q^2$, break rational Cauchy displacement, and jump from anomalous ($t_q=1$, Smart dlog) to ordinary ($t_q=-5$, full Pad{\'e} saturation).
+Over $\F_q[\varepsilon]/(\varepsilon^k)$ ($1 \le k \le q$), an explicit polynomial Gauss--Manin ODE on $\A^3_{(x,y,\zeta)}$ closes the canonical $n$-torsion lift of $E_{b,\varepsilon}: y^2=x^3+\varepsilon x+b$ inside $\F_q[x,y,\zeta_{\F_q}]$, characterizing $\zeta_{\F_q}$ via a Triple Equivalence (Kodaira--Spencer, $E_b^\natural$, and the algebraic Miller log-derivative $-n^{-1} D_T \log f_{n,P}(T) + \lambda(T,-P)$). Conversely, on the Serre--Tate lift over $\Z/q^r\Z$, the first $q$-adic Buium--Witt digit $(\beta_q, \eta_q)$ splits orthogonally from $\zeta_{\F_q}$ in $\mu_6$-eigenspaces ($\omega$ vs.\ $\omega^2$; Theorem~\ref{thm:noncan_tangent}), while on the tested benchmark curves of Section~\ref{sec:buium_witt}.3 (Table~\ref{tab:buium_witt}) the order-$q^2$ jets $(\beta_{q,2}, \zeta_{q,1})$ exhibit no degree-$\le 3$ algebraic closure, rational Cauchy displacement reaches full rank~$16/16$, and orbifold Pad{\'e} complexity jumps from anomalous ($t_q=1$, Smart dlog) to full tested saturation on ordinary curves ($t_q=-5$ at $q = 823$).
 \item \textbf{Finite-Field Weierstrass Heat Equation and Weil $\Theta$-Products (Section~\ref{sec:heat_weil}):}
-A unified pole-residue theorem for $\cH_M[\Phi] = D_P^2\Phi - 4Mx^2\Phi' + M(M-1)x\Phi - 12bM\partial_\varepsilon\Phi$ proves $\cH_{m^2}[\Psi_m]\equiv 0$ for all odd division polynomials ($\gcd(m,q)=1$) and gives an exact Pure-Boundary Heat Residue Defect for $\Pi_L(x)$. When $\gcd(n,q-1)=1$, Barsotti--Weil functions satisfy parameter-free Weil-reciprocity $\Theta$-products ($c_{\mathrm{sign}}=+1$ for all $L$), Baby--Giant duality, and a Frobenius--Fay Cauchy determinant law.
-\item \textbf{Rank-$3$ Appell--Lerch BVPs, Elliptic Gauss Sums, and the $\lambda$-Sobolev Tower (Section~\ref{sec:appell_sobolev}):}
-A rank-$2$ cleared Kronecker--Szeg\H{o} factorization drops $1$-step Appell--Lerch BVP rank from~$4$ to~$3$. Negation antisymmetry forces affine elliptic Gauss sums $C_{\mathrm{aff}}=xy\,C_{\mathrm{odd}}(x^3)$ and ordinary cubic abscissa potentials $G_{1,\omega,\omega^2}=xy\,C_3(x^3)$ to be purely odd, while on anomalous curves ($q=n$) $\Delta_3$ drops rank by~$1$ on $V_{\omega^2}^{\mathrm{odd}}$ onto $c\cdot k\bmod q$. For slope powers $\lambda_k^m$ ($m=1,\dots,5$), the $O(\log n)$ ($m=1,3$) vs.\ obstructed ($m=2,4,5$) boundary is governed by the non-vanishing $3$-cocycle $\delta(\lambda^2)(P,Q,R) = 2(x(Q+R)-x(P+Q))$.
+A unified simple-pole residue theorem for $\cH_M[\Phi] = D_P^2\Phi - 4Mx^2\Phi' + M(M-1)x\Phi - 12bM\partial_\varepsilon\Phi$ provides a finite-field residue proof of the $a = 0$ specialization of the classical Fricke--McKee division-polynomial differential equation $\cH_{m^2}[\Psi_m]\equiv 0$ ($\gcd(m,q)=1$; \cite{fricke1922elliptischen,mckee1994computing}) and extends it to an exact Pure-Boundary Heat Residue Defect for finite progression polynomials $\Pi_L(x)$. When $\gcd(n,q-1)=1$, Barsotti--Weil functions on $\F_q$-rational points (with unique $n$-th root extraction) satisfy parameter-free Weil-reciprocity $\Theta$-products ($c_{\mathrm{sign}}=+1$ for all $L$), Baby--Giant duality, and a Frobenius--Fay Cauchy determinant law.
+\item \textbf{Rank-$\le 3$ Appell--Lerch BVPs, Elliptic Gauss Sums, and the $\lambda$-Sobolev Tower (Section~\ref{sec:appell_sobolev}):}
+A rank-$\le 2$ cleared Kronecker--Szeg\H{o} factorization bounds the $1$-step Appell--Lerch BVP matrix rank by~$3$ (attained at rank~$3$ on our $16 \times 16$ grids in Table~\ref{tab:appell_sobolev}). Negation antisymmetry forces affine elliptic Gauss sums $C_{\mathrm{aff}}=xy\,C_{\mathrm{odd}}(x^3)$ and ordinary cubic abscissa potentials $G_{1,\omega,\omega^2}=xy\,C_3(x^3)$ to be purely odd, while on anomalous curves ($q=n$) $\Delta_3$ drops rank by~$1$ on $V_{\omega^2}^{\mathrm{odd}}$ onto $c\cdot k\bmod q$. For slope powers $\lambda_k^m$ ($m=1,\dots,5$), $\mathcal{E}_1$ and $\mathcal{E}_3$ collapse in $O(\log n)$ operations while $\mathcal{E}_2, \mathcal{E}_4, \mathcal{E}_5$ reduce to $U_L^+$ and $D_P^2 U_L^+$; we prove that $\lambda^2$ fails the $2$-cocycle identity via the non-vanishing $3$-coboundary $\delta(\lambda^2)(P,Q,R) = 2(x(Q+R)-x(P+Q))$ (leaving the evaluation complexity of $\mathcal{E}_2, \mathcal{E}_4, \mathcal{E}_5$ open).
 \item \textbf{Atkin--Ruelle Unitarity, Tate-Fourier Diagonalization, and Pole--Laurent Recovery (Section~\ref{sec:atkin_laurent}):}
-The Atkin--Ruelle Latt{\`e}s transfer operator obeys exact pole pushforwards for $[\sqrt{-3}], [2]$ and characteristic-free finite-order periodicity $\widetilde{\cM}_2^{\ord_n(2)}=I$. On Barreto--Naehrig $j=0$ curves ($k=12$), the char.-$q$ Tate pairing diagonalizes Green and Dirichlet BVPs with full saturation. From an unordered $\Pi_L(x)$ ($L \le (n-1)/4$), a curve-only matrix $\Gamma$ ($\Gamma_{m,m}=2m+2$) extracts odd moments of exact Hankel rank~$2j$ ($h \ge 2j$), blindly recovering $x(G)$ and Prony endpoints, alongside an adjacent-$2$-pole triangle tower and stride-$2$ elimination.
+The Atkin--Ruelle Latt{\`e}s transfer operator obeys exact pole pushforwards for $[\sqrt{-3}], [2]$ and characteristic-free finite-order periodicity $\widetilde{\cM}_2^{\ord_n(2)} f = f$ on every zero-sum function ($\sum_{j=0}^{n-1} f(j) = 0$). On Barreto--Naehrig $j=0$ curves ($k=12$), the char.-$q$ Tate pairing diagonalizes Green and Dirichlet BVPs with full tested saturation. From an unordered $\Pi_L(x)$ ($L \le (n-1)/4$), a curve-only matrix $\Gamma$ ($\Gamma_{m,m}=2m+2$) extracts odd moments of exact Hankel rank~$2j$ ($h \ge 2j$), blindly recovering $x(G)$ and Prony endpoints, alongside an adjacent-$2$-pole triangle tower and stride-$2$ elimination.
 \end{enumerate}
 \end{abstract}
 
@@ -105,7 +105,7 @@ A central theme in finite-field arithmetic geometry is the divide between algebr
 Our results are strictly disjoint from Papers~VI~\cite{barton2026paper06} and~XII~\cite{barton2026paper12}:
 \begin{itemize}[leftmargin=1.8em]
 \item \textbf{Separation from Paper~VI~\cite{barton2026paper06}:} Paper~VI treated Halphen--Gauss--Manin $p$-curvature, double-pole $k = p^2$ crystalline stabilization, $G_{18}$ character sums, and Kirillov chord-product factorizations. Here we study equicharacteristic all-orders closure of $E_{b,\varepsilon}$ over $\F_q[\varepsilon]/(\varepsilon^k)$ ($k \le q$), the mixed-characteristic Serre--Tate canonical lift over $\Z/q^3\Z$ with its $\mu_6$-orthogonal Buium--Witt jet tower, and the finite-field WFS heat equation.
-\item \textbf{Separation from Paper~XII~\cite{barton2026paper12}:} Paper~XII studied mod-$q$ Weierstrass zeta Kangaroo walks, non-abelian $H_3/\mathrm{SL}_2$ local-cocycle rigidity, and naive integer-lift Witt-vector ($W_2(\F_q), W_3(\F_q)$) carries. Paper~XXXIV constructs the canonical Serre--Tate lift, proves the $\omega$ vs.\ $\omega^2$ tangent splitting, lowers BVP rank strictly from~$4$ to~$3$ via Appell--Lerch twists, classifies the $\lambda$-Sobolev tower via $\delta(\lambda^2)$, and establishes Atkin--Ruelle unitarity, BN Tate-Fourier diagonalization, and blind pole--Laurent Hankel generator recovery.
+\item \textbf{Separation from Paper~XII~\cite{barton2026paper12}:} Paper~XII studied mod-$q$ Weierstrass zeta Kangaroo walks, non-abelian $H_3/\mathrm{SL}_2$ local-cocycle rigidity, and naive integer-lift Witt-vector ($W_2(\F_q), W_3(\F_q)$) carries. Paper~XXXIV constructs the canonical Serre--Tate lift, proves the $\omega$ vs.\ $\omega^2$ first-digit tangent splitting, proves a rank-$\le 3$ upper bound for cleared Appell--Lerch twisted BVPs, analyzes the $\lambda$-Sobolev tower and the failure of the $2$-cocycle identity for $\lambda^2$, and establishes Atkin--Ruelle zero-sum periodicity, BN Tate-Fourier diagonalization, and blind pole--Laurent Hankel generator recovery.
 \end{itemize}
 Throughout, we distinguish three levels of scope: (i)~\emph{universal commutative-ring identities} proved over any commutative unital ring $R$ (formalized over \texttt{CR R} in Lean~4.37.1); (ii)~\emph{general prime-field theorems} proved over any prime field $\F_q$ ($q \ge 5$, $q \equiv 1 \pmod 6$, $q \nmid b$) under explicit hypotheses $\gcd(n,q)=1$, $\gcd(n,q-1)=1$, or $1 \le k \le q$; and (iii)~\emph{concrete exact-arithmetic witnesses} on prime-order $j=0$ curves with $q \in \{163,\allowbreak 349,\allowbreak 547,\allowbreak 823,\allowbreak 2143,\allowbreak 15973,\allowbreak 16381,\allowbreak 16417,\allowbreak 130579,\allowbreak \qsecp\}$, where $\qsecp = 2^{256}-2^{32}-977$ (standard $256$-bit $E_7(\F_{\qsecp})$), $E_7(\F_{547})$ is anomalous ($n=q=547, t_q=1$), $E_7(\F_{823})$ is near-anomalous ($n=829, t_q=-5$), and $E_7(\F_{2143})$ is Barreto--Naehrig ($n=2089, k=12$).
 
@@ -185,7 +185,7 @@ Then:
 \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
 \item \emph{Kodaira--Spencer first-order jet:} $\zeta_{\F_q}^{\mathrm{KS}}(P) := (3b\,\xi_1(P) - x^2)/y$.
 \item \emph{Universal Vectorial Extension $E_b^\natural = E_b \times_\lambda \G_a$:} $\zeta_{\F_q}^{\mathrm{UVE}}(P) := -n^{-1} S_n(P) \bmod q$, where $S_k(P)$ is the cumulative chord/tangent slope sum along an addition chain for $[k]P$ satisfying $S_{k+\ell}(P) = S_k(P) + S_\ell(P) + \lambda([k]P, [\ell]P)$.
-\item \emph{Barsotti--Weil $\Theta$-log-derivative} (when $\gcd(n,q-1)=1$): $\zeta_{\F_q}^{\mathrm{BW}}(P) := D_T \log \Theta_T(P) + \lambda(T, -P)$ for any $T \notin \{\cO, \pm P\}$, where $\Theta_T(P) := f_{n,P}(T)^{-n^{-1} \bmod (q-1)}$ for the monic Miller function $\Div(f_{n,P}) = n(P) - n(\cO)$.
+\item \emph{Algebraic Barsotti--Weil / Miller log-derivative:} $\zeta_{\F_q}^{\mathrm{BW}}(P) := -n^{-1} D_T \log f_{n,P}(T) + \lambda(T, -P)$ for any $T \notin \{\cO, \pm P\}$, where $f_{n,P} \in \F_q(E_b)^\times$ is the monic Miller function with $\Div(f_{n,P}) = n(P) - n(\cO)$ and $n^{-1}$ is taken modulo~$q$ (equivalently $D_T \log \Theta_T^{\mathrm{alg}}(P) + \lambda(T, -P)$ for an algebraic $n$-th root satisfying $(\Theta_T^{\mathrm{alg}})^n f_{n,P}(T) = 1$ in $\overline{\F}_q(E_b)$, without replacing the algebraic $n$-th root by the pointwise $\F_q$-Frobenius power $f_{n,P}(T)^{-n^{-1}\bmod(q-1)}$, whose formal derivative multiplies by $-n^{-1}\bmod(q-1)$ rather than $-n^{-1}\bmod q$).
 \end{enumerate}
 Furthermore, $\zeta_{\F_q}$ satisfies the coboundary law $\zeta_{\F_q}(P+Q) - \zeta_{\F_q}(P) - \zeta_{\F_q}(Q) = \lambda(P,Q)$, oddness $\zeta_{\F_q}(-P) = -\zeta_{\F_q}(P)$, and $\mu_6$ $\omega^2$-equivariance $\zeta_{\F_q}([\omega]P) = \omega^2 \zeta_{\F_q}(P)$.
 \item \emph{(All-Orders Algebraic Closure)} For every $1 \le k \le q$, the unique $n$-torsion lift $\tau_\varepsilon(P)$ equals the Taylor-series flow of the Gauss--Manin ODE~\eqref{eq:gm_dx}--\eqref{eq:gm_dz} initialized at $(x, y, \zeta_{\F_q}(P))$. Hence every jet coordinate $\xi_j(P), \upsilon_j(P)$ ($1 \le j \le k-1$) lies in the finite polynomial ring $\F_q[x, y, \zeta_{\F_q}]$ (no new transcendental functions appear at any order $j < q$). Explicitly,
@@ -209,11 +209,11 @@ Comparing $\varepsilon^1$-coefficients gives $\dot{x}|_{\varepsilon=0} = \frac{9
 \]
 using $y^2 = x^3 + b$, which yields the second formula of~\eqref{eq:xi1_xi2}.
 
-For~(iii), the Miller function $f_{n,P}(T)$ is constructed along an addition chain for $n$ from chords $\ell_{A,B}(T) = y_T - y_A - \lambda(A,B)(x_T - x_A)$ and verticals $x_T - x_{A+B}$. Since $D_T \log \ell_{A,B}(T) = \lambda(T, -A) + \lambda(T, -B) - \lambda(T, A+B) + \lambda(A, B)$, summing $D_T\log\ell_{A,B}(T) - D_T\log(x_T - x_{A+B})$ along the chain for $[n]P = \cO$ cancels all intermediate terms $\lambda(T, \pm[k]P)$ and leaves $D_T \log f_{n,P}(T) = n\,\lambda(T, -P) + S_n(P)$. Raising to $-n^{-1} \bmod (q-1)$ multiplies the log-derivative by $-n^{-1} \bmod q$, giving $D_T \log \Theta_T(P) = -\lambda(T, -P) - n^{-1}S_n(P) = -\lambda(T, -P) + \zeta_{\F_q}^{\mathrm{UVE}}(P)$. Finally, under $[\omega](x,y) = (\omega x, y)$, every slope scales as $\lambda([\omega]A, [\omega]B) = \omega^{-1}\lambda(A,B) = \omega^2\lambda(A,B)$, so $\zeta_{\F_q}([\omega]P) = \omega^2\zeta_{\F_q}(P)$.
+For~(iii), the Miller function $f_{n,P}(T)$ is constructed along an addition chain for $n$ from chords $\ell_{A,B}(T) = y_T - y_A - \lambda(A,B)(x_T - x_A)$ and verticals $x_T - x_{A+B}$. Since $D_T \log \ell_{A,B}(T) = \lambda(T, -A) + \lambda(T, -B) - \lambda(T, A+B) + \lambda(A, B)$, summing $D_T\log\ell_{A,B}(T) - D_T\log(x_T - x_{A+B})$ along the chain for $[n]P = \cO$ cancels all intermediate terms $\lambda(T, \pm[k]P)$ and leaves $D_T \log f_{n,P}(T) = n\,\lambda(T, -P) + S_n(P)$. Multiplying directly by $-n^{-1} \in \F_q^\times$ (equivalently differentiating $(\Theta_T^{\mathrm{alg}})^n f_{n,P}(T) = 1$ algebraically to get $n D_T \log \Theta_T^{\mathrm{alg}} = -D_T \log f_{n,P}$; note that reducing the exponent modulo $q - 1$ as in the pointwise $\F_q^\times$ function $\Theta_T(P) = f_{n,P}(T)^{-n^{-1} \bmod (q-1)}$ of Section~\ref{sec:heat_weil} cannot be used inside formal differentiation because $(-n^{-1} \bmod (q-1)) \not\equiv -n^{-1} \pmod q$ in general, e.g.\ on $y^2 = x^3 + 3$ over $\F_7$ with $n = 13$) yields $-n^{-1} D_T \log f_{n,P}(T) + \lambda(T, -P) = -n^{-1} S_n(P) = \zeta_{\F_q}^{\mathrm{UVE}}(P)$. Finally, under $[\omega](x,y) = (\omega x, y)$, every slope scales as $\lambda([\omega]A, [\omega]B) = \omega^{-1}\lambda(A,B) = \omega^2\lambda(A,B)$, so $\zeta_{\F_q}([\omega]P) = \omega^2\zeta_{\F_q}(P)$.
 \end{proof}
 
-\begin{remark}[Sharpness of the Order Bound $k \le q$ and Orbifold Pad{\'e} Saturation]
-At order $k = q + 1$, the term $\varepsilon^q$ leaves the kernel of $[q]$ in Lemma~\ref{lem:formal_q}, and $q!$ vanishes in $\F_q$; thus $k \le q$ is the exact equicharacteristic closure threshold. Even though $\zeta_{\F_q}(P)$ is computable in $O(\log n)$ operations via $E_b^\natural$, for prime $n > 3$ the $\mu_6$-invariant ratio $A_\zeta(x^3) := (y/x^2)\zeta_{\F_q}(P)$ on the $M_6 = (n-1)/6$ non-trivial $\mu_6$-orbits saturates exact rational Pad{\'e} complexity at the theoretical ceiling $\lfloor M_6/2 \rfloor$ (Table~\ref{tab:gm_closure}).
+\begin{remark}[Sharpness of the Order Bound $k \le q$ and Tested Orbifold Pad{\'e} Saturation]
+At order $k = q + 1$, the term $\varepsilon^q$ leaves the kernel of $[q]$ in Lemma~\ref{lem:formal_q}, and $q!$ vanishes in $\F_q$; thus $k \le q$ is the exact equicharacteristic closure threshold. Even though $\zeta_{\F_q}(P)$ is computable in $O(\log n)$ operations via $E_b^\natural$, on the tested prime-order curves $E_7(\F_{163})$ ($M_6 = 23$) and $E_7(\F_{349})$ ($M_6 = 52$) of Table~\ref{tab:gm_closure} the $\mu_6$-invariant ratio $A_\zeta(x^3) := (y/x^2)\zeta_{\F_q}(P)$ on the $M_6 = (n-1)/6$ non-trivial $\mu_6$-orbits attains exact rational Pad{\'e} complexity $\lfloor M_6/2 \rfloor$ (note that on tiny curves such as $y^2 = x^3 + 6$ over $\F_{13}$ with only three orbit $x$-values, quadratic interpolation trivially fits $A_\zeta$, so Pad{\'e} saturation is reported strictly for the tested benchmark curves in Table~\ref{tab:gm_closure}).
 \end{remark}
 
 \begin{table}[tb]
@@ -399,13 +399,17 @@ Since there are $L - 1$ indices $k \neq j$, the coefficient of $-4y_j\zeta_{\F_q
 
 Two sharp corollaries follow immediately.
 
-\begin{corollary}[Universal Finite-Field WFS Heat Equation for All Odd Division Polynomials]\label{cor:wfs_heat}
+\begin{corollary}[Finite-Field WFS Heat Equation for Odd Division Polynomials; $a=0$ Specialization of Fricke--McKee]\label{cor:wfs_heat}
 Let $q \ge 5$, $q \nmid 6b$, and let $m \ge 3$ be any odd integer with $\gcd(m, q) = 1$. Then the $m$-th division polynomial $\Psi_m(x; \varepsilon)$ of $E_{b,\varepsilon}$ satisfies the exact finite-field heat equation
 \begin{equation}\label{eq:wfs_heat}
 \cH_{m^2}[\Psi_m](x) = D_P^2\Psi_m - 4m^2 x^2 \Psi_m' + m^2(m^2-1)x\Psi_m - 12bm^2 \partial_\varepsilon \Psi_m\Big|_{\varepsilon=0} \equiv 0
 \end{equation}
 identically in $\F_q[x]$ (and in $\Z[b, x]$).
 \end{corollary}
+
+\begin{remark}[Classical Attribution to Fricke (1922) and McKee (1994)]\label{rem:fricke_mckee}
+Over $\C$ and in general Weierstrass coordinates $(g_2, g_3)$, the partial differential equation for elliptic division polynomials goes back to Robert Fricke~\cite[p.~191]{fricke1922elliptischen} and was recast algebraically for short Weierstrass curves by James McKee~\cite[\S4, eq.~(7)]{mckee1994computing}; equation~\eqref{eq:wfs_heat} of Corollary~\ref{cor:wfs_heat} is the $a = 0$ specialization of McKee's equation~(7). Our contribution in Section~\ref{sec:heat_weil} is the unified finite-field simple-pole residue proof via the equicharacteristic Gauss--Manin lift (Theorem~\ref{thm:unified_heat}), its extension from division polynomials to the exact Pure-Boundary Heat Residue Defect and non-canonical lift shift on finite progression polynomials $\Pi_L$ (Corollary~\ref{cor:heat_defect}), and the bare-kernel zero-import Lean~4.37.1 verification of the $m=3$ identity and residue cancellation.
+\end{remark}
 
 \begin{proof}
 Work over $\overline{\F}_q[\varepsilon]/(\varepsilon^2)$ (covering both $q \equiv 1$ and $q \equiv 5 \pmod 6$, where $E_b[m](\overline{\F}_q) \cong (\Z/m\Z)^2$ is non-cyclic). The roots of $\widetilde{\Psi}_m = m^{-1}\Psi_m$ are the $L = (m^2-1)/2$ distinct $x$-coordinates of $S = (E_b[m](\overline{\F}_q)\setminus\{\cO\})/\{\pm 1\}$, so $M = 2L + 1 = m^2$. Because $\gcd(m,q)=1$, the $m$-torsion UVE section $\zeta^{(m)}(P) := -m^{-1}S_m(P)$ is well-defined, odd, and satisfies the chord coboundary law on $E_b[m](\overline{\F}_q)\setminus\{\cO\}$, and the same Gauss--Manin Taylor flow gives $3b\,\xi_1(P) = y\zeta^{(m)}(P) + x^2$ on the unique $m$-torsion lift $\widetilde{\Psi}_m(x;\varepsilon) = \Pi_S(x;\varepsilon)$. Thus the residue calculation of Theorem~\ref{thm:unified_heat} holds verbatim with $\zeta^{(m)}$ in place of $\zeta_{\F_q}$. At every root $x_j = x(P_j)$ ($P_j \in E_b[m]\setminus\{\cO\}$), as $P_k$ ranges over $E_b[m]\setminus\{-P_j\}$, $Q = P_j + P_k$ ranges over $E_b[m]\setminus\{\cO\}$. Since $\zeta^{(m)}(-Q) = -\zeta^{(m)}(Q)$ and $m$ is odd, every antipodal pair $\{Q, -Q\}$ cancels in~\eqref{eq:heat_residue}, giving $\Res_{x=x_j}(\cH_{m^2}[\widetilde{\Psi}_m]/\widetilde{\Psi}_m) = 0$ for all~$j$, hence $\widetilde{\Psi}_m \mid \cH_{m^2}[\widetilde{\Psi}_m]$. By Theorem~\ref{thm:unified_heat}(1), $\deg \cH_{m^2}[\widetilde{\Psi}_m] \le L$, so $\cH_{m^2}[\widetilde{\Psi}_m] = c\,\widetilde{\Psi}_m$. Finally, $[\omega]$-invariance of $E_b[m]$ over $\overline{\F}_q$ gives $\sum_{P\in S} x(P) = 0$ (vanishing $x^{L-1}$-coefficient of $\widetilde{\Psi}_m$), forcing $c = 0$. (For $m=3$, $\Psi_3(x;\varepsilon) = 3x^4 + 6\varepsilon x^2 + 12bx - \varepsilon^2$, equation~\eqref{eq:wfs_heat} is formally proved directly over any commutative ring in Lean~4.37.1 as \texttt{wfs\_heat\_equation\_psi3}.)
@@ -491,11 +495,11 @@ $E_7(\F_{\qsecp})$  & ---   & ---     & ---     & $3/3$ & $3/3,\, 3/3$ ($+1$) & 
 \end{tabular}
 \end{table}
 
-\section{Rank-\texorpdfstring{$3$}{3} Appell--Lerch BVPs, Elliptic Gauss Sums, and the \texorpdfstring{$\lambda$}{lambda}-Sobolev Tower}\label{sec:appell_sobolev}
+\section{Rank-\texorpdfstring{$\le 3$}{<= 3} Appell--Lerch BVPs, Elliptic Gauss Sums, and the \texorpdfstring{$\lambda$}{lambda}-Sobolev Tower}\label{sec:appell_sobolev}
 
-We now turn to finite-field boundary value problems on $E_b(\F_q)$: first showing that twisting by a Barsotti--Weil multiplier lowers BVP displacement rank strictly from~$4$ to~$3$; second proving exact oddness of affine elliptic Gauss sums and cubic Green kernels (with an anomalous linear discrete-log kernel); and third classifying the odd/even Sobolev energy tower via a non-vanishing $3$-cocycle.
+We now turn to finite-field boundary value problems on $E_b(\F_q)$: first showing that twisting by a Barsotti--Weil multiplier gives a proved rank-$\le 3$ upper bound for the cleared BVP displacement matrix (attained at exact rank~$3$ on our $16 \times 16$ grids); second proving exact oddness of affine elliptic Gauss sums and cubic Green kernels (with an anomalous linear discrete-log kernel); and third analyzing the odd/even Sobolev energy tower via the non-vanishing $3$-coboundary $\delta(\lambda^2)$.
 
-\subsection{Kronecker--Szeg\H{o} Rank-\texorpdfstring{$2$}{2} Factorization and Rank-\texorpdfstring{$3$}{3} Appell--Lerch Twisted BVPs}
+\subsection{Kronecker--Szeg\H{o} Rank-\texorpdfstring{$\le 2$}{<= 2} Factorization and Rank-\texorpdfstring{$\le 3$}{<= 3} Appell--Lerch Twisted BVPs}
 
 Define the finite-field Appell--Lerch twisted sum~\cite{appell1884fonctions,lerch1892poznamky,zwegers2002mock} for multiplier $\mu \in \F_q^\times$ and twist $T \in E_b(\F_q)\setminus\{\cO\}$ by
 \begin{equation}\label{eq:appell_lerch_sum}
@@ -507,24 +511,24 @@ c_T(P, A) := \frac{\Theta_T(P + A)}{\Theta_T(P)\,\Theta_T(A)} = \lambda(T, A - T
 \end{equation}
 where we write $W := A - T$.
 
-\begin{theorem}[Rank-$2$ Kronecker--Szeg\H{o} Kernel and Rank-$3$ Appell--Lerch BVP Collapse]\label{thm:appell_rank3}
+\begin{theorem}[Rank-$\le 2$ Kronecker--Szeg\H{o} Kernel and Rank-$\le 3$ Appell--Lerch BVP Upper Bound]\label{thm:appell_rank3}
 Let $A = LG \neq \cO$ be fixed and let $P, T \in E_b(\F_q)\setminus\{\cO\}$ vary avoiding poles ($A \neq T$, $P \neq T$, $W := A - T$, $x_P \neq x_W$). Then:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \emph{(Cleared Rank-$2$ Kronecker--Szeg\H{o} Factorization)} Over any commutative unital ring $R$, whenever $T, W, -A$ are collinear ($y_W - \lambda_{TW} x_W = -y_A - \lambda_{TW} x_A$) and $(x_P - x_W)\lambda_{PW} = y_P - y_W$,
+\item \emph{(Cleared Rank-$\le 2$ Kronecker--Szeg\H{o} Factorization)} Over any commutative unital ring $R$, whenever $T, W, -A$ are collinear ($y_W - \lambda_{TW} x_W = -y_A - \lambda_{TW} x_A$) and $(x_P - x_W)\lambda_{PW} = y_P - y_W$,
 \begin{equation}\label{eq:ks_rank2}
 (x_P - x_W)\, c_T(P, A) = (x_P - x_A)\,\lambda(T, W) - (y_P + y_A).
 \end{equation}
-Thus the cleared Kronecker--Szeg\H{o} kernel matrix $K^{\mathrm{clr}}_{i,j} = (x_{P_i} - x_{A - T_j}) c_{T_j}(P_i, A)$ has exact rank~$2$ (dropping from full rank on raw $c_{T_j}(P_i, A)$).
-\item \emph{(Exact Rank-$3$ Appell--Lerch Twisted BVP)} The $1$-step twisted difference of~\eqref{eq:appell_lerch_sum} obeys
+Thus the cleared Kronecker--Szeg\H{o} kernel matrix $K^{\mathrm{clr}}_{i,j} = (x_{P_i} - x_{A - T_j}) c_{T_j}(P_i, A)$ has rank at most~$2$ (attaining rank~$2$ on our $16 \times 16$ grids in Table~\ref{tab:appell_sobolev}(a), versus full rank on raw $c_{T_j}(P_i, A)$).
+\item \emph{(Rank-$\le 3$ Appell--Lerch Twisted BVP Upper Bound)} The $1$-step twisted difference of~\eqref{eq:appell_lerch_sum} obeys
 \begin{equation}\label{eq:al_bvp}
 \mu\,c_T(P, G)\,\Theta_T(G)\,S_{L,\mu}(P+G; T) - S_{L,\mu}(P; T) = \alpha_T\,c_T(P, LG) - 1,
 \end{equation}
-where $\alpha_T := \mu^L \Theta_T(LG)$ depends only on $T$. Clearing the right-hand side by $(x_P - x_{LG-T})$ collapses identically into three rank-$1$ outer products in $(P, T)$:
+where $\alpha_T := \mu^L \Theta_T(LG)$ depends only on $T$. Clearing the right-hand side by $(x_P - x_{LG-T})$ collapses identically into a sum of three rank-$1$ outer products in $(P, T)$:
 \begin{equation}\label{eq:al_rank3}
 (x_P - x_W)\bigl(\alpha_T c_T(P, A) - 1\bigr)
 = (x_P - x_A)(\alpha_T \lambda_{TW} - 1) - (y_P + y_A)\,\alpha_T + (x_W - x_A),
 \end{equation}
-giving exact matrix rank~$3$ on the dynamical interval $I_L = \{0, G, \dots, (L-1)G\}$, strictly improving on the rank-$4$ Weierstrass zeta displacement barrier~\cite{barton2026paper12} and sharply separating from full rank on unstructured sets $I_{\mathrm{arb}}$.
+proving that the cleared BVP matrix on the dynamical interval $I_L = \{0, G, \dots, (L-1)G\}$ has rank at most~$3$ (note that rank can drop strictly below~$3$ on degenerate point subsets sharing a common $y$-coordinate, such as $y^2 = x^3 + 2$ over $\F_{13}$ with $G=(1,4), L=3$ on rows $2G, 3G, 14G$ where $y = 7$; on our generic $16 \times 16$ grids in Table~\ref{tab:appell_sobolev}(a) the upper bound~$3$ is attained with equality, contrasting with the rank-$4$ Weierstrass zeta displacement bound~\cite{barton2026paper12} and full rank on unstructured sets $I_{\mathrm{arb}}$).
 \end{enumerate}
 \end{theorem}
 
@@ -607,7 +611,7 @@ Summing over $k = 0, \dots, L-1$ yields:
 \delta(\lambda^2)(P, Q, R) := \lambda(Q, R)^2 - \lambda(P+Q, R)^2 + \lambda(P, Q+R)^2 - \lambda(P, Q)^2
 = 2\bigl(x(Q+R) - x(P+Q)\bigr),
 \end{equation}
-which is non-vanishing whenever $2(x(Q+R) - x(P+Q)) \neq 0$. Unlike the $2$-cocycle $\lambda$ (which defines the Rosenlicht generalized Jacobian extension $E_b^\natural \subset J_{2\cO}(E_b)$~\cite{rosenlicht1954generalized}), $\lambda^2$ is not a $2$-cocycle, explaining why $\mathcal{E}_1$ and $\mathcal{E}_3$ admit $O(\log n)$ algebraic summation whereas $\mathcal{E}_2, \mathcal{E}_4, \mathcal{E}_5$ all obstruct at the global interval sum $U_L^+$.
+which is non-vanishing whenever $2(x(Q+R) - x(P+Q)) \neq 0$. Unlike the $2$-cocycle $\lambda$ (which defines the Rosenlicht generalized Jacobian extension $E_b^\natural \subset J_{2\cO}(E_b)$~\cite{rosenlicht1954generalized}), $\lambda^2$ fails the $2$-cocycle identity and therefore does not induce an abelian group extension of $E_b$ by $\G_a$; this rules out the UVE telescoping mechanism used for $\mathcal{E}_1$ and $\mathcal{E}_3$, while leaving the general computational complexity of evaluating $\mathcal{E}_2, \mathcal{E}_4, \mathcal{E}_5$ (and $U_L^+$) open.
 \end{enumerate}
 \end{theorem}
 
