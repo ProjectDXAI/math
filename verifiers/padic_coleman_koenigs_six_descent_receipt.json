@@ -1,0 +1,340 @@
+{
+  "paper": "Paper XXXI (31_padic_coleman_koenigs_six_descent)",
+  "python_version": "3.12.7",
+  "python_optimize_flag": 1,
+  "total_checks_passed": 14893,
+  "total_runtime_seconds": 1.849,
+  "all_passed": true,
+  "pillar_1_coleman_kedlaya_mazur_tate": {
+    "kedlaya_H1_MW_vs_ologp_coleman": {
+      "p=13": {
+        "n": 7,
+        "a_p": 7,
+        "precision_mod": "p^4",
+        "M_F_diagonal": true,
+        "points_digit_matched": "6/6"
+      },
+      "p=19": {
+        "n": 12,
+        "a_p": 8,
+        "precision_mod": "p^4",
+        "M_F_diagonal": true,
+        "points_digit_matched": "6/6"
+      },
+      "p=31": {
+        "n": 21,
+        "a_p": 11,
+        "precision_mod": "p^4",
+        "M_F_diagonal": true,
+        "points_digit_matched": "6/6"
+      }
+    },
+    "secp256k1_1024bit_coleman": {
+      "precision_bits": 1024,
+      "coboundary_exact": true,
+      "oddness_exact": true,
+      "cm_eigenvector_beta2_exact": true,
+      "cornacchia_pi_c0_bits": 126,
+      "cornacchia_pi_c1_bits": 128,
+      "cornacchia_3step_contraction_to_p4": true
+    },
+    "anomalous_E7_F547_control": {
+      "canonical_a4_0_trap_zero_log": true,
+      "perturbed_a4_p_smart_linear_recovery": true
+    },
+    "mazur_tate_sigma_p": {
+      "max_degree_checked": 121,
+      "s1_exact": "91/30",
+      "ordinary_primes_13_to_109_integral": "12/12",
+      "supersingular_first_pole_eq_p_plus_2": "8/8"
+    },
+    "elapsed_ms": 606.33
+  },
+  "pillar_2_koenigs_lattes_hasse_pole": {
+    "cm_deg3_lattes_and_commutation": {
+      "E7_F97": "20/20",
+      "E7_F15607": "20/20",
+      "E7_Fp256": "20/20"
+    },
+    "koenigs_functional_eq_deg46_exact": true,
+    "hasse_residue_pole_theorem": {
+      "p=97": {
+        "r_star": 16,
+        "residue_mod_p": 19,
+        "a_p": 19
+      },
+      "p=547": {
+        "r_star": 91,
+        "residue_mod_p": 1,
+        "a_p": 1
+      },
+      "p=15607": {
+        "r_star": 2601,
+        "residue_mod_p": 235,
+        "a_p": 235
+      }
+    },
+    "secp256k1_3072bit_formal_disk": {
+      "working_modulus_bits": 3072,
+      "recovered_ratio_mod_p9_eq_k2": true,
+      "bare_u_fails_beyond_t6_curvature": true
+    },
+    "elapsed_ms": 135.13
+  },
+  "pillar_3_gm_ode_verschiebung_six_descent": {
+    "gauss_manin_ode_and_order_free_verschiebung": {
+      "E7_F15607": {
+        "jet_order_matched": 6,
+        "order_free_verschiebung_exact": true
+      },
+      "E7_Fp256": {
+        "jet_order_matched": 6,
+        "order_free_verschiebung_exact": true
+      }
+    },
+    "anomalous_hasse_igusa_a3_coefficients": {
+      "p=61": {
+        "H0": 1,
+        "H3": 36,
+        "H6": 10
+      },
+      "p=127": {
+        "H0": 1,
+        "H3": 60,
+        "H6": 42
+      },
+      "p=397": {
+        "H0": 1,
+        "H3": 249,
+        "H6": 158
+      },
+      "p=547": {
+        "H0": 1,
+        "H3": 147,
+        "H6": 213
+      }
+    },
+    "order_free_6_8_division_tower_secp256k1": true,
+    "k6_canonical_phi6_norm_verified": true,
+    "one_line_xi_eta_psi6_cauchy_norms_256bit": "25/25",
+    "elapsed_ms": 506.26
+  },
+  "pillar_4_level2_theta_borwein_agm3": {
+    "level2_theta_and_gauss_landen": {
+      "E7_F15607": {
+        "hadamard_ladder_verified": true,
+        "M_omega_verified": true,
+        "G_frob_verified": true,
+        "gauss_landen_j54000_and_dual_2_verified": true
+      },
+      "E7_Fp256": {
+        "hadamard_ladder_verified": true,
+        "M_omega_verified": true,
+        "G_frob_verified": true,
+        "gauss_landen_j54000_and_dual_2_verified": true
+      }
+    },
+    "borwein_agm3_phi3_verified": true,
+    "borwein_agm3_1024bit_cubic_contraction": true,
+    "borwein_1991_hypergeometric_series_terms": "18/18",
+    "gauss_deuring_hasse_prime_order_le2500": "29/29",
+    "elapsed_ms": 72.42
+  },
+  "pillar_5_genus4_prym_lebesgue_lifts": {
+    "genus4_C9_prym_all_b_verified": {
+      "p=13": "12/12",
+      "p=31": "30/30"
+    },
+    "genus4_C9_768bit_cantor_prym_annihilation": {
+      "prym_order_bits": 768,
+      "z3_idempotent_splitting_exact": true,
+      "elliptic_n_annihilation_exact": true,
+      "prym_p3_minus_pap_plus_1_annihilation_exact": true
+    },
+    "lebesgue_1869_scan_abs_x_le_5000_hits": 0,
+    "multirank_sextic_trivial_Q_lift_tower": {
+      "E_56_rank1": {
+        "B": 56,
+        "rank_lower_bound": 1,
+        "subgroup_gram_det": 0.58135,
+        "heights": [
+          0.58135
+        ],
+        "height_truncation_bound": 2.4506256954974504e-21
+      },
+      "E_-875_rank2": {
+        "B": -875,
+        "rank_lower_bound": 2,
+        "subgroup_gram_det": 1.894826,
+        "heights": [
+          0.734438,
+          2.846767
+        ],
+        "height_truncation_bound": 3.226754134658616e-21
+      },
+      "E_6489_rank3": {
+        "B": 6489,
+        "rank_lower_bound": 3,
+        "subgroup_gram_det": 1.63137,
+        "heights": [
+          1.118735,
+          1.186274,
+          1.899791
+        ],
+        "height_truncation_bound": 3.792470450982008e-21
+      }
+    },
+    "E_56_256bit_height_crossing_m": 13,
+    "kodaira_tate_conductors": {
+      "X0_27": {
+        "conductor_N": 27,
+        "tamagawa_product": 1,
+        "fibers": {
+          "2": {
+            "kodaira": "I_0",
+            "m_p": 1,
+            "f_p": 0,
+            "c_p": 1
+          },
+          "3": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 3,
+            "c_p": 1
+          }
+        }
+      },
+      "E_1": {
+        "conductor_N": 36,
+        "tamagawa_product": 6,
+        "fibers": {
+          "2": {
+            "kodaira": "IV",
+            "m_p": 3,
+            "f_p": 2,
+            "c_p": 3
+          },
+          "3": {
+            "kodaira": "III",
+            "m_p": 2,
+            "f_p": 2,
+            "c_p": 2
+          }
+        }
+      },
+      "E_7": {
+        "conductor_N": 21168,
+        "tamagawa_product": 1,
+        "fibers": {
+          "2": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 4,
+            "c_p": 1
+          },
+          "3": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 3,
+            "c_p": 1
+          },
+          "7": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 2,
+            "c_p": 1
+          }
+        }
+      },
+      "E_56": {
+        "conductor_N": 84672,
+        "tamagawa_product": 2,
+        "fibers": {
+          "2": {
+            "kodaira": "I_0^*",
+            "m_p": 5,
+            "f_p": 6,
+            "c_p": 2
+          },
+          "3": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 3,
+            "c_p": 1
+          },
+          "7": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 2,
+            "c_p": 1
+          }
+        }
+      },
+      "E_-875": {
+        "conductor_N": 132300,
+        "tamagawa_product": 2,
+        "fibers": {
+          "2": {
+            "kodaira": "IV",
+            "m_p": 3,
+            "f_p": 2,
+            "c_p": 1
+          },
+          "3": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 3,
+            "c_p": 1
+          },
+          "5": {
+            "kodaira": "I_0^*",
+            "m_p": 5,
+            "f_p": 2,
+            "c_p": 2
+          },
+          "7": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 2,
+            "c_p": 1
+          }
+        }
+      },
+      "E_6489": {
+        "conductor_N": 505285452,
+        "tamagawa_product": 9,
+        "fibers": {
+          "2": {
+            "kodaira": "IV",
+            "m_p": 3,
+            "f_p": 2,
+            "c_p": 3
+          },
+          "3": {
+            "kodaira": "IV",
+            "m_p": 3,
+            "f_p": 5,
+            "c_p": 3
+          },
+          "7": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 2,
+            "c_p": 1
+          },
+          "103": {
+            "kodaira": "II",
+            "m_p": 1,
+            "f_p": 2,
+            "c_p": 1
+          }
+        }
+      }
+    },
+    "tate_1959_mult_control_and_lift_rigidity": {
+      "tate_mult_red_mod_13_4_exact": true,
+      "secp256k1_20_lifts_min_vp_j": 3
+    },
+    "elapsed_ms": 528.8
+  }
+}
