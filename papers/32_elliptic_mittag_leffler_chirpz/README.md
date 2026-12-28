@@ -1,6 +1,6 @@
 # Paper XXXII: Elliptic Mittag-Leffler Chirp-Z Evaluation, Self-Dual Kummer-Hankel Duality, Coordinate-Ring DAG Varieties, and $p$-Adic Deformation Collapse
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 24 pages (`cs.SC, math.NT, math.AG, cs.DS, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 24 pages (`cs.SC, math.NT, math.AG, cs.DS, cs.LO`) · [hexagon:2612.10551](https://hexagonmath.org/abs/2612.10551)
 
 ## Summary
 
