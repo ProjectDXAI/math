@@ -1,0 +1,115 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper10}
+T.~J. Barton.
+\newblock Absorbed-target non-homomorphic overcomplete filtering, {P}arseval
+  correlation duality, universal {$K_3$} square-class and radix-3 {P}ell
+  divisors, and zero-known-bit {$\mathbb{F}_2$}-affine subgroup search.
+\newblock HexagonMath preprint, \texttt{hexagon:2612.08874}, 2026.
+
+\bibitem{barton2026paper1}
+T.~J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock arXiv:\texttt{2612.29654} / HexagonMath preprint,
+  \texttt{hexagon:2612.08876}, 2026.
+
+\bibitem{boneh2000cryptanalysis}
+Dan Boneh and Glenn Durfee.
+\newblock Cryptanalysis of {RSA} with private key $d$ less than $n^{0.292}$.
+\newblock {\em IEEE Transactions on Information Theory}, 46(4):1339--1349,
+  2000.
+
+\bibitem{coppersmith1997small}
+Don Coppersmith.
+\newblock Small solutions to polynomial equations, and low exponent {RSA}
+  vulnerabilities.
+\newblock {\em Journal of Cryptology}, 10(4):233--260, 1997.
+
+\bibitem{cox2015ideals}
+David~A. Cox, John Little, and Donal O'Shea.
+\newblock {\em Ideals, Varieties, and Algorithms: An Introduction to
+  Computational Algebraic Geometry and Commutative Algebra}.
+\newblock Undergraduate Texts in Mathematics. Springer, 4th edition, 2015.
+
+\bibitem{crandall2005prime}
+Richard Crandall and Carl Pomerance.
+\newblock {\em Prime Numbers: A Computational Perspective}.
+\newblock Springer, 2nd edition, 2005.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{eisenbud1995commutative}
+David Eisenbud.
+\newblock {\em Commutative Algebra with a View Toward Algebraic Geometry},
+  volume 150 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, 1995.
+
+\bibitem{gallant2001faster}
+Robert~P. Gallant, Robert~J. Lambert, and Scott~A. Vanstone.
+\newblock Faster point multiplication on elliptic curves with efficient
+  endomorphisms.
+\newblock In {\em Advances in Cryptology -- CRYPTO 2001}, volume 2139 of {\em
+  Lecture Notes in Computer Science}, pages 190--200. Springer, 2001.
+
+\bibitem{gaudry2009index}
+Pierrick Gaudry.
+\newblock Index calculus for abelian varieties of small dimension and the
+  elliptic curve discrete logarithm problem.
+\newblock {\em Journal of Symbolic Computation}, 44(12):1690--1702, 2009.
+
+\bibitem{herrmann2008solving}
+Mathias Herrmann and Alexander May.
+\newblock Solving linear equations modulo divisors: on factoring given any
+  bits.
+\newblock In {\em Advances in Cryptology -- ASIACRYPT 2008}, volume 5350 of
+  {\em Lecture Notes in Computer Science}, pages 406--424. Springer, 2008.
+
+\bibitem{howgravegraham1997finding}
+Nick Howgrave-Graham.
+\newblock Finding small roots of univariate modular equations revisited.
+\newblock In {\em Cryptography and Coding (IMA 1997)}, volume 1355 of {\em
+  Lecture Notes in Computer Science}, pages 131--142. Springer, 1997.
+
+\bibitem{jochemsz2006strategy}
+Ellen Jochemsz and Alexander May.
+\newblock A strategy for finding roots of multivariate polynomials with new
+  applications in attacking {RSA} variants.
+\newblock In {\em Advances in Cryptology -- ASIACRYPT 2006}, volume 4284 of
+  {\em Lecture Notes in Computer Science}, pages 267--282. Springer, 2006.
+
+\bibitem{lenstra1982factoring}
+Arjen~K. Lenstra, Hendrik W.~Lenstra Jr., and L\'aszl\'o Lov\'asz.
+\newblock Factoring polynomials with rational coefficients.
+\newblock {\em Mathematische Annalen}, 261(4):515--534, 1982.
+
+\bibitem{may2010using}
+Alexander May.
+\newblock Using {LLL}-reduction for solving {RSA} and factorization problems.
+\newblock In Phong~Q. Nguyen and Brigitte Vall\'ee, editors, {\em The LLL
+  Algorithm: Survey and Applications}, Information Security and Cryptography,
+  pages 315--348. Springer, 2010.
+
+\bibitem{rubin2003torus}
+Karl Rubin and Alice Silverberg.
+\newblock Torus-based cryptography.
+\newblock In {\em Advances in Cryptology -- CRYPTO 2003}, volume 2729 of {\em
+  Lecture Notes in Computer Science}, pages 349--365. Springer, 2003.
+
+\bibitem{semaev2004summation}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock Cryptology ePrint Archive, Paper 2004/031, 2004.
+
+\bibitem{silverman2009aec}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2nd edition, 2009.
+
+\end{thebibliography}
