@@ -1,6 +1,6 @@
 # Paper XXXIII: Apolar Genus-2 Covers of $j = 0$ Elliptic Curves: 2-Sylow Halving Towers, $16_6$ Kummer Geometry, 15-Kernel Richelot-Bolza Unification, and Bruin-Flynn-Testa $(3,3)$-Isogenies
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.AG, math.NT, cs.SC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.AG, math.NT, cs.SC, cs.LO`) · [hexagon:2612.10569](https://hexagonmath.org/abs/2612.10569)
 
 ## Summary
 
