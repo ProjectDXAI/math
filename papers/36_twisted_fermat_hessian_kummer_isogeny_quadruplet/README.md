@@ -1,6 +1,6 @@
 # Paper XXXVI: Twisted Fermat-Hessian Rank-3 Collinearity, Cyclotomic-Torus Kummer Descents, Explicit $\mathbb{F}_p$-Rational 3-Isogeny Quadruplets, Frobenius-Stickelberger Reciprocity, and Multilinear Tucker Collapses on $j = 0$ Elliptic Curves
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 24 pages (`math.AG, math.NT, cs.SC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 24 pages (`math.AG, math.NT, cs.SC, cs.LO`) · [hexagon:2612.10614](https://hexagonmath.org/abs/2612.10614)
 
 ## Summary
 
