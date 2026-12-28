@@ -2,11 +2,11 @@
   "status": "PASS",
   "paper": "21_above_depth2_tc03_division_dags_and_all_order_roabp",
   "python_debug_flag": false,
-  "total_wall_sec": 4.046,
+  "total_wall_sec": 2.231,
   "pillar_timings_sec": {
-    "tc03_wires": 0.216,
-    "division_dags_and_flags": 3.025,
-    "all_order_roabp": 0.806
+    "tc03_wires": 0.254,
+    "division_dags_and_flags": 1.573,
+    "all_order_roabp": 0.403
   },
   "pillar_1_tc03_actual_wires": {
     "mixed_row_pairs_verified": 6784,
@@ -16,8 +16,7 @@
     "uniform_schedule_failures_caught": 20,
     "margin_fraction": "7/16",
     "walsh_fejer_dimensions_checked": 5,
-    "poly_weight_exponent": "6/5",
-    "shared_bottom_exponent": "14/13"
+    "shifted_bit_fourier_checks": 51
   },
   "pillar_2_rational_division_dags": {
     "grassmannian_planes_enumerated": 3606,

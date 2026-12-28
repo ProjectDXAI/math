@@ -1376,7 +1376,7 @@ def verify_tc03_pillar() -> dict[str, object]:
         total_pairs_checked += len(candidates) * N
 
     # Distinct-mask polynomial lower bound 1 + s + sum C(R, j) q^j > s * 2^R / R
-    # and Sperner harmonic cap <= 32 * s * C(R, R//2)
+    # against elementary cap 1 + s * 2^R
     poly_mask_checks = 0
     for q_field, deg_t, r_read in [(3, 1, 2), (3, 1, 3), (5, 1, 4), (5, 2, 4)]:
         s_rows = 2 * (q_field ** deg_t)
@@ -1393,15 +1393,14 @@ def verify_tc03_pillar() -> dict[str, object]:
             masks.update([m & b for m in list(masks)])
         expected_distinct = 1 + s_rows + sum(math.comb(r_read, j) * (q_field ** j) for j in range(deg_t + 1))
         require(len(masks) == expected_distinct, f"Polynomial distinct mask count {len(masks)} != {expected_distinct}")
-        harmonic_price = sum(Fraction(1, m.bit_count()) for m in masks if m != 0)
-        require(harmonic_price <= 32 * math.comb(r_read, r_read // 2) * s_rows, "Sperner cap violated")
+        require(len(masks) <= 1 + s_rows * (1 << r_read), "Elementary 1 + s * 2^R cap violated")
         poly_mask_checks += 1
 
     s_sym, r_sym, t_sym, q_sym = 2 * (11 ** 4), 8, 4, 11
     distinct_sym = 1 + s_sym + sum(math.comb(r_sym, j) * (q_sym ** j) for j in range(t_sym + 1))
     require(distinct_sym == 1132166, "Symbolic polynomial distinct mask formula mismatch")
     require((distinct_sym - 1) * r_sym > s_sym * (1 << r_sym), "Failed to exceed naive s * 2^R / R")
-    require(distinct_sym <= 1 + 32 * s_sym * math.comb(r_sym, r_sym // 2), "Exceeded Sperner antichain bound")
+    require(distinct_sym <= 1 + s_sym * (1 << r_sym), "Exceeded elementary 1 + s * 2^R cap")
 
     # Finite-cube dyadic integer Holder inequality & negative control
     holder_trials = 0
@@ -1447,31 +1446,48 @@ def verify_tc03_pillar() -> dict[str, object]:
     margin_consumed = Fraction(1, 8) + Fraction(1, 8) + Fraction(1, 16) + Fraction(1, 8)
     require(margin_consumed == Fraction(7, 16) and margin_consumed <= Fraction(1, 2), "Bottom-margin 7/16 budget mismatch")
 
-    # Walsh digit-gap Fejer l1 bound: sum_{u != 0} |hat{1_I}(u)| <= 48/25 + 4b/9
+    # Walsh-Fejer prefix (<= b/3 + 1/6) and general interval (<= 2b/3 + 1/3) l1 bounds (Lemma 2.5)
     walsh_checks = 0
     for b in range(3, 8):
         B = 1 << b
-        max_l1 = Fraction(0)
+        max_prefix_l1 = Fraction(0)
+        max_interval_l1 = Fraction(0)
         for length in range(1, B):
-            for start in (0, 1):
-                if start + length > B:
-                    continue
-                l1 = Fraction(0)
-                for u in range(1, B):
-                    s_u = 0
-                    for x in range(start, start + length):
-                        s_u += -1 if ((x & u).bit_count() & 1) else 1
-                    l1 += Fraction(abs(s_u), B)
-                if l1 > max_l1:
-                    max_l1 = l1
-        analytic_cap = Fraction(48, 25) + Fraction(4 * b, 9)
-        require(max_l1 <= analytic_cap, f"Walsh interval l1 norm {max_l1} exceeded {analytic_cap} at b={b}")
+            l1_pref = Fraction(0)
+            for u in range(1, B):
+                s_u = sum(-1 if ((x & u).bit_count() & 1) else 1 for x in range(length))
+                l1_pref += Fraction(abs(s_u), B)
+            if l1_pref > max_prefix_l1:
+                max_prefix_l1 = l1_pref
+            if b <= 5:
+                for start in range(B - length + 1):
+                    l1_int = Fraction(0)
+                    for u in range(1, B):
+                        s_u = sum(-1 if ((x & u).bit_count() & 1) else 1 for x in range(start, start + length))
+                        l1_int += Fraction(abs(s_u), B)
+                    if l1_int > max_interval_l1:
+                        max_interval_l1 = l1_int
+        prefix_cap = Fraction(b, 3) + Fraction(1, 6)
+        interval_cap = Fraction(2 * b, 3) + Fraction(1, 3)
+        require(max_prefix_l1 <= prefix_cap, f"Walsh prefix l1 norm {max_prefix_l1} exceeded {prefix_cap} at b={b}")
+        if b <= 5:
+            require(max_interval_l1 <= interval_cap, f"Walsh interval l1 norm {max_interval_l1} exceeded {interval_cap} at b={b}")
         walsh_checks += 1
 
-    exp_poly = Fraction(6, 5)
-    require(2 - Fraction(2, 3) * exp_poly == exp_poly, "Polynomial-weight 6/5 exponent balance failed")
-    exp_shared = Fraction(14, 13)
-    require(Fraction(13, 12) * exp_shared == Fraction(7, 6), "Shared-bottom 14/13 exponent balance failed")
+    # Shifted single-bit Z/pZ Fourier L1 norm check (<= 24 * (1 + ln p)^2)
+    import cmath
+    fourier_bit_checks = 0
+    for p_test in (67, 131):
+        w_test = p_test.bit_length()
+        cap_test = 24.0 * ((1.0 + math.log(p_test)) ** 2)
+        for t_shift in (0, 1, 5):
+            for bit_i in range(w_test + 1):
+                l1_bit = sum(
+                    abs(sum(((-1 if (((x + t_shift * p_test) >> bit_i) & 1) else 1) * cmath.exp(-2j * math.pi * a_f * x / p_test)) for x in range(p_test)) / p_test)
+                    for a_f in range(p_test)
+                )
+                require(l1_bit <= cap_test, f"Shifted single-bit Fourier L1 {l1_bit} exceeded {cap_test}")
+                fourier_bit_checks += 1
 
     return dict(
         mixed_row_pairs_verified=total_pairs_checked,
@@ -1481,8 +1497,7 @@ def verify_tc03_pillar() -> dict[str, object]:
         uniform_schedule_failures_caught=uniform_failures,
         margin_fraction=str(margin_consumed),
         walsh_fejer_dimensions_checked=walsh_checks,
-        poly_weight_exponent=str(exp_poly),
-        shared_bottom_exponent=str(exp_shared),
+        shifted_bit_fourier_checks=fourier_bit_checks,
     )
 
 
@@ -1807,6 +1822,17 @@ def verify_division_dag_pillar() -> dict[str, object]:
 
     require(math.ceil(math.log2(7 + 1)) == 3 and (1 << 2) < 7 + 1 <= (1 << 3), "Reciprocal flag threshold check failed")
     require(2 ** (254 + 1) + 2 < SECP_P, "secp256k1 255-gate reciprocal trade-off threshold failed")
+    # Explicit Montgomery batch-inversion contrast at n=2, p=37 (succeeds on (F_37^*)^2, fails on (0, y))
+    p_mont = 37
+    require(2 ** (3 + 1 + 1) + 2 < p_mont and (1 << 1) < 2 + 1, "n=2, p=37 degree/count contrast mismatch")
+    for x0 in range(1, p_mont):
+        for x1 in range(1, p_mont):
+            t_m = (x0 * x1) % p_mont
+            z_m = pow(t_m, -1, p_mont)
+            require(((x1 * z_m) % p_mont, (x0 * z_m) % p_mont) == (pow(x0, -1, p_mont), pow(x1, -1, p_mont)),
+                    "Montgomery batch inverse failed on (F_37^*)^2")
+    # On boundary flag (0, 5), zero-totalized Montgomery outputs (0, 0) != (0, 5^{-1} mod 37)
+    require((0, 0) != (0, pow(5, -1, p_mont)), "Boundary-flag failure witness failed")
 
     return dict(
         grassmannian_planes_enumerated=total_planes,

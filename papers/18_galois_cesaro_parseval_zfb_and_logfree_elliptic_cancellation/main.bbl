@@ -1,13 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{artin1973sga4}
-Michael Artin.
-\newblock Th{\'e}or{\`e}me de finitude pour un morphisme propre; dimension
-  cohomologique des sch{\'e}mas alg{\'e}briques affines.
-\newblock In {\em Th{\'e}orie des Topos et Cohomologie {\'E}tale des
-  Sch{\'e}mas (SGA 4, Tome 3, Expos{\'e} XIV)}, volume 305 of {\em Lecture
-  Notes in Mathematics}, pages 145--167. Springer, 1973.
-
 \bibitem{barton2026paper8}
 T.~J. Barton.
 \newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
@@ -37,44 +29,17 @@ T.~J. Barton.
   depth-2 threshold lower bounds on \texttt{secp256k1}.
 \newblock DXRG Paper XVI, \url{https://github.com/ProjectDXAI/math}, 2026.
 
-\bibitem{barton2026paper12}
-T.~J. Barton.
-\newblock Zero-squaring {Weierstrass} zeta-cocycle kangaroo walks,
-  unconditional non-abelian and {Witt}-vector cocycle rigidity, and the exact
-  {$S_{2k}$} completion-triangle barrier on \texttt{secp256k1}.
-\newblock HexagonMath preprint \texttt{hexagon:2612.08041} (DXRG Paper XII),
-  2026.
-
-\bibitem{bbdg1982}
-Alexander~A. Beilinson, Joseph Bernstein, and Pierre Deligne.
-\newblock Faisceaux pervers.
-\newblock In {\em Analyse et Topologie sur les Espaces Singuliers, I (Luminy,
-  1981)}, volume 100 of {\em Ast{\'e}risque}, pages 5--171. Soci{\'e}t{\'e}
-  Math{\'e}matique de France, 1982.
-
 \bibitem{sec2_2010}
 {Certicom Research}.
 \newblock {SEC 2}: Recommended elliptic curve domain parameters, version 2.0.
 \newblock Standards for Efficient Cryptography Group, January 27, 2010,
   \url{https://www.secg.org/sec2-v2.pdf}, 2010.
 
-\bibitem{crandall1992}
-Richard~E. Crandall.
-\newblock Method and apparatus for public key exchange in a cryptographic
-  system.
-\newblock U.S. Patent 5,159,632, 1992.
-
 \bibitem{demoura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {Lean} 4 theorem prover and programming language.
 \newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
   Notes in Computer Science}, pages 625--635. Springer, 2021.
-
-\bibitem{deligne1974weil1}
-Pierre Deligne.
-\newblock La conjecture de {Weil}. {I}.
-\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 43:273--307,
-  1974.
 
 \bibitem{deligne1980weil2}
 Pierre Deligne.
@@ -87,13 +52,6 @@ J{\"u}rgen Forster.
 \newblock A linear lower bound on the unbounded error probabilistic
   communication complexity.
 \newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
-
-\bibitem{fouvry2001}
-{\'E}tienne Fouvry and Nicholas~M. Katz.
-\newblock A general stratification theorem for exponential sums, and
-  applications.
-\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
-  540:115--166, 2001.
 
 \bibitem{fulton1998}
 William Fulton.
@@ -128,12 +86,6 @@ Ernst Kani and Michael Rosen.
 \newblock Idempotent relations and factors of {Jacobians}.
 \newblock {\em Mathematische Annalen}, 284(2):307--327, 1989.
 
-\bibitem{katz1993affine}
-Nicholas~M. Katz.
-\newblock Affine cohomological transforms, perversity, and monodromy.
-\newblock {\em Journal of the American Mathematical Society}, 6(1):149--222,
-  1993.
-
 \bibitem{katz2001betti}
 Nicholas~M. Katz.
 \newblock Sums of {Betti} numbers in arbitrary characteristic.
@@ -154,11 +106,6 @@ Edmund Landau.
 Serge Lang.
 \newblock Algebraic groups over finite fields.
 \newblock {\em American Journal of Mathematics}, 78(3):555--563, 1956.
-
-\bibitem{marchenko1967distribution}
-Vladimir~A. Marchenko and Leonid~A. Pastur.
-\newblock Distribution of eigenvalues for some sets of random matrices.
-\newblock {\em Mathematics of the USSR-Sbornik}, 1(4):457--483, 1967.
 
 \bibitem{oxley2011matroid}
 James Oxley.
@@ -182,18 +129,6 @@ Michael Rapoport and Thomas Zink.
 Marcel Riesz.
 \newblock Sur les fonctions conjugu{\'e}es.
 \newblock {\em Mathematische Zeitschrift}, 27(1):218--244, 1927.
-
-\bibitem{saito1988}
-Takeshi Saito.
-\newblock Conductor, discriminant, and the {Noether} formula of arithmetic
-  surfaces.
-\newblock {\em Duke Mathematical Journal}, 57(1):151--173, 1988.
-
-\bibitem{saito2017wild}
-Takeshi Saito.
-\newblock The characteristic cycle and the singular support of a constructible
-  sheaf.
-\newblock {\em Inventiones Mathematicae}, 207(2):597--695, 2017.
 
 \bibitem{serre1979local}
 Jean-Pierre Serre.

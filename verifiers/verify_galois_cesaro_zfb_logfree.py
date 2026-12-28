@@ -498,13 +498,57 @@ def suite2_semistable_rz_and_wild_swan() -> dict[str, object]:
             require(rk_ev >= 4, f"Unexpected even-cycle rank {rk_ev}")
     require(catalan_cnt == 14, f"Expected 14 Catalan matchings of C_8, got {catalan_cnt}")
 
+    # 2D primitive g-factorization check on E_0(F_103) (N=111, 3 | N):
+    # (m1, m2) = (3, 3) has Theta(p) fiber deviation (> 2*p), whereas primitive (1, 1) has max_dev < 1.
+    p_tor = 103
+    by_x_tor: dict[int, list[tuple[int, int]]] = {}
+    pts_tor: list[tuple[int, int] | None] = [None]
+    for x_t in range(p_tor):
+        rhs_t = (x_t * x_t * x_t + 7) % p_tor
+        for y_t in range(p_tor):
+            if (y_t * y_t) % p_tor == rhs_t:
+                pt_t = (x_t, y_t)
+                pts_tor.append(pt_t)
+                by_x_tor.setdefault(x_t, []).append(pt_t)
+    N_tor = len(pts_tor)
+    require(N_tor == 111 and N_tor % 3 == 0, f"Expected N=111 on E_0(F_103), got {N_tor}")
+    idx_tor = {pt: i for i, pt in enumerate(pts_tor)}
+
+    def max_fiber_dev_2d(m1: int, m2: int) -> float:
+        def ec_smul(k_s: int, P_s: tuple[int, int] | None) -> tuple[int, int] | None:
+            res_s: tuple[int, int] | None = None
+            cur_s = P_s
+            while k_s:
+                if k_s & 1:
+                    res_s = ec_add(res_s, cur_s, p_tor)
+                cur_s = ec_add(cur_s, cur_s, p_tor)
+                k_s >>= 1
+            return res_s
+        cnts = [0] * N_tor
+        for x1_t, lst1 in by_x_tor.items():
+            m1_pts = [ec_smul(m1, P_s) for P_s in lst1]
+            for x2_t, lst2 in by_x_tor.items():
+                m2_pts = [ec_smul(m2, Q_s) for Q_s in lst2]
+                for a_s in m1_pts:
+                    for b_s in m2_pts:
+                        cnts[idx_tor[ec_add(a_s, b_s, p_tor)]] += 1
+        mn = sum(cnts) / N_tor
+        return max(abs(c - mn) for c in cnts)
+
+    dev_33 = max_fiber_dev_2d(3, 3)
+    dev_11 = max_fiber_dev_2d(1, 1)
+    require(dev_33 > 2.0 * p_tor and dev_11 < 1.5, f"Expected 3-torsion blowup vs primitive flatness: {dev_33}, {dev_11}")
+
     return {
         "semistable_curve_conservation": curve_rows,
         "rapoport_zink_surfaces_k2_to_8": rz_rows,
         "c8_matchings_total": 105,
         "c8_catalan_matchings_rk3": catalan_cnt,
         "c8_non_catalan_matchings_rk4": 105 - catalan_cnt,
-        "short_box_fixed_t0_windows": {"S6_tame_theta_gt": "3/4", "S8_2limb_tame_theta_gt": "11/12"},
+        "primitive_gcd_factorization_F103": {
+            "N": N_tor, "max_dev_m33": round(dev_33, 3), "max_dev_m11": round(dev_11, 3),
+        },
+        "short_box_fixed_t0_windows": {"S6_shift_avg_theta_gt": "1/2"},
     }
 
 
@@ -748,7 +792,60 @@ def suite3_zfb_nerve_pivot_and_d5_counterexample() -> dict[str, object]:
     require(abs(sumS2_43 - rhs43) / max(1.0, rhs43) < 1e-10, "Exact Parseval identity failed on d=3 collinear pivot")
     require(sumS2_43 / (p43 ** 4.0) < 4.0 and maxS_43 / (p43 ** 1.5) < 4.0, "d=3 collinear pivot cancellation failed")
 
+    # Theorem 3.3 base-field obstructions:
+    # (1) d=3, m=4 sum-of-squares S_xi = sum A(y1)^2 >= (N-2)^2
+    # (2) d=5, m=10 full-rank ZFB (L_j = y_j, L_{5+j} = y_j + sum y_i): d_zfb = 5 yet S_xi = (N-2)^5/p + O(p^{7/2})
+    import cmath
+    full_zfb5_forms = [
+        [1 if i == j else 0 for j in range(5)] for i in range(5)
+    ] + [
+        [2 if i == j else 1 for j in range(5)] for i in range(5)
+    ]
+    require(find_zfb(full_zfb5_forms, 5) == [0, 1, 2, 3, 4], "Expected full-rank ZFB [0,1,2,3,4] on L_ZFB")
+    zfb5_rows = []
+    for p_obs in (43, 67, 79, 163, 211):
+        C_o = build_prime_order_e7(p_obs)
+        N_o = int(C_o["N"])
+        phi_o = list(C_o["phi1"])
+        A0_o = sum(v * v for v in phi_o)
+        require(abs(A0_o - (N_o - 2)) < 1e-9, f"Exact A(0) = N - 2 identity failed at p={p_obs}: {A0_o}")
+        sos_d3 = sum(
+            (sum(phi_o[u] * phi_o[(u + y1) % p_obs] for u in range(p_obs))) ** 2
+            for y1 in range(p_obs)
+        )
+        require(sos_d3 >= (N_o - 2) ** 2 - 1e-6, f"d=3 sum-of-squares lower bound failed at p={p_obs}")
+        w_p = [cmath.exp(-2j * math.pi * k / p_obs) for k in range(p_obs)]
+        tot_zfb5 = 0.0
+        max_f0_nz = 0.0
+        max_fs = 0.0
+        for s_v in range(p_obs):
+            fs = [phi_o[u] * phi_o[(u + s_v) % p_obs] for u in range(p_obs)]
+            acc_s = 0j
+            for h_v in range(p_obs):
+                fh = 0j
+                for u_v in range(p_obs):
+                    if fs[u_v] != 0.0:
+                        fh += fs[u_v] * w_p[(h_v * u_v) % p_obs]
+                if s_v == 0 and h_v > 0:
+                    max_f0_nz = max(max_f0_nz, abs(fh))
+                elif s_v > 0:
+                    max_fs = max(max_fs, abs(fh))
+                acc_s += (fh ** 5) * w_p[(-h_v * s_v) % p_obs]
+            tot_zfb5 += (acc_s / p_obs).real
+        main_o = ((N_o - 2) ** 5) / p_obs
+        require(max_f0_nz <= 6.0 * math.sqrt(p_obs) + 1e-9, "Weil bound |f0_hat(h)| <= 6 sqrt(p) violated")
+        require(max_fs <= 24.0 * math.sqrt(p_obs) + 1e-9, "Weil bound |fs_hat(h)| <= 24 sqrt(p) violated")
+        require(0.95 < tot_zfb5 / main_o < 1.06, f"d=5 full-ZFB asymptotic mismatch at p={p_obs}: {tot_zfb5 / main_o}")
+        zfb5_rows.append({
+            "p": p_obs, "N": N_o,
+            "sos_d3_over_Nm2_sq": round(sos_d3 / ((N_o - 2) ** 2), 4),
+            "zfb5_over_main": round(tot_zfb5 / main_o, 4),
+            "max_f0_nz_over_sqrtp": round(max_f0_nz / math.sqrt(p_obs), 3),
+            "max_fs_over_sqrtp": round(max_fs / math.sqrt(p_obs), 3),
+        })
+
     return {
+        "d5_full_zfb_base_field_obstruction": zfb5_rows,
         "d5_partial_pairing_counterexample": {
             "has_zfb_d5": False,
             "has_coloop_basis_d5": False,

@@ -18,6 +18,18 @@ Leonardo de~Moura and Sebastian Ullrich.
 \newblock In {\em Automated Deduction --- CADE 28}, volume 12699 of {\em
   Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
 
+\bibitem{dick2024lebesgue}
+Josef Dick and Friedrich Pillichshammer.
+\newblock Lebesgue constants for the {Walsh} system and the discrepancy of the
+  van der {Corput} sequence.
+\newblock {\em arXiv preprint arXiv:2412.03164}, 2024.
+
+\bibitem{fine1949walsh}
+Nathan~J. Fine.
+\newblock On the {Walsh} functions.
+\newblock {\em Transactions of the American Mathematical Society},
+  65(3):372--414, 1949.
+
 \bibitem{forbes2013quasipolynomial}
 Michael~A. Forbes and Amir Shpilka.
 \newblock Quasipolynomial-time identity testing of non-commutative and
@@ -75,26 +87,11 @@ Noam Nisan.
 \newblock In {\em Proceedings of the 23rd Annual ACM Symposium on Theory of
   Computing (STOC)}, pages 410--418. ACM, 1991.
 
-\bibitem{paturi1994threshold}
-Ramamohan Paturi and Michael~E. Saks.
-\newblock Approximating threshold circuits by rational functions.
-\newblock {\em Information and Computation}, 112(2):257--272, 1994.
-
-\bibitem{sherstov2011pattern}
-Alexander~A. Sherstov.
-\newblock The pattern matrix method.
-\newblock {\em SIAM Journal on Computing}, 40(6):1969--2000, 2011.
-
 \bibitem{silverman2009arithmetic}
 Joseph~H. Silverman.
 \newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
   Texts in Mathematics}.
 \newblock Springer, 2nd edition, 2009.
-
-\bibitem{sperner1928satz}
-Emanuel Sperner.
-\newblock Ein {Satz} {\"u}ber {Untermengen} einer endlichen {Menge}.
-\newblock {\em Mathematische Zeitschrift}, 27(1):544--548, 1928.
 
 \bibitem{strassen1973vermeidung}
 Volker Strassen.
