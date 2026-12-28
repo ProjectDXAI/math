@@ -1,0 +1,285 @@
+{
+  "paper": "Paper XXVII: Zero-Root Logarithmic-Bell and Bilinear-Macaulay Linearization of Multiplier-Augmented Lattes Pullbacks, Characteristic-q Cofactor-Painleve Phase Transitions, and Endomorphism-Tower Bases",
+  "status": "PASS",
+  "failures": 0,
+  "elapsed_sec": 206.602,
+  "suite_a_log_bell": {
+    "pass": true,
+    "cases": [
+      {
+        "case": "irred_d4_r42_R3_s6",
+        "matrix": "84x81",
+        "pos_rk": 78,
+        "ctrl_rk": 81,
+        "recovered": true
+      },
+      {
+        "case": "secp_lattes_m5_R3_s6",
+        "matrix": "72x69",
+        "pos_rk": 65,
+        "ctrl_rk": 69,
+        "recovered": true
+      },
+      {
+        "case": "secp_lattes_m5_R4_s8",
+        "matrix": "72x69",
+        "pos_rk": 67,
+        "ctrl_rk": 69,
+        "recovered": true
+      }
+    ]
+  },
+  "suite_b_macaulay_pencil": {
+    "pass": true,
+    "cases": [
+      {
+        "case": "secp_generic_m3_R1_s6_detgcd",
+        "matrix": "13x10",
+        "recovered": true,
+        "ctrl_gcd_1": true
+      },
+      {
+        "case": "secp_generic_m4_R1_s5_d3",
+        "matrix": "88x85",
+        "irred_Q": false,
+        "pos_rk": 84,
+        "pos_nul": 1,
+        "pos_top_band_rk": 1,
+        "ctrl_rk": 85,
+        "ctrl_nul": 0,
+        "ctrl_top_band_rk": 0,
+        "recovered": true
+      },
+      {
+        "case": "secp_generic_m5_R1_s6_d2",
+        "matrix": "111x104",
+        "irred_Q": false,
+        "pos_rk": 103,
+        "pos_nul": 1,
+        "pos_top_band_rk": 1,
+        "ctrl_rk": 104,
+        "ctrl_nul": 0,
+        "ctrl_top_band_rk": 0,
+        "recovered": true
+      },
+      {
+        "case": "secp_generic_m5_R2_s6_d4_SPLIT",
+        "matrix": "555x546",
+        "irred_Q": false,
+        "pos_rk": 528,
+        "pos_nul": 18,
+        "pos_top_band_rk": 1,
+        "ctrl_rk": 529,
+        "ctrl_nul": 17,
+        "ctrl_top_band_rk": 0,
+        "recovered": true
+      },
+      {
+        "case": "secp_generic_m5_R2_s6_d4_IRRED",
+        "matrix": "555x546",
+        "irred_Q": true,
+        "pos_rk": 528,
+        "pos_nul": 18,
+        "pos_top_band_rk": 1,
+        "ctrl_rk": 529,
+        "ctrl_nul": 17,
+        "ctrl_top_band_rk": 0,
+        "recovered": true
+      },
+      {
+        "case": "p61_generic_m5_R2_s6_d5_IRRED_EXACT_SYZ",
+        "matrix": "777x728",
+        "irred_Q": true,
+        "pos_rk": 713,
+        "pos_nul": 15,
+        "pos_top_band_rk": 1,
+        "ctrl_rk": 714,
+        "ctrl_nul": 14,
+        "ctrl_top_band_rk": 0,
+        "recovered": true
+      }
+    ],
+    "universal_syzygy_verified_secp256k1_k0_to_23": true,
+    "nc1_dropped_inf_row_underdetermined": "84x85, nul=1"
+  },
+  "suite_c_cartier_amm_hirota_phase": {
+    "pass": true,
+    "hasse_cartier_primes_verified": 8,
+    "kdv_novikov_6th_order_pole_drop_verified": [
+      4,
+      8
+    ],
+    "amm_force_short_intervals_verified": [
+      8,
+      16
+    ],
+    "amm_torsion_psi7_equilibrium": true,
+    "dyadic_anchor_synthesis_max_L": 32,
+    "global_frob_np1_d0_exact_q163": true,
+    "v_phase_curve_q163_checks": [
+      {
+        "L": 4,
+        "d_min": 3
+      },
+      {
+        "L": 8,
+        "d_min": 7
+      },
+      {
+        "L": 16,
+        "d_min": 15
+      },
+      {
+        "L": 46,
+        "d_min": 45
+      },
+      {
+        "L": 47,
+        "d_min": 44
+      },
+      {
+        "L": 60,
+        "d_min": 18
+      },
+      {
+        "L": 66,
+        "d_min": 6
+      },
+      {
+        "L": 68,
+        "d_min": 2
+      },
+      {
+        "L": 69,
+        "d_min": 0
+      }
+    ]
+  },
+  "suite_d_cm_and_sl2": {
+    "pass": true,
+    "cm_I_dyn": {
+      "core_disp": 2,
+      "full_disp": 16,
+      "centrosymmetric": true,
+      "even_minpoly": 8,
+      "odd_minpoly": 8
+    },
+    "cm_I_arb": {
+      "core_disp": 16,
+      "full_disp": 16,
+      "centrosymmetric": false,
+      "even_minpoly": 16,
+      "odd_minpoly": 15
+    },
+    "sl2_dichotomy": [
+      {
+        "L": 3,
+        "deg_eps0": 3,
+        "deg_eps1": 4,
+        "deg_eps7": 4
+      },
+      {
+        "L": 4,
+        "deg_eps0": 3,
+        "deg_eps1": 6,
+        "deg_eps7": 6
+      },
+      {
+        "L": 6,
+        "deg_eps0": 3,
+        "deg_eps1": 10,
+        "deg_eps7": 10
+      },
+      {
+        "L": 8,
+        "deg_eps0": 3,
+        "deg_eps1": 14,
+        "deg_eps7": 14
+      },
+      {
+        "L": 12,
+        "deg_eps0": 3,
+        "deg_eps1": 22,
+        "deg_eps7": 22
+      }
+    ]
+  },
+  "suite_e_towers_and_dag": {
+    "pass": true,
+    "secp256k1_endo_checks": 32,
+    "tower_audits": [
+      {
+        "mode": "cm",
+        "K": 2,
+        "dim": 9,
+        "ctrl_rk": 1,
+        "dyn_mid_rk": 3,
+        "cap": 3
+      },
+      {
+        "mode": "cm",
+        "K": 3,
+        "dim": 27,
+        "ctrl_rk": 1,
+        "dyn_mid_rk": 3,
+        "cap": 3
+      },
+      {
+        "mode": "cm",
+        "K": 4,
+        "dim": 81,
+        "ctrl_rk": 1,
+        "dyn_mid_rk": 9,
+        "cap": 9
+      },
+      {
+        "mode": "lattes2",
+        "K": 2,
+        "dim": 16,
+        "ctrl_rk": 1,
+        "dyn_mid_rk": 4,
+        "cap": 4
+      },
+      {
+        "mode": "lattes2",
+        "K": 3,
+        "dim": 64,
+        "ctrl_rk": 1,
+        "dyn_mid_rk": 4,
+        "cap": 4
+      }
+    ],
+    "dag_zariski_dims": [
+      {
+        "m": 1,
+        "poly_dim_aff": 6,
+        "rat_div_dim_aff": 8,
+        "movable_pole_excess": 2
+      },
+      {
+        "m": 2,
+        "poly_dim_aff": 11,
+        "rat_div_dim_aff": 16,
+        "movable_pole_excess": 5
+      },
+      {
+        "m": 3,
+        "poly_dim_aff": 18,
+        "rat_div_dim_aff": 27,
+        "movable_pole_excess": 9
+      },
+      {
+        "m": 4,
+        "poly_dim_aff": 27,
+        "rat_div_dim_aff": 41,
+        "movable_pole_excess": 14
+      },
+      {
+        "m": 5,
+        "poly_dim_aff": 38,
+        "rat_div_dim_aff": 58,
+        "movable_pole_excess": 20
+      }
+    ]
+  }
+}

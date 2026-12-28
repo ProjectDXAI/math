@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Zero-Root Logarithmic-Bell and Syzygy-Graded Bilinear-Macaulay Linearization of Multiplier-Augmented Lattes Pullbacks, Characteristic-q Cofactor-Painleve Phase Transitions, and Endomorphism-Tower Bases},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\nul}{\operatorname{nul}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\wpf}{\wp}
+
+\title{\Large\textbf{Zero-Root Logarithmic-Bell and Syzygy-Graded Bilinear-Macaulay}\\
+\Large\textbf{Linearization of Multiplier-Augmented Latt\`es Pullbacks,}\\
+\Large\textbf{Characteristic-$q$ Cofactor--Painlev\'e Phase Transitions,}\\
+\Large\textbf{and Endomorphism-Tower Bases}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paper~XV (\texttt{hexagon:2612.09742}) established zero-root Wronskian linearization for zero-multiplier Latt\`es pullbacks ($R = 0$) and dual-place $s$-th-root annihilators for $R > 0$ on the elliptic curve $E_7: y^2 = x^3 + 7$, leaving open the problem of linearizing \emph{multiplier-augmented} pullbacks $Q_R(X)\,\Pi_L(X) = v_m(X)^s\,P(u(X)/v_m(X))$ with an unknown monic cofactor $Q_R(X)$ of degree $R \ge 1$ over prime fields $\F_p$ without taking $s$-th roots or factoring $Q_R$. We resolve this problem across both degenerate and generic outer-polynomial regimes and pair the constructive algorithms with exact finite-characteristic differential, integrable-system, and algebraic-circuit characterizations of short-interval elliptic progression polynomials $\Pi_L(X) = \prod_{k=1}^L (X - x(kG))$.
+
+First, in the degenerate regime where $Q_R\Pi_L \equiv W^s \pmod{\psi^\nu}$ (covering the squarefree $v = \psi^2$ tier $\nu = 4$ with $s \ge 2$ and the Latt\`es cubic-gap tier $\nu = 6$ with $s \ge 3$ where the Tschirnhaus quadratic invariant $\gamma_2 = c_{s-2} - \binom{s}{2}(c_{s-1}/s)^2 = 0$), we introduce the logarithmic-Bell derivation $\theta_\psi = \psi \frac{d}{dX}$, which conserves $\psi$-adic valuation and satisfies an exact downward degree staircase $\deg A_j \le B - j(\deg\psi - 1)$. Clearing denominators in $\sum_{j=0}^\mu A_j \theta_\psi^j(\Pi_L^{1/s}) = 0$ forces $Q_R(X) \mid A_\mu(X)$ identically for every kernel vector without ever extracting $s$-th roots. Combining finite $\psi^\nu$-adic congruences with zero-valuation-loss Euler rows at infinity yields blind recovery of $(Q_R, W)$ and full-rank exclusion on random inputs up to $R + (d_\psi - 1)/2 < r/6$ (squarefree $\psi^2$) and $R < (r - 5)/4$ (cubic-gap $\psi_m^6$), verified on live $256$-bit \texttt{secp256k1} for even $s \in \{6, 8\}$ where $\gcd(s, p - 1) > 1$.
+
+Second, in the generic regime ($\gamma_2 \neq 0$), Tschirnhaus centering gives $Q_R \Pi_L \equiv W^s \pmod{v_m^2}$, whose cleared Wronskian modulus $M_m = v_m \gcd(v_m, 2 v_m')$ has degree $\frac{3}{2}(r - 1)$ for odd $m$ and $\frac{3}{2}r - 3$ for even $m$ whenever $p \nmid 42ms$. Together with the infinity row, this yields a dual-place Wronskian matrix pencil $\sum_{a=0}^R q_a M_a(W) = 0$ and its degree-$d$ Bilinear-Macaulay linearization $T_d$. For $R = 1$, $T_d$ is strictly overdetermined for all $d \ge 2$ whenever $m \ge 5$ is odd or $m \ge 6$ is even (and for all $d \ge 3$ when $m \in \{3, 4\}$), yielding unique $1$-dimensional blind recovery and full-rank exclusion on random inputs. For $R = 2$, we prove an exact \emph{universal differential syzygy} $M_2(u) - 2 M_1(X u) + M_0(X^2 u) \equiv 0$, holding identically for every $s$, $\Pi_L$, and $u \in \F_p[X]$ at both finite and infinity rows. This syzygy generates a universal $(r - 2d - 1)$-dimensional kernel $\cS_{r,d} \subset \ker(T_d)$ supported strictly below degree $r$ on blocks $(0,0), (1,0), (0,1)$. Projecting $\ker(T_d)$ onto the syzygy-free top degree band isolates rank~$1$ on planted inputs with either split \emph{or irreducible} quadratic multipliers $Q_2(X) \in \F_p[X]$ and rank~$0$ on random inputs, certifying unconditional exclusion over the algebraic closure $\overline{\F}_p^2$ on live $256$-bit \texttt{secp256k1} ($555 \times 546$ at $m=5, R=2, s=6, d=4$, plus exact $\nul(T_5) = 14 = \dim\cS_{25,5}$ at $d=5$).
+
+Third, in characteristic $q > 7$, we establish exact Hasse--Cartier derivation periodicity $D^q(x) = 2 H_q y$ with $H_q \equiv t_q \pmod q$, exact Airault--McKean--Moser interior-force telescoping $\beta_j = \sum_{r=L-j+1}^{L+j} 2y(rG)$ (contrasted with exact torsion equilibrium $\beta_j \equiv 0$ on $\Psi_7$ over $E_7(\F_{31})$), fourth-order Painlev\'e and sixth-order KdV--Novikov pole cancellations, a pure-$x$ Hirota--Toda bilinear identity enabling zero-square-root dyadic synthesis of $\Pi_{2^k}$, and an exact V-shaped Cofactor--Painlev\'e phase curve $d_{\min}(L) = \min(L - 1,\, 2(L_{\mathrm{full}} - L))$ on $E_7(\F_{163})$ collapsing to $d_{\min} = 0$ on the full Frobenius kernel $\ker(\mathrm{Fr} - 1)$.
+
+Fourth, we prove centrosymmetric Krylov half-splitting on progression Calogero--Moser matrices, demonstrate a sharp non-abelian $\SL_2$ monodromy visibility-degree dichotomy ($\deg_x = 3$ at $\varepsilon = 0$ versus $2L - 2$ for $\varepsilon \neq 0$ across $L \in \{3, 4, 6, 8, 12\}$ on $E_7(\F_{349})$), establish middle-cut tensor-train saturation of $\Pi_L$ inside projective $[1 - \omega]$ and $[2]$-Latt\`es endomorphism-tower bases, and establish gauge upper bounds on affine Zariski dimension for $m$-gate rational division DAGs ($\le \frac{3m^2 + 7m + 6}{2}$) versus polynomial DAGs ($\le m^2 + 2m + 3$) on $\F_p(E_7)$ with exact equality and movable-pole excess $\Delta_m = m(m+3)/2$ certified via dual-number Jacobian rank for $m = 1, \dots, 5$. Thirty-six discrete arithmetic, degree-conservation, dimension-counting, recurrence, and cleared-algebraic lemmas are formally verified across $5$ standalone zero-explicit-import Lean~4.37.1 leaves ($543$ active lines, literal empty axiom footprint \texttt{[]}), paired with prose proofs over $\F_p[X]$ and $\F_q(E_7)$ and a deterministic pure-Python verifier executing all five audit suites in full arbitrary precision.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Number Theory (\texttt{math.NT}); Symbolic Computation (\texttt{cs.SC}); Algebraic Geometry (\texttt{math.AG}); Computational Complexity (\texttt{cs.CC}).
+\end{center}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $E_7 : y^2 = x^3 + 7$ be the $j = 0$ elliptic curve over a large prime field $\F_p$ ($p > 3$, $p \equiv 1 \pmod 3$), exemplified by the $256$-bit \texttt{secp256k1} curve over
+\[
+  p = 2^{256} - 2^{32} - 977,
+\]
+with prime group order $N = |E_7(\F_p)|$, base point $G = (x_G, y_G)$, and complex-multiplication endomorphism $\omega(x, y) = (\beta x, y)$ where $\beta^3 \equiv 1 \pmod p$, $\beta \not\equiv 1 \pmod p$~\cite{gallant2001faster,silverman2009aec}. For a short arithmetic progression $\{G, 2G, \dots, LG\} \subset E_7(\F_p)$ ($1 \le L < (N - 1)/2$), the short-interval elliptic progression polynomial is
+\begin{equation}
+  \label{eq:piL}
+  \Pi_L(X) \;=\; \prod_{k=1}^L \bigl(X - x(kG)\bigr) \;\in\; \F_p[X].
+\end{equation}
+Understanding whether $\Pi_L(X)$ admits compact algebraic certificates---via rational pullbacks, low-order differential operators, integrable lattice identities, non-abelian transfer matrices, or structured algebraic circuits---lies at the intersection of symbolic computation, arithmetic dynamics, and algebraic complexity~\cite{barton2026belljet_paper17,barton2026divdag_paper21}.
+
+In Paper~XV~\cite{barton2026lattes_paper15}, we established zero-root Wronskian linearization for zero-multiplier $x$-coordinate Latt\`es rational maps~\cite{milnor2006lattes} $[m]_x(X) = u_m(X)/v_m(X)$ of degree $r = m^2$ on $E_7$, together with dual-place $s$-th-root annihilators for $R > 0$. This left open a natural symbolic-computation problem: construct a polynomial-time, \emph{zero-root} linear algebraic decision and recovery procedure for \emph{multiplier-augmented} pullbacks
+\begin{equation}
+  \label{eq:mult_pullback}
+  Q_R(X)\,\Pi_L(X) \;=\; v_m(X)^s\,P\!\left(\frac{u(X)}{v_m(X)}\right) \;=\; \sum_{j=0}^s c_j\, u(X)^j v_m(X)^{s - j},
+\end{equation}
+where $Q_R(X) = X^R + \sum_{a=0}^{R-1} q_a X^a \in \F_p[X]$ is an unknown monic cofactor of degree $R \ge 1$ ($L + R = sr$), $u(X)$ is an unknown monic degree-$r$ numerator coprime to $v_m(X)$, and $P(Y) = Y^s + \sum_{j=0}^{s-1} c_j Y^j \in \F_p[Y]$ is an unknown monic outer polynomial, \emph{without} computing $s$-th roots in $\F_p$ (which are obstructed whenever $\gcd(s, p - 1) > 1$ or over non-residues) and \emph{without} assuming $Q_R(X)$ splits into linear factors over $\F_p$.
+
+This paper resolves this zero-root multiplier-augmented linearization problem across both the degenerate and generic regimes of $P(Y)$, uncovering a new universal differential syzygy in degree-$2$ Bilinear-Macaulay pencils that enables unconditional exclusion of even \emph{irreducible} quadratic multipliers over $\overline{\F}_p^2$. We then pair these constructive algorithms with exact structural theorems for $\Pi_L(X)$ across characteristic-$q$ derivations, Airault--McKean--Moser integrable particle systems, Hirota--Toda bilinear identities, non-abelian $\SL_2$ monodromy, projective endomorphism-tower bases, and rational division DAGs. Specifically:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Zero-root Logarithmic-Bell dual-place linearization (Section~\ref{sec:logbell}).} When $Q_R \Pi_L \equiv W^s \pmod{\psi^\nu}$ (with $\nu = 4$ on squarefree $v = \psi^2$, $s \ge 2$, and $\nu = 6$ in the Latt\`es cubic-gap tier where $s \ge 3$ and $\gamma_2 = 0$), the logarithmic-Bell derivation $\theta_\psi = \psi \frac{d}{dX}$ preserves $\psi$-adic valuation and yields an order-$\mu$ ($\mu = 2$) Hermite--Pad\'e differential operator $\cD = \sum_{j=0}^\mu A_j \theta_\psi^j$ obeying the downward degree staircase $\deg A_j \le B - j(d_\psi - 1)$. Clearing denominators forces $Q_R \mid A_\mu$ identically for every kernel vector (Theorem~\ref{thm:logbell_staircase}), giving blind $\gcd$-recovery of $Q_R$ and $W$ up to $R + (d_\psi - 1)/2 < r/6$ (squarefree) and $R < (r - 5)/4$ (cubic-gap $\psi_m^6$) with zero $s$-th roots.
+
+  \item \textbf{Syzygy-graded Bilinear-Macaulay linearization for generic $P(Y)$ (Section~\ref{sec:macaulay}).} When the Tschirnhaus-centered quadratic invariant $\gamma_2 = c_{s-2} - \binom{s}{2}(c_{s-1}/s)^2 \neq 0$, we still have $Q_R \Pi_L \equiv W^s \pmod{v_m^2}$, whose cleared Wronskian modulus $M_m = v_m \gcd(v_m, 2 v_m')$ has exact degree $\frac{3}{2}(r - 1)$ for odd $m$ and $\frac{3}{2}r - 3$ for even $m$ whenever $p \nmid 42ms$ (Lemma~\ref{lem:wronskian_mod}). Combining modulo-$M_m$ rows with the exact infinity row gives a linear pencil $\sum_{a=0}^R q_a M_a(W) = 0$ and its Bilinear-Macaulay lift $T_d$. For $R = 1$, $T_d$ is strictly overdetermined for all $d \ge 2$ when $m \ge 5$ is odd or $m \ge 6$ is even, and for all $d \ge 3$ when $m \in \{3, 4\}$ (Theorem~\ref{thm:block_toeplitz_R1}). For $R = 2$, we prove the exact universal differential syzygy $M_2(u) - 2 M_1(X u) + M_0(X^2 u) \equiv 0$ (Theorem~\ref{thm:universal_syzygy}), explain the exact $(r - 2d - 1)$-dimensional syzygy kernel $\cS_{r,d} \subset \ker(T_d)$, and show that top-band projection recovers both split and irreducible $Q_2(X)$ blindly on live $256$-bit \texttt{secp256k1} while certifying unconditional $\overline{\F}_p^2$ exclusion on random polynomials (Corollary~\ref{cor:top_band}).
+
+  \item \textbf{Characteristic-$q$ Hasse--Cartier periodicity, AMM forces, Hirota--Toda doubling, and the V-shaped Cofactor--Painlev\'e phase curve (Section~\ref{sec:painleve}).} For $D = 2y\frac{d}{dx}$ on $E_7(\F_q)$, we verify $D^q(x) = 2 H_q y$ with $H_q \equiv t_q \pmod q$ across ordinary, anomalous, and supersingular primes; prove exact two-term Airault--McKean--Moser~\cite{airault1977rational} interior-force telescoping $\beta_j = \sum_{r=L-j+1}^{L+j} 2y(rG)$ versus torsion equilibrium $\beta_j \equiv 0$; prove fourth-order Painlev\'e and sixth-order KdV--Novikov pole cancellations; derive a pure-$x$ Hirota--Toda doubling identity synthesizing $\Pi_{2^k}$ with zero square roots; and characterize the exact V-shaped phase curve $d_{\min}(L) = \min(L - 1,\, 2(L_{\mathrm{full}} - L))$ linking short intervals to the global degree-$0$ Frobenius identity on $\ker(\mathrm{Fr} - 1)$.
+
+  \item \textbf{Calogero--Moser centrosymmetry and the non-abelian $\SL_2$ visibility dichotomy (Section~\ref{sec:cmsl2}).} The progression Calogero--Moser~\cite{calogero1975exactly,moser1975three} matrix $M$ has core Toeplitz displacement rank~$2$~\cite{kailath1979displacement} and exact centrosymmetry $JMJ = M$~\cite{cantoni1976eigenvalues}, halving its Krylov minimal-polynomial degree on even and odd subspaces. Meanwhile, non-abelian $\SL_2$ monodromy traces $\Tr T_L(P) + \Tr T_L(-P)$ obey a sharp visibility dichotomy: degree~$3$ at the integrable Lam\'e point $\varepsilon = 0$ versus $2L - 2$ for every deformation $\varepsilon \neq 0$.
+
+  \item \textbf{Endomorphism-tower ABP bases and rational division-DAG Zariski dimension (Section~\ref{sec:towers}).} Projective bases generated by $[1 - \omega]$ ($d = 3$) and $[2]$ ($d = 4$) achieve full dimension $d^K$ and compress nonzero pure tower products to tensor-train~\cite{oseledets2011tensor} rank~$1$, whereas short-interval progressions $\Pi_{d^K - 1}$ saturate the full middle-cut bound $d^{\lfloor K/2 \rfloor}$. Over $\F_p(E_7)$, gauge elimination proves the affine Zariski dimension upper bounds $\le \frac{3m^2 + 7m + 6}{2}$ for $m$-gate rational division DAGs and $\le m^2 + 2m + 3$ for polynomial DAGs for all $m \ge 1$, while exact dual-number Jacobian rank evaluation certifies equality and exact movable-pole excess $\Delta_m = \frac{m(m+3)}{2}$ for $m \in \{1, 2, 3, 4, 5\}$, paired with the Paterson--Stockmeyer / Strassen evaluation barrier $2/(5 - \omega) \ge 2/3$.
+\end{enumerate}
+
+Thirty-six discrete arithmetic, degree-conservation, dimension-counting, recurrence, and cleared-algebraic lemmas are formalized in zero-explicit-import Lean~4.37.1~\cite{demoura2021lean4} ($543$ active lines, literal empty axiom list \texttt{[]}), paired with full polynomial and function-field proofs in Sections~\ref{sec:logbell}--\ref{sec:towers} and a deterministic stdlib-only Python verifier executing all five audit suites in full arbitrary precision (Section~\ref{sec:verification}).
+
+\paragraph{Defensive Algebraic-Rigidity Scope.}
+All theorems in this paper belong strictly to pure symbolic computation, algebraic geometry, integrable systems, and algebraic complexity lower bounds on elliptic curves $E_7 : y^2 = x^3 + 7$. Sections~\ref{sec:logbell}--\ref{sec:macaulay} provide linear-algebraic decision and exclusion tests for planted rational pullbacks, while Sections~\ref{sec:painleve}--\ref{sec:towers} establish obstruction and rank-saturation theorems demonstrating why short-interval elliptic progression polynomials resist Frobenius-ODE, non-abelian $\SL_2$, and endomorphism-tower compression. Nothing in this paper improves or affects the complexity of the elliptic-curve discrete logarithm problem.
+
+\section{Zero-Root Logarithmic-Bell Dual-Place Linearization}
+\label{sec:logbell}
+
+Let $F(X) = Q_R(X)\,\Pi_L(X)$ satisfy \eqref{eq:mult_pullback} with $L + R = sr$ ($s \ge 2$, and $s \ge 3$ for the cubic-gap tier), where $Q_R \in \F_p[X]$ is an unknown squarefree monic polynomial of degree $R \ge 1$ coprime to $v_m(X)$ and $p \nmid s(s + 1)$. Performing the Tschirnhaus shift $W(X) := u(X) + \frac{c_{s-1}}{s} v_m(X)$ eliminates the $Y^{s-1}$ term of $P(Y)$, giving
+\begin{equation}
+  \label{eq:tschirnhaus}
+  Q_R(X)\,\Pi_L(X) \;=\; W(X)^s \;+\; \gamma_2 W(X)^{s-2} v_m(X)^2 \;+\; \sum_{j=0}^{s-3} \gamma_{s-j} W(X)^j v_m(X)^{s-j},
+\end{equation}
+where $\gamma_2 = c_{s-2} - \binom{s}{2}(c_{s-1}/s)^2$ (with the final sum empty when $s = 2$). Whenever $v_m$ has a squarefree factor $\psi$ of degree $d_\psi \ge 1$ such that $v_m = \psi^2$ (for instance any odd Latt\`es denominator $v_m = \psi_m^2$ with $d_\psi = (m^2 - 1)/2$, or an arbitrary irreducible quartic $\psi$ with $v = \psi^2$), \eqref{eq:tschirnhaus} implies the modular $s$-th-power congruence
+\begin{equation}
+  \label{eq:mod_power}
+  Q_R(X)\,\Pi_L(X) \;\equiv\; W(X)^s \pmod{\psi(X)^\nu},
+\end{equation}
+with $\nu = 4$ for every outer polynomial $P(Y)$ (since $v_m^2 = \psi^4$) and $\nu = 6$ in the \emph{cubic-gap tier} ($s \ge 3$, $\gamma_2 = 0$, since $v_m^3 = \psi^6$).
+
+Extracting $W \equiv (Q_R \Pi_L)^{1/s} \pmod{\psi^\nu}$ directly is impossible when $Q_R$ is unknown and fails even for known $Q_R$ whenever $s$ is even and $\gcd(s, p - 1) > 1$ (on \texttt{secp256k1}, $6 \mid p - 1$). We eliminate $s$-th roots completely via a valuation-preserving derivation adapted to $\psi$.
+
+\begin{definition}[Logarithmic-Bell Derivation and $\psi$-Bell Polynomials]
+  \label{def:logbell}
+  Fix a squarefree modulus $\psi(X) \in \F_p[X]$ of degree $d_\psi \ge 1$ coprime to $\Pi_L(X)$, and define the logarithmic-Bell derivation $\theta_\psi := \psi(X)\,\frac{d}{dX}$. Set $\Phi_1(X) := \frac{1}{s}\frac{\Pi_L'(X)}{\Pi_L(X)} \in \F_p[X]/(\psi^\nu)$, and define the $\psi$-Bell polynomials $\Psi_j(X) \in \F_p[X]/(\psi^\nu)$ recursively by
+  \begin{equation}
+    \label{eq:bell_rec}
+    \Psi_0 \;=\; 1, \qquad \Psi_{j+1} \;\equiv\; \psi\,\Psi_j' + \psi\,\Phi_1\,\Psi_j \pmod{\psi^\nu} \qquad (j \ge 0).
+  \end{equation}
+\end{definition}
+
+Formally, $\Psi_j$ represents the normalized logarithmic derivative $\Pi_L^{-1/s} \theta_\psi^j(\Pi_L^{1/s}) \bmod \psi^\nu$, yet \eqref{eq:bell_rec} uses $s$ solely as the field scalar $s^{-1} \in \F_p^\times$ and computes zero $s$-th roots.
+
+\begin{theorem}[Logarithmic-Bell Valuation Conservation, Downward Staircase, and Blind $Q_R$-Divisibility]
+  \label{thm:logbell_staircase}
+  Let $\psi \in \F_p[X]$ be squarefree of degree $d_\psi \ge 1$, let $p \nmid s(s + 1)$, and suppose $Q_R \Pi_L \equiv W^s \pmod{\psi^\nu}$ with $\gcd(Q_R W \Pi_L, \psi) = 1$, $\deg W = r$, and $Q_R$ squarefree of degree $R$. Fix order $\mu = 2$ and degree parameter $B \ge 2(d_\psi - 1)$, and consider the space of linear differential operators $\cD = \sum_{j=0}^2 A_j(X)\,\theta_\psi^j$ obeying the downward degree staircase
+  \begin{equation}
+    \label{eq:staircase}
+    \deg A_j \;\le\; B - j(d_\psi - 1) \qquad (j = 0, 1, 2).
+  \end{equation}
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Zero valuation loss:} For every $f \in \F_p[X]$ with $v_\psi(f) \ge 1$, $v_\psi(\theta_\psi(f)) \ge v_\psi(f)$. Thus $\theta_\psi$ descends cleanly to $\F_p[X]/(\psi^\nu)$.
+    \item \emph{Exact staircase degree conservation and unknown count:} Applying $\theta_\psi^j$ to the algebraic function $y := W Q_R^{-1/s}$ produces $y = W Q_R^{-1/s}$ and $\theta_\psi^j(y) = P_j Q_R^{-j - 1/s}$ with $\deg P_j \le r + j R + j(d_\psi - 1)$. Clearing $Q_R^{2 + 1/s}$ in $\cD(y) = 0$ yields the single polynomial identity
+    \begin{equation}
+      \label{eq:cleared_annihilator}
+      Q_R^2 A_0 W \;+\; Q_R A_1 P_1 \;+\; A_2 P_2 \;=\; 0,
+    \end{equation}
+    in which every term has uniform degree at most $r + 2R + B$. The total number of unknown coefficients in $(A_0, A_1, A_2)$ is exactly
+    \[
+      N_{\mathrm{unk}}(B, d_\psi - 1) \;=\; 3B + 3 - 3(d_\psi - 1).
+    \]
+    Hence a nonzero annihilating operator $\cD$ of $W Q_R^{-1/s}$ exists whenever $3B + 3 - 3(d_\psi - 1) > r + 2R + B + 1$, i.e., $B \ge \lceil (r + 2R + 3(d_\psi - 1) - 1)/2 \rceil$.
+    \item \emph{Blind $Q_R$-divisibility:} Every polynomial solution $(A_0, A_1, A_2)$ of \eqref{eq:cleared_annihilator} satisfies $Q_R(X) \mid A_2(X)$. Moreover, since $Q_R \Pi_L \equiv W^s \pmod{\psi^\nu}$ yields the purely rational logarithmic-derivative congruences $\Psi_1 = \psi\Phi_1 \equiv \frac{P_1}{W Q_R}$ and $\Psi_2 \equiv \frac{P_2}{W Q_R^2} \pmod{\psi^\nu}$ inside $\F_p[X]/(\psi^\nu)$ (requiring no $s$-th roots), $(A_0, A_1, A_2)$ lies in the kernel of the finite $\psi^\nu$-adic linear congruence
+    \begin{equation}
+      \label{eq:bell_fin}
+      \sum_{j=0}^2 A_j(X)\,\Psi_j(X) \;\equiv\; 0 \pmod{\psi(X)^\nu},
+    \end{equation}
+    which supplies $\nu d_\psi$ homogeneous linear equations over $\F_p$.
+    \item \emph{Dual-place infinity Euler recursion and $R > 0$ thresholds:} Assume in addition that $Q_R, \Pi_L, W$ are monic with $L + R = sr$ and satisfy the pullback degree bound $\deg(Q_R \Pi_L - W^s) \le sr - 2\delta$ (as holds under \eqref{eq:tschirnhaus} with $v_m = \psi^2$, where $\delta := r - 2 d_\psi$). Whenever $\delta > 0$ and $\nu = 4$, expanding $y_\infty(t) := t^{L/s}\Pi_L(1/t)^{1/s} \in 1 + t\F_p[[t]]$ via the scalar binomial series $(1 + g(t))^{1/s}$ (zero $s$-th roots) and propagating the reversed operator $\tilde{\theta}_\psi := \tilde{\psi}(t)\,(\beta_j - t\frac{d}{dt})$, where $\tilde{\psi}(t) := t^{d_\psi}\psi(1/t)$ and $\beta_j := L/s + j(d_\psi - 1)$, adds $2\delta$ exact homogeneous equations at $X = \infty$ matching $t^{r - R/s} W(1/t) Q_R(1/t)^{-1/s}$ to order $O(t^{2\delta})$. Combining finite and infinity places gives strict overdetermination $N_{\mathrm{unk}} < N_{\mathrm{fin}} + 2\delta$ at the existence floor $B_{\mathrm{floor}} = \lceil(r + 2R + 3(d_\psi - 1) - 1)/2\rceil$ whenever $6R + 3(d_\psi - 1) + 6 < r$ (asymptotically $R + (d_\psi - 1)/2 < r/6$) in the squarefree $\nu = 4$ tier, and whenever $R < (r - 5)/4$ (asymptotically $R < r/4$) in the Latt\`es cubic-gap $\nu = 6$ tier using the $6 d_\psi = 3(r - 1)$ finite rows alone.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), write $f = \psi^k g$ with $k \ge 1$; then $\theta_\psi(f) = \psi^k(k\psi' g + \psi g')$, conserving valuation since $(k - 1) + 1 = k$. For (ii), direct differentiation gives $P_1 = \psi(W' Q_R - \frac{1}{s} W Q_R')$ of degree $\le r + R + (d_\psi - 1)$ and $P_2 = \psi(P_1' Q_R - (1 + \frac{1}{s}) P_1 Q_R')$ of degree $\le r + 2R + 2(d_\psi - 1)$. Under \eqref{eq:staircase}, $(B - j(d_\psi - 1)) + j(d_\psi - 1) = B$ for each $j \in \{0, 1, 2\}$, so all three terms in \eqref{eq:cleared_annihilator} have degree $\le r + 2R + B$. Summing the three coefficient counts gives $(B + 1) + (B - \text{step} + 1) + (B - 2\,\text{step} + 1) = 3B + 3 - 3\,\text{step}$. For (iii), reducing \eqref{eq:cleared_annihilator} modulo $Q_R$ yields $A_2 P_2 \equiv 0 \pmod{Q_R}$. Since $P_1 \equiv -\frac{1}{s}\psi W Q_R' \pmod{Q_R}$, we obtain
+\[
+  P_2 \;\equiv\; \frac{1}{s}\!\left(1 + \frac{1}{s}\right)\psi^2 W (Q_R')^2 \pmod{Q_R}.
+\]
+Because $Q_R$ is squarefree, coprime to $\psi W$, and $p \nmid s(s+1)$, $\gcd(P_2, Q_R) = 1$, forcing $Q_R \mid A_2$ identically for every exact polynomial annihilator $(A_0, A_1, A_2)$ of $W Q_R^{-1/s}$. Differentiating $Q_R \Pi_L \equiv W^s \pmod{\psi^\nu}$ and dividing by $s Q_R \Pi_L$ inside $\F_p[X]/(\psi^\nu)$ yields $\Phi_1 = \frac{1}{s}\frac{\Pi_L'}{\Pi_L} \equiv \frac{W'}{W} - \frac{1}{s}\frac{Q_R'}{Q_R} = \frac{P_1}{\psi W Q_R} \pmod{\psi^\nu}$, hence $\Psi_1 = \psi\Phi_1 \equiv \frac{P_1}{W Q_R} \pmod{\psi^\nu}$; applying $\theta_\psi$ via (i) gives $\Psi_2 = \theta_\psi(\Psi_1) + \Psi_1^2 \equiv \frac{P_2}{W Q_R^2} \pmod{\psi^\nu}$. Dividing \eqref{eq:cleared_annihilator} by the unit $W Q_R^2 \in (\F_p[X]/(\psi^\nu))^\times$ yields \eqref{eq:bell_fin} with zero $s$-th roots. Finally, for (iv), at $X = 1/t$ the bound $\deg(Q_R \Pi_L - W^s) \le sr - 2\delta$ implies $t^{sr} Q_R(1/t)\Pi_L(1/t) = t^{sr} W(1/t)^s + O(t^{2\delta})$, so the scalar binomial series $y_\infty(t) = (t^L \Pi_L(1/t))^{1/s} \in 1 + t\F_p[[t]]$ agrees with $(t^r W(1/t))(t^R Q_R(1/t))^{-1/s}$ modulo $t^{2\delta}$, supplying $2\delta$ additional homogeneous equations. Since $B_{\mathrm{floor}} = \lceil(K - 1)/2\rceil \le K/2$ for every integer $K := r + 2R + 3(d_\psi - 1)$, evaluating $N_{\mathrm{unk}}(B) = 3B + 3 - 3(d_\psi - 1)$ at $B = K/2$ upper-bounds $N_{\mathrm{unk}}(B_{\mathrm{floor}})$ by $\frac{3}{2}r + 3R + \frac{3}{2}(d_\psi - 1) + 3$, which is strictly smaller than $N_{\mathrm{rows}} = 4 d_\psi + 2(r - 2 d_\psi) = 2r$ at $\nu = 4$ whenever $6R + 3(d_\psi - 1) + 6 < r$, and strictly smaller than $N_{\mathrm{fin}} = 6 d_\psi = 3r - 3$ at $\nu = 6$ ($d_\psi = (r - 1)/2$) whenever $\frac{9}{4}r + 3R + \frac{3}{4} < 3r - 3$, i.e., $R < (r - 5)/4$ (e.g., $69 < 72$ at $m=5, r=25, R=4$ and $135 < 144$ at $m=7, r=49, R=8$, reaching $141 < 144$ up to $R=10$).
+\end{proof}
+
+\begin{remark}[Multi-Dimensional Kernel GCD Extraction and Live $256$-Bit \texttt{secp256k1} Audit]
+Whenever the overdetermined dual-place linear system admits no spurious modular coincidences outside the exact annihilator subspace of \eqref{eq:cleared_annihilator}, Theorem~\ref{thm:logbell_staircase}(iii) guarantees $Q_R \mid A_2$ on every basis vector of its kernel. Choosing $B$ slightly above the existence floor yields a kernel of dimension $2$ to $4$ whose $A_2$-blocks generically satisfy $\gcd_{\text{basis}} A_2(X) = Q_R(X)$ without requiring nullity $1$ (and if a spurious common factor ever survived, verifying exact divisibility $Q_R \Pi_L \equiv W^s$ catches it immediately). Once $Q_R$ is recovered, multiplying $F = Q_R \Pi_L$ reduces recovery of $W$ directly to linear Wronskian elimination. Table~\ref{tab:logbell} summarizes all three live $256$-bit \texttt{secp256k1} audits from Suite~A of our verifier, all using even exponents $s \in \{6, 8\}$ where $s$-th roots fail modulo $p$.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Live $256$-bit \texttt{secp256k1} zero-root Logarithmic-Bell dual-place recoveries and full-rank random controls (Verifier Suite~A).}
+\label{tab:logbell}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Tier / Instance & $(d_\psi, r)$ & $(R, s, B)$ & Matrix & Planted $(\rk, \nul)$ & Ctrl $\rk$ & Recovery \\
+\midrule
+Irreducible quartic $\psi^2$ ($\nu = 4$) & $(4, 42)$ & $(3, 6, 29)$ & $84 \times 81$ & $(78, 3)$ & $81$ & Exact $Q_3, W$ \\
+Latt\`es $m = 5$ cubic-gap ($\psi_5^6$) & $(12, 25)$ & $(3, 6, 33)$ & $72 \times 69$ & $(65, 4)$ & $69$ & Exact $Q_3, W$ \\
+Latt\`es $m = 5$ cubic-gap ($\psi_5^6$) & $(12, 25)$ & $(4, 8, 33)$ & $72 \times 69$ & $(67, 2)$ & $69$ & Exact $Q_4, W$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Generic Latt\`es Pullbacks, Universal Syzygies, and Syzygy-Graded Bilinear-Macaulay Linearization}
+\label{sec:macaulay}
+
+We now turn to the \emph{generic} outer-polynomial regime $\gamma_2 \neq 0$ in \eqref{eq:tschirnhaus}, where $\nu$ drops to $4$ (for $v_m = \psi_m^2$) and $\delta = r - \deg v_m = 1$ on Latt\`es maps $[m]_x = u_m/v_m$ of $E_7$, so the order-$2$ Logarithmic-Bell system of Section~\ref{sec:logbell} has only $4 d_\psi + 2 \approx 2r$ rows and is no longer overdetermined at $d_\psi \approx r/2$. Instead, we exploit the high multiplicity of $v_m(X)$ via a bilinear Wronskian pencil.
+
+\begin{lemma}[Cleared Latt\`es Wronskian Modulus and Infinity Row]
+  \label{lem:wronskian_mod}
+  Let $E_7 : y^2 = x^3 + 7$ over $\F_p$ with $p \nmid 42ms$ (so $\Delta(E_7) = -2^4 3^3 7^2 \not\equiv 0 \pmod p$ and $E_7/\F_p$ has good reduction), and let $v_m(X)$ be the monic degree-$(m^2 - 1)$ denominator of $[m]_x$: $v_m = \psi_m^2$ for odd $m \ge 3$ and $v_m = (x^3 + 7)\tilde{\psi}_m^2$ (monicized) for even $m \ge 4$. Define the cleared Wronskian modulus
+  \begin{equation}
+    \label{eq:Mm}
+    M_m(X) \;:=\; \operatorname{monic}\!\Bigl(v_m(X)\,\gcd\!\bigl(v_m(X),\, 2 v_m'(X)\bigr)\Bigr).
+  \end{equation}
+  Then $\deg M_m = \frac{3}{2}(m^2 - 1)$ for odd $m \ge 3$ (e.g.\ $12, 36, 72$ for $m = 3, 5, 7$) and $\deg M_m = \frac{3}{2}m^2 - 3$ for even $m \ge 4$ (e.g.\ $21$ for $m = 4$). Moreover, whenever $F = Q_R \Pi_L$ satisfies \eqref{eq:tschirnhaus} with monic degree-$r$ polynomial $W$ ($r = m^2$, $\deg F = sr$), the weighted Wronskian $\cW(F, W) := F' W - s F W'$ satisfies:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item $\cW(F, W) \equiv 0 \pmod{M_m(X)}$ (giving $\deg M_m$ finite linear equations), and
+    \item $\operatorname{coeff}_{(s+1)r - 2}\bigl(\cW(F, W)\bigr) = 0$ (giving $1$ exact infinity linear equation),
+  \end{enumerate}
+  for a total of $N_{\mathrm{rows}} = \deg M_m + 1$ homogeneous linear equations in $W$.
+\end{lemma}
+
+\begin{proof}
+Write $F = W^s + v_m^2 H$ from \eqref{eq:tschirnhaus}. Differentiating gives
+\begin{align*}
+  \cW(F, W)
+  &\;=\; \bigl(s W^{s-1} W' + 2 v_m v_m' H + v_m^2 H'\bigr) W - s\bigl(W^s + v_m^2 H\bigr) W' \\
+  &\;=\; v_m\bigl(2 v_m' H W + v_m(H' W - s H W')\bigr).
+\end{align*}
+Since $\gcd(v_m, 2 v_m')$ divides both $v_m$ and $2 v_m'$, the product $M_m = v_m \gcd(v_m, 2 v_m')$ divides $\cW(F, W)$ identically. For odd $m$, $v_m = \psi_m^2$ with $\psi_m$ squarefree of degree $(m^2 - 1)/2$, so $M_m = \psi_m^3$ has degree $\frac{3}{2}(m^2 - 1)$; for even $m$, $v_m = (x^3 + 7)\tilde{\psi}_m^2$ with $\tilde{\psi}_m$ squarefree of degree $(m^2 - 4)/2$ coprime to $x^3 + 7$, so $M_m = (x^3 + 7)\tilde{\psi}_m^3$ has degree $3 + \frac{3}{2}(m^2 - 4) = \frac{3}{2}m^2 - 3$. At infinity, since $\deg(v_m^2 H) \le sr - 2\delta = sr - 2$, $\deg(\cW(F, W)) \le (s+1)r - 3$, so the coefficient of $X^{(s+1)r - 2}$ vanishes identically.
+\end{proof}
+
+Writing $Q_R(X) = X^R + \sum_{a=0}^{R-1} q_a X^a$ and defining the $R + 1$ linear operators $M_a : \F_p[X]_{\le r} \to \F_p^{N_{\mathrm{rows}}}$ by
+\[
+  M_a(w) \;:=\; \Bigl(\cW(X^a \Pi_L, w) \bmod M_m(X),\;
+  \operatorname{coeff}_{(s+1)r - 2}\bigl(\cW(X^a \Pi_L, w)\bigr)\Bigr)
+\]
+for $0 \le a \le R$,
+Lemma~\ref{lem:wronskian_mod} translates the nonlinear pullback condition into the exact bilinear matrix pencil
+\begin{equation}
+  \label{eq:pencil}
+  M_R(W) \;+\; \sum_{a=0}^{R-1} q_a\, M_a(W) \;=\; 0.
+\end{equation}
+To linearize \eqref{eq:pencil} in degree $d \ge 1$ without solving polynomial systems or factoring $Q_R$, multiply \eqref{eq:pencil} by every monomial $q^\beta = q_0^{\beta_0}\cdots q_{R-1}^{\beta_{R-1}}$ of total degree $|\beta| \le d$ and introduce independent vector variables $w_\alpha \in \F_p^{r+1}$ representing the rank-$1$ Kronecker products $q^\alpha W$ for $|\alpha| \le d + 1$. This produces the \emph{Bilinear-Macaulay matrix} $T_d$ of dimensions
+\[
+  \binom{R + d}{R} N_{\mathrm{rows}} \;\times\; \binom{R + d + 1}{R} (r + 1),
+\]
+whose row block indexed by $\beta$ ($|\beta| \le d$) enforces $M_R(w_\beta) + \sum_{a=0}^{R-1} M_a(w_{\beta + e_a}) = 0$.
+
+\begin{theorem}[Sharp Overdetermination for $R = 1$ and the $R < \sqrt{r}/2$ Window]
+  \label{thm:block_toeplitz_R1}
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item For $R = 1$ (Block-Toeplitz linearization), $T_d$ has $(d + 1)N_{\mathrm{rows}}$ rows and $(d + 2)(r + 1)$ columns, so it is strictly overdetermined ($(d + 2)(r + 1) < (d + 1)N_{\mathrm{rows}}$) for all $d \ge 2$ whenever $4(r + 1) < 3 N_{\mathrm{rows}}$, and for all $d \ge 3$ whenever $5(r + 1) < 4 N_{\mathrm{rows}}$. On $E_7$, Lemma~\ref{lem:wronskian_mod} gives $4(r + 1) < 3 N_{\mathrm{rows}}$ for all odd $m \ge 5$ ($8r + 8 < 9r - 3$) and all even $m \ge 6$ ($8r + 8 < 9r - 12$), yielding strict overdetermination at $d = 2$ for $(m, d) = (5, 2)$ ($111 \times 104$) and $(7, 2)$ ($219 \times 200$), while $5(r + 1) < 4 N_{\mathrm{rows}}$ holds at $m = 3$ ($50 < 52$) and all even $m \ge 4$ ($5r + 5 < 6r - 8$), yielding strict overdetermination at $d = 3$ for $(m, d) = (4, 3)$ ($88 \times 85$).
+    \item For general $R \ge 1$ at lift degree $d = 2R$, the no-spurious-polynomial-syzygy condition $r + R(2R + 1) < \frac{3}{2}r$ holds whenever $4 R^2 + 2R < r$, i.e., throughout the window $2R + 1 \le \sqrt{r}$.
+    \item Whenever $\rk(T_d) = \operatorname{cols}(T_d)$, no nonzero vector $(q^\alpha W)_{|\alpha|\le d+1}$ exists over $\overline{\F}_p$, certifying unconditional exclusion of all degree-$R$ multipliers (split or irreducible) over the algebraic closure.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), if $4(r + 1) < 3 N_{\mathrm{rows}}$ then $3(r + 1) < 4(r + 1) < 3 N_{\mathrm{rows}}$ forces $r + 1 < N_{\mathrm{rows}}$, so writing $d = j + 2$ ($j \ge 0$) gives
+\[
+  (d + 2)(r + 1) \;=\; j(r + 1) + 4(r + 1) \;<\; j N_{\mathrm{rows}} + 3 N_{\mathrm{rows}} \;=\; (d + 1)N_{\mathrm{rows}}.
+\]
+Similarly, if $5(r + 1) < 4 N_{\mathrm{rows}}$ then $r + 1 < N_{\mathrm{rows}}$ and writing $d = j + 3$ ($j \ge 0$) yields $(d + 2)(r + 1) = j(r + 1) + 5(r + 1) < j N_{\mathrm{rows}} + 4 N_{\mathrm{rows}} = (d + 1)N_{\mathrm{rows}}$. For (ii), doubling both sides of $r + R(2R + 1) < \frac{3}{2}r$ gives $2r + 4R^2 + 2R < 3r \iff 4R^2 + 2R < r$. Part (iii) is immediate because any solution $(Q_R, W)$ over $\overline{\F}_p$ yields a nonzero vector in $\ker(T_d) \otimes_{\F_p} \overline{\F}_p$, which is impossible when $\rk(T_d) = \operatorname{cols}(T_d)$.
+\end{proof}
+
+\subsection{The Universal \texorpdfstring{$R = 2$}{R = 2} Differential Syzygy and Syzygy-Graded Top-Band Linearization}
+\label{subsec:universal_syzygy}
+
+At $R = 1$, random polynomials $\Pi_L$ attain exact full column rank $\rk(T_d) = \operatorname{cols}(T_d)$ (nullity $0$), while planted generic pullbacks yield exact nullity $1$. When moving to $R = 2$, however, a naive expectation of $\nul(T_d) = 0$ on random inputs fails dramatically: at $m = 5, R = 2, s = 6, d = 4$ ($555 \times 546$), even a uniformly random $\Pi_L$ exhibits $\nul(T_4) = 17$, and at $d = 5$ ($777 \times 728$) it exhibits $\nul(T_5) = 14$. We now identify the exact algebraic source of this kernel and show how grading by degree resolves it completely.
+
+\begin{theorem}[Universal $R = 2$ Differential Syzygy]
+  \label{thm:universal_syzygy}
+  For every integer $s \ge 1$, every polynomial $\Pi_L(X) \in \F_p[X]$, every modulus $M_m(X)$, and every polynomial $u(X) \in \F_p[X]$ with $\deg u \le r - 2$, the Wronskian operators $M_0, M_1, M_2$ satisfy the exact polynomial identity
+  \begin{equation}
+    \label{eq:univ_syzygy}
+    M_2(u) \;-\; 2\,M_1(X u) \;+\; M_0(X^2 u) \;\equiv\; 0
+  \end{equation}
+  identically in $\F_p[X]$ (hence both modulo $M_m(X)$ and at the infinity row). Consequently, for every lift degree $d \ge 1$ with $2(d + 1) \le r$, the Bilinear-Macaulay matrix $T_d$ always contains the universal $(r - 2d - 1)$-dimensional syzygy subspace
+  \begin{equation}
+    \label{eq:syz_space}
+    \cS_{r, d} \;:=\; \operatorname{span}_{\F_p}\Bigl\{\, \mathbf{s}^{(k)} \;:\; 0 \le k \le r - 2(d + 1) \,\Bigr\} \;\subseteq\; \ker(T_d),
+  \end{equation}
+  where the block of $\mathbf{s}^{(k)}$ indexed by $\alpha = (a, b)$ ($a + b \le d + 1$, representing $q_0^a q_1^b W$) is the monomial
+  \[
+    \mathbf{s}^{(k)}_{(a, b)}(X) \;:=\; (-2)^b\, X^{2a + b + k}.
+  \]
+  In particular, every vector $\mathbf{s} \in \cS_{r, d}$ satisfies $\deg_X(\mathbf{s}_{(a, b)}) \le r - 2(d + 1) + 2a + b$, which is strictly less than $r$ in every block $(a, b)$ with $2a + b < 2(d + 1)$---including $(0,0)$, $(1,0)$, and $(0,1)$.
+\end{theorem}
+
+\begin{proof}
+For any integers $a, b \ge 0$ and any $u \in \F_p[X]$, the Leibniz rule gives
+\[
+  \cW(X^a \Pi_L,\, X^b u)
+  \;=\; (X^a \Pi_L)'(X^b u) - s (X^a \Pi_L)(X^b u)'
+  \;=\; (a - s b)\, X^{a + b - 1} \Pi_L u \;+\; X^{a + b} \cW(\Pi_L, u).
+\]
+Evaluating at the three pairs $(a, b) \in \{(2, 0), (1, 1), (0, 2)\}$, all sharing $a + b = 2$, the coefficients of $X^2 \cW(\Pi_L, u)$ are $(1, 1, 1)$ while the coefficients of $X \Pi_L u$ are $(2,\, 1 - s,\, -2s)$. Taking the linear combination $(1, -2, 1)$ cancels both terms simultaneously for every $s$:
+\[
+  1 - 2 + 1 \;=\; 0, \qquad 2 - 2(1 - s) + (-2s) \;=\; 2 - 2 + 2s - 2s \;=\; 0.
+\]
+Hence $\cW(X^2 \Pi_L, u) - 2\cW(X \Pi_L, X u) + \cW(\Pi_L, X^2 u) = 0$ identically as an exact polynomial in $\F_p[X]$, so both its reduction modulo $M_m(X)$ and its $(s+1)r - 2$ infinity coefficient vanish identically. Now fix $0 \le k \le r - 2(d + 1)$. For every block $\alpha = (a, b)$ with $a + b \le d + 1$, $2a + b + k \le 2(d + 1) + k \le r$, so $\mathbf{s}^{(k)}_{(a,b)}$ fits in $\F_p[X]_{\le r}$. In row block $\beta = (a, b)$ ($a + b \le d$), we have $\mathbf{s}^{(k)}_{(a, b+1)} = -2 X \mathbf{s}^{(k)}_{(a, b)}$ and $\mathbf{s}^{(k)}_{(a+1, b)} = X^2 \mathbf{s}^{(k)}_{(a, b)}$, so
+\[
+  M_2\bigl(\mathbf{s}^{(k)}_{(a, b)}\bigr) + M_1\bigl(\mathbf{s}^{(k)}_{(a, b+1)}\bigr) + M_0\bigl(\mathbf{s}^{(k)}_{(a+1, b)}\bigr) \;=\; 0
+\]
+by \eqref{eq:univ_syzygy}. The vectors $\mathbf{s}^{(k)}$ ($0 \le k \le r - 2d - 2$) are linearly independent because their $(0,0)$-blocks are the distinct monomials $X^k$, giving $\dim\cS_{r,d} = r - 2d - 1$. Finally, whenever $2a + b < 2(d + 1)$, $2a + b + k < 2(d + 1) + k \le r$, so every $\mathbf{s} \in \cS_{r,d}$ vanishes on the leading coefficient $j = r$ (and indeed on the entire top degree band $j \in [r - 2d + 3, r]$ of $(0,0), (1,0), (0,1)$).
+\end{proof}
+
+\begin{corollary}[Syzygy-Graded Top-Band Recovery and Unconditional $\overline{\F}_p^2$ Exclusion]
+  \label{cor:top_band}
+  For $R = 2$ and any lift degree $d \ge 2$ with $2(d + 1) \le r$, let $\pi_{\mathrm{top}} : \ker(T_d) \to \F_p^{3(2d - 2)}$ be the projection onto the syzygy-free top degree band $j \in [r - 2d + 3, r]$ (which contains $j = r$ since $2d - 3 \ge 1$) of the three base blocks $(w_{(0,0)}, w_{(1,0)}, w_{(0,1)})$. By Theorem~\ref{thm:universal_syzygy}, every $\mathbf{s} \in \cS_{r,d}$ has degree at most $r - 2d < r - 2d + 3$ on these three blocks, so $\pi_{\mathrm{top}}(\cS_{r,d}) = \{0\}$. (At the boundary $d = 4, r = 25$, $\ker(T_4)$ on random inputs has dimension $17 = \dim\cS_{25,4} + 1$, where the extra $17$-th boundary-repaired syzygy reaches degree $r - 2d + 2 = 19$ on block $(1,0)$ and still lies in $\ker(\pi_{\mathrm{top}})$; at $d = 5$, this boundary mode disappears and $\nul(T_5) = 14 = \dim\cS_{25,5}$.) Consequently:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item If $\rk(\pi_{\mathrm{top}}(\ker(T_d))) = 0$, then no monic degree-$r$ polynomial $W \in \overline{\F}_p[X]$ and no quadratic multiplier $Q_2(X) = X^2 + q_1 X + q_0 \in \overline{\F}_p[X]$ (whether split or irreducible over $\F_p$) can satisfy \eqref{eq:pencil}, because any such solution has $w_{(0,0)}[r] = 1 \neq 0$.
+    \item Whenever $\Pi_L$ satisfies \eqref{eq:mult_pullback} with $(Q_2, W) \in \F_p[X]^2$ (so its rank-$1$ lift lies in $\ker(T_d)$ with $w_{(0,0)}[r] = 1$) and $\rk(\pi_{\mathrm{top}}(\ker(T_d))) = 1$, any basis generator with $w_{(0,0)}[r] \neq 0$ yields
+    \[
+      (q_0, q_1) \;=\; \bigl(w_{(1,0)}[r],\, w_{(0,1)}[r]\bigr) \big/\, w_{(0,0)}[r],
+    \]
+    recovering $Q_2(X) = X^2 + q_1 X + q_0$ blindly (with cross-checked proportionality across the entire top band), and Wronskian elimination on $Q_2 \Pi_L$ recovers $W(X)$ bit-for-bit.
+  \end{enumerate}
+\end{corollary}
+
+Table~\ref{tab:macaulay} reports all six Suite~B verifications, including $13 \times 10$ determinantal-GCD recovery at $m = 3$, Block-Toeplitz recoveries at $m = 4, 5$, live $256$-bit \texttt{secp256k1} $555 \times 546$ Syzygy-Graded Bilinear-Macaulay recoveries for \emph{both} split and irreducible quadratic multipliers $Q_2(X)$ at $m = 5, R = 2, s = 6, d = 4$, and exact saturation $\nul(T_5) = 14 = \dim \cS_{25, 5}$ on random inputs (versus $15 = 14 + 1$ on irreducible $Q_2$) at $d = 5$ ($777 \times 728$). We also verify negative control \texttt{NC-1}: omitting the single infinity row at $m = 4, R = 1, d = 3$ drops $T_3$ from $88 \times 85$ to underdetermined $84 \times 85$ ($\nul \ge 1$).
+
+\begin{table}[t]
+\centering
+\caption{Generic ($c_{s-2} \neq 0$) Latt\`es pencil recoveries, syzygy-graded top-band ranks, and random controls (Verifier Suite~B; all six planted recoveries are exact).}
+\label{tab:macaulay}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Instance (Field) & $(m, R, s, d)$ & Matrix & $Q_R$ & Planted $(\rk, \nul, \rk_{\mathrm{top}})$ & Ctrl $(\rk, \nul, \rk_{\mathrm{top}})$ \\
+\midrule
+Det-GCD (\texttt{secp256k1}) & $(3, 1, 6, -)$ & $13 \times 10$ & Split & $\gcd = X - z_1$ & $\gcd = 1$ \\
+Toeplitz (\texttt{secp256k1}) & $(4, 1, 5, 3)$ & $88 \times 85$ & Split & $(84, 1, 1)$ & $(85, 0, 0)$ \\
+Toeplitz (\texttt{secp256k1}) & $(5, 1, 6, 2)$ & $111 \times 104$ & Split & $(103, 1, 1)$ & $(104, 0, 0)$ \\
+Macaulay (\texttt{secp256k1}) & $(5, 2, 6, 4)$ & $555 \times 546$ & Split & $(528, 18, 1)$ & $(529, 17, 0)$ \\
+Macaulay (\texttt{secp256k1}) & $(5, 2, 6, 4)$ & $555 \times 546$ & \textbf{Irred.} & $(528, 18, 1)$ & $(529, 17, 0)$ \\
+Macaulay ($p = 2^{61}-1$) & $(5, 2, 6, 5)$ & $777 \times 728$ & \textbf{Irred.} & $(713, 15, 1)$ & $(714, 14, 0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Characteristic-\texorpdfstring{$q$}{q} Hasse--Cartier Periodicity, AMM Forces, Pure-\texorpdfstring{$x$}{x} Hirota--Toda Doubling, and the V-Shaped Phase Curve}
+\label{sec:painleve}
+
+Moving from algebraic pullbacks to intrinsic elliptic differential operators on $E_7 : y^2 = x^3 + 7$ over a prime field $\F_q$ ($q \ge 5$, $q \neq 7$, so $\Delta(E_7) \not\equiv 0 \pmod q$ and $E_7/\F_q$ is smooth), let $D := 2 y \frac{d}{dx}$ be the translation-invariant derivation dual to the invariant differential $\omega_E = \frac{dx}{2y}$ ($D(x) = 2y$, $D(y) = 3x^2$, and $D^2(g) = 6x^2 g' + 4(x^3+7)g''$ on $\F_q(x)$).
+
+\begin{theorem}[Characteristic-$q$ Hasse--Cartier Periodicity]
+  \label{thm:hasse_cartier}
+  Let $E_7 : y^2 = x^3 + 7$ over $\F_q$ ($q \ge 5$, $q \neq 7$) have Frobenius trace $t_q = q + 1 - |E_7(\F_q)|$ and Hasse invariant $H_q \in \F_q$ (given explicitly by $H_q = 0$ if $q \equiv 2 \pmod 3$, and $H_q = \binom{3m}{m} 7^m \bmod q$ with $m = (q - 1)/6$ if $q \equiv 1 \pmod 3$). Then the $q$-th iterate of the invariant derivation $D = 2y \frac{d}{dx}$ satisfies
+  \begin{equation}
+    \label{eq:cartier}
+    D^q(x) \;=\; 2 H_q\, y, \qquad H_q \;\equiv\; t_q \pmod q,
+  \end{equation}
+  so $D^q = H_q D$ on $\F_q(E_7)$ (Cartier's $p$-curvature identity~\cite{cartier1958questions,hasse1936theorie}).
+\end{theorem}
+
+Verifier Suite~C confirms \eqref{eq:cartier} by direct symbolic $q$-fold iteration of $D$ across eight primes spanning ordinary curves ($q \in \{103, 163, 199, 349\}$), the anomalous curve $q = |E_7(\F_q)| = 547$ ($t_{547} = 1$, $H_{547} = 1$), and supersingular curves ($q \in \{107, 197, 347\}$, $t_q = H_q = 0$).
+
+\subsection{Painlev\'e and KdV--Novikov Pole Cancellations and AMM Interior Forces}
+\label{subsec:painleve_amm}
+
+For any monic polynomial $\Pi(x) \in \F_q[x]$ with simple roots $x(a_1), \dots, x(a_L)$ ($a_k \notin E_7[2]$), define the logarithmic second-derivative potential
+\begin{equation}
+  \label{eq:W_pot}
+  W_\Pi \;:=\; D^2(\log \Pi) \;=\; \frac{6 x^2 \Pi' \Pi + 4(x^3 + 7)\bigl(\Pi'' \Pi - (\Pi')^2\bigr)}{\Pi^2} \;\in\; \F_q(x).
+\end{equation}
+Near each simple zero $u = a_j$ of $\Pi(x(u))$ in the local elliptic parameter $u$ ($D = \frac{d}{du}$), $W_\Pi(u) = -(u - a_j)^{-2} + O(1)$.
+
+\begin{proposition}[Fourth-Order Painlev\'e and Sixth-Order KdV--Novikov Pole Drops]
+  \label{prop:pole_drops}
+  For every squarefree $\Pi \in \F_q[x]$ with $\gcd(\Pi, x^3 + 7) = 1$ ($q > 7$):
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Painlev\'e drop:} $D^2 W_\Pi + 6 W_\Pi^2$ cancels the $(u - a_j)^{-4}$ pole identically ($-6 + 6 = 0$), so $\Pi^4$ divides the cleared numerator of $D^2 W_\Pi + 6 W_\Pi^2$ and $D^2 W_\Pi + 6 W_\Pi^2 = E_\Pi / \Pi^2$ has denominator $\Pi^2$ rather than $\Pi^4$.
+    \item \emph{KdV--Novikov drop:} $D^4 W_\Pi + 30 W_\Pi D^2 W_\Pi + 60 W_\Pi^3$ cancels all poles of order $6, 4, 3$ identically ($-120 + 180 - 60 = 0$ at $\varepsilon^{-6}$ and $-180 + 180 = 0$ at $\varepsilon^{-4}, \varepsilon^{-3}$), dropping the denominator order from $\Pi^6$ to $\Pi^2$ (verified directly in Suite~C for $L = 4, 8$ on $E_7(\F_{349})$).
+    \item \emph{Airault--McKean--Moser (AMM) interior-force telescoping:} For the short-interval progression $\Pi_L(x) = \prod_{k=1}^L (x - x(kG))$ with $\ord(G) > 2L$, the total AMM force at pole $a_j = jG$ ($1 \le j \le L$) from the origin pole $\cO$ (weight $2$) and the $2L - 1$ remaining poles $\{\pm G, \dots, \pm LG\}\setminus\{jG\}$ satisfies the exact odd-symmetry cancellation
+    \begin{equation}
+      \label{eq:amm_closed}
+      \beta_j \;:=\; 2 y(jG) + \sum_{\substack{k=-L\\ k \notin \{0, j\}}}^L 2 y\bigl((j - k)G\bigr)
+      \;=\; \sum_{r = L - j + 1}^{L + j} 2 y(rG),
+    \end{equation}
+    obeying the exact two-term difference recurrence $\beta_{j+1} - \beta_j = 2 y((L - j)G) + 2 y((L + j + 1)G)$. By contrast, on a full torsion subgroup ($7$-torsion $\Psi_7$ on $E_7(\F_{31})$, $|E_7(\F_{31})| = 21$), exact group invariance forces $\beta_j \equiv 0$ identically (the Airault--McKean--Moser equilibrium locus~\cite{airault1977rational,krichever1980elliptic}).
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the local parameter $\varepsilon = u - a_j$, $W_\Pi = -\varepsilon^{-2} + c_0 + c_1\varepsilon + O(\varepsilon^2)$ (using $\gcd(\Pi, x^3 + 7) = 1$, so $a_j \notin E_7[2]$ and $x - x(a_j)$ has a simple zero in $u$) yields $D^2 W_\Pi = -6\varepsilon^{-4} + O(1)$ and $6 W_\Pi^2 = 6\varepsilon^{-4} - 12 c_0\varepsilon^{-2} + O(\varepsilon^{-1})$, cancelling $\varepsilon^{-4}$ (and $\varepsilon^{-3}$) identically; similarly $D^4 W_\Pi = -120\varepsilon^{-6} + O(1)$, $30 W_\Pi D^2 W_\Pi = 180\varepsilon^{-6} - 180 c_0\varepsilon^{-4} - 180 c_1\varepsilon^{-3} + O(\varepsilon^{-2})$, and $60 W_\Pi^3 = -60\varepsilon^{-6} + 180 c_0\varepsilon^{-4} + 180 c_1\varepsilon^{-3} + O(\varepsilon^{-2})$, cancelling $\varepsilon^{-6}$, $\varepsilon^{-4}$, and $\varepsilon^{-3}$ simultaneously via $-120 + 180 - 60 = 0$ and $-180 + 180 = 0$, leaving at worst a double pole $\varepsilon^{-2}$. For \eqref{eq:amm_closed}, since $\ord(G) > 2L$, all differences $(j - k)G$ are nonzero; as $k$ runs over $\{-L, \dots, L\}\setminus\{j\}$, the index $r = j - k$ runs over $\{j - L, \dots, j + L\}\setminus\{0\}$. Because $y(-rG) = -y(rG)$ is odd, all pairs $\pm r$ with $1 \le r \le L - j$ cancel identically, leaving $r \in \{L - j + 1, \dots, L + j\}$. Advancing $j \mapsto j + 1$ extends this window by $r = L - j$ on the left and $r = L + j + 1$ on the right.
+\end{proof}
+
+\subsection{Pure-\texorpdfstring{$x$}{x} Hirota--Toda Doubling and the V-Shaped Cofactor--Painlev\'e Phase Curve}
+\label{subsec:hirota_vcurve}
+
+On $E_7$, for any shift point $A = (x_A, y_A)$, the symmetric functions of $x(P + A)$ and $x(P - A)$ are rational functions of $x = x(P)$ and $x_A$ alone (independent of $y$ and $y_A$):
+\[
+  x(P + A) + x(P - A) \;=\; \frac{2\bigl(x x_A(x + x_A) + 14\bigr)}{(x - x_A)^2}, \qquad
+  x(P + A)\,x(P - A) \;=\; \frac{(x x_A)^2 - 28(x + x_A)}{(x - x_A)^2}.
+\]
+Hence, for any polynomial $\Pi_M(X)$ of degree $M$, the cleared shift product
+\[
+  \mathcal{S}(\Pi_M, x_A)(x) \;:=\; (x - x_A)^{2M}\,\Pi_M\bigl(x(P + A)\bigr)\,\Pi_M\bigl(x(P - A)\bigr) \;\in\; \F_q[x]
+\]
+is computable purely in $x$ (via the norm of $\Pi_M(T) \bmod (T^2 - s_0(x)T + p_0(x))$) with zero square roots. Setting $M = 2^k$ and $A = MG$ aligns the shifted zeros on $E_7$ to $\{\pm G, \dots, \pm(M-1)G\} \cup \{\pm(M+1)G, \dots, \pm 2MG\}$ while the $j = M$ factor hits the pole $P = \cO$ (reducing the $x$-degree to $2M - 1$), yielding the pure-$x$ Hirota--Toda~\cite{fay1973theta,hirota2004direct} dyadic synthesis identity: dividing $\mathcal{S}(\Pi_M, x(MG))$ by $\Pi_{M-1}(x) = \Pi_M(x)/(x - x(MG))$ extracts $\prod_{r=M+1}^{2M}(x - x(rG))$ up to a scalar, synthesizing $\Pi_{2^k}$ from just the $k$ anchor abscissae $\{x(G), x(2G), \dots, x(2^{k-1}G)\}$ (verified cleanly through $L = 32$ in Suite~C).
+
+Finally, we measure the exact minimal degree $d_{\min}(L)$ of a Cofactor--Painlev\'e syzygy
+\begin{equation}
+  \label{eq:np1}
+  A_3(x)\,\bigl(D^2 W_{\Pi_L} + 6 W_{\Pi_L}^2\bigr) \;+\; A_1(x)\,W_{\Pi_L} \;+\; A_0(x) \;=\; 0,
+\end{equation}
+where $(A_3, A_1, A_0) \neq (0, 0, 0)$ satisfy $\deg A_3 \le d$, $\deg A_1 \le d + 1$, and $\deg A_0 \le d + 2$ (equivalently $A_3 E_{\Pi_L} + A_1 W_{\mathrm{num}} + A_0 \Pi_L^2 = 0$).
+
+\begin{theorem}[Global Frobenius Collapse and the V-Shaped Cofactor--Painlev\'e Phase Curve]
+  \label{thm:v_phase_curve}
+  Let $q > 7$ be a prime with $q \equiv 1 \pmod 3$, and let $E_7(\F_q)$ have odd order $n = q + 1 - t_q$ and half-group size $L_{\mathrm{full}} = (n - 1)/2$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Unconditional global $d = 0$ Frobenius law:} For the intrinsic full-group polynomial $\Pi_{\mathrm{full}}(x) := \prod_{\{P, -P\} \subset E_7(\F_q)\setminus\{\cO\}}(x - x(P))$ of degree $L_{\mathrm{full}}$ (whose zero locus is the affine Frobenius kernel $\ker(\mathrm{Fr}_q - 1)\setminus\{\cO\}$, and which equals $\Pi_{L_{\mathrm{full}}}(x) = \prod_{k=1}^{L_{\mathrm{full}}}(x - x(kG))$ whenever $E_7(\F_q) = \langle G \rangle$ is cyclic), the potential $W_{\mathrm{full}} = D^2(\log \Pi_{\mathrm{full}})$ satisfies $x \circ (\mathrm{Fr}_q - 1) = -W_{\mathrm{full}} + (1 - t_q) x$ identically in $\F_q(E_7)$ and therefore obeys the exact degree-$0$ nonlinear ODE
+    \begin{equation}
+      \label{eq:global_frob}
+      D^2 W_{\mathrm{full}} \;+\; 6 W_{\mathrm{full}}^2 \;-\; 12(1 - t_q)\, x\, W_{\mathrm{full}} \;+\; 6 t_q(t_q - 1)\, x^2 \;=\; 0,
+    \end{equation}
+    giving $d_{\min}(L_{\mathrm{full}}) = 0$.
+    \item \emph{Exact V-shaped phase curve on $E_7(\F_{163})$:} On $E_7(\F_{163})$ ($n = 139$ prime, hence cyclic, $t_{163} = 25$, $L_{\mathrm{full}} = 69$), exact linear-algebraic evaluation of \eqref{eq:np1} confirms the piecewise-linear phase curve
+    \begin{equation}
+      \label{eq:v_curve}
+      d_{\min}(L) \;=\; \min\!\bigl(L - 1,\;\; 2(L_{\mathrm{full}} - L)\bigr),
+    \end{equation}
+    which increases linearly as $L - 1$ for short intervals $3L \le 2 L_{\mathrm{full}} + 1$, peaks sharply at $L^* = 46$ ($d_{\min}(46) = 45$), and descends linearly with slope $-2$ along the punctured-group branch $2(L_{\mathrm{full}} - L)$ to $d_{\min}(69) = 0$ (verified across $L \in \{4, 8, 16, 46, 47, 60, 66, 68, 69\}$ in Suite~C).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), since $q > 7$, $E_7/\F_q$ is smooth; let $\phi := \mathrm{Fr}_q - 1 : E_7 \to E_7$, which is a separable endomorphism of degree $n$ with $\ker(\phi) = E_7(\F_q)$. Because $\mathrm{Fr}_q^* \omega_E = 0$ in characteristic $q$, we have $\phi^* \omega_E = -\omega_E$, so $D(f \circ \phi) = -(Df) \circ \phi$ and $D^2(f \circ \phi) = (D^2 f) \circ \phi$ for every $f \in \F_q(E_7)$. Near every $P_0 \in E_7(\F_q)\setminus\{\cO\}$, in the local formal-group parameter $\varepsilon = u - u_0$, the pullback identity $d(u \circ \phi) = \phi^*\omega_E = -d\varepsilon$ gives $u(\phi(P_0 + \varepsilon)) = -\varepsilon + O(\varepsilon^q)$ ($q \ge 13$), so the $\varepsilon^2$ coefficient vanishes and $x(\phi(P)) = (-\varepsilon + O(\varepsilon^q))^{-2} + O(\varepsilon^4) = \varepsilon^{-2} + O(1)$, cancelling the $-\varepsilon^{-2}$ pole of $W_{\mathrm{full}} = D^2(\log \Pi_{\mathrm{full}})$ identically. Near $\cO$ ($u \to 0$), $x(u) = u^{-2} + O(u^4)$ and $D^2(\log x) = 2x - 28 x^{-2} = 2 u^{-2} + O(u^4)$, so $x(\phi(P)) = u^{-2} + O(1)$ and $W_{\mathrm{full}}(P) = 2 L_{\mathrm{full}} u^{-2} + O(1) = (n - 1) u^{-2} + O(1) \equiv -t_q u^{-2} + O(1) \pmod q$. Hence $C_q := x(\phi(P)) + W_{\mathrm{full}}(P) - (1 - t_q) x(P)$ has zero poles on $E_7$, so $C_q \in \F_q$ is constant. Since $q \equiv 1 \pmod 3$, the CM automorphism $\omega(x, y) = (\beta x, y)$ ($\beta^3 = 1, \beta \neq 1$) commutes with $\phi$, preserves $E_7(\F_q)$, and satisfies $\omega^* \omega_E = \beta \omega_E \implies \omega^* D^2 = \beta^{-2} D^2 = \beta D^2$ and $\omega^* W_{\mathrm{full}} = \beta W_{\mathrm{full}}$. Therefore $\beta C_q = \omega^* C_q = C_q$, forcing $C_q = 0$ and $x \circ \phi = -W_{\mathrm{full}} + (1 - t_q) x$. Applying $D^2$ to both sides and using $D^2(x \circ \phi) = 6(x \circ \phi)^2$ and $D^2 x = 6 x^2$ gives
+\[
+  -D^2 W_{\mathrm{full}} + 6(1 - t_q) x^2 \;=\; 6 W_{\mathrm{full}}^2 - 12(1 - t_q) x W_{\mathrm{full}} + 6(1 - t_q)^2 x^2,
+\]
+and since $(1 - t_q)^2 - (1 - t_q) = t_q(t_q - 1)$, rearranging yields \eqref{eq:global_frob}. Part (ii) is certified directly in Verifier Suite~C.
+\end{proof}
+
+\begin{remark}[Structural Implication for Short Intervals]
+Theorem~\ref{thm:v_phase_curve} reveals why characteristic-$q$ Frobenius identities cannot compress short-interval progression polynomials $\Pi_L$ ($L \ll n$): the low-degree syzygy at $L = L_{\mathrm{full}}$ is a global property of the entire Frobenius kernel, and puncturing $L_{\mathrm{full}} - L$ points injects $2(L_{\mathrm{full}} - L)$ degrees of cofactor freedom. For every $L \le \frac{2}{3}L_{\mathrm{full}}$, the short-interval obstruction $d_{\min}(L) = L - 1$ completely dominates.
+\end{remark}
+
+\section{Calogero--Moser Centrosymmetry and the Non-Abelian \texorpdfstring{$\SL_2$}{SL2} Visibility Dichotomy}
+\label{sec:cmsl2}
+
+Given an ordered $L$-tuple of curve points $S = (P_1, \dots, P_L)$ with $P_i \neq \pm P_j$ for $i \neq j$, the associated elliptic Calogero--Moser~\cite{calogero1975exactly,moser1975three} matrix $M(S) \in \F_q^{L \times L}$ has entries
+\[
+  M_{ij} \;=\; x(P_i - P_j) \quad (i \neq j), \qquad M_{ii} \;=\; -\sum_{j \neq i} M_{ij}.
+\]
+Let $T(S)$ be the off-diagonal core ($T_{ij} = M_{ij}$ for $i \neq j$, $T_{ii} = 0$), let $Z$ be the lower shift matrix, and let $J$ be the reversal permutation ($J_{i, L + 1 - i} = 1$).
+
+\begin{proposition}[Progression Calogero--Moser Displacement and Centrosymmetric Half-Splitting]
+  \label{prop:cm_centro}
+  For the arithmetic progression $S_{\mathrm{dyn}} = (G, 2G, \dots, LG)$ on $E_7(\F_q)$ with $L = 2m < (\ord(G) - 1)/2$ and $mG \notin E_7[3]$ (so $x(mG) \neq 0$):
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item $T(S_{\mathrm{dyn}})$ is symmetric Toeplitz ($T_{ij} = x((i - j)G)$), so its Kailath--Kung--Morf displacement~\cite{kailath1979displacement} $T - Z T Z^T$ is supported solely on row~$1$ and column~$1$ (rank at most~$2$), whereas the non-constant diagonal breaks Toeplitz invariance and lifts $\rk(M - Z M Z^T)$ to exact full rank $L$.
+    \item $M(S_{\mathrm{dyn}})$ is strictly centrosymmetric ($J M J = M$), decomposing $\F_q^{2m} = V_+ \oplus V_-$ into $M$-invariant even ($J v = v$) and odd ($J v = -v$) subspaces of exact dimension $m = L/2$~\cite{cantoni1976eigenvalues}. Consequently, every even or odd Krylov sequence has Berlekamp--Massey minimal polynomial degree at most $L/2$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), since $T_{i,j} = x((i - j)G)$ depends only on $i - j$, $(T - Z T Z^T)_{i,j} = 0$ for all $i, j \ge 2$, leaving rank at most $2$. For $M$, the same cancellation zeroes all off-diagonal entries of $M - Z M Z^T$ with $i, j \ge 2$, while its diagonal entries for $i \ge 2$ equal $d_i := M_{ii} - M_{i-1,i-1} = x((L - i + 1)G) - x((i - 1)G)$. Hence $M - Z M Z^T$ is bordered-diagonal with top-left entry $M_{11}$, first row/column entries $M_{1,j} = M_{j,1} = x((j - 1)G)$ ($j \ge 2$), and diagonal $d_2, \dots, d_L$. Since $d_k = -d_{L + 2 - k}$ for $2 \le k \le L$ and $d_{m + 1} = 0$, expanding the determinant along the unique zero diagonal slot $k = m + 1$ (whose row and column carry $M_{1,m+1} = M_{m+1,1} = x(mG)$) gives
+\[
+  \det(M - Z M Z^T) \;=\; (-1)^m\, x(mG)^2 \prod_{k=1}^{m-1} \bigl(x((2m - k)G) - x(kG)\bigr)^2 \;\neq\; 0,
+\]
+because $x(mG) \neq 0$ and $\ord(G) > 4m$ prevents $x((2m-k)G) = x(kG)$. For (ii), $M_{L+1-i, L+1-j} = x((j - i)G) = x((i - j)G) = M_{ij}$ gives $J M J = M$, so $V_+ = \ker(J - I)$ and $V_- = \ker(J + I)$ are $M$-invariant of dimension $m = L/2$.
+\end{proof}
+
+Verifier Suite~D confirms Proposition~\ref{prop:cm_centro} on $E_7(\F_{349})$ at $L = 16$: $S_{\mathrm{dyn}}$ achieves core displacement rank~$2$, full displacement rank~$16$, exact centrosymmetry, and even/odd Krylov degrees $(8, 8)$, whereas a random $16$-point subset $S_{\mathrm{arb}}$ exhibits core displacement rank~$16$, no centrosymmetry, and Krylov degrees $(16, 15)$.
+
+Next, we test whether non-abelian $\SL_2(\F_q)$ transfer matrices can detect interior progression structure beyond abelian rational functions. Fix $\lambda \in \F_q^\times$ and a deformation parameter $\varepsilon \in \F_q$, and define the step transfer matrix and $L$-step monodromy product along $G$:
+\begin{equation}
+  \label{eq:sl2_transfer}
+  \mathcal{M}_\varepsilon(P) \;:=\; \begin{pmatrix} \dfrac{\lambda}{x(P) - x(G)} + \varepsilon & -1 \\ 1 & 0 \end{pmatrix} \;\in\; \SL_2\bigl(\F_q(E_7)\bigr),
+  \qquad T_L(P) \;:=\; \prod_{k=0}^{L-1} \mathcal{M}_\varepsilon(P + kG).
+\end{equation}
+The symmetrized trace $f_{L, \varepsilon}(x(P)) := \Tr T_L(P) + \Tr T_L(-P)$ is invariant under $P \mapsto -P$ and therefore defines a pure rational function in $\F_q(x)$.
+
+\begin{theorem}[Non-Abelian $\SL_2$ Monodromy Visibility-Degree Dichotomy]
+  \label{thm:sl2_dichotomy}
+  On $E_7(\F_{349})$ ($\ord(G) = 313$) with $\lambda = 5$, let $d(L, \varepsilon) := \deg_x(f_{L, \varepsilon})$ be the exact rational degree of $f_{L, \varepsilon}(x) = A(x)/B(x)$ ($\max(\deg A, \deg B)$ in lowest terms). Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item At the integrable Lam\'e point $\varepsilon = 0$, every triple product satisfies the apparent-singularity cancellation $\mathcal{M}_0(P - G)\,\mathcal{M}_0(P)\,\mathcal{M}_0(P + G) = O(1)$ as $P \to \pm G$, confining surviving poles of $f_{L,0}$ to $\{x(G), x((L-2)G), x(LG)\}$ and forcing $d(L, 0) \le 3$ for all $L \ge 3$; across all verified lengths $L \in \{3, 4, 6, 8, 12\}$, $d(L, 0) = 3$ identically (zero visibility of interior points).
+    \item At every nonzero deformation $\varepsilon \in \{1, 7\}$, across $L \in \{3, 4, 6, 8, 12\}$ all interior poles $k \in \{1, \dots, L - 2\}$ survive without cancellation, forcing exact linear degree growth $d(L, \varepsilon) = 2L - 2$ ($4, 6, 10, 14, 22$), with exact separation gap $(2L - 2) - 3 = 2L - 5 \ge 1$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $\varepsilon = 0$, let $u(P) := \lambda/(x(P) - x(G))$, which has a simple pole at $P = \pm G$ ($u(\pm G + \delta) = \alpha/\delta + O(1)$) and is regular at $P = \cO$ ($u(\delta) = \lambda \delta^2 + O(\delta^8)$) and at $\pm 2G$. Direct $2 \times 2$ multiplication gives
+\[
+  \mathcal{M}_0(P - G)\,\mathcal{M}_0(P)\,\mathcal{M}_0(P + G)
+  \;=\; \begin{pmatrix} u_- u_0 u_+ - u_- - u_+ & 1 - u_- u_0 \\ u_0 u_+ - 1 & -u_0 \end{pmatrix},
+\]
+where $(u_-, u_0, u_+) := (u(P - G), u(P), u(P + G))$. Expanding around $P = \cO + \delta$, we have $u_0 = O(\delta^2)$ and $u_\pm = \pm\alpha/\delta + O(1)$ (odd leading pole because $x(\delta \pm G) - x(G) = \pm 2 y(G)\delta + O(\delta^2)$), so $u_- u_0 u_+ = O(1)$, $u_- + u_+ = O(1)$, $u_- u_0 = O(\delta)$, and $u_0 u_+ = O(\delta)$: every entry is regular at $P = \cO$. Shifting by $kG$ cancels every interior pole $P = -kG$ ($1 \le k \le L - 2$), leaving at most three pole abscissae $\{x(G), x((L-2)G), x(LG)\}$ for $f_{L,0}$ ($d(L, 0) \le 3$ universally). Exact degree evaluations for $L \in \{3, 4, 6, 8, 12\}$ and $\varepsilon \in \{0, 1, 7\}$ are certified in Verifier Suite~D.
+\end{proof}
+
+Thus non-abelian $\SL_2$ cocycles face a sharp rigidity trade-off: either exact integrability collapses the trace to constant degree~$3$ while blinding it to all interior steps, or breaking integrability exposes the interior steps at the full linear rational-degree cost $2L - 2$.
+
+\section{Projective Endomorphism-Tower Bases and Rational Division-DAG Zariski Dimension}
+\label{sec:towers}
+
+Finally, we examine whether the rich endomorphism ring $\Z[\omega]$ of $E_7$ provides structured polynomial bases or division circuits capable of compressing $\Pi_L(X)$.
+
+\subsection{Projective \texorpdfstring{$[1 - \omega]$}{[1 - omega]} and \texorpdfstring{$[2]$}{[2]}-Latt\`es Endomorphism-Tower Bases}
+\label{subsec:endo_towers}
+
+On $E_7 : y^2 = x^3 + 7$ over $\F_p$ ($p \equiv 1 \pmod 3$, $\beta^3 \equiv 1 \pmod p$, $\beta \not\equiv 1$), the complex-multiplication endomorphism $[1 - \omega]$ ($N(1 - \omega) = 3$) and the doubling map $[2]$ ($N(2) = 4$) act on $x$-coordinates by the exact rational maps
+\begin{equation}
+  \label{eq:endo_maps}
+  x\bigl((1 - \omega)P\bigr) \;=\; -\frac{\beta^2}{3}\,\frac{x^3 + 28}{x^2}, \qquad
+  x(2P) \;=\; \frac{x^4 - 56 x}{4 x^3 + 28},
+\end{equation}
+verified directly across $32$ consecutive multiples of $G$ on live $256$-bit \texttt{secp256k1} in Suite~E. Homogenizing \eqref{eq:endo_maps} recursively from $(X_0, Z_0) = (X, 1)$ by
+\[
+  (X_{j+1}, Z_{j+1}) \;=\; \begin{cases}
+    \bigl(-\frac{\beta^2}{3}(X_j^3 + 28 Z_j^3),\; X_j^2 Z_j\bigr) & (d = 3,\; [1 - \omega]\text{-tower}), \\[4pt]
+    \bigl(X_j^4 - 56 X_j Z_j^3,\; 4 X_j^3 Z_j + 28 Z_j^4\bigr) & (d = 4,\; [2]\text{-tower}),
+  \end{cases}
+\]
+defines the $d^K$ projective tower-product basis polynomials
+\begin{equation}
+  \label{eq:tower_basis}
+  B_{\mathbf{e}}(X) \;:=\; \prod_{j=0}^{K-1} X_j(X)^{e_j}\, Z_j(X)^{d - 1 - e_j} \qquad \bigl(\mathbf{e} = (e_0, \dots, e_{K-1}) \in \{0, \dots, d - 1\}^K\bigr),
+\end{equation}
+each of degree at most $d^K - 1$. Expanding any polynomial $f \in \F_p[X]_{< d^K}$ in the basis $\{B_{\mathbf{e}}\}$ yields a $K$-way order-$d$ tensor $T(f) \in \F_p^{d \times \dots \times d}$ whose matricization rank across cut $K = a + b$ is bounded by $\min(d^a, d^b)$ (the width of a projective endomorphism-tower algebraic branching program / tensor train~\cite{oseledets2011tensor}).
+
+\begin{theorem}[Endomorphism-Tower Basis Invertibility and Progression Middle-Cut Saturation]
+  \label{thm:endo_tower}
+  Over $E_7(\F_{349})$ ($\beta \in \F_{349}^\times$ of order $3$), the projective tower basis \eqref{eq:tower_basis} has exact full rank $d^K$ for all tested depths: $(d, K) \in \{(3, 2), (3, 3), (3, 4)\}$ (dimensions $9, 27, 81$) and $(d, K) \in \{(4, 2), (4, 3)\}$ (dimensions $16, 64$). Moreover:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item Every nonzero pure tower product $\prod_{j=0}^{K-1} \sum_{e=0}^{d-1} c_{j,e} X_j^e Z_j^{d-1-e}$ has exact middle-cut tensor-train rank~$1$.
+    \item In stark contrast, the short-interval elliptic progression polynomial $\Pi_{d^K - 1}(X)$ saturates the exact middle-cut capacity $d^{\lfloor K/2 \rfloor}$ in every single tower ($3, 3, 9$ for $d = 3, K = 2, 3, 4$; $4, 4$ for $d = 4, K = 2, 3$).
+  \end{enumerate}
+\end{theorem}
+
+\subsection{Exact Zariski Dimension Excess of Rational Division DAGs on \texorpdfstring{$\F_p(E_7)$}{Fp(E7)}}
+\label{subsec:div_dag}
+
+In Paper~XXI~\cite{barton2026divdag_paper21}, we studied rational division-DAG nonscalar lower bounds on elliptic curve coordinates. Here we determine the exact algebraic degrees of freedom gained by allowing divisions in an $m$-gate arithmetic DAG over the function field $\F_p(E_7) = \F_p(x, y)/(y^2 - x^3 - 7)$. Consider an $m$-gate straight-line DAG with base inputs $(w_0, w_1, w_2) = (1, x, y)$, where each gate $r \in \{0, \dots, m - 1\}$ takes linear combinations $L_{r,0}, L_{r,1}$ (and $L_{r,2}$ when divisions are permitted) of the $3 + r$ prior nodes and computes
+\[
+  w_{3 + r} \;=\; \begin{cases}
+    L_{r,0} \cdot L_{r,1} & \text{(polynomial DAG)}, \\[3pt]
+    (L_{r,0} \cdot L_{r,1}) / L_{r,2} & \text{(rational division DAG)},
+  \end{cases}
+\]
+followed by a final affine output $w_{\mathrm{out}} = w_{2 + m} + \sum_{j=0}^{m+1} c_j w_j$.
+
+\begin{theorem}[Movable-Pole Zariski Dimension Bounds and Exact Excess for $m \le 5$ on $\F_p(E_7)$]
+  \label{thm:div_dag_dim}
+  Let $\Phi_m^{\mathrm{poly}}$ and $\Phi_m^{\mathrm{rat}}$ denote the parameter-to-function evaluation maps of $m$-gate polynomial and rational division DAGs into $\F_p(E_7)$, respectively. For every $m \ge 1$, gauge elimination yields the exact affine Zariski dimension upper bounds
+  \begin{equation}
+    \label{eq:dag_dims}
+    \dim\overline{\operatorname{im}\Phi_m^{\mathrm{poly}}} \;\le\; D_{\mathrm{aff}}^{\mathrm{poly}}(m) := m^2 + 2m + 3, \qquad
+    \dim\overline{\operatorname{im}\Phi_m^{\mathrm{rat}}} \;\le\; D_{\mathrm{aff}}^{\mathrm{rat}}(m) := \frac{3m^2 + 7m + 6}{2},
+  \end{equation}
+  with upper-bound movable-pole excess $D_{\mathrm{aff}}^{\mathrm{rat}}(m) - D_{\mathrm{aff}}^{\mathrm{poly}}(m) = \frac{m(m + 3)}{2} \ge 2$ identically for every $m \ge 1$ (projective dimensions $D_{\mathrm{proj}} = D_{\mathrm{aff}} - 1$). Over $E_7(\F_{349})$, exact dual-number Jacobian rank evaluation across $84$ curve points certifies exact equality in \eqref{eq:dag_dims} for all $m \in \{1, 2, 3, 4, 5\}$: polynomial dimensions $(6, 11, 18, 27, 38)$, rational division dimensions $(8, 16, 27, 41, 58)$, and exact movable-pole excess $(2, 5, 9, 14, 20)$.
+\end{theorem}
+
+\begin{remark}[Parameter Counting and the Paterson--Stockmeyer / Strassen Barrier]
+Each polynomial gate $r$ contributes $2(3 + r)$ raw linear weights minus $1$ scaling gauge and $2$ affine redundancies against prior gates (net $2r + 3$ new parameters, summing with the $3$ base coordinates to $3 + \sum_{r=0}^{m-1}(2r + 3) = m^2 + 2m + 3$). Adding a denominator linear form $L_{r,2}$ at gate $r$ supplies $3 + r$ weights minus $1$ homogeneous gauge, i.e.\ $r + 2$ exact movable-pole parameters per gate, summing to $\sum_{r=0}^{m-1}(r + 2) = \frac{m(m+3)}{2}$. Although division DAGs strictly expand Zariski dimension by $50\%$ asymptotically, evaluating a degree-$L$ univariate or curve polynomial via rectangular Paterson--Stockmeyer / Strassen baby-step giant-step still requires exponent at least $2/(5 - \omega) \ge 2/3 > 1/2$ for every matrix-multiplication exponent $\omega \in [2, 5)$ (formalized in Lean Leaf~5, Theorem~7).
+\end{remark}
+
+\section{Formal Verification in Lean~4.37.1 and Deterministic Reproducibility}
+\label{sec:verification}
+
+To separate formal discrete proof obligations cleanly from full polynomial-ring and function-field computations, our verification spans three explicit layers:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Zero-explicit-import Lean~4.37.1 leaves (Table~\ref{tab:lean_summary}):} Five standalone leaves totaling $543$ active non-comment lines ($68$--$131$ lines per leaf, implicit \texttt{Init} only) formally verify $36$ discrete arithmetic, degree-conservation, dimension-counting, recurrence-telescoping, and cleared-algebraic lemmas with zero warnings and literal empty axiom footprint \texttt{[]} under \texttt{\#print axioms}.
+  \item \emph{Prose proofs over $\F_p[X]$ and $\F_q(E_7)$:} Sections~\ref{sec:logbell}--\ref{sec:towers} supply the complete polynomial-calculus, Wronskian-syzygy, isogeny-pullback, and linear-algebraic arguments connecting these discrete lemmas to live elliptic-curve objects.
+  \item \emph{Deterministic stdlib-only Python verifier:} \texttt{verify\_multiplier\_lattes\_painleve\_towers.py} (zero external dependencies, zero \texttt{assert} statements, safe under \texttt{python3 -O}) replays all live $256$-bit \texttt{secp256k1} and exact $\F_q(E_7)$ calculations across Suites~A through~E---including random controls, KdV--Novikov $6$th-order pole cancellation, and negative control \texttt{NC-1}---in $28.0$\,s on a single core and emits \texttt{multiplier\_lattes\_painleve\_towers\_receipt.json}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Zero-explicit-import Lean~4.37.1 theorem leaves (literal \texttt{[]} axioms, $0$ warnings).}
+\label{tab:lean_summary}
+\footnotesize
+\begin{tabular}{@{}lccc>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Lean Leaf Module & LOC & Thms & Ax. & Key Formalized Theorems \\
+\midrule
+\texttt{LogarithmicBellDualPlace.lean} & $131$ & $7$ & \texttt{[]} & Staircase conservation, $\mu=2$ count, $r/6$ and $(r-5)/4$ bounds \\
+\texttt{BilinearMacaulayPencil.lean} & $129$ & $8$ & \texttt{[]} & Sharp $R=1$ overdet., $R<\sqrt{r}/2$, universal $R=2$ syzygy \\
+\texttt{CofactorPainlevePhaseCurve.lean} & $115$ & $7$ & \texttt{[]} & Pole cancellation counts, AMM 2-term step, V-curve \\
+\texttt{HirotaTodaAndSL2Dichotomy.lean} & $68$ & $7$ & \texttt{[]} & Pure-$x$ Hirota, division-poly degree identity, centrosym., $\SL_2$ gap \\
+\texttt{EndomorphismTowerAndDivisionDAG.lean} & $100$ & $7$ & \texttt{[]} & $d^K$ cuts, $\Delta_m = m(m+3)/2$, $2/(5-\omega) \ge 2/3$ \\
+\midrule
+\textbf{Total} & $\mathbf{543}$ & $\mathbf{36}$ & \texttt{[]} & All $36$ theorems verified in Lean~4.37.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Problems}
+\label{sec:open}
+
+\begin{openproblem}[Universal Syzygy Structure for $R \ge 3$ Bilinear-Macaulay Pencils]
+Theorem~\ref{thm:universal_syzygy} proves that $R = 2$ Wronskian pencils carry the universal differential syzygy $M_2(u) - 2 M_1(X u) + M_0(X^2 u) \equiv 0$, generating an $(r - 2d - 1)$-dimensional kernel $\cS_{r,d}$ cleanly separated by top-band projection. For arbitrary $R \ge 3$, the exact same Leibniz cancellation $(a) - 2(a - 1 - s) + (a - 2 - 2s) = 0$ generates $3$-term syzygies $M_a(u) - 2 M_{a-1}(X u) + M_{a-2}(X^2 u) \equiv 0$ for every $2 \le a \le R$. Determine the exact Hilbert function of the resulting universal syzygy module $\cS_{r,d}^{(R)} \subset \ker(T_d)$ and prove whether top-band projection continues to isolate rank~$1$ throughout the entire $R < \sqrt{r}/2$ window.
+\end{openproblem}
+
+\begin{openproblem}[Exact Cofactor--Painlev\'e Phase Curve for Arbitrary Prime $q$]
+Prove unconditionally that the piecewise-linear phase curve $d_{\min}(L) = \min(L - 1,\, 2(L_{\mathrm{full}} - L))$ of Theorem~\ref{thm:v_phase_curve} holds for all ordinary prime-order $E_7(\F_q)$ (with $q \gg 1$) and determine whether higher-order KdV--Novikov syzygies shift the turning point $L^* = \lfloor (2 L_{\mathrm{full}} + 1)/3 \rfloor$.
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
