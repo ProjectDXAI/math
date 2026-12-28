@@ -1,6 +1,6 @@
 # Paper XXXVIII: Elliptic Trummer-Cauchy Evaluation, $\mu_3$-Graded Sylvester Displacement, CM-Richardson Formal-Group Annihilation, and the $S_4$ Parabolic Bezout Determinant
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 20 pages (`cs.SC, math.AG, math.NT, cs.DS, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 20 pages (`cs.SC, math.AG, math.NT, cs.DS, cs.LO`) · [hexagon:2612.10623](https://hexagonmath.org/abs/2612.10623)
 
 ## Summary
 
