@@ -60,6 +60,7 @@ LEAN_PATTERNS = [
     "lean_bundle/robin_bessel_cosine_cylinders_27q/*.lean",
     "lean_bundle/padic_coleman_koenigs_six_descent/*.lean",
     "lean_bundle/elliptic_mittag_leffler_chirpz/*.lean",
+    "lean_bundle/genus2_apolar_bft_isogenies/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
