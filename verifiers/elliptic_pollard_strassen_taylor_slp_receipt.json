@@ -1,0 +1,317 @@
+{
+  "paper": "Paper XXVIII: Elliptic Pollard-Strassen Evaluation in L((q + 1) O): Riemann-Roch Miller Product-Doubling, Stange Midpoint Folding, GCD-Free Taylor-Shift Straight-Line Programs, and Exact Cut-and-Jet Conservation",
+  "status": "PASS",
+  "failures": 0,
+  "elapsed_sec": 3.33,
+  "suite_a_riemann_roch_miller": {
+    "pass": true,
+    "doubling_rungs": [
+      {
+        "q": 2,
+        "pole_order": 3,
+        "deg_U": 1,
+        "deg_V": 0,
+        "kummer_deg": 2,
+        "pos_zeros": 2,
+        "neg_P_decoys": 0
+      },
+      {
+        "q": 4,
+        "pole_order": 5,
+        "deg_U": 2,
+        "deg_V": 1,
+        "kummer_deg": 4,
+        "pos_zeros": 4,
+        "neg_P_decoys": 0
+      },
+      {
+        "q": 8,
+        "pole_order": 9,
+        "deg_U": 4,
+        "deg_V": 3,
+        "kummer_deg": 8,
+        "pos_zeros": 8,
+        "neg_P_decoys": 0
+      },
+      {
+        "q": 16,
+        "pole_order": 17,
+        "deg_U": 8,
+        "deg_V": 7,
+        "kummer_deg": 16,
+        "pos_zeros": 16,
+        "neg_P_decoys": 0
+      },
+      {
+        "q": 32,
+        "pole_order": 33,
+        "deg_U": 16,
+        "deg_V": 15,
+        "kummer_deg": 32,
+        "pos_zeros": 32,
+        "neg_P_decoys": 0
+      },
+      {
+        "q": 64,
+        "pole_order": 65,
+        "deg_U": 32,
+        "deg_V": 31,
+        "kummer_deg": 64,
+        "pos_zeros": 64,
+        "neg_P_decoys": 0
+      }
+    ],
+    "nc1_kummer_negP_decoys": "16/16",
+    "telescoping_strips": [
+      {
+        "q": 8,
+        "steps_verified_bitwise": 24
+      },
+      {
+        "q": 16,
+        "steps_verified_bitwise": 24
+      },
+      {
+        "q": 32,
+        "steps_verified_bitwise": 24
+      },
+      {
+        "q": 64,
+        "steps_verified_bitwise": 24
+      }
+    ]
+  },
+  "suite_b_stange_and_2d_collapse": {
+    "pass": true,
+    "stange_pole_rungs": [
+      {
+        "B": 4,
+        "raw_pole": 14,
+        "miller_order": 10,
+        "reduced_pole": 5,
+        "all_zeros_and_balancer_verified": true,
+        "matches_pow2_phi_B": true
+      },
+      {
+        "B": 8,
+        "raw_pole": 44,
+        "miller_order": 36,
+        "reduced_pole": 9,
+        "all_zeros_and_balancer_verified": true,
+        "matches_pow2_phi_B": true
+      },
+      {
+        "B": 12,
+        "raw_pole": 90,
+        "miller_order": 78,
+        "reduced_pole": 13,
+        "all_zeros_and_balancer_verified": true,
+        "matches_pow2_phi_B": null
+      },
+      {
+        "B": 16,
+        "raw_pole": 152,
+        "miller_order": 136,
+        "reduced_pole": 17,
+        "all_zeros_and_balancer_verified": true,
+        "matches_pow2_phi_B": true
+      },
+      {
+        "B": 24,
+        "raw_pole": 324,
+        "miller_order": 300,
+        "reduced_pole": 25,
+        "all_zeros_and_balancer_verified": true,
+        "matches_pow2_phi_B": null
+      }
+    ],
+    "midpoint_1d_checks": 36,
+    "collapse_2d_rungs": [
+      {
+        "q": 2,
+        "raw_pole_4q": 8,
+        "reduced_pole_2q_plus_1": 5,
+        "bilinear_rank": 8,
+        "full_rank_4q": true
+      },
+      {
+        "q": 4,
+        "raw_pole_4q": 16,
+        "reduced_pole_2q_plus_1": 9,
+        "bilinear_rank": 16,
+        "full_rank_4q": true
+      },
+      {
+        "q": 8,
+        "raw_pole_4q": 32,
+        "reduced_pole_2q_plus_1": 17,
+        "bilinear_rank": 32,
+        "full_rank_4q": true
+      },
+      {
+        "q": 12,
+        "raw_pole_4q": 48,
+        "reduced_pole_2q_plus_1": 25,
+        "bilinear_rank": 48,
+        "full_rank_4q": true
+      }
+    ]
+  },
+  "suite_c_taylor_right_shift_and_ruffini": {
+    "pass": true,
+    "taylor_right_shift_rungs": [
+      {
+        "M": 4,
+        "m_in": 9,
+        "m_out": 10,
+        "zero_prefix": [
+          9,
+          9
+        ]
+      },
+      {
+        "M": 8,
+        "m_in": 17,
+        "m_out": 18,
+        "zero_prefix": [
+          17,
+          17
+        ]
+      },
+      {
+        "M": 16,
+        "m_in": 33,
+        "m_out": 34,
+        "zero_prefix": [
+          33,
+          33
+        ]
+      },
+      {
+        "M": 32,
+        "m_in": 65,
+        "m_out": 66,
+        "zero_prefix": [
+          65,
+          65
+        ]
+      }
+    ],
+    "ruffini_schedule_q4": [
+      {
+        "k": 0,
+        "z_k": 0
+      },
+      {
+        "k": 1,
+        "z_k": 8
+      },
+      {
+        "k": 2,
+        "z_k": 48
+      },
+      {
+        "k": 3,
+        "z_k": 224
+      },
+      {
+        "k": 4,
+        "z_k": 960
+      }
+    ],
+    "doubling_slp_W4_16zeros_exact": true
+  },
+  "suite_d_schedule_and_hermite_jet": {
+    "pass": true,
+    "schedules_verified_k6": 64,
+    "jet_L17_J4_mod16": {
+      "rk": 16,
+      "ker_dim": 1,
+      "nc2_aliasing_detected": true
+    },
+    "jet_L17_J5_mod20": {
+      "rk": 17,
+      "ker_dim": 0,
+      "zero_aliasing": true
+    }
+  },
+  "suite_e_formal_group_halving_dilation": {
+    "pass": true,
+    "cm6_sparsity_t128": {
+      "nnz_j0": 22,
+      "nc3_nnz_jneq0": 63
+    },
+    "lagrange_burmann_residue_syzygies": [
+      {
+        "q": 8,
+        "pole": 9,
+        "syzygy_terms": 2,
+        "residue_mod_p": 0
+      },
+      {
+        "q": 16,
+        "pole": 17,
+        "syzygy_terms": 3,
+        "residue_mod_p": 0
+      }
+    ],
+    "root_free_halving_rungs": [
+      {
+        "e": 2,
+        "D": 2,
+        "fiber_gcd_deg_Z": 1,
+        "two_sided_inverse_exact": true
+      },
+      {
+        "e": 3,
+        "D": 4,
+        "fiber_gcd_deg_Z": 1,
+        "two_sided_inverse_exact": true
+      },
+      {
+        "e": 4,
+        "D": 8,
+        "fiber_gcd_deg_Z": 1,
+        "two_sided_inverse_exact": true
+      },
+      {
+        "e": 5,
+        "D": 16,
+        "fiber_gcd_deg_Z": 1,
+        "two_sided_inverse_exact": true
+      }
+    ],
+    "weierstrass_dilation_weights_e0_to_e4": [
+      {
+        "e": 0,
+        "deg": 1,
+        "W_e": 1,
+        "exact_u2_scaling": true
+      },
+      {
+        "e": 1,
+        "deg": 2,
+        "W_e": 4,
+        "exact_u2_scaling": true
+      },
+      {
+        "e": 2,
+        "deg": 4,
+        "W_e": 12,
+        "exact_u2_scaling": true
+      },
+      {
+        "e": 3,
+        "deg": 8,
+        "W_e": 32,
+        "exact_u2_scaling": true
+      },
+      {
+        "e": 4,
+        "deg": 16,
+        "W_e": 80,
+        "exact_u2_scaling": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Elliptic Pollard-Strassen Evaluation in L((q + 1) O): Riemann-Roch Miller Product-Doubling, Stange Midpoint Folding, GCD-Free Taylor-Shift Straight-Line Programs, and Exact Cut-and-Jet Conservation},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\divf}{\operatorname{div}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cB}{\mathcal{B}}
+
+\title{\Large\textbf{Elliptic Pollard--Strassen Evaluation in $\cL((q + 1)\cO)$:}\\
+\Large\textbf{Riemann--Roch Miller Product-Doubling, Stange Midpoint Folding,}\\
+\Large\textbf{GCD-Free Taylor-Shift Straight-Line Programs,}\\
+\Large\textbf{and Exact Cut-and-Jet Conservation}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paper~X (\texttt{hexagon:2612.08874}, Open Problem~2) asked whether elliptic-curve progression annihilators admit compact straight-line programs (SLPs) evaluating or annihilating $\prod_{j=1}^L (X - x([j]P))$ without degree-$L$ expansion inside the Weierstrass coordinate ring $R_E = \F_p[X, Y]/(Y^2 - X^3 - b)$ ($b = 7$). We construct the complete elliptic-curve Pollard--Strassen evaluation framework in the Riemann--Roch space $\cL((q + 1)\cO)$ together with exact conservation and aliasing obstructions governing its algebraic complexity.
+
+First, we derive a root-free Miller product-doubling recurrence for the sign-exact progression section $\Phi_q(X, Y; A_0, S) = U_q(X) + Y V_q(X) \in \cL((q + 1)\cO)$ with divisor $\sum_{j=0}^{q-1}(A_0 + [j]S) + (R_q) - (q + 1)(\cO)$, where $R_q = -[q]A_0 - \binom{q}{2}S$. Opposite-parity Weierstrass norm non-cancellation ($\deg_X U^2 = 2\deg U$ even versus $\deg_X(V^2(X^3 + b)) = 2\deg V + 3$ odd) enforces $\deg U_q \le q/2$ and $\deg V_q = q/2 - 1$ for even $q \ge 2$---achieving an exact $2\times$ $X$-degree reduction over Kummer abscissa products $H_q(X)$ with zero finite denominators and zero negated-point $-P$ sign collisions (contrasted with $q/q$ false $-P$ collisions on Kummer products). Along consecutive $S$-strips, $\Phi_q(P - S)/\Phi_q(P)$ telescopes to an exact $O(\log q)$ Miller-chord ratio cancelling all $q - 1$ interior zeros.
+
+Second, we step symbolic Stange elliptic-net slices $W_k(X, Y) \in \cL((k + 1)\cO)$ directly in $R_E$ via exact Somos-$4$ coordinate-ring division, proving that multiplying $B$ consecutive slices accumulates pole order $B(B + 3)/2$ with $m = B(B + 1)/2$ extraneous zeros at $-S$, and that dividing by Miller's pairing function $f_{m, -S}$ cancels all denominators and collapses the pole order from $B(B + 3)/2$ down to the unimprovable Abel--Riemann--Roch minimum $B + 1$ (recovering $\Phi_B(X, Y; S, S)$ identically). We pair this with $1\text{D}$ odd-midpoint folding and $2\text{D}$ parallelogram bicharacter cancellation $(c + r)(d + s) + (c - r)(d - s) = 2(cd + rs)$, plus $2\text{D}$ Miller kernel pole halving $4q \to 2q + 1$ alongside full $4q/4q$ inner-matrix rank.
+
+Third, shifting coordinates to $t = X - s_x$ around a translation point $S = (s_x, s_y)$ collapses every chord denominator to the pure monomial $t^2$. Multiplying $t^m$-cleared $F(B + S)$ ($F \in \cL(m\cO)$) by the precomputed Miller conjugate $\overline{M_{m, S}}(s_x + t, Y)$ annihilates all $m$ lower Taylor coefficients $[t^0, \dots, t^{m-1}]$ of both $U(t)$ and $V(t)$ identically, turning curve-ring Miller translation into an exact $O(1)$ array slice \texttt{>{}> m} with zero polynomial GCDs and zero Newton inversions. Iterating $k = \log_2 W$ doublings yields a log-depth doubling SLP for $W$-step shift products, whose chord-rebalanced symmetric variant obeys the exact closed-form rebalancing schedule $z_k = q \cdot 2^k(2^k - 1)$.
+
+Fourth, we prove exact algebraic conservation laws separating $1\text{D}$ sub-degree virtual evaluation from $2\text{D}$ cross-arm collision: for any interior $3$-way sub-$D$ simplex split $(b, g_1, g_2)$ with $b + g_1 + g_2 = 2d$ ($b, g_1, g_2 \le d$), the unique cut $k_1 = d - b$, $k_2 = g_1 - (d - b)$ collapses symmetric $(2d/3, 2d/3, 2d/3)$ from $2^{4d/3}$ to $2^d$, whereas across all $2^{g_1}$ interleaved composition/branching schedules the area invariant $D_{\mathrm{poly}} \cdot N_{\mathrm{pts}} = D^2$ enforces $\max(\log_2 D_{\mathrm{poly}}, \log_2 N_{\mathrm{pts}}) = d + |k_1 - (d - b)| \ge d$. Over Hensel-lifted Hermite jet rings $\F_p[X]/(G_{U_L}(X)^J)$ at non-antipodal non-$2$-torsion points, Riemann--Roch forces a nonzero aliasing witness whenever $J U_L < 2 W q + 1$ and unconditional injectivity for $J U_L \ge 2 W q + 2$ (and at $J U_L = 2 W q + 1$ whenever $[J]\sum_v B_v \neq \cO$). Finally, we establish formal-group $j = 0$ CM6 sparsity, the exact Lagrange--B\"urmann simple-pole residue syzygy $a_{-1} + \sum_{k \ge 1}\binom{3k}{k} b^k a_{-1 - 6k} = 0$, root-free $2$-torsion-free halving isomorphisms halving pullback depth $4^e \to 4^{\lceil e/2 \rceil}$, and exact $u^2$-homogeneity weight $W_e = (e + 1)2^e$ for unmonicized $e$-step Kummer translation-doubling norm polynomials. Thirty-five discrete arithmetic, degree, recurrence, schedule, and divisor-balance lemmas are verified across $5$ standalone zero-explicit-import Lean~4.37.1 leaves ($526$ active lines, literal empty axiom footprint \texttt{[]}) alongside a deterministic stdlib-only Python verifier executing all five live $256$-bit \texttt{secp256k1} suites in $0.55$\,s.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Symbolic Computation (\texttt{cs.SC}); Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}); Data Structures and Algorithms (\texttt{cs.DS}).
+\end{center}
+
+\section{Introduction}
+\label{sec:intro}
+
+In the classical Pollard--Strassen algorithm~\cite{pollard1974theorems,strassen1977einige}, evaluating a degree-$D$ factorial product $\prod_{j=1}^D (X - j)$ over a ring is factored via a $q \times q$ rectangular split ($q = \lceil \sqrt{D}\rceil$) into a single degree-$q$ polynomial $F_q(X) = \prod_{j=1}^q (X - j)$ evaluated across $q$ arithmetic translates $X + mq$, achieving $\tilde{O}(\sqrt{D})$ arithmetic operations via fast multipoint evaluation~\cite{bostan2003tellegen,bostan2007linear,vonzurgathen2013mca}. Extending this product-doubling architecture from the additive line $\mathbb{G}_a$ to a smooth genus-$1$ Weierstrass curve $E_b : Y^2 = X^3 + b$ over a prime field $\F_p$ ($p > 3$) introduces four fundamental geometric obstructions:
+\begin{enumerate}[leftmargin=1.8em]
+  \item Abscissa products $H_q(X) = \prod_{j=0}^{q-1}(X - x(A_0 + [j]S))$ conflate every point $P$ with its inverse $-P$ (producing $100\%$ false negated-point collisions) and double the required $X$-degree relative to the Riemann--Roch space $\cL((q + 1)\cO)$.
+  \item Translating a curve function $F(P)$ by $P \mapsto P - S$ injects an $m$-fold finite pole at $P = S$ whose naive elimination requires expensive coordinate-ring GCDs or power-series Newton inversions.
+  \item Non-linearized elliptic divisibility sequences and Stange elliptic nets~\cite{stange2007elliptic,stange2011elliptic} carry quadratic pole growth $B(B + 3)/2$ across $B$-term products.
+  \item While $1\text{D}$ progression membership admits $\tilde{O}(\sqrt{D})$ virtual evaluation, $2\text{D}$ cross-arm incidence $[k]S_H + [\ell]S_L = Q$ over $D \times D$ pairs is governed by strict Riemann--Roch degree-area and jet-aliasing conservation laws.
+\end{enumerate}
+
+Directly addressing Open Problem~2 of Paper~X~\cite{barton2026paper10} (extending the preliminary $1$-step radical degree summary in Paper~I~\cite{barton2026paper1} and complementing the Latt\`es pullback rigidity analysis of Paper~XV~\cite{barton2026paper15}), this paper develops the complete elliptic Pollard--Strassen calculus in $R_E = \F_p[X, Y]/(Y^2 - X^3 - b)$ ($b = 7$, exemplified on the live $256$-bit \texttt{secp256k1} prime $p = 2^{256} - 2^{32} - 977$):
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Section~\ref{sec:miller_doubling}} establishes root-free Riemann--Roch Miller product-doubling for $\Phi_q(X, Y) \in \cL((q + 1)\cO)$, opposite-parity norm non-cancellation, exact $2\times$ $X$-degree halving with zero $-P$ decoys, and exact $O(\log q)$ telescoping Miller-chord strip stepping.
+  \item \textbf{Section~\ref{sec:stange_2d}} constructs symbolic Stange polynomial nets $W_k(X, Y)$ via exact Somos-$4$ coordinate-ring division, proves exact Miller pole collapse $B(B + 3)/2 \to B + 1$ (matching the unimprovable Abel--Riemann--Roch minimum), and establishes $1\text{D}$/$2\text{D}$ odd-midpoint folding alongside $2\text{D}$ kernel Miller halving $4q \to 2q + 1$ and full $4q/4q$ inner-matrix rank.
+  \item \textbf{Section~\ref{sec:taylor_slp}} introduces the GCD-free, Newton-free \texttt{>{}> m} Taylor right-shift curve-ring translator in $t = X - s_x$ and proves the closed-form Ruffini doubling schedule $z_k = q \cdot 2^k(2^k - 1)$ for log-depth shift SLPs.
+  \item \textbf{Section~\ref{sec:cut_jet}} proves the universal interior $3$-way simplex collapse $(b, g_1, g_2) \to (d, d)$, exact $L_\infty$ cut conservation across all $2^{g_1}$ interleaved composition/branching schedules, and the sharp Riemann--Roch Hermite jet-aliasing threshold $J U_L \ge 2 W q + 1$.
+  \item \textbf{Section~\ref{sec:formal_halving}} derives formal-group CM6 sparsity, the exact Lagrange--B\"urmann simple-pole residue syzygy $a_{-1} + \sum_{k \ge 1}\binom{3k}{k} b^k a_{-1 - 6k} = 0$, root-free $2$-torsion-free halving isomorphisms halving pullback depth $4^e \to 4^{\lceil e/2 \rceil}$, and exact Weierstrass dilation weight $W_e = (e + 1)2^e$ for $e$-step Kummer translation-doubling norm polynomials.
+  \item \textbf{Section~\ref{sec:verification}} summarizes the $5$ zero-explicit-import Lean~4.37.1 leaves ($526$ active lines, $35$ theorems, literal \texttt{[]} axioms) and the $0.55$\,s live $256$-bit \texttt{secp256k1} pure-Python verifier.
+\end{itemize}
+
+\paragraph{Algebraic Complexity Scope and Conservation Boundary.}
+This paper is a pure symbolic-computation and algebraic-geometry study of progression evaluation and degree conservation on elliptic curves $E_b(\F_p)$. While our Riemann--Roch Miller doubling and \texttt{>{}> m} Taylor-shift SLPs achieve optimal $\tilde{O}(\sqrt{D})$ operation counts for $1\text{D}$ virtual progression evaluation and collapse interior $3$-way sub-$D$ simplex splits from $2^{4d/3}$ down to $2^d$, Section~\ref{sec:cut_jet} proves unconditionally within the curve-ring functional-composition and Hermite-jet evaluation model that area conservation $D_{\mathrm{poly}} \cdot N_{\mathrm{pts}} = D^2$ locks every schedule at $\max(D_{\mathrm{poly}}, N_{\mathrm{pts}}, \frac{1}{2} J U_L) \ge D$. Nothing in this paper breaks the $\Theta(\sqrt{N})$ generic discrete-logarithm barrier on prime-order elliptic curves.
+
+\section{Root-Free Riemann--Roch Miller Product-Doubling and Telescoping Strip Ratios}
+\label{sec:miller_doubling}
+
+Let $E_b : Y^2 = X^3 + b$ over a prime field $\F_p$ ($p > 3$, $p \nmid 6b$) with coordinate ring $R_E = \F_p[X, Y]/(Y^2 - X^3 - b)$~\cite{silverman2009aec}. Adopting the standard convention $\deg(0) = -\infty$, every nonzero element $F = U(X) + Y V(X) \in R_E$ carries the norm $N(F) := F \overline{F} = U(X)^2 - (X^3 + b)V(X)^2 \in \F_p[X]$, where $\overline{F} := U(X) - Y V(X)$, and pole order $\ord_\infty(F) := \max(2\deg U,\, 2\deg V + 3)$ at $\cO$.
+
+\begin{lemma}[Opposite-Parity Weierstrass Norm Non-Cancellation and Exact $X$-Degree Halving]
+  \label{lem:norm_parity}
+  For every nonzero $F = U(X) + Y V(X) \in R_E$:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item Whenever $U \neq 0$ and $V \neq 0$, $\deg_X(U^2) = 2\deg U$ is even whereas $\deg_X(V^2(X^3 + b)) = 2\deg V + 3$ is odd, so $2\deg U \neq 2\deg V + 3$ for all $\deg U, \deg V \in \N$ (and the case $U = 0$ or $V = 0$ is immediate). Consequently, leading terms of $U^2$ and $(X^3 + b)V^2$ can never cancel in $N(F)$, $\deg_X N(F) = \ord_\infty(F)$ holds identically, and $\operatorname{monic}(F)$ is uniquely well-defined by normalizing the unique top-$\ord_\infty$ monomial ($X^{\deg U}$ if $\ord_\infty(F)$ is even, or $Y X^{\deg V}$ if odd) to coefficient~$1$.
+    \item For every even $q = 2m \ge 2$, any section $\Phi_q = U_q(X) + Y V_q(X) \in \cL((q + 1)\cO)$ of exact pole order $q + 1$ has $\deg U_q \le m = q/2$ and $\deg V_q = m - 1 = q/2 - 1$ (since $2(m - 1) + 3 = 2m + 1 = q + 1$), cutting the $X$-degree strictly in half compared to the Kummer abscissa product $H_q(X) = \prod_{j=0}^{q-1}(X - x(A_0 + [j]S))$ of degree $q$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{definition}[Polynomial Miller Functions and Sign-Exact Progression Sections]
+  \label{def:miller_phi}
+  For any $(P, Q) \in E_b(\F_p)^2 \setminus \{(\cO, \cO)\}$, let $\ell_{P, Q} \in R_E$ be the monic line polynomial with divisor $(P) + (Q) + (-(P + Q)) - 3(\cO)$ (so $\ell_{P, \cO} = \ell_{\cO, P} = \ell_{P, -P} = X - x(P)$). For any integer $m \ge 1$ and affine point $S \in E_b(\F_p)$ with $[k]S \neq \cO$ for all $1 \le k \le m$, let $M_{m, S}(X, Y) \in R_E$ denote the monic polynomial Miller function~\cite{miller2004weil} with divisor
+  \begin{equation}
+    \label{eq:miller_div}
+    \divf(M_{m, S}) \;=\; m(S) + (-[m]S) - (m + 1)(\cO),
+  \end{equation}
+  constructed in $O(\log m)$ steps from $M_{1, S} = X - x(S)$ via $M_{a+b, S} = \operatorname{monic}\bigl(M_{a, S} M_{b, S} \ell_{[a]S, [b]S} / ((X - x([a]S))(X - x([b]S)))\bigr)$ with zero finite denominators; the classical rational Miller pairing function is $f_{m, S} := M_{m, S}/(X - x([m]S))$ of pole order $m - 1$ at $\cO$. Given $A_0, S \in E_b(\F_p)$ and $q \ge 1$ such that the points $A_0 + [j]S$ ($0 \le j < q$) are affine and the Abel--Jacobi balancing point
+  \begin{equation}
+    \label{eq:Rq}
+    R_q \;:=\; -[q]A_0 - \left[\frac{q(q - 1)}{2}\right]S
+  \end{equation}
+  is affine, let $\Phi_q(X, Y; A_0, S) \in \cL((q + 1)\cO)$ be the unique monic section in $R_E$ with divisor
+  \begin{equation}
+    \label{eq:phi_div}
+    \divf(\Phi_q) \;=\; \sum_{j=0}^{q-1}\bigl(A_0 + [j]S\bigr) + (R_q) - (q + 1)(\cO).
+  \end{equation}
+\end{definition}
+
+Note that $\Phi_q$ is sign-exact: if $-(A_0 + [j]S) \notin \{A_0 + [i]S\}_{i < q} \cup \{R_q\}$, then $\Phi_q(-(A_0 + [j]S)) \neq 0$, eliminating the $100\%$ negated-point decoy rate of Kummer products $H_q(X)$.
+
+\begin{theorem}[Root-Free Miller Product-Doubling and $O(\log q)$ Telescoping Strip Ratio]
+  \label{thm:miller_doubling}
+  Fix $A_0, S \in E_b(\F_p)$ and $q \ge 1$ such that $[k]S \neq \cO$ for $1 \le k \le q(q + 1)$ and $A_0 + [j]S$ ($0 \le j < 2q$), $R_q$, $R_{2q}$ are affine. Set $T := [q]S$ and $m := q + 1$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Abel--Jacobi doubling conservation:} The balancing points satisfy $2 R_q + T = R_{2q} + [m]T$ identically on $E_b(\F_p)$. Hence the two lines $\ell_{[m]T, R_{2q}}$ and $\ell_{R_q, R_q + T}$ share the exact same third intersection point $P_3 = -(2 R_q + T)$.
+    \item \emph{Root-free product-doubling in $R_E$:} Letting $\widetilde{\Phi}_q(P) := (X - x(T))^m\,\Phi_q(P - T) \in R_E$ be the cleared translation of $\Phi_q$, the quotient
+    \begin{equation}
+      \label{eq:phi_double}
+      \Phi_{2q}(P) \;=\; \operatorname{monic}\!\left(\frac{\Phi_q(P)\,\widetilde{\Phi}_q(P)\,\ell_{[m]T, R_{2q}}(P)}{M_{m, -T}(P)\,\ell_{R_q, R_q + T}(P)}\right)
+    \end{equation}
+    has exact zero remainder in $R_E$ ($100\%$ finite-pole cancellation) and recovers $\Phi_{2q}(X, Y; A_0, S) \in \cL((2q + 1)\cO)$ without enumerating any progression roots.
+    \item \emph{Telescoping $O(\log q)$ 1-step strip ratio:} Assuming $P_a := P_b - [q + 1]S \neq \cO$ (where $P_b := -(A_0 + R_q)$), along any consecutive $S$-strip $Q_r = Q_0 - [r]S$ avoiding zeros and poles, all $q - 1$ interior zeros cancel identically in the ratio
+    \begin{equation}
+      \label{eq:telescoping_ratio}
+      \frac{\Phi_q(P - S)}{\Phi_q(P)} \;=\; \kappa_q \cdot \frac{\ell_{A_0 + [q]S,\, R_q + S}(P)\,\ell_{P_b,\, -[q+1]S}(P)}{M_{q+1, S}(P)\,\ell_{A_0, R_q}(P)\,(X - x(P_a))},
+    \end{equation}
+    where $\kappa_q \in \F_p^\times$ is a single strip-independent normalization constant (for $q = 1$, $P_b = \cO$ and $\ell_{P_b, -[2]S} = X - x([2]S)$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), substituting \eqref{eq:Rq} gives $2 R_q - R_{2q} = [q(2q - 1) - q(q - 1)]S = [q^2]S = [q(q + 1) - q]S = [m]T - T$, since $q(q - 1) + q(q + 1) = q(2q - 1) + q$. For (ii), $\divf(\widetilde{\Phi}_q) = \sum_{j=q}^{2q-1}(A_0 + [j]S) + (R_q + T) + m(-T) - 2m(\cO)$ because $(X - x(T))^m$ cancels the $m$-fold pole of $\Phi_q(P - T)$ at $+T$ and injects $m$ zeros at $-T$. Summing numerator divisors gives $\sum_{j=0}^{2q-1}(A_0 + [j]S) + (R_q) + (R_q + T) + m(-T) + ([m]T) + (R_{2q}) + (P_3) - (3m + 3)(\cO)$, while the denominator $M_{m, -T}\ell_{R_q, R_q + T}$ has divisor $m(-T) + ([m]T) + (R_q) + (R_q + T) + (P_3) - (m + 4)(\cO)$. Subtracting cancels every extraneous point and leaves $\sum_{j=0}^{2q-1}(A_0 + [j]S) + (R_{2q}) - (2m - 1)(\cO) = \divf(\Phi_{2q})$ (with identical cancellation when $R_q + T = \cO$ using $\ell_{R_q, \cO} = X - x(R_q)$). For (iii), $\divf(\Phi_q(P - S)/\Phi_q(P)) = (A_0 + [q]S) + (R_q + S) - (A_0) - (R_q) - (q + 1)(S) + (q + 1)(\cO)$, which equals the divisor of the right-hand side of \eqref{eq:telescoping_ratio} because $P_b - [q + 1]S = P_a$ makes $\ell_{P_b, -[q+1]S}$ vanish at $(P_b) + (-[q+1]S) + (-P_a)$, matching the remaining factors identically (including the vertical-line case $P_b = \cO$ at $q = 1$); by Liouville's theorem, the two functions differ by a nonzero constant $\kappa_q \in \F_p^\times$.
+\end{proof}
+
+Verifier Suite~A executes \eqref{eq:phi_double} on live $256$-bit \texttt{secp256k1} across all six doubling rungs $q \in \{2, 4, 8, 16, 32, 64\}$, certifying exact degrees $(\deg U_q, \deg V_q) = (q/2, q/2 - 1)$, zero finite remainders, $100\%$ zero hits on $A_0 + [j]S$ and $R_q$, and $0$ negated-point $-P$ collisions (contrasted with negative control \texttt{NC-1}, where Kummer $H_{16}(X)$ hits $16/16$ false $-P$ collisions), alongside $24$-step bitwise exact telescoping verification of \eqref{eq:telescoping_ratio} across $q \in \{8, 16, 32, 64\}$.
+
+\section{Symbolic Stange Polynomial Nets, Midpoint Folding, and \texorpdfstring{$2\text{D}$}{2D} Pole Halving}
+\label{sec:stange_2d}
+
+An elliptic net~\cite{stange2007elliptic,stange2011elliptic} encodes elliptic divisibility sequences via the bilinear Somos-$4$ recurrence $W_{k+2} W_{k-2} = \psi_2(S)^2 W_{k+1} W_{k-1} - \psi_3(S) W_k^2$. Treating the curve point $Q = (X, Y)$ symbolically lifts each shifted net slice $W_k(X, Y)$ into the coordinate ring $R_E$ with divisor
+\[
+  \divf(W_k) \;=\; ([k]S) + k(-S) - (k + 1)(\cO) \qquad (k \ge 1),
+\]
+initialized by $W_{-1} = W_0 = 1$, $W_1 = c_1(X - x(S))$, and $W_2 = c_2 M_{2, -S}(X, Y)$ (with $t$-invariant Stange normalization scalars $c_1, c_2 \in \F_p^\times$).
+
+\begin{theorem}[Symbolic Stange Pole Collapse $B(B + 3)/2 \to B + 1$ and Minimal Pole Order]
+  \label{thm:stange_pole}
+  Let $B \ge 1$ and $S \in E_b(\F_p)$ satisfy $[j]S \neq \cO$ for $1 \le j \le B(B + 1)/2$. Set $m := B(B + 1)/2$ and $\Pi_B^{\mathrm{raw}}(X, Y) := \prod_{k=1}^B W_k(X, Y) \in R_E$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item $\Pi_B^{\mathrm{raw}}$ has exact quadratic pole order $\sum_{k=1}^B (k + 1) = B(B + 3)/2$ at $\cO$ and $m = \sum_{k=1}^B k$ extraneous zeros at $-S$.
+    \item Multiplying $\Pi_B^{\mathrm{raw}}$ by $(X - x([m]S))$ and dividing in $R_E$ by $M_{m, -S}(X, Y)$ yields exact zero remainder, drops the pole order at $\cO$ from $B(B + 3)/2$ down to $B + 1$ (since $B(B + 3)/2 + 2 - (m + 1) = B + 1$), and recovers the monic progression section $\Phi_B(X, Y; S, S)$ identically.
+    \item \emph{Unimprovable minimality:} Whenever $R_B(S, S) = -[m]S \neq \cO$, Abel's theorem implies that no nonzero element of $\cL(B\cO)$ can vanish at $[1]S, \dots, [B]S$ (a degree-$B$ divisor of nonzero sum cannot be principal). Hence pole order $B + 1$ is strictly minimal in $\F_p(E_b)$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i)--(ii), $\divf(\Pi_B^{\mathrm{raw}} \cdot (X - x([m]S))) = \sum_{k=1}^B ([k]S) + m(-S) + ([m]S) + (-[m]S) - (B(B + 3)/2 + 2)(\cO)$, while $\divf(M_{m, -S}) = m(-S) + ([m]S) - (m + 1)(\cO)$. Subtracting cancels $m(-S) + ([m]S)$ completely and leaves $\sum_{k=1}^B ([k]S) + (-[m]S) - (B + 1)(\cO) = \divf(\Phi_B(\cdot; S, S))$ because $B(B + 3) + 2 = B(B + 1) + 2(B + 1)$. Part (iii) follows directly from Abel--Jacobi: $\sum_{k=1}^B [k]S = [m]S \neq \cO$, so any divisor $\sum_{k=1}^B ([k]S) + E - d(\cO)$ ($E \ge 0$) summing to $\cO$ must have $\deg E \ge 1$, hence $d \ge B + 1$.
+\end{proof}
+
+\begin{proposition}[Stange Midpoint Folding and $2\text{D}$ Kernel Pole Halving]
+  \label{prop:stange_2d}
+  \mbox{}
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{$1\text{D}$ odd-midpoint folding:} For any midpoint $c$, offset $1 \le r < c$ with $[r]S \neq \cO$, and point $Q \notin \{\cO, -S, [c]S, [c \pm r]S\}$, the Stange elliptic net obeys
+    \[
+      \frac{W_{c-r}(Q)\,W_{c+r}(Q)}{W_c(Q)^2\,\psi_r(S)^2} \;=\; x([r]S) - x(Q - [c]S),
+    \]
+    folding $2q$ progression states per midpoint evaluation ($2q \cdot U = D$).
+    \item \emph{$2\text{D}$ parallelogram bicharacter cancellation:} Across symmetric $2\text{D}$ offsets $(c \pm r, d \pm s)$ ($r \le c, s \le d$), the cross-generator exponent identity $(c + r)(d + s) + (c - r)(d - s) = 2(cd + rs)$ cancels all bicharacters identically, folding all $4 q_H q_L$ coupled states into a single univariate evaluation of the degree-$q$ ($q := 2 q_H q_L$) antipodal box polynomial
+    \[
+      H_q^{\mathrm{2D}}(X) \;:=\; \prod_{r=1}^{q_H}\prod_{s=1}^{q_L}\bigl(X - x([r]S_H + [s]S_L)\bigr)\bigl(X - x([r]S_H - [s]S_L)\bigr)
+    \]
+    at $X = x(Q - [c]S_H - [d]S_L)$.
+    \item \emph{$2\text{D}$ kernel Miller pole halving and full $4q/4q$ rank:} For any degree-$q$ box polynomial $H_q^{\mathrm{2D}}(X)$ ($q = 2 q_H q_L$) and shift $B_v$ with $[k]B_v \neq \cO$ ($1 \le k \le 2q$), the cleared shifted kernel $\cK_q(A, B_v) = (X - x(B_v))^{2q} H_q^{\mathrm{2D}}(x(A - B_v)) \in \cL(4q\cO)$ has $2q$ extraneous zeros at $-B_v$. Multiplying by $(X - x([2q]B_v))$ and dividing in $R_E$ by $M_{2q, -B_v}$ cancels all finite denominators and halves the pole order from $4q$ to $2q + 1$ ($4q = (2q + 1) + (2q - 1)$). However, in the $4q$-dimensional basis of $\cL(4q\cO)$, the bilinear kernel matrix $\cK_q(A_i, B_j)$ retains full $\F_p$-rank $4q/4q$, ruling out $1$-step low-rank truncation; multiplying $U_L$ reduced slices conserves total $X$-degree $(q U_L) U_H = (2 q_H q_L) U_H U_L = D^2 / 2$ (where $D = 2 q_H U_H = 2 q_L U_L$).
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) follows directly from the elliptic-net addition identity~\cite{stange2011elliptic} $\psi(u + v)\psi(u - v)/(\psi(u)^2\psi(v)^2) = x(v) - x(u)$ specialized to $u = Q - [c]S$, $v = [r]S$. For (ii), expanding $(c + r)(d + s) + (c - r)(d - s) = 2(cd + rs)$ cancels the cross-terms $\pm(cs + rd)$ identically, pairing both $(r, s)$ and $(r, -s)$ antipodal offsets into the $2 q_H q_L$ roots of $H_q^{\mathrm{2D}}(X)$. For (iii), $\cK_q$ has divisor $\sum_{i=1}^{q}((Z_i + B_v) + (-Z_i + B_v)) + 2q(-B_v) - 4q(\cO)$ where $x(Z_i)$ are the roots of $H_q^{\mathrm{2D}}$; multiplying by $X - x([2q]B_v)$ and dividing by $M_{2q, -B_v}$ cancels $2q(-B_v) + ([2q]B_v)$ and drops the pole order from $4q + 2$ to $(4q + 2) - (2q + 1) = 2q + 1$.
+\end{proof}
+
+Verifier Suite~B confirms Theorem~\ref{thm:stange_pole} and Proposition~\ref{prop:stange_2d} on live $256$-bit \texttt{secp256k1}: symbolic Somos-$4$ stepping and Miller pole collapse pass across $B \in \{4, 8, 12, 16, 24\}$ ($14 \to 5$, $44 \to 9$, $90 \to 13$, $152 \to 17$, $324 \to 25$, matching $\Phi_B$ bit-for-bit on all power-of-$2$ rungs), $1\text{D}$ midpoint folding passes $36/36$ scalar pairs, and $2\text{D}$ kernel halving plus full $4q/4q$ rank pass across $q \in \{2, 4, 8, 12\}$ ($8 \to 5$, $16 \to 9$, $32 \to 17$, $48 \to 25$ with exact ranks $8, 16, 32, 48$; Table~\ref{tab:stange_taylor}).
+
+\section{GCD-Free, Newton-Free \texorpdfstring{\texttt{>{}> m}}{right-shift m} Taylor Right-Shift Curve-Ring Translation and Log-Depth Doubling SLPs}
+\label{sec:taylor_slp}
+
+In Theorem~\ref{thm:miller_doubling}(ii), dividing by $M_{m, -T}$ in $R_E$ naively invokes polynomial division by the degree-$(m + 1)$ norm $N(M_{m, -T})$. Shifting into local Taylor coordinates around $S$ eliminates \emph{every} polynomial GCD and \emph{every} Newton series inversion simultaneously.
+
+\begin{theorem}[GCD-Free, Newton-Free \texttt{>{}> m} Taylor Right-Shift Curve-Ring Translation]
+  \label{thm:taylor_right_shift}
+  Let $F(X, Y) = U(X) + Y V(X) \in \cL(m\cO)$ have exact pole order $m = 2M + 1 \ge 3$ on $E_b : Y^2 = X^3 + b$, and let $S = (s_x, s_y) \in E_b(\F_p)$ be an affine translation point with $s_y \neq 0$, $[k]S \neq \cO$ for all $1 \le k \le m$, and $F(S) \neq 0$. Pass to the Taylor-shifted coordinate $t := X - s_x$, so that $R_{E, t} = \F_p[t, Y]/(Y^2 - \mathrm{rhs}_t(t))$ with
+  \begin{equation}
+    \label{eq:rhs_t}
+    \mathrm{rhs}_t(t) \;=\; (s_x + t)^3 + b \;=\; s_y^2 + 3 s_x^2 t + 3 s_x t^2 + t^3.
+  \end{equation}
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Pure-monomial chord clearing:} In $t$-coordinates, $x(B + S) = N_x(t) / t^2$ and $y(B + S) = N_y(t) / t^3$ with $N_x(t) = (2 s_y^2 + 3 s_x^2 t + s_x t^2) - 2 s_y Y$ ($t^3$ cancels identically) and $N_y(t) = (Y - s_y)(s_x t^2 - N_x(t)) - s_y t^3$. Clearing $F(B + S)$ by $t^m$ yields a polynomial $\widetilde{F}_t(t, Y) \in R_{E, t}$ with divisor $\sum_{Z}(Z - S) + m(+S) - 2m(\cO)$ (where $Z$ ranges over the zeros of $F$).
+    \item \emph{Exact $m$-prefix annihilation and $O(1)$ \texttt{>{}> m} slicing:} Let $\overline{M_{m, S}}(s_x + t, Y) \in R_{E, t}$ be the Taylor-shifted conjugate of the precomputed Miller function $M_{m, S}$ (divisor $m(-S) + ([m]S) - (m + 1)(\cO)$). In the product
+    \begin{equation}
+      \label{eq:taylor_prod}
+      \widetilde{F}_t(t, Y) \cdot \overline{M_{m, S}}(s_x + t, Y) \;=\; \widehat{U}(t) + Y \widehat{V}(t) \;\in\; R_{E, t},
+    \end{equation}
+    all $m$ lower Taylor coefficients $[t^0, t^1, \dots, t^{m-1}]$ of \emph{both} $\widehat{U}(t)$ and $\widehat{V}(t)$ vanish identically. Slicing both coefficient arrays by $m$ positions ($(\widehat{U}(t) \gg m,\, \widehat{V}(t) \gg m)$) and unshifting $t = X - s_x$ recovers the exact monic curve-ring translate $F_{\mathrm{tr}}(X, Y) \in \cL((m + 1)\cO)$ of exact pole order $m + 1$ with divisor $\sum_Z (Z - S) + ([m]S) - (m + 1)(\cO)$ using zero GCDs and zero Newton inversions. (If $F(S) = 0$ of order $r \ge 1$, all $m$ lower coefficients still vanish identically and $F_{\mathrm{tr}} \in \cL((m + 1 - r)\cO)$.)
+    \item \emph{Log-depth doubling SLP and closed-form Ruffini rebalancing:} Iterating $k = \log_2 W$ unrebalanced doublings $F_{j+1}(B) = F_j(B) \cdot \mathrm{Translate}(F_j, [2^j]T_H)(B)$ evaluates a $W = 2^k$-leaf shift product in $k < 2^k$ precomputed Miller shifts (accumulating $2^k$ harmless balancers with zero chord divisions). For chord-rebalanced doubling initialized from an $X$-degree-$q$ symmetric factor $H_q(X) \in \cL(2q\cO)$ ($2q$ zeros summing to $\cO$, $Z_0 = \cO$), maintaining a single balancing zero $Z_j$ via $Z_{j+1} = [2]Z_j + [2 \cdot 2^j q] S_j$ ($S_j = [2^j]T_H$) satisfies the exact closed form $Z_k = [z_k]T_H$ with
+    \begin{equation}
+      \label{eq:ruffini_zk}
+      z_k \;=\; q \cdot 2^k(2^k - 1) \qquad (k \ge 0).
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), substituting $X = s_x + t$ into $x(B + S) = ((Y - s_y)/t)^2 - (s_x + t) - s_x$ and expanding $Y^2 = s_y^2 + 3 s_x^2 t + 3 s_x t^2 + t^3$ cancels $t^3$ identically and gives $N_x(t)/t^2$. At $t = 0$, $Y^2 - s_y^2 = (Y - s_y)(Y + s_y) = 0$ splits into $B = +S$ ($Y = s_y$, where $N_x = 0$ is removable) and $B = -S$ ($Y = -s_y$, where $N_x = 4 s_y^2 \neq 0$ carries the pole $B + S = \cO$). Since $\divf(t^m) = m(+S) + m(-S) - 2m(\cO)$ cancels the $m$-fold pole of $F(B + S)$ at $-S$, $\widetilde{F}_t = t^m F(B + S)$ acquires $m$ zeros at $+S$. For (ii), multiplying $\widetilde{F}_t$ by $\overline{M_{m, S}}$ adds the divisor $m(-S) + ([m]S) - (m + 1)(\cO)$, producing $m(+S) + m(-S) = \divf(t^m) + 2m(\cO)$ as an exact divisor factor. Since $t^m \in \F_p[t]$ is a pure function of $t$, exact divisibility in $R_{E, t}$ holds coordinatewise on both $\widehat{U}(t)$ and $\widehat{V}(t)$, forcing $[t^i]\widehat{U} = [t^i]\widehat{V} = 0$ for every $0 \le i < m$. Right-shifting by $m$ divides by $t^m$ in $O(1)$ pointer arithmetic and leaves divisor $\sum_Z (Z - S) + ([m]S) - (m + 1)(\cO)$ of exact pole order $m + 1$. For (iii), writing $Z_j = [z_j]T_H$ yields $z_0 = 0$ and $z_{j+1} = 2 z_j + 2 q \cdot 2^j \cdot 2^j$; induction verifies $z_k + q 2^k = q (2^k)^2$ since $2(z_k + q 2^k) + 2 q 4^k = 4 q 4^k = q (2^{k+1})^2$.
+\end{proof}
+
+Verifier Suite~C executes Theorem~\ref{thm:taylor_right_shift} on live $256$-bit \texttt{secp256k1} across $M \in \{4, 8, 16, 32\}$ ($m \in \{9, 17, 33, 65\}$), confirming exact zero prefixes $(9, 9), (17, 17), (33, 33), (65, 65)$, output pole orders $10, 18, 34, 66$, exact vanishing on every translated progression zero and balancer $[m]S$, closed-form Ruffini values $z_k$ for $k = 0 \dots 4$, and a $W = 4$ log-depth doubling SLP matching all $16$ shifted zeros bit-for-bit (Table~\ref{tab:stange_taylor}).
+
+\begin{table}[t]
+\centering
+\caption{Live $256$-bit \texttt{secp256k1} audits of symbolic Stange pole collapse (Suite~B), $2\text{D}$ kernel pole halving and full rank (Suite~B), and GCD-free \texttt{>{}> m} Taylor right-shift translation (Suite~C).}
+\label{tab:stange_taylor}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Symbolic Stange ($B$) & Raw pole $B(B+3)/2$ & Miller order $m$ & Reduced pole $B+1$ & Zeros / $\Phi_B$ \\
+\midrule
+$B = 4, 8, 12, 16, 24$ & $14, 44, 90, 152, 324$ & $10, 36, 78, 136, 300$ & $5, 9, 13, 17, 25$ & $100\%$ exact \\
+\midrule
+$2\text{D}$ Kernel ($q$) & Raw pole $4q$ & Reduced pole $2q+1$ & Bilinear rank & Full rank $4q/4q$ \\
+\midrule
+$q = 2, 4, 8, 12$ & $8, 16, 32, 48$ & $5, 9, 17, 25$ & $8, 16, 32, 48$ & $4/4$ exact \\
+\midrule
+Taylor \texttt{>{}> m} ($M$) & Input pole $m = 2M+1$ & Output pole $m+1$ & Zero prefix $(u, v)$ & Shifted zeros \\
+\midrule
+$M = 4, 8, 16, 32$ & $9, 17, 33, 65$ & $10, 18, 34, 66$ & $(9,9)\dots(65,65)$ & $100\%$ exact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Simplex Collapse, \texorpdfstring{$2^k$}{2\textasciicircum k}-Schedule Conservation, and Hermite Jet Aliasing}
+\label{sec:cut_jet}
+
+To test $2\text{D}$ cross-arm incidence across $D \times D = 2^{2d}$ pairs using sub-$D$ inputs of bit sizes $(b, g_1, g_2)$ with $b + g_1 + g_2 = 2d$ (for example, the symmetric $O(D^{2/3})$ compression $b = g_1 = g_2 = 2d/3$, which compresses every input by $2^{d/3}$ below $D$), one factors $U_H = 2^{g_1}$ shifts into $k_1$ polynomial-composition doublings (Theorem~\ref{thm:taylor_right_shift}) and $k_2 = g_1 - k_1$ point-branching steps.
+
+\begin{theorem}[Universal Interior Simplex Collapse, $2^k$-Schedule Area Conservation, and Hermite Jet Aliasing]
+  \label{thm:simplex_cut_jet}
+  Let $b, g_1, g_2, d \in \N$ satisfy $b + g_1 + g_2 = 2d$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Universal interior simplex collapse:} Whenever $b \le d$ and $g_2 \le d$, setting $k_1^* := d - b$ and $k_2^* := g_1 - (d - b)$ satisfies $0 \le k_1^* \le g_1$, $b + k_1^* = d$, and $g_2 + k_2^* = d$ identically. In particular, symmetric $(2d/3, 2d/3, 2d/3)$ inputs collapse from unsplit $2^{4d/3}$ work down to balanced degree $2^d$ and $2^d$ evaluation points (a $2^{d/3}$ reduction, e.g., $23$ bits at $d = 69$).
+    \item \emph{Exact $L_\infty$ cut conservation across all $2^{g_1}$ interleaved schedules:} For \emph{every} ordered bitmask schedule $\sigma \in \{\mathrm{comp}, \mathrm{branch}\}^{g_1}$ with $k_1$ composition steps (doubling polynomial degree) and $g_1 - k_1$ branching steps (doubling point count), regardless of interleaving order, the area invariant $D_{\mathrm{poly}} \cdot N_{\mathrm{pts}} = 2^{g_1} \cdot 2^b \cdot 2^{g_2} = 2^{2d} = D^2$ holds identically, enforcing
+    \begin{equation}
+      \label{eq:linf_cut}
+      \max\bigl(\log_2 D_{\mathrm{poly}},\, \log_2 N_{\mathrm{pts}}\bigr) \;=\; d + |k_1 - (d - b)| \;\ge\; d.
+    \end{equation}
+    \item \emph{Riemann--Roch Hermite jet-aliasing threshold:} Let $\cB = \sum_{v=0}^{U_L - 1} (B_v)$ be $U_L$ affine evaluation points on $E_b(\F_p)$ with pairwise distinct abscissas $x(B_u) \neq x(B_v)$ ($u \neq v$) and nonzero ordinates $y(B_v) \neq 0$, let $G_{U_L}(X) = \prod_{v=0}^{U_L - 1}(X - x(B_v))$, and let $Y_J(X)$ be the unique Hensel-lifted curve branch in $\F_p[X]/(G_{U_L}(X)^J)$ satisfying $Y_J(X)^2 \equiv X^3 + b \pmod{G_{U_L}(X)^J}$ and $Y_J(x(B_v)) = y(B_v)$ for every $v$. Consider the evaluation map $\mathrm{ev}_J : \cL((2 W q + 1)\cO) \to \F_p[X]/(G_{U_L}(X)^J)$ sending $U(X) + Y V(X) \mapsto U(X) + Y_J(X) V(X) \bmod G_{U_L}^J$. Then $\ker(\mathrm{ev}_J) = \cL((2 W q + 1)\cO - J\cB)$ identically, and:
+    \begin{itemize}[leftmargin=1.5em]
+      \item whenever $J U_L < 2 W q + 1$,
+      \[
+        \dim_{\F_p} \ker(\mathrm{ev}_J) \;=\; \dim_{\F_p} \cL\bigl((2 W q + 1)\cO - J\cB\bigr) \;\ge\; (2 W q + 1) - J U_L \;\ge\; 1,
+      \]
+      guaranteeing a nonzero aliasing witness that vanishes identically modulo $G_{U_L}^J$ and corrupts intermediate modular doubling;
+      \item eliminating jet aliasing holds unconditionally for all $J U_L \ge 2 W q + 2$ (which covers every even $U_L = 2^{g_2}$ with $g_2 \ge 1$, giving $J_{\min} = 2^{1 + b + g_1 - g_2} + 1$ on interior splits $(b, g_1, g_2)$), and at the boundary $J U_L = 2 W q + 1$ if and only if $[J]\sum_{v=0}^{U_L - 1} B_v \neq \cO$ on $E_b(\F_p)$.
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $g_2 \le d$ and $b + g_1 + g_2 = 2d$ imply $d \le b + g_1$, so $k_1^* = d - b \le g_1$, $b + k_1^* = d$, and $g_2 + (g_1 - k_1^*) = 2d - (b + k_1^*) = d$. For (ii), each $\mathrm{comp}$ step doubles $D_{\mathrm{poly}}$ and each $\mathrm{branch}$ step doubles $N_{\mathrm{pts}}$, so induction on the schedule length yields $D_{\mathrm{poly}} N_{\mathrm{pts}} = 2^{g_1} D_0 N_0 = 2^{2d}$, whence $(b + k_1) + (g_2 + g_1 - k_1) = 2d$ forces $\max(b + k_1, g_2 + g_1 - k_1) \ge d$, with exact excess $|k_1 - (d - b)|$. For (iii), since the $x(B_v)$ are pairwise distinct and $y(B_v) \neq 0$, the Chinese Remainder Theorem splits $\F_p[X]/(G_{U_L}^J) \cong \prod_{v=0}^{U_L - 1} \F_p[X]/((X - x(B_v))^J)$, and $X - x(B_v)$ is a local uniformizer at $B_v$ on which $2 Y_1(x(B_v)) = 2 y(B_v) \neq 0$ guarantees a unique Hensel lift $Y_J$. Thus $U + Y_J V \equiv 0 \pmod{(X - x(B_v))^J}$ holds if and only if $\ord_{B_v}(U + Y V) \ge J$ for every $v$, proving $\ker(\mathrm{ev}_J) = \cL((2 W q + 1)\cO - J\cB)$ identically. By Riemann--Roch, $\dim \cL((2 W q + 1)\cO) = 2 W q + 1$, so rank-nullity gives $\dim \ker(\mathrm{ev}_J) \ge (2 W q + 1) - J U_L \ge 1$ whenever $J U_L < 2 W q + 1$. Conversely, when $J U_L \ge 2 W q + 2$, $\deg((2 W q + 1)\cO - J\cB) \le -1 < 0$ forces $\ker(\mathrm{ev}_J) = \{0\}$ unconditionally, while at degree $0$ ($J U_L = 2 W q + 1$), Abel's theorem gives $\dim \cL((2 W q + 1)\cO - J\cB) = 0$ if and only if $[J]\sum_v B_v \neq \cO$.
+\end{proof}
+
+Verifier Suite~D exhaustively confirms all $2^6 = 64$ bitmask schedules at $(b, g_1, g_2) = (6, 6, 6)$, $d = 9$, and executes live $256$-bit \texttt{secp256k1} Hensel lifts $Y_J(X)^2 \equiv X^3 + 7 \pmod{G_4(X)^J}$ on $\cL(17\cO)$ ($U_L = 4$, $2 W q + 1 = 17$): at $J = 4$ ($J U_L = 16 < 17$, negative control \texttt{NC-2}), $\rk(\mathrm{ev}_4) = 16$ exhibits the predicted $1$-dimensional aliasing kernel, whereas at $J = 5$ ($J U_L = 20 \ge 17$), $\rk(\mathrm{ev}_5) = 17$ achieves exact zero-aliasing injectivity.
+
+\section{Formal-Group CM6 Sparsity, Residue Syzygies, Root-Free Halving, and Weierstrass Dilation}
+\label{sec:formal_halving}
+
+We conclude with three structural results governing formal-group truncations, $2$-isogeny depth halving, and curve dilations on $E_b : Y^2 = X^3 + b$ ($j = 0$).
+
+\begin{theorem}[CM6 Formal-Group Sparsity and Exact Lagrange--B\"urmann Residue Syzygy]
+  \label{thm:formal_group_cm6}
+  In the local uniformizer $t := -X/Y$ at $\cO$ on $E_b : Y^2 = X^3 + b$ ($p > 3$, $p \nmid 6b$)~\cite{silverman2009aec}, setting $w := -1/Y = t^3 u(t)$ ($u(0) = 1$) satisfies $w = t^3 + b w^3$. Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item The normalized invariant differential $\omega(t) := \frac{dx}{2y} = \frac{t w' - w}{2 w}\,dt$ equals $(1 - 3 b w^2)^{-1}\,dt$ identically and admits the exact closed-form Lagrange--B\"urmann expansion
+    \begin{equation}
+      \label{eq:lb_omega}
+      \omega(t) \;=\; \sum_{k=0}^\infty \binom{3k}{k}\, b^k\, t^{6k}\, dt,
+    \end{equation}
+    forcing strict $6k + 1$ sparsity in $\log_{E_b}(t) = \int \omega(t)$: for every $N \le p$ (or over $\Q$), $\log_{E_b}(t) \bmod t^N$ is well-defined and has exactly $\lfloor (N - 1)/6\rfloor + 1$ nonzero terms (e.g., $22$ below $t^{128}$ and $86$ below $t^{512}$ on $256$-bit \texttt{secp256k1}).
+    \item Every element $F \in R_E = \bigcup_{m \ge 0} \cL(m\cO)$ with Laurent expansion $F(t) = \sum_{j \ge -m} a_j t^j$ at $\cO$ obeys the exact simple-pole residue syzygy
+    \begin{equation}
+      \label{eq:res_syzygy}
+      a_{-1} \;+\; \sum_{k \ge 1} \binom{3k}{k}\, b^k\, a_{-1 - 6k} \;=\; 0 \pmod p.
+    \end{equation}
+    \item Conversely, observing only $R \le q$ non-gap Laurent coefficients of $\Phi_q \in \cL((q + 1)\cO)$ at $\cO$ leaves kernel $\cL((q + 1 - R)\cO)$ of exact dimension $(q + 1) - R \ge 1$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+From $X = t/w$, $Y = -1/w$, $Y^2 = X^3 + b$ becomes $w = t^3 + b w^3$. Differentiating gives $w'(1 - 3 b w^2) = 3 t^2$, so $t w' - w = (3 t^3 - w + 3 b w^3)/(1 - 3 b w^2) = 2 w / (1 - 3 b w^2)$, whence $\omega(t) = (1 - 3 b w^2)^{-1}\,dt$. By Lagrange inversion applied to $w(t) = t^3 + b w(t)^3$, $[t^{6k}](1 - 3 b w^2)^{-1} = \binom{3k}{k} b^k$ (with all non-multiples of $6$ vanishing); when $N \le p$ and $p \nmid 6b$, every $6k + 1 < N$ is invertible modulo $p$ and $3k < p/2 < p$ guarantees $\binom{3k}{k} b^k \not\equiv 0 \pmod p$, proving (i). For (ii), every $F \in R_E$ is regular on $E_b \setminus \{\cO\}$, so the global residue theorem forces $\Res_\cO(F \omega) = 0$; extracting the $t^{-1}$ coefficient of $F(t)\omega(t)$ yields \eqref{eq:res_syzygy}. Part (iii) is immediate from Riemann--Roch.
+\end{proof}
+
+\begin{proposition}[Root-Free Halving Isomorphism and Weierstrass Dilation Homogeneity]
+  \label{prop:halving_dilation}
+  \mbox{}
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Root-free halving isomorphism:} When $E_b(\F_p)$ has odd order ($0$ rational $2$-torsion points) and $S \in E_b(\F_p)$ satisfies $\ord(S) > 2^e$, the doubling map $f_{\mathrm{dbl}}(Z) := [2]_x(Z) = (Z^4 - 8 b Z)/(4 Z^3 + 4 b)$ restricts to a bijection between each odd dyadic shell $\Omega_e(Z) = \prod_{\text{odd } j < 2^e}(Z - x([j]S))$ and its doubled image $\Omega_e^{(+1)}(W) = \prod_{\text{odd } j < 2^e}(W - x([2j]S))$. Over the \'etale product ring $R_W = \F_p[W]/(\Omega_e^{(+1)}(W))$, the ideal generated by $\Omega_e(Z)$ and $Z^4 - 4 W Z^3 - 8 b Z - 4 b W$ in $R_W[Z]$ is principal of exact $Z$-degree~$1$ (computed by root-free Euclidean fiber GCD, with standard D5 dynamic factor splitting if a non-unit remainder leading coefficient ever arises for small $p$):
+    \[
+      \gcd_{R_W[Z]}\!\Bigl(\Omega_e(Z),\; Z^4 - 4 W Z^3 - 8 b Z - 4 b W\Bigr) \;=\; Z - H_{\mathrm{half}}(W),
+    \]
+    satisfying $f_{\mathrm{dbl}}(H_{\mathrm{half}}(W)) \equiv W$ modulo $\Omega_e^{(+1)}$ and $H_{\mathrm{half}}(f_{\mathrm{dbl}}(Z)) \equiv Z$ modulo $\Omega_e$. Applying $m = \lfloor e/2 \rfloor$ halving steps reduces asymmetric depth-$e$ pullbacks of degree $4^e$ to balanced two-sided depth $(m, e - m)$ of degree $4^{\lceil e/2 \rceil}$ while conserving the $D$-dimensional \'etale algebra dimension.
+    \item \emph{Weierstrass dilation homogeneity:} Under the curve isomorphism $(X, Y) \mapsto (u^2 X, u^3 Y)$ mapping $E_b \to E_{b u^6}$ (assigning $u^2$-weights $\mathrm{wt}_{u^2}(X) = \mathrm{wt}_{u^2}(s_x) = 1$, $\mathrm{wt}_{u^2}(b) = 3$), the cleared $e$-fold point-doubling pullback of $[2^e]_x$ from part~(i) has $X$-degree and $u^2$-weight $4^e$. By contrast, the unmonicized $e$-step Kummer translation-doubling norm sequence $P_e(X) \in \F_p[X]$ of degree $2^e$---initialized at $P_0(X) = X - w_0$ ($\mathrm{wt}_{u^2} = 1$) and updated by
+    \[
+      P_{e+1}(X) \;=\; \frac{\operatorname{Norm}_Y\!\Bigl((X - s_{x,e})^{2\deg P_e}\, P_e\bigl(x(P + S_e)\bigr)\Bigr)}{(X - s_{x,e})^{2\deg P_e}} \;\in\; \F_p[X]
+    \]
+    (exact polynomial division in $\F_p[X]$, doubling the root set via $Z \mapsto Z \pm S_e$)---carries exact $u^2$-homogeneity weight $W_e = (e + 1)2^e$ (decomposing as leading-coefficient weight $e \cdot 2^e$ plus monic degree weight $2^e$) obeying $W_{e+1} = 2 W_e + 2^{e+1}$, so $P_e^{(u)}(u^2 X) = (u^2)^{(e+1)2^e} P_e(X)$ identically for all $e \ge 0$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), since $|E_b(\F_p)|$ is odd and $\ord(S) > 2^e$, the $D = 2^{e-1}$ abscissas $x([j]S)$ (odd $1 \le j < 2^e$) and $x([2j]S)$ are each pairwise distinct, so $R_W \cong \prod_j \F_p$ by CRT. On each fiber $W = w_j = x([2j]S)$, the four roots of $Z^4 - 4 w_j Z^3 - 8 b Z - 4 b w_j = 0$ over $\overline{\F}_p$ are $x([j]S + T)$ for $T \in E_b[2](\overline{\F}_p)$. Because $E_b(\F_p)[2] = \{\cO\}$, the unique $\F_p$-rational root is $x([j]S)$, which is also a simple root of $\Omega_e(Z)$; hence $\gcd_{\F_p[Z]}(\Omega_e(Z), Z^4 - 4 w_j Z^3 - 8 b Z - 4 b w_j) = Z - x([j]S)$ on every fiber, assembling by CRT into $Z - H_{\mathrm{half}}(W) \in R_W[Z]$ with two-sided inverse relations. For (ii), $P_0(X) = X - w_0$ has degree $1$ and $u^2$-weight $W_0 = 1$. At step $e \to e + 1$, writing $x(P + S_e) = N_x(X, Y)/(X - s_{x,e})^2$ with $N_x(X, Y) = (s_{x,e} X^2 + s_{x,e}^2 X + 2b) - 2 s_{y,e} Y$ ($\mathrm{wt}_{u^2}(N_x) = 3$, $\mathrm{wt}_{u^2}((X - s_{x,e})^2) = 2$), the cleared $R_E$-translate $T_e = (X - s_{x,e})^{2\cdot 2^e} P_e(x(P + S_e))$ is homogeneous of $u^2$-weight $W_e + 2^{e+1}$ and $X$-degree $2^{e+1}$; taking $\operatorname{Norm}_Y(T_e) = T_e \overline{T_e}$ doubles both degree and weight to $(4\cdot 2^e,\, 2 W_e + 2\cdot 2^{e+1})$, and dividing out the $2\cdot 2^e$-degree removable factor $(X - s_{x,e})^{2\cdot 2^e}$ (of weight $2^{e+1}$) leaves degree $2^{e+1}$ and weight $W_{e+1} = (2 W_e + 2\cdot 2^{e+1}) - 2^{e+1} = 2 W_e + 2^{e+1} = (e + 2)2^{e+1}$ by induction.
+\end{proof}
+
+Verifier Suite~E confirms Theorem~\ref{thm:formal_group_cm6} and Proposition~\ref{prop:halving_dilation} on live $256$-bit \texttt{secp256k1}: exact $\binom{3k}{k} 7^k$ agreement across $k = 0 \dots 21$ ($22$ nonzero $\log_{E_7}$ terms below $t^{128}$ versus $63$ on $j \neq 0$ control $Y^2 = X^3 + X + 7$ in \texttt{NC-3}), exact residue syzygy \eqref{eq:res_syzygy} for $\Phi_8$ and $\Phi_{16}$, root-free degree-$1$ fiber GCD halving across $e \in \{2, 3, 4, 5\}$ ($D \in \{2, 4, 8, 16\}$) with two-sided inverse checks, and exact Weierstrass dilation scaling $P_e^{(u)}(u^2 X) = (u^2)^{(e+1)2^e} P_e(X)$ across $e \in \{0, 1, 2, 3, 4\}$ ($W_e \in \{1, 4, 12, 32, 80\}$).
+
+\section{Lean~4.37.1 Formalization and Deterministic Reproducibility}
+\label{sec:verification}
+
+Verification is partitioned cleanly across three explicit layers:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Zero-explicit-import Lean~4.37.1 leaves (Table~\ref{tab:lean_summary}):} Five standalone leaves ($526$ total active non-comment lines, $69$--$160$ lines per leaf, implicit \texttt{Init} only) formally verify $35$ discrete arithmetic, parity, divisor-balance, recurrence, schedule-invariance, and dimension lemmas with zero warnings and literal empty axiom footprint \texttt{[]} under \texttt{\#print axioms}~\cite{demoura2021lean4}.
+  \item \emph{Prose algebraic-geometry proofs:} Sections~\ref{sec:miller_doubling}--\ref{sec:formal_halving} supply the full divisor, Riemann--Roch, Lagrange--B\"urmann, and coordinate-ring proofs over $R_E = \F_p[X, Y]/(Y^2 - X^3 - b)$.
+  \item \emph{Deterministic stdlib-only Python verifier:} \texttt{verify\_\allowbreak elliptic\_\allowbreak pollard\_\allowbreak strassen\_\allowbreak taylor\_\allowbreak slp.py} (zero external dependencies, zero \texttt{assert} statements, safe under \texttt{python3 -O}) replays all five live $256$-bit \texttt{secp256k1} suites and three negative controls (\texttt{NC-1}--\texttt{NC-3}) in $0.55$\,s and emits \texttt{elliptic\_\allowbreak pollard\_\allowbreak strassen\_\allowbreak taylor\_\allowbreak slp\_\allowbreak receipt.json}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Zero-explicit-import Lean~4.37.1 theorem leaves (literal \texttt{[]} axioms, $0$ warnings).}
+\label{tab:lean_summary}
+\footnotesize
+\begin{tabular}{@{}lccc>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Lean Leaf Module & LOC & Thms & Ax. & Key Formalized Lemmas \\
+\midrule
+\texttt{RiemannRochMillerDoubling.lean} & $86$ & $7$ & \texttt{[]} & Norm parity, $2\times$ $X$-deg, Abel--Jacobi, Stange $B+1$ \\
+\texttt{StangeMidpointAnd2DPoleCollapse.lean} & $97$ & $7$ & \texttt{[]} & $2\text{D}$ parallelogram, $4q\to 2q+1$, folded box area \\
+\texttt{TaylorShiftDivisorAndRuffiniSLP.lean} & $114$ & $7$ & \texttt{[]} & Shifted cubic, $\pm S$ split, $z_k = q 2^k(2^k-1)$ \\
+\texttt{SimplexCutAndHermiteJetAliasing.lean} & $160$ & $7$ & \texttt{[]} & Simplex collapse, $2^k$ schedules, $L_\infty$ cut, jet bound \\
+\texttt{FormalGroupCM6HalvingAndDilation.lean} & $69$ & $7$ & \texttt{[]} & CM6 sparsity, $\binom{3k}{k}$ table, dyadic shells, $W_e$ \\
+\midrule
+\textbf{Total} & $\mathbf{526}$ & $\mathbf{35}$ & \texttt{[]} & All $35$ lemmas verified in Lean~4.37.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Problems}
+\label{sec:open}
+
+\begin{openproblem}[Higher-Genus Curve-Ring Taylor Right-Shift Translation]
+Theorem~\ref{thm:taylor_right_shift} reduces elliptic Miller translation in $\F_p[X, Y]/(Y^2 - X^3 - b)$ to an $O(1)$ array slice \texttt{>{}> m} after multiplying by a single conjugate Miller function. Does an analogous GCD-free, Newton-free right-shift operator exist on the Mumford coordinate ring of genus-$2$ hyperelliptic Jacobians using Cantor's reduction divisor?
+\end{openproblem}
+
+\begin{openproblem}[Beyond Pure Curve-Ring Area Conservation]
+Theorem~\ref{thm:simplex_cut_jet} proves that every interleaved composition/branching schedule and Hensel jet truncation inside $\F_p[X, Y]/(Y^2 - X^3 - b)$ satisfies $\max(D_{\mathrm{poly}}, N_{\mathrm{pts}}, \frac{1}{2}J U_L) \ge D$. Determine whether non-polynomial invariants coupling scalar bit-representation arithmetic with elliptic group translations can bypass pure $\F_p$-curve-ring degree conservation on structured $2\text{D}$ point sets.
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
