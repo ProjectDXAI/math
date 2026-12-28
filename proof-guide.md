@@ -1,16 +1,16 @@
 # Proof and Audit Guide (`ProjectDXAI/math`)
 
-This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`191` modules, `105,440` lines, `6,955` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
+This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`197` modules, `107,006` lines, `6,980` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
 
 ## 1. One-Command Bare-Kernel and Four-Kernel Verification
 
 Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.1`) and `python3` (`sympy`, `numpy`) can replay the entire repository offline, and toolchains carrying `leanchecker-paranoid`, `con-leche`, and `nanoda_bin` can additionally run the planted-fault-tested 4-kernel replay:
 
 ```bash
-# Run all 191 zero-import Lean 4 modules + all 33 Python verifiers
+# Run all 197 zero-import Lean 4 modules + all 34 Python verifiers
 python3 verifiers/run_all.py
 
-# Run independent 4-kernel audit across all 191 Lean 4 modules
+# Run independent 4-kernel audit across all 197 Lean 4 modules
 python3 verifiers/verify_multikernel.py
 ```
 
@@ -51,7 +51,8 @@ for f in \
   lean_bundle/padic_coleman_koenigs_six_descent/*.lean \
   lean_bundle/elliptic_mittag_leffler_chirpz/*.lean \
   lean_bundle/genus2_apolar_bft_isogenies/*.lean \
-  lean_bundle/gauss_manin_buium_witt_heat/*.lean; do
+  lean_bundle/gauss_manin_buium_witt_heat/*.lean \
+  lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -88,6 +89,7 @@ python3 -O verifiers/verify_padic_coleman_koenigs_six_descent.py
 python3 -O verifiers/verify_elliptic_mittag_leffler_chirpz.py
 python3 -O verifiers/verify_genus2_apolar_bft_isogenies.py
 python3 -O verifiers/verify_gauss_manin_buium_witt_heat.py
+python3 -O verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py
 ```
 
 ## 2. Exact Claim-to-Kernel Map (Where Formal Proofs End and Finite Certificates Begin)
@@ -132,6 +134,7 @@ python3 -O verifiers/verify_gauss_manin_buium_witt_heat.py
 | **Elliptic Mittag-Leffler Chirp-Z ($\Theta(H^{3/2} 2^{0.50 H})$), Kummer-Hankel duality, DAG $P_{V_2}$ & $p$-adic deformation** | [`elliptic_mittag_leffler_chirpz/*.lean`](lean_bundle/elliptic_mittag_leffler_chirpz/) (`6` leaves, `1,143` active lines, `29` literal `[]` thms) | [Paper XXXII](papers/32_elliptic_mittag_leffler_chirpz/main.pdf) ([hexagon:2612.10551](https://hexagonmath.org/abs/2612.10551)), [`verifiers/verify_elliptic_mittag_leffler_chirpz.py`](verifiers/verify_elliptic_mittag_leffler_chirpz.py) (`24,927` checks), & [`verifiers/five_engine_scaling_benchmarks_p32.json`](verifiers/five_engine_scaling_benchmarks_p32.json) |
 | **Apolar genus-2 covers, 2-Sylow halving towers, $16_6$ Kummer quartic, 15-kernel Richelot-Bolza & BFT $(3,3)$-isogenies** | [`genus2_apolar_bft_isogenies/*.lean`](lean_bundle/genus2_apolar_bft_isogenies/) (`6` leaves, `1,324` active lines, `32` literal `[]` thms) | [Paper XXXIII](papers/33_genus2_apolar_bft_isogenies/main.pdf) ([hexagon:2612.10569](https://hexagonmath.org/abs/2612.10569)) & [`verifiers/verify_genus2_apolar_bft_isogenies.py`](verifiers/verify_genus2_apolar_bft_isogenies.py) (`424,340` checks): 4,096-torsion linear-algebra halving, universal $I_2=0$ apolarity, `3+6+6` Richelot-Bolza product, and live 256-bit BFT $(3,3)$-walks |
 | **Equicharacteristic Gauss-Manin closure, Buium-Witt towers, Weierstrass heat equations, Appell-Lerch BVPs & pole-Laurent recovery** | [`gauss_manin_buium_witt_heat/*.lean`](lean_bundle/gauss_manin_buium_witt_heat/) (`6` leaves, `1,311` active lines, `28` literal `[]` thms) | [Paper XXXIV](papers/34_gauss_manin_buium_witt_heat/main.pdf) ([hexagon:2612.10574](https://hexagonmath.org/abs/2612.10574)) & [`verifiers/verify_gauss_manin_buium_witt_heat.py`](verifiers/verify_gauss_manin_buium_witt_heat.py) (`13,168` checks): $\mathbb{F}_q[\varepsilon]$ closure vs. $\mathbb{Z}/q^3\mathbb{Z}$ Buium-Witt, heat residue defect, Fay determinant, BN Tate Fourier, and blind $x(G)$ recovery |
+| **Weierstrass sigma RO-ABPs (width +1$), Grassmannian-division folding, k^2$ Plucker collapse, Buchsbaum-Eisenbud Pfaffian Lax pairs & full $ monodromy** | [`sigma_roabp_plucker_grassmannian_monodromy/*.lean`](lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/) (`6` leaves, `1,377` active lines, `25` literal `[]` thms) | [Paper XXXV](papers/35_sigma_roabp_plucker_grassmannian_monodromy/main.pdf) & [`verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py`](verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py) (`1,225` checks): live width-141 RO-ABP, Gr(2,4/5/6) folding, k^2$ Plucker ceiling, Semaev $ rank-15/$ blocks, ^{(y)}$ rank 18, and unconditional $ monodromy up to =24$ |
 
 ## 3. Explicit Cryptographic Scope Boundary (No Alarmism, No Galactic Claims)
 

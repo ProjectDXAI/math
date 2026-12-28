@@ -1,0 +1,555 @@
+{
+  "paper": "Paper XXXV: Weierstrass Sigma RO-ABPs, Grassmannian-Division Folding, Plucker Collapse, Buchsbaum-Eisenbud Pfaffians, Elliptic Lax Pairs, and Full Symmetric Monodromy",
+  "python_version": "3.12.7",
+  "all_passed": true,
+  "checks_passed": 1225,
+  "checks_failed": 0,
+  "failures": [],
+  "total_elapsed_s": 17.2867,
+  "suite0_invariants": {
+    "p_256_mod_36": 7,
+    "a_p256": "432420386565659656852420866390673177327",
+    "n_15607": 15373,
+    "G_15607": [
+      1,
+      10488
+    ],
+    "elapsed_s": 0.0145
+  },
+  "suite1_roabp_and_frobenius_cauchy": {
+    "f15607_roabp_ranks": {
+      "m=2": {
+        "dim": 4,
+        "rank_Delta_Q": 2,
+        "rank_E_2m": 4,
+        "unique_zeros": 1
+      },
+      "m=3": {
+        "dim": 8,
+        "rank_Delta_Q": 2,
+        "rank_E_2m": 7,
+        "unique_zeros": 1
+      },
+      "m=4": {
+        "dim": 16,
+        "rank_Delta_Q": 2,
+        "rank_E_2m": 9,
+        "unique_zeros": 1
+      },
+      "m=5": {
+        "dim": 32,
+        "rank_Delta_Q": 2,
+        "rank_E_2m": 11,
+        "unique_zeros": 1
+      }
+    },
+    "secp256k1_roabp_ranks": {
+      "m=5": {
+        "dim": 32,
+        "rank_E_2m": 11
+      },
+      "m=6": {
+        "dim": 64,
+        "rank_E_2m": 13
+      }
+    },
+    "secp256k1_H140_width141": {
+      "e140_zero": true,
+      "bilin_matches": 10,
+      "nonwit_rej": 10
+    },
+    "mu6_scaling_6_of_6": true,
+    "mu6_L4_rank": 5,
+    "mu6_L54_width55_exact": true,
+    "constant_width_256bit": {
+      "W=3": true,
+      "W=5": true,
+      "W=7": true
+    },
+    "odd_channel_rank": 5,
+    "s1_entropy_distinct_of_100": 100,
+    "frobenius_cauchy_z2_collapse": {
+      "k=2": {
+        "dim": 4,
+        "rank_detM": 4,
+        "rank_twin_PR": 2,
+        "unique_zeros": 1
+      },
+      "k=3": {
+        "dim": 8,
+        "rank_detM": 8,
+        "rank_twin_PR": 2,
+        "unique_zeros": 1
+      },
+      "k=4": {
+        "dim": 16,
+        "rank_detM": 16,
+        "rank_twin_PR": 2,
+        "unique_zeros": 1
+      }
+    },
+    "frobenius_cauchy_mu6_collapse": {
+      "f15607_k2": {
+        "rank_transition": "36 -> 2",
+        "unique_zeros": 1
+      },
+      "secp256k1_k2": {
+        "rank_transition": "36 -> 2",
+        "unique_zeros": 1
+      },
+      "f15607_k3": {
+        "rank_transition": "216 -> 2",
+        "unique_zeros": 1
+      }
+    },
+    "secp256k1_fc_dims_verified": [
+      "70x70_Z2",
+      "36x36_mu6_H140",
+      "65x65_mu6_256bit"
+    ],
+    "elapsed_s": 1.6828
+  },
+  "suite2_grassmannian_and_pole_lock": {
+    "gr2_dplus1_ker_dims": {
+      "I_dyn": [
+        0,
+        1,
+        3,
+        6,
+        10
+      ],
+      "I_arb": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "CTRL_ADD": [
+        1,
+        3,
+        6,
+        10,
+        15
+      ]
+    },
+    "gr24_3tors_F271_fold_hits": "241/241",
+    "gr25_4tors_F1777_xM4": 60,
+    "gr26_5tors_F1381_fold_hits": "101/101",
+    "pole_lock_2d_minus_1": {
+      "F_15607": {
+        "d=2": {
+          "m_lock": 3,
+          "locked_dim": 0
+        },
+        "d=3": {
+          "m_lock": 5,
+          "locked_dim": 1
+        },
+        "d=4": {
+          "m_lock": 7,
+          "locked_dim": 3
+        },
+        "d=5": {
+          "m_lock": 9,
+          "locked_dim": 6
+        },
+        "d=6": {
+          "m_lock": 11,
+          "locked_dim": 10
+        }
+      },
+      "F_p256": {
+        "d=2": {
+          "m_lock": 3,
+          "locked_dim": 0
+        },
+        "d=3": {
+          "m_lock": 5,
+          "locked_dim": 1
+        },
+        "d=4": {
+          "m_lock": 7,
+          "locked_dim": 3
+        },
+        "d=5": {
+          "m_lock": 9,
+          "locked_dim": 6
+        },
+        "d=6": {
+          "m_lock": 11,
+          "locked_dim": 10
+        }
+      }
+    },
+    "z3_orbifold_shift_kernel": {
+      "F_15607": {
+        "cleared_12M_minus_1": [
+          11,
+          23
+        ],
+        "y_sym_6M_plus_1": [
+          7,
+          13
+        ]
+      },
+      "F_p256": {
+        "cleared_12M_minus_1": [
+          11,
+          23
+        ],
+        "y_sym_6M_plus_1": [
+          7,
+          13
+        ]
+      }
+    },
+    "elapsed_s": 0.0986
+  },
+  "suite3_plucker_hodge_chained_and_cayley_salmon": {
+    "p5_9quads": "200/200",
+    "riemann_roch_2k2_ap_collapse": {
+      "P5": "20->18",
+      "P7": "70->32",
+      "P9": "252->50"
+    },
+    "p5_ranks": {
+      "omega_orbit": 4,
+      "fixed_sum": 10,
+      "generic": 20
+    },
+    "p7_hodge_radical": {
+      "W45": 45,
+      "G36_rank": 36,
+      "R9_dim": 9,
+      "multidegree_table": {
+        "(0, 2, 2)": {
+          "amb": 3,
+          "W45": 3,
+          "R9": 3
+        },
+        "(0, 3, 1)": {
+          "amb": 2,
+          "W45": 0,
+          "R9": 0
+        },
+        "(1, 1, 2)": {
+          "amb": 9,
+          "W45": 9,
+          "R9": 3
+        },
+        "(1, 2, 1)": {
+          "amb": 18,
+          "W45": 12,
+          "R9": 0
+        },
+        "(1, 3, 0)": {
+          "amb": 3,
+          "W45": 0,
+          "R9": 0
+        },
+        "(2, 0, 2)": {
+          "amb": 3,
+          "W45": 3,
+          "R9": 3
+        },
+        "(2, 1, 1)": {
+          "amb": 18,
+          "W45": 12,
+          "R9": 0
+        },
+        "(2, 2, 0)": {
+          "amb": 9,
+          "W45": 6,
+          "R9": 0
+        },
+        "(3, 0, 1)": {
+          "amb": 2,
+          "W45": 0,
+          "R9": 0
+        },
+        "(3, 1, 0)": {
+          "amb": 3,
+          "W45": 0,
+          "R9": 0
+        }
+      }
+    },
+    "p7_chained_fibers": {
+      "fsum_35": 35,
+      "V9": 9,
+      "V9_disjoint_sum": 18
+    },
+    "p7_16x16_bilinear_pencil": {
+      "Lambda2_collapse": "28->16",
+      "Kronecker_rank": 32,
+      "annihilators": 224,
+      "sample_ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "p9_hodge_and_chained": {
+      "W66_dim": 66,
+      "self_Gram_nz": 0,
+      "cross_Gram_rank": 36,
+      "V11": 11,
+      "V11_disjoint_sum": 22
+    },
+    "p4_pencil_ratio_solver": {
+      "solved": "10/10",
+      "false_pos": 0,
+      "Z3_compression": "10->(5,7)->4"
+    },
+    "cayley_salmon_a1": {
+      "a1_nodes_verified": "5/5",
+      "smooth_perturbed": "5/5"
+    },
+    "elapsed_s": 1.4427
+  },
+  "suite4_buchsbaum_eisenbud_semaev_and_lax_qrt": {
+    "buchsbaum_eisenbud_M5": {
+      "ambient_rank4_syzygy": "25/25",
+      "curve_rank2": "40/40",
+      "det5_and_vieta": "20/20",
+      "Hilbert_E7": [
+        5,
+        10,
+        15
+      ],
+      "Hilbert_RNC4": [
+        5,
+        9,
+        13
+      ]
+    },
+    "semaev_S5_V4_F73": {
+      "nnz": "129/6561",
+      "cross_terms": 0,
+      "generic_blocks": [
+        6,
+        3,
+        3,
+        3
+      ],
+      "8tors_blocks": [
+        5,
+        3,
+        2,
+        3
+      ],
+      "gl9_stab_rank": "81/81"
+    },
+    "secp256k1_S5_and_S4y": {
+      "S4_anchor_Fp256_all4": "15/15",
+      "S4_anchor_Fp256_pert": "15/15",
+      "S4_anchor_F73_zero": "15/15",
+      "S5_81x81_rank": 15,
+      "S5_9pow5_cells": 59049,
+      "S5_9pow5_rank": 15,
+      "S5_sym4_bound": 15,
+      "S4y_veronese_hyperplane_dim": 19,
+      "S4y_25x25_rank": 18,
+      "S4y_45x45_rank": 18,
+      "S4y_sym3_ambient": 20,
+      "S4y_zerosums": "10/10"
+    },
+    "backlund_darboux_lax_qrt": {
+      "intertwining": "60/60",
+      "qrt_biquadratic": "58/58",
+      "pell_spectral": "12/12"
+    },
+    "elapsed_s": 1.9233
+  },
+  "suite5_monodromy_barnes_and_morse": {
+    "blocked_controls": {
+      "CTRL_MULT": {
+        "W2_blocked": true,
+        "max_c": 250,
+        "morse_crit": "1/15"
+      },
+      "CTRL_CHEB": {
+        "W2_blocked": true,
+        "max_c": 250,
+        "morse_crit": "2/15"
+      },
+      "CTRL_ADD": {
+        "W2_blocked": true,
+        "max_c": 250,
+        "morse_crit": "8/15"
+      },
+      "CTRL_Z3SYM": {
+        "W2_blocked": true,
+        "max_c": 250,
+        "morse_crit": "6/17"
+      }
+    },
+    "proved_full_SL": {
+      "U7_orbifold_deg8": {
+        "deg": 8,
+        "W1": {
+          "c": 19,
+          "cycle_type": [
+            8
+          ]
+        },
+        "W2": {
+          "c": 3,
+          "cycle_type": [
+            1,
+            7
+          ]
+        },
+        "W3": {
+          "c": 4,
+          "cycle_type": [
+            1,
+            2,
+            5
+          ]
+        },
+        "morse_crit": "7/7"
+      },
+      "U9_orbifold_deg13": {
+        "deg": 13,
+        "W1": {
+          "c": 9,
+          "cycle_type": [
+            13
+          ]
+        },
+        "W2": {
+          "c": 6,
+          "cycle_type": [
+            1,
+            12
+          ]
+        },
+        "W3": {
+          "c": 4,
+          "cycle_type": [
+            1,
+            2,
+            3,
+            7
+          ]
+        },
+        "morse_crit": "12/12"
+      },
+      "E7_F15607_L16": {
+        "deg": 16,
+        "W1": {
+          "c": 84,
+          "cycle_type": [
+            16
+          ]
+        },
+        "W2": {
+          "c": 35,
+          "cycle_type": [
+            1,
+            15
+          ]
+        },
+        "W3": {
+          "c": 7,
+          "cycle_type": [
+            2,
+            3,
+            11
+          ]
+        },
+        "morse_crit": "15/15"
+      },
+      "E7_F15607_L24": {
+        "deg": 24,
+        "W1": {
+          "c": 32,
+          "cycle_type": [
+            24
+          ]
+        },
+        "W2": {
+          "c": 5,
+          "cycle_type": [
+            1,
+            23
+          ]
+        },
+        "W3": {
+          "c": 2,
+          "cycle_type": [
+            1,
+            2,
+            21
+          ]
+        },
+        "morse_crit": "23/23"
+      },
+      "E7_Fp256_Idyn_L16": {
+        "deg": 16,
+        "W1": {
+          "c": 82,
+          "cycle_type": [
+            16
+          ]
+        },
+        "W2": {
+          "c": 25,
+          "cycle_type": [
+            1,
+            15
+          ]
+        },
+        "W3": {
+          "c": 6,
+          "cycle_type": [
+            1,
+            2,
+            13
+          ]
+        },
+        "morse_crit": "15/15"
+      },
+      "E7_Fp256_Canon_L16": {
+        "deg": 16,
+        "W1": {
+          "c": 34,
+          "cycle_type": [
+            16
+          ]
+        },
+        "W2": {
+          "c": 6,
+          "cycle_type": [
+            1,
+            15
+          ]
+        },
+        "W3": {
+          "c": 1,
+          "cycle_type": [
+            2,
+            7,
+            7
+          ]
+        },
+        "morse_crit": "15/15"
+      }
+    },
+    "elliptic_barnes_and_disc": {
+      "F_15607": {
+        "superfactorial_matches": "150/150",
+        "disc_telescoping": "14/14"
+      },
+      "F_p256": {
+        "superfactorial_matches": "150/150",
+        "disc_telescoping": "14/14"
+      }
+    },
+    "elapsed_s": 12.122
+  }
+}

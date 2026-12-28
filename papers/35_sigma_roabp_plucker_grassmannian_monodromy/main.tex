@@ -1,0 +1,882 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Linear-Width Weierstrass Sigma RO-ABPs, Universal Grassmannian-Division Folding, Riemann-Roch Plucker Collapse, Buchsbaum-Eisenbud Pfaffian Lax Pairs, and Full Symmetric Monodromy on j = 0 Elliptic Curves},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ROABP}{\mathsf{ROABP}}
+\newcommand{\ub}{\_\allowbreak{}}
+
+\title{\Large\textbf{Linear-Width Weierstrass Sigma RO-ABPs, Universal}\\
+\Large\textbf{Grassmannian-Division Folding, Riemann--Roch Pl\"ucker}\\
+\Large\textbf{Collapse, Buchsbaum--Eisenbud Pfaffian Lax Pairs, and}\\
+\Large\textbf{Full Symmetric Monodromy on $j = 0$ Elliptic Curves}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop five interconnected frameworks in algebraic branching-program width theory, Grassmannian division geometry, elliptic normal Pl\"ucker collapse, Gorenstein codimension-three resolutions, and polynomial monodromy for the $j = 0$ elliptic curve family $E_b : y^2 = x^3 + b$ over primes $p \equiv 1 \pmod 3$, illustrating every large-scale construction on $E_7(\F_{p_{256}})$ with $p_{256} = 2^{256} - 2^{32} - 977$ \cite{sec2_2010}. All universal algebraic identities are formally verified in six standalone Lean~4.37.1 leaves with zero explicit \texttt{import} statements (relying only on Lean's auto-imported \texttt{Init} prelude; $25$ exported theorems, each file $\le 241$ active lines, $1{,}377$ active lines total, literal empty-axiom footprint \texttt{[]} on all $25$) and computationally audited across $1{,}225$ deterministic checks under \texttt{python3 -O} in $19.7\text{ s}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Linear-Width Weierstrass Sigma Toeplitz RO-ABPs and Rank-$2$ Frobenius--Cauchy Collapse (Section~\ref{sec:sigma}):} In the uniformizer $t = -x/y$ the unit $u = t^2 x$ satisfies $u^3 - u^2 + b t^6 = 0$ identically over every commutative ring, and negation acts as $t \mapsto -t$, forcing every \emph{even} power sum of a signed point family to be sign-blind. Using the reciprocal exponential $\Phi_P(t) = \exp(-\sum_{r=1}^D p_r(P) t^r / r)$, this yields an exactly linear-width commutative Toeplitz read-once oblivious algebraic branching program of width $H + 1$ across every prefix cut for the $H$-term signed zero-sum functional $\Lambda_H$ ($H < p$), with half-cut partition-matrix rank verified equal to $\min(2^m, 2m+1)$ for $m \le 6$ and a live width-$141$ bilinear factorization at $H = 140$ on $E_7(\F_{p_{256}})$ ($10/10$ matches, $10/10$ non-witness rejections). Passing to the full automorphism group $\mu_6$ compresses $L = 4$ digits from $36$ to rank $5$ and realizes $6^{54} = 2^{139.588}$ digit strings at width $55$. We prove universally that every $3 \times 3$ minor of $[\,F_i G_j (X_i - Y_j)\,]$ vanishes, providing the rank-$\le 2$ ceiling attained by both the $\Z_2$ twin product ($2^k \to 2$) and the $\mu_6$ six-fold orbit product ($216 \to 2$), and certify zero-$\zeta_p$ Frobenius--Cauchy determinants at live $70 \times 70$, $36 \times 36$, and $65 \times 65$ scale.
+\item \textbf{Universal Grassmannian-Division Folding Hierarchy and the All-Degree Pole Lock (Section~\ref{sec:grass}):} Over any commutative ring, the $\Gr(2,4)$ Vieta--Pl\"ucker vector $\lambda \in \Lambda^2 R^4$ of a point $M$ has Pfaffian $\Pf(A_\lambda) = -\psi_3(x_M; b) = -3x_M(x_M^3 + 4b)$ and is decomposable precisely on $3$-torsion; the $\Gr(2,5)$ symmetric Veronese matrix $W(x; b)$ has all six independent $2 \times 2$ minors proportional to $\Phi_4(x^3; b) = x^6 + 20bx^3 - 8b^2$ and $\det W = -4\Phi_4^2$, degenerating over a field ($\operatorname{char} \neq 2, 3$, $b \neq 0$) to rank~$1$ with closed eigenvector $v = (-x(x^3+4b),\, 2b - x^3,\, 3x^2)$ exactly on primitive $4$-torsion; and $\Gr(2,6)$ supplies the quintic division identity $32(u+b)^2\Phi_4 - 27u(u+4b)^3 = \widetilde{\psi}_5(u;b)$. Smooth extractions fold $241/241$ points through a $3$-isogeny on $E_7(\F_{271})$ and $101/101$ through a V\'elu $5$-isogeny on $E_7(\F_{1381})$, while prime-order $E_7(\F_{15607})$ and $E_7(\F_{p_{256}})$ retain full rank~$3$. We prove the all-degree fixed-point pole lock $m_{\mathrm{lock}}(d) = 2d - 1$ with locked kernel dimension $\binom{d-1}{2}$ for all $d \ge 2$ whenever $[2]M \neq \calO$ and $m \ge 2d - 1$ distinct non-fixed mirror orbits are sampled (verified for $d = 2, \dots, 6$), alongside the additive-control dimension $\binom{d}{2}$ and the $\Z_3$-orbifold shift-kernel ranks $12 d_{\mathrm{orb}} - 1$ and $6 d_{\mathrm{orb}} + 1$.
+\item \textbf{Exact Riemann--Roch Pl\"ucker Collapse on Elliptic Normal Curves and Cayley--Salmon $A_1$ Nodes (Section~\ref{sec:plucker}):} For $E_b \hookrightarrow \PP^{2k-1}$ by $\calL(2k\calO)$, the arithmetic-progression wedge family spans exactly $2k^2$ of the ambient $\binom{2k}{k}$ Pl\"ucker coordinates ($20 \to 18$, $70 \to 32$, $252 \to 50$), and we prove the matching Riemann--Roch ceiling $2k^2$ by a pole-order count. The $\Z_3$-graded canonical exterior-pairing anatomy gives $70 \to 45 \to 36$ with a $9$-dimensional radical supported exactly on the three multidegree blocks $(0,2,2), (1,1,2), (2,0,2)$ at ranks $3+3+3$, and $252 \to 66 \to 36$ with a totally isotropic $66$-dimensional self-pairing. Chained target-coupled fibers collapse $70 \to 35 \to 9$ and $252 \to 50 \to 11$ with verified linearly disjoint translates. Six-point zero-sums contract the unique plane conic to a single $A_1$ node of a Cayley--Salmon cubic surface in $\PP^3$ with vanishing gradient and Hessian rank exactly~$3$ ($5/5$), versus smooth $6/6$ conic rank on perturbation.
+\item \textbf{Buchsbaum--Eisenbud Pfaffian Resolutions, Semaev $S_5$ Character Blocks, and Non-Commutative B\"acklund--Darboux Lax Pairs (Section~\ref{sec:pfaffian}):} The $5 \times 5$ skew matrix $M_5(z; b)$ realizes the Buchsbaum--Eisenbud \cite{buchsbaum1977algebra} Gorenstein codimension-$3$ resolution of $E_b \subset \PP^4$, with signed sub-Pfaffians $(-q_5, q_4, -q_3, q_2, -q_1)$ and $M_5 \cdot (q_5, q_4, q_3, q_2, q_1)^{\!\top} = 0$ identically; ambient rank is $4$ and curve rank drops to $2$ ($40/40$). We prove the Semaev \cite{semaev2004summation} $S_5$ bipartite form factors through $\Sym^4(\F_p^3)$, capping its rank at $15$, verified sharp on a $9^5 = 59{,}049$-cell grid (a $3{,}936\times$ compression) and block-diagonalized by the $V_4 = E_b[2]$ character group into catalecticant ranks $(6,3,3,3)$ with zero cross terms, dropping to $(5,3,2,3)$ on $8$-torsion. The zero-$x$ form $S_4^{(y)}$ obeys the odd self-dual cubic syzygy $a_1(a_1 + 9b a_3)^2 = 27 a_3 (a_0 + b a_2)^2$, cutting $\Sym^3(\F_p^4)$ to a $\tau$-invariant $19$-dimensional hyperplane on which the skew-symmetric $\Res_{3,3}$ pairing necessarily drops to even rank $\le 18$, saturated at $18$. A $2 \times 2$ non-commutative Lax pair \cite{lax1968integrals} intertwines translation by $G$ with spectral nilpotence at $z^3 + b = 0$, Pell norm $U^2 - (z^3 + b)V^2$, and a four-term QRT biquadratic invariant \cite{quispel1989integrable}.
+\item \textbf{Unconditional Arithmetic and Geometric $S_L$ Monodromy and the Elliptic--Barnes Superfactorial Formula (Section~\ref{sec:monodromy}):} Combining Dedekind--Frobenius specialization \cite{dedekind1878congruenzen} with Jordan's transposition theorem \cite{jordan1870traite,wielandt1964finite} and a degree-$1$ parity argument, we certify both arithmetic and geometric monodromy $\Gal(F_L(X) - t\,/\,\F_p(t)) = \Gal(F_L(X) - t\,/\,\overline{\F_p}(t)) = S_L$ unconditionally by three explicit specializations for six strictly Morse targets of degree $8, 13, 16, 16, 16, 24$, including live $256$-bit windows, against four Ritt-imprimitive blocked controls. We prove and verify the Elliptic--Barnes superfactorial evaluation $F_L(x([K]G)) = (-1)^L \Psi_{K+L}! \,/\, (\psi_K^{2L+1} (\Psi_L!)^2 \Psi_{K-L-1}!)$ ($150/150$ on two fields) together with discriminant telescoping $\Disc(F_{L+1}) = \Disc(F_L) \cdot F_L(x([L+1]G))^2$ ($14/14$).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}); Computational Complexity (\texttt{cs.CC}); Symbolic Computation (\texttt{cs.SC}); Logic in Computer Science (\texttt{cs.LO}).
+
+% ==============================================================================
+\section{Introduction, Scope, and Relationship to Prior Work}
+\label{sec:intro}
+% ==============================================================================
+
+Elliptic curves of $j$-invariant zero \cite{silverman2009arithmetic},
+\begin{equation}
+\label{eq:Eb}
+E_b : y^2 = x^3 + b \qquad (b \in K^\times,\; \operatorname{char} K \neq 2, 3),
+\end{equation}
+carry the largest automorphism group in the Weierstrass family: over a field containing a primitive cube root of unity $\beta$, the group $\mu_6 = \langle \iota \rangle \times \langle \omega \rangle$ acts by
+\begin{equation}
+\label{eq:mu6}
+\iota(x, y) = (x, -y), \qquad \omega(x, y) = (\beta x, y), \qquad \beta^2 + \beta + 1 = 0 .
+\end{equation}
+This paper exploits \eqref{eq:mu6} in five directions that are ordinarily treated by unrelated machinery: read-once oblivious algebraic branching program width \cite{nisan1991lower,forbes2013quasipolynomial}, Grassmannian Pl\"ucker geometry of division polynomials, Riemann--Roch embeddings of elliptic normal curves \cite{mumford1966equations}, Gorenstein codimension-three Pfaffian resolutions \cite{buchsbaum1977algebra}, and the Galois monodromy of one-parameter polynomial families \cite{ritt1922prime,jordan1870traite}.
+
+Throughout, large-scale demonstrations specialize to the prime-order curve $E_7(\F_{p_{256}})$ of \cite{sec2_2010}, with
+\begin{equation}
+\label{eq:secp}
+p_{256} = 2^{256} - 2^{32} - 977 \equiv 7 \!\!\pmod{36}, \qquad n = \# E_7(\F_{p_{256}}) = p_{256} + 1 - a_{p_{256}},
+\end{equation}
+\begin{equation}
+\label{eq:ap}
+a_{p_{256}} = 432420386565659656852420866390673177327 \approx 1.27077 \sqrt{p_{256}} ,
+\end{equation}
+and $4 p_{256} = a_{p_{256}}^2 + 3 b_{\mathrm{Cor}}^2$ with $b_{\mathrm{Cor}} = 303414439467246543595250775667605759171$. All evaluation points are canonical generator multiples $[k]G$ for the standard base point $G$ of \cite{sec2_2010}, using two fixed mid-scale and full-scale scalars
+\begin{equation}
+\label{eq:kcanon}
+k_{140} = 2^{139} + 2^{69} + 17, \qquad k_{256} = 2^{255} - 2^{127} + 1009 .
+\end{equation}
+The showcase truncation parameters $H = 140$ (half-dimension $70$) and $L = 54$ ($6^{54} = 2^{139.588}$) are chosen as concrete $256$-bit stress tests at the largest width for which the full width-$(H{+}1)$ bilinear contraction and $70 \times 70$ Frobenius--Cauchy determinant run in under two seconds in pure Python. The $\F_{p_{256}}$-rational endomorphism $\omega$ of \eqref{eq:mu6} acts as $[\lambda]$ with $\lambda^2 + \lambda + 1 \equiv 0 \pmod n$ for the canonical GLV pair \cite{gallant2001glv}
+\begin{equation}
+\label{eq:glv}
+\beta = \mathtt{0x7AE9\ldots 01EE}, \qquad \lambda = \mathtt{0x5363\ldots BD72},
+\end{equation}
+fixed once and for all by the compatibility $[\lambda]G = \omega(G)$ (not by the arbitrary choice $3^{(p-1)/3}$, which yields $\beta^2$ and breaks every $\mu_6$ digit identity below). Smooth-torsion illustrations use $E_7(\F_{271})$ with $\#E = 3^5$, $E_7(\F_{1777})$, $E_7(\F_{1381})$ with $\#E = 3 \cdot 5^2 \cdot 19$, $E_7(\F_{73})$, and the prime-order control $E_7(\F_{15607})$ with $\#E = 15373$ and canonical generator $G_{15} = (1, 10488)$.
+
+\paragraph{Separation from Prior Work in This Series.}
+Several companion papers in this monograph series analyze neighbouring invariants of $E_b(\F_p)$, and we draw sharp boundaries with zero duplication of results.
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+\item \emph{Paper~I \cite{barton2026paper1}} bounds division-free resultant multiplication counts, average-case modular subset-sum mergers, and Semaev Kronecker power ranks $5 \cdot 3^{m-1}$ under cubic splitting over $\Z[u]/(u^3 - 7)$, together with pair-Pfaffian \emph{linear series dimensions} $2m + 2t - 4$. Here we instead prove that the Semaev $S_5$ bipartite form factors through the degree-$4$ Veronese $\Sym^4(\F_p^3)$ with universal rank ceiling $15$, block-diagonalize it by the $V_4 = E_b[2]$ character group into catalecticant blocks $(6,3,3,3)$, and exhibit the $8$-torsion drop to $(5,3,2,3)$; no rank of ours is a Kronecker power and no bound of ours is a multiplication count.
+\item \emph{Paper~II \cite{barton2026paper2}} uses $2 \times 4$ Pl\"ucker wedge pivots and row-incidence B\'ezoutian syzygies to evaluate $\Res_{4,4}$ in $26$ products, and proves rank-$\le 2$ displacement invariance for Cauchy and Loewner kernels under principal pivot transforms. Here the Pl\"ucker wedge is not a multiplication-saving pivot but the ambient $\Lambda^k \calL(2k\calO)$ of an elliptic normal embedding, and our rank-$2$ statement is a \emph{determinantal orbit} collapse ($2^k \to 2$ and $6^k \to 2$ on products of Frobenius--Cauchy determinants), not a displacement-rank invariance.
+\item \emph{Paper~XXI \cite{barton2026paper21}} proves all-order $\ROABP$ width \emph{lower} bounds of the form $7 \cdot 2^{H/2 - 3}$ for cubic pins and shared curve sections via high-digit multiplicity-grid covers, and separates scalar projections from curve sections. Here we establish the complementary \emph{upper} regime: for the signed zero-sum functional $\Lambda_H$ in the uniformizer $t = -x/y$ the commutative Toeplitz $\ROABP$ has width exactly $H + 1$, linear in $H$, because negation is $t \mapsto -t$ and every even power sum is sign-blind; the two results concern different functionals and do not interact.
+\item \emph{Paper~XXIX \cite{barton2026paper29}} studies Coppersmith-type lattice capacities for elliptic transition conics, the norm-$1$ Pell torus, M\"obius quartets, and a $15$-dimensional Semaev $S_3$ phase transition at $7/60$. Here the Pell form $U^2 - (z^3 + b)V^2$ arises as the \emph{spectral norm} of a $2 \times 2$ non-commutative B\"acklund--Darboux Lax pair, there is no lattice reduction anywhere in this manuscript, and our Semaev analysis is of $S_5$ and the zero-$x$ form $S_4^{(y)}$ rather than $S_3$.
+\item \emph{Paper~XXXI \cite{barton2026paper31}} develops $O(\log p)$ $p$-adic Coleman integrals against Kedlaya cohomology, hypergeometric Koenigs--Schr\"oder linearizers, order-free $K_6$ six-descent, level-$2$ theta ladders, and genus-$4$ Prym splitting. The present paper is purely characteristic-$p$ and purely finite-level: no $p$-adic lift, no theta null, no Prym variety, and no hypergeometric conjugacy occurs. The single shared object is the chord-slope cocycle used to evaluate $\zeta_p$, which here serves only as the degree-one power sum of the sigma expansion.
+\end{itemize}
+
+\paragraph{Certification Tiers and Scope.}
+We separate three tiers throughout. Tier~(i) comprises \emph{universal algebraic theorems}, proved over arbitrary commutative unital rings $R$ (or over $\N$) in six standalone Lean~4.37.1 leaves \cite{demoura2021lean4} with zero explicit imports (modulo the auto-imported \texttt{Init} prelude) whose axiom footprint is the literal empty list (Section~\ref{sec:verification}). Tier~(ii) comprises \emph{unconditional arithmetic and geometric theorems} proved in full in the text under stated hypotheses, namely Theorems~\ref{thm:evenblind}, \ref{thm:width}, \ref{thm:rank2}, \ref{thm:polelock}, \ref{thm:rr2k2}, \ref{thm:sym4}, \ref{thm:monodromy}, and \ref{thm:barnes}. Tier~(iii) comprises \emph{finite-field computational verifications} executed deterministically by the standalone stdlib-only verifier described in Section~\ref{sec:verification}. We make no claim about the asymptotic hardness of the discrete logarithm problem on prime-order $E_b(\F_p)$: every collapse below is either a bounded-rank statement about a \emph{structured} sub-family (arithmetic progressions, $\Z_3$-orbits, target-coupled fibers) or a smooth-torsion phenomenon that Section~\ref{sec:grass} shows is obstructed precisely on prime-order curves, where the relevant Veronese matrix retains full rank~$3$.
+
+% ==============================================================================
+\section{Linear-Width Weierstrass Sigma RO-ABPs and Frobenius--Cauchy Collapse}
+\label{sec:sigma}
+% ==============================================================================
+
+\subsection{The Uniformizer Cubic and the Sigma Expansion}
+
+Let $R$ be a commutative unital ring and let $t$ be the local parameter at $\calO$ on \eqref{eq:Eb} defined by $x = -t y$, that is $t = -x/y$.
+
+\begin{proposition}[Uniformizer Cubic]
+\label{prop:ucubic}
+On $E_b$ with $x = -ty$ the unit $u := t^2 x$ satisfies, identically in $R$,
+\begin{equation}
+\label{eq:ucubic}
+u^3 - u^2 + b\,t^6 = 0 .
+\end{equation}
+Consequently $x = u(t)/t^2$ and $y = -u(t)/t^3$, where $u(t) = 1 - b t^6 - 2b^2 t^{12} - \cdots \in R[[t^6]]$ is the unique solution of \eqref{eq:ucubic} with $u(0) = 1$.
+\end{proposition}
+
+\begin{proof}
+Substituting $x = -ty$ gives $u^3 - u^2 + b t^6 = t^6 x^3 - t^4 x^2 + b t^6 = t^6(x^3 + b) - t^4 x^2$. The curve equation replaces $x^3 + b$ by $y^2$, and $x = -ty$ gives $x^2 = t^2 y^2$, so $t^4 x^2 = t^6 y^2$ and the two terms cancel. Uniqueness of the unit root follows from Hensel's lemma applied to $\Phi(u) = u^3 - u^2 + bt^6$ at $u = 1$, where $\Phi'(1) = 1$ is a unit.
+\end{proof}
+
+Equation~\eqref{eq:ucubic} plays here the role that the Laurent expansion of the Weierstrass $\sigma$ and $\zeta$ functions plays over $\mathbb{C}$ \cite{whittaker1927course}: it is the only input needed to expand every element of the Riemann--Roch tower $\calL(m\calO)$ as a Laurent series in $t$: the even-index basis functions $x^j$ have expansion $u(t)^j t^{-2j}$ and the odd-index functions $x^{j-1}y$ have expansion $-u(t)^j t^{-2j-1}$.
+
+\begin{definition}[Point Power Sums]
+\label{def:powersums}
+Assume $E_b(\F_p)$ is non-anomalous, i.e., $p \nmid n := \# E_b(\F_p)$, and fix a truncation degree $D < p$. For $P = (x, y) \in E_b(\F_p) \setminus \{\calO\}$ let $c_{n-1}(P) \in \F_p$ be the accumulated chord-slope sum along any addition chain computing $[n - 1]P = -P$, and define the normalized chord-slope cocycle value
+\begin{equation}
+\label{eq:zetap}
+\zeta_p(P) := -\,\frac{c_{n-1}(P)}{n} \pmod p .
+\end{equation}
+Because $c_{n-1}(-P) = -c_{n-1}(P)$ and $p \nmid n$, this value is well defined (independent of the addition chain), satisfies $\zeta_p(-P) = -\zeta_p(P)$, and is the unique odd map obeying the chord-slope cocycle law $\zeta_p(P + P') = \zeta_p(P) + \zeta_p(P') + \lambda(P, P')$ whenever $P, P', P+P' \neq \calO$, where $\lambda(P, P')$ is the chord slope through $P$ and $P'$. Define $p_1(P) := \zeta_p(P)$ and, recursively for $2 \le d \le D$,
+\begin{align}
+p_{2j}(P) &:= x^j - [\,3 \mid j\,]\,[u^j]_{j/3} - \textstyle\sum_{r \ge 1,\; 2j - 6r \ge 2} [u^j]_r \, p_{2j - 6r}(P), \label{eq:pseven}\\
+p_{2j+1}(P) &:= -y\,x^{j-1} - \textstyle\sum_{r \ge 1,\; 2j + 1 - 6r \ge 1} [u^j]_r \, p_{2j+1-6r}(P), \label{eq:psodd}
+\end{align}
+where $[u^j]_r$ is the coefficient of $t^{6r}$ in $u(t)^j$. Set the truncated reciprocal exponential
+\begin{equation}
+\label{eq:phiP}
+\Phi_P(t) := \exp\!\left(-\sum_{r=1}^{D} \frac{p_r(P)}{r}\, t^r\right) \bmod t^{D+1} \;\in\; \F_p[t]/(t^{D+1}) .
+\end{equation}
+\end{definition}
+
+Writing $w_i = t(Z_i)^{-1}$ for the reciprocal uniformizer roots of an effective divisor $\sum_i [Z_i]$, Newton's identities $k c_k = -\sum_{r=1}^k c_{k-r} p_r$ show that \eqref{eq:phiP} is the degree-$D$ truncation of $\prod_i (1 - w_i t)$ (with $p_r = \sum_i w_i^r$, matching $p_2(P) = x = t^{-2} + O(t^4)$ and $p_3(P) = -y = t^{-3} + O(t^3)$). Evaluating \eqref{eq:zetap} takes $O(\log p)$ field operations via double-and-add for $[n-1]P = -P$, and along a doubling chain the cocycle obeys $\zeta_p([2]P) = 2\zeta_p(P) + \lambda(P, P)$, so a single $O(\log p)$ evaluation propagates to all $140$ powers $[2^j]G$ at $O(1)$ cost per step. Both the doubling law and the four-term chain law $\sum_{i} \zeta_p(P_i) = \zeta_p(Q) - \sum_j \lambda_j$ for $\sum_i P_i = Q$ are verified exactly (the latter across $100$ valid four-part decompositions, all $100$ giving distinct $S_1$ values, hence no representation-entropy collapse).
+
+\subsection{Even-Index Sign Blindness and Linear Width}
+
+\begin{theorem}[Even-Index Sign Blindness]
+\label{thm:evenblind}
+Assume $p \nmid \#E_b(\F_p)$ and $D < p$. Let $P_1, \dots, P_H, Q \in E_b(\F_p) \setminus \{\calO\}$ and $\varepsilon \in \{\pm 1\}^H$. Then
+\begin{equation}
+\label{eq:parity}
+p_r(\varepsilon_j P_j) = \varepsilon_j^{\,r} \, p_r(P_j) \qquad (1 \le r \le D),
+\end{equation}
+so the total power sums $p_r^{\mathrm{tot}}(\varepsilon) := p_r(-Q) + \sum_{j=1}^H \varepsilon_j^{\,r} p_r(P_j)$ are independent of $\varepsilon$ for every even $r$, and depend on $\varepsilon$ only through the linear forms $\sum_j \varepsilon_j p_r(P_j)$ for odd $r$. More generally, for $\mu_6$ digits $(s, c) \in \{\pm1\} \times \Z/3$ and $\lambda_\mu := s \beta^{2c}$,
+\begin{equation}
+\label{eq:mu6scale}
+p_r\bigl(s\,\omega^c(P)\bigr) = \lambda_\mu^{\,r}\, p_r(P) \qquad (1 \le r \le D).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Negation $\iota$ fixes $x$ and negates $y$, hence sends $t = -x/y$ to $-t$; the series $u(t) \in R[[t^6]]$ is therefore $\iota$-invariant. In \eqref{eq:pseven} every term is a polynomial in $x$ and the coefficients $[u^j]_r$, so $p_{2j}$ is $\iota$-invariant; in \eqref{eq:psodd} the leading term carries a single factor of $y$ and the recursion subtracts $\iota$-anti-invariant terms, so $p_{2j+1}$ is $\iota$-anti-invariant. For $r = 1$, $\zeta_p(-P) = -\zeta_p(P)$ by Definition~\ref{def:powersums}. This establishes \eqref{eq:parity}. For \eqref{eq:mu6scale}, under $\omega(x, y) = (\beta x, y)$ every chord slope scales as $\lambda(\omega(P), \omega(P')) = \beta^{-1}\lambda(P, P') = \beta^2 \lambda(P, P')$, whence $c_{n-1}(\omega(P)) = \beta^2 c_{n-1}(P)$ and $\zeta_p(\omega(P)) = \beta^2 \zeta_p(P)$ at $r = 1$. For $r \ge 2$, since $\beta^3 = 1$ one has $\beta^{2 \cdot 2j} = \beta^{j}$ matching the scaling $\beta^{cj}$ of $x^j$, and $\beta^{2(2j+1)} = \beta^{j - 1} \beta^{3}$ matching the scaling of $y x^{j-1}$. The sign factor $s$ enters $p_r$ to the power $r$ by \eqref{eq:parity}.
+\end{proof}
+
+\begin{definition}[Kernel Functional on $\calL((H+1)\calO)$]
+\label{def:kernel}
+Assume $p \nmid \#E_b(\F_p)$, $m \ge 1$, and $H = 2m < p$ (respectively $H + 2 < p$ when evaluating $\Lambda_{H+2}$). In the Riemann--Roch space $\calL((H+1)\calO) = \calL((2m+1)\calO)$, multiplying the $m$ odd-pole basis elements $\{x^{m-1-j} y : 0 \le j \le m - 1\}$ by $-t^{2m+1}$ yields the even power series $g_j(t) := t^{2j} u(t)^{m-j} \in t^{2j} + t^{2j+6}\F_p[[t^6]]$. Let $K_H(t) = 1 - \sum_{i=0}^{m-1} \alpha_i t^{2(m - i)} \in \F_p[t^2]$ be the unique monic-at-$t^0$ polynomial satisfying the unit-triangular linear system
+\begin{equation}
+\label{eq:KHsys}
+\bigl[t^H\bigr]\bigl(K_H(t)\, g_j(t)\bigr) = 0 \qquad (0 \le j \le m - 1) .
+\end{equation}
+For $P_1, \dots, P_H, Q \in E_b(\F_p) \setminus \{\calO\}$, define the truncated reciprocal generating series
+\begin{equation}
+\label{eq:Feps}
+F_\varepsilon(t) := \exp\!\left(-\sum_{r=1}^{H} \frac{p_r^{\mathrm{tot}}(\varepsilon)}{r}\, t^r\right) \bmod t^{H+1}
+\qquad\text{and}\qquad
+\Lambda_H(\varepsilon) := \bigl[t^H\bigr]\, K_H(t)\, F_\varepsilon(t) .
+\end{equation}
+\end{definition}
+
+When $\sum_{j=1}^{H} \varepsilon_j P_j = Q$, Abel--Jacobi gives a nonzero $f \in \calL((H+1)\calO)$ with divisor of zeros $\sum_{j=1}^{H}[\varepsilon_j P_j] + [-Q]$ and pole order $2m + 1$ at $\calO$. After scalar normalization, $-t^{2m+1} f(t) = F_\varepsilon(t) + O(t^{H+1})$ has its odd-power part supported on $\{t^{2m+1} x^j : 0 \le j \le m\} \subset t\,\F_p[[t^2]]$ and its even-power part in $\operatorname{span}_{\F_p}\{g_0(t), \dots, g_{m-1}(t)\}$. Since $K_H(t) \in \F_p[t^2]$, \eqref{eq:KHsys} forces $\Lambda_H(\varepsilon) = [t^H](K_H F_\varepsilon) = 0$ at every zero-sum witness (and identically for $\Lambda_{H+2}(\varepsilon)$ with the degree-$(H+2)$ kernel $K_{H+2}$).
+
+\begin{theorem}[Linear Width $H + 1$ Across All Prefix Cuts]
+\label{thm:width}
+Assume $p \nmid \#E_b(\F_p)$, $H = 2m < p$, and $P_1, \dots, P_H, Q \in E_b(\F_p) \setminus \{\calO\}$. For any prefix cut $A_r = \{1, \dots, r\}$ and $B_r = \{r+1, \dots, H\}$ ($0 \le r \le H$),
+\begin{equation}
+\label{eq:bilin}
+\Lambda_H(\varepsilon) = \sum_{k=0}^{H} U_k^{(r)}(\varepsilon|_{A_r})\, V_{H-k}^{(r)}(\varepsilon|_{B_r}),
+\qquad
+\begin{aligned}
+U^{(r)} &= K_H \cdot \Phi_{-Q} \cdot \textstyle\prod_{j \in A_r} \Phi_{\varepsilon_j P_j},\\
+V^{(r)} &= \textstyle\prod_{j \in B_r} \Phi_{\varepsilon_j P_j},
+\end{aligned}
+\end{equation}
+truncated at degree $H$. Hence the partition matrix of $\Lambda_H$ across every prefix cut $(A_r, B_r)$ has rank at most $H + 1 = 2m + 1$, and the associated commutative Toeplitz read-once oblivious algebraic branching program has width at most $H + 1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:evenblind}, the even part of $-\sum_{r=1}^H p_r^{\mathrm{tot}}(\varepsilon) t^r / r$ is independent of $\varepsilon$ and the odd part splits additively across $j$, so $F_\varepsilon = \Phi_{-Q} \prod_{j=1}^H \Phi_{\varepsilon_j P_j} \bmod t^{H+1}$ factors cleanly across any prefix cut $(A_r, B_r)$. Equation~\eqref{eq:bilin} is the degree-$H$ coefficient of a product of two degree-$H$ truncated series, pairing $(U_0^{(r)}, \dots, U_H^{(r)})$ against $(V_H^{(r)}, \dots, V_0^{(r)})$ of length $H + 1$. Thus every prefix partition matrix has rank at most $H + 1$, which characterizes $\ROABP$ width by Forbes--Shpilka \cite{forbes2013quasipolynomial} following Nisan's partition-rank method \cite{nisan1991lower}.
+\end{proof}
+
+The rank bound of Theorem~\ref{thm:width} is sharp whenever $2^m \ge 2m + 1$. Table~\ref{tab:roabp} records the exact $2^m \times 2^m$ partition-matrix ranks, the count of vanishing entries, and the rank of the auxiliary difference matrix $\Delta_Q(i,j) = x(L_i) - x(Q - R_j)$, which is structurally of the form $a_i - b_j$ and therefore has rank exactly $2$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact partition-matrix ranks for the sigma functional $\Lambda_{2m}$. All entries are from the verification receipt. The ceiling $\min(2^m, 2m+1)$ of Theorem~\ref{thm:width} is attained in every case.}
+\label{tab:roabp}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Field & $m$ & $\dim = 2^m$ & $\rk \Lambda_{2m}$ & $\min(2^m, 2m{+}1)$ & $\rk \Delta_Q$ \\
+\midrule
+$\F_{15607}$   & $2$ & $4$  & $4$  & $4$  & $2$ \\
+$\F_{15607}$   & $3$ & $8$  & $7$  & $7$  & $2$ \\
+$\F_{15607}$   & $4$ & $16$ & $9$  & $9$  & $2$ \\
+$\F_{15607}$   & $5$ & $32$ & $11$ & $11$ & $2$ \\
+$\F_{p_{256}}$ & $5$ & $32$ & $11$ & $11$ & --- \\
+$\F_{p_{256}}$ & $6$ & $64$ & $13$ & $13$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $H = 140$ on $E_7(\F_{p_{256}})$ the factorization \eqref{eq:bilin} is verified directly at width $141$: for ten independent sign vectors the bilinear contraction of the two length-$141$ coefficient vectors reproduces the direct evaluation of $\Lambda_{140}$ in all $10$ cases, and all $10$ non-witness evaluations are nonzero. At the witness sign vector both $\Lambda_{140}$ and $\Lambda_{142}$ vanish. Replacing $\{\pm1\}$ by the full $\mu_6$ digit alphabet and using \eqref{eq:mu6scale}, the $L = 4$ digit problem has $6^2 = 36$ half-states and exact partition rank $5$; at $L = 54$ the width is $55$ while the digit alphabet realizes $6^{54} = 2^{139.588}$ strings, and $\Lambda_{54} = \Lambda_{56} = 0$ holds exactly at the witness. Constant-width block variants at $W = 3, 5, 7$ are verified on the full $256$-bit scalar $k_{256}$ of \eqref{eq:kcanon}.
+
+\subsection{Frobenius--Cauchy Determinants and Universal Rank-\texorpdfstring{$2$}{2} Collapse}
+
+Fix $P_1, \dots, P_k, R_1, \dots, R_k, Q = (x_Q, y_Q) \in E_b(\F_p) \setminus \{\calO\}$ satisfying the abscissa-disjointness conditions $x(P_r) \neq x(R_s)$, $x(P_r) \neq x_Q$, and $x(R_s) \neq x_Q$ for all $r, s$ (and for the $\mu_6$-orbifold form below, $y(P_r)^2 \neq y(R_s)^2$, $y(P_r)^2 \neq y_Q^2$, and $y(R_s)^2 \neq y_Q^2$). Following the elliptic determinant tradition of Frobenius and Stickelberger \cite{frobenius1880addition} and Appell \cite{appell1884fonctions}, set
+\begin{equation}
+\label{eq:fc}
+H_{rs} = \frac{1}{x(P_r) - x(R_s)},\quad
+u_r = \frac{1}{x_Q - x(P_r)},\quad
+v_s = \frac{1}{x(R_s) - x_Q},
+\end{equation}
+\begin{equation}
+\label{eq:fcmat}
+M(\sigma, \tau)_{rs} = \bigl(\sigma_r\, y(P_r) u_r + \tau_s\, y(R_s) v_s\bigr) H_{rs} - y_Q\, u_r v_s .
+\end{equation}
+
+\begin{theorem}[Universal Rank-$2$ Ceiling, $\mu_6$ Clearing, and $2 \times 2$ Determinant Laws]
+\label{thm:rank2}
+Over any commutative unital ring, every $3 \times 3$ minor of the matrix $\bigl[\,F_i G_j (X_i - Y_j)\,\bigr]$ vanishes identically; consequently any matrix of that shape has rank at most $2$. Moreover, on $E_b$ the $\mu_6$-cleared cross denominator factors without inversions,
+\begin{equation}
+\label{eq:z3clear}
+(\beta x_P - x_R)\bigl(\beta^2 x_P^2 + \beta x_P x_R + x_R^2\bigr) = y_P^2 - y_R^2 \qquad (\beta^3 = 1),
+\end{equation}
+and for $2 \times 2$ matrices $S$ and diagonal $D = \mathrm{diag}(d_1, d_2)$ both the matrix determinant lemma
+$\det(S - y_Q\, u v^{\!\top}) = \det S - y_Q\, v^{\!\top} \adj(S)\, u$
+and the squared-Sylvester identity
+$\det\bigl((S + I)D\bigr)\det\bigl((S - I)D\bigr) = \det(D)^2 \det(S^2 - I)$
+hold identically.
+\end{theorem}
+
+\begin{proof}
+Write $A_{ij} = F_i G_j (X_i - Y_j) = F_i G_j X_i - F_i G_j Y_j$. Thus $A = \mathrm{diag}(F_i X_i)\,\mathbf{1}\mathbf{1}^{\!\top}\mathrm{diag}(G_j) - \mathrm{diag}(F_i)\,\mathbf{1}\mathbf{1}^{\!\top}\mathrm{diag}(G_j Y_j)$ is a difference of two rank-one matrices conjugated by diagonals, hence all $3 \times 3$ minors vanish identically as polynomials in the $4n$ indeterminates. Identity~\eqref{eq:z3clear} follows from $(\beta x_P)^3 = x_P^3$ and the curve equation: the left side telescopes to $\beta^3 x_P^3 - x_R^3 = x_P^3 - x_R^3 = (y_P^2 - b) - (y_R^2 - b)$. The two $2 \times 2$ determinant identities follow by direct polynomial expansion.
+\end{proof}
+
+By the classical Frobenius--Stickelberger elliptic Cauchy determinant formula \cite{frobenius1880addition} (divisor comparison on $E_b$), $\det M(\sigma, \tau)$ evaluates to a ratio of Weierstrass $\sigma_{\mathrm{W}}$-products whose unique zero-sum factor is $\sigma_{\mathrm{W}}\bigl(Q - A_\sigma - B_\tau\bigr)$ with $A_\sigma = \sum_r \sigma_r P_r$ and $B_\tau = \sum_s \tau_s R_s$. Taking the $\Z_2$ twin product $P_R(\sigma, \tau) = \det M(\sigma, \tau)\det M(\sigma, -\tau)$ pairs $\sigma_{\mathrm{W}}(Q - A_\sigma - B_\tau)\sigma_{\mathrm{W}}(Q - A_\sigma + B_\tau)$ into $x(Q - A_\sigma) - x(B_\tau)$ while cancelling the cross-terms $\prod_{r,s} \sigma_{\mathrm{W}}(\sigma_r P_r \mp \tau_s R_s)$ into $(\sigma, \tau)$-independent abscissa factors, leaving the separable-difference shape $F_\sigma G_\tau\bigl(x(Q - A_\sigma) - x(B_\tau)\bigr)$ (and analogously $\widetilde{F}_\varepsilon \widetilde{G}_\eta\bigl(x(Q - A_\varepsilon)^3 - x(B_\eta)^3\bigr)$ for the $\mu_6$ six-fold product $\prod_{\zeta \in \mu_6}\det M(\varepsilon, \zeta\cdot\eta)$ via \eqref{eq:z3clear}). Theorem~\ref{thm:rank2} proves the universal rank-$\le 2$ ceiling for any matrix of this shape (while Lean formalizes Theorem~\ref{thm:rank2} and the $k = 1$ collinearity, $-Q$ rejection, and $\beta$-scaling laws); Table~\ref{tab:fc} verifies computationally that the $k \times k$ orbit products attain exact rank~$2$ across all six $\Z_2$ and $\mu_6$ instances.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Frobenius--Cauchy determinant orbit collapses. Every full determinant matrix has maximal rank and exactly one vanishing entry (at the witness); every orbit product collapses to the universal ceiling~$2$ of Theorem~\ref{thm:rank2}.}
+\label{tab:fc}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Orbit group & Field & $\dim$ & $\rk \det M$ & zeros & $\rk$ orbit product \\
+\midrule
+$\Z_2$, $k = 2$  & $\F_{15607}$   & $4$   & $4$   & $1$ & $2$ \\
+$\Z_2$, $k = 3$  & $\F_{15607}$   & $8$   & $8$   & $1$ & $2$ \\
+$\Z_2$, $k = 4$  & $\F_{15607}$   & $16$  & $16$  & $1$ & $2$ \\
+$\mu_6$, $k = 2$ & $\F_{15607}$   & $36$  & $36$  & $1$ & $2$ \\
+$\mu_6$, $k = 2$ & $\F_{p_{256}}$ & $36$  & $36$  & $1$ & $2$ \\
+$\mu_6$, $k = 3$ & $\F_{15607}$   & $216$ & $216$ & $1$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In all six instances of Table~\ref{tab:fc} the full determinant matrix has exactly one vanishing entry, located at the unique witness pair; in all $\Z_2$ instances the $k \times k$ matrix determinant lemma $y_Q\, v^{\!\top} S^{-1} u = 1$ (generalizing the $2 \times 2$ identity of Theorem~\ref{thm:rank2} whenever $\det S \neq 0$) holds exactly there, the curve automorphism $\omega$ scales $\det M$ by $\beta^{k \bmod 3}$, and replacing $Q$ by $-Q$ makes the witness determinant nonzero. At live $256$-bit scale we verify the $70 \times 70$ determinant vanishing at the $H = 140$ witness with $-Q$ rejection, a $36 \times 36$ $\Z_3$-orbifold determinant on a two-dimensional GLV scalar with $72$ zero-free $\mu_6$ base-$2$ digits, and a $65 \times 65$ $\Z_3$-orbifold determinant on $130$ $\mu_6$ digits of the full $256$-bit scalar $k_{256}$ decomposed by \eqref{eq:glv}. Finally, the higher odd channels $\zeta_p$ and $-x^{k-1} y / (2k+1)$ for $k = 1, \dots, 4$ form a Vandermonde-type system of exact rank $5$ out of $5$ on $E_7(\F_{15607})$, confirming that the odd-channel tower does not degenerate.
+
+% ==============================================================================
+\section{Universal Grassmannian-Division Folding and the Pole Lock}
+\label{sec:grass}
+% ==============================================================================
+
+\subsection{The \texorpdfstring{$\Gr(2, d+1)$}{Gr(2, d+1)} Antisymmetric Vandermonde Hierarchy}
+
+For a family of pairs $(a_i, b_i)$ and $d \ge 2$, let $W_d$ be the matrix whose $i$-th row lists the Pl\"ucker coordinates $a_i^{r} b_i^{s} - a_i^{s} b_i^{r}$ over $0 \le r < s \le d$, so $W_d$ has $\binom{d+1}{2}$ columns. Taking $(a_i, b_i) = \bigl(x(P_i), x(M - P_i)\bigr)$ for a mirror-symmetric chain produces a sharply graded kernel hierarchy, whereas arbitrary pairs produce none. On $E_7(\F_{15607})$ with $30$ mirror pairs drawn from the chain $[1]G, \dots, [60]G$ the kernel dimensions for $d = 2, \dots, 6$ are exactly $[0, 1, 3, 6, 10] = \bigl[\binom{d-1}{2}\bigr]$, for $30$ arbitrary pairs they are $[0,0,0,0,0]$, and for the additive control $(i, 61-i)$ they are $[1, 3, 6, 10, 15] = \bigl[\binom{d}{2}\bigr]$.
+
+\subsection{Closed-Form Division Matrices in \texorpdfstring{$\Gr(2,4)$, $\Gr(2,5)$, and $\Gr(2,6)$}{Gr(2,4), Gr(2,5), and Gr(2,6)}}
+
+\begin{theorem}[Division Folding Identities]
+\label{thm:division}
+Let $R$ be a commutative unital ring, $b, x \in R$, $u = x^3$, and set
+$\Phi_4(u; b) = u^2 + 20bu - 8b^2$ and $\psi_3(x; b) = 3x(x^3 + 4b)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{($\Gr(2,4)$ decomposability.)} For the Vieta--Pl\"ucker bivector
+$\lambda = (-4bx,\, -4b,\, x^2,\, -3x^2,\, -2x,\, 1) \in \Lambda^2 R^4$
+indexed by $(01), (02), (03), (12), (13), (23)$, the Pfaffian of the associated $4 \times 4$ skew matrix $A_\lambda$ satisfies
+$\Pf(A_\lambda) = \lambda_{01}\lambda_{23} - \lambda_{02}\lambda_{13} + \lambda_{03}\lambda_{12} = -\psi_3(x; b)$.
+Thus $\lambda$ is decomposable (defines a point of $\Gr(2,4)$) precisely when $\psi_3(x; b) = 0$. Separately, for any $2 \times 4$ matrix with columns $(p_i, q_i)^{\!\top}$, its $2 \times 2$ minors $\pi_{ij} = p_i q_j - p_j q_i$ obey the three-term Pl\"ucker syzygy $\pi_{01}\pi_{23} - \pi_{02}\pi_{13} + \pi_{03}\pi_{12} = 0$ identically.
+\item \emph{($\Gr(2,5)$ Veronese matrix.)} For the symmetric matrix
+\begin{equation}
+\label{eq:Wmat}
+W(x;b) = \begin{pmatrix}
+8b(2b - u) & -12bx^2 & -2x(u + 4b)\\
+-12bx^2 & x(u + 4b) & 2(2b - u)\\
+-2x(u + 4b) & 2(2b - u) & 6x^2
+\end{pmatrix},
+\end{equation}
+all six independent $2 \times 2$ minors (the six distinct entries of the symmetric adjugate) are $\Phi_4$ times a monomial:
+\begin{align*}
+W_{11}W_{22} - W_{12}^2 &= 2\Phi_4, & W_{00}W_{11} - W_{01}^2 &= -8bx\Phi_4,\\
+W_{00}W_{22} - W_{02}^2 &= -4x^2\Phi_4, & W_{01}W_{22} - W_{02}W_{12} &= -4x\Phi_4,\\
+W_{01}W_{12} - W_{11}W_{02} &= 2x^2\Phi_4, & W_{00}W_{12} - W_{01}W_{02} &= -8b\Phi_4,
+\end{align*}
+and $\det W = -4\,\Phi_4(u;b)^2$.
+\item \emph{(Rank-one degeneration on primitive $4$-torsion.)} With $v = \bigl(-x(u+4b),\, 2b - u,\, 3x^2\bigr)$ one has
+$2\,v_i v_j - 3x^2 W_{ij} \in \{0\} \cup \{-\Phi_4,\, 2x\Phi_4,\, 2x^2\Phi_4\}$ entrywise over $R$. Over a field $K$ with $\operatorname{char} K \neq 2, 3$ and $b \in K^\times$, $2\,v v^{\!\top} = 3x^2 W$ holds precisely when $\Phi_4(x^3; b) = 0$ (which forces $x \neq 0$ since $\Phi_4(0; b) = -8b^2 \neq 0$ and excludes $2$-torsion where $x^3 = -b$ gives $\Phi_4(-b; b) = -27b^2 \neq 0$), so $W$ has rank~$1$ on points of exact order~$4$ and rank~$3$ otherwise.
+\item \emph{($\Gr(2,6)$ quintic division identity.)} Identically in $u$ and $b$,
+\begin{equation}
+\label{eq:psi5}
+32(u + b)^2\,\Phi_4(u;b) - 27u(u + 4b)^3 = 5u^4 + 380bu^3 - 240b^2u^2 - 1600b^3u - 256b^4 ,
+\end{equation}
+whose right side is $\widetilde\psi_5(u; b)$, the $x$-cubed reduction of the fifth division polynomial of $E_b$.
+\end{enumerate}
+\end{theorem}
+
+All four parts are polynomial identities in $R[x, b]$ and $R[u, b]$ and are machine-checked in Lean over an arbitrary commutative ring by normal-form reflection; part~(ii) is verified numerically for all $b \in \{1, 3, 7, 11\}$ and $x \in \{5, 19, 103\}$ as a sanity cross-check, as is part~(i).
+
+Theorem~\ref{thm:division} turns torsion detection into a rank computation and simultaneously extracts the isogeny. On $E_7(\F_{271})$, whose group order is $3^5$, the $3$-torsion abscissa $x_{M_3}$ satisfies $\Pf(A_{M_3}) = 0$ and $\rk A_{M_3} = 2$; since a rank-$2$ skew matrix is $p q^{\!\top} - q p^{\!\top}$, any two independent rows recover the Pl\"ucker line, and the resulting ratio $g_3 = P_3/Q_3$ of cubics in $x$ satisfies $g_3(x(P)) = g_3(x(P + M_3))$ on all $241$ of $241$ admissible points. On $E_7(\F_{1777})$ the $4$-torsion abscissa $x_{M_4} = 60$ gives $\rk W = 1$, $\det W = 0$, and the closed eigenvector identity $2vv^{\!\top} = 3x^2 W$ entrywise. On $E_7(\F_{1381})$, with group order $3 \cdot 5^2 \cdot 19$, the V\'elu \cite{velu1971isogenies} $5$-isogeny abscissa
+\begin{equation}
+\label{eq:velu}
+\varphi_5(x) = x + \sum_{T \in \{M_5, [2]M_5\}} \Bigl(\frac{6 x_T^2}{x - x_T} + \frac{4(x_T^3 + b)}{(x - x_T)^2}\Bigr)
+\end{equation}
+folds $101$ of $101$ tested points. On the prime-order curves $E_7(\F_{15607})$ and $E_7(\F_{p_{256}})$ the matrix $W$ retains full rank $3$ and $\widetilde\psi_5(x(Q)^3) \neq 0$, so none of the smooth-torsion mechanisms applies: the folding hierarchy is a torsion phenomenon, not a generic one.
+
+\subsection{The All-Degree Fixed-Point Pole Lock}
+
+\begin{theorem}[Dihedral Orbit Invariance and All-Degree Pole Lock]
+\label{thm:polelock}
+Let $E_b$ be defined over a field $K$ with $\operatorname{char} K \neq 2, 3$ and $b \in K^\times$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Dihedral translation orbit.)} Let $g$ be any function on an abelian group invariant under $P \mapsto -P$ and under the mirror $P \mapsto M - P$. Then $g(P + [k]M) = g(P)$ for every $k \in \N$. In particular, for $M$ of finite order, any nonconstant rational $g \in K(E_b)$ with both symmetries factors through $E_b \to E_b / \langle M \rangle$ and satisfies $2\operatorname{ord}(M) \mid \deg(g)$.
+\item \emph{(All-degree mirror Vandermonde pole lock.)} Fix $d \ge 2$ and a mirror point $M \in E_b(K)$ with $[2]M \neq \calO$. Let $P_1, \dots, P_m \in E_b(K) \setminus \{\calO, M\}$ satisfy $[2]P_i \neq M$ for every $i$, and suppose the $m$ sample points lie in $m$ pairwise distinct unordered mirror orbits $\{P_i, M - P_i\}$ (for the first $2d - 1$ multiples $P_i = [i]G$, this holds whenever $\operatorname{ord}(G) \ge 2d$ and $M \notin \{[1]G, [2]G, \dots, [4d - 2]G\}$). Then for $(a_i, b_i) = \bigl(x(P_i), x(M - P_i)\bigr)$ the kernel dimension of $W_d$ stabilizes at
+\begin{equation}
+\label{eq:lockdim}
+\dim \ker W_d = \binom{d-1}{2} = \frac{(d-1)(d-2)}{2}
+\end{equation}
+precisely when $m \ge m_{\mathrm{lock}}(d) := 2d - 1$, while $\dim \ker W_d \ge \binom{d+1}{2} - m > \binom{d-1}{2}$ for $m < 2d - 1$.
+\item \emph{(Linear and $2$-torsion controls.)} For any family of $m \ge d$ pairwise distinct unordered pairs $\{a_i, b_i\}$ ($a_i \neq b_i$) lying on a fixed affine line $a_i + b_i = c$, one has $\dim \ker W_d = \binom{d}{2}$; the same dimension $\binom{d}{2}$ arises on $E_b$ whenever $M \in E_b[2] \setminus \{\calO\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), induct on $k$: the base case $k = 0$ is immediate, and for the step $P + [k+1]M = M - (-(P + [k]M))$, applying mirror invariance, negation invariance, and the inductive hypothesis yields $g(P + [k+1]M) = g(P)$.
+
+For~(2), a vector $c = (c_{rs})_{0 \le r < s \le d} \in K^{\binom{d+1}{2}}$ lies in $\ker W_d$ if and only if the antisymmetric polynomial $F_c(a, b) = \sum_{0 \le r < s \le d} c_{rs}(a^r b^s - a^s b^r)$ vanishes at $(a_i, b_i)$ for $1 \le i \le m$. Every antisymmetric polynomial of bidegree $\le (d, d)$ factors uniquely as $F_c(a, b) = (a - b)\,\widetilde{S}_c(a+b, ab)$, where $\widetilde{S}_c(s, p) \in K[s, p]$ has total degree $\le d - 1$ in $(s, p)$ (a vector space of dimension $\binom{d+1}{2}$). For each $i$, $a_i - b_i = x(P_i) - x(M - P_i) \neq 0$ because $[2]P_i \neq M$ and $M \neq \calO$, so $c \in \ker W_d$ if and only if $\widetilde{S}_c(s_i, p_i) = 0$ for $1 \le i \le m$, where $s_i = x(P_i) + x(M - P_i)$ and $p_i = x(P_i)x(M - P_i)$. By the chord-slope Vieta relation (Lean Leaf~\textsf{G}, Theorem~1), every point $(s_i, p_i)$ lies on the plane conic
+\begin{equation}
+\label{eq:vietaconic}
+C_M(s, p) := (p - x_M s)^2 - 4 x_M^2 p - 4b(s + x_M) = 0 .
+\end{equation}
+The symmetric $3 \times 3$ matrix of the projective closure $\overline{C}_M \subset \PP^2$ in coordinates $(s, p, 1)$ has determinant $-4(x_M^3 + b)^2 = -4 y_M^4$, which is nonzero because $\operatorname{char} K \neq 2$ and $[2]M \neq \calO$; hence $C_M$ is smooth and absolutely irreducible of degree~$2$. Consequently $\widetilde{S}_c$ vanishes identically on $C_M$ if and only if $C_M \mid \widetilde{S}_c$, i.e., $\widetilde{S}_c = C_M \cdot U$ with $\deg U \le d - 3$, a subspace of dimension $\binom{d-1}{2}$ (taking $\binom{1}{2} = 0$ at $d = 2$). The quotient image in $K[C_M]$ therefore has exact dimension $\binom{d+1}{2} - \binom{d-1}{2} = 2d - 1$. (Equivalently, pulling back to $E_b$, every $a^r b^s - a^s b^r$ lies in the $\iota_M$-anti-invariant eigenspace of $\calL(2d\calO + 2dM)$, whose dimension over $E_b/\langle\iota_M\rangle \cong \PP^1$ is $4d - (2d + 1) = 2d - 1$.)
+
+Moreover, the map $\{P, M - P\} \mapsto (s(P), p(P)) \in C_M(K)$ is injective on mirror orbits: if $\{x(P), x(M-P)\} = \{x(P'), x(M-P')\}$, replacing $P'$ by $M - P'$ if necessary gives $x(P') = x(P)$ and $x(M - P') = x(M - P)$; then $P' = P$ or $P' = -P$, and in the latter case $x(M + P) = x(M - P)$ forces either $[2]P = \calO$ (so $P' = P$) or $[2]M = \calO$ (excluded). Thus $m$ distinct mirror orbits produce $m$ distinct points $(s_i, p_i) \in C_M(K)$. By B\'ezout's theorem, any $\widetilde{S}_c$ of degree $\le d - 1$ not divisible by the irreducible conic $C_M$ meets $\overline{C}_M$ in at most $2(d - 1) = 2d - 2$ points. Hence for $m \ge 2d - 1$ every $c \in \ker W_d$ satisfies $C_M \mid \widetilde{S}_c$, forcing $\dim \ker W_d = \binom{d-1}{2}$, whereas for $m < 2d - 1$ one has $\rk W_d \le m < 2d - 1$ and $\dim \ker W_d \ge \binom{d+1}{2} - m > \binom{d-1}{2}$.
+
+For~(3), replacing the irreducible conic $C_M$ by the line $s - c = 0$ replaces multiples of $C_M$ by multiples of $s - c$, giving ideal kernel dimension $\binom{(d-2)+2}{2} = \binom{d}{2}$ and rank $\binom{d+1}{2} - \binom{d}{2} = d$ once $m \ge d$. When $M \in E_b[2] \setminus \{\calO\}$ ($x_M^3 + b = 0$), \eqref{eq:vietaconic} degenerates to the double line $(p - x_M s - 2x_M^2)^2 = 0$, whose reduced linear factor again gives kernel dimension $\binom{d}{2}$.
+\end{proof}
+
+Lean Leaf~\textsf{G} Theorem~4 formalizes the dihedral orbit law of Part~(1) together with the cleared-denominator natural-number identity $(k+3)(k+2) = (k+1)k + 2(2k+3)$ (which is $2\binom{d+1}{2} = 2\binom{d-1}{2} + 2(2d-1)$ at $k = d - 2$). The threshold $m_{\mathrm{lock}}(d) = 2d - 1$ is attained exactly, and the dimension never moves afterwards, on both $\F_{15607}$ and $\F_{p_{256}}$ for all $d = 2, \dots, 6$: the observed pairs $(m_{\mathrm{lock}}, \dim \ker)$ are $(3, 0), (5, 1), (7, 3), (9, 6), (11, 10)$, identical on the two fields, with all later row counts up to $13$ holding the locked dimension. Separately, the $\Z_3$-orbifold shift kernel built from $\prod_{r < d_{\mathrm{orb}}}\bigl(x(P \pm S)^3 - u_r\bigr)$ with cleared denominators $(x(P) - x(S))^{6 d_{\mathrm{orb}}}$ has rank exactly $12 d_{\mathrm{orb}} - 1$, giving $[11, 23]$ for $d_{\mathrm{orb}} = 1, 2$, while its $y$-symmetrization has rank exactly $6 d_{\mathrm{orb}} + 1$, giving $[7, 13]$, again identically on both fields. The arithmetic block sums $(4 d_{\mathrm{orb}} + 1) + (4 d_{\mathrm{orb}} - 1) + (4 d_{\mathrm{orb}} - 1) = 12 d_{\mathrm{orb}} - 1$ and $(2 d_{\mathrm{orb}} + 1) + 2 d_{\mathrm{orb}} + 2 d_{\mathrm{orb}} = 6 d_{\mathrm{orb}} + 1$ are verified as ring identities in Lean Leaf~\textsf{G} Theorem~4.
+
+% ==============================================================================
+\section{Riemann--Roch Pl\"ucker Collapse and Cayley--Salmon \texorpdfstring{$A_1$}{A1} Nodes}
+\label{sec:plucker}
+% ==============================================================================
+
+\subsection{Elliptic Normal Embeddings and the Nine-Quadric Ideal}
+
+For $k \ge 2$ let $\varphi_{2k} : E_b \hookrightarrow \PP^{2k-1}$ be the complete embedding by $\calL(2k\calO)$, with the ordered basis of length $2k$ interleaved by pole order at $\calO$,
+\begin{equation}
+\label{eq:phibasis}
+\varphi_{2k}(P) = \bigl(1,\, x,\, y,\, x^2,\, xy,\, \dots,\, x^{k-1},\, x^{k-2}y,\, x^k\bigr),
+\end{equation}
+whose coordinate pole orders at $\calO$ are $(0,\, 2,\, 3,\, 4,\, 5,\, \dots,\, 2k-2,\, 2k-1,\, 2k)$, all bounded by $2k$. For $k = 3$ this is the degree-$6$ elliptic normal sextic in $\PP^5$ with coordinates $(z_0, \dots, z_5) = (1, x, y, x^2, xy, x^3)$.
+
+\begin{proposition}[Nine-Quadric Ideal]
+\label{prop:9quads}
+The homogeneous ideal of $\varphi_6(E_b) \subset \PP^5$ is generated by nine quadrics,
+\begin{equation}
+\label{eq:9q}
+\begin{aligned}
+&z_0 z_3 - z_1^2,\quad z_0 z_4 - z_1 z_2,\quad z_0 z_5 - z_1 z_3,\quad
+z_1 z_4 - z_2 z_3,\quad z_1 z_5 - z_3^2,\\
+&z_2 z_5 - z_3 z_4,\quad z_2^2 - z_0 z_5 - b z_0^2,\quad
+z_2 z_4 - z_1 z_5 - b z_0 z_1,\quad z_4^2 - z_3 z_5 - b z_0 z_3 ,
+\end{aligned}
+\end{equation}
+all of which vanish identically on \eqref{eq:phibasis}. Since $\deg \calL(6\calO) = 6 \ge 4$, the homogeneous ideal is cut out by quadrics in accordance with Mumford's theorem that a complete linear system of degree $\ge 4$ on an elliptic curve (and the fourth or higher power of an ample line bundle on an abelian variety \cite{mumford1966equations}) is quadratically generated; here $\dim I_2(\varphi_6(E_b)) = \binom{7}{2} - h^0(12\calO) = 21 - 12 = 9$, and the nine quadrics in \eqref{eq:9q} are linearly independent by their distinct leading monomials. Moreover $x + \beta x + \beta^2 x = 0$ for every primitive cube root $\beta$, so the $\Z_3$-orbit sum annihilates the index-$1$ abscissa coordinate $z_1 = x$ (and similarly $z_3 = x^2$ and $z_4 = xy$).
+\end{proposition}
+
+All nine quadrics vanish on $200$ of $200$ consecutive generator multiples of $E_7(\F_{p_{256}})$.
+
+\subsection{The Exact \texorpdfstring{$\binom{2k}{k} \to 2k^2$}{C(2k,k) to 2k\texttwosuperior} Collapse}
+
+\begin{theorem}[Riemann--Roch Pl\"ucker Ceiling]
+\label{thm:rr2k2}
+Fix $k \ge 2$ and put $\mathcal{T}_k := E_b(\F_p) \setminus \{\calO, -G, \dots, -[k-1]G\}$. For $T \in \mathcal{T}_k$, the arithmetic-progression wedge
+\begin{equation}
+\label{eq:apwedge}
+\Omega_k(T) := \varphi_{2k}(T) \wedge \varphi_{2k}(T + G) \wedge \cdots \wedge \varphi_{2k}\bigl(T + [k-1]G\bigr) \in \Lambda^k \F_p^{2k}
+\end{equation}
+has Pl\"ucker coordinates in the Riemann--Roch space $\calL\bigl(2k \sum_{i=0}^{k-1}[-[i]G]\bigr)$ of degree $2k^2$ on $E_b$. Consequently
+\begin{equation}
+\label{eq:rrbound}
+\dim \operatorname{span}\bigl\{\Omega_k(T) : T \in \mathcal{T}_k\bigr\}
+\;\le\; h^0\!\Bigl(2k\sum_{i=0}^{k-1}[-[i]G]\Bigr)
+\;=\; 2k^2 \;<\; \binom{2k}{k} \qquad (k \ge 3).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each Pl\"ucker coordinate of \eqref{eq:apwedge} is a $k \times k$ minor of the matrix whose $i$-th row is $\varphi_{2k}(T + [i]G)$. By \eqref{eq:phibasis}, each entry of row $i$ is a basis element of $\calL(2k\calO)$ evaluated at $T + [i]G$, hence as a function of $T$ lies in $\calL\bigl(2k \cdot [-[i]G]\bigr)$, a space of pole degree $2k$. A $k \times k$ minor is a sum of products of $k$ such entries, one from each row, so it lies in $\calL\bigl(2k\sum_{i=0}^{k-1}[-[i]G]\bigr)$, whose divisor has degree $2k \cdot k = 2k^2 \ge 1$. Riemann--Roch on the genus-one curve $E_b$ gives $h^0 = 2k^2$. Finally $\binom{6}{3} = 20 > 18$, $\binom{8}{4} = 70 > 32$, and $\binom{10}{5} = 252 > 50$.
+\end{proof}
+
+The ceiling of Theorem~\ref{thm:rr2k2} is attained exactly in all three cases we test, so the collapse is sharp rather than merely bounded; see Table~\ref{tab:plucker}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact Pl\"ucker ranks on $E_7(\F_{p_{256}})$. The AP column attains the Riemann--Roch ceiling $2k^2$ of Theorem~\ref{thm:rr2k2} in every case.}
+\label{tab:plucker}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Ambient & $\binom{2k}{k}$ & AP rank $= 2k^2$ & $\Z_3$-graded & chained fiber & disjoint sum \\
+\midrule
+$\Lambda^3 \F_p^6$   & $20$  & $18$ & $4$ ($\omega$-orbit) & $10$ & --- \\
+$\Lambda^4 \F_p^8$   & $70$  & $32$ & $45 \to 36$ (radical $9$) & $35 \to 9$ & $18$ \\
+$\Lambda^5 \F_p^{10}$ & $252$ & $50$ & $66 \to 36$ (isotropic) & $50 \to 11$ & $22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{$\Z_3$}{Z3}-Graded Exterior-Pairing Anatomy and Chained Fibers}
+
+In $\Lambda^4 \F_p^8$ the $\Z_3$-paired wedges $\varphi_8(P_1) \wedge \varphi_8(\omega P_1) \wedge \varphi_8(P_2) \wedge \varphi_8(\omega P_2)$ span a subspace $W_{45}$ of dimension exactly $45$. The canonical exterior pairing $\Lambda^k \F_p^{2k} \times \Lambda^k \F_p^{2k} \to \Lambda^{2k}\F_p^{2k} \cong \F_p$, given in coordinates by $\langle w, w'\rangle = \sum_{S} \epsilon_S\, w_S\, w'_{S^c}$ \cite{griffiths1978principles}, is symmetric for $k = 4$ and restricts on $W_{45}$ to a Gram matrix $G_{45}$ of rank exactly $36$ with a $9$-dimensional radical $R_9$.
+
+\begin{proposition}[Radical Quotient and Common-Eigenspace Vanishing]
+\label{prop:radical}
+Let $B : V \times V \to R$ be a symmetric bi-additive pairing on an abelian group $V$. If $r_1, r_2 \in \operatorname{rad}(B) := \{r \in V : B(r, \cdot) = 0\}$, then $B(x + r_1, y + r_2) = B(x, y)$, so $B$ descends to a well-defined non-degenerate symmetric form on $V / \operatorname{rad}(B)$. Moreover, $(-w)(1 + w) = 1$ whenever $w^2 + w + 1 = 0$, so $-(1 + \omega) = \omega^{-1}$ is a unit; and for any two coordinates $(u_0, u_1)$ in the same $\omega$-eigenspace with eigenvalue $\lambda$, the $2 \times 2$ minor $\det\begin{pmatrix} u_0 & u_1 \\ \lambda u_0 & \lambda u_1 \end{pmatrix} = u_0(\lambda u_1) - u_1(\lambda u_0)$ vanishes identically.
+\end{proposition}
+
+Pushing $R_9$ back into the ambient $\Lambda^4 \F_p^8$ and grading by the $\Z_3$-multidegree $(n_0, n_1, n_2)$ of the index set against the $\omega$-eigenvalue pattern $(0,1,0,2,1,0,2,1)$ of \eqref{eq:phibasis} at $k = 4$ localizes both $W_{45}$ and $R_9$: any block with $n_a \ge 3$ must draw at least two coordinates from a single pair $(\varphi_8(P_i), \varphi_8(\omega P_i))$ inside one eigenspace $E_a$, so Proposition~\ref{prop:radical} annihilates all four rows with $n_a = 3$ in Table~\ref{tab:multideg}; meanwhile $R_9$ is supported on the three blocks $(0,2,2)$, $(1,1,2)$, $(2,0,2)$ at ranks $3 + 3 + 3 = 9$, and vanishes on all seven remaining blocks (all $30$ table entries are guarded in the verifier). The non-degenerate $36$-dimensional quotient form then detects all $6$ of $6$ four-way zero-sums and rejects all $6$ of $6$ perturbed non-zero-sums.
+
+\begin{table}[t]
+\centering
+\small
+\caption{$\Z_3$-multidegree anatomy of the $\Lambda^4 \F_p^8$ canonical exterior-pairing radical on $E_7(\F_{p_{256}})$. All $30$ cells are verified; the radical $R_9$ is supported on exactly three blocks.}
+\label{tab:multideg}
+\begin{tabular}{@{}lrrr@{~~}lrrr@{}}
+\toprule
+$(n_0,n_1,n_2)$ & ambient & $W_{45}$ & $R_9$ & $(n_0,n_1,n_2)$ & ambient & $W_{45}$ & $R_9$ \\
+\midrule
+$(0,2,2)$ & $3$  & $3$  & $3$ & $(2,0,2)$ & $3$  & $3$  & $3$ \\
+$(0,3,1)$ & $2$  & $0$  & $0$ & $(2,1,1)$ & $18$ & $12$ & $0$ \\
+$(1,1,2)$ & $9$  & $9$  & $3$ & $(2,2,0)$ & $9$  & $6$  & $0$ \\
+$(1,2,1)$ & $18$ & $12$ & $0$ & $(3,0,1)$ & $2$  & $0$  & $0$ \\
+$(1,3,0)$ & $3$  & $0$  & $0$ & $(3,1,0)$ & $3$  & $0$  & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In $\Lambda^5 \F_p^{10}$ the analogous $\Z_3$-paired family with the target appended, $\varphi_{10}(P_1) \wedge \varphi_{10}(\omega P_1) \wedge \varphi_{10}(P_2) \wedge \varphi_{10}(\omega P_2) \wedge \varphi_{10}(\pm Q)$, spans $66$ dimensions. Because $k = 5$ is odd, the canonical exterior pairing $\Lambda^5 \times \Lambda^5 \to \Lambda^{10}$ is \emph{alternating}, so the $66$ diagonal Gram entries vanish automatically; the nontrivial isotropy condition is that all $\binom{66}{2} = 2{,}145$ off-diagonal self-pairings vanish as well (forced because every wedge in $W_{+Q}$ shares the common factor $\varphi_{10}(Q)$), making $W_{+Q}$ a totally isotropic $66$-dimensional subspace. The cross-Gram between $W_{+Q}$ and $W_{-Q}$ has rank exactly $36$, matching the $\Lambda^4$ core dimension.
+
+Chained target-coupled fibers behave identically in both ambients. In $\Lambda^4$ the fixed-sum family $P_1 \wedge P_2 \wedge P_3 \wedge ([2]Q - P_1 - P_2 - P_3)$ spans exactly $35$, the involution fiber $V_9(Q)$ spanned by $P \wedge P' \wedge (Q - P) \wedge (Q - P')$ spans exactly $9$, and $V_9(Q) + V_9(Q + G)$ spans exactly $18$, verifying that the two translates are linearly disjoint. In $\Lambda^5$ the chained involution fiber $V_{11}(Q)$ spanned by $Q \wedge P \wedge (-P) \wedge (Q + P) \wedge (Q - P)$ spans exactly $11$ with verified linearly disjoint sum $22$. In $\Lambda^2 \F_p^8$ the step-chain Pl\"ucker rows collapse $28 \to 16$ on both the direct and the target-reflected chain; the $16 \times 16$ Kronecker product has rank exactly $32$, leaving $224$ bilinear annihilators, and five sampled annihilators all have matrix rank exactly $2$. A $2$-dimensional hyperplane pencil in $\PP^4$ reduces a $200 \times 200$ collision search to $400$ ratio evaluations, solving $10$ of $10$ instances with zero false positives.
+
+\subsection{Cayley--Salmon Cubic Surfaces and the \texorpdfstring{$A_1$}{A1} Node}
+
+\begin{theorem}[Monoid Cubic $A_1$ Node]
+\label{thm:cs}
+Let $S(u_0, u_1, u_2, 1) = Q(u_0, u_1, u_2) + K(u_0, u_1, u_2)$ be a monoid cubic with general ternary quadratic part
+$Q(u) = q_{00}u_0^2 + q_{11}u_1^2 + q_{22}u_2^2 + q_{01}u_0 u_1 + q_{02}u_0 u_2 + q_{12}u_1 u_2$
+and homogeneous ternary cubic part $K(u)$, so that $q_0 = (0 : 0 : 0 : 1)$ is a double point. Scaling $(u_0, u_1, u_2) \mapsto (t u_0, t u_1, t u_2)$ gives, over any commutative ring,
+\begin{equation}
+\label{eq:monoid}
+S(t u, 1) = t^2\, Q(u) + t^3\, K(u),
+\end{equation}
+and the symmetric $3 \times 3$ Hessian $H_Q$ of $Q$ has determinant
+\begin{equation}
+\label{eq:detHQ}
+\det H_Q = 8 q_{00}q_{11}q_{22} + 2 q_{01}q_{02}q_{12} - 2 q_{00}q_{12}^2 - 2 q_{11}q_{02}^2 - 2 q_{22}q_{01}^2 .
+\end{equation}
+Over a field $K$ of characteristic $\neq 2$, it follows that $S(q_0) = 0$, $\nabla S(q_0) = 0$, and $\Hess S(q_0) = \mathrm{diag}(H_Q, 0)$, which has rank exactly $3$ whenever $\det H_Q \neq 0$: the double point is an ordinary node of type $A_1$.
+\end{theorem}
+
+Classically a smooth cubic surface in $\PP^3$ is the blow-up of $\PP^2$ at six general points and carries $27$ lines in $45$ triple tangent planes \cite{cayley1849triple,salmon1849triple}; a single $A_1$ node appears exactly when the six points lie on a conic. We realize that degeneration arithmetically. Take $P_1, \dots, P_5 \in E_7(\F_{p_{256}})$ with $P_5 = [k_{140}]G$ and set $P_6 = -(P_1 + \cdots + P_5)$, so $\sum_{i=1}^6 P_i = \calO$. Reading each $P_i$ as a plane point $(x(P_i), y(P_i))$, the $6 \times 6$ conic evaluation matrix drops to rank $5$, giving a unique conic $C_2$ through all six; the $6 \times 10$ cubic matrix has rank $6$, giving a $4$-dimensional linear system of plane cubics whose induced rational map to $\PP^3$ recovers a unique cubic surface ($19$ of $20$ rank on $25$ independent samples). Because every cubic in this system vanishes on all six intersection points $C_2 \cap E_7$, its restriction to $C_2$ is constant up to scaling, contracting $C_2 \setminus \{P_1, \dots, P_6\}$ to a single image point $q \in \PP^3$; evaluating at a sampled point of $C_2 \setminus \{P_1, \dots, P_6\}$ yields $q$ with $S(q) = 0$, $\nabla S(q) = 0$, and $\rk \Hess S(q) = 3$, in all $5$ of $5$ independent trials. Perturbing to $P_6 + G$ destroys the zero-sum, the conic matrix returns to full rank $6$, no conic exists, and the cubic surface is smooth, in all $5$ of $5$ trials.
+
+% ==============================================================================
+\section{Buchsbaum--Eisenbud Pfaffians, Semaev Blocks, and Lax Pairs}
+\label{sec:pfaffian}
+% ==============================================================================
+
+\subsection{The \texorpdfstring{$5 \times 5$}{5x5} Pfaffian Gorenstein Resolution of \texorpdfstring{$E_b \subset \PP^4$}{Eb in P4}}
+
+Embed $E_b \hookrightarrow \PP^4$ by $\varphi_5(P) = (1, x, y, x^2, xy) =: (z_0, \dots, z_4)$ and define the five quadrics
+\begin{equation}
+\label{eq:q5}
+\begin{aligned}
+q_1 &= z_0 z_3 - z_1^2, & q_2 &= z_0 z_4 - z_1 z_2, & q_3 &= z_1 z_4 - z_2 z_3,\\
+q_4 &= z_2^2 - z_1 z_3 - b z_0^2, & q_5 &= z_2 z_4 - z_3^2 - b z_0 z_1 . &&
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Buchsbaum--Eisenbud Pfaffian Embedding]
+\label{thm:be}
+Let $M_5(z; b)$ be the $5 \times 5$ skew-symmetric matrix
+\begin{equation}
+\label{eq:m5}
+M_5(z; b) =
+\begin{pmatrix}
+0 & 0 & z_0 & -z_1 & z_2\\
+0 & 0 & -z_1 & z_3 & -z_4\\
+-z_0 & z_1 & 0 & z_2 & -z_3\\
+z_1 & -z_3 & -z_2 & 0 & -b z_0\\
+-z_2 & z_4 & z_3 & b z_0 & 0
+\end{pmatrix}.
+\end{equation}
+Adopt the standard $4 \times 4$ Pfaffian convention $\Pf_{\{a<b<c<d\}}(M) := m_{ab}m_{cd} - m_{ac}m_{bd} + m_{ad}m_{bc}$, and let $\Pf_i(M_5)$ denote the Pfaffian of the $4 \times 4$ principal submatrix obtained by deleting row and column $i$ ($1 \le i \le 5$). Then over any commutative unital ring $R$ the five sub-Pfaffians equal
+\begin{equation}
+\label{eq:pf5exact}
+\bigl(\Pf_1(M_5),\, \Pf_2(M_5),\, \Pf_3(M_5),\, \Pf_4(M_5),\, \Pf_5(M_5)\bigr)
+= (-q_5,\, q_4,\, -q_3,\, q_2,\, -q_1),
+\end{equation}
+and the syzygy
+\begin{equation}
+\label{eq:besyz}
+M_5 \cdot (q_5,\, q_4,\, q_3,\, q_2,\, q_1)^{\!\top} = 0
+\end{equation}
+holds identically. Moreover $y^2 - x \cdot x^2 - b = 0$ and $y \cdot xy - (x^2)^2 - b x = 0$ hold on $E_b$, so $\varphi_5(E_b) \subset V(I)$ where $I = (q_1, \dots, q_5)$. Over a field $K$ with graded polynomial ring $S = K[z_0, \dots, z_4]$, $\varphi_5(E_b) \subset \PP^4$ is a curve of codimension $3$, so $\operatorname{grade}(I) = \operatorname{codim}_{\PP^4} V(I) = 3$; by the Buchsbaum--Eisenbud structure theorem \cite[Thm.~2.1]{buchsbaum1977algebra}, $I$ is Gorenstein of codimension $3$ with exact minimal free resolution
+\begin{equation}
+\label{eq:beres}
+0 \longrightarrow S(-5) \longrightarrow S(-3)^5 \xrightarrow{\;M_5\;} S(-2)^5 \longrightarrow S \longrightarrow S/I \longrightarrow 0 .
+\end{equation}
+\end{theorem}
+
+Both \eqref{eq:pf5exact} and \eqref{eq:besyz} are machine-checked over arbitrary commutative rings in Lean. Numerically, $M_5$ has rank exactly $4$ with the syzygy \eqref{eq:besyz} holding on $25$ of $25$ random ambient points of $\PP^4(\F_{p_{256}})$, and rank drops to exactly $2$ on $40$ of $40$ curve points including $[k_{140}]G$. Five-way zero-sums give $\det\bigl[\varphi_5(P_i)\bigr]_{i=1}^5 = 0$ on $20$ of $20$ instances; whenever $h_4 \neq 0$ (equivalently $P_1 + P_2 + P_3 + P_4 \neq \calO$), expanding $(h_0 + h_1 x + h_3 x^2)^2 - (x^3 + b)(h_2 + h_4 x)^2 = 0$ yields the one-line Vieta recovery of the fifth abscissa,
+\begin{equation}
+\label{eq:vieta}
+x_5 = \frac{h_3^2 - 2 h_2 h_4}{h_4^2} - x_1 - x_2 - x_3 - x_4 ,
+\end{equation}
+where $h = (h_0, \dots, h_4)$ spans the hyperplane through $P_1, \dots, P_4$; all $20$ recoveries are exact and all $20$ perturbed instances give nonzero determinant. The quadratic elimination underlying \eqref{eq:vieta} is governed by the symmetric $3 \times 3$ B\'ezoutian matrix $2 B_3(d)$ with entries $(2d_0^2, -d_0 d_1, d_1^2 - 2d_0 d_2, 2d_0 d_2, -d_1 d_2, 2d_2^2)$, which satisfies the universal rank-$\le 2$ nullvector law $(2B_3(d))(d_2, d_1, d_0)^{\!\top} = 0$ and the exact resultant identity $(c_2, c_1, c_0)(2 B_3(d))(c_2, c_1, c_0)^{\!\top} = 2\Res_{2,2}(c, d)$ (Lean Leaf~\textsf{B}, Theorem~3). The Hilbert function of $\varphi_5(E_b)$ at degrees $n = 1, 2, 3$ is $(5, 10, 15) = 5n$, against $(5, 9, 13) = 4n + 1$ for the rational normal quartic, confirming the degree-$5$ elliptic rather than rational normal structure.
+
+\subsection{Semaev \texorpdfstring{$S_5$}{S5} Character Blocks and a Universal Rank Ceiling}
+
+Let $S_3$ and $S_4$ denote the Semaev summation polynomials \cite{semaev2004summation,semaev1998evaluation} of $E_b$, and consider the four-way bipartite form obtained by eliminating the shared variable through the Sylvester resultant $\Res_{2,4}$,
+\begin{equation}
+\label{eq:s5form}
+\mathcal{E}\bigl[(x_1, x_2), (x_3, x_4)\bigr] := \Res_X\bigl(S_3(x_1, x_2, X),\, S_4(x_3, x_4, x_Q, X)\bigr).
+\end{equation}
+On $E_b : y^2 = x^3 + b$, $S_4(x_3, x_4, x_Q, X)$ admits a $V_4$-symmetric closed form built from the degree-$4$ $E_b[2]$-invariants $U(x) = x^4 - 8bx$ and $V(x) = x^3 + b$ together with the cubic trace over $\F_p[\theta]/(\theta^3 + b)$ of $\prod_{x \in \{x_3, x_4, x_Q\}} \bigl((x^4 + 4bx) + (2x^3 - 4b)\theta + 6x^2\theta^2\bigr)$:
+\begin{align}
+S_4(x_3, x_4, x_Q, X) &\propto 6b\bigl(U_3 U_4 V_Q + U_3 V_4 U_Q + V_3 U_4 U_Q\bigr) U(X)
+ + 6b\bigl(U_3 U_4 U_Q - 128 b\, V_3 V_4 V_Q\bigr) V(X) \nonumber\\
+&\quad + \operatorname{Tr}_{\F_p[\theta]/(\theta^3 + b)}\!\Bigl(\theta^2\, g_\theta(x_3)\, g_\theta(x_4)\, g_\theta(x_Q)\, g_\theta(X)\Bigr), \label{eq:s4closed}
+\end{align}
+where $g_\theta(x) = x^4 + 2\theta x^3 + 6\theta^2 x^2 + 4b x - 4b\theta$. Before evaluating \eqref{eq:s5form}, the verifier anchors \eqref{eq:s4closed} directly to Semaev's defining zero-sum property on both $E_7(\F_{p_{256}})$ and $E_7(\F_{73})$: across $15$ random triples $(P_3, P_4, Q)$ on $E_7(\F_{p_{256}})$, all four signed abscissas $x(P_3 \pm P_4 \pm Q)$ vanish in $15/15$ trials while perturbed points $x(P_5 + G)$ are nonzero in $15/15$ trials (and $15/15$ zero / $15/15$ perturbed on $E_7(\F_{73})$).
+
+\begin{theorem}[Veronese Rank Ceiling]
+\label{thm:sym4}
+The resultant $\Res_{2,4}$ is homogeneous of degree $4$ in the three coefficients of the quadratic argument and of degree $2$ in the five coefficients of the quartic argument. Hence for any index sets $\mathcal{A}, \mathcal{B}$ the matrix $\bigl[\mathcal{E}[\alpha, \beta]\bigr]_{\alpha \in \mathcal{A}, \beta \in \mathcal{B}}$ factors through the degree-$4$ Veronese of the coefficient space, so
+\begin{equation}
+\label{eq:sym4}
+\rk \bigl[\mathcal{E}[\alpha, \beta]\bigr] \;\le\; \min\Bigl(\dim \Sym^4(\F_p^3),\, \dim \Sym^2(\F_p^5)\Bigr) = \min\bigl(\tbinom{6}{2}, \tbinom{6}{2}\bigr) = 15 ,
+\end{equation}
+independently of $|\mathcal{A}|$ and $|\mathcal{B}|$.
+\end{theorem}
+
+\begin{proof}
+A Sylvester resultant of a degree-$m$ and a degree-$n$ form is bihomogeneous of bidegree $(n, m)$ in the two coefficient vectors \cite{cox2015ideals,gathen2013modern}, so here the bidegree is $(4, 2)$. The rows therefore factor through $\Sym^4$ of the three-dimensional $S_3$ coefficient space, whose dimension is $\binom{4 + 2}{2} = 15$, and the columns through $\Sym^2$ of the five-dimensional $S_4$ coefficient space, of dimension $\binom{2 + 4}{4} = 15$.
+\end{proof}
+
+The ceiling of \eqref{eq:sym4} is sharp on $E_7(\F_{p_{256}})$: the $81 \times 81$ grid built from the nine abscissas $0, \dots, 8$ in each of four variables has rank exactly $15$, and extending to the full five-variable grid of $9^5 = 59{,}049$ cells (rows indexed by $(x_1, x_2)$, columns by $(x_3, x_4, x_Q)$) leaves the rank at exactly $15$, a compression factor of $59{,}049/15 = 3{,}936.6$.
+
+Over $E_7(\F_{73})$ the three nontrivial $2$-torsion abscissas are $x \in \{42, 44, 60\}$, so $V_4 = E_b[2]$ is fully rational. Decomposing the nine-dimensional evaluation space into the $V_4$ character basis $\{U^2, UV, V^2\} \cup \{U g_e, V g_e\}_{e}$ and contracting the resulting four-fold tensor in all four modes block-diagonalizes it completely: of $6561$ entries only $129$ are nonzero, \emph{zero} of which mix two distinct characters, and the four character blocks have catalecticant ranks \cite{iarrobino1999power} $(6, 3, 3, 3)$ summing to $15$, in exact agreement with Theorem~\ref{thm:sym4}. The vanishing of all cross-character entries is forced by $2$-torsion invariance: since $[2]T_e = \calO$ for every $T_e \in E_b[2]$, simultaneously translating any pair among $(P_1, P_2, P_3, P_4)$ by $T_e$ preserves $P_1 + P_2 + P_3 + P_4 + Q = \calO$, which scales the $(a,b,c,d)$ character component by $(\chi_a \oplus \chi_b)(T_e)$ and therefore forces $\chi_a = \chi_b = \chi_c = \chi_d$ on every nonzero entry (Lean Leaf~\textsf{B}, Theorem~5). Specializing the free abscissa to either $8$-torsion point $(1, 9)$ or $(4, 12)$ drops the blocks to $(5, 3, 2, 3)$, total $13$. The symmetric $\mathfrak{gl}_9$ stabilizer of the tensor is zero-dimensional (rank $81$ of $81$), so the block decomposition is rigid.
+
+\begin{theorem}[Zero-$x$ Self-Dual Cubic Syzygy and Rank-$18$ Skew-Hyperplane Ceiling]
+\label{thm:s4y}
+Over any commutative ring $R$, for ordinate pairs $(y_1, y_2)$ set $s := y_1 + y_2$, $q := y_1 y_2$, $T := q - 3b$, and $M := T^2 + 3b s^2$, and define the eliminated ordinate cubic $c(Y) := a_3 Y^3 + a_2 Y^2 + a_1 Y + a_0$ with coefficients
+\begin{equation}
+\label{eq:s4y}
+\begin{aligned}
+a_3 &= -s^3, & a_2 &= 3s^2(q + 6b) - 27(q + b)^2,\\
+a_1 &= -3s\bigl((q + 9b)(q + 3b)\bigr) + 54 b s (q + b), & a_0 &= q (q + 9b)^2 - 27 b^2 s^2 .
+\end{aligned}
+\end{equation}
+Then $a_1 = -3sT^2$, $a_1 + 9b a_3 = -3sM$, $a_0 + b a_2 = TM$, and consequently the homogeneous cubic syzygy
+\begin{equation}
+\label{eq:selfdual}
+F(a_0, a_1, a_2, a_3) := a_1\bigl(a_1 + 9 b a_3\bigr)^2 - 27\, a_3 \bigl(a_0 + b a_2\bigr)^2 = 0
+\end{equation}
+holds identically. Over any field $K$ of characteristic $\neq 2$, letting $d(Y)$ be the analogous cubic for $(y_3, y_4)$, the bipartite zero-$x$ resultant form $\Res_{3,3}\bigl(c(Y),\, d(-Y)\bigr)$ has rank at most $18 < \dim \Sym^3(K^4) = 20$.
+\end{theorem}
+
+\begin{proof}
+The algebraic identities for $a_1$, $a_1 + 9b a_3$, $a_0 + b a_2$, and \eqref{eq:selfdual} hold in $R[s, q, b]$ (machine-checked in Lean Leaf~\textsf{B}, Theorem~4). For the rank bound, the Sylvester resultant $\Res_{3,3}(c, d)$ is a bilinear pairing on $\Sym^3(K^4) \times \Sym^3(K^4)$ ($\dim \Sym^3(K^4) = \binom{6}{3} = 20$). The single homogeneous cubic \eqref{eq:selfdual} defines a nonzero linear functional $\ell_F \in \Sym^3(K^4)^*$, cutting the Veronese image $\operatorname{span}\{\nu_3(a(s,q))\}$ into the $19$-dimensional hyperplane $H := \ker \ell_F \subset \Sym^3(K^4)$. Under the sign-flip involution $\tau : (a_0, a_1, a_2, a_3) \mapsto (a_0, -a_1, a_2, -a_3)$ sending $d(Y) \mapsto d(-Y)$, \eqref{eq:selfdual} is \emph{odd}: $F(\tau(a)) = -F(a)$, so $\tau(H) = H$. Hence the restricted form $\Res_{3,3}(c(Y), d(-Y))|_{H \times H}$ has the same rank as the direct resultant $\Res_{3,3}(\cdot, \cdot)|_{H \times H}$. Since $\Res_{3,3}(c, d) = (-1)^{3\cdot 3}\Res_{3,3}(d, c) = -\Res_{3,3}(d, c)$ is \emph{skew-symmetric} on $H \times H$ and $\dim H = 19$ is odd, its rank over $K$ ($\operatorname{char} K \neq 2$) is necessarily even and therefore at most $18$.
+\end{proof}
+
+Identity~\eqref{eq:selfdual} is verified on ten independent $256$-bit ordinate pairs, the Veronese hyperplane dimension $\dim \operatorname{span}\{\nu_3(a(s,q))\} = 19$ and skew-symmetry of $\Res_{3,3}$ are confirmed directly, and $\Res_{3,3}(c(Y), d(-Y))$ saturates the ceiling of Theorem~\ref{thm:s4y} at exact rank $18$ on both a $25 \times 25$ and a $45 \times 45$ sample. The form annihilates all $10$ of $10$ four-way zero-sums tested, including $\Z_3$ rotations.
+
+\subsection{A Non-Commutative B\"acklund--Darboux Elliptic Lax Pair}
+
+\begin{theorem}[Isospectral Lax Pair, Spectral Nilpotence, and Pell Norm]
+\label{thm:lax}
+Over any commutative unital ring $R$, put for $P = (x_P, y_P)$ on $E_b$ and a spectral parameter $z \in R$,
+\begin{equation}
+\label{eq:LM}
+L_P(z) = \begin{pmatrix} y_P & z - x_P \\ z^2 + x_P z + x_P^2 & -y_P \end{pmatrix},
+\qquad
+M_{P,G}(z) = \begin{pmatrix} -\lambda & 1 \\ z + x_P + x_{P+G} & -\lambda \end{pmatrix},
+\end{equation}
+where $P, G, P+G \neq \calO$ and $\lambda$ is the chord slope of $P$ and $G$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $\det L_P(z) = -(z^3 + b)$, $\det M_{P,G}(z) = x_G - z$, and $L_P(z)^2 = (z^3 + b) I_2$; in particular $L_P(z)$ is nilpotent precisely when the spectral parameter $z$ lies at a $2$-torsion abscissa $z^3 + b = 0$.
+\item Given the three Weierstrass chord relations $\lambda^2 = x_P + x_G + x_{P+G}$, $y_P + y_{P+G} = \lambda(x_P - x_{P+G})$, and $\lambda(y_P - y_{P+G}) = x_P^2 + x_P x_{P+G} + x_{P+G}^2$, the intertwining relation
+\begin{equation}
+\label{eq:intertwine}
+L_{P+G}(z)\, M_{P,G}(z) = M_{P,G}(z)\, L_P(z)
+\end{equation}
+holds identically; whenever $x_G - z \in R^\times$, the matrix $M_{P,G}(z)$ is invertible and the conjugate $L_{P+G}(z) = M_{P,G}(z) L_P(z) M_{P,G}(z)^{-1}$ is isospectral to $L_P(z)$.
+\item For all scalars $U, V \in R$,
+\begin{equation}
+\label{eq:pell}
+\det\bigl(U I + V L_P(z)\bigr) = U^2 - (z^3 + b)\, V^2 ,
+\end{equation}
+and for every $R = (x_R, y_R)$ on $E_b$ the vectors $v_\pm = (x_R - x_P,\, \pm y_R - y_P)$ satisfy $L_P(x_R) v_\pm = \pm y_R v_\pm$ (nonzero whenever $R \neq P$, respectively $R \neq -P$).
+\end{enumerate}
+\end{theorem}
+
+Relation \eqref{eq:intertwine} is the discrete B\"acklund--Darboux transformation \cite{darboux1882proposition} realized by translation on $E_b$, and \eqref{eq:pell} exhibits the Pell norm form of the spectral curve in the sense of Lax \cite{lax1968integrals}. All algebraic identities of Theorem~\ref{thm:lax} are checked in Lean; numerically the intertwining holds in $60$ of $60$ trials across $\F_{15607}$ and $\F_{p_{256}}$, and the $k$-step monodromy $T_{k-1}(x_R) = \prod M$ satisfies the Pell determinant law
+$\det\bigl(\adj(M_{G, Q-G}(x_R))\, T_{k-1}(x_R)\bigr) = (x_{Q-G} - x_R)(x_G - x_R)^{k-1}$
+together with the spectral collinearity $T_{k-1}(x_R)\, v_\pm(G) \parallel v_\pm(Q)$ in $12$ of $12$ trials.
+
+Finally, writing $v_k = x_G - x(P_k)$ along the translation orbit $P_{k+1} = P_k + G$, the four-term biquadratic
+\begin{equation}
+\label{eq:qrt}
+v_k^2 v_{k+1}^2 - 6 x_G^2\, v_k v_{k+1} + 4 y_G^2 (v_k + v_{k+1}) - \psi_3(x_G; b) = 0
+\end{equation}
+is conserved in $58$ of $58$ consecutive steps on both fields. Equation~\eqref{eq:qrt} is a Quispel--Roberts--Thompson biquadratic invariant \cite{quispel1989integrable} of Somos-$4$ type \cite{hone2005elliptic,ward1948memoir,stange2011elliptic}, and the associated conservation law
+\begin{equation}
+\label{eq:qrtcons}
+v_{k-1}\,\mathcal{B}(v_k, v_{k+1}) - v_{k+1}\,\mathcal{B}(v_{k-1}, v_k)
+= (v_{k+1} - v_{k-1})\bigl(v_k^2 v_{k+1} v_{k-1} - A v_k - B\bigr)
+\end{equation}
+holds over any commutative ring for the generic biquadratic $\mathcal{B}(u, v) = u^2v^2 - Juv + A(u + v) + B$.
+
+% ==============================================================================
+\section{Full Symmetric Monodromy and the Elliptic--Barnes Superfactorial}
+\label{sec:monodromy}
+% ==============================================================================
+
+\subsection{Unconditional Arithmetic and Geometric \texorpdfstring{$S_L$}{SL} Monodromy}
+
+Let $F_L(X) = \prod_{j=1}^{L}\bigl(X - x(T + [j]G)\bigr) \in \F_p[X]$ be a monic degree-$L$ window polynomial ($L \ge 3$), and consider both its \emph{arithmetic} monodromy group $G_{\mathrm{arith}} := \Gal\bigl(F_L(X) - t \,/\, \F_p(t)\bigr) \le S_L$ and its \emph{geometric} monodromy group $G_{\mathrm{geom}} := \Gal\bigl(F_L(X) - t \,/\, \overline{\F_p}(t)\bigr) \trianglelefteq G_{\mathrm{arith}}$.
+
+\begin{theorem}[Full Arithmetic and Geometric Symmetric Monodromy]
+\label{thm:monodromy}
+Let $L \ge 3$ and suppose there exist $c_1, c_2, c_3 \in \F_p$ such that each $F_L(X) - c_i$ is squarefree and the Frobenius cycle types of the three $\F_p$-rational specializations are
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,label=(\roman*)]
+\item $[L]$ (a single $L$-cycle),
+\item $[1, L-1]$ (a fixed point and an $(L-1)$-cycle),
+\item a partition containing exactly one part equal to $2$, all other parts odd.
+\end{enumerate}
+Then both the arithmetic and the geometric monodromy groups equal $S_L$:
+\begin{equation}
+\label{eq:monodromy}
+\Gal\bigl(F_L(X) - t\,/\,\overline{\F_p}(t)\bigr) = \Gal\bigl(F_L(X) - t\,/\,\F_p(t)\bigr) = S_L .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Dedekind's theorem on the factorization of specializations \cite{dedekind1878congruenzen}, the cycle type of the Frobenius on the splitting field of $F_L(X) - c_i$ is realized by an element of $G_{\mathrm{arith}}$. Witness~(i) supplies an $L$-cycle, hence transitivity. Witness~(ii) supplies an element fixing one point and acting as a single $(L-1)$-cycle on the complement; combined with transitivity this makes the action $2$-transitive, hence primitive: if $B$ is a block containing two distinct points $x_1 \neq x_2$, then for every $z \neq x_1$ two-transitivity yields $g$ with $g x_1 = x_1$ and $g x_2 = z$, so $B \cap gB \neq \emptyset$ forces $gB = B$ and $z \in B$, leaving no nontrivial Ritt decomposition \cite{ritt1922prime}. Witness~(iii) supplies $\sigma$ with a unique $2$-cycle $(a\; b)$ and all other cycle lengths odd; taking $2m + 1$ to be an odd common multiple of those odd lengths, $\sigma^{2m+1}$ fixes every point outside $\{a, b\}$ (by cycle-power divisibility) while swapping $a$ and $b$, yielding a transposition. A primitive subgroup of $S_L$ containing a transposition equals $S_L$ by Jordan's theorem \cite{jordan1870traite} (see also \cite[Thm.~13.3]{wielandt1964finite}), so $G_{\mathrm{arith}} = S_L$.
+
+For the geometric monodromy group, $G_{\mathrm{geom}} \trianglelefteq G_{\mathrm{arith}} = S_L$ has cyclic quotient $G_{\mathrm{arith}} / G_{\mathrm{geom}} \cong \Gal(k/\F_p)$, where $k$ is the exact constant field of the splitting field of $F_L(X) - t$ over $\F_p(t)$. Because any normal subgroup of $S_L$ with abelian quotient contains the commutator subgroup $[S_L, S_L] = A_L$, one has $G_{\mathrm{geom}} \in \{A_L, S_L\}$. Every unramified degree-$1$ place $c \in \F_p$ has Frobenius element $\operatorname{Frob}_c \in G_{\mathrm{arith}}$ restricting to the same generator $\phi_p$ of $\Gal(k/\F_p)$. If $G_{\mathrm{geom}} = A_L$, then $G_{\mathrm{arith}} / G_{\mathrm{geom}} = \{\pm 1\}$ via the permutation sign, forcing every unramified $c \in \F_p$ to have $\operatorname{sgn}(\operatorname{Frob}_c) = -1$. However, witnesses~(i) and~(ii) at $c_1, c_2 \in \F_p$ have opposite permutation signs $(-1)^{L-1}$ and $(-1)^{L-2}$, so one is an even permutation; thus $G_{\mathrm{geom}} = S_L$.
+\end{proof}
+
+The cycle-power divisibility extraction of witness~(iii) and the $2$-transitivity-implies-primitivity step are both formalized in Lean Leaf~\textsf{M} Theorem~1 over abstract types. Table~\ref{tab:monodromy} lists the three explicit witnesses for each of our six targets, all found by exhaustive search over $1 \le c \le 250$ with exact distinct-degree factorization. The two monic orbifold targets $U_7$ and $U_9$ of degrees $8$ and $13$ are extracted from the division polynomials $\psi_7(x) = 7\,U_7(x^3)$ and $\psi_9(x) = 9x\,U_9(x^3)$ of $E_7(\F_{15607})$. The three unshifted \emph{Window} targets use $T = \calO$ (with $G_{15} = (1, 10488)$ on $\F_{15607}$ and the canonical generator $G$ on $\F_{p_{256}}$), while \emph{Canonical $L = 16$} uses the shifted window $T = [k_{140}]G$ of \eqref{eq:kcanon}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Explicit Dedekind--Frobenius witnesses certifying $\Gal_{\mathrm{geom}} = \Gal_{\mathrm{arith}} = S_L$ unconditionally ($G_{15} = (1, 10488)$ on $\F_{15607}$; $T = \calO$ for the three Window rows and $T = [k_{140}]G$ for Canonical $L = 16$). All six targets (including $L = 24$ with $23$ distinct critical values) are verified strictly Morse ($L - 1$ critical values).}
+\label{tab:monodromy}
+\begin{tabular}{@{}llrrlrlrlr@{}}
+\toprule
+Target & Field & $L$ & $c_1$ & type & $c_2$ & type & $c_3$ & type & Morse \\
+\midrule
+$U_7$ orbifold        & $\F_{15607}$   & $8$  & $19$ & $[8]$  & $3$  & $[1,7]$  & $4$ & $[1,2,5]$   & $7/7$ \\
+$U_9$ orbifold        & $\F_{15607}$   & $13$ & $9$  & $[13]$ & $6$  & $[1,12]$ & $4$ & $[1,2,3,7]$ & $12/12$ \\
+Window $L = 16$       & $\F_{15607}$   & $16$ & $84$ & $[16]$ & $35$ & $[1,15]$ & $7$ & $[2,3,11]$  & $15/15$ \\
+Window $L = 24$       & $\F_{15607}$   & $24$ & $32$ & $[24]$ & $5$  & $[1,23]$ & $2$ & $[1,2,21]$  & $23/23$ \\
+Window $L = 16$       & $\F_{p_{256}}$ & $16$ & $82$ & $[16]$ & $25$ & $[1,15]$ & $6$ & $[1,2,13]$  & $15/15$ \\
+Canonical $L = 16$    & $\F_{p_{256}}$ & $16$ & $34$ & $[16]$ & $6$  & $[1,15]$ & $1$ & $[2,7,7]$   & $15/15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By contrast, four structured controls on $\F_{15607}$ are \emph{provably imprimitive} via explicit Ritt decompositions \cite{ritt1922prime} $f = g \circ h$ ($\deg g, \deg h \ge 2$), forcing $\Gal \le S_{\deg h} \wr S_{\deg g}$ and blocking every $[1, L-1]$ cycle type across all $c \in \F_{15607}$ (and verified across the matching range $1 \le c \le 250$):
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item $X^{16} - 1 = (X^2)^8 - 1$ (wreath product $S_2 \wr S_8$, $1$ critical value),
+\item the normalized Chebyshev polynomial $T_{16} = T_2 \circ T_8$ (wreath product $S_8 \wr S_2$, $2$ critical values),
+\item the mirror-symmetric additive control $\prod_{j=0}^{15}(X - j) = \prod_{j=0}^{7}\bigl((X - 15/2)^2 - (15/2 - j)^2\bigr) = g\bigl((X - 15/2)^2\bigr)$ ($8$ blocks of size~$2$, so any permutation fixing a root also fixes its mirror partner, ruling out $[1, 15]$; $8 = \lceil 15/2 \rceil$ critical values), and
+\item the $\Z_3$-symmetric $18$-root polynomial $\prod_{j=1}^{6}\bigl(X^3 - x([j]G_{15})^3\bigr) = g(X^3)$ ($6$ blocks of size~$3$, $6$ critical values).
+\end{itemize}
+The critical-value degeneracies behind Chebyshev and mirror symmetry are universal.
+
+\begin{proposition}[Morse Degeneracy Controls]
+\label{prop:morse}
+Let $D$ be an integral domain.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,label=(\alph*)]
+\item If $L \neq 0$ in $D$ and $(1 - x^2)(T')^2 + L^2 T^2 = L^2$, then at every critical point $T' = 0$ one has $L^2(T^2 - 1) = 0$, hence $T \in \{\pm 1\}$ and $T$ admits at most two distinct critical values.
+\item If $\operatorname{char} D \neq 2$ and $F \in D[x]$ has degree $L$ with $F' \neq 0$ and $F(M - x) = F(x)$ (which by differentiation implies $F'(M - x) = -F'(x)$), then every critical point $r$ is paired with $M - r$ at the same critical value $F(M - r) = F(r)$; accounting for the self-paired midpoint $r = M/2$ when $L$ is even, $F$ has at most $\lceil (L - 1)/2 \rceil$ distinct critical values.
+\end{enumerate}
+\end{proposition}
+
+By contrast, every one of the six targets in Table~\ref{tab:monodromy} (including $L = 24$) is verified strictly Morse: the squarefree part of the characteristic polynomial of multiplication by $F_L$ modulo $F_L'$ has full degree $L - 1$, confirming exactly $L - 1$ distinct critical values in $\overline{\F_p}$.
+
+\subsection{The Elliptic--Barnes Superfactorial Formula}
+
+Let $\psi_m = \psi_m(G)$ be the Weierstrass division polynomials of $E_b$ evaluated at $G$ \cite{silverman2009arithmetic}, and define the elliptic superfactorial, the exact analogue of the Barnes $G$-function product \cite{barnes1900gfunction},
+\begin{equation}
+\label{eq:superfact}
+\Psi_K! := \prod_{m=1}^{K} \psi_m(G), \qquad \Psi_0! = 1 .
+\end{equation}
+
+\begin{theorem}[Elliptic--Barnes Evaluation]
+\label{thm:barnes}
+Let $G \in E_b(K)$ have order $\operatorname{ord}(G) > K > L \ge 1$ (so that $\psi_1(G), \dots, \psi_K(G)$, and hence $\psi_K$, $\Psi_L!$, and $\Psi_{K-L-1}!$, are nonzero in $K^\times$). Then
+\begin{equation}
+\label{eq:barnesformula}
+F_L\bigl(x([K]G)\bigr) \;=\; \frac{(-1)^L\, \Psi_{K+L}!}{\psi_K^{\,2L+1}\,\bigl(\Psi_L!\bigr)^2\,\Psi_{K-L-1}!},
+\qquad F_L(X) = \prod_{j=1}^{L}\bigl(X - x([j]G)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Induct on $L \ge 1$ using the elliptic-net difference law \cite{stange2011elliptic,ward1948memoir}
+\begin{equation}
+\label{eq:netdiff}
+\bigl(x([K]G) - x([m]G)\bigr)\, \psi_K^2\, \psi_m^2 = -\,\psi_{K+m}\, \psi_{K-m} \qquad (1 \le m < K) .
+\end{equation}
+For the base case $L = 1$, since $\psi_1(G) = 1$, \eqref{eq:netdiff} at $m = 1$ gives
+$F_1(x([K]G)) = x([K]G) - x(G) = -\psi_{K+1}\psi_{K-1}/\psi_K^2 = -\Psi_{K+1}!/\bigl(\psi_K^3\,(\Psi_1!)^2\,\Psi_{K-2}!\bigr)$,
+using $\Psi_{K+1}! = \psi_{K+1}\psi_K\psi_{K-1}\Psi_{K-2}!$. For the inductive step $L \to L + 1$ ($L + 1 < K$), multiply the hypothesis by $dx = x([K]G) - x([L+1]G)$ and apply \eqref{eq:netdiff} at $m = L + 1$:
+$F_L \cdot dx \cdot \bigl(\psi_K^{2L+1}\psi_K^2 (\Psi_L!\,\psi_{L+1})^2 \Psi_{K-L-2}!\bigr)\psi_{K-L-1}$
+evaluates to $(-1)^{L+1}\Psi_{K+L}!\,\psi_{K+L+1}\,\psi_{K-L-1} = (-1)^{L+1}\Psi_{K+L+1}!\,\psi_{K-L-1}$, which yields the $L + 1$ instance upon cancelling the nonzero factor $\psi_{K-L-1}$; the cleared-denominator form of this inductive step is formalized in Lean Leaf~\textsf{M} Theorem~2.
+\end{proof}
+
+Formula~\eqref{eq:barnesformula} is confirmed in all $150$ of $150$ instances $2 \le L \le 16$, $L + 1 \le K \le L + 10$, on both $E_7(\F_{15607})$ and $E_7(\F_{p_{256}})$. The companion telescoping law
+\begin{equation}
+\label{eq:disctel}
+\Disc(F_{L+1}) = \Disc(F_L) \cdot F_L\bigl(x([L+1]G)\bigr)^2 ,
+\end{equation}
+whose $3$-root base instance $\Disc(r_1, r_2) \cdot \bigl((r_3 - r_1)(r_3 - r_2)\bigr)^2 = \Disc(r_1, r_2, r_3)$ and square-product rule are formalized in Lean Leaf~\textsf{M} Theorem~3, holds in all $14$ of $14$ instances $L = 2, \dots, 15$ on both fields. Together, \eqref{eq:barnesformula} and \eqref{eq:disctel} evaluate both $F_L$ and its discriminant along the generator chain purely from the one-dimensional division-polynomial sequence, with no resultant computation; this is the elliptic counterpart of the classical Barnes superfactorial evaluation of Vandermonde determinants.
+
+% ==============================================================================
+\section{Formal Verification and Reproducibility}
+\label{sec:verification}
+% ==============================================================================
+
+\paragraph{Lean 4 Formalization.}
+All universal algebraic identities are formalized in six standalone Lean~4.37.1 leaves \cite{demoura2021lean4} shipped alongside \texttt{lean/\allowbreak lean-toolchain} (pinning \texttt{leanprover/\allowbreak lean4:v4.37.1}), the one-command replay harness \texttt{lean/\allowbreak verify\ub lean.sh}, and its captured compiler and \texttt{\#print axioms} transcript \texttt{lean/\allowbreak lean\ub audit.log}. Each file declares its own \texttt{CRing} class and reflective polynomial normal-form evaluator from scratch with zero explicit \texttt{import} statements (relying only on Lean's auto-imported \texttt{Init} prelude), zero \texttt{sorry}, zero declared \texttt{axiom}, and zero warnings; \texttt{\#print axioms} reports \emph{does not depend on any axioms} (literal \texttt{[]}) on all $25/25$ exported theorems. Table~\ref{tab:lean} gives the per-leaf audit and Table~\ref{tab:map} gives the exact one-to-one map between each Lean theorem's formal type and the prose statements of Sections~\ref{sec:sigma}--\ref{sec:monodromy}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Lean~4.37.1 audit (\texttt{lean/verify\ub lean.sh}, \texttt{lean/lean\ub audit.log}). Active LOC counts non-blank lines after stripping \texttt{/- ... -/} block comments and \texttt{-{}-} line comments. Every leaf has zero explicit imports, compiles with zero errors and zero warnings, and every exported theorem has literal empty axiom footprint \texttt{[]}.}
+\label{tab:lean}
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+Lean leaf (\texttt{PaperXXXV.*}) & LOC & Thms & Ax. & Formalized core \\
+\midrule
+\texttt{WeierstrassSigmaROABP\ub AndFrobeniusCauchy} & $241$ & $4$ & \texttt{[]} & uniformizer, $k{=}1$ FC, rank-$2$ \\
+\texttt{GrassmannianDivision\ub FoldingAndPoleLock}  & $236$ & $4$ & \texttt{[]} & $\Pf$, $6$ $W$ minors, $\psi_5$, orbit \\
+\texttt{EllipticNormalPlucker\ub AndCayleySalmon}    & $230$ & $4$ & \texttt{[]} & $9$ quadrics, radical, $Q{+}K$, $\det H_Q$ \\
+\texttt{BuchsbaumEisenbud\ub PfaffianAndSemaevS5}    & $241$ & $5$ & \texttt{[]} & $M_5$, $B_3$, $S_4^{(y)}$, $V_4$ scaling \\
+\texttt{BacklundDarbouxLax\ub AndQRT}                & $223$ & $4$ & \texttt{[]} & $L_P$, intertwining, Pell, QRT \\
+\texttt{GaloisMonodromyJordan\ub AndEllipticBarnes}  & $206$ & $4$ & \texttt{[]} & odd-lcm, $2$-trans., Barnes, Morse \\
+\midrule
+\textbf{Total} & $\mathbf{1{,}377}$ & $\mathbf{25}$ & \textbf{\texttt{[]}} & $\mathbf{25/25}$ literal \texttt{[]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\scriptsize
+\caption{Exact one-to-one map between the $25$ exported Lean theorems and their exact formalized scope. Leaf keys \textsf{W}, \textsf{G}, \textsf{E}, \textsf{B}, \textsf{L}, \textsf{M} follow the order of Table~\ref{tab:lean}.}
+\label{tab:map}
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+Leaf & Lean theorem & Exact formalized statement (1-to-1 scope) \\
+\midrule
+\textsf{W} & \texttt{sigma\ub roabp\ub uniformizer\ub even\ub invariance\ub and\ub width3} & Prop.~\ref{prop:ucubic} \eqref{eq:ucubic}; deg-$2,4$ $\sigma$-invariance ($\sigma^2{=}1$); $L{=}2$, $W{=}3$ separable expansion of $2[t^2]\exp(-p_1t - p_2t^2/2)$ \\
+\textsf{W} & \texttt{frobenius\ub kronecker\ub collinearity\ub negQ\ub and\ub z3} & $k{=}1$ collinearity numerator, $-Q$ difference $2y_Q(x_P{-}x_R)$, and $\beta$-scaling ($\beta^3{=}1$) \\
+\textsf{W} & \texttt{z3\ub orbifold\ub cauchy\ub and\ub rank2\ub twin\ub collapse} & Thm.~\ref{thm:rank2}: \eqref{eq:z3clear} and vanishing of every $3 \times 3$ minor of $[F_i G_j (X_i - Y_j)]$ \\
+\textsf{W} & \texttt{frobenius\ub cauchy\ub mdl\ub and\ub squared\ub sylvester} & Thm.~\ref{thm:rank2}: $2 \times 2$ matrix determinant lemma and $2 \times 2$ squared-Sylvester identity \\
+\midrule
+\textsf{G} & \texttt{gr24\ub vieta\ub plucker\ub and\ub pfaffian\ub neg\ub psi3} & Thm.~\ref{thm:division}(1): Vieta conic \eqref{eq:vietaconic}, $\Pf(A_\lambda) = -\psi_3$, and $3$-term Pl\"ucker syzygy for generic $2 \times 4$ minors \\
+\textsf{G} & \texttt{gr25\ub veronese\ub all\ub minors\ub phi4} & Thm.~\ref{thm:division}(2): all six independent $2 \times 2$ minors of \eqref{eq:Wmat} proportional to $\Phi_4(x^3; b)$ \\
+\textsf{G} & \texttt{gr25\ub det\ub rank1\ub 4isogeny\ub and\ub gr26\ub psi5} & Thm.~\ref{thm:division}(2) $\det W = -4\Phi_4^2$, (3) all $6$ entries of $2vv^{\!\top} - 3x^2 W$, and (4) \eqref{eq:psi5} \\
+\textsf{G} & \texttt{pole\ub lock\ub dihedral\ub orbit\ub and\ub orbifold\ub shift\ub kernel} & Thm.~\ref{thm:polelock}(1) $g(P{+}kM){=}g(P)$; $\N$-identities $(k{+}3)(k{+}2) = (k{+}1)k + 2(2k{+}3)$, $4(k{+}2) = 2(2k{+}2)+4$; sums $12S{-}1$, $6S{+}1$ \\
+\midrule
+\textsf{E} & \texttt{p5\ub elliptic\ub normal\ub curve\ub nine\ub quadrics} & Prop.~\ref{prop:9quads}: vanishing of all $9$ quadrics \eqref{eq:9q} on $\varphi_6(E_b)$ and $x + \beta x + \beta^2 x = 0$ \\
+\textsf{E} & \texttt{z3\ub eigenspace\ub wedge\ub unit\ub and\ub hodge\ub radical\ub quotient} & Prop.~\ref{prop:radical}: common-eigenspace $2 \times 2$ minor $= 0$, $(-w)(1{+}w) = 1$, and bi-additive radical descent $B(x{+}r_1, y{+}r_2) = B(x,y)$ \\
+\textsf{E} & \texttt{plucker\ub chained\ub fibers\ub and\ub rank2\ub pencil\ub ratio} & Abelian-group fixed-sum bookkeeping for $V_9, V_{11}$ and rank-$2$ / pencil ratio cancellation \\
+\textsf{E} & \texttt{cayley\ub salmon\ub monoid\ub a1\ub node\ub and\ub riemann\ub roch\ub 2k2} & Thm.~\ref{thm:cs}: full $6$-term $Q{+}K$ monoid scaling \eqref{eq:monoid}, $3 \times 3$ $\det H_Q$ \eqref{eq:detHQ}, and $2\sum_{j \le k} j = k(k{+}1)$ \\
+\midrule
+\textsf{B} & \texttt{buchsbaum\ub eisenbud\ub m5\ub pfaffians\ub and\ub curve} & Thm.~\ref{thm:be}: signed sub-Pfaffians \eqref{eq:pf5exact} equal $(-q_5, q_4, -q_3, q_2, -q_1)$ and curve vanishing of $q_4, q_5$ \\
+\textsf{B} & \texttt{buchsbaum\ub eisenbud\ub m5\ub gorenstein\ub syzygy} & Thm.~\ref{thm:be}: all five rows of the Gorenstein syzygy \eqref{eq:besyz} \\
+\textsf{B} & \texttt{bezout\ub b3\ub nullvector\ub and\ub quadratic\ub resultant} & Sec.~\ref{sec:pfaffian}: $(2B_3(d))(d_2, d_1, d_0)^{\!\top} = 0$ and $(c_2, c_1, c_0)(2B_3(d))(c_2, c_1, c_0)^{\!\top} = 2\Res_{2,2}(c, d)$ \\
+\textsf{B} & \texttt{self\ub dual\ub z3\ub cubic\ub hypersurface\ub syzygy\ub general\ub b} & Thm.~\ref{thm:s4y}: coefficient identities \eqref{eq:s4y} and cubic syzygy \eqref{eq:selfdual} \\
+\textsf{B} & \texttt{semaev\ub s5\ub v4\ub character\ub block\ub and\ub eigenfunctions} & $V_4$ character-XOR diagonal selection ($\chi_a \oplus \chi_b = 0 \Rightarrow \chi_a = \chi_b$) and degree-$4$ projective $E_b[2]$ scalings by $\pm 9 e^4$ \\
+\midrule
+\textsf{L} & \texttt{lax\ub isospectral\ub and\ub two\ub torsion\ub nilpotence} & Thm.~\ref{thm:lax}(1): $\det L_P(z) = -(z^3{+}b)$ and all $4$ entries of $L_P(z)^2 = (z^3{+}b) I_2$ \\
+\textsf{L} & \texttt{noncommutative\ub backlund\ub darboux\ub intertwining} & Thm.~\ref{thm:lax}(2): $\det M_{P,G}(z) = x_G - z$ and all $4$ entries of \eqref{eq:intertwine} \\
+\textsf{L} & \texttt{intertwining\ub pell\ub and\ub spectral\ub eigenvectors} & Thm.~\ref{thm:lax}(3): Pell norm \eqref{eq:pell} and $L_P(x_R) v_\pm = \pm y_R v_\pm$ \\
+\textsf{L} & \texttt{qrt\ub four\ub term\ub biquadratic\ub conservation} & QRT four-term biquadratic conservation identity \eqref{eq:qrtcons} \\
+\midrule
+\textsf{M} & \texttt{jordan\ub odd\ub lcm\ub transposition\ub and\ub 2trans\ub primitive} & Thm.~\ref{thm:monodromy}: cycle-power divisibility ($d \mid 2m{+}1$) transposition extraction and $2$-transitive primitivity \\
+\textsf{M} & \texttt{elliptic\ub barnes\ub superfactorial\ub telescoping} & Thm.~\ref{thm:barnes}: cleared-denominator $L \to L{+}1$ inductive step via \eqref{eq:netdiff} \\
+\textsf{M} & \texttt{discriminant\ub telescoping\ub law} & $3$-root instance of \eqref{eq:disctel} and general square-product rule $d_L^2 f^2 = (d_L f)^2$ \\
+\textsf{M} & \texttt{morse\ub critical\ub value\ub controls} & Prop.~\ref{prop:morse}: pointwise consequences $L^2(T^2{-}1) = 0$ and $F'(M{-}r) = 0 \land F(M{-}r) = F(r)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Deterministic Python Verification Suite.}
+Every computational claim is independently re-verified by the pure-stdlib script \texttt{verifiers/\allowbreak verify\ub sigma\ub roabp\ub plucker\ub grassmannian\ub monodromy.py}, tested under \texttt{Python 3.12.7} with bytecode optimization enabled (\texttt{python3 -O}) and explicit \texttt{check(cond, msg)} guards throughout; AST inspection confirms zero \texttt{assert} nodes, so no check is silently elided under \texttt{-O}. A full solo run passes $1{,}225/1{,}225$ checks in $19.7\text{ s}$, writing the JSON receipt \texttt{verifiers/\allowbreak sigma\ub roabp\ub plucker\ub grassmannian\ub monodromy\ub receipt.json} with \texttt{"all\ub passed": true}. Every table above is synchronized entry-by-entry with that receipt. The suites are:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Curve invariants ($29\text{ ms}$):} $a_{p_{256}}$ of \eqref{eq:ap} as an exact integer, $G$ on the curve, $[n]G = \calO$, $\beta^3 = 1$ with $\beta \neq 1$, the GLV compatibility $[\lambda]G = \omega(G)$ of \eqref{eq:glv}, $\#E_7(\F_{15607}) = 15373$ by exhaustive Legendre counting, and $G_{15} = (1, 10488)$.
+\item \emph{Section~\ref{sec:sigma} ($2.30\text{ s}$):} the uniformizer series $u(t)$ to all computed orders, Table~\ref{tab:roabp}, the $H = 140$ width-$141$ bilinear factorization, independent $O(\log p)$ $\zeta_p$ and $\mu_6$ scaling $6/6$ through degree $20$, $L = 4$ rank $5$, $L = 54$ width $55$, constant widths $W = 3, 5, 7$ on $k_{256}$, odd-channel rank $5/5$, $100/100$ distinct $S_1$ values across $100$ valid decompositions, Table~\ref{tab:fc} (including exact unique zero count $1$ on all six $\Z_2$ and $\mu_6$ matrices), and the live $70 \times 70$, $36 \times 36$, $65 \times 65$ determinants with $-Q$ rejection.
+\item \emph{Section~\ref{sec:grass} ($151\text{ ms}$):} kernel hierarchies $[0,1,3,6,10]$, $[0,0,0,0,0]$, $[1,3,6,10,15]$; Theorem~\ref{thm:division} (including all six $2 \times 2$ minors of $W$) across $b \in \{1,3,7,11\}$; $241/241$ $3$-isogeny folds on $\F_{271}$; rank-$1$ degeneration at $x_{M_4} = 60$ on $\F_{1777}$; $101/101$ V\'elu folds on $\F_{1381}$; full rank $3$ on both prime-order curves; $m_{\mathrm{lock}} = 2d-1$ for $d = 2, \dots, 6$ on two fields; shift-kernel ranks $[11,23]$ and $[7,13]$.
+\item \emph{Section~\ref{sec:plucker} ($1.94\text{ s}$):} $200/200$ nine-quadric vanishings, Table~\ref{tab:plucker}, all $30$ cells of Table~\ref{tab:multideg}, the $36$-dimensional quotient detector ($6/6$ and $6/6$), $28 \to 16$ with Kronecker rank $32$ and five rank-$2$ annihilators, the $\PP^4$ pencil solver ($10/10$, zero false positives), and Cayley--Salmon $A_1$ nodes ($5/5$) against smooth perturbations ($5/5$).
+\item \emph{Section~\ref{sec:pfaffian} ($2.44\text{ s}$):} $M_5$ ambient rank $4$ with syzygy ($25/25$), curve rank $2$ ($40/40$), five-way determinants and Vieta recovery ($20/20$ each), Hilbert functions $(5,10,15)$ versus $(5,9,13)$, non-circular $S_4$ zero-sum anchor ($15/15$ all-$4$-root and $15/15$ perturbed on $\F_{p_{256}}$, $15/15$ on $\F_{73}$), the $\F_{73}$ $V_4$ block analysis ($129/6561$ nonzero, zero cross terms, blocks $(6,3,3,3)$ and $(5,3,2,3)$, $\mathfrak{gl}_9$ rank $81/81$), the $81 \times 81$ and $9^5$ rank-$15$ ceilings of Theorem~\ref{thm:sym4}, the $S_4^{(y)}$ syzygy, hyperplane dimension $19$, skew-symmetry, and exact rank $18$ at both $25$ and $45$ samples, and the Lax, QRT, and Pell checks ($60/60$, $58/58$, $12/12$).
+\item \emph{Section~\ref{sec:monodromy} ($12.88\text{ s}$):} Table~\ref{tab:monodromy} with exact distinct-degree factorization, four Ritt-imprimitive controls with no $(1, L-1)$ witness across $1 \le c \le 250$ and Morse counts $1, 2, 8, 6$, strict Morse $L - 1$ for all six $S_L$ targets (including $23/23$ at $L = 24$), and the Elliptic--Barnes and discriminant laws ($150/150$ and $14/14$ on two fields).
+\end{enumerate}
+The dominant cost is the $256$-bit Jordan witness search, which requires the Frobenius power $X^{p} \bmod (F_L - c)$ for each candidate $c$; computing it once per specialization and advancing every higher level $X^{p^{d+1}} = \bigl(X^{p^d}\bigr)^p$ by a single matrix-vector product against the precomputed Frobenius matrix avoids repeated $O(\log p)$ modular exponentiations across distinct-degree levels.
+
+\paragraph{Scope Statement.}
+Every rank collapse proved here is a statement about a structured sub-family. The arithmetic-progression collapse of Theorem~\ref{thm:rr2k2} is capped by a Riemann--Roch degree count that grows quadratically in $k$ and applies only to translates of a fixed progression; the $\Z_3$ anatomy requires the full $\mu_6$ action; the Frobenius--Cauchy orbit collapse of Theorem~\ref{thm:rank2} reduces an exponentially large determinant family to rank~$2$ but produces no evaluation shortcut for an individual determinant; and the Veronese ceiling of Theorem~\ref{thm:sym4} bounds the rank of a bipartite elimination form without bounding the cost of constructing its entries. The smooth-torsion folding of Section~\ref{sec:grass} is obstructed exactly where it would matter: on prime-order $E_7(\F_{15607})$ and $E_7(\F_{p_{256}})$ the $\Gr(2,5)$ Veronese matrix retains full rank $3$, $\Pf(A_M) \neq 0$, and $\widetilde\psi_5 \neq 0$, so no $3$-, $4$-, or $5$-isogeny exists to fold through. Nothing in this manuscript changes the known complexity of the discrete logarithm problem on non-anomalous prime-order curves \cite{semaev1998evaluation,burgisser1997algebraic,paterson1973number}.
+
+{\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{\oldthebibliography{#1}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
