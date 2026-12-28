@@ -1,6 +1,6 @@
 # Paper XXXVII: Completed Pure-Quadratic Secant Ideals, Half-Degree Projective Walsh Laws, the Mersenne-Solinas Carry Dichotomy, and a Universal Twisted Edwards Odd-Unit Model
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`cs.SC, math.NT, math.AG, cs.CC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`cs.SC, math.NT, math.AG, cs.CC, cs.LO`) · [hexagon:2612.10615](https://hexagonmath.org/abs/2612.10615)
 
 ## Summary
 
