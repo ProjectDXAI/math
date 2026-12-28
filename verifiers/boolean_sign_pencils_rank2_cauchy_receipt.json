@@ -1,0 +1,215 @@
+{
+  "all_passed": true,
+  "base_prime": 1000003,
+  "failures": [],
+  "num_table_suites_checked": 5,
+  "num_theorem_families_checked": 5,
+  "paper": "XXXVIII_trummer_cauchy_mu3_sylvester_cm_richardson_parabolic_bezout",
+  "prime_mod_12": 7,
+  "runtime_seconds": 0.206,
+  "table_pass": {
+    "associativity_exchange_and_25monomial": true,
+    "parabolic_bezout_Bpar_and_resultant": true,
+    "semaev3_and_mu6_orbifold_ranks": true,
+    "sylvester_displacement_d1_10_and_controls": true,
+    "trummer_cauchy_and_hermite_matvec": true
+  },
+  "table_results": {
+    "associativity_exchange": {
+      "identity_trials": 150,
+      "monomial25_diagonal_rank": {
+        "expected": 3,
+        "value": 3
+      },
+      "monomial25_generic_rank": {
+        "expected": 6,
+        "value": 6
+      }
+    },
+    "cm_richardson_formal_group": {
+      "B5": {
+        "deg0_orders": [
+          7,
+          13,
+          19
+        ],
+        "stage1_orders": [
+          13,
+          19
+        ],
+        "stage2_orders": [
+          19
+        ]
+      },
+      "B7": {
+        "deg0_orders": [
+          7,
+          13,
+          19
+        ],
+        "stage1_orders": [
+          13,
+          19
+        ],
+        "stage2_orders": [
+          19
+        ]
+      },
+      "beta": 499501,
+      "mu6_mod_p": 999976
+    },
+    "collinear_triad_genuine": {
+      "theta_off_nonzero_all": true,
+      "uncorrected_sigma2_fails_all": true,
+      "valid_triples": 300
+    },
+    "cuspidal_controls_d1_6": {
+      "reciprocal_uniformizer_t": {
+        "expected": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "value": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "weierstrass_x": {
+        "expected": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "value": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ]
+      }
+    },
+    "dual_chord_vieta_third_root": {
+      "all_exact": true,
+      "valid_trials": 300
+    },
+    "kummer_symmetrized_rank": {
+      "expected": 3,
+      "value": 3
+    },
+    "mu6_orbifold_ranks": {
+      "B0_Rmu6_costepped": {
+        "expected": 6,
+        "value": 6
+      },
+      "B0_Rmu6_uncorrelated": {
+        "expected": 7,
+        "value": 7
+      },
+      "B0_S3_costepped": {
+        "expected": 2,
+        "value": 2
+      },
+      "B0_S3_uncorrelated": {
+        "expected": 3,
+        "value": 3
+      },
+      "E7_Rmu6_costepped": {
+        "expected": 6,
+        "value": 6
+      },
+      "E7_Rmu6_uncorrelated": {
+        "expected": 7,
+        "value": 7
+      }
+    },
+    "parabolic_bezout_Bpar": {
+      "coparabolic_valid_configs": 120,
+      "example_F103_S4": 0,
+      "example_F103_alpha": 8,
+      "example_F103_det_Bpar": 0,
+      "generic_det_eq_S4_trials": 150,
+      "generic_nonzero_count": 150,
+      "two_quad_generic_nonzero": 150
+    },
+    "sylvester_displacement_d1_10": {
+      "N0": 48,
+      "expected": [
+        4,
+        7,
+        11,
+        16,
+        19,
+        23,
+        28,
+        31,
+        35,
+        40
+      ],
+      "value": [
+        4,
+        7,
+        11,
+        16,
+        19,
+        23,
+        28,
+        31,
+        35,
+        40
+      ]
+    },
+    "trummer_cauchy_matvec_d1": {
+      "128": {
+        "exact_match": true,
+        "inversions": 1,
+        "muls": 221095,
+        "muls_over_N_log2_3": 101.1
+      },
+      "16": {
+        "exact_match": true,
+        "inversions": 1,
+        "muls": 6328,
+        "muls_over_N_log2_3": 78.12
+      },
+      "32": {
+        "exact_match": true,
+        "inversions": 1,
+        "muls": 22109,
+        "muls_over_N_log2_3": 90.98
+      },
+      "64": {
+        "exact_match": true,
+        "inversions": 1,
+        "muls": 71250,
+        "muls_over_N_log2_3": 97.74
+      }
+    },
+    "trummer_hermite_matvec_d1_d2_N64": {
+      "exact_match_d1": true,
+      "exact_match_d2": true,
+      "inversions": 1,
+      "muls": 222848
+    }
+  },
+  "theorem_results": {
+    "collinear_triad_vieta_derivation_and_syzygies": true,
+    "dual_chord_vieta_ordinate_cancellation": true,
+    "hermite_4th_order_and_leibniz_recurrence": true,
+    "sylvester_rank4_kummer3_mu6_d2_factorization": true,
+    "velu_codomain_and_cm_richardson_7_13_19": true
+  },
+  "total_checks": 9549
+}

@@ -1,16 +1,16 @@
 # Proof and Audit Guide (`ProjectDXAI/math`)
 
-This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`209` modules, `109,939` lines, `7,048` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
+This guide maps every headline claim across the mathematical preprints and audits in [`papers/`](papers/) to its standalone zero-import Lean 4 theorem (`215` modules, `111,355` lines, `7,066` exported theorems in [`lean_bundle/`](lean_bundle/)) or deterministic certificate script in [`verifiers/`](verifiers/), and states the exact boundary between what breaks and what holds.
 
 ## 1. One-Command Bare-Kernel and Four-Kernel Verification
 
 Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` lines** (zero Mathlib, zero Lake build). Anyone with `lean` (`v4.37.1`) and `python3` (`sympy`, `numpy`) can replay the entire repository offline, and toolchains carrying `leanchecker-paranoid`, `con-leche`, and `nanoda_bin` can additionally run the planted-fault-tested 4-kernel replay:
 
 ```bash
-# Run all 209 zero-import Lean 4 modules + all 36 Python verifiers
+# Run all 215 zero-import Lean 4 modules + all 37 Python verifiers
 python3 verifiers/run_all.py
 
-# Run independent 4-kernel audit across all 209 Lean 4 modules
+# Run independent 4-kernel audit across all 215 Lean 4 modules
 python3 verifiers/verify_multikernel.py
 ```
 
@@ -54,7 +54,8 @@ for f in \
   lean_bundle/gauss_manin_buium_witt_heat/*.lean \
   lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/*.lean \
   lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean \
-  lean_bundle/secant_vpips_projective_walsh_solinas_carry/*.lean; do
+  lean_bundle/secant_vpips_projective_walsh_solinas_carry/*.lean \
+  lean_bundle/elliptic_trummer_cauchy_sylvester_cm_richardson_bezout/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -94,6 +95,7 @@ python3 -O verifiers/verify_gauss_manin_buium_witt_heat.py
 python3 -O verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py
 python3 -O verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py
 python3 -O verifiers/verify_secant_vpips_projective_walsh_solinas.py
+python3 -O verifiers/verify_boolean_sign_pencils_rank2_cauchy.py
 ```
 
 ## 2. Exact Claim-to-Kernel Map (Where Formal Proofs End and Finite Certificates Begin)
@@ -141,6 +143,7 @@ python3 -O verifiers/verify_secant_vpips_projective_walsh_solinas.py
 | **Weierstrass sigma RO-ABPs (width $H+1$), Grassmannian-division folding, $2k^2$ Plucker collapse, Buchsbaum-Eisenbud Pfaffian Lax pairs & full $S_L$ monodromy** | [`sigma_roabp_plucker_grassmannian_monodromy/*.lean`](lean_bundle/sigma_roabp_plucker_grassmannian_monodromy/) (`6` leaves, `1,377` active lines, `25` literal `[]` thms) | [Paper XXXV](papers/35_sigma_roabp_plucker_grassmannian_monodromy/main.pdf) ([hexagon:2612.10612](https://hexagonmath.org/abs/2612.10612)) & [`verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py`](verifiers/verify_sigma_roabp_plucker_grassmannian_monodromy.py) (`1,225` checks): live width-141 RO-ABP, Gr(2,4/5/6) folding, $2k^2$ Plucker ceiling, Semaev $S_5$ rank-15/$V_4$ blocks, $S_4^{(y)}$ rank 18, and unconditional $S_L$ monodromy up to $L=24$ |
 | **Twisted Fermat-Hessian rank-3 collinearity, cyclotomic-torus Kummer $z_2/z_6$ descents, $\mathbb{F}_p$-rational 3-isogeny quadruplet, Frobenius-Stickelberger reciprocity & multilinear Tucker collapses** | [`twisted_fermat_hessian_kummer_isogeny_quadruplet/*.lean`](lean_bundle/twisted_fermat_hessian_kummer_isogeny_quadruplet/) (`6` leaves, `1,230` active lines, `24` literal `[]` thms) | [Paper XXXVI](papers/36_twisted_fermat_hessian_kummer_isogeny_quadruplet/main.pdf) ([hexagon:2612.10614](https://hexagonmath.org/abs/2612.10614)) & [`verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py`](verifiers/verify_twisted_fermat_hessian_kummer_isogeny.py) (`3,615` checks): Chebyshev-3 Belyi, rank-3 collinearity & rank-8 $S_4^{(a)}$, $T_1/T_2/T_3/T_6$ Kummer descents, full 3-isogeny quadruplet & depth-2 cubic $Z^3-54Z-153$, $\alpha_7$, $D_3/D_4/D_5$ Tucker collapses & Schwarzian identity |
 | **Pure-quadratic secant ideals, half-degree projective Walsh laws, Mersenne-Solinas carry dichotomy & universal twisted Edwards odd-unit model** | [`secant_vpips_projective_walsh_solinas_carry/*.lean`](lean_bundle/secant_vpips_projective_walsh_solinas_carry/) (`6` leaves, `1,104` active lines, `44` literal `[]` thms) | [Paper XXXVII](papers/37_secant_vpips_projective_walsh_solinas_carry/main.pdf) ([hexagon:2612.10615](https://hexagonmath.org/abs/2612.10615)) & [`verifiers/verify_secant_vpips_projective_walsh_solinas.py`](verifiers/verify_secant_vpips_projective_walsh_solinas.py) (`221,103` checks): seven-generator $I_{u,\mathrm{sec}}$ degree drop ($u+2 \to u+1$), two-shell projective Walsh duality, Crandall-Solinas carry recovery, and $K_6$ twisted Edwards odd-unit subgroup exception-freeness |
+| **Elliptic Trummer-Cauchy MatVec, $\mu_3$-graded Sylvester displacement, CM-Richardson $7\to 13\to 19$ annihilation & $S_4$ parabolic Bezout determinant** | [`elliptic_trummer_cauchy_sylvester_cm_richardson_bezout/*.lean`](lean_bundle/elliptic_trummer_cauchy_sylvester_cm_richardson_bezout/) (`6` leaves, `1,255` active lines, `18` literal `[]` thms) | [Paper XXXVIII](papers/38_elliptic_trummer_cauchy_sylvester_cm_richardson_bezout/main.pdf) & [`verifiers/verify_boolean_sign_pencils_rank2_cauchy.py`](verifiers/verify_boolean_sign_pencils_rank2_cauchy.py) (`9,549` checks): slope-corrected triad, $7\to 13\to 19$ formal-group annihilation, all-$d$ $\mu_6$-isotypic bound ($d\le 10$ exact), 4-channel single-inversion MatVec, and homogeneous $\det\mathcal{B}_{\mathrm{par}} = S_4$ |
 
 ## 3. Explicit Cryptographic Scope Boundary (No Alarmism, No Galactic Claims)
 

@@ -1,0 +1,1275 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Elliptic Trummer-Cauchy Evaluation, mu3-Graded Sylvester Displacement, CM-Richardson Formal-Group Annihilation, and the S4 Parabolic Bezout Determinant},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\slope}{\mathrm{s}}
+\newcommand{\ub}{\_\allowbreak{}}
+
+\title{\Large\textbf{Elliptic Trummer--Cauchy Evaluation, $\mu_3$-Graded Sylvester}\\
+\Large\textbf{Displacement, CM--Richardson Formal-Group Annihilation,}\\
+\Large\textbf{and the $S_4$ Parabolic B\'ezout Determinant}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop the exact structured-matrix and elimination theory of the genus-$1$ addition
+kernel $x(P+Q)$ on short Weierstrass curves $E_B : y^2 = x^3 + B$ over prime fields $\F_p$
+with $p \equiv 7 \pmod{12}$ and $p > 19$ through four self-contained constructions.
+First, we establish the Vieta derivation of the slope-corrected collinear coboundary triad
+$(\Sigma_0, \Sigma_1, \Sigma_2 - \slope)$ and its secant syzygies
+$(\Sigma_2 - \slope)^2 + B\Sigma_0\Sigma_1 = 0$ and $\nu\Sigma_1 + \slope(\Sigma_2 - \slope) = 0$;
+we derive the exact CM--Richardson V\'elu annihilation cascade lifting the formal-group
+defect of the uniformizer $t = -x/y$ across orders $7 \to 13 \to 19$ via
+$\widetilde{\tau}_2 = \frac{48}{49}\tau + \frac{16}{637}\mu^{-1}(\tau\circ\psi) -
+\frac{3}{637}\cdot 2^{-1}(\tau\circ[2])$; and we give a dual-chord anchor-ordinate
+cancellation yielding an explicit Vieta third-root update for $P_0 + P_1 + P_2 = Q$.
+Second, we prove the all-$d$ $\mu_6$-isotypic upper bound
+$\rank_{\F_p}\nabla^{2d}(M^{\circ d}) \le 4d - [\,d \not\equiv 1 \pmod 3\,]$ on cleared
+Hadamard powers of $M_{ij} = x(P_i + Q_j)$ (with an explicit $7$-term bilinear
+factorization at $d = 2$ and exact saturation verified over $\F_p$ for $d = 1,\dots,10$:
+$4,7,11,16,19,23,28,31,35,40$), alongside the rank-$3$ Kummer collapse and cuspidal
+controls ($2d+1$ and $1$).
+Third, we decompose $x(P_i + Q_j)$ into four separable Trummer--Cauchy channels and
+implement a single-inversion $O(N_0^{\log_2 3})$ Karatsuba subproduct/remainder-tree
+matrix--vector product via formal differentiation and a Leibniz triangular recurrence,
+extending simultaneously to the $d = 2$ fourth-order Hermite--Cauchy moment expansion.
+Fourth, we establish full $S_3$ symmetry, $\mu_3$ $\beta$-equivariance, and $Z$-discriminant
+factorization of the Semaev polynomial $S_3$, verify the $\mu_6$ orbifold ranks ($7$ versus
+$6$) and the $25$-monomial associativity-exchange rank collapse ($6 \to 3$), and construct
+the exact homogeneous weight-$12$ symmetric $3\times 3$ parabolic B\'ezout matrix
+$\mathcal{B}_{\mathrm{par}}$ satisfying $\det\mathcal{B}_{\mathrm{par}} = +1\cdot S_4$
+identically. Eighteen core polynomial identities are formally proved in six standalone
+zero-import bare-kernel \texttt{Lean~4.37.1} leaves ($\le 242$ active lines each, literal
+empty-axiom footprint \texttt{[]} verified externally via \texttt{\#print axioms}), while
+the formal-group series, fast MatVec, and finite-field rank tables are audited across
+$9{,}549$ deterministic checks in a stdlib-only \texttt{python3 -O} verifier; exact
+saturation of the $\mu_3$-graded displacement rank for $d \ge 11$ is stated as an open
+conjecture supported by the proved all-$d$ upper bound.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Structured dense matrices whose entries are rational functions of a small set of base
+parameters --- Cauchy, Loewner, Vandermonde, B\'ezoutian, and their displacement-rank
+generalizations --- underpin fast algorithms in computer algebra and numerical linear
+algebra \cite{KailathSayed1995,Pan2001,BiniPan1994,GohbergOlshevsky1994,Gerasoulis1988}.
+When the indexing parameters lie on an elliptic curve rather than on the affine line, the
+classical displacement calculus acquires additional structure controlled by the
+Riemann--Roch spaces $\calL(m\calO)$ \cite{Silverman2009,Fulton1969,Washington2008}, by
+the order-$6$ automorphism group of a $j = 0$ curve, and by the Semaev summation
+polynomials \cite{Semaev2004}. This paper gives a self-contained algebraic and
+computational treatment of that structure for the addition kernel $x(P+Q)$ on
+$E_B : y^2 = x^3 + B$.
+
+\paragraph{Relation to companion monograph papers.}
+In the DX Research Group monograph series, rank-$2$ Cauchy--Loewner complementarity in
+genus~$0$ is developed in Paper~II \cite{Barton2026PaperII}, Frobenius--Cauchy
+determinants and the smooth $2k^2$ Riemann--Roch Pl\"ucker window ceiling on $j=0$ curves
+are established in Paper~XXXV \cite{Barton2026PaperXXXV}, and the closed-form genus-$1$
+Frobenius--Stickelberger elliptic Cauchy matrix with its chord-line cross-ratio identity is
+proved in Paper~XXXVI \cite{Barton2026PaperXXXVI}. Formal-group CM6 sparsity on $j = 0$
+curves is studied in Paper~XXVIII \cite{Barton2026PaperXXVIII}, rationalized dual-Vieta
+transitions in Paper~XXIX \cite{Barton2026PaperXXIX}, and tree-free elliptic
+Mittag--Leffler chirp-$z$ evaluation along arithmetic progressions in Paper~XXXII
+\cite{Barton2026PaperXXXII}. The present manuscript deliberately avoids duplicating the
+Frobenius--Stickelberger rank-$2$ Cauchy matrix or the smooth Pl\"ucker window ceiling of
+Papers~XXXV--XXXVI; instead, it develops four complementary, non-overlapping constructions
+centered directly on the Weierstrass addition kernel $x(P+Q)$ and its elimination
+determinants.
+
+\paragraph{Contributions.}
+Throughout, $p$ is a prime satisfying $p \equiv 7 \pmod{12}$ and $p > 19$ (except where an
+identity holds over an arbitrary commutative ring $R$, or requires only $p \ge 5$). We
+organize the paper into four parts:
+\begin{enumerate}[leftmargin=2.2em,itemsep=2pt]
+\item \textbf{Secant geometry, CM--Richardson formal-group annihilation, and dual-chord
+Vieta updates} (\S\ref{sec:part1}). We derive the slope-corrected collinear triad
+$(\Sigma_0, \Sigma_1, \Sigma_2 - \slope)$ directly from cubic Vieta relations and prove its
+secant syzygies (Theorem~\ref{thm:triad}); we certify the degree-$3$ V\'elu codomain
+$E_B \to E_{-27B}$ and the CM--Richardson Vandermonde cascade lifting the formal-group
+defect of $t = -x/y$ across orders $7 \to 13 \to 19$ (Theorem~\ref{thm:velu} and
+Proposition~\ref{prop:cmrich}); and we prove dual-chord anchor-ordinate cancellation for the
+four-step Vieta third-root update (Theorem~\ref{thm:dualchord}).
+\item \textbf{The $\mu_3$-graded Sylvester displacement-rank law} (\S\ref{sec:part2}). From
+the rank-$4$ reduced addition numerator $N(P,Q) = uX^2 + u^2 X + 2B - 2Yv$ and its rank-$3$
+Kummer symmetrization (Theorems~\ref{thm:rank4}--\ref{thm:kummer}), we prove via the
+$\mu_6 = \mu_3 \times \{\pm 1\}$ isotypic decomposition of $\calL(4d\calO)$ that
+$\rank_{\F_p}\nabla^{2d}(M^{\circ d}) \le 4d - [\,d \not\equiv 1 \pmod 3\,]$ for all
+$d \ge 1$ (Theorem~\ref{thm:mu3rank}), certify an explicit $7$-term bilinear factorization
+of $N(P,Q)^2$ at $d = 2$ (Theorem~\ref{thm:d2fact}), verify exact saturation for
+$d = 1,\dots,10$ ($4,7,11,16,19,23,28,31,35,40$), and confirm both cuspidal controls
+($2d+1$ and $1$).
+\item \textbf{Exact four-channel $O(N_0^{\log_2 3})$ Trummer--Cauchy MatVec and $4$th-order
+Hermite--Cauchy moments} (\S\ref{sec:part3}). Using four separable channels and
+opposite-sign abscissa coalescing (Theorem~\ref{thm:fourchan}), formal-derivative
+double-pole splitting (Theorem~\ref{thm:doublepole}), and a cleared orders $1$--$4$ Leibniz
+triangular recurrence (Theorem~\ref{thm:leibniz}), we construct and implement an exact
+$O(N_0^{\log_2 3})$ matrix--vector algorithm on arbitrary abscissa-disjoint grids using
+literally one modular inversion (Proposition~\ref{prop:matvec}), extending simultaneously
+to the $d = 2$ fourth-order Hermite--Cauchy expansion (Theorem~\ref{thm:hermite}).
+\item \textbf{Semaev $S_3$ symmetry, $\mu_6$ orbifold rank, associativity exchange, and the
+parabolic B\'ezout matrix $\mathcal{B}_{\mathrm{par}}$} (\S\ref{sec:part4}). We prove full
+$S_3$ symmetry, $\mu_3$ $\beta$-scaling, and the $\mu_3$-invariant $Z$-discriminant
+$16y_1^2 y_2^2$ of $S_3$ (Theorem~\ref{thm:symmetry}); audit the $\mu_6$ orbifold ranks
+($7$ vs.\ $6$) and the $25$-monomial associativity-exchange rank collapse ($6 \to 3$,
+Proposition~\ref{prop:assoc}); and derive the exact homogeneous weight-$12$ symmetric
+$3\times 3$ parabolic B\'ezout matrix $\mathcal{B}_{\mathrm{par}}$ whose determinant equals
+$+1 \cdot S_4(x_1,x_2,x_3,x_4)$ identically (Theorems~\ref{thm:parab}--\ref{thm:bezout}).
+\end{enumerate}
+Sections~\ref{sec:lean} and \ref{sec:verif} document the six bare-kernel \texttt{Lean~4.37.1}
+leaves and the deterministic \texttt{python3 -O} computational audit, and \S\ref{sec:synth}
+synthesizes the exact rank invariants and their hypotheses.
+
+\section{Preliminaries on the \texorpdfstring{$j = 0$}{j = 0} elliptic addition kernel}\label{sec:prelim}
+
+Fix $E_B : y^2 = x^3 + B$ over a prime field $\F_p$ with $p \equiv 7 \pmod{12}$, $p > 19$,
+and $B \in \F_p^\times$. Write $P = (X, Y)$ and $Q = (u, v)$ for affine points, $\calO$ for
+the point at infinity, and $\slope(P,Q) = (Y - v)/(X - u)$ for the chord slope when
+$X \neq u$. The Weierstrass addition law gives
+\begin{equation}\label{eq:addlaw}
+x(P+Q) = \slope(P,Q)^2 - X - u, \qquad \slope(P,Q) = \frac{Y - v}{X - u}.
+\end{equation}
+Clearing the double pole $(X - u)^2$ yields the polynomial \emph{reduced addition numerator}
+\begin{equation}\label{eq:numerator}
+N(P,Q) \;=\; (Y - v)^2 - (X + u)(X - u)^2 \;=\; (X - u)^2\,x(P+Q).
+\end{equation}
+For $m \ge 1$, the Riemann--Roch space $\calL(m\calO)$ on $E_B$ has dimension $m$ with
+Weierstrass gap $\{1\}$ and pole-order basis $\{1, x, y, x^2, xy, x^3, x^2 y, \dots\}$
+(Table~\ref{tab:poleorder}) \cite{Silverman2009,Fulton1969,Washington2008}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+pole order at $\calO$ & $0$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+basis function & $1$ & $x$ & $y$ & $x^2$ & $xy$ & $x^3$ & $x^2 y$ \\
+\bottomrule
+\end{tabular}
+\caption{Pole-order basis of $\calL(m\calO)$ on $E_B : y^2 = x^3 + B$. Functions of even
+pole order $2k$ (resp.\ odd pole order $2k+1$) span $\{x^a : 0 \le a \le k\}$ (resp.\
+$\{x^a y : 0 \le a \le k-1\}$).}
+\label{tab:poleorder}
+\end{table}
+
+Given finite sets of affine points $\{P_i = (X_i, Y_i)\}_{i=1}^{N_0}$ and
+$\{Q_j = (u_j, v_j)\}_{j=1}^{N_0}$ with disjoint abscissas $\{X_i\} \cap \{u_j\} = \emptyset$,
+let $M_{ij} = x(P_i + Q_j)$ be the addition-kernel matrix and $M^{\circ d}$ its $d$th
+Hadamard power. Following the displacement-rank framework of
+\cite{KailathSayed1995,Pan2001}, define the order-$2d$ \emph{elliptic Sylvester displacement}
+\begin{align}\label{eq:disp}
+\nabla^{2d}\!\big(M^{\circ d}\big)
+&\;=\; \sum_{\ell=0}^{2d} \binom{2d}{\ell}(-1)^\ell D_X^{2d-\ell} M^{\circ d} D_u^{\ell}, \nonumber\\
+\big(\nabla^{2d}(M^{\circ d})\big)_{ij}
+&\;=\; (X_i - u_j)^{2d}\,x(P_i + Q_j)^d \;=\; N(P_i, Q_j)^d,
+\end{align}
+where $D_X = \operatorname{diag}(X_i)$ and $D_u = \operatorname{diag}(u_j)$. Every
+polynomial identity in our Lean leaves (\S\ref{sec:lean}) holds over an arbitrary
+commutative unital ring $R$; the finite-field hypotheses enter when inverting denominators
+or acting by cube roots of unity.
+
+\begin{remark}[Role of $p \equiv 7 \pmod{12}$ and $p > 19$]\label{rem:p712}
+Our standing prime hypotheses enter in four exact places:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $p \equiv 3 \pmod 4$ makes square roots in $\F_p$ a single exponentiation
+$\sqrt{a} = a^{(p+1)/4}$, simplifying deterministic curve sampling.
+\item $p \equiv 1 \pmod 3$ puts the primitive cube roots of unity
+$\mu_3 = \{1, \beta, \beta^2\} \subset \F_p^\times$ inside the base field, so the full
+automorphism group $\Aut(E_B) \cong \mu_6$, generated by $(x,y) \mapsto (\beta x, -y)$,
+acts $\F_p$-rationally on $E_B(\F_p)$.
+\item $p > 3$ ensures that the $\Gal(\overline{\F}_p/\F_p)$-invariant $3$-torsion subgroup
+scheme $K = \{\calO\} \cup \{x = 0\} \subset E_B[3]$ is separable (its affine points
+$(0, \pm\sqrt{B})$ are $\F_p$-rational if and only if $(\frac{B}{p}) = +1$, while the
+subgroup scheme $K$ itself is $\Gal$-stable unconditionally for every $B \in \F_p^\times$),
+yielding an $\F_p$-defined separable degree-$3$ V\'elu isogeny $E_B \to E_{-27B}$ without
+any restriction on $(\frac{B}{p})$ or $\#E_B(\F_p) \bmod 3$.
+\item $p > 19$ avoids the primes $2, 3, 7, 13, 19$ dividing the denominators of the
+CM--Richardson Vandermonde weights ($28 = 2^2\cdot 7$, $49 = 7^2$, $637 = 7^2\cdot 13$,
+and the normalization $2^{-1}$) and the elliptic logarithm coefficients through order~$19$.
+(For the Trummer--Hermite--Cauchy MatVec of \S\ref{sec:part3} alone, $p \ge 5$ suffices.)
+\end{enumerate}
+\end{remark}
+
+\section{Secant geometry, CM--Richardson annihilation, and dual-chord Vieta updates}\label{sec:part1}
+
+\subsection{Vieta derivation of the slope-corrected collinear triad}\label{sec:triad}
+
+Let $P_1, P_2, P_3 \in E_B(\F_p)$ be three collinear affine points summing to $\calO$, cut
+out by the non-vertical line $y = \slope x + \nu$ with $y_1 y_2 y_3 \neq 0$. Expanding
+$(\slope x + \nu)^2 - (x^3 + B) = 0$ shows that the abscissas $x_1, x_2, x_3$ satisfy the
+three elementary symmetric Vieta relations
+\begin{equation}\label{eq:vieta3}
+e_1 = x_1 + x_2 + x_3 = \slope^2, \qquad
+e_2 = x_1 x_2 + x_2 x_3 + x_3 x_1 = -2\slope\nu, \qquad
+e_3 = x_1 x_2 x_3 = \nu^2 - B.
+\end{equation}
+Define the raw collinear moment sums $\Sigma_k := \sum_{i=1}^3 x_i^k / y_i$ ($k = 0, 1, 2$)
+and the \emph{slope-corrected second moment}
+\begin{equation}\label{eq:sigmatilde}
+\widetilde{\Sigma}_0 := \Sigma_0, \qquad
+\widetilde{\Sigma}_1 := \Sigma_1, \qquad
+\widetilde{\Sigma}_2 := \Sigma_2 - \slope.
+\end{equation}
+Notice why the shift $-\slope$ is essential: multiplying $y_i = \slope x_i + \nu$ by
+$x_i/y_i$ and summing gives $\slope \Sigma_2 + \nu \Sigma_1 = \sum_{i=1}^3 x_i = \slope^2$,
+so $D\Sigma_2 = \slope D + 3B\slope\nu$ carries an extra $+\slope D$ term whenever
+$\slope \neq 0$, where $D = y_1 y_2 y_3$. Subtracting $\slope$ eliminates that term
+identically.
+
+\begin{theorem}[Collinear triad Vieta derivation and secant syzygies]\label{thm:triad}
+Over any commutative ring $R$, let $x_1, x_2, x_3, y_1, y_2, y_3, \slope, \nu, B \in R$
+satisfy $y_i = \slope x_i + \nu$ ($i = 1, 2, 3$) together with the Vieta relations
+\eqref{eq:vieta3}. Set $D := y_1 y_2 y_3$, $N_0 := y_2 y_3 + y_1 y_3 + y_1 y_2$,
+$N_1 := x_1 y_2 y_3 + x_2 y_1 y_3 + x_3 y_1 y_2$, and
+$\widetilde{N}_2 := (x_1^2 y_2 y_3 + x_2^2 y_1 y_3 + x_3^2 y_1 y_2) - \slope D$. Then
+\begin{equation}\label{eq:triad_nums}
+D = \nu^3 - B\slope^3, \qquad
+N_0 = 3\nu^2, \qquad
+N_1 = -3B\slope^2, \qquad
+\widetilde{N}_2 = 3B\slope\nu,
+\end{equation}
+and the common-denominator numerators satisfy the quadratic and linear secant syzygies
+\begin{equation}\label{eq:triad_syz}
+\widetilde{N}_2^2 + B\,N_0 N_1 = 0, \qquad
+\nu N_1 + \slope\widetilde{N}_2 = 0.
+\end{equation}
+Consequently, over $\F_p$ whenever $D = y_1 y_2 y_3 \neq 0$, the slope-corrected triad
+satisfies $(\Sigma_2 - \slope)^2 + B\Sigma_0\Sigma_1 = 0$ and
+$\nu\Sigma_1 + \slope(\Sigma_2 - \slope) = 0$.
+\end{theorem}
+
+\begin{proof}
+Expanding $y_i = \slope x_i + \nu$ expresses $D, N_0, N_1$, and
+$\sum_{\mathrm{cyc}} x_1^2 y_2 y_3$ directly in terms of $e_1, e_2, e_3$:
+\begin{align*}
+D &= \slope^3 e_3 + \slope^2 \nu e_2 + \slope\nu^2 e_1 + \nu^3, &
+N_0 &= \slope^2 e_2 + 2\slope\nu e_1 + 3\nu^2, \\
+N_1 &= 3\slope^2 e_3 + 2\slope\nu e_2 + \nu^2 e_1, &
+\sum_{\mathrm{cyc}} x_1^2 y_2 y_3 &= \slope^2 e_1 e_3 + \slope\nu(e_1 e_2 - 3e_3) + \nu^2(e_1^2 - 2e_2).
+\end{align*}
+Substituting \eqref{eq:vieta3} collapses these four expressions to
+$\nu^3 - B\slope^3$, $3\nu^2$, $-3B\slope^2$, and $\slope(\nu^3 - B\slope^3) + 3B\slope\nu$;
+subtracting $\slope D$ yields $\widetilde{N}_2 = 3B\slope\nu$. The syzygies
+\eqref{eq:triad_syz} follow immediately:
+$\widetilde{N}_2^2 + B N_0 N_1 = 9B^2\slope^2\nu^2 - 9B^2\slope^2\nu^2 = 0$ and
+$\nu N_1 + \slope\widetilde{N}_2 = -3B\slope^2\nu + 3B\slope^2\nu = 0$. All six identities
+are formally derived from $y_i = \slope x_i + \nu$ and \eqref{eq:vieta3} in Lean theorem
+\texttt{collinear\ub triad\ub vieta\ub derivation\ub and\ub syzygies} (\S\ref{sec:lean}).
+\end{proof}
+
+\begin{corollary}[Zero-defect pencil parameter]\label{cor:pencil}
+For any scalar $\theta \in \F_p$, the chord observable $\tau_\theta(P) := (x + \theta)/y$
+sums along a non-degenerate chord $y = \slope x + \nu$ ($D = \nu^3 - B\slope^3 \neq 0$) to
+\[
+\sum_{i=1}^3 \tau_\theta(P_i) \;=\; \Sigma_1 + \theta\Sigma_0
+\;=\; \frac{3(\theta\nu^2 - B\slope^2)}{\nu^3 - B\slope^3}.
+\]
+In particular, $\sum_{i=1}^3 \tau_\theta(P_i) = 0$ if and only if
+$\theta\nu^2 = B\slope^2$ (for $\nu \neq 0$, precisely $\theta = B\slope^2/\nu^2$); a fixed
+$\theta$ does not annihilate arbitrary chords.
+\end{corollary}
+
+In \S\ref{sec:verif}, the verifier samples $300$ genuine collinear triples on
+$E_7(\F_{1000003})$, confirms \eqref{eq:triad_nums}--\eqref{eq:triad_syz} and
+Corollary~\ref{cor:pencil} directly from curve coordinates, and confirms as negative
+controls that uncorrected $\Sigma_2$ fails $\Sigma_2^2 + B\Sigma_0\Sigma_1 = 0$ and shifted
+$\theta \neq B\slope^2/\nu^2$ fails to vanish on all $300/300$ triples.
+
+\subsection{CM--Richardson V\'elu annihilation \texorpdfstring{$7 \to 13 \to 19$}{7 to 13 to 19}}\label{sec:cmrich}
+
+For $p > 3$, the $\Gal(\overline{\F}_p/\F_p)$-stable $3$-torsion subgroup scheme
+$K = \{\calO\} \cup \{x = 0\} \subset E_B[3]$ gives an $\F_p$-defined separable degree-$3$
+V\'elu quotient $\phi : E_B \to E_{-27B}$ \cite{Velu1971}. When $p \equiv 1 \pmod 3$,
+choosing a primitive cube root of unity $\beta \in \F_p^\times$ ($\beta^2 + \beta + 1 = 0$)
+and setting $\mu := 1 - \beta$ yields $\mu^6 = -27$, so post-composing $\phi$ with the
+isomorphism $(X, Y) \mapsto (\mu^{-2} X, \mu^{-3} Y)$ produces the degree-$3$ complex
+multiplication endomorphism $\psi \in \operatorname{End}_{\F_p}(E_B)$ with differential
+multiplier $\mu$:
+\begin{equation}\label{eq:cm_psi}
+\psi(x, y) \;=\; \left(\frac{x^3 + 4B}{\mu^2 x^2},\; \frac{y(x^3 - 8B)}{\mu^3 x^3}\right).
+\end{equation}
+
+\begin{theorem}[V\'elu codomain and CM--Richardson Vandermonde system]\label{thm:velu}
+Over any commutative ring $R$, if $y^2 = x^3 + b$, $\beta^2 + \beta + 1 = 0$, and
+$\mu = 1 - \beta$, then:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The cleared V\'elu codomain identity on $E_b \to E_{-27b}$ holds:
+$\big(y(x^3 - 8b)\big)^2 = (x^3 + 4b)^3 - 27b\,(x^3)^2$.
+\item $\mu^6 = -27$ (certifying Stage-$1$ cancellation $27 + \mu^6 = 0$).
+\item The cleared Stage-$2$ Vandermonde equations for weights
+$(w_0, w_1, w_2) = \big(\tfrac{48}{49}, \tfrac{16}{637}, -\tfrac{3}{637}\big)$
+($48\cdot 13 = 624$, $49\cdot 13 = 637$) hold identically:
+\[
+624 + 16\mu^6 - 3\cdot 2^6 = 0, \qquad
+624 + 16\mu^{12} - 3\cdot 2^{12} = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $w = x^3$ gives $(w + 4b)^3 - 27bw^2 = (w + b)(w - 8b)^2 = y^2(w - 8b)^2$.
+Factoring $(1 - \beta)^6 + 27 = (\beta^2 + \beta + 1)(\beta^4 - 7\beta^3 + 21\beta^2 -
+34\beta + 28)$ yields $\mu^6 = -27$, whence
+$624 + 16(-27) - 3(64) = 624 - 432 - 192 = 0$ and
+$624 + 16(729) - 3(4096) = 624 + 11664 - 12288 = 0$. All four equations are certified in
+Lean theorem \texttt{velu\ub three\ub isogeny\ub and\ub cm\ub vandermonde}.
+\end{proof}
+
+We now work in the formal group of $E_B$ at $\calO$ with local uniformizer $t = -x/y$ and
+$w = -1/y$, following \cite{Silverman2009,Lang1987} (see also Paper~XXVIII
+\cite{Barton2026PaperXXVIII} for $j = 0$ formal-group CM6 sparsity). Substituting
+$x = t/w$ and $y = -1/w$ into $y^2 = x^3 + B$ yields the functional equation
+$w = t^3 + Bw^3$, whose unique power-series solution is
+\begin{equation}\label{eq:wt_series}
+w(t) = t^3 + Bt^9 + 3B^2 t^{15} + 12B^3 t^{21} + O(t^{27}), \qquad
+x(t) = \frac{t}{w(t)} = t^{-2} - Bt^4 + O(t^{10}).
+\end{equation}
+Hence the shifted chord observable has a \emph{simple zero} at $\calO$:
+\begin{equation}\label{eq:tautheta_series}
+\tau_\theta(P) = \frac{x + \theta}{y} = -t - \theta w(t) = -t - \theta t^3 - \theta B t^9 + O(t^{15}).
+\end{equation}
+In particular, whenever $\theta \neq 0$, the additive defect
+$\tau_\theta(P_1 + P_2) - \tau_\theta(P_1) - \tau_\theta(P_2)$ begins at \emph{order~$3$}
+with leading term $-3\theta\, t_1 t_2(t_1 + t_2)$, not at order~$7$. To reach order~$7$ one
+must take $\theta = 0$ and work with the uniformizer $\tau(P) := t(P) = -x(P)/y(P)$ itself.
+
+\begin{proposition}[CM--Richardson formal-group annihilation $7 \to 13 \to 19$]\label{prop:cmrich}
+Assume $p > 19$ with $p \equiv 1 \pmod 3$ (or work over $\Q[B]$). Let
+$F(t_1, t_2) = t(P_1 + P_2)$ be the formal group law of $E_B : y^2 = x^3 + B$ in the
+uniformizer $\tau(P) = t(P) = -x(P)/y(P)$, and write
+$\delta_g(t_1, t_2) := g(F(t_1, t_2)) - g(t_1) - g(t_2)$ for the additive defect of any
+formal observable $g(t)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The bare uniformizer defect satisfies
+\begin{equation}\label{eq:delta7}
+\delta_\tau(t_1, t_2) = F(t_1, t_2) - t_1 - t_2
+= -3B\, t_1 t_2 (t_1 + t_2)\,(t_1^2 + t_1 t_2 + t_2^2)^2 + O(t^{13}),
+\end{equation}
+with all homogeneous terms of degrees $8, 9, 10, 11, 12$ vanishing identically and $12$
+nonzero monomials at degree $13$.
+\item With the CM endomorphism $\psi$ of \eqref{eq:cm_psi} (differential multiplier $\mu$,
+$\mu^6 = -27$), the Stage-$1$ differential-normalized combination
+\[
+\widetilde{\tau}_1 \;:=\; \frac{27}{28}\,\tau + \frac{1}{28}\,\mu^{-1}(\tau\circ\psi)
+\]
+annihilates the entire degree-$7$ defect, lifting the first nonzero defect to degree $13$.
+\item Adjoining the multiplication-by-$2$ map with its mandatory $2^{-1}$ differential
+normalization, the Stage-$2$ Vandermonde combination
+\begin{equation}\label{eq:tau2}
+\widetilde{\tau}_2 \;:=\; \frac{48}{49}\,\tau
++ \frac{16}{637}\,\mu^{-1}(\tau\circ\psi)
+- \frac{3}{637}\cdot 2^{-1}(\tau\circ[2])
+\end{equation}
+agrees with the formal elliptic logarithm
+$\log_{E_B}(t) = \int \frac{\dd t}{1 - 3B w(t)^2} = t + \frac{3B}{7}t^7 + \frac{15B^2}{13}t^{13} + O(t^{19})$
+modulo $t^{19}$, annihilating all $12$ degree-$13$ monomials identically and lifting the
+first nonzero additive defect to degree $19$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The line $w = \lambda t + \nu$ through $(t_1, w(t_1))$ and $(t_2, w(t_2))$ has
+$\lambda = (w(t_2) - w(t_1))/(t_2 - t_1) = t_1^2 + t_1 t_2 + t_2^2 + O(t^8)$ and
+$\nu = w(t_1) - \lambda t_1 = -t_1 t_2 (t_1 + t_2) + O(t^9)$. Substituting into
+$t^3 + B(\lambda t + \nu)^3 - (\lambda t + \nu) = 0$ gives the sum of roots
+$t_1 + t_2 + t_3 = -3B\lambda^2\nu/(1 + B\lambda^3)$. Since $[-1](x,y) = (x,-y)$ acts as
+$t \mapsto -t$, we have $F(t_1, t_2) = -t_3 = t_1 + t_2 + 3B\lambda^2\nu/(1 + B\lambda^3)$,
+whose degree-$7$ leading term is $-3B\,t_1 t_2(t_1 + t_2)(t_1^2 + t_1 t_2 + t_2^2)^2$ and
+whose next terms occur only at degrees $6k + 1 = 13, 19, \dots$ by the $\mu_6$-grading
+$\deg t = 1$, $\deg B = 6$.
+
+Because $\log_{E_B}(t) = t + c_7 t^7 + c_{13} t^{13} + O(t^{19})$ is strictly additive
+($\log_{E_B}(F(t_1,t_2)) = \log_{E_B}(t_1) + \log_{E_B}(t_2)$) and satisfies
+$\log_{E_B}(\phi(t)) = m\log_{E_B}(t)$ for every endomorphism $\phi$ of differential
+multiplier $m$, the formal inverse $\exp_{E_B}$ gives
+$m^{-1}\phi(t) = \log_{E_B}(t) + a_7 m^6 \log_{E_B}(t)^7 + a_{13} m^{12} \log_{E_B}(t)^{13} + O(t^{19})$
+for curve constants $a_7, a_{13}$ independent of $\phi$. Taking any weights $(w_r)$ with
+$\sum_r w_r = 1$ and $\sum_r w_r m_r^{6k} = 0$ ($k = 1, \dots, s-1$) therefore reproduces
+$\log_{E_B}(t) + O(t^{6s+1})$. For $(m_0, m_1) = (1, \mu)$ ($\mu^6 = -27$),
+Theorem~\ref{thm:velu}(2) yields $(w_0, w_1) = (27/28, 1/28)$; for
+$(m_0, m_1, m_2) = (1, \mu, 2)$, Theorem~\ref{thm:velu}(3) yields
+$(48/49, 16/637, -3/637)$, which is well-defined over $\F_p$ since $p > 19$ implies
+$p \nmid 2\cdot 3\cdot 7\cdot 13\cdot 19$. Exact bivariate \texttt{fractions.Fraction}
+verification through degree~$19$ at $B = 7$ and $B = 5$ is recorded in \S\ref{sec:verif}.
+\end{proof}
+
+\subsection{Dual-chord anchor-ordinate cancellation and Vieta third-root update}\label{sec:dualchord}
+
+Let $P_0 = (x_0, y_0)$, $P_1 = (x_1, y_1)$, $P_2 = (x_2, y_2)$, and $Q = (x_Q, y_Q)$ be
+affine points of $E_B$ satisfying the Semaev $m = 4$ relation $P_0 + P_1 + P_2 = Q$, with
+$x_0, x_1, x_Q$ pairwise distinct and $x(P_0 + P_1) \neq x_Q$. (See Paper~XXIX
+\cite{Barton2026PaperXXIX} for rationalized dual-Vieta staircases.) Form the two
+pre-anchored reference chord slopes from $Q$ to $P_0$ and $P_1$:
+\begin{equation}\label{eq:refslopes}
+\slope_0 := \frac{y_0 - y_Q}{x_0 - x_Q}, \qquad \slope_1 := \frac{y_1 - y_Q}{x_1 - x_Q}.
+\end{equation}
+Although $\slope_0$ and $\slope_1$ encode the relative ordinate signs through $Q$, once
+these two anchor slopes are formed the ordinates $y_Q, y_0, y_1$ drop out identically from
+both intermediate chord slopes needed to recover $x(P_2) = x(Q - P_0 - P_1)$.
+
+\begin{theorem}[Dual-chord anchor-ordinate cancellation]\label{thm:dualchord}
+Over any commutative ring $R$, suppose $\slope_0(x_0 - a) = y_0 - c$ and
+$\slope_1(x_1 - a) = y_1 - c$. Then for arbitrary $\slope_{01}, x_R \in R$,
+\begin{align}
+(x_0 - a)(\slope_1 - \slope_0) + \slope_1(x_1 - x_0) &= y_1 - y_0, \label{eq:dc1}\\
+\big(y_0 + \slope_{01}(x_R - x_0)\big) - c &= \slope_0(x_0 - a) + \slope_{01}(x_R - x_0). \label{eq:dc2}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The left side of \eqref{eq:dc1} equals
+$\slope_1(x_1 - a) - \slope_0(x_0 - a) = (y_1 - c) - (y_0 - c) = y_1 - y_0$, and
+\eqref{eq:dc2} rewrites $y_0 - c = \slope_0(x_0 - a)$. Both are certified in the Lean
+theorem \texttt{dual\ub chord\ub vieta\ub ordinate\ub cancellation}.
+\end{proof}
+
+Applying Theorem~\ref{thm:dualchord} with $(a, c) = (x_Q, y_Q)$ gives an explicit
+four-step Vieta chord update computing $x(P_2) = x(Q - P_0 - P_1)$ purely from
+$(x_0, x_1, x_Q, \slope_0, \slope_1)$ without referencing $y_0, y_1, y_Q$:
+\begin{align}\label{eq:vieta_update}
+\slope_{01} &= \slope_1 + \frac{x_0 - x_Q}{x_1 - x_0}(\slope_1 - \slope_0), &
+x_R &= \slope_{01}^2 - x_0 - x_1, \nonumber\\
+\slope_{QR} &= \frac{\slope_0(x_0 - x_Q) + \slope_{01}(x_R - x_0)}{x_R - x_Q}, &
+x(P_2) &= \slope_{QR}^2 - x_Q - x_R,
+\end{align}
+where $R = -(P_0 + P_1) = (x_R, y_0 + \slope_{01}(x_R - x_0))$ so $P_2 = Q + R$. In
+\S\ref{sec:verif}, this exact four-step update \eqref{eq:vieta_update} is tested directly
+against $x(P_2)$ across $300$ random quadruples on $E_7(\F_{1000003})$ with $300/300$ exact
+matches. (Contiguous progression window Pl\"ucker dimensions $2k^2$ in $\calL(m\calO)$ are
+studied separately in Paper~XXXV \cite{Barton2026PaperXXXV} and omitted here to avoid
+duplication.)
+
+\section{The \texorpdfstring{$\mu_3$}{mu3}-graded Sylvester displacement-rank law}\label{sec:part2}
+
+\subsection{Rank-\texorpdfstring{$4$}{4} reduced addition numerator and rank-\texorpdfstring{$3$}{3} Kummer collapse}\label{sec:rank4}
+
+\begin{theorem}[Rank-$4$ reduced addition numerator]\label{thm:rank4}
+Over any commutative ring $R$, if $Y^2 = X^3 + B$ and $v^2 = u^3 + B$, then the cleared
+addition numerator \eqref{eq:numerator} reduces to
+\begin{equation}\label{eq:rank4}
+N(P,Q) \;=\; (Y - v)^2 - (X + u)(X - u)^2 \;=\; uX^2 + u^2 X + 2B - 2Yv,
+\end{equation}
+exposing exactly four bilinear channels $\{X^2, X, 1, Y\} \otimes \{u, u^2, 1, v\}$.
+\end{theorem}
+
+\begin{proof}
+Expanding $(Y - v)^2 = Y^2 + v^2 - 2Yv$, substituting $Y^2 = X^3 + B$ and $v^2 = u^3 + B$,
+and cancelling $X^3 + u^3$ against $(X + u)(X - u)^2 = X^3 - uX^2 - u^2 X + u^3$ yields
+\eqref{eq:rank4}. This is the Lean theorem \texttt{reduced\_addition\_numerator\_rank4}.
+\end{proof}
+
+\begin{theorem}[Kummer-symmetrized rank-$3$ collapse]\label{thm:kummer}
+Under the hypotheses of Theorem~\ref{thm:rank4}, the Kummer sum drops the $Yv$ channel:
+\[
+(Y - v)^2 + (Y + v)^2 - 2(X + u)(X - u)^2 \;=\; 2(uX^2 + u^2 X + 2B),
+\]
+a $Y$-free bilinear form of displacement rank at most $3$.
+\end{theorem}
+
+\begin{proof}
+$(Y - v)^2 + (Y + v)^2 = 2Y^2 + 2v^2 = 2(X^3 + u^3 + 2B)$, and subtracting
+$2(X+u)(X-u)^2$ gives $2(uX^2 + u^2 X + 2B)$. This is the Lean theorem
+\texttt{kummer\_symmetrized\_rank3}.
+\end{proof}
+
+\subsection{The \texorpdfstring{$\mu_6$}{mu6}-isotypic displacement-rank bound and exact \texorpdfstring{$d = 2$}{d=2} factorization}\label{sec:mu3law}
+
+The automorphism group $\Aut(E_B) \cong \mu_6 = \mu_3 \times \{\pm 1\}$ acts on the
+coordinate ring of $E_B$ by $(X, Y) \mapsto (\beta X, \pm Y)$ with $\beta^3 = 1$. Inspecting
+\eqref{eq:rank4} reveals that $N(P, Q)$ is simultaneously invariant under the diagonal
+$\mu_6$ action $(X, Y; u, v) \mapsto (\beta X, -Y; \beta u, -v)$: every term has total
+$\mu_3$-weight $0 \pmod 3$ and even $Y$-parity. Because $N(P,Q) \in \calL(4\calO)_P \otimes
+\calL(4\calO)_Q$, every Hadamard power $N(P,Q)^d$ lies in the $\mu_6$-invariant tensor
+subspace of $\calL(4d\calO)_P \otimes \calL(4d\calO)_Q$. This yields an exact, all-$d$
+upper bound on $\rank_{\F_p}\nabla^{2d}(M^{\circ d})$ that explains the $3$-periodic rank
+defect and its alternation between the $Y$-even and $Y$-odd sectors.
+
+\begin{theorem}[All-$d$ $\mu_6$-isotypic Sylvester displacement-rank bound]\label{thm:mu3rank}
+Let $p \equiv 1 \pmod 3$ with $p \ge 5$, $B \in \F_p^\times$, and let
+$\{P_i = (X_i, Y_i)\}_{i=1}^{N_0}$ and $\{Q_j = (u_j, v_j)\}_{j=1}^{N_0}$ be finite subsets
+of $E_B(\F_p)$ with disjoint abscissas $\{X_i\} \cap \{u_j\} = \emptyset$. For every
+integer $d \ge 1$, the order-$2d$ cleared displacement matrix
+$\nabla^{2d}(M^{\circ d})_{ij} = (X_i - u_j)^{2d}\,x(P_i + Q_j)^d = N(P_i, Q_j)^d$
+satisfies
+\begin{equation}\label{eq:mu3bound}
+\rank_{\F_p}\nabla^{2d}\!\big(M^{\circ d}\big)
+\;\le\; 4d - [\,d \not\equiv 1 \pmod 3\,],
+\end{equation}
+where $[d \not\equiv 1 \pmod 3]$ equals $0$ for $d \equiv 1 \pmod 3$ and $1$ for
+$d \equiv 0, 2 \pmod 3$. More precisely, decomposing
+$\calL(4d\calO) = \bigoplus_{r \in \Z/3}(V_r^+ \oplus V_r^-)$ by $\mu_3$-weight $r$ and
+$Y$-parity $\pm$, the $1$-channel drop comes from the $Y$-even sector ($D_1^+ > D_2^+$)
+when $d \equiv 2 \pmod 3$ and from the $Y$-odd sector ($D_1^- > D_2^-$) when
+$d \equiv 0 \pmod 3$, whereas both sectors are balanced when $d \equiv 1 \pmod 3$.
+\end{theorem}
+
+\begin{proof}
+By Table~\ref{tab:poleorder}, $\calL(4d\calO)$ has basis
+$\{X^a : 0 \le a \le 2d\}$ in the $Y$-even subspace $V^+$ (dimension $2d+1$) and
+$\{X^a Y : 0 \le a \le 2d - 2\}$ in the $Y$-odd subspace $V^-$ (dimension $2d-1$),
+total dimension $4d$. Under $(X, Y) \mapsto (\beta X, \pm Y)$, the monomials $X^a$ and
+$X^a Y$ have $\mu_3$-weight $a \bmod 3$. Since $N(P,Q) \in \calL(4\calO)_P \otimes
+\calL(4\calO)_Q$ is invariant under the diagonal $\mu_6$ action, its $d$th power lies in
+\[
+\big(\calL(4d\calO)_P \otimes \calL(4d\calO)_Q\big)^{\mu_6}
+= \bigoplus_{\epsilon \in \{+,-\}} \Big(
+  (V_0^\epsilon \otimes V_0^\epsilon) \oplus
+  (V_1^\epsilon \otimes V_2^\epsilon) \oplus
+  (V_2^\epsilon \otimes V_1^\epsilon)
+\Big).
+\]
+Viewing $N(P,Q)^d$ as a bilinear form, each block $V_r^\epsilon \otimes V_{-r}^\epsilon$
+contributes rank at most $\min(D_r^\epsilon, D_{-r}^\epsilon)$, where
+$D_r^\epsilon := \dim V_r^\epsilon$. Hence
+\begin{equation}\label{eq:isotypic_cap}
+\rank_{\F_p}\nabla^{2d}\!\big(M^{\circ d}\big)
+\;\le\; \sum_{\epsilon \in \{+,-\}} \Big(D_0^\epsilon + 2\min(D_1^\epsilon, D_2^\epsilon)\Big).
+\end{equation}
+Counting $a \bmod 3$ over $\{0,\dots,2d\}$ and $\{0,\dots,2d-2\}$ for each residue class
+of $d \bmod 3$ yields:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item $d = 3k + 1$ ($2d = 6k+2$, $2d-2 = 6k$):
+$(D_0^+, D_1^+, D_2^+) = (2k+1, 2k+1, 2k+1)$ and
+$(D_0^-, D_1^-, D_2^-) = (2k+1, 2k, 2k)$. Both pairs satisfy $D_1^\epsilon = D_2^\epsilon$,
+so \eqref{eq:isotypic_cap} equals $(6k+3) + (6k+1) = 12k + 4 = 4d$.
+\item $d = 3k + 2$ ($2d = 6k+4$, $2d-2 = 6k+2$):
+$(D_0^+, D_1^+, D_2^+) = (2k+2, 2k+2, 2k+1)$ and
+$(D_0^-, D_1^-, D_2^-) = (2k+1, 2k+1, 2k+1)$. Here $D_1^+ = 2k+2 > 2k+1 = D_2^+$ forces a
+drop of $1$ in the $Y$-even sector (while $V^-$ is balanced), so \eqref{eq:isotypic_cap}
+equals $(6k+4) + (6k+3) = 12k + 7 = 4d - 1$.
+\item $d = 3k$ ($k \ge 1$, $2d = 6k$, $2d-2 = 6k-2$):
+$(D_0^+, D_1^+, D_2^+) = (2k+1, 2k, 2k)$ and
+$(D_0^-, D_1^-, D_2^-) = (2k, 2k, 2k-1)$. Here $D_1^- = 2k > 2k-1 = D_2^-$ forces a drop of
+$1$ in the $Y$-odd sector (while $V^+$ is balanced), so \eqref{eq:isotypic_cap} equals
+$(6k+1) + (6k-2) = 12k - 1 = 4d - 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+At $d = 2$ ($k = 0$), the $Y$-even imbalance $D_1^+ = 2 > 1 = D_2^+$ collapses the two
+$P$-monomials $\{X, X^4\}$ against the single $Q$-monomial $\{u^2\}$ into the single fused
+channel $u^2(X^4 + 4BX)$. At $d = 3$ ($k = 1$), the imbalance moves to the $Y$-odd sector
+($\{XY, X^4 Y\}$ against $\{u^2 v\}$); at $d = 5$ ($k = 1$), it yields a $4$-term relation
+in $\{X, X^4, X^7, X^{10}\}$ against the $3$-dimensional space $\{u^2, u^5, u^8\}$; and at
+$d = 6$ ($k = 2$), a $4$-term relation in $\{XY, X^4 Y, X^7 Y, X^{10} Y\}$. For $d = 2$,
+the entire rank-$\le 7$ factorization holds over every commutative ring.
+
+\begin{theorem}[$\mu_6$ invariance of $N(P,Q)$ and exact $7$-term bilinear factorization of $N(P,Q)^2$]\label{thm:d2fact}
+Over any commutative ring $R$, if $\beta^3 = 1$, $Y^2 = X^3 + B$, and $v^2 = u^3 + B$, then
+$N(\beta X, -Y; \beta u, -v) = N(X, Y; u, v)$ and
+\begin{align}\label{eq:n2_7term}
+N(P, Q)^2 &= u^2(X^4 + 4BX) + (u^4 + 4Bu)X^2 + (6u^3 + 4B)X^3 + (4Bu^3 + 8B^2) \nonumber\\
+&\quad - 4uv\,(X^2 Y) - 4u^2 v\,(XY) - 8Bv\,Y.
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Substituting $\beta^3 = 1$ gives $N(\beta X, -Y; \beta u, -v) = \beta^3(uX^2 + u^2 X) + 2B - 2Yv = N(P,Q)$.
+Expanding $N^2 = (uX^2 + u^2 X + 2B)^2 + 4Y^2 v^2 - 4Yv(uX^2 + u^2 X + 2B)$ and rewriting
+$Y^2 = X^3 + B$, $v^2 = u^3 + B$ produces the seven explicit rank-$1$ bilinear terms in
+\eqref{eq:n2_7term}. Both identities are certified in Lean theorem
+\texttt{mu6\ub invariance\ub and\ub d2\ub rank7\ub factorization}.
+\end{proof}
+
+\begin{conjecture}[Exact Zariski-open saturation of the $\mu_3$-graded displacement law]\label{conj:saturation}
+For $p \equiv 1 \pmod 3$ ($p \ge 5$), $B \in \F_p^\times$, and $N_0 \ge 4d$, the upper
+bound \eqref{eq:mu3bound} is attained with equality
+$\rank_{\F_p}\nabla^{2d}(M^{\circ d}) = 4d - [\,d \not\equiv 1 \pmod 3\,]$ on a
+Zariski-open locus of abscissa-disjoint pairs $(P_i, Q_j) \in E_B(\F_p)^{N_0} \times E_B(\F_p)^{N_0}$
+for all $d \ge 1$.
+\end{conjecture}
+
+In \S\ref{sec:verif}, exact Gaussian elimination on $E_7(\F_{1000003})$ with $N_0 = 48 \ge 4\cdot 10$
+and disjoint abscissas confirms Conjecture~\ref{conj:saturation} for all $d = 1, \dots, 10$
+(Table~\ref{tab:channels}), together with the rank-$3$ Kummer collapse of
+Theorem~\ref{thm:kummer}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+$d$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+\midrule
+$d \bmod 3$ & $1$ & $2$ & $0$ & $1$ & $2$ & $0$ & $1$ & $2$ & $0$ & $1$ \\
+imbalanced sector & --- & $V^+$ & $V^-$ & --- & $V^+$ & $V^-$ & --- & $V^+$ & $V^-$ & --- \\
+upper bound $4d - [d \not\equiv 1]$ & $4$ & $7$ & $11$ & $16$ & $19$ & $23$ & $28$ & $31$ & $35$ & $40$ \\
+verified $\rank_{\F_p}\nabla^{2d}(M^{\circ d})$ & $\mathbf{4}$ & $\mathbf{7}$ & $\mathbf{11}$ & $\mathbf{16}$ & $\mathbf{19}$ & $\mathbf{23}$ & $\mathbf{28}$ & $\mathbf{31}$ & $\mathbf{35}$ & $\mathbf{40}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $\mu_3$-graded Sylvester displacement ranks on $E_7(\F_{1000003})$ for
+$d = 1,\dots,10$ ($N_0 = 48$, disjoint abscissas). The $1$-channel rank defect alternates
+between the $Y$-even sector $V^+$ ($d \equiv 2 \bmod 3$) and the $Y$-odd sector $V^-$
+($d \equiv 0 \bmod 3$) and vanishes at $d \equiv 1 \bmod 3$.}
+\label{tab:channels}
+\end{table}
+
+\begin{remark}[Cuspidal and reciprocal-uniformizer controls]\label{rem:degenerate}
+The $4d - [d \not\equiv 1 \bmod 3]$ alternation is specific to smooth $j = 0$ curves ($B \neq 0$).
+On the cuspidal cubic $E_0 : y^2 = x^3$ parameterized by the additive group $t = -x/y$
+($x = t^{-2}$, $y = -t^{-3}$, $t(P + Q) = t_P + t_Q$):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The cleared Weierstrass $x$-coordinate matrix
+$(x(P_i) - x(Q_j))^{2d}\,x(P_i + Q_j)^d = (t_{P_i}^{-2} - t_{Q_j}^{-2})^{2d}(t_{P_i} + t_{Q_j})^{-2d} = (t_{P_i} - t_{Q_j})^{2d} t_{P_i}^{-4d} t_{Q_j}^{-4d}$
+has exact rank $2d + 1$ ($3, 5, 7, 9, 11, 13$ for $d = 1,\dots,6$).
+\item The reciprocal uniformizer pole kernel
+$\big((-y/x)(P_i - Q_j)\big)^d = (t_{P_i} - t_{Q_j})^{-d}$ under order-$d$ uniformizer
+displacement $\nabla_t^d$ clears to the all-ones matrix $\mathbf{1}\mathbf{1}^\top$ of
+constant rank~$1$ ($1, 1, 1, 1, 1, 1$ for $d = 1,\dots,6$).
+\end{enumerate}
+Both cuspidal controls are verified directly over $\F_{1000003}$ in \S\ref{sec:verif},
+separating the three regimes by $(1,\; 2d+1,\; 4d - [d \not\equiv 1 \bmod 3])$.
+\end{remark}
+
+\section{Four-channel \texorpdfstring{$O(N_0^{\log_2 3})$}{O(N0\textasciicircum(log2 3))} Trummer--Cauchy MatVec and \texorpdfstring{$4$}{4}th-order Hermite moments}\label{sec:part3}
+
+\subsection{Four-channel decomposition and opposite-sign coalescing}\label{sec:fourchan}
+
+Dividing \eqref{eq:rank4} by $(X - u)^2$ splits the elliptic addition kernel into
+\emph{four} separable channels (one constant, one simple-pole, one $Y$-even double-pole,
+and one row-scaled $Y$-odd double-pole):
+\begin{equation}\label{eq:fourchan}
+x(P_i + Q_j) \;=\; u_j + \frac{3u_j^2}{X_i - u_j}
++ \frac{2v_j^2}{(X_i - u_j)^2}
+- 2Y_i \cdot \frac{v_j}{(X_i - u_j)^2}.
+\end{equation}
+Notice that the $Y_i$-factor sits strictly \emph{outside} the column summation over $j$, so
+each channel is a pure rational function of $X_i$ alone. Whenever a source set contains
+opposite-sign pairs $(u, v)$ and $(u, -v)$ sharing the same abscissa $u$, they coalesce
+before tree construction onto a single node $u$ with merged weights.
+
+\begin{theorem}[Four-channel partial-fraction collapse and opposite-sign coalescing]\label{thm:fourchan}
+Over any commutative ring $R$, if $v^2 = u^3 + B$ and $\Delta = X - u$, then
+\begin{equation}\label{eq:pf_clear}
+u\Delta^2 + 3u^2\Delta + 2v^2 - 2Yv \;=\; uX^2 + u^2 X + 2B - 2Yv.
+\end{equation}
+Moreover, for any weights $w_+, w_- \in R$ attached to opposite points $(u, v)$ and
+$(u, -v)$, the weighted sum of cleared numerators collapses onto the single abscissa $u$:
+\begin{align*}
+&w_+(u\Delta^2 + 3u^2\Delta + 2v^2 - 2Yv)
+ + w_-(u\Delta^2 + 3u^2\Delta + 2(-v)^2 - 2Y(-v)) \\
+&\quad = (w_+ + w_-)(u\Delta^2 + 3u^2\Delta + 2v^2) - 2Y(w_+ - w_-)v.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Expanding the left side of \eqref{eq:pf_clear} yields
+$uX^2 + u^2 X + 2(v^2 - u^3) - 2Yv = uX^2 + u^2 X + 2B - 2Yv$, and the second identity
+collects terms even and odd in $v$. Both are certified in Lean theorem
+\texttt{four\ub channel\ub partial\ub fraction\ub and\ub sign\ub coalescing}.
+\end{proof}
+
+\subsection{Formal-derivative double-pole evaluation and Leibniz recurrence}\label{sec:matvec}
+
+To evaluate higher-order pole sums $\sum_j c_j (X_i - u_j)^{-k}$ ($k = 1, 2, 3, 4$)
+without performing per-node inversions, set $F(X) := \prod_{j=1}^m (X - u_j)$ (after
+coalescing duplicate source abscissas $u_j$ so $u_1, \dots, u_m$ are pairwise distinct) and
+build the unique partial-fraction numerator polynomial $P(X)$ of degree $< m$ satisfying
+$R(X) := P(X)/F(X) = \sum_{j=1}^m c_j / (X - u_j)$. Formal differentiation gives
+\begin{equation}\label{eq:doublepole}
+\sum_{j=1}^m \frac{c_j}{(X - u_j)^2}
+\;=\; -\frac{\dd}{\dd X}\!\left(\frac{P(X)}{F(X)}\right)
+\;=\; \frac{P(X)F'(X) - P'(X)F(X)}{F(X)^2},
+\end{equation}
+and for orders $k = 1, 2, 3, 4$ ($p \ge 5$),
+$\sum_{j=1}^m c_j (X - u_j)^{-k} = \frac{(-1)^{k-1}}{(k-1)!} R^{(k-1)}(X)$. Both the
+inductive splitting of \eqref{eq:doublepole} and the triangular Leibniz inversion
+recovering $R^{(0)}, R^{(1)}, R^{(2)}, R^{(3)}$ from a single evaluation of $F(X_i)^{-1}$
+are certified as ring identities.
+
+\begin{theorem}[Inductive cleared double-pole formal-derivative splitting]\label{thm:doublepole}
+Over any commutative ring $R$, let $F = \Delta G$, $F' = G + \Delta G'$,
+$P = cG + \Delta Q$, and $P' = cG' + Q + \Delta Q'$. Then
+\[
+PF' - P'F \;=\; c G^2 + \Delta^2(QG' - Q'G).
+\]
+In particular, dividing by $F^2 = \Delta^2 G^2$ inductively proves \eqref{eq:doublepole}.
+\end{theorem}
+
+\begin{theorem}[Cleared Leibniz higher-pole triangular recurrence]\label{thm:leibniz}
+Over any commutative ring $R$, if $P_0 = R_0 F_0$, $P_1 = R_1 F_0 + R_0 F_1$,
+$P_2 = R_2 F_0 + 2R_1 F_1 + R_0 F_2$, and
+$P_3 = R_3 F_0 + 3R_2 F_1 + 3R_1 F_2 + R_0 F_3$, then
+\begin{align*}
+F_0^2 R_1 &= P_1 F_0 - P_0 F_1, \\
+F_0^3 R_2 &= P_2 F_0^2 - 2P_1 F_1 F_0 + P_0(2F_1^2 - F_2 F_0), \\
+F_0^4 R_3 &= P_3 F_0^3 - 3P_2 F_1 F_0^2 + 3P_1(2F_1^2 - F_2 F_0)F_0 + P_0(6F_1 F_2 F_0 - 6F_1^3 - F_3 F_0^2).
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:doublepole} and \ref{thm:leibniz}]
+Both are certified directly over any commutative ring in Lean leaf
+\texttt{TrummerCauchyFormalDerivative} via
+\texttt{double\ub pole\ub formal\ub derivative\ub splitting} and
+\texttt{leibniz\ub higher\ub pole\ub recurrence}.
+\end{proof}
+
+Evaluating at each target $X_i$ where $F_0 = F(X_i) \neq 0$ turns Theorem~\ref{thm:leibniz}
+into the four-line triangular solve
+\begin{align*}
+R_0 &= P_0 F_0^{-1}, &
+R_1 &= (P_1 - R_0 F_1) F_0^{-1}, \\
+R_2 &= (P_2 - 2R_1 F_1 - R_0 F_2) F_0^{-1}, &
+R_3 &= (P_3 - 3R_2 F_1 - 3R_1 F_2 - R_0 F_3) F_0^{-1},
+\end{align*}
+requiring \emph{only} $F(X_i)^{-1}$ (computed across all $i = 1,\dots,N_0$ by one
+Montgomery batch inversion) plus the scalar constants $2^{-1}, 6^{-1} \in \F_p$ ($p \ge 5$).
+
+\begin{proposition}[Sub-quadratic four-channel elliptic Trummer--Cauchy MatVec]\label{prop:matvec}
+Let $p \ge 5$, let $\{P_i = (X_i, Y_i)\}_{i=1}^{N_0}$ and $\{Q_j = (u_j, v_j)\}_{j=1}^{N_0}$
+be affine points on $E_B(\F_p)$ satisfying $\{X_i\} \cap \{u_j\} = \emptyset$, and let
+$\mathbf{w} \in \F_p^{N_0}$. Coalesce duplicate source abscissas $u_j$ (including any
+opposite-sign pairs $Q, -Q$) onto $m \le N_0$ distinct nodes using Theorem~\ref{thm:fourchan},
+and form the four source-channel weight vectors
+\[
+c_j^{(0)} = u_j w_j, \qquad
+c_j^{(1)} = 3u_j^2 w_j, \qquad
+c_j^{(2)} = 2v_j^2 w_j, \qquad
+c_j^{(3)} = v_j w_j.
+\]
+Using Karatsuba polynomial multiplication \cite{BiniPan1994,GathenGerhard2013,Strassen1973,BostanLecerfSchost2003}:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Build one monic source subproduct tree for $F(X) = \prod_{j=1}^m (X - u_j)$ and, on
+the same tree, build the three partial-fraction numerators $P_1, P_2, P_3$ via
+$P_{\mathrm{node}} = P_L F_R + P_R F_L$; differentiate formally in $O(m)$ time to obtain
+$F', P_2', P_3'$.
+\item Build one monic target subproduct tree for $G(X) = \prod_{i=1}^{N_0}(X - X_i)$
+together with monic Newton reciprocals of every internal node (zero inversions), and
+evaluate the seven polynomials $F, F', P_1, P_2, P_2', P_3, P_3'$ at all $X_i$ via the
+remainder tree.
+\item Invert $\{F(X_1),\dots,F(X_{N_0})\}$ with a single Montgomery batch inversion
+($1$ modular inversion and $3N_0$ multiplications), and combine
+\[
+(M\mathbf{w})_i = \sum_{j=1}^m c_j^{(0)} + \frac{P_1(X_i)}{F(X_i)}
++ \frac{P_2(X_i)F'(X_i) - P_2'(X_i)F(X_i)}{F(X_i)^2}
+- 2Y_i\,\frac{P_3(X_i)F'(X_i) - P_3'(X_i)F(X_i)}{F(X_i)^2}.
+\]
+\end{enumerate}
+The algorithm computes $(M\mathbf{w})_i = \sum_{j=1}^{N_0} x(P_i + Q_j)w_j$ identically in
+$O(N_0^{\log_2 3})$ field operations with literally \emph{one} modular inversion. Reusing
+the same source tree, target remainder tree, and single batch inversion together with
+Theorem~\ref{thm:leibniz} and Theorem~\ref{thm:hermite} computes $(M^{\circ 2}\mathbf{w})$
+simultaneously in $O(N_0^{\log_2 3})$ operations and the same single inversion.
+\end{proposition}
+
+\begin{proof}
+Correctness follows directly from \eqref{eq:fourchan}, Theorem~\ref{thm:fourchan}, and
+Theorem~\ref{thm:doublepole}, with $F(X_i) \neq 0$ guaranteed by $\{X_i\} \cap \{u_j\} = \emptyset$.
+With Karatsuba multiplication $M(n) = O(n^{\log_2 3})$, every tree construction, monic
+Newton inversion, and remainder-tree level sum satisfies
+$\sum_{\ell=0}^{\lceil\log_2 N_0\rceil} 2^\ell O\big((N_0/2^\ell)^{\log_2 3}\big)
+= O(N_0^{\log_2 3})\sum_{\ell \ge 0}(2/3)^\ell = O(N_0^{\log_2 3})$
+with no log factor and zero divisions inside the trees; the sole modular inversion is the
+Montgomery batch inverse of $\prod_i F(X_i)$.
+\end{proof}
+
+Unlike the tree-free elliptic Mittag--Leffler chirp-$z$ evaluator of Paper~XXXII
+\cite{Barton2026PaperXXXII}, which requires arithmetic-progression nodes,
+Proposition~\ref{prop:matvec} applies to arbitrary unstructured abscissa-disjoint point
+sets $(P_i, Q_j)$. In \S\ref{sec:verif}, the complete algorithm is implemented in pure
+Python and verified bit-for-bit against naive $\Theta(N_0^2)$ pairwise elliptic addition
+across $N_0 = 16, 32, 64, 128$ (including coalesced opposite-sign pairs $(Q, -Q)$), plus
+simultaneous $d = 1, 2$ evaluation at $N_0 = 64$, confirming literally $1$ modular
+inversion in every run (Table~\ref{tab:matvec}).
+
+\subsection{Cleared \texorpdfstring{$4$}{4}th-order Hermite--Cauchy expansion and Kummer parity}\label{sec:hermite}
+
+\begin{theorem}[$4$th-order Hermite--Cauchy expansion and Kummer parity]\label{thm:hermite}
+Over any commutative ring $R$, let $Y^2 = X^3 + B$, $v^2 = u^3 + B$, and $\Delta = X - u$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Cleared $4$th-order Hermite--Cauchy partial fraction:}
+\begin{align}\label{eq:hermite4}
+&u^2\Delta^4 + (6u^3 + 4v^2)\Delta^3 + (9u^4 + 16uv^2 - 4Yuv)\Delta^2 \nonumber\\
+&\quad + (24u^2 v^2 - 12Yu^2 v)\Delta + (8v^4 - 8Yv^3)
+\;=\; \big(uX^2 + u^2 X + 2B - 2Yv\big)^2.
+\end{align}
+Dividing by $\Delta^4$ yields the exact five-pole ($8$-channel) partial-fraction expansion
+of $x(P + Q)^2$:
+\[
+x(P+Q)^2 = u^2 + \frac{6u^3 + 4v^2}{\Delta} + \frac{9u^4 + 16uv^2 - 4Yuv}{\Delta^2}
++ \frac{24u^2 v^2 - 12Yu^2 v}{\Delta^3} + \frac{8v^4 - 8Yv^3}{\Delta^4}.
+\]
+\item \emph{Kummer $4$th-order parity fusion:} Setting
+$N_\pm := (Y \pm v)^2 - (X + u)\Delta^2 = S \pm 2Yv$ with
+$S := Y^2 + v^2 - (X + u)\Delta^2$, one has $N_+^2 + N_-^2 = 2S^2 + 8Y^2 v^2$ (without
+using the curve equations), and under the curve equations $S = uX^2 + u^2 X + 2B$ is
+$Y$-free of rank~$3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Writing $N_{\mathrm{even}} = uX^2 + u^2 X + 2B$, direct polynomial expansion exhibits the
+off-curve residual of \eqref{eq:hermite4} explicitly:
+\[
+\mathrm{LHS}\eqref{eq:hermite4} - \big(N_{\mathrm{even}}^2 + 4(X^3 + B)v^2 - 4Yv N_{\mathrm{even}}\big)
+= 4(v^2 - u^3 - B)\big(2v^2 - u^3 + B + uX^2 + u^2 X - 2Yv\big),
+\]
+which vanishes upon substituting $v^2 = u^3 + B$, while $Y^2 = X^3 + B$ identifies the
+bracket with $N(P,Q)^2$. For part~(2), $(S + 2Yv)^2 + (S - 2Yv)^2 = 2S^2 + 8Y^2 v^2$ and
+$S = uX^2 + u^2 X + 2B$ by Theorem~\ref{thm:kummer}. All three identities are certified in
+Lean leaf \texttt{HermiteCauchyMoment} via \texttt{fourth\ub order\ub hermite\ub cauchy\ub expansion},
+\texttt{kummer\ub fourth\ub order\ub parity}, and \texttt{kummer\ub core\ub yfree}.
+\end{proof}
+
+\section{Semaev \texorpdfstring{$S_3$}{S3} symmetry, \texorpdfstring{$\mu_6$}{mu6} orbifold rank, associativity exchange, and the parabolic B\'ezout determinant}\label{sec:part4}
+
+\subsection{Full \texorpdfstring{$S_3$}{S3} symmetry, \texorpdfstring{$\mu_3$}{mu3} scaling, discriminant, and \texorpdfstring{$\mu_6$}{mu6} orbifold rank}\label{sec:mu6orb}
+
+On $E_B : y^2 = x^3 + B$, the third Semaev summation polynomial \cite{Semaev2004} is
+\begin{equation}\label{eq:s3}
+S_3(a, b, c) \;=\; (a - b)^2 c^2 - 2\big((a + b)ab + 2B\big)c + \big(a^2 b^2 - 4B(a + b)\big).
+\end{equation}
+Because negation $[-1] : (x, y) \mapsto (x, -y)$ acts trivially on $x$, the induced action
+of $\Aut(E_B) = \mu_6$ on abscissas factors through $\mu_3 : x \mapsto \beta x$ ($\beta^3 = 1$).
+
+\begin{theorem}[Full $S_3$ symmetry, $\mu_3$ $\beta$-scaling, and $Z$-discriminant]\label{thm:symmetry}
+Over any commutative ring $R$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $S_3(a, b, c) = S_3(b, a, c) = S_3(c, b, a)$, so $S_3$ is invariant under the full
+symmetric group $S_3$.
+\item For every cube root of unity $\beta^3 = 1$, $S_3(\beta a, \beta b, \beta c) = \beta\, S_3(a, b, c)$.
+\item For $\beta^3 = 1$, $U = x^3$ is $\mu_3$-invariant ($(\beta x)^3 = x^3$), and the
+$Z$-discriminant of $S_3(x_1, x_2, Z)$ factors into the manifestly $\mu_3$-invariant product
+\[
+\operatorname{Disc}_Z\!\big(S_3(x_1, x_2, Z)\big)
+\;=\; 16(x_1^3 + B)(x_2^3 + B) \;=\; 16\,y_1^2 y_2^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both transpositions $(a \leftrightarrow b)$ and $(a \leftrightarrow c)$ are polynomial
+identities generating the full symmetric group $S_3$. For part~(2),
+$S_3(\beta a, \beta b, \beta c) - \beta S_3(a, b, c) = \beta(\beta^3 - 1)G$ with
+$G = (a - b)^2 c^2 - 2(a + b)abc + a^2 b^2$. For part~(3), direct expansion gives
+$\big(-2((x_1+x_2)x_1 x_2 + 2B)\big)^2 - 4(x_1 - x_2)^2(x_1^2 x_2^2 - 4B(x_1+x_2))
+= 16(x_1^3 + B)(x_2^3 + B) = 16y_1^2 y_2^2$. All three parts are certified in Lean leaf
+\texttt{KummerAssociativityMu6} via \texttt{semaev3\ub full\ub s3\ub symmetry},
+\texttt{semaev3\ub mu3\ub beta\ub scaling}, and \texttt{semaev3\ub orbifold\ub and\ub discriminant}.
+\end{proof}
+
+By Theorem~\ref{thm:symmetry}(2), the $9$-fold orbit product
+\begin{equation}\label{eq:rmu6}
+R_{\mu_6}(U_1, U_2, U_3) \;:=\; \prod_{c_1, c_2 \in \{0, 1, 2\}} S_3(\beta^{c_1} x_1, \beta^{c_2} x_2, x_3)
+\end{equation}
+descends to a polynomial in the $\mu_6$-orbifold coordinates $U_i = x_i^3$ of degree~$6$ in
+$U_3$. Consequently, on a bipartite evaluation grid indexed by pairs $(x_1, x_2)$ against
+$x_3$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item For generic uncorrelated pairs $(x_1, x_2)$ on $E_B(\F_p)$, the $7$ coefficients of
+$U_3^0, \dots, U_3^6$ are linearly independent, giving full quotient rank~$7$.
+\item For co-stepped pairs $(x(P), x(P + G))$ with a fixed step $G \in E_B(\F_p)$, the
+constant factor $U_3 - x(G)^3$ divides $R_{\mu_6}(x(P)^3, x(P+G)^3, U_3)$, leaving a
+degree-$5$ cofactor in $U_3$ of exact rank~$6$.
+\item On the cuspidal control $B = 0$, the $9$-fold product $R_{\mu_6}|_{B=0}$ retains
+degree~$6$ in $U_3$ with homogeneous coefficients of distinct degrees $12, 11, \dots, 6$ in
+$(U_1, U_2)$, so $R_{\mu_6}|_{B=0}$ still attains rank~$7$ (uncorrelated) and rank~$6$
+(additive co-stepped $t_2 = t_1 + t_G$); by contrast, a \emph{single} un-orbifolded factor
+$S_3|_{B=0}$ has degree~$2$ in $x_3$ and attains rank~$3$ (uncorrelated) and rank~$2$
+(co-stepped).
+\end{itemize}
+All six ranks ($7, 6$ on $E_7$; $7, 6$ for $R_{\mu_6}|_{B=0}$; $3, 2$ for $S_3|_{B=0}$) are
+verified directly over $\F_{1000003}$ in \S\ref{sec:verif}.
+
+\subsection{Associativity exchange and the \texorpdfstring{$25$}{25}-monomial rank collapse \texorpdfstring{$6 \to 3$}{6 to 3}}\label{sec:assoc}
+
+Eliminating the intermediate coordinate $Z$ between two Semaev relations couples the
+addition law on $E_B$ via classical resultant theory \cite{GKZ1994,CLO2005,Macaulay1902}.
+
+\begin{proposition}[Associativity exchange and $25$-monomial coefficient rank $6 \to 3$]\label{prop:assoc}
+Let $A_a = (\delta_a, y_{A_a})$ and $B_b = (\delta_b, y_{B_b})$ be affine points on
+$E_B(\F_p)$ with distinct abscissas $\delta_a \neq \delta_b$ (so both $A_a + B_b$ and
+$A_a - B_b$ are affine). As a polynomial in $(x_0, y_0)$,
+\begin{equation}\label{eq:assoc}
+\Res_Z\!\big(S_3(x_0, \delta_a, Z),\, S_3(y_0, \delta_b, Z)\big)
+\;=\; (\delta_a - \delta_b)^4\,S_3\!\big(x_0, y_0, x(A_a + B_b)\big)\,S_3\!\big(x_0, y_0, x(A_a - B_b)\big).
+\end{equation}
+Expanding the right-hand side in the $25$-monomial bidegree-$(4, 4)$ basis
+$\{x_0^i y_0^j : 0 \le i, j \le 4\}$, the row space of coefficient vectors across pairs
+$(A_a, B_b)$ has dimension at most $6$ (spanning $\operatorname{Sym}^2 V_{S_3}$, where
+$V_{S_3}$ is the $3$-dimensional space of $c$-coefficients of $S_3(x_0, y_0, c)$), and
+drops to dimension at most $3$ on any co-stepped diagonal ray $B_b = A_a + \Delta$ with
+fixed $\Delta \in E_B(\F_p) \setminus \{\calO\}$.
+\end{proposition}
+
+\begin{proof}
+Viewing both sides of \eqref{eq:assoc} as polynomials in $(x_0, y_0)$, the resultant on the
+left vanishes for $P_0 = (x_0, y_{P_0})$ and $Q_0 = (y_0, y_{Q_0})$ if and only if there
+exists $R = (Z, y_R) \in E_B$ with $P_0 \pm A_a = \pm R$ and $Q_0 \pm B_b = \pm R$, i.e.,
+$P_0 \pm Q_0 \pm (A_a \pm B_b) = \calO$, which is precisely the zero locus of
+$S_3(x_0, y_0, x(A_a + B_b))\,S_3(x_0, y_0, x(A_a - B_b))$. Both sides have bidegree
+$(4, 4)$ in $(x_0, y_0)$, and comparing leading $x_0^4 y_0^4$ coefficients fixes the exact
+prefactor $(\delta_a - \delta_b)^4$. Writing $S_3(x_0, y_0, c) = c^2 f_2 + c f_1 + f_0$
+places every product $S_3(x_0, y_0, c_+) S_3(x_0, y_0, c_-)$ inside the
+$\binom{3+1}{2} = 6$-dimensional symmetric square $\operatorname{Sym}^2\operatorname{span}\{f_2, f_1, f_0\}$.
+Along a co-stepped ray $B_b = A_a + \Delta$, the difference abscissa
+$x(A_a - B_b) = x(-\Delta) = x(\Delta)$ is constant, so the entire family lies in the
+$3$-dimensional subspace $S_3(x_0, y_0, x(\Delta))\cdot\operatorname{span}\{f_2, f_1, f_0\}$.
+\end{proof}
+
+Both the resultant identity \eqref{eq:assoc} ($150/150$ random trials) and the exact
+$25$-monomial coefficient ranks ($6$ generic, $3$ on co-stepped diagonal rays) are
+verified over $\F_{1000003}$ in \S\ref{sec:verif}.
+
+\subsection{The \texorpdfstring{$S_4$}{S4}-symmetric parabolic B\'ezout determinant \texorpdfstring{$\mathcal{B}_{\mathrm{par}}$}{B\_par}}\label{sec:part4bezout}
+
+Four affine points $P_1, P_2, P_3, P_4 \in E_B$ (not three collinear) satisfy
+$P_1 + P_2 + P_3 + P_4 = \calO$ if and only if they are the intersection divisor of $E_B$
+with a parabola $y = a_2 x^2 + a_1 x + a_0 \in \calL(4\calO)$ ($a_2 \neq 0$)
+\cite{Silverman2009,Fulton1969}. Comparing the cleared quartic
+$(a_2 x^2 + a_1 x + a_0)^2 - x^3 - B$ with $a_2^2\prod_{i=1}^4 (x - x_i)
+= a_2^2(x^4 - \sigma_1 x^3 + \sigma_2 x^2 - \sigma_3 x + \sigma_4)$ in the elementary
+symmetric functions $\sigma_1, \sigma_2, \sigma_3, \sigma_4$ of $(x_1, x_2, x_3, x_4)$
+produces the four Vieta relations
+\begin{equation}\label{eq:parab_vieta}
+a_2^2\sigma_1 = 1 - 2a_1 a_2,\qquad
+a_2^2\sigma_2 = a_1^2 + 2a_0 a_2,\qquad
+a_2^2\sigma_3 = -2a_0 a_1,\qquad
+a_2^2\sigma_4 = a_0^2 - B.
+\end{equation}
+Setting $\alpha := a_1/a_2$ and $\gamma := a_0/a_2$ gives $a_2^{-2} = \sigma_1 + 2\alpha$
+and $2\gamma = \sigma_2 - \alpha^2$, whence $\sigma_3 = -2\alpha\gamma = \alpha^3 - \sigma_2\alpha$
+and $4\sigma_4 = (\sigma_2 - \alpha^2)^2 - 4B(\sigma_1 + 2\alpha)$. Reducing $\alpha^4 = \sigma_2\alpha^2 + \sigma_3\alpha$
+modulo the first equation eliminates $\gamma$ and $a_2$ completely into a cubic and a
+quadratic in $\alpha$ alone:
+\begin{equation}\label{eq:pq_parab}
+p(\alpha) := \alpha^3 - \sigma_2\alpha - \sigma_3 = 0, \qquad
+q(\alpha) := \sigma_2\alpha^2 + C\alpha + D = 0,
+\end{equation}
+where
+\begin{equation}\label{eq:CD_parab}
+C := 8B - \sigma_3, \qquad D := 4\sigma_4 + 4B\sigma_1 - \sigma_2^2.
+\end{equation}
+
+\begin{theorem}[Parabolic quartic, Vieta factorization, and cleared $(p, q)$ elimination]\label{thm:parab}
+Over any commutative ring $R$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $(a_2 x^2 + a_1 x + a_0)^2 - x^3 - B =
+a_2^2 x^4 + (2a_1 a_2 - 1)x^3 + (a_1^2 + 2a_0 a_2)x^2 + 2a_0 a_1 x + (a_0^2 - B)$,
+and $\prod_{i=1}^4 (x - x_i) = x^4 - \sigma_1 x^3 + \sigma_2 x^2 - \sigma_3 x + \sigma_4$.
+\item Whenever $a_0, a_1, a_2, B, \sigma_1,\dots,\sigma_4 \in R$ satisfy
+\eqref{eq:parab_vieta}, the homogenized elimination equations hold without dividing by $a_2$:
+\[
+a_1^3 - (a_2^2\sigma_2)a_1 - a_2(a_2^2\sigma_3) = 0, \qquad
+(a_2^2\sigma_2)a_1^2 + \big(8Ba_2^3 - a_2(a_2^2\sigma_3)\big)a_1 + 4a_2^4\sigma_4 + 4Ba_2^4\sigma_1 - (a_2^2\sigma_2)^2 = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All four identities are certified directly in Lean theorem
+\texttt{parabola\ub bezout\ub quartic\ub and\ub elimination}.
+\end{proof}
+
+Now form the exact $3 \times 3$ B\'ezoutian of $(p, q)$ via
+$\frac{p(u)q(v) - p(v)q(u)}{u - v} = \sum_{i,j=0}^2 (\mathcal{B}_{\mathrm{par}})_{ij} u^i v^j$
+in the monomial basis $(1, u, u^2)$. Assigning root weight $\operatorname{wt}(x_i) = 1$
+and $\operatorname{wt}(B) = 3$ gives $\operatorname{wt}(\sigma_k) = k$,
+$\operatorname{wt}(C) = 3$, and $\operatorname{wt}(D) = 4$, and yields the symmetric
+homogeneous weight-$12$ matrix
+\begin{equation}\label{eq:Bpar}
+\mathcal{B}_{\mathrm{par}} \;=\;
+\begin{pmatrix}
+\sigma_3 C - \sigma_2 D & \sigma_2\sigma_3 & D \\
+\sigma_2\sigma_3 & \sigma_2^2 + D & C \\
+D & C & \sigma_2
+\end{pmatrix},
+\end{equation}
+whose entries have homogeneous weights $\bigl(\begin{smallmatrix}6&5&4\\5&4&3\\4&3&2\end{smallmatrix}\bigr)$
+and whose determinant has homogeneous weight $6 + 4 + 2 = 12$.
+
+\begin{theorem}[Exact $3\times 3$ parabolic B\'ezout matrix $\mathcal{B}_{\mathrm{par}}$]\label{thm:Bpar}
+Over any commutative ring $R$, with $p(\alpha) = \alpha^3 - \sigma_2\alpha - \sigma_3$,
+$q(\alpha) = \sigma_2\alpha^2 + C\alpha + D$, and $\mathcal{B}_{\mathrm{par}}$ defined by
+\eqref{eq:Bpar}:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Exact B\'ezoutian vector identity:}
+\[
+\mathcal{B}_{\mathrm{par}} \begin{pmatrix} 1 \\ \alpha \\ \alpha^2 \end{pmatrix}
+\;=\;
+\begin{pmatrix}
+(\alpha^2 - \sigma_2)\,q(\alpha) - (\sigma_2\alpha + C)\,p(\alpha) \\
+\alpha\,q(\alpha) - \sigma_2\,p(\alpha) \\
+q(\alpha)
+\end{pmatrix}.
+\]
+In particular, $\mathcal{B}_{\mathrm{par}}(1, \alpha, \alpha^2)^\top = \mathbf{0}$ and
+$\det\mathcal{B}_{\mathrm{par}} = 0$ at every common root $p(\alpha) = q(\alpha) = 0$.
+\item \emph{Exact Sylvester resultant identity:}
+\begin{align}\label{eq:detBpar}
+\det\mathcal{B}_{\mathrm{par}}
+&= \sigma_2^3\sigma_3 C - \sigma_2^4 D - \sigma_2^3\sigma_3^2 - \sigma_3 C^3 \nonumber\\
+&\quad + 3\sigma_2\sigma_3 C D - 2\sigma_2^2 D^2 + \sigma_2 C^2 D - D^3
+= -\det\Syl_{3,2}(p, q).
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is a direct polynomial identity in $(\sigma_2, \sigma_3, C, D, \alpha)$; the
+vanishing of $\det\mathcal{B}_{\mathrm{par}}$ at any common root follows over every
+commutative ring from the $3\times 3$ symmetric Cramer identity
+$\det A = \sum_{j=0}^2 \operatorname{adj}(A)_{0,j}\,(A(1,\alpha,\alpha^2)^\top)_j$.
+Part~(2) expands $\det\mathcal{B}_{\mathrm{par}}$ directly and agrees with
+$-\det\Syl_{3,2}(p, q)$ (the minus sign reflects reversing the basis $(1, u, u^2)$ relative
+to $(u^2, u, 1)$, $(-1)^{\binom{3}{2}} = -1$). All parts are certified in Lean theorem
+\texttt{parabolic\ub bezout\ub matrix\ub nullvector\ub and\ub det}.
+\end{proof}
+
+Substituting \eqref{eq:CD_parab} into \eqref{eq:detBpar} identifies
+$\det\mathcal{B}_{\mathrm{par}}$ identically with the fourth Semaev summation polynomial:
+\begin{equation}\label{eq:detB_eq_S4}
+\det\mathcal{B}_{\mathrm{par}}
+\;=\; +1 \cdot S_4(x_1, x_2, x_3, x_4)
+\;:=\; \Res_Z\!\big(S_3(x_1, x_2, Z),\, S_3(x_3, x_4, Z)\big),
+\end{equation}
+with literal constant prefactor $+1$. The resultant building block
+$\Res_Z(S_3(x_1, x_2, Z), S_3(x_3, x_4, Z))$ is itself the $2\times 2$ B\'ezout resultant
+of two quadratics (cf.\ Paper~XXXV \cite{Barton2026PaperXXXV} for the complementary
+nullvector proof).
+
+\begin{theorem}[Two-quadratic B\'ezout resultant ideal-membership certificate]\label{thm:bezout}
+Over any commutative ring $R$, if $Z$ is a common root of
+$p_i(Z) = A_i Z^2 + B_i Z + C_i = 0$ ($i = 1, 2$), then the $2\times 2$ B\'ezout resultant
+vanishes:
+\[
+\Res_Z(p_1, p_2) \;=\; (A_1 C_2 - A_2 C_1)^2 - (A_1 B_2 - A_2 B_1)(B_1 C_2 - B_2 C_1) \;=\; 0,
+\]
+via the explicit degree-$1$ ideal-membership identity $\Res_Z(p_1, p_2) = M_1(Z)p_1(Z) + M_2(Z)p_2(Z)$
+with $M_1 = (A_1 A_2 B_2 - A_2^2 B_1)Z + (A_1 B_2^2 - A_1 A_2 C_2 + A_2^2 C_1 - A_2 B_1 B_2)$
+and $M_2 = (A_1 A_2 B_1 - A_1^2 B_2)Z + (A_1^2 C_2 - A_1 A_2 C_1 - A_1 B_1 B_2 + A_2 B_1^2)$.
+Over a field $\F_p$, when $A_1, A_2 \neq 0$ and $(A_1, B_1, C_1), (A_2, B_2, C_2)$ are
+non-proportional, $\Res_Z(p_1, p_2) = 0$ if and only if $p_1$ and $p_2$ share a root in
+$\overline{\F}_p$.
+\end{theorem}
+
+\begin{proof}
+The explicit syzygy $M_1 p_1 + M_2 p_2 = \Res_Z(p_1, p_2)$ is certified over any
+commutative ring in Lean theorem \texttt{two\_quadratic\_bezout\_resultant}; the converse
+for $A_1, A_2 \neq 0$ over a field is standard \cite{CLO2005,GKZ1994}.
+\end{proof}
+
+\begin{example}[Exact verification of $\mathcal{B}_{\mathrm{par}}$ over $\F_{103}$]\label{ex:parab}
+Over $\F_{103}$ ($103 \equiv 7 \pmod{12}$, $103 > 19$) with $B = 7$, the three points
+$P_1 = (0, 25)$, $P_2 = (1, 27)$, $P_3 = (2, 18)$ on $E_7(\F_{103})$ determine the unique
+parabola $y = 46x^2 + 59x + 25$. By Theorem~\ref{thm:parab}(1), the fourth intersection
+abscissa is $x_4 = (1 - 2\cdot 59\cdot 46)\cdot 46^{-2} - (0 + 1 + 2) \equiv 27 \pmod{103}$,
+giving $P_4 = (27, 29)$ on both $E_7$ and the parabola, with
+$P_1 + P_2 + P_3 + P_4 = \calO$. Computing $(\sigma_1, \sigma_2, \sigma_3, \sigma_4)
+\equiv (30, 83, 54, 0)$, $(C, D) \equiv (2, 84)$, and $\alpha = a_1/a_2 = 59\cdot 46^{-1}
+\equiv 8 \pmod{103}$ confirms $p(8) \equiv q(8) \equiv 0$,
+$\mathcal{B}_{\mathrm{par}}(1, 8, 64)^\top \equiv (0, 0, 0)^\top$, and
+$\det\mathcal{B}_{\mathrm{par}} \equiv S_4(0, 1, 2, 27) \equiv 0 \pmod{103}$.
+\end{example}
+
+In \S\ref{sec:verif}, \eqref{eq:detB_eq_S4} is further verified identically over
+$\F_{1000003}$ across $150$ generic $4$-tuples (all matching
+$\det\mathcal{B}_{\mathrm{par}} = S_4 = -\det\Syl_{3,2}(p, q)$, with $150/150$ nonzero as a
+negative control) and $120$ random co-parabolic $4$-tuples summing to $\calO$ (all
+satisfying $\mathcal{B}_{\mathrm{par}}(1, \alpha, \alpha^2)^\top = \mathbf{0}$ and
+$\det\mathcal{B}_{\mathrm{par}} = S_4 = 0$).
+
+\section{Formal verification in bare-kernel Lean~4.37.1}\label{sec:lean}
+
+All $18$ core algebraic theorems are formally proved in six standalone
+\texttt{Lean~4.37.1} \cite{deMouraUllrich2021} leaves. Each leaf lives in its own module
+namespace \texttt{PaperXXXVIII.<Leaf>.CRing} (inside \texttt{section Engine}), contains
+\emph{zero} explicit \texttt{import} statements (relying solely on Lean's auto-imported
+\texttt{Init} prelude), zero warnings, zero forbidden constructs (\texttt{sorry},
+\texttt{axiom}, \texttt{constant}, \texttt{unsafe}, \texttt{partial},
+\texttt{native\_decide}, \texttt{ofReduceBool}, \texttt{extern}), and at most $242$ active
+non-comment lines ($1{,}255$ active lines across all six files).
+
+Each leaf embeds a self-contained four-stage commutative-ring reflection engine:
+(i)~a minimal type class \texttt{CRing} and reified syntax \texttt{RExpr} with evaluation
+map \texttt{RExpr.eval}; (ii)~a normalizer \texttt{toPoly} mapping \texttt{RExpr} to sorted
+lists of (monomial, \texttt{SInt}) pairs; (iii)~an induction proof \texttt{polyEval\_toPoly}
+that evaluation commutes with normalization using only the \texttt{CRing} axioms; and
+(iv)~\texttt{ring\_eq}, which closes any polynomial identity in the free commutative ring
+by \texttt{rfl} on canonical normal forms after rewriting by the theorem's algebraic
+hypotheses. Because no external tactic or decision procedure is invoked, running
+\texttt{\#print axioms PaperXXXVIII.<Leaf>.CRing.<thm>} externally against a temporary copy
+of every leaf confirms the literal empty-axiom footprint \texttt{[]} (\emph{``does not
+depend on any axioms''}) on all $18$ exported theorems --- in particular, none depends on
+\texttt{Classical.choice}, \texttt{propext}, or \texttt{Quot.sound}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Leaf (\texttt{PaperXXXVIII.$\cdot$.CRing}) & Exported theorems (3 per leaf) & Active LOC \\
+\midrule
+\texttt{SecantKodairaCMRichardson} & Thm.~\ref{thm:triad}, Thm.~\ref{thm:velu}, Thm.~\ref{thm:dualchord} & 225 \\
+\texttt{SylvesterTrummerDisplacement} & Thm.~\ref{thm:rank4}, Thm.~\ref{thm:kummer}, Thm.~\ref{thm:d2fact} & 205 \\
+\texttt{TrummerCauchyFormalDerivative} & Thm.~\ref{thm:fourchan}, Thm.~\ref{thm:doublepole}, Thm.~\ref{thm:leibniz} & 212 \\
+\texttt{HermiteCauchyMoment} & Thm.~\ref{thm:hermite}(1), Thm.~\ref{thm:hermite}(2) (two parts) & 194 \\
+\texttt{KummerAssociativityMu6} & Thm.~\ref{thm:symmetry}(1), Thm.~\ref{thm:symmetry}(2), Thm.~\ref{thm:symmetry}(3) & 177 \\
+\texttt{ParabolicBezoutVieta} & Thm.~\ref{thm:parab}, Thm.~\ref{thm:Bpar}, Thm.~\ref{thm:bezout} & 242 \\
+\bottomrule
+\end{tabular}
+\caption{The six standalone zero-import bare-kernel \texttt{Lean~4.37.1} leaves: $18$
+substantive exported theorems, $1{,}255$ active non-comment lines total (each $\le 242$),
+zero warnings, and literal empty-axiom footprint \texttt{[]} confirmed externally via
+\texttt{\#print axioms}.}
+\label{tab:lean}
+\end{table}
+
+\section{Computational verification}\label{sec:verif}
+
+A standalone stdlib-only Python verifier
+(\texttt{verify\_boolean\_sign\_pencils\_rank2\_cauchy.py}) independently audits every
+algebraic identity, formal power series, fast matrix--vector algorithm, and finite-field
+rank table reported in Sections~\ref{sec:part1}--\ref{sec:part4}. All prime-field tests
+run over $\F_p$ with $p = 1{,}000{,}003 \equiv 7 \pmod{12}$ ($p > 19$) and over $\F_{103}$
+(Example~\ref{ex:parab}), while the CM--Richardson cascade of Proposition~\ref{prop:cmrich}
+runs in exact bivariate rational arithmetic \texttt{fractions.Fraction} through total
+degree~$19$. The script contains zero bare \texttt{assert} statements (every guard calls
+\texttt{check(cond, msg)}), uses fixed seed \texttt{20261228}, and runs under
+\texttt{python3 -O} in $0.21$\,s, passing all $9{,}549$ explicit checks across $5$ theorem
+families and $5$ structured-matrix/algorithm suites with zero failures. Every mathematical
+field of the generated receipt JSON is deterministically reproduced identically across runs
+(only the wall-clock \texttt{runtime\_seconds} metadata field varies).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}clccc@{}}
+\toprule
+$N_0$ & Mode & Match vs.\ naive & Invs & Field muls ($\text{muls}/N_0^{\log_2 3}$) \\
+\midrule
+$16$  & $d = 1$ (4-channel) & exact & $1$ & $6{,}328$ ($78.12$) \\
+$32$  & $d = 1$ (4-channel) & exact & $1$ & $22{,}109$ ($90.98$) \\
+$64$  & $d = 1$ (4-channel) & exact & $1$ & $71{,}250$ ($97.74$) \\
+$128$ & $d = 1$ (4-channel) & exact & $1$ & $221{,}095$ ($101.10$) \\
+$64$  & simultaneous $d = 1, 2$ & exact (both) & $1$ & $222{,}848$ (---) \\
+\bottomrule
+\end{tabular}
+\caption{Exact Karatsuba subproduct/remainder-tree Trummer--Hermite--Cauchy MatVec
+benchmark on $E_7(\F_{1000003})$ (Proposition~\ref{prop:matvec}), including coalesced
+opposite-sign source pairs $(Q, -Q)$. Every run matches naive $\Theta(N_0^2)$ pairwise
+addition bit-for-bit using literally one modular inversion.}
+\label{tab:matvec}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Verified object & Result in receipt JSON & Reference \\
+\midrule
+Genuine collinear triples & $300/300$ exact; raw $\Sigma_2$ fails $300/300$ & Thm.~\ref{thm:triad}, Cor.~\ref{cor:pencil} \\
+CM--Richardson ($B=7, 5$) & orders $7 \to 13 \to 19$; agrees with $\log_{E_B} \bmod t^{19}$ & Thm.~\ref{thm:velu}, Prop.~\ref{prop:cmrich} \\
+Dual-chord Vieta \eqref{eq:vieta_update} & $300/300$ exact $x(Q - P_0 - P_1)$ recovery & Thm.~\ref{thm:dualchord} \\
+$\mu_3$ displacement ($d=1..10$) & $4,7,11,16,19,23,28,31,35,40$ ($N_0 = 48$) & Thm.~\ref{thm:mu3rank}, Conj.~\ref{conj:saturation} \\
+Kummer / cusp $x$ / recip.\ $t$ & rank $3$ / $3,5,7,9,11,13$ / $1,1,1,1,1,1$ & Thm.~\ref{thm:kummer}, Rem.~\ref{rem:degenerate} \\
+$\mu_6$ orbifold $R_{\mu_6}$ ($E_7$) & rank $7$ (uncorrelated) vs.\ $6$ (co-stepped) & \S\ref{sec:mu6orb} \\
+Cuspidal $R_{\mu_6}$ and $S_3$ ($B=0$) & $R_{\mu_6}$: $7$ vs.\ $6$; single $S_3$: $3$ vs.\ $2$ & \S\ref{sec:mu6orb} \\
+Associativity exchange & $150/150$ exact; $25$-monomial rank $6 \to 3$ & Prop.~\ref{prop:assoc} \\
+Parabolic $\mathcal{B}_{\mathrm{par}}$ ($\F_{103}, \F_p$) & Ex.~\ref{ex:parab}: $\alpha=8, \det\mathcal{B}_{\mathrm{par}}=S_4=0$; $120/120$ co-par. & Thms.~\ref{thm:parab}--\ref{thm:Bpar} \\
+Generic $\det\mathcal{B}_{\mathrm{par}} = S_4$ \& $\Res$ & $150/150$ exact ($150$ nonzero); $150/150$ non-prop. & Thms.~\ref{thm:Bpar}--\ref{thm:bezout} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of all positive checks and negative controls recorded in the
+computational verification receipt ($9{,}549$ total checks, $0$ failures, $0.21$\,s under
+\texttt{python3 -O}).}
+\label{tab:verif}
+\end{table}
+
+\section{Synthesis and scope}\label{sec:synth}
+
+Table~\ref{tab:synth} collects the exact structured-matrix and elimination invariants
+established across Parts~1--4 together with their explicit domain hypotheses.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Structured object & Exact invariant & Explicit hypotheses \\
+\midrule
+$\nabla^{2d}(M^{\circ d})$ on $E_B$ & $\le 4d - [d \not\equiv 1\,(3)]$ ($=$ for $d \le 10$) & $p \equiv 1\,(3),\, p \ge 5,\, B \neq 0,\, N_0 \ge 4d,\, \{X_i\}\cap\{u_j\}=\emptyset$ \\
+Kummer $\nabla^2(M_+ + M_-)$ & rank $3$ ($Y$-free) & $p \ge 5,\, \{X_i\}\cap\{u_j\}=\emptyset$ \\
+Trummer--Hermite MatVec & $O(N_0^{\log_2 3})$ ops, $1$ inversion & $p \ge 5,\, \{X_i\}\cap\{u_j\}=\emptyset$ (coalesced $u_j$) \\
+CM--Richardson $\widetilde{\tau}_2$ & defect order $7 \to 13 \to 19$ & $p \equiv 1\,(3),\, p > 19,\, \theta = 0$ ($\tau = -x/y$) \\
+$\mu_6$ orbifold $R_{\mu_6}$ & rank $6$ (co-stepped) vs.\ $7$ (generic) & $p \equiv 1\,(3),\, p \ge 5,\, N_{\mathrm{orb}} \ge 7$ \\
+Associativity $25$-monomial & rank $3$ (diag.) vs.\ $6$ ($\operatorname{Sym}^2 S_3$) & $p \ge 5,\, \delta_a \neq \delta_b$ \\
+Parabolic $\mathcal{B}_{\mathrm{par}}$ & $\det\mathcal{B}_{\mathrm{par}} = +1\cdot S_4$ & $p \ge 5,\, a_2 \neq 0$ (cleared over any $R$) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of exact structured-matrix, formal-group, and resultant invariants
+established in Paper~XXXVIII together with their exact validity hypotheses.}
+\label{tab:synth}
+\end{table}
+
+Two algebraic mechanisms unify these results. First, \emph{coordinate-ring symmetry}:
+the $\mu_6 = \mu_3 \times \{\pm 1\}$ action on $E_B$ governs the isotypic rank bound
+$4d - [d \not\equiv 1 \bmod 3]$ in Theorem~\ref{thm:mu3rank}, the $7$-term bilinear
+factorization of $N(P,Q)^2$ in Theorem~\ref{thm:d2fact}, the CM6 sparsity enabling the
+$7 \to 13 \to 19$ Vandermonde cascade in Proposition~\ref{prop:cmrich}, and the
+$\mu_3$-invariant $Z$-discriminant $16y_1^2 y_2^2$ and orbifold polynomial $R_{\mu_6}$ in
+Section~\ref{sec:mu6orb}. Second, \emph{exact pole and ordinate cancellation}: subtracting
+the chord slope $\slope$ restores the collinear secant syzygies of Theorem~\ref{thm:triad},
+anchoring dual chords cancels $y_Q$ in Theorem~\ref{thm:dualchord}, Kummer symmetrization
+cancels the odd $Yv$ channel in Theorems~\ref{thm:kummer} and \ref{thm:hermite}, and
+eliminating $\gamma = a_0/a_2$ compresses the four-point Semaev polynomial $S_4$ into the
+homogeneous weight-$12$ symmetric $3\times 3$ B\'ezout matrix $\mathcal{B}_{\mathrm{par}}$
+of Theorem~\ref{thm:Bpar}.
+
+Every complexity bound stated here is an exact field-operation count for the algebraic
+operator named --- specifically, $O(N_0^{\log_2 3})$ operations and one modular inversion
+for exact elliptic Trummer--Hermite--Cauchy matrix--vector multiplication on arbitrary
+abscissa-disjoint grids --- and no claim is advanced beyond the proved identities, the
+verified finite-field and rational computations, and Conjecture~\ref{conj:saturation}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
