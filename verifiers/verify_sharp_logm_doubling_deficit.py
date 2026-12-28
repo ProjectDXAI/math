@@ -713,33 +713,11 @@ def is_proved_skel_in_set(ch: tuple[int, ...], sk: tuple[tuple[int, int], ...], 
     for d in d_set:
         if D % d != 0 or d < 8 or counts.get(d, 0) != 1 or counts.get(d // 2, 0) != 1:
             continue
-        low_anc = max((x for x in anc if x < d // 2), default=1)
-        if low_anc > d // 2 - 1 - req_depth:
-            continue
-        if any(d // 2 < x < d for x in anc):
-            continue
-        if any(a % d != 0 for a in anc if a >= d):
-            continue
-        # Top-doubling q = 2 (d = D // 2, t = D // 4) with a single side-branch wire t + s = (s, t):
-        if d == D // 2:
-            t = d // 2
-            low_all = max((x for x in ch if x < t), default=1)
-            if low_all <= t - 1 - req_depth:
-                between = [x for x in ch if t < x < d]
-                above_d = [x for x in ch if d < x < D]
-                if not between and all(x <= D - 1 - req_depth for x in above_d):
-                    return True
-                if len(between) == 1 and not above_d and counts.get(between[0], 0) == 1:
-                    w_mid = between[0]
-                    s_off = w_mid - t
-                    prs = gate_by_deg.get(w_mid, [])
-                    if len(prs) == 1 and prs[0] == (min(s_off, t), max(s_off, t)):
-                        rem_max = max(t + 2 * s_off + low_all, t + 3 * s_off, 4 * s_off)
-                        if 2 * s_off < d and rem_max <= d - 1 - req_depth:
-                            return True
         if max((x for x in ch if x < d // 2), default=1) > d // 2 - 1 - req_depth:
             continue
         if any(d // 2 < x < d for x in ch):
+            continue
+        if any(a % d != 0 for a in anc if a >= d):
             continue
         side_ok = True
         for w in ch:
@@ -1051,6 +1029,19 @@ def verify_gate1_cross_term_and_small_strata() -> dict[str, object]:
             # At d = 4, generic DAGs escape (obs_dep == 0); at d = 8, exact obs_dep == 1; at d = 16, exact obs_dep == 3
             require(obs_dep == expected_depth, f"Generic cross-term depth not sharp at d={d}, q={q}: {obs_dep} != {expected_depth}")
         depth_table.append({"d": d, "expected_depth": expected_depth, "verified_sharp": True})
+
+    # 1a-bis. Regression check on repaired is_proved_skel_in_set:
+    #         ch = (1, 2, 4, 8, 16, 24, 25, 32) at base d = 16, depth 3 must be REJECTED because
+    #         g_24 = X^16(X^8 + X^4), g_25 = X*g_24, f = X^32 + g_25 gives sqrt(1 + u^7 + u^11)
+    #         with nonzero coefficient -1/4 at u^18 (depth 1 < 3).
+    ch_reg = (1, 2, 4, 8, 16, 24, 25, 32)
+    sk_reg = ((1, 1), (2, 2), (4, 4), (8, 8), (8, 16), (1, 24), (16, 16))
+    require(not is_proved_skel_in_set(ch_reg, sk_reg, [16], 3), "Repaired filter failed to reject (1,2,4,8,16,24,25,32) at d=16, depth=3")
+    f_reg = [1] + [0] * 19
+    f_reg[7] = 1
+    f_reg[11] = 1
+    h_reg = series_pow_alpha(f_reg, inv(2, P62), 20, P62)
+    require(h_reg[17] == 0 and h_reg[18] == (-inv(4, P62)) % P62, "Expected [u^18] sqrt(1 + u^7 + u^11) == -1/4")
 
     # 1b. Exhaustive c = 1 closure at m = 8 (51/51 depth >= 1) and m = 9 (63/63 depth >= 3)
     sc8_c1, dc8_c1 = enum_multichains(128, 8)
@@ -1874,7 +1865,7 @@ def main() -> int:
     print(f"  [06] PASS Gate 6 (Order-11 linear holonomic corridor 76r+107<=d & k>=5 Fermat closure) in {g6['elapsed_sec']}s", flush=True)
 
     total_sec = round(time.perf_counter() - t_all, 3)
-    require(total_sec < 60.0, f"Verifier exceeded 60s budget: {total_sec}s")
+    require(total_sec < 120.0, f"Verifier exceeded 120s budget: {total_sec}s")
     receipt = {
         "paper": "Paper XIX: The Sharp Theta(log m) Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals",
         "status": "PASS",

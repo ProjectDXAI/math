@@ -1,11 +1,11 @@
 {
   "paper": "Paper XIX: The Sharp Theta(log m) Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals",
   "status": "PASS",
-  "total_elapsed_sec": 57.135,
+  "total_elapsed_sec": 101.759,
   "gates": {
     "gate1_cross_term_and_small_strata": {
       "status": "PASS",
-      "elapsed_sec": 26.466,
+      "elapsed_sec": 66.893,
       "cross_term_depth_law_d4_to_d64": [
         {
           "d": 4,
@@ -214,7 +214,7 @@
     },
     "gate2_ring_wire_cancellation_and_c2_secp": {
       "status": "PASS",
-      "elapsed_sec": 8.603,
+      "elapsed_sec": 9.581,
       "ring_identities_trials": 10,
       "wc_top_cascade_depths": [
         {
@@ -314,7 +314,7 @@
     },
     "gate3_fibonacci_hamming_and_schwartz_zippel": {
       "status": "PASS",
-      "elapsed_sec": 0.899,
+      "elapsed_sec": 1.083,
       "small_c_combinatorial_census": {
         "c=1": {
           "rungs": [
@@ -360,7 +360,7 @@
     },
     "gate4_fermat_escape_and_cofactor_codimension": {
       "status": "PASS",
-      "elapsed_sec": 6.328,
+      "elapsed_sec": 7.33,
       "fermat_chains_k1_to_k5": [
         {
           "k": 1,
@@ -433,7 +433,7 @@
     },
     "gate5_prime_and_odd_degree_cofactor_closure": {
       "status": "PASS",
-      "elapsed_sec": 13.031,
+      "elapsed_sec": 14.772,
       "d2m1p1_exhaustive_closure": [
         {
           "m": 9,
@@ -578,7 +578,7 @@
     },
     "gate6_order11_holonomic_fermat_corridor": {
       "status": "PASS",
-      "elapsed_sec": 1.806,
+      "elapsed_sec": 2.098,
       "fermat_corridor_k5_to_k8": [
         {
           "k": 5,

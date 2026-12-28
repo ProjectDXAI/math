@@ -436,6 +436,33 @@ def verify_section1_holonomic_powersums_and_indicial(rng: random.Random) -> dict
     rk_mr, bas_mr = rref_nullspace(mat_mr, ncols_mt)
     require(rk_mr == ncols_mt and len(bas_mr) == 0, "Multi-term random control not full rank")
 
+    # 1C. Boundary check (Remark 2.2): non-uniqueness when q_i = -1 shares the simple-pole exponent of Q_R:
+    #   A = 1 + u, B = 1 + 2u, C = 1 + 3u => (1/A + 1/B)/C == (-1/B + 3/C)/A == (2 + 3u)/(A*B*C)
+    #   and L(f) = (A*B*C*f)''' annihilates every summand of both representations.
+    A_ex, B_ex, C_ex = [1, 1], [1, 2], [1, 3]
+    ABC_ex = poly_mul(poly_mul(A_ex, B_ex), C_ex)
+    M_ex = 12
+    f_rep1 = ser_mul(
+        [(a + b) % P for a, b in zip(ser_inv(A_ex, M_ex), ser_inv(B_ex, M_ex))],
+        ser_inv(C_ex, M_ex),
+        M_ex,
+    )
+    f_rep2 = ser_mul(
+        [(-b + 3 * c) % P for b, c in zip(ser_inv(B_ex, M_ex), ser_inv(C_ex, M_ex))],
+        ser_inv(A_ex, M_ex),
+        M_ex,
+    )
+    require(f_rep1 == f_rep2, "Remark 2.2 non-uniqueness identity failed")
+    for summand in (
+        ser_mul(ser_inv(A_ex, M_ex), ser_inv(C_ex, M_ex), M_ex),
+        ser_mul(ser_inv(B_ex, M_ex), ser_inv(C_ex, M_ex), M_ex),
+        ser_mul(ser_inv(B_ex, M_ex), ser_inv(A_ex, M_ex), M_ex),
+        ser_mul(ser_inv(C_ex, M_ex), ser_inv(A_ex, M_ex), M_ex),
+    ):
+        cleared = ser_mul(ABC_ex + [0] * (M_ex - len(ABC_ex)), summand, M_ex)
+        d3 = ser_deriv(ser_deriv(ser_deriv(cleared)))
+        require(all(v == 0 for v in d3), "Remark 2.2 operator (ABC f)''' failed to annihilate summand")
+
     return {
         "single_term_indicial_cases": single_cases,
         "multiterm_qfree": {
@@ -447,10 +474,11 @@ def verify_section1_holonomic_powersums_and_indicial(rng: random.Random) -> dict
             "matrix": f"{M_t - s_t}x{ncols_mt}",
             "pos_rank": rk_mt,
             "pos_nullity": len(basis_mt),
-            "blind_QR_and_prodH_recovered": True,
-            "blind_256bit_exponents_recovered": all(recovered_q_exact),
+            "whole_basis_blind_QR_and_prodH_recovered": True,
+            "single_vec_plus_planted_bases_256bit_exponents_recovered": all(recovered_q_exact),
             "rand_control_rank": f"{rk_mr}/{ncols_mt}",
         },
+        "remark_nonunique_pole_verified": True,
     }
 
 
@@ -667,6 +695,33 @@ def verify_section2_paterson_stockmeyer(rng: random.Random) -> dict:
         y_newton[k] = (acc * neg_inv_sn % P * inv(k)) % P
     require(y_newton == y_direct, "Newton power-sum extractor mismatch")
 
+    # 2E. Boundary check (Remark 3.2): over F_101 with h = X^35, P = Y^6 - 1, Q = X^6 - 1
+    #     (r = 35, R = 6 => R/r = 6/35 in [1/6, 3 - 2*sqrt(2))), H(t) = 1 has degree 0 << r and
+    #     y(t) = (1 - t^6)^(-1/6) mod t^70 satisfies (1 - t^6) y'' - 7 t^5 y' - 5 t^4 y == 0 mod t^68.
+    p101 = 101
+    inv6_101 = pow(6, p101 - 2, p101)
+    y101 = [0] * 70
+    y101[0] = 1
+    f101 = [1, 0, 0, 0, 0, 0, p101 - 1] + [0] * 63
+    exp101 = (-inv6_101) % p101
+    for k in range(1, 70):
+        acc = 0
+        for j in range(1, k + 1):
+            if f101[j]:
+                acc = (acc + (exp101 * j - (k - j)) * f101[j] * y101[k - j]) % p101
+        y101[k] = (acc * pow(k, p101 - 2, p101)) % p101
+    dy101 = [(i * y101[i]) % p101 for i in range(1, 70)]
+    d2y101 = [(i * dy101[i]) % p101 for i in range(1, 69)]
+    for k in range(68):
+        val = d2y101[k]
+        if k >= 6:
+            val = (val - d2y101[k - 6]) % p101
+        if k >= 5:
+            val = (val - 7 * dy101[k - 5]) % p101
+        if k >= 4:
+            val = (val - 5 * y101[k - 4]) % p101
+        require(val == 0, f"Remark 3.2 F_101 special operator failed at t^{k}")
+
     return {
         "threshold_3_minus_2sqrt2": round(3.0 - 2.0 * math.sqrt(2.0), 8),
         "poly_cases": res_poly,
@@ -674,6 +729,7 @@ def verify_section2_paterson_stockmeyer(rng: random.Random) -> dict:
         "block_case": {"r": r, "rho": rho, "delta": delta_b, "R": R_b, "matrix": f"{nrb}x{ncb}", "pos_nullity": len(bas_b), "rand_rank": f"{rkb_r}/{ncb}"},
         "unknown_256bit_Q_recovered": True,
         "newton_power_sum_bit_exact": True,
+        "remark_special_above_r6_F101_verified": True,
     }
 
 

@@ -2,7 +2,7 @@
   "status": "PASS",
   "paper": "Paper XV: Polynomial-Time Holonomic Annihilators for Multiplier-Augmented Power Sums, Paterson-Stockmeyer Compositions, Zero-Root Wronskian Lattes Linearization, and Elliptic Coordinate-Ring Pullbacks",
   "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
-  "elapsed_sec": 10.2,
+  "elapsed_sec": 13.092,
   "section1_holonomic_powersums_and_indicial": {
     "single_term_indicial_cases": [
       {
@@ -31,10 +31,11 @@
       "matrix": "45x42",
       "pos_rank": 40,
       "pos_nullity": 2,
-      "blind_QR_and_prodH_recovered": true,
-      "blind_256bit_exponents_recovered": true,
+      "whole_basis_blind_QR_and_prodH_recovered": true,
+      "single_vec_plus_planted_bases_256bit_exponents_recovered": true,
       "rand_control_rank": "42/42"
-    }
+    },
+    "remark_nonunique_pole_verified": true
   },
   "section2_paterson_stockmeyer_binomial": {
     "threshold_3_minus_2sqrt2": 0.17157288,
@@ -111,7 +112,8 @@
       "rand_rank": "74/74"
     },
     "unknown_256bit_Q_recovered": true,
-    "newton_power_sum_bit_exact": true
+    "newton_power_sum_bit_exact": true,
+    "remark_special_above_r6_F101_verified": true
   },
   "section3_wronskian_lattes_and_balanced_rational": {
     "cases": 10,
