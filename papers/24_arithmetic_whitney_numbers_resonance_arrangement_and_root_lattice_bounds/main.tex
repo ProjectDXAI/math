@@ -1,0 +1,598 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Arithmetic Whitney Numbers of the Resonance Arrangement via Primitive Plucker Heights and Root-Lattice Bounds},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rowspan}{\operatorname{rowspan}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\ub}{\_\allowbreak{}}
+\newcommand{\slb}{/\allowbreak{}}
+\newcommand{\stirling}[2]{\left\{\begin{matrix}#1\\#2\end{matrix}\right\}}
+
+\title{\Large\textbf{Arithmetic Whitney Numbers of the Resonance Arrangement}\\
+\Large\textbf{via Primitive Pl\"ucker Heights and Root-Lattice Bounds}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mathcal{R}_n$ denote the resonance (all-subsets) hyperplane arrangement in $\R^n$ with normal set $E_n = \{0,1\}^n \setminus \{0\}$ and normal matroid $M(\mathcal{R}_n)$. For every rank-$m$ flat $F$ of $M(\mathcal{R}_n)$ and any integral matrix $B \in \Z^{m \times n}$ whose rows span $\spn_{\Q}(F)$, we study the primitive Pl\"ucker height
+\[
+  H(F) \;:=\; \frac{\max_{|I|=m} |\det B_I|}{\gcd_{|I|=m} |\det B_I|} \;\in\; \Z_{\ge 1}
+\]
+and the height-refined Whitney numbers of the second kind $W_{m,h}(n) := \#\{F \in L_m(M(\mathcal{R}_n)) : H(F) = h\}$. Together with three companion results governing discrete quotient fibers and sublattices of the root lattice $A_{r-1} = \{x \in \Z^r : \sum_{i=1}^r x_i = 0\}$, accompanied by seven standalone zero-import, empty-axiom (\texttt{[]}) Lean~4.37.1 leaf modules and a deterministic pure-Python verifier, we establish four main theorems:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{All-Dimension Primitive Pl\"ucker-Height Whitney Numbers and Extremal Support Cutoffs (Sections~\ref{sec:plucker_framework}--\ref{sec:ranks_and_cutoffs}):} We prove that $H(F)$ is invariant under rational basis changes preserving integrality, column repetition, and zero-column adjunction, and refine the binary-support Stirling expansion framework of K\"uhne (for Betti numbers) and Grigoryants (for M\"obius-weighted Whitney numbers) to obtain
+\[
+  W_{m,h}(n) \;=\; \sum_{\substack{S \subseteq E_m \\ \rk(S)=m,\; H(S)=h}} \frac{|S|!}{b(S)}\stirling{n+1}{|S|+1},
+\]
+where each Stirling coefficient $a^{(m)}_{h,k+1} = \# L^{\comp}_{m,h}(M(\mathcal{R}_k)) \in \Z_{\ge 0}$ counts zero-free, duplicate-free rank-$m$ flats of height $h$ in $\Q^k$. We derive exact all-dimension expansions for $m = 2, 3, 4$ (and initial terms for $m = 5$, yielding $W_5(6) = 28{,}875$ and $W_5(7) = 4{,}735{,}983$), proving permanent rank-$3$ height-$2$ dominance $W_{3,2}(n) > W_{3,1}(n)$ for all $n \ge 8$ and the distinct rank-$4$ exponential growth rates
+\[
+  W_{4,1}(n) \;\sim\; \frac{11^{n+1}}{22}, \qquad W_{4,2}(n) \;\sim\; \frac{5\cdot 13^{n+1}}{52}, \qquad W_{4,3}(n) \;\sim\; \frac{16^{n+1}}{384}.
+\]
+Structurally, we prove for every rank $m \ge 2$ that Heller's unimodular column theorem and unique representability of $M(K_{m+1})$ force $W_{m,1}(n)$ to terminate at $\stirling{n+1}{\binom{m+1}{2}+1}$ with leading coefficient $\binom{m+1}{2}!/2$, that the top Hadamard stratum $h = \beta_m$ dominates $W_m(n)$ with $W_{m,\beta_m}(n) \sim (2^m)^n / m!$, and that at $m = 4$ the five $|\det|=3$ binary bases form the vertex stars of $K_5$, forcing the binary height-$2$ cutoff $j_{\max}(4,2) = 13$ (one below the general $2$-modular integer matrix bound plus one) via $30$ minimum $P_3 \sqcup K_2$ edge covers.
+\item \textbf{Sharp Discrete Four-Block Quotient-Fiber Inequality (Section~\ref{sec:four_block}):} For two crossing binary indicator directions $(\mathbf{1}_A, \mathbf{1}_B)$ modulo $\mathbf{1}$, we prove that on integer vectors $x \in \Z^r \cap [0, M-1]^r$ the linear-programming dual quotient span $\bar{\sigma}_{\R}(x)$ has exact integrality gap at most $1/2$, reduce crossing box fibers in $\Z^r \cap [0, M-1]^r$ to $N_M(S) = [z^S](1 + z + \cdots + z^{M-1})^4$, and prove unconditionally for all $M \ge 2$ and $0 \le S \le 2M - 2$ ($\delta = M - 1 - S/2$) that $N_M(S) \le \frac{3}{4} M^2 (M - \delta)$, with unique equality at $(M, S) = (2, 2)$.
+\item \textbf{Exact Root-Sublattice Determinant Floor in $A_{r-1}$ (Section~\ref{sec:root_lattices}):} Via Cauchy--Binet and constructive zero-sum matroid basis exchange, every rank-$c$ sublattice $\Lambda \subseteq A_{r-1}$ ($1 \le c \le r - 1$) satisfies $\det(\Lambda)^2 \ge c + 1$, with equality if and only if $\Lambda$ is a coordinate copy of $A_c$.
+\item \textbf{Dimension-Sensitive Covering Radius of Projected Integer Lattices (Section~\ref{sec:root_lattices}):} For every $d$-dimensional rational subspace $W \subseteq \mathbf{1}^\perp \subset \R^r$ ($1 \le d \le r - 1$), combining uniform $\mathbf{1}$-shifts with nearest-integer and conditionally independent unbiased rounding yields $\rho(P_W \Z^r)^2 \le \min((r^2 - 1)/(12 r), d/6)$, strictly improving upon $\rho(A_{r-1}^*)^2 = (r^2 - 1)/(12 r)$ whenever $d \le \lfloor (r - 1)/2 \rfloor$ and achieving order-optimality within a factor of at most $2$ against coordinate $A_d^*$ projections.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020 / Subject Areas:} Combinatorics (\texttt{math.CO}: 05B35, 52C35); Metric Geometry and Geometry of Numbers (\texttt{math.MG}: 11H06, 52C07); Symbolic Computation (\texttt{cs.SC}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction}
+\label{sec:intro}
+
+The \emph{resonance arrangement} (or \emph{all-subsets arrangement}) $\mathcal{R}_n$ in $\R^n$ consists of the $2^n - 1$ central hyperplanes
+\[
+  H_v \;:=\; \{x \in \R^n : \langle v, x \rangle = 0\}, \qquad v \in E_n := \{0, 1\}^n \setminus \{0\}.
+\]
+Through Zaslavsky's chamber theorem~\cite{zaslavsky1975facing} and the combinatorics of intersection posets~\cite{stanley2007hyperplane}, the characteristic polynomial and chamber counts of $\mathcal{R}_n$ govern threshold and generalized retarded functions in mathematical physics, maximal unbalanced families in social choice, and vertices of $\{0,1\}$-zonotopes; see K\"uhne~\cite{kuhne2023universality}, Brysiewicz--Eble--K\"uhne~\cite{brysiewicz2023computing}, and Grigoryants~\cite{grigoryants2026resonance}. K\"uhne~\cite{kuhne2023universality} proved that $\mathcal{R}_n$ is universal for rational hyperplane arrangements (every rational arrangement arises as a minor of some $\mathcal{R}_n$) and established in Theorem~1.4 that for each fixed rank $m$, the Betti numbers (equivalently, unsigned characteristic-polynomial coefficients) of $\mathcal{R}_n$ expand as finite linear combinations of Stirling numbers of the second kind $\stirling{n+1}{j}$ ($m + 1 \le j \le 2^m$). Most recently, Grigoryants~\cite{grigoryants2026resonance} (Section~4.1, Lemma~5, equation~(12)) formulated the binary column-support polytope $P(S)$, ordered-basis denominator $b(S)$, and support-weighted Stirling expansion for M\"obius-weighted Whitney coefficients in order to compute the characteristic polynomial and chamber numbers of $\mathcal{R}_{10}$ and $\mathcal{R}_{11}$. In the present paper, we study the unrefined and height-refined Whitney numbers of the second kind $W_m(n) := \# L_m(M(\mathcal{R}_n))$ and $W_{m,h}(n)$ by replacing the absolute M\"obius weight in Grigoryants's support formula with the primitive Pl\"ucker-height indicator $\mathbf{1}[H(S) = h]$ and developing the resulting compressed-flat bijection and extremal cutoff theory.
+
+From the viewpoint of integer geometry and lattice theory, however, two flats $F_1, F_2 \in L_m(M(\mathcal{R}_n))$ of the same matroid rank $m$ need not have the same arithmetic structure. Associate to each rank-$m$ flat $F \in L_m(M(\mathcal{R}_n))$ its rational span $V(F) := \spn_{\Q}(F) \subseteq \Q^n$ and its saturated integer lattice $\Lambda(F) := V(F) \cap \Z^n$. By Smith/Hermite normal form, on any $\Z$-basis $B_{\mathrm{sat}} \in \Z^{m \times n}$ of $\Lambda(F)$ the $m \times m$ minors have greatest common divisor $1$, whereas their maximum magnitude $\Delta_{\max}(F) := \max_{|I|=m} |\det(B_{\mathrm{sat}})_I|$ measures the worst-case coordinate-projection determinant (and hence congruence index and box-intersection density) of $\Lambda(F)$. When $V(F)$ is presented instead by an arbitrary binary basis $B \in \{0,1\}^{m \times n}$ chosen from $F$, the Pl\"ucker coordinates $(\det B_I)_{|I|=m}$ acquire an extra scalar factor $g(B) := \gcd_{|I|=m} |\det B_I| = [\Lambda(F) : \rowspan_{\Z}(B)] \ge 1$. Normalizing out this basis-dependent torsion factor defines an intrinsic arithmetic invariant of the flat $F$:
+\begin{equation}
+\label{eq:height_def_intro}
+  H(F) \;:=\; \frac{\max_{|I|=m} |\det B_I|}{\gcd_{|I|=m} |\det B_I|} \;\in\; \{1, 2, \dots, \beta_m\},
+\end{equation}
+where $\beta_m := \max_{M \in \{0,1\}^{m \times m}} |\det M|$ is the Hadamard $\{0,1\}$-maximum determinant ($\beta_1 = \beta_2 = 1$, $\beta_3 = 2$, $\beta_4 = 3$, $\beta_5 = 5$)~\cite{williamson1946determinants,brenner1972hadamard}.
+
+Note the structural contrast between $H(F)$ and the multiplicity function of an \emph{arithmetic matroid} in the sense of Moci~\cite{moci2012tutte} and D'Adderio--Moci~\cite{dadderio2013arithmetic}. In the arithmetic Tutte polynomial of a fixed $\Z$-generating list $E_n \subset \Z^n$, the multiplicity of a flat or basis records the torsion index of the sublattice generated over $\Z$ by the subset; for a single flat $F$ of $M(\mathcal{R}_n)$, different binary bases $B \subset F$ can have different torsion indices $g(B)$ (for instance, at $m = 3$, three weight-$2$ vectors span $\Q^3$ with $|\det B| = 2$ while $\Lambda(F) = \Z^3$ has $H(F) = 1$). Dividing by $\gcd_{|I|=m} |\det B_I|$ cancels the basis-dependent index $g(B)$ and isolates the projective $\ell_\infty$ height of the primitive exterior representative $\pi(V(F)) \in \bigwedge^m \Z^n / \{\pm 1\}$.
+
+The primary contribution of this paper (Sections~\ref{sec:plucker_framework}--\ref{sec:ranks_and_cutoffs}) is an exact, all-ambient-dimension determination of the height-refined Whitney numbers
+\[
+  W_{m,h}(n) \;:=\; \#\bigl\{F \in L_m(M(\mathcal{R}_n)) : H(F) = h\bigr\}
+\]
+for ranks $m \le 4$ (together with initial Stirling coefficients at $m = 5$), paired with structural theorems explaining the height-specific exponential growth bases across all ranks. Specifically, while the binary support-enumeration skeleton adapts the fixed-rank Stirling method of K\"uhne~\cite{kuhne2023universality} and Grigoryants~\cite{grigoryants2026resonance}, stratifying by $H(F) = h$ uncovers a strict hierarchy of exponential growth rates within a single rank: at rank $m = 4$,
+\[
+  W_{4,1}(n) \;\sim\; \frac{11^{n+1}}{22}, \qquad
+  W_{4,2}(n) \;\sim\; \frac{5\cdot 13^{n+1}}{52}, \qquad
+  W_{4,3}(n) \;\sim\; \frac{16^{n+1}}{384} \qquad (n \to \infty).
+\]
+We prove that the unimodular cutoff $11 = \binom{4+1}{2} + 1$ holds uniformly in every rank $m \ge 2$ with exact asymptotic law $W_{m,1}(n) \sim \frac{1}{2}(\binom{m+1}{2} + 1)^n$ via Heller's unimodular column bound~\cite{heller1957linear} and unique transitive-tournament realizations of the graphic matroid $M(K_{m+1})$; that the top Hadamard stratum $h = \beta_m$ satisfies $W_{m,\beta_m}(n) \sim (2^m)^n / m!$ in every rank $m \ge 1$; and that the rank-$4$ bimodular cutoff $13 = 12 + 1$ falls one column strictly below the sharp rank-$4$ $2$-modular primitive integer bound $\binom{4+2}{2} - 2 = 13$ of Lee--Paat--Stallknecht--Xu~\cite{lee2023polynomial} (matching the asymptotic large-rank bound of Oxley and Walsh~\cite{oxley2022twomodular}, which would correspond to Stirling index $14$ after adjoining the zero column) because the five $|\det| = 3$ binary bases inside $E_4$ form the five vertex stars of $K_5$.
+
+In Sections~\ref{sec:four_block} and~\ref{sec:root_lattices}, we connect this binary-flat stratification to three discrete and metric inequalities on the ambient quotient $\Z^r / \Z\mathbf{1}$ ($n = r - 1$) and its orthogonal root lattice $A_{r-1} = \mathbf{1}^\perp \cap \Z^r$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Four-block crossing quotient fibers (Section~\ref{sec:four_block}):} Lifting $E_{r-1}$ to $\{0,1\}$-indicator vectors in $\Z^r$ modulo the all-ones vector $\mathbf{1}$, a rank-$2$ binary flat generated by $(\mathbf{1}_A, \mathbf{1}_B)$ partitions $\{1, \dots, r\}$ into at most four coordinate blocks. When all four blocks are nonempty (crossing pairs), on every integer vector $x \in \Z^r \cap [0, M-1]^r$ the quotient span exhibits a half-integral linear-programming dual norm $\bar{\sigma}_{\R}(x)$ with maximum integrality gap $1/2$. Theorem~\ref{thm:four_block_cubic} proves the sharp discrete convolution inequality $[z^S](1 + z + \cdots + z^{M-1})^4 \le \frac{3}{4} M^2 (M - \delta)$ ($\delta = M - 1 - S/2$) for all $M \ge 2$ and $0 \le S \le 2M - 2$, closing the crossing fiber bound $\#((x + \Lambda_2) \cap (\Z^r \cap [0, M-1]^r)) \le M^2(M - \bar{\sigma}_{\R}(x))_+$.
+\item \emph{Root-sublattice determinant floor in $A_{r-1}$ (Section~\ref{sec:root_lattices}, Theorem~\ref{thm:root_det_floor}):} Every rank-$c$ sublattice $\Lambda \subseteq A_{r-1}$ ($1 \le c \le r - 1$) obeys $\det(\Lambda)^2 \ge c + 1$, determining the exact unnormalized Rankin sublattice invariant~\cite{rankin1953positive,martinet2003perfect} of $A_{r-1}$ via Cauchy--Binet and zero-sum matroid basis exchange, with equality if and only if $\Lambda$ is a coordinate copy of $A_c$.
+\item \emph{Dimension-sensitive projected covering radius (Section~\ref{sec:root_lattices}, Theorem~\ref{thm:projected_covering}):} Dualizing $\Lambda = W \cap A_{r-1}$ inside a rational $d$-plane $W \subseteq \mathbf{1}^\perp \subset \R^r$ produces the projected integer lattice $\Pi = P_W \Z^r = P_W(A_{r-1}^*)$. Combining a uniform scalar shift along $\mathbf{1}$ with nearest-integer rounding and conditionally independent unbiased randomized rounding~\cite{raghavan1987randomized} yields $\rho(P_W \Z^r)^2 \le \min((r^2 - 1)/(12 r), d/6)$, improving strictly on Conway--Sloane's $\rho(A_{r-1}^*)^2 = (r^2 - 1)/(12 r)$~\cite{conway1999sphere} for all $d \le \lfloor (r - 1)/2 \rfloor$ and proving order-optimality within a factor of at most $2$ against coordinate $A_d^*$ projections.
+\end{itemize}
+Section~\ref{sec:verification} summarizes the exact scope of our seven Lean~4.37.1~\cite{demoura2021lean4} leaf modules (all $\le 250$ active non-comment lines, literal empty axiom footprint \texttt{[]} verified across four checking passes) and our deterministic Python verifier.
+
+\section{Primitive Pl\"ucker Height and the Support-Enumeration Identity}
+\label{sec:plucker_framework}
+
+For $n \ge 1$, let $E_n := \{0, 1\}^n \setminus \{0\} \subset \Q^n$, and let $M(\mathcal{R}_n)$ denote the simple rational linear matroid on ground set $E_n$. A subset $F \subseteq E_n$ is a \emph{flat} of $M(\mathcal{R}_n)$ of rank $m \in \{0, 1, \dots, n\}$ if $F = V \cap E_n$ for an $m$-dimensional $\Q$-linear subspace $V \subseteq \Q^n$ spanned by a subset of $E_n$; because $F$ spans $V$, the correspondence $F \leftrightarrow V(F) := \spn_{\Q}(F)$ is a bijection between $L_m(M(\mathcal{R}_n))$ and the set of $m$-dimensional subspaces of $\Q^n$ generated by binary vectors.
+
+For any matrix $B \in \Q^{m \times n}$ and any $m$-element column subset $I \in \binom{[n]}{m}$ ($[n] := \{1, \dots, n\}$), write $B_I \in \Q^{m \times m}$ for the submatrix of $B$ on column indices $I$ ordered increasingly. Throughout, for a finite set or multiset $A \subset \Z$ containing at least one nonzero integer, $\gcd(A) \in \Z_{\ge 1}$ denotes the positive greatest common divisor of its elements.
+
+\begin{definition}[Primitive Pl\"ucker Height and Refined Whitney Numbers]
+\label{def:plucker_height}
+Let $1 \le m \le n$ and let $B \in \Z^{m \times n}$ have $\rk_{\Q}(B) = m$. Define the \emph{primitive Pl\"ucker height} of $B$ by
+\begin{equation}
+\label{eq:plucker_height_B}
+  H(B) \;:=\; \frac{\max_{I \in \binom{[n]}{m}} |\det B_I|}{\gcd_{I \in \binom{[n]}{m}} |\det B_I|} \;\in\; \Z_{\ge 1}.
+\end{equation}
+For every rank-$m$ flat $F \in L_m(M(\mathcal{R}_n))$, set $H(F) := H(B)$ for any integral matrix $B \in \Z^{m \times n}$ with $\rowspan_{\Q}(B) = V(F)$ (well-defined by Lemma~\ref{lem:plucker_invariance}(1)), and for $h \in \Z_{\ge 1}$ define the \emph{arithmetic Whitney numbers of the second kind}
+\[
+  W_{m,h}(n) \;:=\; \#\bigl\{F \in L_m(M(\mathcal{R}_n)) : H(F) = h\bigr\}, \qquad W_m(n) \;=\; \sum_{h \ge 1} W_{m,h}(n).
+\]
+\end{definition}
+
+For any finite subset $S \subset \Z^m \setminus \{0\}$ with $\rk_{\Q}(S) = m$ (in particular, any spanning binary support $S \subseteq E_m = \{0, 1\}^m \setminus \{0\}$), let $M(S) \in \Z^{m \times |S|}$ be the matrix whose columns are the vectors of $S$ in a fixed (e.g., lexicographic) order. Permuting the columns of $M(S)$ permutes the $m \times m$ minors up to sign, leaving $\max_{|J|=m} |\det M(S)_J|$ and $\gcd_{|J|=m} |\det M(S)_J|$ unchanged; we therefore write $H(S) := H(M(S))$.
+
+\begin{lemma}[Basis-Change, Column-Repetition, and Zero-Column Invariance]
+\label{lem:plucker_invariance}
+Let $m \ge 1$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Basis-change invariance and saturated lattice interpretation:} If $B, B' \in \Z^{m \times n}$ satisfy $\rowspan_{\Q}(B) = \rowspan_{\Q}(B') = V$ with $\dim_{\Q}(V) = m$, then $H(B) = H(B')$. Moreover, if $B_{\mathrm{sat}} \in \Z^{m \times n}$ is any $\Z$-basis of the saturated lattice $\Lambda = V \cap \Z^n$, then $\gcd_{|I|=m} |\det(B_{\mathrm{sat}})_I| = 1$ and $H(B) = \max_{|I|=m} |\det(B_{\mathrm{sat}})_I|$.
+\item \emph{Column-support reduction:} For any matrix $B \in \Z^{m \times n}$ of rank $m$, let $S(B) := \{c_j : 1 \le j \le n,\; c_j \ne 0\} \subset \Z^m \setminus \{0\}$ be the set of distinct nonzero columns of $B$. Then $\rk_{\Q}(S(B)) = m$, the set of nonzero maximal minor magnitudes $\{|\det B_I| : I \in \binom{[n]}{m},\; \det B_I \ne 0\}$ coincides with $\{|\det M(S(B))_J| : J \in \binom{[|S(B)|]}{m},\; \det M(S(B))_J \ne 0\}$, and consequently
+\[
+  \max_{|I|=m} |\det B_I| \;=\; \max_{|J|=m} |\det M(S(B))_J|, \qquad
+  \gcd_{|I|=m} |\det B_I| \;=\; \gcd_{|J|=m} |\det M(S(B))_J|,
+\]
+and $H(B) = H(S(B))$. In particular, $H(B)$ is invariant under permuting columns, duplicating any existing column, or adjoining/deleting zero columns.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\Lambda = V \cap \Z^n$ is a saturated (pure) rank-$m$ sublattice of $\Z^n$, $\Z^n / \Lambda$ is torsion-free, so any $\Z$-basis $B_{\mathrm{sat}} \in \Z^{m \times n}$ of $\Lambda$ extends to a unimodular matrix $U \in \GL_n(\Z)$ and hence has Smith invariant factors $(1, \dots, 1)$, meaning $\gcd_{|I|=m} |\det(B_{\mathrm{sat}})_I| = 1$. Any integral matrix $B \in \Z^{m \times n}$ with $\rowspan_{\Q}(B) = V$ has rows in $\Lambda$, so $B = G B_{\mathrm{sat}}$ for a unique nonsingular integer matrix $G \in \Z^{m \times m}$ with $g := |\det G| = [\Lambda : \rowspan_{\Z}(B)] \ge 1$. For every $I \in \binom{[n]}{m}$, $|\det B_I| = |\det(G (B_{\mathrm{sat}})_I)| = g\, |\det(B_{\mathrm{sat}})_I|$. Factoring $g \ge 1$ out of both $\max_{|I|=m}$ and $\gcd_{|I|=m}$ gives
+\[
+  H(B) \;=\; \frac{g \max_{|I|=m} |\det(B_{\mathrm{sat}})_I|}{g \gcd_{|I|=m} |\det(B_{\mathrm{sat}})_I|} \;=\; \max_{|I|=m} |\det(B_{\mathrm{sat}})_I|,
+\]
+which depends only on $V$.
+
+(2) Let $I \in \binom{[n]}{m}$. If $B_I$ contains a zero column or two identical columns, then $\det B_I = 0$. Otherwise, the $m$ columns of $B_I$ are pairwise distinct nonzero vectors in $S(B)$, so $B_I$ equals $M(S(B))_J$ up to a column permutation for a unique $m$-element subset $J$ of $S(B)$, whence $|\det B_I| = |\det M(S(B))_J|$. Conversely, choosing one column index in $[n]$ for each column of $S(B)$ embeds $M(S(B))$ as a column submatrix of $B$, so every nonzero minor magnitude $|\det M(S(B))_J|$ occurs as $|\det B_I|$. Because neither $\max$ nor $\gcd$ over a finite list with at least one positive entry is altered by inserting $0$ or repeating an existing entry (formalized in \texttt{PluckerInvarianceAndStirlingCore.lean}), both numerator and denominator of~\eqref{eq:plucker_height_B} agree on $B$ and $M(S(B))$, yielding $H(B) = H(S(B))$.
+\end{proof}
+
+We now adapt the support-enumeration mechanism of Grigoryants~\cite{grigoryants2026resonance} (Section~4.1, Lemma~5, equation~(12)) and the fixed-rank Stirling framework of K\"uhne~\cite{kuhne2023universality} (Theorem~1.4) by replacing the absolute M\"obius weight with the primitive Pl\"ucker-height indicator $\mathbf{1}[H(S) = h]$, and establish the compressed-flat combinatorial interpretation of each Stirling coefficient. For any spanning subset $S \subseteq E_m = \{0, 1\}^m \setminus \{0\}$, recall from~\cite{grigoryants2026resonance} its rational $0/1$-dual set and ordered-basis count:
+\begin{align}
+\label{eq:PS_def}
+  P(S) &\;:=\; \bigl\{a \in \Q^m : a^\top s \in \{0, 1\}\ \text{for all } s \in S\bigr\}, \\
+\label{eq:bS_def}
+  b(S) &\;:=\; \#\bigl\{(a_1, \dots, a_m) \in P(S)^m : \det[a_1\ \cdots\ a_m] \ne 0\bigr\}.
+\end{align}
+Notice that $P(S)$ is finite (choosing any $m$-element basis $B_0 \subseteq S$, $a \in P(S)$ implies $a^\top M(B_0) \in \{0, 1\}^m$, so $|P(S)| \le 2^m$) and always contains $\{0, e_1, \dots, e_m\}$, whence $m! \le b(S) < \infty$. Call a flat $\widetilde{F} \in L_m(M(\mathcal{R}_k))$ in ambient dimension $k$ \emph{compressed} if (i)~no coordinate $j \in [k]$ vanishes identically on $\widetilde{F}$, and (ii)~no two distinct coordinates $j \ne j' \in [k]$ agree identically on $\widetilde{F}$; write $L^{\comp}_{m,h}(M(\mathcal{R}_k))$ for the set of compressed rank-$m$ flats of height $h$ in $\Q^k$.
+
+\begin{theorem}[All-Dimension Support-Enumeration Identity and Compressed-Flat Integrality]
+\label{thm:support_enumeration}
+Fix integers $m \ge 1$ and $h \ge 1$. For every ambient dimension $n \ge 1$,
+\begin{equation}
+\label{eq:whitney_support_formula}
+  W_{m,h}(n) \;=\; \sum_{k=m}^{2^m - 1} a^{(m)}_{h, k+1}\stirling{n+1}{k+1},
+  \qquad\text{where}\qquad
+  a^{(m)}_{h, k+1} \;:=\; \sum_{\substack{S \subseteq E_m,\; |S| = k \\ \rk(S) = m,\; H(S) = h}} \frac{k!}{b(S)}.
+\end{equation}
+Moreover, for every $m \le k \le 2^m - 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact compressed-flat count and integrality:} Although individual summands $k!/b(S)$ need not be integers, their sum satisfies
+\begin{equation}
+\label{eq:compressed_flat_bijection}
+  a^{(m)}_{h, k+1} \;=\; \# L^{\comp}_{m,h}(M(\mathcal{R}_k)) \;=\; \sum_{[\widetilde{F}] \in L^{\comp}_{m,h}(M(\mathcal{R}_k)) / \Sym_k} \frac{k!}{|\Aut_{\Sym_k}(\widetilde{F})|} \;\in\; \Z_{\ge 0},
+\end{equation}
+where $\Sym_k$ acts on $\Q^k$ by permuting coordinates.
+\item \emph{Support cutoff and asymptotic growth:} If $k_{\max}(m, h) := \max\{k : a^{(m)}_{h, k+1} > 0\}$ exists (with $j_{\max}(m, h) := k_{\max}(m, h) + 1$), then as $n \to \infty$,
+\begin{equation}
+\label{eq:asymptotic_general}
+  W_{m,h}(n) \;=\; \frac{a^{(m)}_{h,\, j_{\max}}}{j_{\max}!}\, j_{\max}^{\,n+1} \;+\; O\bigl((j_{\max} - 1)^n\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{B}_{m,h}(n)$ denote the set of all matrices $B \in \{0, 1\}^{m \times n}$ such that $\rk_{\Q}(B) = m$ and $H(B) = h$. Because $\rk_{\Q}(B) = m$, the $m$ rows of $B$ are linearly independent elements of $E_n$, so $V = \rowspan_{\Q}(B)$ corresponds to a unique flat $F = V \cap E_n \in L_m(M(\mathcal{R}_n))$, which satisfies $H(F) = H(B) = h$ by Lemma~\ref{lem:plucker_invariance}(1).
+
+Fix any $B \in \mathcal{B}_{m,h}(n)$ spanning $V(F)$ and let $S = S(B) \subseteq E_m$ be its set of distinct nonzero columns ($\rk_{\Q}(S) = m$ and $H(S) = h$ by Lemma~\ref{lem:plucker_invariance}(2)). Every vector $v \in V(F)$ has the unique expansion $v = a^\top B$ with $a \in \Q^m$. Since $a^\top 0 = 0 \in \{0, 1\}$ on any zero column of $B$, we have $v = a^\top B \in \{0, 1\}^n$ if and only if $a^\top s \in \{0, 1\}$ for all $s \in S$, i.e., $a \in P(S)$; furthermore, since $\rk_{\Q}(S) = m$, $a^\top B = 0 \iff a = 0$. An $m$-tuple $(a_1^\top B, \dots, a_m^\top B)$ is an ordered $\Q$-basis of $V(F)$ contained in $F = V(F) \cap E_n$ if and only if $(a_1, \dots, a_m) \in P(S)^m$ has $\det[a_1\ \cdots\ a_m] \ne 0$. Hence the total number $b(F) := \#\{B' \in \mathcal{B}_{m,h}(n) : \rowspan_{\Q}(B') = V(F)\}$ of ordered binary bases of $V(F)$ equals $b(S(B)) \ge m! > 0$ for every $B$ spanning $V(F)$. Summing the weight $1/b(S(B))$ over all $B \in \mathcal{B}_{m,h}(n)$ therefore contributes $b(F)/b(F) = 1$ for each flat $F$ with $H(F) = h$, giving
+\begin{equation}
+\label{eq:double_count_step1}
+  W_{m,h}(n) \;=\; \sum_{B \in \mathcal{B}_{m,h}(n)} \frac{1}{b(S(B))}.
+\end{equation}
+
+Now group the right-hand side of~\eqref{eq:double_count_step1} by the column support $S = S(B) \subseteq E_m$. Because $|E_m| = 2^m - 1$ and $\rk_{\Q}(S) = m$, $k := |S|$ satisfies $m \le k \le 2^m - 1$. For a fixed spanning subset $S \subseteq E_m$ of size $k$ with $H(S) = h$, specifying a matrix $B \in \{0, 1\}^{m \times n}$ with $S(B) = S$ is bijectively equivalent to:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=1pt]
+\item partitioning the $(n + 1)$-element set $\{0, 1, \dots, n\}$ into $k + 1$ nonempty unlabeled blocks $\{C_0, C_1, \dots, C_k\}$ (in $\stirling{n+1}{k+1}$ ways), where the unique block $C_0 \ni 0$ designates the zero-column positions $C_0 \setminus \{0\} \subseteq [n]$ of $B$ ($C_0 = \{0\}$ when $B$ has no zero columns), and
+\item bijectively assigning the $k$ distinct nonzero vectors of $S$ to the $k$ nonempty blocks $C_1, \dots, C_k \subseteq [n]$ (in $k!$ ways).
+\end{enumerate}
+By Lemma~\ref{lem:plucker_invariance}(2), every resulting matrix $B$ has $\rk_{\Q}(B) = \rk_{\Q}(S) = m$ and $H(B) = H(S) = h$, so $\#\{B \in \mathcal{B}_{m,h}(n) : S(B) = S\} = k!\stirling{n+1}{k+1}$. Substituting into~\eqref{eq:double_count_step1} proves~\eqref{eq:whitney_support_formula} (noting $\stirling{n+1}{k+1} = 0$ whenever $k > n$).
+
+To prove part~(1), apply an independent partition directly to flats $F \in L_m(M(\mathcal{R}_n))$ with $H(F) = h$. For each such flat $F$, let $Z(F) := \{j \in [n] : v_j = 0\ \forall v \in F\}$, set $C_0 := \{0\} \cup Z(F)$, and let $C_1, \dots, C_k$ be the equivalence classes on $[n] \setminus Z(F)$ of the coordinate-equality relation $j \sim_F j' \iff (v_j = v_{j'}\ \forall v \in F)$, ordered canonically by $\min C_1 < \min C_2 < \cdots < \min C_k$. Projecting $F$ onto the $k$ representative coordinates $(\min C_1, \dots, \min C_k)$ yields a compressed flat $\widetilde{F} \in L^{\comp}_m(M(\mathcal{R}_k))$; conversely, duplicating column $i \in [k]$ across block $C_i$ and inserting zeros on $Z(F)$ recovers $F$ uniquely and preserves $H(\widetilde{F}) = H(F) = h$ by Lemma~\ref{lem:plucker_invariance}(2). Hence, for every $n \ge 1$,
+\[
+  W_{m,h}(n) \;=\; \sum_{k=m}^{2^m - 1} \# L^{\comp}_{m,h}(M(\mathcal{R}_k))\stirling{n+1}{k+1}.
+\]
+Because the matrix $\bigl(\stirling{n+1}{k+1}\bigr)_{m \le n, k \le 2^m - 1}$ is lower unitriangular with ones on the diagonal ($\stirling{k+1}{k+1} = 1$ and $\stirling{n+1}{k+1} = 0$ for $n < k$, formalized in \texttt{Plucker\allowbreak Invariance\allowbreak And\allowbreak Stirling\allowbreak Core.lean}), equating coefficients with~\eqref{eq:whitney_support_formula} across $n = m, \dots, 2^m - 1$ gives $a^{(m)}_{h, k+1} = \# L^{\comp}_{m,h}(M(\mathcal{R}_k)) \in \Z_{\ge 0}$, and decomposing $L^{\comp}_{m,h}(M(\mathcal{R}_k))$ into $\Sym_k$-orbits gives~\eqref{eq:compressed_flat_bijection}. Finally, part~(2) follows immediately from the classical expansion $\stirling{n+1}{j} = \frac{1}{j!}\sum_{i=0}^j (-1)^{j-i}\binom{j}{i} i^{n+1} = \frac{j^{n+1}}{j!} + O((j-1)^n)$.
+\end{proof}
+
+\begin{remark}[Failure of Termwise Integrality Before Orbit Summation]
+At $m = 2$, $k = 2$, each of the three spanning pairs $S_1 = \{(1,0),(0,1)\}$, $S_2 = \{(1,0),(1,1)\}$, and $S_3 = \{(0,1),(1,1)\}$ has $|P(S_i) \setminus \{0\}| = 3$ pairwise independent vectors, so $b(S_i) = 3 \times 2 = 6$ and $k!/b(S_i) = 2!/6 = 1/3 \notin \Z$. All three supports arise as different basis representations of the single compressed flat $\widetilde{F} = E_2$ in $\Q^2$ ($|\Aut_{\Sym_2}(E_2)| = 2$), and their sum $1/3 + 1/3 + 1/3 = 1 = 2!/2$ recovers the integer count~\eqref{eq:compressed_flat_bijection}.
+\end{remark}
+
+\section{Exact Expansions Through Rank Four and Structural Support Cutoffs}
+\label{sec:ranks_and_cutoffs}
+
+Writing $S_j := \stirling{n+1}{j}$ for brevity, evaluating Theorem~\ref{thm:support_enumeration} yields closed-form all-dimension formulas for ranks $m \le 4$ and initial terms for $m = 5$, together with general all-rank structural laws governing the extremal support cutoffs.
+
+\begin{theorem}[Exact All-Dimension Arithmetic Whitney Numbers for Ranks $m = 1, 2, 3, 4$]
+\label{thm:ranks_1_to_4}
+For every ambient dimension $n \ge 1$, let $S_j = \stirling{n+1}{j}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Ranks $m = 1$ and $m = 2$ (purely unimodular, $\beta_1 = \beta_2 = 1$):} Every flat has height $1$, with $W_{1,1}(n) = S_2 = 2^n - 1$ and
+\begin{equation}
+\label{eq:whitney_m2}
+  W_{2,1}(n) \;=\; S_3 + 3 S_4 \;=\; \frac{4^n - 2\cdot 3^n + 2^n}{2} \;\sim\; \frac{4^{n+1}}{8}.
+\end{equation}
+\item \emph{Rank $m = 3$ (two height strata, $\beta_3 = 2$):} $W_{3,h}(n) = 0$ for all $h \ge 3$, while
+\begin{align}
+\label{eq:whitney_m3_h1}
+  W_{3,1}(n) &\;=\; S_4 + 19 S_5 + 135 S_6 + 360 S_7 \;\sim\; \frac{7^{n+1}}{14}, \\
+\label{eq:whitney_m3_h2}
+  W_{3,2}(n) &\;=\; 16 S_5 + 120 S_6 + 480 S_7 + 840 S_8 \;\sim\; \frac{8^{n+1}}{48},
+\end{align}
+with unrefined sum $W_3(n) = S_4 + 35 S_5 + 255 S_6 + 840 S_7 + 840 S_8$ and strict height-$2$ dominance $W_{3,2}(n) > W_{3,1}(n)$ for every $n \ge 8$ (whereas $W_{3,1}(n) > W_{3,2}(n)$ for $3 \le n \le 7$).
+\item \emph{Rank $m = 4$ (three height strata, $\beta_4 = 3$):} $W_{4,h}(n) = 0$ for all $h \ge 4$, while for $h \in \{1, 2, 3\}$,
+\begin{equation}
+\label{eq:whitney_m4}
+  W_{4,h}(n) \;=\; \sum_{j=5}^{16} a^{(4)}_{h, j}\, S_j,
+\end{equation}
+where the $36$ exact integer coefficients $a^{(4)}_{h, j}$ (together with the counts $N_{\mathrm{iso}}(4, h, j-1)$ of $\Sym_{j-1}$-isomorphism classes of compressed flats) are given in Table~\ref{tab:rank4_coeffs}. In particular, the three height strata obey pairwise distinct exponential growth laws:
+\begin{equation}
+\label{eq:rank4_asymptotics}
+  W_{4,1}(n) \;\sim\; \frac{11^{n+1}}{22}, \qquad
+  W_{4,2}(n) \;\sim\; \frac{5\cdot 13^{n+1}}{52}, \qquad
+  W_{4,3}(n) \;\sim\; \frac{16^{n+1}}{384} \qquad (n \to \infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$j = |S|+1$ & $k = |S|$ & $a^{(4)}_{1,j}$ ($h=1$) & $N_{\mathrm{iso},1}$ & $a^{(4)}_{2,j}$ ($h=2$) & $N_{\mathrm{iso},2}$ & $a^{(4)}_{3,j}$ ($h=3$) & $N_{\mathrm{iso},3}$ \\
+\midrule
+$5$  & $4$  & $1$             & $1$  & $0$               & $0$   & $0$                  & $0$   \\
+$6$  & $5$  & $80$            & $5$  & $255$             & $9$   & $275$                & $8$   \\
+$7$  & $6$  & $2{,}505$       & $14$ & $11{,}820$        & $36$  & $8{,}250$            & $23$  \\
+$8$  & $7$  & $41{,}265$      & $20$ & $248{,}850$       & $85$  & $171{,}150$          & $56$  \\
+$9$  & $8$  & $378{,}000$     & $17$ & $3{,}165{,}960$   & $121$ & $2{,}637{,}600$      & $99$  \\
+$10$ & $9$  & $1{,}708{,}560$ & $9$  & $26{,}709{,}480$  & $109$ & $30{,}844{,}800$     & $123$ \\
+$11$ & $10$ & $1{,}814{,}400$ & $1$  & $144{,}244{,}800$ & $64$  & $273{,}067{,}200$    & $112$ \\
+$12$ & $11$ & $0$             & $0$  & $439{,}084{,}800$ & $21$  & $1{,}796{,}256{,}000$ & $75$  \\
+$13$ & $12$ & $0$             & $0$  & $598{,}752{,}000$ & $3$   & $8{,}482{,}320{,}000$ & $36$  \\
+$14$ & $13$ & $0$             & $0$  & $0$               & $0$   & $27{,}243{,}216{,}000$ & $13$ \\
+$15$ & $14$ & $0$             & $0$  & $0$               & $0$   & $54{,}486{,}432{,}000$ & $4$  \\
+$16$ & $15$ & $0$             & $0$  & $0$               & $0$   & $54{,}486{,}432{,}000$ & $1$  \\
+\bottomrule
+\end{tabular}
+\caption{Exact Stirling coefficients $a^{(4)}_{h,j}$ in $W_{4,h}(n) = \sum_{j=5}^{16} a^{(4)}_{h,j}\stirling{n+1}{j}$ and counts $N_{\mathrm{iso},h} := N_{\mathrm{iso}}(4,h,k)$ of $\Sym_k$-isomorphism classes of compressed rank-$4$ flats in $\Q^k$ ($k = j - 1$). Coefficients $a^{(4)}_{h,j}$ are computed identically by Engines~A and~B in \texttt{verifiers\slb verify\ub resonance\ub whitney\ub root\ub lattices.py}; the isomorphism class counts $N_{\mathrm{iso},h}$ are produced by Engine~B.}
+\label{tab:rank4_coeffs}
+\end{table}
+
+\begin{proof}
+Because every binary basis $B \in \{0, 1\}^{m \times n}$ has $m \times m$ minors bounded in magnitude by the Hadamard $\{0,1\}$-determinant maximum $\beta_m$ ($\beta_1 = \beta_2 = 1$, $\beta_3 = 2$, $\beta_4 = 3$~\cite{williamson1946determinants}), $1 \le H(F) \le \beta_m$ holds for every rank-$m$ flat, so $W_{m,h}(n) = 0$ for all $h > \beta_m$. For $m \in \{2, 3, 4\}$, the ground set $E_m = \{0, 1\}^m \setminus \{0\}$ has size $3, 7, 15$, so there are $2^3 - 1 = 7$, $2^7 - 1 = 127$, and $2^{15} - 1 = 32{,}767$ nonempty candidate column supports $S \subseteq E_m$. Applying Theorem~\ref{thm:support_enumeration}, our verifier computes every Stirling coefficient $a^{(m)}_{h,j}$ in exact rational/integer arithmetic via two distinct counting algorithms (sharing basic exact-integer determinant, adjugate, and support primitives):
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt]
+\item \emph{Engine~A (direct support-polytope summation):} exhaustive iteration over all $2^{2^m - 1} - 1$ subsets $S \subseteq E_m$, computing $H(S)$ from all $\binom{|S|}{m}$ exact integer determinants, solving $P(S)$ via exact integer adjugates, counting ordered bases $b(S)$, and summing $|S|!/b(S)$ in exact rational arithmetic;
+\item \emph{Engine~B (compressed-flat orbit classification):} constructing each compressed flat $\widetilde{F} \subseteq E_k$ explicitly, partitioning spanning supports into compressed-flat basis orbits without dividing by $b(S)$, determining $|\Aut_{\Sym_k}(\widetilde{F})|$ directly as a pure divisor of $k!$ (which also yields the isomorphism class counts $N_{\mathrm{iso},h}$ in Table~\ref{tab:rank4_coeffs}), and summing the integers $k! / |\Aut_{\Sym_k}(\widetilde{F})|$ of~\eqref{eq:compressed_flat_bijection}.
+\end{enumerate}
+Both engines produce identically the coefficients in~\eqref{eq:whitney_m2}--\eqref{eq:whitney_m4} and Table~\ref{tab:rank4_coeffs}. The universal exponential identity $2 W_{2,1}(n) + 2\cdot 3^n = 4^n + 2^n$ in~\eqref{eq:whitney_m2} follows by induction on $n$ from the Stirling recurrence (formalized in \texttt{ResonanceWhitneyRanks2And3.lean}). To prove the permanent rank-$3$ crossover in part~(2), write $D_n := W_{3,2}(n) - W_{3,1}(n) = -S_4 - 3 S_5 - 15 S_6 + 120 S_7 + 840 S_8$. Direct evaluation yields $D_n = -1, -13, -125, -965, -4{,}641 < 0$ for $n = 3, 4, 5, 6, 7$, respectively ($W_{3,1}(7) = 67{,}641 > 63{,}000 = W_{3,2}(7)$). Applying the Stirling recurrence $\stirling{m+1}{k} = k\stirling{m}{k} + \stirling{m}{k-1}$ eight times transforms any coefficient vector $(c_1, \dots, c_8)$ by $c'_k = k c_k + c_{k+1}$ ($c_9 = 0$), yielding for every $n \ge 8$ the exact positive expansion
+\begin{align*}
+  D_n &\;=\; \sum_{k=1}^{8} b_k \stirling{n - 7}{k}, \qquad\text{where}\quad (b_1, \dots, b_8) \;=\; \bigl(17{,}367,\; 814{,}148,\; 11{,}619{,}584, \\
+  &\qquad 108{,}831{,}812,\; 725{,}609{,}940,\; 3{,}374{,}464{,}560,\; 9{,}942{,}204{,}720,\; 14{,}092{,}861{,}440\bigr).
+\end{align*}
+Because every $b_k > 0$ and $\stirling{n - 7}{1} = 1$ for all $n \ge 8$, we obtain $D_n \ge 17{,}367 > 0$ universally for every $n \ge 8$ (formalized universally in \texttt{whitney3\ub universal\ub dominance} in \texttt{ResonanceWhitneyRanks2And3.lean}). Finally, substituting the leading coefficients $a^{(4)}_{1,11} = 1{,}814{,}400 = 10!/2$, $a^{(4)}_{2,13} = 598{,}752{,}000 = \frac{5}{4}\cdot 12!$, and $a^{(4)}_{3,16} = 54{,}486{,}432{,}000 = 15!/24$ into~\eqref{eq:asymptotic_general} yields
+\[
+  \frac{10!/2}{11!} = \frac{1}{22}, \qquad
+  \frac{\frac{5}{4}\cdot 12!}{13!} = \frac{5}{52}, \qquad
+  \frac{15!/24}{16!} = \frac{1}{384},
+\]
+establishing~\eqref{eq:rank4_asymptotics}.
+\end{proof}
+
+\begin{proposition}[Initial Rank-$5$ Stirling Coefficients and Five-Stratum Census Through $n = 7$]
+\label{prop:rank5_initial}
+At rank $m = 5$ ($\beta_5 = 5$), for every $n \le 7$ (where $\stirling{n+1}{j} = 0$ for all $j \ge 9$), the arithmetic Whitney numbers are given exactly by $W_{5,h}(n) = a^{(5)}_{h,6} S_6 + a^{(5)}_{h,7} S_7 + a^{(5)}_{h,8} S_8$ ($1 \le h \le 5$), with exact coefficients:
+\[
+\begin{array}{c|rrrrr|r}
+j & h=1 & h=2 & h=3 & h=4 & h=5 & \text{Total} \\ \hline
+6 & 1 & 0 & 0 & 0 & 0 & 1 \\
+7 & 286 & 2{,}411 & 7{,}761 & 9{,}036 & 9{,}360 & 28{,}854 \\
+8 & 28{,}945 & 420{,}840 & 1{,}098{,}510 & 1{,}568{,}070 & 811{,}440 & 3{,}927{,}805
+\end{array}
+\]
+In particular, at $n = 6$ ($S_6 = 21, S_7 = 1, S_8 = 0$) there are $W_5(6) = 28{,}875$ rank-$5$ flats distributed as $(307, 2{,}411, 7{,}761, 9{,}036, 9{,}360)$, and at $n = 7$ ($S_6 = 266, S_7 = 28, S_8 = 1$) there are $W_5(7) = 4{,}735{,}983$ rank-$5$ flats distributed as $(37{,}219,\, 488{,}348,\, 1{,}315{,}818,\, 1{,}821{,}078,\, 1{,}073{,}520)$.
+\end{proposition}
+
+\begin{proof}
+Exhaustive breadth-first generation of all $\Sym_5$-orbits of subsets $S \subseteq E_5 = \{0, 1\}^5 \setminus \{0\}$ of cardinalities $|S| \in \{5, 6, 7\}$ produces $2{,}160$, $8{,}035$, and $26{,}195$ candidate orbits, respectively. Filtering by full rank $\rk_{\Q}(S) = 5$ discards $1{,}007$, $1{,}503$, and $1{,}778$ rank-deficient orbits, leaving exactly $1{,}153$, $6{,}532$, and $24{,}417$ spanning $\Sym_5$-orbits. Evaluating Theorem~\ref{thm:support_enumeration} in exact rational arithmetic over these spanning orbits (implemented from scratch as \texttt{Engine~D} in \texttt{verifiers\slb verify\ub resonance\ub whitney\ub root\ub lattices.py}) yields all $15$ displayed coefficients $a^{(5)}_{h,6}$, $a^{(5)}_{h,7}$, and $a^{(5)}_{h,8}$, and substituting $n = 6$ and $n = 7$ produces $W_{5,h}(6)$ and $W_{5,h}(7)$. Independently, direct canonical primitive Pl\"ucker subspace enumeration in $\Q^6$ (\texttt{Engine~C} in the verifier) recovers $W_{5,h}(6) = (307, 2{,}411, 7{,}761, 9{,}036, 9{,}360)$ without using~\eqref{eq:whitney_support_formula}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrr>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+Rank $m$ & Ambient $n$ & Total flats $W_m(n)$ & Exact primitive Pl\"ucker-height distribution $\{h : W_{m,h}(n)\}$ \\
+\midrule
+$2$ & $3,\dots,7$  & $9;\; 55;\; 285;\; 1{,}351;\; 6{,}069$ & $100\%$ at $h = 1$ \\
+$2$ & $8,\dots,11$ & $26{,}335;\; 111{,}645;\; 465{,}751;\; 1{,}921{,}029$ & $100\%$ at $h = 1$ \\
+$3$ & $4$ & $45$ & $\{1: 29,\; 2: 16\}$ \\
+$3$ & $5$ & $845$ & $\{1: 485,\; 2: 360\}$ \\
+$3$ & $6$ & $11{,}445$ & $\{1: 6{,}205,\; 2: 5{,}240\}$ \\
+$3$ & $7$ & $130{,}641$ & $\{1: 67{,}641,\; 2: 63{,}000\}$ \\
+$3$ & $8$ & $1{,}344{,}105$ & $\{1: 663{,}369,\; 2: 680{,}736\}$ \\
+$3$ & $9$ & $12{,}912{,}565$ & $\{1: 6{,}040{,}525,\; 2: 6{,}872{,}040\}$ \\
+$4$ & $5$ & $625$ & $\{1: 95,\; 2: 255,\; 3: 275\}$ \\
+$4$ & $6$ & $35{,}525$ & $\{1: 4{,}325,\; 2: 17{,}175,\; 3: 14{,}025\}$ \\
+$4$ & $7$ & $1{,}256{,}675$ & $\{1: 133{,}735,\; 2: 647{,}640,\; 3: 475{,}300\}$ \\
+$4$ & $8$ & $34{,}837{,}761$ & $\{1: 3{,}239{,}481,\; 2: 18{,}260{,}130,\; 3: 13{,}338{,}150\}$ \\
+$5$ & $6$ & $28{,}875$ & $\{1: 307,\; 2: 2{,}411,\; 3: 7{,}761,\; 4: 9{,}036,\; 5: 9{,}360\}$ \\
+$5$ & $7$ & $4{,}735{,}983$ & $\{1: 37{,}219,\; 2: 488{,}348,\; 3: 1{,}315{,}818,\; 4: 1{,}821{,}078,\; 5: 1{,}073{,}520\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact finite-dimensional height histograms across $21$ dimension-rank pairs $(n, m)$ evaluated from Theorem~\ref{thm:ranks_1_to_4} and Proposition~\ref{prop:rank5_initial}. In \texttt{verifiers\slb verify\ub resonance\ub whitney\ub root\ub lattices.py}, $12$ small pairs (including $W_5(6) = 28{,}875$ and $W_4(5) = 625$) are additionally cross-checked by direct ambient Pl\"ucker enumeration (Engine~C).}
+\label{tab:benchmark_20}
+\end{table}
+
+We now prove three structural theorems explaining why the rank-$4$ Stirling cutoffs in Table~\ref{tab:rank4_coeffs} occur at $j_{\max} = 11, 13, 16$ and extending both the unimodular ($h = 1$) and maximal-height ($h = \beta_m$) asymptotic laws uniformly to all ranks $m$.
+
+\begin{theorem}[All-Rank Unimodular Support Cutoff and Asymptotic Law]
+\label{thm:all_rank_unimodular}
+For every rank $m \ge 2$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Every spanning support $S \subseteq E_m$ with $H(S) = 1$ satisfies $|S| \le \binom{m+1}{2}$, so $a^{(m)}_{1, j} = 0$ for all $j > \binom{m+1}{2} + 1$.
+\item Equality $|S| = \binom{m+1}{2}$ with $H(S) = 1$ holds if and only if $S$ lies in the $\Sym_m$-row-permutation orbit of the consecutive-ones interval support
+\[
+  S_{\mathrm{int}}^{(m)} \;:=\; \bigl\{u_{a,b} \in E_m : 1 \le a \le b \le m\bigr\}, \qquad (u_{a,b})_i := \mathbf{1}[a \le i \le b].
+\]
+This orbit has cardinality $m!/2$, and every support in it satisfies $P(S) \setminus \{0\} = \{e_1, \dots, e_m\}$ and $b(S) = m!$.
+\item Consequently, for every rank $m \ge 2$, the leading unimodular Stirling index is $j_{\max}(m, 1) = \binom{m+1}{2} + 1$ with exact leading coefficient and asymptotic growth
+\begin{equation}
+\label{eq:unimodular_all_rank}
+  a^{(m)}_{1,\, \binom{m+1}{2}+1} \;=\; \frac{\binom{m+1}{2}!}{2}, \qquad
+  W_{m,1}(n) \;\sim\; \frac{\left(\binom{m+1}{2} + 1\right)^{n+1}}{2\left(\binom{m+1}{2} + 1\right)} \;=\; \frac{1}{2}\left(\binom{m+1}{2} + 1\right)^n \quad (n \to \infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $S \subseteq E_m$ span $\Q^m$ with $H(S) = 1$, and set $g := \gcd_{|J|=m} |\det M(S)_J| \ge 1$. Because $H(S) = 1$, every nonzero $m \times m$ minor of $M(S)$ equals $\pm g$. Choosing any basis $B_0 \subseteq S$ with $|\det M(B_0)| = g$, the matrix $A := M(B_0)^{-1} M(S) \in \Q^{m \times |S|}$ contains $I_m$ as a column submatrix and has $\det A_J = \det M(S)_J / \det M(B_0) \in \{-1, 0, +1\}$ for every $m$-subset $J$; hence $A$ is a totally unimodular rank-$m$ integer matrix~\cite{hoffman1956integral}. Moreover, no two distinct binary vectors $s \ne s' \in E_m$ can be $\Q$-proportional (if $s' = \lambda s$ and $s_i = 1$, then $\lambda = s'_i \in \{0, 1\}$, forcing $s' = 0$ or $s' = s$), so the columns of $A$ are nonzero and pairwise non-parallel. By Heller's theorem~\cite[p.~1359]{heller1957linear} (see also~\cite[Proposition~14.10.3]{oxley2011matroid}), any rank-$m$ unimodular matrix with nonzero, pairwise non-parallel columns has at most $\binom{m+1}{2}$ columns.
+
+(2) For $S_{\mathrm{int}}^{(m)}$, $|S_{\mathrm{int}}^{(m)}| = \binom{m+1}{2}$, the singletons $u_{i,i} = e_i$ form $I_m$ ($\det I_m = 1$), and $M(S_{\mathrm{int}}^{(m)})$ has the consecutive-ones property in every column and is therefore totally unimodular~\cite{hoffman1956integral}, so $H(S_{\mathrm{int}}^{(m)}) = 1$. If $a \in P(S_{\mathrm{int}}^{(m)})$, then $a_i = a^\top u_{i,i} \in \{0, 1\}$ for all $1 \le i \le m$, and if $1 \le i < j \le m$ both satisfied $a_i = a_j = 1$, then $a^\top u_{i,j} = \sum_{t=i}^j a_t \ge 2 \notin \{0, 1\}$; thus $P(S_{\mathrm{int}}^{(m)}) \setminus \{0\} = \{e_1, \dots, e_m\}$ and $b(S_{\mathrm{int}}^{(m)}) = m!$. Under row permutations $\tau \in \Sym_m$, $\tau(S_{\mathrm{int}}^{(m)}) = S_{\mathrm{int}}^{(m)}$ if and only if $\tau$ preserves all intervals $[a, b] \subseteq [m]$, which for $m \ge 2$ holds solely for $\tau = \mathrm{id}$ and the reversal $\tau_{\mathrm{rev}}(i) = m + 1 - i$; hence $|\Sym_m \cdot S_{\mathrm{int}}^{(m)}| = m!/2$.
+
+Conversely, suppose $S \subseteq E_m$ has $|S| = \binom{m+1}{2}$ and $H(S) = 1$. By Heller's extremal characterization~\cite[Theorem~(4.6)]{heller1957linear} (see also~\cite[Proposition~14.10.3]{oxley2011matroid}), the simple regular matroid of $A = M(B_0)^{-1} M(S)$ is isomorphic to the cycle matroid $M(K_{m+1})$ of the complete graph on $V = \{v_1, \dots, v_{m+1}\}$. Because binary matroids are uniquely representable up to projective equivalence over $\Q$~\cite[Proposition~6.6.5]{oxley2011matroid}, $A$ is obtained from the signed vertex-edge incidence matrix of an orientation of $K_{m+1}$ by row operations and nonzero column scalings. Since every spanning-tree minor of both matrices has magnitude $1$, exchanging any two edges of a triangle in $K_{m+1}$ forces their column-scaling factors to have equal absolute value; connectedness of the edge-triangle graph of $K_{m+1}$ then implies that normalizing one edge reduces all column scalings to $\pm 1$, i.e., a reorientation of $E(K_{m+1})$. Under this orientation, each row $r_1, \dots, r_m \in \{0, 1\}^{|S|}$ of $M(S) = M(B_0) A$ lies in the rational coboundary (cut) space of $K_{m+1}$. Thus row $r_t$ has the form $r_t(u \to w) = \phi_t(w) - \phi_t(u) \in \{0, 1\}$ for a vertex potential $\phi_t : V \to \Q$ normalized by $\min_{v \in V} \phi_t(v) = 0$. Picking $u_0 \in V$ with $\phi_t(u_0) = 0$, completeness of $K_{m+1}$ implies $|\phi_t(w) - \phi_t(u_0)| \in \{0, 1\}$ for every $w \in V$, forcing $\phi_t(w) \in \{0, 1\}$ everywhere! Hence each row $r_t$ is the indicator of a directed cut $U_t \to (V \setminus U_t)$ ($\emptyset \subsetneq U_t := \phi_t^{-1}(0) \subsetneq V$) in which \emph{every} crossing edge is oriented from $U_t$ to $V \setminus U_t$. Any two such $\{0,1\}$-cuts $U_s, U_t$ must be nested ($U_s \subseteq U_t$ or $U_t \subseteq U_s$), because $x \in U_s \setminus U_t$ and $y \in U_t \setminus U_s$ would force the edge $\{x, y\}$ to be oriented both $x \to y$ and $y \to x$. Since $r_1, \dots, r_m$ are linearly independent, $\{U_1, \dots, U_m\}$ must be a chain of $m$ distinct proper nonempty subsets of the $(m+1)$-element set $V$. Permuting the $m$ rows so $\emptyset \subsetneq U_{\tau(1)} \subsetneq \cdots \subsetneq U_{\tau(m)} \subsetneq V$ orders $V$ as $v_1 < \cdots < v_{m+1}$ with $U_{\tau(i)} = \{v_1, \dots, v_i\}$, under which the column for edge $(v_a, v_{b+1})$ ($1 \le a \le b \le m$) is $u_{a,b}$, proving $\tau(S) = S_{\mathrm{int}}^{(m)}$.
+
+(3) Summing $k!/b(S)$ over the $m!/2$ supports in $\Sym_m \cdot S_{\mathrm{int}}^{(m)}$ at $k = \binom{m+1}{2}$ yields $\frac{m!}{2}\cdot \frac{k!}{m!} = \frac{k!}{2}$, and~\eqref{eq:asymptotic_general} gives~\eqref{eq:unimodular_all_rank}.
+\end{proof}
+
+\begin{theorem}[Rank-$4$ Bimodular Cutoff via $K_5$-Star Duality and All-Rank Hadamard Top Stratum]
+\label{thm:bimodular_and_hadamard}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$\Delta$-modular factorization and the rank-$4$ height-$2$ cutoff $j_{\max}(4,2) = 13$:} For any $m \ge 1$, every spanning support $S \subseteq E_m$ with $H(S) \le \Delta$ factors over $\Z$ as $M(S) = G A$, where $G \in \Z^{m \times m}$ has $|\det G| = \gcd_{|J|=m} |\det M(S)_J|$ and $A \in \Z^{m \times |S|}$ is a $\Delta$-modular integer matrix ($\max_{|J|=m} |\det A_J| \le \Delta$) with nonzero, pairwise non-parallel columns~\cite{artmann2017bimodular,oxley2022twomodular}. At $m = 4$ and $\Delta = 2$, although general $2$-modular integer matrices admit up to $\binom{4+2}{2} - 2 = 13$ nonzero non-parallel columns~\cite{lee2023polynomial} (matching the large-rank bound of~\cite{oxley2022twomodular}), every binary support $S \subseteq E_4$ with $H(S) = 2$ obeys $|S| \le 12$ ($j_{\max}(4, 2) = 13$): specifically, $E_4$ contains five $4$-subsets $Q_1, \dots, Q_5$ with $|\det M(Q_i)| = 3$, whose incidence structure on the $10$ vectors of Hamming weight $2$ or $3$ is isomorphic to the vertex-edge incidence of $K_5$ (each vector belongs to at most $2$ of $Q_1, \dots, Q_5$), requiring at least $\lceil 5/2 \rceil = 3$ deletions from $E_4$ to eliminate all $|\det| = 3$ minors. Moreover, the $5\binom{4}{2} = 30$ minimum $3$-edge covers of $K_5$ (each isomorphic to $P_3 \sqcup K_2$) yield the exact $30$ supports of size $12$ with $H(S) = 2$, each satisfying $b(S) = 4!$, so $a^{(4)}_{2, 13} = 30\cdot \frac{12!}{4!} = 598{,}752{,}000$.
+\item \emph{All-rank Hadamard-maximum dominance:} For every rank $m \ge 1$, let $\beta_m$ denote the Hadamard $\{0,1\}$-determinant maximum $\max_{M \in \{0,1\}^{m \times m}} |\det M|$. The full ground set $E_m$ is the unique subset of size $2^m - 1$, satisfies $H(E_m) = \beta_m$ and $P(E_m) \setminus \{0\} = \{e_1, \dots, e_m\}$ ($b(E_m) = m!$), and gives
+\begin{equation}
+\label{eq:hadamard_top_law}
+  j_{\max}(m, \beta_m) = 2^m, \quad
+  a^{(m)}_{\beta_m, 2^m} = \frac{(2^m - 1)!}{m!}, \quad
+  W_{m, \beta_m}(n) \sim W_m(n) \sim \frac{(2^m)^n}{m!} \;\; (n \to \infty),
+\end{equation}
+while $\sum_{1 \le h < \beta_m} W_{m,h}(n) / W_m(n) = O((1 - 2^{-m})^n)$ whenever $\beta_m \ge 2$ ($m \ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $U M(S) V = \operatorname{diag}(d_1, \dots, d_m)[I_m \mid 0]$ be the Smith normal form of $M(S)$ ($U \in \GL_m(\Z)$, $V \in \GL_{|S|}(\Z)$). The $m$-th determinantal divisor $d_1 \cdots d_m$ equals $g := \gcd_{|J|=m} |\det M(S)_J|$. Setting $G := U^{-1}\operatorname{diag}(d_1, \dots, d_m) \in \Z^{m \times m}$ and $A := [I_m \mid 0] V^{-1} \in \Z^{m \times |S|}$ gives $M(S) = G A$ with $|\det A_J| = |\det M(S)_J| / g \le H(S) \le \Delta$.
+
+At $m = 4$, direct inspection of $\binom{15}{4} = 1{,}365$ quadruples in $E_4$ identifies five quadruples with $|\det| = 3$: $Q_5 = \{(0,1,1,1),(1,0,1,1),(1,1,0,1),(1,1,1,0)\}$ ($|\det(J_4 - I_4)| = 3$) and, for each $r \in \{1, 2, 3, 4\}$, the quadruple $Q_r$ consisting of the weight-$3$ vector $e_{[4] \setminus \{r\}}$ together with the three weight-$2$ vectors $\{e_r + e_s : s \in [4] \setminus \{r\}\}$. The five vectors $\{e_1, e_2, e_3, e_4, \mathbf{1}\}$ appear in none of $Q_1, \dots, Q_5$; for $1 \le r \le 4$, $e_{[4] \setminus \{r\}}$ belongs solely to $\{Q_r, Q_5\}$; and for $1 \le r < s \le 4$, $e_r + e_s$ belongs solely to $\{Q_r, Q_s\}$. This establishes an exact bijection between the $10$ vectors of weight $2$ or $3$ in $E_4$ and the $\binom{5}{2} = 10$ edges of $K_5$ on vertex set $\{Q_1, \dots, Q_5\}$, under which $Q_i$ is the $4$-edge star at vertex $i$.
+
+Now note that for every subset $S \subseteq E_4$ with $|S| \ge 8$, $\gcd_{|J|=4} |\det M(S)_J|$ cannot be divisible by $3$: if every $4 \times 4$ minor of $M(S)$ vanished modulo $3$, then $S \bmod 3$ would lie in a proper hyperplane $c^\top s \equiv 0 \pmod 3$ ($c \in \{-1, 0, 1\}^4 \setminus \{0\}$), which holds for at most $2^3 - 1 = 7 < 8 \le |S|$ vectors of $E_4$. Since $\beta_4 = 3$, any $S$ of size $\ge 8$ with $H(S) \le 2$ must therefore avoid all five quadruples $Q_1, \dots, Q_5$, meaning $E_4 \setminus S$ corresponds to an edge subset of $K_5$ incident to all $5$ vertices. Because $t$ edges cover at most $2t$ vertices, $2|E_4 \setminus S| \ge 5 \implies |E_4 \setminus S| \ge 3 \implies |S| \le 12$ (formalized in \texttt{ResonanceWhitneyRank4AndCutoffs.lean}). At $|E_4 \setminus S| = 3$ ($|S| = 12$), $3$ edges of $K_5$ cover all $5$ vertices if and only if their degree sequence on $K_5$ is $(2, 1, 1, 1, 1)$, i.e., they form $P_3 \sqcup K_2$ ($5$ choices for the degree-$2$ vertex times $\binom{4}{2} = 6$ choices for its two neighbors, leaving the complementary $K_2$ fixed, giving $30$ minimum edge covers, decomposing under $\Sym_4$ into orbits of sizes $6 + 12 + 12$). In each of the $30$ resulting $12$-element supports $S$, $\{e_1, e_2, e_3, e_4, \mathbf{1}\} \subset S$; hence any $a \in P(S)$ satisfies $a_i = a^\top e_i \in \{0, 1\}$ and $\sum_{i=1}^4 a_i = a^\top \mathbf{1} \in \{0, 1\}$, forcing $P(S) \setminus \{0\} = \{e_1, e_2, e_3, e_4\}$ and $b(S) = 4! = 24$. Furthermore, $\det I_4 = 1$ gives $\gcd = 1$, avoiding $Q_1, \dots, Q_5$ gives $H(S) \le 2$, and Theorem~\ref{thm:all_rank_unimodular} excludes $H(S) = 1$ because $|S| = 12 > \binom{5}{2} = 10$, forcing $H(S) = 2$. Thus $a^{(4)}_{2, 13} = 30\cdot 12!/24 = 598{,}752{,}000$.
+
+(2) For general $m \ge 1$, $E_m$ contains $I_m$ ($\det I_m = 1 \implies \gcd = 1$) and an extremal $\{0,1\}$-matrix of determinant $\beta_m$, so $H(E_m) = \beta_m$. Since $\{e_1, \dots, e_m, \mathbf{1}\} \subseteq E_m$, every $a \in P(E_m)$ obeys $a_i \in \{0, 1\}$ and $\sum_{i=1}^m a_i \in \{0, 1\}$, giving $P(E_m) \setminus \{0\} = \{e_1, \dots, e_m\}$ and $b(E_m) = m!$. Because every proper subset $S \subsetneq E_m$ has $|S| + 1 \le 2^m - 1$, Theorem~\ref{thm:support_enumeration} yields~\eqref{eq:hadamard_top_law}.
+\end{proof}
+
+\section{Sharp Discrete Four-Block Quotient-Fiber Inequality}
+\label{sec:four_block}
+
+When $E_{r-1}$ is identified with $\{0, 1\}$-vectors in $\Z^r$ having first coordinate $0$ modulo $\mathbf{1} = (1, \dots, 1)^\top$, a rank-$2$ flat of $M(\mathcal{R}_{r-1})$ lifts to a rank-$3$ primitive lattice $\Lambda_2 = \spn_{\Q}(\mathbf{1}, v_1, v_2) \cap \Z^r$ generated by $\mathbf{1}$ and two indicator vectors $v_1 = \mathbf{1}_A, v_2 = \mathbf{1}_B \in \{0, 1\}^r$. The pair $(A, B)$ partitions $[r] = \{1, \dots, r\}$ into the four coordinate blocks
+\[
+  B_{00} = A^c \cap B^c, \qquad B_{10} = A \cap B^c, \qquad B_{01} = A^c \cap B, \qquad B_{11} = A \cap B.
+\]
+Note first that $\Lambda_2 = \Z\mathbf{1} + \Z v_1 + \Z v_2$ is already saturated in $\Z^r$: when all four blocks are nonempty (a \emph{crossing} pair), picking one index from each of $B_{00}, B_{10}, B_{01}$ yields the triangular minor $\det\begin{psmallmatrix}1&1&1\\0&1&0\\0&0&1\end{psmallmatrix} = 1$ (and similarly when three blocks are nonempty, corresponding to $H(F) = 1$ at $m = 2$). For any integer box shift $x \in \Z^r \cap [0, M - 1]^r$ ($M \ge 2$), define its real and integral $\ell_\infty$ quotient spans modulo $\Lambda_2$ by
+\[
+  \bar{\sigma}_{\R}(x) \;:=\; \min_{\lambda_1, \lambda_2 \in \R} \Bigl(\max_{1 \le i \le r}(x_i - \lambda_1 v_{1,i} - \lambda_2 v_{2,i}) - \min_{1 \le i \le r}(x_i - \lambda_1 v_{1,i} - \lambda_2 v_{2,i})\Bigr),
+\]
+and $\bar{\sigma}_{\Z}(x)$ by the same minimum restricted to $(\lambda_1, \lambda_2) \in \Z^2$ (absorbing any shift $\lambda_0 \mathbf{1}$ into $\max - \min$). For each nonempty block $B_{\varepsilon\eta}$, set $a_{\varepsilon\eta} := \min_{i \in B_{\varepsilon\eta}} x_i$, $b_{\varepsilon\eta} := \max_{i \in B_{\varepsilon\eta}} x_i$, and $s_{\varepsilon\eta} := b_{\varepsilon\eta} - a_{\varepsilon\eta} \ge 0$. When three blocks are nonempty (laminar partitions, counted by $\stirling{r}{3} = (3^{r-1} - 2^r + 1)/2$), shifting the two active blocks independently gives $\bar{\sigma}_{\Z}(x) = \bar{\sigma}_{\R}(x) = \max s_{\varepsilon\eta}$ and $\#((x + \Lambda_2) \cap (\Z^r \cap [0, M-1]^r)) = \prod_{(\varepsilon,\eta)} (M - s_{\varepsilon\eta}) \le M^2(M - \bar{\sigma}_{\R}(x))$. The crossing four-block case is governed by the following sharp convolution inequality and geometric reduction.
+
+\begin{theorem}[Sharp Four-Block Convolution Inequality and Crossing Quotient-Fiber Bound]
+\label{thm:four_block_cubic}
+For integers $M \ge 2$ and $0 \le S \le 2M - 2$, define $N_M(S) := [z^S](1 + z + \cdots + z^{M-1})^4$ and $\delta := M - 1 - S/2 \in [0, M - 1]$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sharp discrete cubic envelope:} On the full range $0 \le S \le 2M - 2$,
+\begin{equation}
+\label{eq:four_block_cubic}
+  N_M(S) \;=\; \binom{S + 3}{3} - 4\,\mathbf{1}_{S \ge M}\binom{S - M + 3}{3} \;\le\; \frac{3}{4}\, M^2 (M - \delta),
+\end{equation}
+with optimal constant $3/4$ attained \emph{uniquely} at $(M, S) = (2, 2)$ ($N_2(2) = 6 = \frac{3}{4}\cdot 4 \cdot 2$).
+\item \emph{Half-integral LP dual and crossing fiber bound:} For every crossing four-block partition $[r] = B_{00} \sqcup B_{10} \sqcup B_{01} \sqcup B_{11}$ and every integer vector $x \in \Z^r \cap [0, M - 1]^r$, set $s_{\mathrm{blk}} := \max(s_{00}, s_{10}, s_{01}, s_{11})$, $\Delta_+ := (b_{00} + b_{11}) - (a_{10} + a_{01})$, and $\Delta_- := (b_{10} + b_{01}) - (a_{00} + a_{11})$. Then
+\begin{equation}
+\label{eq:lp_dual_and_gap}
+  \bar{\sigma}_{\R}(x) \;=\; \max\!\left(s_{\mathrm{blk}},\; \frac{\Delta_+}{2},\; \frac{\Delta_-}{2}\right), \qquad
+  \bar{\sigma}_{\Z}(x) \;=\; \bigl\lceil \bar{\sigma}_{\R}(x) \bigr\rceil \;\le\; \bar{\sigma}_{\R}(x) + \frac{1}{2},
+\end{equation}
+and the integer fiber inside $\Z^r \cap [0, M - 1]^r$ satisfies
+\begin{equation}
+\label{eq:crossing_fiber_bound}
+  \#\bigl((x + \Lambda_2) \cap (\Z^r \cap [0, M - 1]^r)\bigr) \;\le\; M^2 \bigl(M - \bar{\sigma}_{\R}(x)\bigr)_+.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) From $(1 + z + \cdots + z^{M-1})^4 = (1 - z^M)^4 (1 - z)^{-4} = (1 - 4 z^M + 6 z^{2M} - \cdots)\sum_{k \ge 0}\binom{k+3}{3} z^k$, extracting $[z^S]$ for $0 \le S \le 2M - 2 < 2M$ drops all $z^{2M}$ and higher terms, giving the exact binomial expression in~\eqref{eq:four_block_cubic}. Noting that $M - \delta = 1 + S/2 = (S + 2)/2$, clearing the positive denominator $24$ converts~\eqref{eq:four_block_cubic} into two integer inequalities:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Low branch ($0 \le S \le M - 1$):} We need $4(S + 3)(S + 2)(S + 1) \le 9 M^2 (S + 2)$. Since $S + 1 \le M$ and $M \ge 2$, we have $(S + 3)(S + 1) \le (M + 2)M = M^2 + 2M \le 2 M^2$, so $4(S + 3)(S + 1) \le 8 M^2 < 9 M^2$, giving strict inequality across the entire low branch (\texttt{FourBlockCrossingAndLowBranch.lean}).
+\item \emph{High branch ($M \le S \le 2M - 2$):} Parameterize every valid pair $(M, S)$ on this branch uniquely by integers $u := S - M \ge 0$ and $v := (2M - 2) - S \ge 0$, so that $M = u + v + 2 \ge 2$ and $S = 2u + v + 2$. Clearing $24$, we must show
+\[
+  4(M + u + 3)(M + u + 2)(M + u + 1) \;\le\; 9 M^2 (M + u + 2) + 16(u + 3)(u + 2)(u + 1).
+\]
+Expanding both sides in $(u, v)$ (verified over the natural numbers in \texttt{FourBlock\allowbreak HighBranch\allowbreak Cubic.lean}) yields the exact polynomial identity
+\begin{align}
+\label{eq:high_branch_sos}
+  9 M^2 (M + u + 2) &+ 16(u + 3)(u + 2)(u + 1) \nonumber\\
+  &\quad - 4(M + u + 3)(M + u + 2)(M + u + 1) \nonumber\\
+  &=\; u(2u^2 - 3uv + 2v^2) + 6(u - v)^2 + 8v(v - 1) \nonumber\\
+  &\quad + 10 u v^2 + 5 v^3 + 6 u^2 + 10 v^2 + 16 u.
+\end{align}
+Because $u, v \in \Z_{\ge 0}$, we have $2u^2 + 2v^2 \ge 4uv \ge 3uv$, $(u - v)^2 \ge 0$, and $v(v - 1) = v^2 - v \ge 0$, so the first line of the right-hand side of~\eqref{eq:high_branch_sos} is nonnegative everywhere, while the second line $R(u, v) := 10 u v^2 + 5 v^3 + 6 u^2 + 10 v^2 + 16 u$ satisfies $R(0, 0) = 0$ and $R(u, v) \ge 16 u + 10 v^2 \ge 1$ whenever $u + v \ge 1$. Thus~\eqref{eq:four_block_cubic} holds for all $M \ge 2$ and $0 \le S \le 2M - 2$, with equality uniquely at $u = v = 0$, i.e., $(M, S) = (2, 2)$.
+\end{itemize}
+
+(2) In a crossing four-block configuration, shifting $x$ by $\lambda_0 \mathbf{1} - \lambda_1 \mathbf{1}_A - \lambda_2 \mathbf{1}_B$ shifts block $B_{\varepsilon\eta}$ uniformly by $c_{\varepsilon\eta} := \lambda_0 - \varepsilon\lambda_1 - \eta\lambda_2$. As $(\lambda_0, \lambda_1, \lambda_2)$ ranges over $\R^3$ (respectively $\Z^3$), $(c_{00}, c_{10}, c_{01}, c_{11})$ ranges over the hyperplane $\mathcal{H}_{\R} = \{c \in \R^4 : c_{00} + c_{11} = c_{10} + c_{01}\}$ (respectively $\mathcal{H}_{\Z} = \mathcal{H}_{\R} \cap \Z^4$). A target span $\sigma \ge 0$ is feasible over $\R$ (respectively $\Z$) if and only if there exist $t \in \R$ (respectively $t \in \Z$, setting $t = 0$ by absorbing $t$ into $\lambda_0$) and $c \in \mathcal{H}_{\R}$ (respectively $\mathcal{H}_{\Z}$) such that $x_i + c_{\varepsilon\eta} \in [0, \sigma]$ on all blocks, i.e.,
+\begin{equation}
+\label{eq:c_intervals}
+  c_{\varepsilon\eta} \;\in\; [-a_{\varepsilon\eta},\; \sigma - b_{\varepsilon\eta}] \qquad \forall (\varepsilon, \eta) \in \{0, 1\}^2.
+\end{equation}
+Over $\R$, nonemptiness of all four intervals requires $\sigma \ge b_{\varepsilon\eta} - a_{\varepsilon\eta} = s_{\varepsilon\eta}$ (so $\sigma \ge s_{\mathrm{blk}}$), and existence of $c \in \mathcal{H}_{\R}$ satisfying~\eqref{eq:c_intervals} holds if and only if the interval sums $[-(a_{00} + a_{11}), 2\sigma - (b_{00} + b_{11})]$ and $[-(a_{10} + a_{01}), 2\sigma - (b_{10} + b_{01})]$ intersect, which is equivalent to $2\sigma - (b_{00} + b_{11}) \ge -(a_{10} + a_{01})$ ($2\sigma \ge \Delta_+$) and $2\sigma - (b_{10} + b_{01}) \ge -(a_{00} + a_{11})$ ($2\sigma \ge \Delta_-$). This proves the formula for $\bar{\sigma}_{\R}(x)$ in~\eqref{eq:lp_dual_and_gap}. Over $\Z$, if $\sigma \in \Z$ satisfies $\sigma \ge \lceil \bar{\sigma}_{\R}(x) \rceil$, then the two nonempty integer intervals $\{-a_{00} - a_{11}, \dots, 2\sigma - b_{00} - b_{11}\}$ and $\{-a_{10} - a_{01}, \dots, 2\sigma - b_{10} - b_{01}\}$ overlap in at least one integer $m$, which decomposes as $m = c_{00} + c_{11} = c_{10} + c_{01}$ with integral $c_{\varepsilon\eta}$ in~\eqref{eq:c_intervals}; hence $\bar{\sigma}_{\Z}(x) = \lceil \bar{\sigma}_{\R}(x) \rceil \le \bar{\sigma}_{\R}(x) + 1/2$.
+
+Finally, to prove~\eqref{eq:crossing_fiber_bound}, every point of $(x + \Lambda_2) \cap (\Z^r \cap [0, M - 1]^r)$ corresponds uniquely to $c \in \mathcal{H}_{\Z}$ satisfying~\eqref{eq:c_intervals} with $\sigma = M - 1$, where block $(\varepsilon, \eta)$ allows $L_{\varepsilon\eta} := (M - s_{\varepsilon\eta})_+ \le M$ integers. If $\bar{\sigma}_{\R}(x) \ge M$, then $\bar{\sigma}_{\Z}(x) \ge M > M - 1$, so no solution exists and both sides of~\eqref{eq:crossing_fiber_bound} vanish. Assume $\bar{\sigma}_{\R}(x) < M$ (so all $s_{\varepsilon\eta} \le M - 1$):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Case A ($\bar{\sigma}_{\R}(x) = s_{\mathrm{blk}}$):} Permuting blocks so $s_{00} = s_{\mathrm{blk}}$, choosing $c_{00}, c_{10}, c_{01}$ freely in their intervals determines $c_{11} = c_{10} + c_{01} - c_{00}$ uniquely, giving at most $L_{00} L_{10} L_{01} \le (M - s_{\mathrm{blk}}) M^2 = M^2 (M - \bar{\sigma}_{\R}(x))$ solutions.
+\item \emph{Case B ($\bar{\sigma}_{\R}(x) = \max(\Delta_+/2, \Delta_-/2) > s_{\mathrm{blk}}$):} By $(0,1)$-block symmetry, assume $\bar{\sigma}_{\R}(x) = \Delta_+/2$. Set $u_{00} := (M - 1 - b_{00}) - c_{00} \in [0, M - 1 - s_{00}]$, $u_{11} := (M - 1 - b_{11}) - c_{11} \in [0, M - 1 - s_{11}]$, $u_{10} := c_{10} + a_{10} \in [0, M - 1 - s_{10}]$, and $u_{01} := c_{01} + a_{01} \in [0, M - 1 - s_{01}]$. Substituting $c_{00} + c_{11} = c_{10} + c_{01}$ yields the shift-conservation identity (\texttt{FourBlockCrossingAndLowBranch.lean})
+\[
+  u_{00} + u_{10} + u_{01} + u_{11} \;=\; 2(M - 1) - (b_{00} + b_{11}) + (a_{10} + a_{01}) \;=\; 2(M - 1) - \Delta_+ \;=:\; S.
+\]
+Since $0 < \Delta_+ < 2M$ and $\Delta_+ \in \Z$, we have $S \le 2M - 3 \le 2M - 2$; if $S < 0$ the fiber is empty. For $0 \le S \le 2M - 2$, enlarging each upper cap $M - 1 - s_{\varepsilon\eta}$ to $M - 1$ bounds the fiber size by $\#\{u \in \Z^4 \cap [0, M - 1]^4 : u_{00} + u_{10} + u_{01} + u_{11} = S\} = N_M(S)$. Because $\delta = M - 1 - S/2 = \Delta_+/2 = \bar{\sigma}_{\R}(x)$, part~(1) gives $N_M(S) \le \frac{3}{4} M^2 (M - \bar{\sigma}_{\R}(x)) < M^2 (M - \bar{\sigma}_{\R}(x))$.
+\end{itemize}
+Both cases establish~\eqref{eq:crossing_fiber_bound}.
+\end{proof}
+
+\section{Root-Sublattice Determinant Floor and Projected Covering Radii}
+\label{sec:root_lattices}
+
+We now turn to the orthogonal complement $\mathbf{1}^\perp = \{y \in \R^r : \sum_{i=1}^r y_i = 0\}$ ($r \ge 2$), the root lattice $A_{r-1} := \mathbf{1}^\perp \cap \Z^r$ of covolume $\det(A_{r-1}) = \sqrt{r}$, and its dual weight lattice $A_{r-1}^* := P_{\mathbf{1}^\perp} \Z^r$ of covolume $1/\sqrt{r}$~\cite{conway1999sphere,martinet2003perfect}.
+
+For an $(r - 1)$-dimensional Euclidean lattice $L$ of covolume $\det(L)$ and any sublattice rank $1 \le c \le r - 1$, Rankin's generalized Hermite invariant~\cite{rankin1953positive} (see also Martinet~\cite[Chapter~2]{martinet2003perfect}) compares the minimum squared covolume $\min_{\Lambda \subseteq L,\, \rk\Lambda = c} \det(\Lambda)^2$ against $\det(L)^{2c/(r-1)}$. Our third main theorem determines the exact unnormalized determinant minimum across every sublattice rank $c$ in $A_{r-1}$ and characterizes its equality cases.
+
+\begin{theorem}[Exact Root-Sublattice Determinant Floor and Coordinate-$A_c$ Equality Rigidity]
+\label{thm:root_det_floor}
+Let $r \ge 2$ and $1 \le c \le r - 1$. For every rank-$c$ sublattice $\Lambda \subseteq A_{r-1}$,
+\begin{equation}
+\label{eq:root_det_floor}
+  \det(\Lambda)^2 \;\ge\; c + 1.
+\end{equation}
+Equality $\det(\Lambda)^2 = c + 1$ holds \emph{if and only if} $\Lambda$ is a coordinate copy of $A_c$ (that is, $\Lambda = \{y \in A_{r-1} : y_j = 0\ \forall j \notin J\}$ for some $(c + 1)$-element coordinate subset $J \in \binom{[r]}{c+1}$); equivalently, any integer basis matrix $W \in \Z^{c \times r}$ of $\Lambda$ has exact count $c + 1$ of nonzero $c \times c$ minors, each equal to $\pm 1$.
+\end{theorem}
+
+\begin{proof}
+Choose any $\Z$-basis $w_1, \dots, w_c \in A_{r-1}$ of $\Lambda$ and assemble it as rows of $W \in \Z^{c \times r}$, so $\rk_{\Q}(W) = c$ and $W \mathbf{1} = 0$. Select a $c$-element column basis $I_0 = \{j_1 < \cdots < j_c\} \in \binom{[r]}{c}$ with $\det(W_{I_0}) \ne 0$. Because $W \mathbf{1} = 0$, the column vectors $W_1, \dots, W_r \in \Z^c$ of $W$ satisfy
+\[
+  \sum_{\ell \notin I_0} W_\ell \;=\; -\sum_{t=1}^c W_{j_t}.
+\]
+Multiplying on the left by $W_{I_0}^{-1} \in \GL_c(\Q)$ maps $W_{j_t}$ to the $t$-th standard basis vector $e_t \in \Q^c$, so the outside column vectors $u_\ell := W_{I_0}^{-1} W_\ell \in \Q^c$ ($\ell \notin I_0$) satisfy $\sum_{\ell \notin I_0} u_{\ell, t} = -1$ for every $t \in \{1, \dots, c\}$. Clearing the positive denominator $|\det W_{I_0}|$, the integer exchanged determinants $d_{\ell, t} := \det W_{(I_0 \setminus \{j_t\}) \cup \{\ell\}}$ satisfy $\sum_{\ell \notin I_0} |d_{\ell, t}| \ge |\det W_{I_0}| \ge 1$, so for each $t \in \{1, \dots, c\}$ there exists at least one outside index $\ell_t \in [r] \setminus I_0$ with $|d_{\ell_t, t}| \ge 1$ (zero-sum row pigeonhole, \texttt{RootSublatticeDeterminantFloor.lean}). Forming the exchanged $c$-subset $I_t := (I_0 \setminus \{j_t\}) \cup \{\ell_t\} \in \binom{[r]}{c}$, Cramer's rule gives $|\det(W_{I_t})| = |u_{\ell_t, t}|\, |\det(W_{I_0})| \ge 1$.
+
+Moreover, the $c + 1$ subsets $I_0, I_1, \dots, I_c$ are pairwise distinct: for each $1 \le t \le c$, $I_t \cap I_0 = I_0 \setminus \{j_t\}$ has size $c - 1$ (so $I_t \ne I_0$) and uniquely recovers $j_t$ as the sole element of $I_0 \setminus (I_t \cap I_0)$ (so $I_t = I_s \implies t = s$, formalized in \texttt{RootSublatticeDeterminantFloor.lean}). By the Cauchy--Binet identity,
+\[
+  \det(\Lambda)^2 \;=\; \det(W W^\top) \;=\; \sum_{I \in \binom{[r]}{c}} (\det W_I)^2 \;\ge\; (\det W_{I_0})^2 + \sum_{t=1}^c (\det W_{I_t})^2 \;\ge\; c + 1.
+\]
+Now suppose $\det(\Lambda)^2 = c + 1$. Since every nonzero integer minor satisfies $(\det W_I)^2 \ge 1$ and at least $c + 1$ minors are nonzero, $W$ has exact count $c + 1$ of nonzero $c \times c$ minors, each equal to $\pm 1$. In particular, $|\det W_{I_0}| = 1$, so $U := W_{I_0}^{-1} W \in \Z^{c \times r}$ is another $\Z$-basis of $\Lambda$ with $U_{I_0} = I_c$ and $U \mathbf{1} = 0$. Every nonzero entry $u_{\ell, t}$ with $\ell \notin I_0$ yields a distinct nonzero exchanged basis minor $(I_0 \setminus \{j_t\}) \cup \{\ell\}$ of magnitude $|u_{\ell, t}|$. Since at most $c$ minors outside $I_0$ are nonzero and $\sum_{\ell \notin I_0} u_{\ell, t} = -1$ for each $t \in [c]$, each row $t$ has a unique nonzero entry outside $I_0$, equal to $-1$ in some column $\ell_t \notin I_0$. If two rows $s \ne t$ used distinct outside columns $\ell_s \ne \ell_t$, then replacing $\{j_s, j_t\}$ in $I_0$ by $\{\ell_s, \ell_t\}$ would yield a $c \times c$ submatrix whose restriction to rows $\{s, t\}$ and columns $\{\ell_s, \ell_t\}$ is $\operatorname{diag}(-1, -1)$ (determinant $+1$), producing a $(c + 2)$-nd nonzero maximal minor of $U$, a contradiction. Therefore all $c$ rows share a single common outside column $\ell^* \notin I_0$; all remaining $r - (c + 1)$ columns of $U$ vanish, and the rows of $U$ are $e_{j_t} - e_{\ell^*}$ ($1 \le t \le c$), which generate the coordinate copy of $A_c$ on the $(c + 1)$-element coordinate set $J := I_0 \cup \{\ell^*\}$. Conversely, for any coordinate copy of $A_c$ (with basis $e_{j_i} - e_{j_{i+1}}$, $1 \le i \le c$), the Gram matrix is the $c \times c$ tridiagonal Cartan matrix of $A_c$ (diagonal $2$, off-diagonal $-1$), whose determinant satisfies $D_0 = 1$, $D_1 = 2$, and $D_c = 2 D_{c-1} - D_{c-2} = c + 1$ for all $c \ge 2$.
+\end{proof}
+
+\begin{remark}[Dual Determinant Floor for $\mathbf{1}$-Containing Integer Sublattices]
+Let $\Gamma \subseteq \Z^r$ be a primitive sublattice of rank $k + 1$ ($0 \le k \le r - 2$) containing $\mathbf{1}$, and let $\Lambda := \Gamma^\perp \cap \Z^r \subseteq A_{r-1}$ be its orthogonal integer complement of rank $c = r - 1 - k$. Because primitive orthogonal complements inside the unimodular lattice $\Z^r$ have equal covolumes ($\det(\Gamma) = \det(\Lambda)$ via Hodge star duality on primitive exterior powers, while $\det(\Gamma) = \sqrt{r}\,\det(P_{\mathbf{1}^\perp}\Gamma)$), Theorem~\ref{thm:root_det_floor} immediately yields the sharp primal floor $\det(\Gamma)^2 \ge r - k$ and $\det(P_{\mathbf{1}^\perp}\Gamma)^2 \ge (r - k)/r$.
+\end{remark}
+
+Finally, let $W \subseteq \mathbf{1}^\perp \subset \R^r$ be a \emph{rational} subspace of dimension $d \in \{1, \dots, r - 1\}$ (meaning $W = \spn_{\R}(\Lambda)$ for the rank-$d$ root sublattice $\Lambda := W \cap \Z^r \subseteq A_{r-1}$), and let $P_W : \R^r \to W$ denote orthogonal projection onto $W$. Rationality ensures that the projected integer group $\Pi := P_W \Z^r$ is a discrete full-rank lattice in $W$: because $W$ has an integral basis $B \in \Z^{d \times r}$, the orthogonal projection matrix $P_W = B^\top (B B^\top)^{-1} B$ has rational entries, so clearing its common denominator $q \in \Z_{\ge 1}$ embeds $\Pi \subseteq \frac{1}{q}\Z^r$, which is discrete in $\R^r$ and spans $W$. Moreover, for $x \in W$, $\langle x, P_W z \rangle = \langle x, z \rangle \in \Z$ for all $z \in \Z^r \iff x \in W \cap \Z^r = \Lambda$, so $\Pi = \Lambda^*$ is the dual lattice of $\Lambda$ inside $W$, with covolume $\det(\Pi) = 1/\det(\Lambda) \le 1/\sqrt{d + 1}$ by Theorem~\ref{thm:root_det_floor}. (If $W$ were irrational, $P_W \Z^r$ would fail to be discrete in $W$.) Recall that the Euclidean covering radius of $\Pi \subset W$ is $\rho(\Pi) := \sup_{y \in W} \min_{u \in \Pi} \|y - u\|_2$.
+
+\begin{theorem}[Dimension-Sensitive Projected Integer-Lattice Covering Radius]
+\label{thm:projected_covering}
+Let $r \ge 2$, $1 \le d \le r - 1$, and let $W \subseteq \mathbf{1}^\perp \subset \R^r$ be any $d$-dimensional rational subspace. Then the projected integer lattice $\Pi = P_W \Z^r \subset W$ satisfies
+\begin{equation}
+\label{eq:projected_covering_bound}
+  \rho(P_W \Z^r)^2 \;\le\; \min\!\left(\frac{r^2 - 1}{12 r},\; \frac{d}{6}\right) \;\le\; \min\!\left(\frac{r}{12},\; \frac{d}{6}\right).
+\end{equation}
+Moreover:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Comparison with $A_{r-1}^*$:} Because $P_W \Z^r = P_W(A_{r-1}^*)$ and $P_W : \mathbf{1}^\perp \to W$ is $1$-Lipschitz, $\rho(P_W \Z^r)^2 \le \rho(A_{r-1}^*)^2 = \frac{r^2 - 1}{12 r} < \frac{r}{12}$. Whenever $d \le \lfloor (r - 1)/2 \rfloor$ ($2d + 1 \le r$), the dimension-sensitive branch satisfies $\frac{d}{6} < \frac{r^2 - 1}{12 r} < \frac{r}{12}$, strictly improving upon the full dual weight-lattice covering radius.
+\item \emph{Order-optimality via coordinate $A_d^*$ projections:} On the coordinate rational $d$-plane $W_d = \spn_{\R}(A_d) = \{y \in \R^r : y_1 + \cdots + y_{d+1} = 0,\; y_{d+2} = \cdots = y_r = 0\} \subseteq \mathbf{1}^\perp$, one has $P_{W_d}\Z^r \cong A_d^*$ and
+\begin{equation}
+\label{eq:Ad_dual_sandwich}
+  \frac{d}{12} \;<\; \rho(P_{W_d}\Z^r)^2 \;=\; \frac{d(d + 2)}{12(d + 1)} \;\le\; \frac{d}{6},
+\end{equation}
+so the $\Theta(\min(r, d))$ scaling of~\eqref{eq:projected_covering_bound} is order-optimal across all $1 \le d \le r - 1$ within a factor of at most $2$ (and $4/3$ at $d = 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix an arbitrary target point $y \in W$. Since $W \subseteq \mathbf{1}^\perp$, $P_W \mathbf{1} = 0$, so for every real shift $t \in \R$ and every integer vector $z \in \Z^r$,
+\begin{equation}
+\label{eq:shift_trick}
+  y - P_W z \;=\; P_W(y + t\mathbf{1} - z).
+\end{equation}
+Let $T \sim \mathrm{Unif}[0, 1)$. We bound $\min_{z \in \Z^r} \|y - P_W z\|_2^2$ via two probabilistic rounding schemes applied to $Y(T) := y + T\mathbf{1} \in \R^r$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Branch 1 (nearest-integer rounding, $r/12$):} Set $Z_i^{(1)}(T) := \lfloor y_i + T + 1/2 \rfloor \in \Z$ for each $1 \le i \le r$. Because $T \sim \mathrm{Unif}[0, 1)$, each residual $E_i^{(1)}(T) := y_i + T - Z_i^{(1)}(T)$ is marginally uniform on $[-1/2, 1/2)$, so $\E_T[(E_i^{(1)})^2] = \int_{-1/2}^{1/2} u^2\,du = 1/12$. Using~\eqref{eq:shift_trick} and $\|P_W v\|_2^2 \le \|v\|_2^2$,
+\[
+  \E_T\bigl[\|y - P_W Z^{(1)}(T)\|_2^2\bigr] \;=\; \E_T\bigl[\|P_W E^{(1)}(T)\|_2^2\bigr] \;\le\; \sum_{i=1}^r \E_T\bigl[(E_i^{(1)}(T))^2\bigr] \;=\; \frac{r}{12}.
+\]
+\item \emph{Branch 2 (conditionally independent unbiased rounding, $d/6$):} Given $T = t$, write $y_i + t = n_i(t) + f_i(t)$ with $n_i(t) = \lfloor y_i + t \rfloor \in \Z$ and $f_i(t) \in [0, 1)$. Conditional on $T = t$, draw independent Bernoulli indicators $\xi_1, \dots, \xi_r$ with $\Pr[\xi_i = 1 \mid T = t] = f_i(t)$ and set $Z_i^{(2)} := n_i(t) + \xi_i \in \Z$~\cite{raghavan1987randomized}. Conditional on $T = t$, the error coordinates $E_i^{(2)} := y_i + t - Z_i^{(2)} = f_i(t) - \xi_i$ are mutually independent with $\E[E_i^{(2)} \mid T = t] = 0$ and $\E[(E_i^{(2)})^2 \mid T = t] = f_i(t)(1 - f_i(t))$. Hence $\E[E_i^{(2)} E_j^{(2)} \mid T = t] = 0$ for all $i \ne j$, while averaging over $T \sim \mathrm{Unif}[0, 1)$ makes $f_i(T) \sim \mathrm{Unif}[0, 1)$, giving $\E[(E_i^{(2)})^2] = \int_0^1 u(1 - u)\,du = 1/6$ for every $1 \le i \le r$. Therefore $\E[E^{(2)} (E^{(2)})^\top] = \frac{1}{6} I_r$, and since $P_W^2 = P_W$ has $\tr(P_W) = \dim W = d$,
+\[
+  \E\bigl[\|y - P_W Z^{(2)}\|_2^2\bigr] \;=\; \E\bigl[\tr\bigl(P_W E^{(2)}(E^{(2)})^\top\bigr)\bigr] \;=\; \frac{1}{6}\tr(P_W) \;=\; \frac{d}{6}.
+\]
+\end{itemize}
+Because $\Pi = P_W \Z^r$ is a discrete lattice in $W$, $\min_{z \in \Z^r} \|y - P_W z\|_2^2$ is attained and cannot exceed the expectation of either random integer vector $Z^{(1)}$ or $Z^{(2)}$, giving $\rho(P_W \Z^r)^2 \le \min(r/12, d/6)$.
+
+For part~(1) and the sharpened first branch in~\eqref{eq:projected_covering_bound}, the permutohedron deep hole of $A_{r-1}^* = P_{\mathbf{1}^\perp}\Z^r$ is $h^* = \bigl(\frac{2k - (r - 1)}{2r}\bigr)_{k=0}^{r-1} \in \mathbf{1}^\perp$, whose squared distance to $A_{r-1}^*$ is $\rho(A_{r-1}^*)^2 = \|h^*\|_2^2 = \frac{1}{4r^2}\sum_{k=0}^{r-1}(2k - (r - 1))^2 = \frac{r(r^2 - 1)}{12 r^2} = \frac{r^2 - 1}{12 r}$~\cite[Chapter~4]{conway1999sphere}. Since $P_W(A_{r-1}^*) = P_W \Z^r$ and $\|P_W v\|_2 \le \|v\|_2$ on $\mathbf{1}^\perp$, $\rho(P_W \Z^r)^2 \le \frac{r^2 - 1}{12 r}$, proving~\eqref{eq:projected_covering_bound}. Whenever $2d + 1 \le r$ and $r \ge 2$, multiplying by $r$ gives $2rd + r \le r^2 \implies 2rd + 2 \le r^2 \implies 2rd < r^2 - 1 \iff d/6 < (r^2 - 1)/(12 r)$. Finally, for part~(2), $P_{W_d}\Z^r = P_{W_d}(\Z^{d+1} \times \{0\}^{r-d-1}) = A_d^* \times \{0\}^{r-d-1}$, so replacing $r$ by $d + 1$ in $\rho(A_{r-1}^*)^2$ gives $\rho(A_d^*)^2 = \frac{(d + 1)^2 - 1}{12(d + 1)} = \frac{d(d + 2)}{12(d + 1)}$, and $(d + 1) < (d + 2) \le 2(d + 1)$ yields~\eqref{eq:Ad_dual_sandwich} (formalized in \texttt{ProjectedLatticeCoveringBounds.lean}).
+\end{proof}
+
+\section{Formalization and Verification Scope}
+\label{sec:verification}
+
+To ensure reproducible, audit-transparent certification of the discrete, combinatorial, and polynomial cores of Sections~\ref{sec:plucker_framework}--\ref{sec:root_lattices}, we pair the manuscript with two standalone artifacts:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Zero-import, four-pass Lean~4.37.1 formalization (\texttt{lean\ub bundle\slb resonance\ub whitney\ub root\ub lattices\slb}):} Seven self-contained leaf modules (Table~\ref{tab:lean_leaves}) with zero explicit \texttt{import} statements (using only Lean's built-in \texttt{Init} prelude), every leaf $\le 245 \le 250$ active non-comment lines ($1{,}501$ total lines, $1{,}191$ total active lines, $32$ exported theorems), and literal empty exported axiom footprint \texttt{[]} (zero \texttt{sorryAx}, zero \texttt{propext}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}). Every module passes four verification passes: Lean's elaboration kernel (\texttt{lean}), hardened kernel replay (\texttt{leanchecker-paranoid}), the formally verified Lean kernel \texttt{con-leche -\/-verified}, and the independent Rust kernel \texttt{nanoda\_bin} (with planted-fault rejection self-tests in \texttt{verifiers\slb verify\ub multikernel.py}).
+\item \emph{Deterministic Python verifier:} The standalone script \texttt{verifiers\slb verify\ub resonance\ub whitney\ub root\ub lattices.py} runs under \texttt{python3 -O} using only the Python standard library (observed runtime $49.2$\,s against a $60$\,s budget). It executes four exact counting/enumeration engines for Section~\ref{sec:ranks_and_cutoffs}: Engine~A (raw spanning-support and rational $P(S)$ enumeration) and Engine~B (compressed-flat isomorphism classification and integer $k!/|\Aut|$ counting, sharing basic exact-integer determinant, adjugate, and support primitives) across ranks $2, 3, 4$; Engine~D (reproducible $\Sym_5$-orbit enumeration for $|S| \in \{5, 6, 7\}$, confirming $2{,}160/8{,}035/26{,}195$ candidate orbits, $1{,}153/6{,}532/24{,}417$ spanning orbits, and all $15$ initial rank-$5$ coefficients from scratch); and Engine~C ($12$ direct ambient Pl\"ucker enumerations including $W_5(6) = 28{,}875$, plus Stirling evaluation across all $21$ Table~\ref{tab:benchmark_20} pairs). It further runs exact integer audits of $3{,}476$ full-rank root sublattices of $A_{r-1}$ (from $3{,}500$ generated trials) and $20$ $A_c$ sharpness witnesses, exhaustive exact verification of all $249{,}999$ $(M, S)$ pairs for $2 \le M \le 500$ plus $1{,}000$ crossing integer-shift fibers, exact $A_{r-1}^*$ deep-hole and $A_d^*$ identities ($r \le 30, d \le 29$), and numerical floating-point randomized-rounding witness checks across $5{,}400$ target points in $180$ rational subspaces.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+Lean~4.37.1 leaf module & Active LOC & Thms & Formalized mathematical scope (\texttt{axioms = []}) \\
+\midrule
+\texttt{PluckerInvarianceAndStirlingCore.lean} & $189$ & $9$ & \texttt{Nat} list max/divisibility/scaling invariances; unitriangular $S(n,k)$; $W_{1,1}(n)$ \\
+\texttt{ResonanceWhitneyRanks2And3.lean} & $223$ & $5$ & Universal $2 W_{2,1}(n) + 2\cdot 3^n = 4^n + 2^n$; $m=2,3$ evaluations; universal $W_{3,2}(n) > W_{3,1}(n)$ ($n \ge 8$) \\
+\texttt{ResonanceWhitneyRank4AndCutoffs.lean} & $146$ & $5$ & Evaluations of supplied $m=4,5$ Stirling formulas; conditional $K_5$ hitting bound; $11<13<16$ \\
+\texttt{RootSublatticeDeterminantFloor.lean} & $161$ & $4$ & \texttt{Nat} zero-sum row pigeonhole; swap distinctness; conditional $\sum m_I^2 \ge c+1$; $A_c$ recurrence \\
+\texttt{FourBlockCrossingAndLowBranch.lean} & $95$  & $4$ & Ceiling gap $\le 1/2$; conditional Case A/B \texttt{Nat} identities; universal low-branch cubic \\
+\texttt{FourBlockHighBranchCubic.lean} & $245$ & $1$ & Universal \texttt{Nat} bivariate cubic SOS identity, $3/4$ bound, uniqueness at $(2,2)$ \\
+\texttt{ProjectedLatticeCoveringBounds.lean} & $132$ & $4$ & $r/12$ vs.\ $d/6$ crossover; recursive $A_{r-1}^*$ deep-hole sum; $A_d^*$ sandwich \\
+\bottomrule
+\end{tabular}
+\caption{Standalone zero-import Lean~4.37.1 leaf modules for Paper~XXV (\texttt{lean\ub bundle\slb resonance\ub whitney\ub root\ub lattices\slb}). Every leaf has $\le 250$ active non-comment lines and literal \texttt{[]} exported axioms across all four verification passes.}
+\label{tab:lean_leaves}
+\end{table}
+
+\paragraph{Explicit Scope Distinction and Type-Level Bridges.}
+To avoid overstating formal or computational coverage: the Lean~4.37.1 leaves certify the natural-number list max/divisibility invariances, the recursive Stirling identities and universal rank-$2$ / rank-$3$ dominance theorems (together with finite evaluations of the supplied rank-$4$ and rank-$5$ coefficient definitions), the conditional $K_5$ edge-cover inequality and $11 < 13 < 16$ power comparison, the natural-number pigeonhole, swap distinctness, conditional sum-of-squares floor and $A_c$ Gram recursion, both universal cleared-denominator branches of the sharp four-block cubic inequality over $\N$ (including uniqueness of $(2,2)$), and the projected covering crossover, $A_{r-1}^*$ deep-hole sum, and $A_d^*$ sandwich. Two type-level bridges connect the \texttt{Nat}-typed Lean lemmas to the signed/rational geometry in the text: (i)~\texttt{four\ub block\ub caseB\ub shift\ub conservation} operates on nonnegative slack variables $u_{\varepsilon\eta} \ge 0$, which translate directly to signed integer block shifts $c_{\varepsilon\eta} \in [-a_{\varepsilon\eta}, M - 1 - b_{\varepsilon\eta}] \cap \Z$; and (ii)~\texttt{zero\ub sum\ub outside\ub exchange\ub exists} operates on nonnegative integer lists, bridging to the rational exchange coordinates $u_{\ell, t}$ of Theorem~\ref{thm:root_det_floor} by clearing the positive denominator $|\det W_{I_0}|$ to work with absolute integer exchanged determinants $|\det W_I|$. The rational linear-algebraic and probabilistic steps (Smith normal form, double counting over $\Q$-bases in Theorem~\ref{thm:support_enumeration}, Heller's theorem and projective uniqueness of $M(K_{m+1})$ in Theorem~\ref{thm:all_rank_unimodular}, Cauchy--Binet and coordinate-$A_c$ rigidity in Theorem~\ref{thm:root_det_floor}, LP feasibility and integer-fiber bijection in Theorem~\ref{thm:four_block_cubic}, and randomized-rounding expectations in Theorem~\ref{thm:projected_covering}) are proved mathematically in the text; in the Python verifier, all Whitney-number, root-sublattice, and four-block checks are exact integer/rational computations, whereas the $5{,}400$-point projected covering tests are numerical floating-point witness checks that corroborate (rather than prove) the analytical expectation bounds. Determining closed-form all-dimension Stirling arrays $a^{(5)}_{h,j}$ across all $6 \le j \le 32$ at rank $m = 5$ and characterizing $j_{\max}(m, 2)$ for binary supports in all ranks $m \ge 5$ remain appealing open problems.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

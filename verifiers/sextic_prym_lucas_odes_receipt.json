@@ -1,0 +1,676 @@
+{
+  "status": "PASS",
+  "paper": "23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes",
+  "total_elapsed_sec": 18.078,
+  "gate_1_symbolic_geometry_and_general_abtk_odes": {
+    "status": "PASS",
+    "elapsed_sec": 6.485,
+    "vieta_conic_sigma3_and_a0_nodal_identities": true,
+    "discriminants_resultants_and_bezout_exact": true,
+    "wronskian_exact": true,
+    "general_symbolic_a_b_t_k_2x2_ode_system_verified": true,
+    "direct_Z_abt_poly_odes_k_1_2_3_verified": true
+  },
+  "gate_2_exact_cyclotomic_census": {
+    "status": "PASS",
+    "elapsed_sec": 5.265,
+    "primes_tested": [
+      7,
+      13,
+      19,
+      31,
+      37,
+      43,
+      61,
+      67,
+      73,
+      79,
+      97,
+      103,
+      109,
+      127
+    ],
+    "exact_cyclotomic_ring": "Z[zeta_6] = Z[X]/(X^2 - X + 1) (zero floating-point roots of unity)",
+    "generic_ab_nonzero_shifts": 11820,
+    "two_torsion_b0_shifts": 288,
+    "three_torsion_a0_shifts": 268,
+    "total_shifts_verified": 12376,
+    "trace_failures": 0,
+    "lucas_congruence_failures": 0,
+    "a0_elliptic_E108D_failures": 0,
+    "pointwise_lucas_fibers_verified": 37650,
+    "quotient_curve_A3_plus_A6_verified": 504
+  },
+  "gate_3_fifteen_frobenius_galois_and_howe_zhu": {
+    "status": "PASS",
+    "elapsed_sec": 5.311,
+    "witnesses_verified": 15,
+    "all_galois_group_order_48": true,
+    "all_p2_ndiv_resolvent_constant": true,
+    "ordinary_p_rank_3_witnesses": 14,
+    "p_rank_2_witnesses": 1,
+    "direct_extension_charpoly_irreducibility_checks_m_1_to_12": 180,
+    "two_torsion_b0_splitting_witnesses": [
+      {
+        "p": 19,
+        "D": 1,
+        "Q": [
+          18,
+          0
+        ],
+        "L_coeffs": [
+          1,
+          6,
+          50,
+          216,
+          950,
+          2166,
+          6859
+        ],
+        "factor_degrees": [
+          2,
+          4
+        ],
+        "factors": [
+          "19*T**2 + T + 1",
+          "361*T**4 + 95*T**3 + 26*T**2 + 5*T + 1"
+        ]
+      },
+      {
+        "p": 31,
+        "D": 1,
+        "Q": [
+          30,
+          0
+        ],
+        "L_coeffs": [
+          1,
+          -5,
+          85,
+          -262,
+          2635,
+          -4805,
+          29791
+        ],
+        "factor_degrees": [
+          2,
+          2,
+          2
+        ],
+        "factors": [
+          "31*T**2 + 3*T + 1",
+          "31*T**2 - 4*T + 1",
+          "31*T**2 - 4*T + 1"
+        ]
+      }
+    ],
+    "witnesses": [
+      {
+        "p": 19,
+        "Q": [
+          8,
+          5
+        ],
+        "A6": 0,
+        "traces_Fp_Fp2_Fp3": [
+          0,
+          -60,
+          -105
+        ],
+        "L_coeffs": [
+          1,
+          0,
+          30,
+          35,
+          570,
+          0,
+          6859
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 2,
+          "cycle_4_1_1": 11,
+          "cycle_2_1_1_1_1": 157
+        },
+        "resolvent_constant_e3_minus_2pe1": 35,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 31,
+        "Q": [
+          1,
+          15
+        ],
+        "A6": -2,
+        "traces_Fp_Fp2_Fp3": [
+          2,
+          12,
+          -52
+        ],
+        "L_coeffs": [
+          1,
+          -2,
+          -4,
+          28,
+          -124,
+          -1922,
+          29791
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 23,
+          "cycle_4_1_1": 37,
+          "cycle_2_1_1_1_1": 191
+        },
+        "resolvent_constant_e3_minus_2pe1": 152,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 31,
+        "Q": [
+          4,
+          3
+        ],
+        "A6": -2,
+        "traces_Fp_Fp2_Fp3": [
+          2,
+          -120,
+          38
+        ],
+        "L_coeffs": [
+          1,
+          -2,
+          62,
+          -134,
+          1922,
+          -1922,
+          29791
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_4_1_1": 5,
+          "cycle_6": 29,
+          "cycle_2_1_1_1_1": 499
+        },
+        "resolvent_constant_e3_minus_2pe1": -10,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 31,
+        "Q": [
+          11,
+          6
+        ],
+        "A6": -3,
+        "traces_Fp_Fp2_Fp3": [
+          3,
+          23,
+          108
+        ],
+        "L_coeffs": [
+          1,
+          -3,
+          -7,
+          -6,
+          -217,
+          -2883,
+          29791
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 7,
+          "cycle_2_1_1_1_1": 13,
+          "cycle_4_1_1": 59
+        },
+        "resolvent_constant_e3_minus_2pe1": 180,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 37,
+        "Q": [
+          3,
+          16
+        ],
+        "A6": -2,
+        "traces_Fp_Fp2_Fp3": [
+          2,
+          32,
+          -241
+        ],
+        "L_coeffs": [
+          1,
+          -2,
+          -14,
+          111,
+          -518,
+          -2738,
+          50653
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 2,
+          "cycle_2_1_1_1_1": 19,
+          "cycle_4_1_1": 53
+        },
+        "resolvent_constant_e3_minus_2pe1": 259,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 2,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 37,
+        "Q": [
+          5,
+          13
+        ],
+        "A6": 6,
+        "traces_Fp_Fp2_Fp3": [
+          -6,
+          -84,
+          -168
+        ],
+        "L_coeffs": [
+          1,
+          6,
+          60,
+          344,
+          2220,
+          8214,
+          50653
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 19,
+          "cycle_4_1_1": 29,
+          "cycle_2_1_1_1_1": 107
+        },
+        "resolvent_constant_e3_minus_2pe1": -100,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 37,
+        "Q": [
+          6,
+          1
+        ],
+        "A6": -2,
+        "traces_Fp_Fp2_Fp3": [
+          2,
+          -2,
+          -694
+        ],
+        "L_coeffs": [
+          1,
+          -2,
+          3,
+          228,
+          111,
+          -2738,
+          50653
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 7,
+          "cycle_4_1_1": 23,
+          "cycle_2_1_1_1_1": 131
+        },
+        "resolvent_constant_e3_minus_2pe1": 376,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 37,
+        "Q": [
+          9,
+          12
+        ],
+        "A6": 2,
+        "traces_Fp_Fp2_Fp3": [
+          -2,
+          -32,
+          -746
+        ],
+        "L_coeffs": [
+          1,
+          2,
+          18,
+          282,
+          666,
+          2738,
+          50653
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_2_1_1_1_1": 19,
+          "cycle_6": 23,
+          "cycle_4_1_1": 71
+        },
+        "resolvent_constant_e3_minus_2pe1": 134,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 37,
+        "Q": [
+          17,
+          6
+        ],
+        "A6": -2,
+        "traces_Fp_Fp2_Fp3": [
+          2,
+          -16,
+          -670
+        ],
+        "L_coeffs": [
+          1,
+          -2,
+          10,
+          206,
+          370,
+          -2738,
+          50653
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_4_1_1": 5,
+          "cycle_6": 11,
+          "cycle_2_1_1_1_1": 127
+        },
+        "resolvent_constant_e3_minus_2pe1": 354,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 37,
+        "Q": [
+          18,
+          17
+        ],
+        "A6": 2,
+        "traces_Fp_Fp2_Fp3": [
+          -2,
+          -52,
+          -272
+        ],
+        "L_coeffs": [
+          1,
+          2,
+          28,
+          144,
+          1036,
+          2738,
+          50653
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 17,
+          "cycle_4_1_1": 53,
+          "cycle_2_1_1_1_1": 59
+        },
+        "resolvent_constant_e3_minus_2pe1": -4,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 43,
+        "Q": [
+          2,
+          12
+        ],
+        "A6": -1,
+        "traces_Fp_Fp2_Fp3": [
+          1,
+          15,
+          16
+        ],
+        "L_coeffs": [
+          1,
+          -1,
+          -7,
+          2,
+          -301,
+          -1849,
+          79507
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 7,
+          "cycle_4_1_1": 11,
+          "cycle_2_1_1_1_1": 181
+        },
+        "resolvent_constant_e3_minus_2pe1": 88,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 43,
+        "Q": [
+          7,
+          7
+        ],
+        "A6": 0,
+        "traces_Fp_Fp2_Fp3": [
+          0,
+          -98,
+          -480
+        ],
+        "L_coeffs": [
+          1,
+          0,
+          49,
+          160,
+          2107,
+          0,
+          79507
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_2_1_1_1_1": 29,
+          "cycle_6": 59,
+          "cycle_4_1_1": 109
+        },
+        "resolvent_constant_e3_minus_2pe1": 160,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 43,
+        "Q": [
+          13,
+          21
+        ],
+        "A6": -2,
+        "traces_Fp_Fp2_Fp3": [
+          2,
+          -16,
+          -556
+        ],
+        "L_coeffs": [
+          1,
+          -2,
+          10,
+          168,
+          430,
+          -3698,
+          79507
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_4_1_1": 11,
+          "cycle_6": 29,
+          "cycle_2_1_1_1_1": 383
+        },
+        "resolvent_constant_e3_minus_2pe1": 340,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 43,
+        "Q": [
+          20,
+          3
+        ],
+        "A6": 4,
+        "traces_Fp_Fp2_Fp3": [
+          -4,
+          -98,
+          116
+        ],
+        "L_coeffs": [
+          1,
+          4,
+          57,
+          168,
+          2451,
+          7396,
+          79507
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_4_1_1": 11,
+          "cycle_6": 19,
+          "cycle_2_1_1_1_1": 61
+        },
+        "resolvent_constant_e3_minus_2pe1": -176,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      },
+      {
+        "p": 43,
+        "Q": [
+          21,
+          18
+        ],
+        "A6": -6,
+        "traces_Fp_Fp2_Fp3": [
+          6,
+          -26,
+          -474
+        ],
+        "L_coeffs": [
+          1,
+          -6,
+          31,
+          44,
+          1333,
+          -11094,
+          79507
+        ],
+        "irreducible_over_Q": true,
+        "galois_group_order": 48,
+        "cycle_type_certificate_primes": {
+          "cycle_6": 13,
+          "cycle_4_1_1": 107,
+          "cycle_2_1_1_1_1": 223
+        },
+        "resolvent_constant_e3_minus_2pe1": 560,
+        "p2_ndiv_resolvent_constant": true,
+        "p_rank": 3,
+        "theorem_3_1_conclusion_absolutely_simple": true,
+        "theorem_3_1_conclusion_end0_Fpbar": "Q(pi) (sextic CM field; Brauer invariants verified in Theorem 3.1)"
+      }
+    ]
+  },
+  "gate_4_lifted_Zp4_and_14x14_bgs_reference": {
+    "status": "PASS",
+    "elapsed_sec": 1.007,
+    "stepwise_crystalline_generic_shifts": 91,
+    "stepwise_crystalline_b0_shifts": 8,
+    "bgs_14x14_Zp4_signed_recoveries": [
+      {
+        "p": 151,
+        "D": 7,
+        "Q": [
+          1,
+          59
+        ],
+        "A6_exact_cyclotomic": -16,
+        "A6_14x14_bgs_Zp4": -16,
+        "weil_bound_6_sqrt_p": 73.729,
+        "half_p": 75.5
+      },
+      {
+        "p": 271,
+        "D": 7,
+        "Q": [
+          1,
+          79
+        ],
+        "A6_exact_cyclotomic": -22,
+        "A6_14x14_bgs_Zp4": -22,
+        "weil_bound_6_sqrt_p": 98.772,
+        "half_p": 135.5
+      },
+      {
+        "p": 547,
+        "D": 7,
+        "Q": [
+          2,
+          62
+        ],
+        "A6_exact_cyclotomic": -4,
+        "A6_14x14_bgs_Zp4": -4,
+        "weil_bound_6_sqrt_p": 140.328,
+        "half_p": 273.5
+      },
+      {
+        "p": 1009,
+        "D": 7,
+        "Q": [
+          1,
+          131
+        ],
+        "A6_exact_cyclotomic": -4,
+        "A6_14x14_bgs_Zp4": -4,
+        "weil_bound_6_sqrt_p": 190.589,
+        "half_p": 504.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "paper": "24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds",
+  "status": "PASS",
+  "python_optimize_safe": true,
+  "elapsed_sec": 64.172,
+  "stirling_coefficients": {
+    "rank_2": {
+      "1": {
+        "3": 1,
+        "4": 3
+      }
+    },
+    "rank_3": {
+      "1": {
+        "4": 1,
+        "5": 19,
+        "6": 135,
+        "7": 360,
+        "8": 0
+      },
+      "2": {
+        "4": 0,
+        "5": 16,
+        "6": 120,
+        "7": 480,
+        "8": 840
+      }
+    },
+    "rank_4": {
+      "1": {
+        "5": 1,
+        "6": 80,
+        "7": 2505,
+        "8": 41265,
+        "9": 378000,
+        "10": 1708560,
+        "11": 1814400,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0
+      },
+      "2": {
+        "5": 0,
+        "6": 255,
+        "7": 11820,
+        "8": 248850,
+        "9": 3165960,
+        "10": 26709480,
+        "11": 144244800,
+        "12": 439084800,
+        "13": 598752000,
+        "14": 0,
+        "15": 0,
+        "16": 0
+      },
+      "3": {
+        "5": 0,
+        "6": 275,
+        "7": 8250,
+        "8": 171150,
+        "9": 2637600,
+        "10": 30844800,
+        "11": 273067200,
+        "12": 1796256000,
+        "13": 8482320000,
+        "14": 27243216000,
+        "15": 54486432000,
+        "16": 54486432000
+      }
+    },
+    "rank_5_initial_j6_to_j8": {
+      "1": {
+        "6": 1,
+        "7": 286,
+        "8": 28945
+      },
+      "2": {
+        "6": 0,
+        "7": 2411,
+        "8": 420840
+      },
+      "3": {
+        "6": 0,
+        "7": 7761,
+        "8": 1098510
+      },
+      "4": {
+        "6": 0,
+        "7": 9036,
+        "8": 1568070
+      },
+      "5": {
+        "6": 0,
+        "7": 9360,
+        "8": 811440
+      }
+    },
+    "rank_5_orbit_counts_k5_to_k7": {
+      "k=5": {
+        "all_candidate_orbits": 2160,
+        "spanning_orbits": 1153,
+        "rank_deficient_orbits": 1007
+      },
+      "k=6": {
+        "all_candidate_orbits": 8035,
+        "spanning_orbits": 6532,
+        "rank_deficient_orbits": 1503
+      },
+      "k=7": {
+        "all_candidate_orbits": 26195,
+        "spanning_orbits": 24417,
+        "rank_deficient_orbits": 1778
+      }
+    },
+    "engine_a_vs_engine_b_exact_match": true,
+    "compressed_flat_isomorphism_classes": {
+      "rank_2": {
+        "k=2,h=1": 1,
+        "k=3,h=1": 1
+      },
+      "rank_3": {
+        "k=3,h=1": 1,
+        "k=4,h=1": 3,
+        "k=4,h=2": 2,
+        "k=5,h=1": 3,
+        "k=5,h=2": 2,
+        "k=6,h=2": 2,
+        "k=6,h=1": 1,
+        "k=7,h=2": 1
+      },
+      "rank_4": {
+        "k=4,h=1": 1,
+        "k=5,h=1": 5,
+        "k=5,h=2": 9,
+        "k=5,h=3": 8,
+        "k=6,h=1": 14,
+        "k=6,h=2": 36,
+        "k=6,h=3": 23,
+        "k=7,h=2": 85,
+        "k=7,h=1": 20,
+        "k=7,h=3": 56,
+        "k=8,h=2": 121,
+        "k=8,h=1": 17,
+        "k=8,h=3": 99,
+        "k=9,h=2": 109,
+        "k=9,h=1": 9,
+        "k=9,h=3": 123,
+        "k=10,h=2": 64,
+        "k=10,h=3": 112,
+        "k=10,h=1": 1,
+        "k=11,h=2": 21,
+        "k=11,h=3": 75,
+        "k=12,h=3": 36,
+        "k=12,h=2": 3,
+        "k=13,h=3": 13,
+        "k=14,h=3": 4,
+        "k=15,h=3": 1
+      }
+    }
+  },
+  "direct_plucker_enumerations_verified": 12,
+  "benchmark_20_histograms_verified": 20,
+  "headline_counts": {
+    "W_2_11": 1921029,
+    "W_3_9": 12912565,
+    "W_4_8": 34837761,
+    "W_4_8_hist": {
+      "1": 3239481,
+      "2": 18260130,
+      "3": 13338150
+    },
+    "W_5_6": 28875,
+    "W_5_6_hist": {
+      "1": 307,
+      "2": 2411,
+      "3": 7761,
+      "4": 9036,
+      "5": 9360
+    },
+    "W_5_7": 4735983,
+    "W_5_7_hist": {
+      "1": 37219,
+      "2": 488348,
+      "3": 1315818,
+      "4": 1821078,
+      "5": 1073520
+    }
+  },
+  "extremal_support_audit": {
+    "unimodular_interval_supports_m2_to_m6": [
+      {
+        "rank_m": 2,
+        "nonzero_support_size": 3,
+        "stirling_top_index": 4,
+        "ordered_bases_bS": 2,
+        "leading_stirling_coeff": 3
+      },
+      {
+        "rank_m": 3,
+        "nonzero_support_size": 6,
+        "stirling_top_index": 7,
+        "ordered_bases_bS": 6,
+        "leading_stirling_coeff": 360
+      },
+      {
+        "rank_m": 4,
+        "nonzero_support_size": 10,
+        "stirling_top_index": 11,
+        "ordered_bases_bS": 24,
+        "leading_stirling_coeff": 1814400
+      },
+      {
+        "rank_m": 5,
+        "nonzero_support_size": 15,
+        "stirling_top_index": 16,
+        "ordered_bases_bS": 120,
+        "leading_stirling_coeff": 653837184000
+      },
+      {
+        "rank_m": 6,
+        "nonzero_support_size": 21,
+        "stirling_top_index": 22,
+        "ordered_bases_bS": 720,
+        "leading_stirling_coeff": 25545471085854720000
+      }
+    ],
+    "rank4_hadamard3_quadruples": 5,
+    "rank4_k5_dual_edges_verified": 10,
+    "rank4_minimal_3edge_covers_P3_union_K2": 30
+  },
+  "theorem2_root_sublattice_det_floor": {
+    "sublattices_verified": 3476,
+    "coordinate_Ac_sharpness_witnesses": 20,
+    "equality_rigidity_instances_verified": 379
+  },
+  "theorem3_four_block_cubic_envelope": {
+    "convolution_identities_checked": 1599,
+    "cubic_pairs_exhaustively_verified": 249999,
+    "max_cubic_ratio": "3/4",
+    "unique_equality_pair": [
+      2,
+      2
+    ],
+    "crossing_fibers_verified": 1000,
+    "max_integrality_gap": "1/2",
+    "max_crossing_fiber_to_envelope_ratio": "37/49"
+  },
+  "theorem4_projected_lattice_covering": {
+    "rational_subspaces_tested": 180,
+    "target_points_verified": 5400,
+    "max_observed_sq_dist_over_bound": 0.639543,
+    "dual_Ar1_deep_hole_identities_checked": 29,
+    "coordinate_Ad_dual_witnesses_checked": 29
+  }
+}

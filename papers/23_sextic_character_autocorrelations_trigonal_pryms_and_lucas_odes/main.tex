@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Sextic Character Autocorrelations on Elliptic Curves with j = 0: Trigonal Prym Threefolds, Weyl Galois Maximality, and Cardano-Lucas Differential Systems},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ub}{\_\allowbreak{}}
+\newcommand{\slb}{/\allowbreak{}}
+
+\title{\Large\textbf{Sextic Character Autocorrelations on Elliptic Curves with $j = 0$:}\\
+\Large\textbf{Trigonal Prym Threefolds, Weyl Galois Maximality,}\\
+\Large\textbf{and Cardano--Lucas Differential Systems}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p = 6k + 1$ ($k \ge 1$) be a prime and let $E_D : Y^2 = X^3 + D$ ($D \in \F_p^\times$) be a prime-field elliptic curve with $j$-invariant $0$. For any primitive sextic multiplicative character $\chi_6 : \F_p^\times \to \mu_6 \subset \C^\times$ and any nonidentity shift $Q = (a, b) \in E_D(\F_p) \setminus \{\calO\}$, we determine the algebraic geometry, Galois-theoretic simplicity and splitting strata, and lifted $p$-adic differential equations governing the abscissa autocorrelation
+\[
+  A_6^{(D)}(Q) \;:=\; \sum_{\substack{P \in E_D(\F_p) \setminus \{\calO, -Q\} \\ x(P) \ne 0,\; x(P + Q) \ne 0}} \chi_6\bigl(x(P)\bigr)\,\overline{\chi_6\bigl(x(P + Q)\bigr)} \;\in\; \Z.
+\]
+Using the chord-line Vieta factorization through $Q$ of slope $-t$, with $U(t) = t^2 - a$, $S(t) = a t^2 + 2 b t + a^2$, and $\Delta(t) = U(t)^2 - 4 S(t)$, we prove four main results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Trigonal Prym Threefold and Stratified Smoothness (Theorem~\ref{thm:prym_tower} and Proposition~\ref{prop:two_torsion_split}):} Whenever $a \ne 0$ (covering both $a b \ne 0$ and $2$-torsion shifts $b = 0$), the invariants $\Disc_t(S) = 4 D$, $\Disc_t(\Delta) = -110592\, D^2$, $\Res_t(U, S) = -4 a D$, and $\Res_t(\Delta, S) = 16 a^2 D^2$ never vanish modulo $p$. The $\tau$-quotient of the smooth genus-$15$ sextic Kummer cover $Z^6 = x(P)/x(P + Q)$ is a smooth genus-$6$ double cover $\pi : C_6^{\mathrm{quot}} \to C_3^{\mathrm{quot}}$ (normalizing $W_2^2 = S(t)$ over $Y^3 - 3 S(t) Y = S(t) U(t)$), ramified at exactly two points. Its $3$-dimensional Prym variety $P_Q = \Prym(C_6^{\mathrm{quot}} / C_3^{\mathrm{quot}})$ satisfies $\#C_6^{\mathrm{quot}}(\F_p) - (p + 1) = A_3^{(D)}(Q) + A_6^{(D)}(Q)$ and
+\[
+  A_6^{(D)}(Q) \;=\; -\Tr\bigl(\Frob_p \mid H^1_{\mathrm{\acute et}}(P_Q, \Q_\ell)\bigr) \;=\; \sum_{\substack{t \in \F_p \\ S(t) \ne 0}} \leg{S(t)}{p}\bigl(N_3(t) - 1\bigr),
+\]
+implying $|A_6^{(D)}(Q)| \le 6\sqrt{p}$. On the $2$-torsion stratum $b = 0$, the extra involution $\rho : (t, Y, W_2) \mapsto (-t, Y, W_2)$ splits $P_Q \sim_{\F_p} E_Q^+ \times A_Q^-$ into an elliptic curve and an abelian surface. On the distinguished order-$3$ subgroup $a = 0$ ($b^2 = D$), $C_3^{\mathrm{quot}}$ degenerates to a rational nodal cubic and $C_6^{\mathrm{quot}}$ reduces to $E_{108 D} : Y_E^2 = X^3 + 108 D$, giving $A_6^{(D)}((0, b)) = -a_p(E_{108 D}) - \leg{3}{p}$.
+\item \textbf{Weyl Galois Maximality and Certified Absolutely Simple Threefolds (Theorem~\ref{thm:weyl_hz}):} Inside the order-$48$ hyperoctahedral Weyl group $W(C_3)$, every proper supergroup of a point stabilizer contains the single-pair sign-flip involution $\sigma_1$ (a case of Chai--Oort's Weyl CM subfield rigidity). Combined with the sufficient direction of Howe--Zhu's simplicity criterion, $|\Gal_{\Q}(L)| = 48$ unconditionally implies that $P_Q$ is \emph{absolutely simple} over $\overline{\F}_p$ without assuming ordinarity; we also establish an independent elementary $p$-adic obstruction $p^2 \nmid (e_3 - 2 p e_1)$. Reconstructing $15$ explicit $L$-polynomials on $E_7 : Y^2 = X^3 + 7$ across $p \in \{19, 31, 37, 43\}$ (each accompanied by explicit three-prime Frobenius cycle-type certificates) certifies $14$ ordinary ($p$-rank $3$) and $1$ almost-ordinary ($p$-rank $2$) absolutely simple CM threefolds with $\End^0_{\overline{\F}_p}(P_Q) = \Q(\pi)$.
+\item \textbf{Denominator-Free Cardano--Lucas Polynomials and $2 \times 2$ Differential Systems (Theorem~\ref{thm:lucas_odes}):} Setting $A_+(t) = S(t)^{5k} V_{2k}(U, S)$ and $B_+(t) = \Delta(t)^{3k} A_+(t)$ in $\Z[a, b, t]$ satisfies the exact pointwise congruence $\frac{1}{2}(A_+(t) + B_+(t)) \equiv \leg{S(t)}{p}(N_3(t) - 1) \pmod p$ for all $t \in \F_p$ ($0 \pmod p$ when $S(t) = 0$). Together with $A_- = S^{5k}\Delta U_{2k}$ and $B_- = \Delta^{3k} A_-$, both pairs obey exact $2 \times 2$ first-order polynomial ODE systems in $\Z[a, b, t]$ with respect to $\frac{d}{dt}$ (and in any commutative differential ring $(R, \partial)$ with $\partial a = \partial b = 0$ and $\partial t = 1$), driven by the Wronskian $W(t) = a t^3 + 3 b t^2 + 3 a^2 t + a b$.
+\item \textbf{Fixed-Precision $\Z/p^4\Z$ Pole Crossing and $14 \times 14$ BGS Recovery (Theorem~\ref{thm:lifted_bgs}):} For $a \not\equiv 0 \pmod p$, the leading scalar $L_0 = 2 S(0)\Delta(0) = -6 a^4$ is a $p$-adic unit. Running the associated $14 \times 14$ companion recurrence over $\Z/p^2\Z$ (Pass~$A$, crossing $n = p$) and $\Z/p^4\Z$ (Pass~$B$, crossing $n = p, 2p, 3p$, losing one $p$-adic digit per pole) via Bostan--Gaudry--Schost shift evaluation recovers $A_6^{(D)}(Q) \bmod p$ in $\widetilde{O}(p^{1/2})$ bit operations, lifting uniquely to the exact signed integer $A_6^{(D)}(Q)$ unconditionally for all $p > 144$.
+\end{enumerate}
+Seven standalone zero-explicit-import Lean~4.37.1 leaf modules ($25$ exported empty-axiom \texttt{[]} declarations covering selected algebraic, differential-ring, and finite arithmetic components) and a deterministic exact-$\Z[\zeta_6]$ Python verification suite ($12{,}376$ shifts across all $14$ primes $p = 6k + 1 < 128$, $15$ Frobenius reconstructions, $2$-torsion splitting checks, and reference $14 \times 14$ BGS recoveries up to $p = 1009$) back the paper.
+\end{abstract}
+
+\noindent\textbf{MSC 2020 / Subject Areas:} Number Theory (\texttt{math.NT}: 11G20, 11T24, 14H40, 14G15); Algebraic Geometry (\texttt{math.AG}: 14H45, 14K02); Symbolic Computation (\texttt{cs.SC}).
+
+\section{Introduction}
+\label{sec:intro}
+
+Abscissa character autocorrelations on CM elliptic curves over finite prime fields link exponential sums~\cite{weil1948courbes,deligne1980weil2,katz1999random} to explicit coverings, Prym varieties~\cite{mumford1974prym,kani1989idempotent}, Galois-theoretic absolute simplicity~\cite{tate1966endomorphisms,howe2002existence,chaioort2012abelian}, and effective trace computation~\cite{kedlaya2001counting,bostan2007linear,harvey2007kedlaya,harvey2014counting,harvey2015computing}. In~\cite{barton2026g18} on $j = 0$ curves $E_D : Y^2 = X^3 + D$, cubic character autocorrelations $A_3^{(D)}(Q)$ reduced through a $G_{18}$-invariant fiber model and Halphen--Gauss--Manin differential equations to genus-$3$ trigonal curves $C_3^{\mathrm{quot}}$. A companion preprint~\cite{barton2026j1728} on $j = 1728$ curves $Y^2 = X^3 + D X$ established a quartic/octic hierarchy splitting onto dual $2$-isogenous elliptic curves, genus-$2$ hyperelliptic Jacobians, and genus-$4$ covers with pole-free $4 \times 4$ Cartier--Manin recurrences over $\F_p$.
+
+In this paper we resolve the next exact layer on the $j = 0$ family $E_D : Y^2 = X^3 + D$ over primes $p = 6k + 1$ ($k \ge 1$), namely the \emph{sextic} abscissa autocorrelation
+\begin{equation}
+\label{eq:A6_def}
+  A_6^{(D)}(Q) \;:=\; \sum_{\substack{P \in E_D(\F_p) \setminus \{\calO, -Q\} \\ x(P) \ne 0,\; x(P + Q) \ne 0}} \chi_6\bigl(x(P)\bigr)\,\overline{\chi_6\bigl(x(P + Q)\bigr)},
+\end{equation}
+where $\chi_6 : \F_p^\times \to \mu_6 \subset \C^\times$ is any primitive sextic character (extended by $\chi_6(0) = 0$) and $Q = (a, b) \in E_D(\F_p) \setminus \{\calO\}$. Write $\chi_3 := \chi_6^2$ for the associated primitive cubic character, and for every $r \ge 1$ let $\chi_{6, p^r} := \chi_6 \circ N_{\F_{p^r}/\F_p}$ and $\chi_{3, p^r} := \chi_3 \circ N_{\F_{p^r}/\F_p}$ denote the lifted characters on $\F_{p^r}^\times$, defining $A_{6, p^r}^{(D)}(Q)$ and $A_{3, p^r}^{(D)}(Q)$ over $E_D(\F_{p^r})$ by the same sum. Because the affine involution $\iota_Q(P) := -P - Q$ swaps $x(P) \leftrightarrow x(P + Q)$, each pair $\{P, \iota_Q(P)\}$ contributes conjugate summands, locking $A_6^{(D)}(Q) \in \Z[\zeta_6] \cap \R = \Z$ independently of which of the two primitive sextic characters $\chi_6, \overline{\chi_6}$ is chosen. Throughout, $\Frob_{p^r}$ denotes the geometric Frobenius endomorphism acting on $\ell$-adic \'etale cohomology ($\ell \ne p$), so that $\#C(\F_{p^r}) = p^r + 1 - \Tr(\Frob_{p^r} \mid H^1_{\mathrm{\acute et}}(C, \Q_\ell))$ for every smooth projective geometrically irreducible curve $C/\F_p$.
+
+Moving from cubic to sextic characters on $E_D$ introduces three distinct features relative to both the cubic case~\cite{barton2026g18} and the $j = 1728$ octic case~\cite{barton2026j1728}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Trigonal Prym threefolds and exact stratum behavior:} For every shift $Q = (a, b)$ with $a \ne 0$, the $\tau$-quotient of the sextic Kummer cover is a smooth genus-$6$ double cover $\pi : C_6^{\mathrm{quot}} \to C_3^{\mathrm{quot}}$ ramified at exactly two points (above $S(t) = 0$), isolating a $3$-dimensional Prym variety $P_Q = \Prym(C_6^{\mathrm{quot}} / C_3^{\mathrm{quot}})$ whose Frobenius trace equals $-A_6^{(D)}(Q)$ identically (Theorem~\ref{thm:prym_tower}). Across special strata, $2$-torsion shifts $b = 0$ carry an extra involution $\rho$ splitting $P_Q \sim_{\F_p} E_Q^+ \times A_Q^-$ (Proposition~\ref{prop:two_torsion_split}), while the distinguished order-$3$ subgroup $a = 0$ collapses to the elliptic curve $E_{108 D}$.
+\item \emph{Weyl-group maximality and non-ordinary absolute simplicity:} Combining the subgroup structure of $W(C_3)$ (order $48$; cf.~\cite[Remark~2.12(1)]{chaioort2012abelian}) with the sufficient direction of Howe--Zhu~\cite[Proposition~3(2)]{howe2002existence} shows unconditionally that $|\Gal_{\Q}(L)| = 48$ implies absolute simplicity over $\overline{\F}_p$ regardless of $p$-rank, with an independent elementary valuation obstruction $p^2 \nmid (e_3 - 2 p e_1)$. Fifteen explicit $L$-polynomials on $E_7$ certify $14$ ordinary ($p$-rank $3$) and $1$ almost-ordinary ($p$-rank $2$) absolutely simple CM threefolds with $\End^0_{\overline{\F}_p}(P_Q) = \Q(\pi)$ (Theorem~\ref{thm:weyl_hz}).
+\item \emph{Cardano--Lucas ODEs and fixed-precision $\Z/p^4\Z$ pole crossings:} Unlike the $j = 1728$ octic recurrences whose indices stay below $p$~\cite{barton2026j1728}, the denominator-free integer polynomial $B_+(t) = \Delta(t)^{3k} S(t)^{5k} V_{2k}(U, S)$ has degree $26k = 4(p - 1) + 2k$ for $a \ne 0$, requiring coefficient extraction at $n = p - 1, 2(p - 1), 3(p - 1), 4(p - 1)$ across three $p$-divisible recurrence denominators ($n = p, 2p, 3p$). Because $(A_+, A_-)$ and $(B_+, B_-)$ solve an explicit $2 \times 2$ polynomial ODE system in $\Z[a, b, t]$ with $p$-adic unit leading scalar $-6 a^4$ (Theorem~\ref{thm:lucas_odes}), applying the $p$-adically lifted Bostan--Gaudry--Schost method~\cite[Theorem~14 and Section~8]{bostan2007linear} at fixed precision $\Z/p^4\Z$ recovers the exact signed integer $A_6^{(D)}(Q)$ in $\widetilde{O}(p^{1/2})$ bit operations for all $p > 144$ (Theorem~\ref{thm:lifted_bgs}).
+\end{itemize}
+
+Section~\ref{sec:geometry} proves the chord-line Vieta geometry, conic rationalization, Theorem~\ref{thm:prym_tower}, and the $2$-torsion splitting Proposition~\ref{prop:two_torsion_split}. Section~\ref{sec:weyl_hz} proves Theorem~\ref{thm:weyl_hz} and tabulates all $15$ reconstructed Frobenius polynomials on $E_7$ with explicit cycle-type certificates. Section~\ref{sec:lucas_bgs} proves Theorems~\ref{thm:lucas_odes} and~\ref{thm:lifted_bgs} and positions the recurrence relative to Kedlaya~\cite{kedlaya2001counting}, Bostan--Gaudry--Schost~\cite{bostan2007linear}, and Harvey~\cite{harvey2007kedlaya,harvey2014counting,harvey2015computing}. Section~\ref{sec:verification} documents the exact scope of the seven Lean~4.37.1 leaf modules and the Python verification suite.
+
+\section{Chord-Line Geometry, Stratified Smoothness, and the Trigonal Prym Tower}
+\label{sec:geometry}
+
+Throughout, let $p = 6k + 1$ ($k \ge 1$) be prime, $D \in \F_p^\times$, and $Q = (a, b) \in E_D(\F_p) \setminus \{\calO\}$, so $b^2 = a^3 + D$. Define the chord polynomials in $\Z[a, b, t]$:
+\begin{equation}
+\label{eq:S_U_Delta_def}
+  U(t) \;:=\; t^2 - a, \qquad
+  S(t) \;:=\; a t^2 + 2 b t + a^2, \qquad
+  \Delta(t) \;:=\; U(t)^2 - 4 S(t) \;=\; t^4 - 6 a t^2 - 8 b t - 3 a^2.
+\end{equation}
+Note that the coordinate stratum $a = 0$ ($b^2 = D$) isolates the two nonidentity points of the \emph{distinguished} geometric order-$3$ subgroup $\{(0, \pm\sqrt{D}), \calO\} \subset E_D[3]$; any other $3$-torsion point on $E_D$ satisfies $a^3 = -4 D \ne 0$ and lies in the $a b \ne 0$ stratum (where the generic smoothness and Prym construction of Theorem~\ref{thm:prym_tower} apply without change).
+
+\begin{lemma}[Chord-Line Vieta Factorization, Conic Rationalization, and Stratified Smoothness]
+\label{lem:chord_smoothness}
+Modulo the curve relation $b^2 = a^3 + D$, the following polynomial and rational identities hold over any commutative ring (and hence over $\F_p$ for $p \ge 7$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Chord-line Vieta factorization:} The chord $Y = b - t(X - a)$ of slope $-t$ through $Q = (a, b)$ meets $E_D : Y^2 = X^3 + D$ at $Q$ and two residual points $P = (x_1, y_1)$ and $-P - Q = (x_2, -y_2)$ whose abscissas are the roots of $X^2 - U(t) X + S(t) = 0$:
+\begin{equation}
+\label{eq:vieta_chord}
+  (X^3 + D) - \bigl(b - t(X - a)\bigr)^2 \;=\; (X - a)\bigl(X^2 - U(t) X + S(t)\bigr).
+\end{equation}
+In particular, $x_1 + x_2 = U(t)$, $x_1 x_2 = S(t)$, and $(x_1 - x_2)^2 = \Delta(t)$.
+\item \emph{Universal smoothness for $a \ne 0$ (including $2$-torsion $b = 0$):} The discriminants, resultants, and explicit B\'ezout identity satisfy
+\begin{align}
+\label{eq:disc_res}
+  \Disc_t(S) &\;=\; 4 D, & \Disc_t(\Delta) &\;=\; -110592\, D^2 \;=\; -2^{12} 3^3 D^2, \\
+  \Res_t(U, S) &\;=\; -4 a D, & \Res_t(\Delta, S) &\;=\; 16 a^2 D^2, \notag \\
+\label{eq:bezout}
+  (b t - a^2) S(t) &- \bigl(a(b t - a^2) + 2 b^2\bigr) U(t) \;=\; 2 a D.
+\end{align}
+Hence for every shift with $a \ne 0$ (including $b = 0$, where $S(t) = a(t^2 + a)$ and $\Delta(t) = t^4 - 6 a t^2 - 3 a^2$ are even), $S$ and $\Delta$ are separable and pairwise coprime, and $\gcd(U, S) = 1$.
+\item \emph{Conic rationalization and $\sigma^3$-involution ($a \ne 0$):} The pencil $W_2 = m t + a$ through $(t, W_2) = (0, a)$ parameterizes the smooth conic $W_2^2 = S(t)$ by
+\begin{equation}
+\label{eq:conic_param}
+\begin{aligned}
+  t(m) &\;=\; \frac{2(b - a m)}{m^2 - a}, \qquad
+  W_2(m) \;=\; -\frac{a m^2 - 2 b m + a^2}{m^2 - a}, \\
+  R(m) &\;:=\; \frac{U(t(m))}{W_2(m)} \;=\; \frac{a(m^2 - a)^2 - 4(b - a m)^2}{(m^2 - a)(a m^2 - 2 b m + a^2)},
+\end{aligned}
+\end{equation}
+and the covering involution $(t, W_2) \mapsto (t, -W_2)$ acts on $m$ by the M\"obius involution $\iota(m) := (a^2 - b m)/(b - a m)$ (specializing to $\iota(m) = -a/m$ at $b = 0$), satisfying $\iota(\iota(m)) = m$, $t(\iota(m)) = t(m)$, and $W_2(\iota(m)) = -W_2(m)$.
+\item \emph{Degenerate nodal cubic on the distinguished order-$3$ subgroup ($a = 0$, $b^2 = D$):} At $a = 0$, $S(t) = 2 b t$ and $U(t) = t^2$; the cubic $Y^3 - 6 b t Y - 2 b t^3 = 0$ is rational via $\mu = Y/t$, $t(\mu) = \frac{6 b \mu}{\mu^3 - 2 b}$, $Y(\mu) = \frac{6 b \mu^2}{\mu^3 - 2 b}$, and the cover $W_2^2 = 2 b t(\mu)$ transforms via $X = -6 b / \mu$ and $Y_E = \frac{6 b}{\mu^2} \widetilde{W}$ ($\widetilde{W} = \frac{\mu^3 - 2 b}{2 b} W_2$) into the elliptic curve $E_{108 D} : Y_E^2 = X^3 + 108 D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All four identities are polynomial equalities modulo $b^2 = a^3 + D$ (verified symbolically in Gate~1 of \texttt{verifiers\slb verify\ub sextic\ub prym\ub lucas\ub odes.py}, with the cleared identities, quadratic discriminant, quartic invariants $I, J$, B\'ezout identity, and degenerate parameterizations also formalized in \texttt{ChordConicAndTrigonalQuotient.lean} and \texttt{DiscriminantsAndDegenerateCases.lean}). For~\eqref{eq:disc_res}, writing $\Delta(t) = t^4 + p_2 t^2 + p_1 t + p_0$ with $(p_2, p_1, p_0) = (-6 a, -8 b, -3 a^2)$ yields the quartic invariants $I = 12 p_0 + p_2^2 = 0$ and $J = 72 p_2 p_0 - 2 p_2^3 - 27 p_1^2 = -1728 D$, whence $\Disc_t(\Delta) = (4 I^3 - J^2)/27 = -110592\, D^2$; the two Sylvester resultants follow directly from $S(t) = a U(t) + 2 b t + 2 a^2$ and $\Delta = U^2 - 4 S$. For~\eqref{eq:conic_param}, substituting $W_2 = m t + a$ into $W_2^2 = a t^2 + 2 b t + a^2$ cancels $a^2$ and divides by $t$ to yield $(m^2 - a) t = 2(b - a m)$, giving $t(m), W_2(m)$, and $R(m)$. For~(4), $X^3 + 108 b^2 = -\frac{216 b^3}{\mu^3} + 108 b^2 = \frac{36 b^2}{\mu^4}\cdot 3 \mu (\mu^3 - 2 b)$, while $2 b t(\mu) = \frac{12 b^2 \mu}{\mu^3 - 2 b} = \bigl(\frac{2 b}{\mu^3 - 2 b}\bigr)^2 \cdot 3 \mu(\mu^3 - 2 b)$.
+\end{proof}
+
+We now construct the smooth projective quotient curves $C_3^{\mathrm{quot}}$ and $C_6^{\mathrm{quot}}$ (always understood as the smooth projective normalizations of their affine equations below, since the naive affine models are singular above $S(t) = 0$) together with the $3$-dimensional Prym variety $P_Q$, proving the exact trace formula for $A_6^{(D)}(Q)$ across all strata.
+
+\begin{theorem}[Trigonal Prym Threefold, Exact Twisted-Fiber Identity, and $a = 0$ Elliptic Reduction]
+\label{thm:prym_tower}
+Let $p = 6k + 1$ ($k \ge 1$) be prime, $D \in \F_p^\times$, and $Q = (a, b) \in E_D(\F_p) \setminus \{\calO\}$. For each $t \in \F_p$ with $S(t) \ne 0$, let $N_3(t) := \#\{Y \in \F_p : Y^3 - 3 S(t) Y - S(t) U(t) = 0\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Smooth Kummer-quotient tower ($a \ne 0$):} Over $\F_p$, let $C_6$ (resp.\ $C_3$) be the smooth projective normalization of the Kummer cover $Z^6 = x(P)/x(P + Q)$ (resp.\ $Z_2^3 = x(P)/x(P + Q)$) of $E_D$, and let $\tau : (P, Z) \mapsto (-P - Q, Z^{-1})$ be the lift of $\iota_Q$. Setting the $\tau$-invariant functions $Y := x_2 Z^2 + x_1 Z^{-2}$ and $W_2 := x_2 Z^3$ ($x_1 = x(P)$, $x_2 = x(P + Q)$), the smooth projective quotients $C_3^{\mathrm{quot}} := C_3 / \langle \tau \rangle$ and $C_6^{\mathrm{quot}} := C_6 / \langle \tau \rangle$ are the smooth projective normalizations of the affine models
+\begin{equation}
+\label{eq:C3_C6_models}
+\begin{aligned}
+  C_3^{\mathrm{quot}} &\;:\; Y^3 - 3 S(t) Y \;=\; S(t) U(t), \\
+  C_6^{\mathrm{quot}} &\;:\; W_2^2 \;=\; S(t), \quad w^3 - 3 w \;=\; \frac{U(t)}{W_2} \quad (w = Y / W_2).
+\end{aligned}
+\end{equation}
+Their genera satisfy $g(C_6) = 15$, $g(C_3) = 7$, $g(C_6^{\mathrm{quot}}) = 6$, and $g(C_3^{\mathrm{quot}}) = 3$. The double cover $\pi : C_6^{\mathrm{quot}} \to C_3^{\mathrm{quot}}$ is ramified at precisely the two points above $S(t) = 0$ (and unramified above $t = \infty$), so its Prym variety $P_Q := \Prym(C_6^{\mathrm{quot}} / C_3^{\mathrm{quot}}) = \ker^0(\pi_*)$ is a $3$-dimensional abelian variety with $\Jac(C_6^{\mathrm{quot}}) \sim_{\F_p} \Jac(C_3^{\mathrm{quot}}) \times P_Q$.
+\item \emph{Exact Prym trace and twisted-fiber identity ($a \ne 0$):} For every $r \ge 1$ and every $Q = (a, b)$ with $a \ne 0$ (including $2$-torsion shifts $b = 0$),
+\begin{align}
+\label{eq:C6_A3_A6}
+  \#C_3^{\mathrm{quot}}(\F_p) - (p + 1) &\;=\; A_3^{(D)}(Q), \qquad
+  \#C_6^{\mathrm{quot}}(\F_p) - (p + 1) \;=\; A_3^{(D)}(Q) + A_6^{(D)}(Q), \\
+\label{eq:A6_prym_fiber}
+  A_6^{(D)}(Q) &\;=\; -\Tr\bigl(\Frob_p \mid H^1_{\mathrm{\acute et}}(P_Q, \Q_\ell)\bigr) \;=\; \sum_{\substack{t \in \F_p \\ S(t) \ne 0}} \leg{S(t)}{p}\bigl(N_3(t) - 1\bigr),
+\end{align}
+and identically over $\F_{p^r}$ ($\Tr(\Frob_{p^r} \mid H^1_{\mathrm{\acute et}}(P_Q, \Q_\ell)) = -A_{6, p^r}^{(D)}(Q)$). Consequently, Weil's theorem yields $|A_6^{(D)}(Q)| \le 6\sqrt{p}$.
+\item \emph{Exact elliptic reduction on the distinguished order-$3$ subgroup ($a = 0$, $b^2 = D$):} For $Q = (0, b) \in E_D(\F_p)[3] \setminus \{\calO\}$, the twisted fiber formula~\eqref{eq:A6_prym_fiber} still holds and evaluates explicitly as
+\begin{equation}
+\label{eq:a0_elliptic}
+  A_6^{(D)}\bigl((0, b)\bigr) \;=\; \sum_{t \in \F_p^\times} \leg{2 b t}{p}\bigl(N_3(t) - 1\bigr) \;=\; -a_p\bigl(E_{108 D}\bigr) - \leg{3}{p}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $x_2 Z_2^3 = x_1$ ($Z_2 = Z^2$), cubing $Y = x_2 Z_2 + x_1 Z_2^{-1}$ gives
+\[
+  Y^3 - 3(x_1 x_2) Y \;=\; x_2^3 Z_2^3 + x_1^3 Z_2^{-3} \;=\; x_1 x_2 (x_1 + x_2) \;=\; S(t) U(t),
+\]
+and $W_2 = x_2 Z^3$ satisfies $\tau(W_2) = x_1 Z^{-3} = x_2 Z^3 = W_2$ and $W_2^2 = x_2^2 Z^6 = x_1 x_2 = S(t)$, while $Y = w W_2$ gives $W_2^3(w^3 - 3 w) = W_2^2 U(t)$. To confirm equality of the invariant function fields $\F_p(C_3^{\mathrm{quot}}) = \F_p(t, Y)$ and $\F_p(C_6^{\mathrm{quot}}) = \F_p(t, Y, W_2)$ (not merely containment), fix a simple root $\alpha$ of $S(t) = 0$ in $\overline{\F}_p$. By Lemma~\ref{lem:chord_smoothness}(2), $U(\alpha) \ne 0$, so $Y^3 - 3 S(t) Y - S(t) U(t)$ is Eisenstein at $(t - \alpha)$, hence irreducible of degree $3$ over $\overline{\F}_p(t)$; moreover, $S(t)$ has odd valuation $3$ at the unique point of $C_3^{\mathrm{quot}}$ above $t = \alpha$, so adjoining $W_2 = \sqrt{S(t)}$ is irreducible of degree $2$ over $\overline{\F}_p(t, Y)$. Because $[\F_p(C_3) : \F_p(t)] = 6$ and $[\F_p(C_6) : \F_p(t)] = 12$ while $\tau$ has order $2$, the invariant subfields have degrees $3$ and $6$ over $\F_p(t)$, matching $\F_p(t, Y)$ and $\F_p(t, Y, W_2)$ exactly.
+
+For the genera, suppose $a \ne 0$. Let $T_3, -T_3$ be the two geometric points on $E_D$ with $x = 0$. Because $Q \notin \{\calO, \pm T_3\}$, the six points $\{T_3, -T_3, T_3 - Q, -T_3 - Q, \calO, -Q\}$ are pairwise distinct, and $\operatorname{div}(x(P)/x(P + Q)) = (T_3) + (-T_3) - (T_3 - Q) - (-T_3 - Q) + 2(-Q) - 2(\calO)$. In the degree-$6$ Kummer cover $C_6 \to E_D$, the four valuation-$\pm 1$ points have ramification index $6/\gcd(6, 1) = 6$ (fiber size $1$), whereas the two valuation-$\pm 2$ points have ramification index $6/\gcd(6, 2) = 3$ (fiber size $2$), giving ramification degree $4 \cdot 5 + 4 \cdot 2 = 28$ and $2 g(C_6) - 2 = 28 \implies g(C_6) = 15$. In $C_3 \to E_D$, all six points have valuation coprime to $3$, giving ramification degree $6 \cdot 2 = 12$ and $g(C_3) = 7$.
+
+For the $\tau$-quotients, $\iota_Q$ has $4$ fixed points $2 P = -Q$ on $E_D$ (corresponding to the $4$ simple roots of $\Delta(t) = 0$), at each of which $x_1 / x_2 = 1$; on $C_6$, two roots $Z = \pm 1$ are fixed by $Z \mapsto Z^{-1}$ ($8$ fixed points), while on $C_3$, one root $Z_2 = 1$ is fixed ($4$ fixed points). Riemann--Hurwitz gives $g(C_6^{\mathrm{quot}}) = (28 - 8 + 4)/4 = 6$ and $g(C_3^{\mathrm{quot}}) = (12 - 4 + 4)/4 = 3$. Independently on the normalization of~\eqref{eq:C3_C6_models}, Lemma~\ref{lem:chord_smoothness}(2) shows that $C_3^{\mathrm{quot}} \to \PP^1_t$ has total ramification ($e = 3$) over the $2$ roots of $S(t) = 0$ and over $t = \infty$ (where $v_\infty(S U) = -4$), and simple ramification ($e = 2$) over the $4$ roots of $\Delta(t) = 0$, giving $2 g(C_3^{\mathrm{quot}}) - 2 = 3(-2) + (4 + 4 + 2) = 4 \implies g(C_3^{\mathrm{quot}}) = 3$. Pulling back $S(t)$ along $C_3^{\mathrm{quot}} \to \PP^1_t$, the valuation of $S$ is $3$ (odd) at each of the $2$ points above $S = 0$ and $-6$ (even) at the unique point above $t = \infty$. Hence $\pi : C_6^{\mathrm{quot}} \to C_3^{\mathrm{quot}}$ ($W_2^2 = S(t)$) is ramified at exactly $2$ points, confirming $2 g(C_6^{\mathrm{quot}}) - 2 = 2(4) + 2 = 10 \implies g(C_6^{\mathrm{quot}}) = 6$ and $\dim P_Q = 6 - 3 = 3$. The isogeny $\Jac(C_6^{\mathrm{quot}}) \sim_{\F_p} \Jac(C_3^{\mathrm{quot}}) \times P_Q$ follows directly from~\cite{mumford1974prym,kani1989idempotent}.
+
+(2) Partition the summands $P \in E_D(\F_p) \setminus \{\calO, -Q\}$ with $x(P), x(P + Q) \ne 0$ by the finite slope parameter $t \in \F_p$ of the chord $Y = b - t(X - a)$ through $Q$ and $P$ (at $P = Q$ when $b \ne 0$, $-t = 3 a^2 / (2b)$ is the tangent slope; at $t = \infty$, the vertical line $X = a$ meets $E_D$ only at $Q, -Q, \calO$, none of which enters the sum when $b = 0$ since $Q = -Q$). Because $x_1 x_2 = S(t)$, chords with $S(t) = 0$ correspond precisely to the excluded points $x(P) = 0$ or $x(P + Q) = 0$. Fix $t \in \F_p$ with $S(t) \ne 0$ and examine the cubic $g_t(Y) := Y^3 - 3 S(t) Y - S(t) U(t)$ of discriminant $\Disc_Y(g_t) = -27 S(t)^2 \Delta(t)$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $\leg{\Delta(t)}{p} = +1$, the chord meets $E_D(\F_p)$ at a distinct unordered pair $\{P, \iota_Q(P)\}$ with $x_1, x_2 \in \F_p^\times$, contributing $2\operatorname{Re}\chi_6(x_1/x_2)$ to $A_6^{(D)}(Q)$ and $2\operatorname{Re}\chi_3(x_1/x_2)$ to $A_3^{(D)}(Q)$. Since $Y = x_2 Z_2 + x_1 Z_2^{-1}$ bijects the cube roots $Z_2 \in \F_p^\times$ of $x_1/x_2$ with the distinct $\F_p$-roots of $g_t(Y)$ (distinct because $x_1 \ne x_2$), we have $N_3(t) - 1 = 2 = 2\operatorname{Re}\chi_3(x_1/x_2)$ if $x_1/x_2 \in (\F_p^\times)^3$ and $N_3(t) - 1 = -1 = 2\operatorname{Re}\chi_3(x_1/x_2)$ otherwise. Since $\leg{x_1/x_2}{p} = \leg{x_1 x_2}{p} = \leg{S(t)}{p}$, multiplying by $\leg{S(t)}{p}$ yields $\leg{S(t)}{p}(N_3(t) - 1) = 2\operatorname{Re}\chi_6(x_1/x_2)$.
+\item If $\Delta(t) = 0$, then $x_1 = x_2 \in \F_p^\times$ is a single fixed point $P = \iota_Q(P)$ contributing $\chi_6(1) = \chi_3(1) = 1$, while $S(t) = x_1^2$ has $\leg{S(t)}{p} = +1$ and $g_t(Y) = (Y - 2 x_1)(Y + x_1)^2$ has $N_3(t) = 2$ distinct roots in $\F_p$, giving $\leg{S(t)}{p}(N_3(t) - 1) = 1$.
+\item If $\leg{\Delta(t)}{p} = -1$, the chord carries no $\F_p$-rational residual points of $E_D$ (contribution $0$). Because $p \equiv 1 \pmod 6$ implies $\leg{-3}{p} = +1$, we have $\leg{\Disc_Y(g_t)}{p} = \leg{-27 S(t)^2 \Delta(t)}{p} = \leg{\Delta(t)}{p} = -1$. By Stickelberger's parity criterion, Frobenius acts on the three roots of $g_t$ as an odd permutation (a transposition), forcing $N_3(t) = 1$ and hence $N_3(t) - 1 = 0$.
+\end{itemize}
+Summing over all $t \in \F_p$ with $S(t) \ne 0$ proves the right-hand equality of~\eqref{eq:A6_prym_fiber} and the first equality of~\eqref{eq:C6_A3_A6}, because the smooth projective model $C_3^{\mathrm{quot}}(\F_p)$ has $1$ point above $t = \infty$, $1$ point above each $\F_p$-root of $S(t) = 0$, and $N_3(t)$ points above each remaining $t \in \F_p$, so $\#C_3^{\mathrm{quot}}(\F_p) - (p + 1) = \sum_{S(t) \ne 0} (N_3(t) - 1) = A_3^{(D)}(Q)$.
+
+Now count $C_6^{\mathrm{quot}}(\F_p)$ over $C_3^{\mathrm{quot}}(\F_p)$: above $t = \infty$ there are $1 + \leg{a}{p}$ points (since $S(t) \sim a t^2$); above each $\F_p$-root of $S(t) = 0$ there is $1$ ramified point; above each $t \in \F_p$ with $S(t) \ne 0$ there are $(1 + \leg{S(t)}{p}) N_3(t)$ points. Subtracting $\#C_3^{\mathrm{quot}}(\F_p)$ yields
+\[
+  \#C_6^{\mathrm{quot}}(\F_p) - \#C_3^{\mathrm{quot}}(\F_p)
+  \;=\; \leg{a}{p} + \sum_{\substack{t \in \F_p \\ S(t) \ne 0}} \leg{S(t)}{p}\, N_3(t).
+\]
+Because $S(t) = a t^2 + 2 b t + a^2$ is a nondegenerate quadratic ($\Disc_t(S) = 4 D \ne 0$), we have $\leg{a}{p} + \sum_{t \in \F_p} \leg{S(t)}{p} = 0$, so the boundary term $\leg{a}{p}$ cancels the positive sum $+\sum_{S(t) \ne 0} \leg{S(t)}{p}$ identically (replacing $+\leg{a}{p}$ by $-\sum_{S(t) \ne 0} \leg{S(t)}{p}$), yielding $\#C_6^{\mathrm{quot}}(\F_p) - \#C_3^{\mathrm{quot}}(\F_p) = \sum_{S(t) \ne 0} \leg{S(t)}{p}(N_3(t) - 1) = A_6^{(D)}(Q)$, proving~\eqref{eq:C6_A3_A6} and $-\Tr(\Frob_p \mid H^1_{\mathrm{\acute et}}(P_Q, \Q_\ell)) = \#C_6^{\mathrm{quot}}(\F_p) - \#C_3^{\mathrm{quot}}(\F_p) = A_6^{(D)}(Q)$. The exact same argument applies over $\F_{p^r}$ for every $r \ge 1$.
+
+(3) When $Q = (0, b)$ ($a = 0, b^2 = D$), the fiber-by-fiber proof of part~(2) still holds verbatim on $t \in \F_p^\times$ ($S(t) = 2 b t \ne 0$, $U(t) = t^2$, with $t = 0$ giving $S(0) = 0$ and $t = \infty$ giving the vertical line $X = 0$ through $Q, -Q, \calO$). For $t \in \F_p^\times$, $Y = 0$ is never a root of $Y^3 - 6 b t Y - 2 b t^3 = 0$, so setting $\mu = Y/t \in \F_p^\times$ bijects roots $(t, Y)$ with $\mu \in \F_p^\times$ satisfying $\mu^3 \ne 2 b$ via $t = \frac{6 b \mu}{\mu^3 - 2 b}$. Using $\sum_{t \in \F_p^\times} \leg{2 b t}{p} = 0$ and Lemma~\ref{lem:chord_smoothness}(4) ($X = -6 b / \mu$ bijecting $\F_p^\times \to \F_p^\times$),
+\begin{align*}
+  A_6^{(D)}\bigl((0, b)\bigr)
+  &\;=\; \sum_{t \in \F_p^\times} \leg{2 b t}{p} N_3(t)
+  \;=\; \sum_{\mu \in \F_p^\times} \leg{3 \mu (\mu^3 - 2 b)}{p} \\
+  &\;=\; \sum_{X \in \F_p^\times} \leg{X^3 + 108 D}{p}
+  \;=\; -a_p\bigl(E_{108 D}\bigr) - \leg{3}{p},
+\end{align*}
+since at $X = 0$, $\leg{108 D}{p} = \leg{108 b^2}{p} = \leg{3}{p}$.
+\end{proof}
+
+Although $2$-torsion shifts $Q = (a, 0)$ ($b = 0, a^3 = -D$) lie inside the smooth $a \ne 0$ locus of Theorem~\ref{thm:prym_tower}, their extra symmetry forces every $2$-torsion Prym threefold to split geometrically:
+
+\begin{proposition}[Geometric Splitting on the $2$-Torsion Stratum $b = 0$]
+\label{prop:two_torsion_split}
+Let $p = 6k + 1$ ($k \ge 1$) be prime and let $Q = (a, 0) \in E_D(\F_p)[2] \setminus \{\calO\}$ ($a^3 = -D$). Then $U(t) = t^2 - a$ and $S(t) = a(t^2 + a)$ are even in $t$, and the involution
+\[
+  \rho \;:\; (t, Y, W_2) \;\longmapsto\; (-t, Y, W_2)
+\]
+acts on the smooth projective curves $C_3^{\mathrm{quot}}$ and $C_6^{\mathrm{quot}}$ commuting with the covering involution $\sigma : (t, Y, W_2) \mapsto (t, Y, -W_2)$. The quotients satisfy $g(C_3^{\mathrm{quot}} / \langle \rho \rangle) = 1$ and $g(C_6^{\mathrm{quot}} / \langle \rho \rangle) = 2$, inducing an $\F_p$-isogeny
+\[
+  P_Q \;\sim_{\F_p}\; E_Q^+ \times A_Q^-
+\]
+where $E_Q^+ := \Prym\bigl((C_6^{\mathrm{quot}} / \langle \rho \rangle) / (C_3^{\mathrm{quot}} / \langle \rho \rangle)\bigr)$ is an elliptic curve and $A_Q^-$ is an abelian surface. In particular, no $2$-torsion Prym threefold $P_{(a, 0)}$ is simple over $\F_p$ or $\overline{\F}_p$.
+\end{proposition}
+
+\begin{proof}
+Since $U(-t) = U(t)$ and $S(-t) = S(t)$, $\rho$ is well-defined over $\F_p$ and commutes with $\sigma$. On $C_3^{\mathrm{quot}}$ ($g = 3$), the points fixed by $\rho$ lie above $t = 0$ (where $Y^3 - 3 a^2 Y + a^3 = 0$ has discriminant $81 a^6 \ne 0$, giving $3$ distinct points) and above $t = \infty$ (the unique totally ramified point), giving $4$ fixed points total; Riemann--Hurwitz yields $2 \cdot 3 - 2 = 2(2 g(C_3^{\mathrm{quot}}/\langle\rho\rangle) - 2) + 4$, hence $g(C_3^{\mathrm{quot}}/\langle\rho\rangle) = 1$. On $C_6^{\mathrm{quot}}$ ($g = 6$), $S(0) = a^2$ is a nonzero square, so the $3$ points over $t = 0$ split into $6$ points fixed by $\rho$ ($W_2 = \pm a$); at $t = \infty$, $W_2 / t$ takes values $\pm\sqrt{a}$ on the two unramified points, so $\rho$ maps $W_2 / t \mapsto -W_2 / t$ and exchanges them (whereas above $S(t) = 0$, $t = \pm\sqrt{-a}$ are exchanged). Thus $\rho$ has exactly $6$ fixed points on $C_6^{\mathrm{quot}}$, giving $2 \cdot 6 - 2 = 2(2 g(C_6^{\mathrm{quot}}/\langle\rho\rangle) - 2) + 6 \implies g(C_6^{\mathrm{quot}}/\langle\rho\rangle) = 2$. By Kani--Rosen~\cite{kani1989idempotent}, the commuting involutions $\sigma, \rho$ decompose $P_Q = \ker^0(\pi_*)$ up to $\F_p$-isogeny into its $\rho$-invariant elliptic factor $E_Q^+ = \Prym((C_6^{\mathrm{quot}}/\langle\rho\rangle)/(C_3^{\mathrm{quot}}/\langle\rho\rangle))$ of dimension $2 - 1 = 1$ and the complementary $2$-dimensional $\rho$-anti-invariant abelian surface $A_Q^-$.
+\end{proof}
+
+As concrete numerical illustrations verified in Gate~3 of \texttt{verify\ub sextic\ub prym\ub lucas\ub odes.py}, on $E_1 : Y^2 = X^3 + 1$ the $2$-torsion shift $Q = (18, 0)$ at $p = 19$ yields $L(P_Q, T) = (1 + T + 19 T^2)(1 + 5 T + 26 T^2 + 95 T^3 + 361 T^4)$, while $Q = (30, 0)$ at $p = 31$ splits further into $(1 + 3 T + 31 T^2)(1 - 4 T + 31 T^2)^2$.
+
+\section{Weyl Galois Maximality and Certified Absolutely Simple Threefolds}
+\label{sec:weyl_hz}
+
+Away from the $2$-torsion splitting locus $b = 0$ and the $a = 0$ degeneration, we now give a clean Galois-theoretic absolute-simplicity criterion for $3$-dimensional abelian varieties over $\F_p$ (valid for both ordinary and non-ordinary threefolds) and certify $15$ explicit absolutely simple Prym threefolds on $E_7 : Y^2 = X^3 + 7$.
+
+For any $a \ne 0$, write the Frobenius $L$-polynomial of $P_Q$ as
+\begin{equation}
+\label{eq:L_PQ_def}
+  L(P_Q, T) \;=\; 1 + e_1 T + e_2 T^2 + e_3 T^3 + p e_2 T^4 + p^2 e_1 T^5 + p^3 T^6 \;=\; \prod_{i=1}^6 (1 - \alpha_i T) \;\in\; \Z[T],
+\end{equation}
+whose coefficients are determined uniquely from the first three extension traces $t_r := \Tr(\Frob_{p^r} \mid H^1_{\mathrm{\acute et}}(P_Q, \Q_\ell)) = -A_{6, p^r}^{(D)}(Q)$ ($r = 1, 2, 3$) by Newton's identities:
+\begin{equation}
+\label{eq:newton_e123}
+  e_1 \;=\; -t_1, \qquad
+  e_2 \;=\; \frac{t_1^2 - t_2}{2}, \qquad
+  e_3 \;=\; \frac{-t_1^3 + 3 t_1 t_2 - 2 t_3}{6}.
+\end{equation}
+Setting $U := p T^2 + 1$, the exact reciprocal cubic resolvent identity
+\begin{equation}
+\label{eq:cubic_resolvent}
+  L(P_Q, T) \;=\; U^3 + e_1 T U^2 + (e_2 - 3p) T^2 U + (e_3 - 2 p e_1) T^3
+\end{equation}
+shows that the three real traces $\beta_j := \alpha_j + \bar{\alpha}_j = \alpha_j + p / \alpha_j$ ($j = 1, 2, 3$) are the roots of $g_{\mathrm{real}}(X) := X^3 + e_1 X^2 + (e_2 - 3p) X + (e_3 - 2 p e_1)$, with product $\beta_1 \beta_2 \beta_3 = -(e_3 - 2 p e_1)$.
+
+\begin{theorem}[$W(C_3)$ Absolute-Simplicity Criterion and $15$ Certified Threefolds on $E_7$]
+\label{thm:weyl_hz}
+Let $P_Q$ be a $3$-dimensional abelian variety over $\F_p$ with Frobenius $L$-polynomial $L(P_Q, T)$ of the form~\eqref{eq:L_PQ_def}, and let $\pi$ be a root of the reciprocal characteristic polynomial $f(Y) = Y^6 L(P_Q, Y^{-1})$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unconditional $W(C_3)$ absolute-simplicity criterion (cf.~\cite[Remark~2.12(1)]{chaioort2012abelian}):} Suppose $L(P_Q, T)$ is irreducible over $\Q$ with full hyperoctahedral Weyl Galois group $\Gal_{\Q}(L) \cong W(C_3) \cong (\Z/2\Z)^3 \rtimes S_3$ (order $48$). Then $\Q(\pi^m) = \Q(\pi)$ for every integer $m \ge 1$, and consequently $P_Q$ is \emph{absolutely simple} (simple over $\overline{\F}_p$) without any assumption on ordinarity or $p$-adic valuations. Moreover, the single-pair flip $\sigma_1 \in \Gal(M / \Q(\pi^m))$ also forces the independent elementary arithmetic obstruction
+\begin{equation}
+\label{eq:p2_ndiv}
+  p^2 \;\mid\; (e_3 - 2 p e_1),
+\end{equation}
+so $p^2 \nmid (e_3 - 2 p e_1)$ independently rules out $\sigma_1 \in \Gal(M / \Q(\pi^m))$.
+\item \emph{Certified witnesses on $E_7 : Y^2 = X^3 + 7$:} Across $p \in \{19, 31, 37, 43\}$, the $15$ shifts $Q = (a, b) \in E_7(\F_p)$ listed in Table~\ref{tab:15_witnesses} all have irreducible degree-$6$ Frobenius polynomials $L(P_Q, T)$ with $|\Gal_{\Q}(L)| = 48$ (each witnessed both by exact Galois computation and by three auxiliary primes exhibiting cycle types $(6)$, $(2, 1, 1, 1, 1)$, and $(4, 1, 1)$) and satisfy $p^2 \nmid (e_3 - 2 p e_1)$. Hence all $15$ Prym threefolds $P_Q$ are absolutely simple over $\overline{\F}_p$. Fourteen are ordinary ($p$-rank $3$), while $p = 37, Q = (3, 16)$ is almost-ordinary ($p$-rank $2$, with $e_3 = 111 = 3 \cdot 37$ and $e_3 - 2 p e_1 = 259 = 7 \cdot 37$). In all $15$ cases (including $p$-rank $2$), all local Brauer invariants vanish and the geometric endomorphism algebra is the sextic CM field $\End^0_{\overline{\F}_p}(P_Q) = \Q(\pi)$ ($[\Q(\pi):\Q] = 6$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $M / \Q$ be the splitting field of $f(Y)$ with Galois group $G = \Gal(M / \Q) \cong W(C_3)$ acting faithfully on the three conjugate pairs $\{(\alpha_1, \bar{\alpha}_1), (\alpha_2, \bar{\alpha}_2), (\alpha_3, \bar{\alpha}_3)\}$ with $\alpha_1 = \pi$. Because $f(Y)$ is irreducible of degree $6$, $P_Q$ is $\F_p$-simple by Honda--Tate theory~\cite{tate1966endomorphisms,honda1968isogeny,waterhouse1969abelian}. By the sufficient direction of Howe--Zhu~\cite[Proposition~3(2)]{howe2002existence} (which requires no ordinarity hypothesis), if $\Q(\pi^m) = \Q(\pi)$ for every $m \ge 1$, then $P_Q$ is geometrically simple.
+
+Suppose for contradiction that $\Q(\pi^m) \subsetneq \Q(\pi)$ for some $m \ge 1$. Let $H := \Gal(M / \Q(\pi))$ (the point stabilizer of $\alpha_1$, of order $8$) and $H' := \Gal(M / \Q(\pi^m)) \supsetneq H$. Let $\sigma_1 \in W(C_3)$ denote the single-pair sign-flip involution swapping $\alpha_1 \leftrightarrow \bar{\alpha}_1$ while fixing $\alpha_2, \bar{\alpha}_2, \alpha_3, \bar{\alpha}_3$. As a $g = 3$ specialization of the Weyl CM subfield classification of Chai--Oort~\cite[Remark~2.12(1)]{chaioort2012abelian}, \emph{every} subgroup $H' \le W(C_3)$ strictly containing $H$ contains $\sigma_1$: explicitly, for every $g \in W(C_3) \setminus H$, if $g(\alpha_1) = \bar{\alpha}_1$ then $g \in \sigma_1 H$ so $h g = \sigma_1$ for some $h \in H$, whereas if $g(\alpha_1) \in \{\alpha_j, \bar{\alpha}_j\}$ for $j \in \{2, 3\}$ then the single-pair flip $\sigma_j \in H$ satisfies $g^{-1} \sigma_j g = \sigma_1 \in H'$ (directly checked over all $48$ elements of $W(C_3)$ in \texttt{WeylGaloisAndHoweZhuSimplicity.lean}).
+
+Thus $\sigma_1 \in H' = \Gal(M / \Q(\pi^m))$, forcing $\bar{\pi}^m = \sigma_1(\pi^m) = \pi^m$, i.e., $(\pi^2 / p)^m = 1$. Hence $\pi = \sqrt{p}\, \zeta$ for a root of unity $\zeta$ (a $2m$-th root of unity). Consequently the splitting field $M$ of $f(Y)$ is contained in the compositum $\Q(\sqrt{p}, \zeta_{2m})$, which is an \emph{abelian} extension of $\Q$, contradicting that $\Gal(M / \Q) \cong W(C_3)$ is non-abelian! Therefore $\Q(\pi^m) = \Q(\pi)$ for all $m \ge 1$, and $P_Q$ is absolutely simple.
+
+Independently of the abelian-extension contradiction, $\pi / \bar{\pi} = \pi^2 / p \in \mu_\infty$ transports via transitivity of $G = \Gal(M / \Q)$ on the six roots of $f(Y)$ to $\alpha_j^2 / p \in \mu_\infty$ for every $j \in \{1, 2, 3\}$. Under any fixed extension $v_p$ of the $p$-adic valuation (normalized by $v_p(p) = 1$) to $M$, this forces $v_p(\alpha_j) = v_p(\bar{\alpha}_j) = 1/2$ for all $j = 1, 2, 3$, so $v_p(\beta_j) = v_p(\alpha_j + \bar{\alpha}_j) \ge 1/2$ and hence $2 v_p(\beta_1 \beta_2 \beta_3) = \sum_{j=1}^3 2 v_p(\beta_j) \ge 3$. Since $\beta_1 \beta_2 \beta_3 = -(e_3 - 2 p e_1) \in \Z$, its valuation $v_{\mathrm{int}} := v_p(e_3 - 2 p e_1) \in \Z_{\ge 0}$ satisfies $2 v_{\mathrm{int}} \ge 3 \implies v_{\mathrm{int}} \ge 2$, proving~\eqref{eq:p2_ndiv}.
+
+(2) Gate~3 of \texttt{verifiers\slb verify\ub sextic\ub prym\ub lucas\ub odes.py} computes the traces $t_1, t_2, t_3$ over $\F_p, \F_{p^2}, \F_{p^3}$ via~\eqref{eq:A6_prym_fiber}, reconstructs $L(P_Q, T)$ via~\eqref{eq:newton_e123}, certifies irreducibility over $\Q$ and $|\Gal_{\Q}(L)| = 48$ both via SymPy's Galois group routine and by checking the three squarefree modular factorization cycle types $(6)$, $(2, 1, 1, 1, 1)$, and $(4, 1, 1)$ at the auxiliary primes listed in Table~\ref{tab:15_witnesses} (inside $W(C_3) \cong (\Z/2\Z)^3 \rtimes S_3$, a $6$-cycle gives transitivity, a transposition $(2, 1^4)$ together with transitivity generates the full sign kernel $(\Z/2\Z)^3$, and a $4$-cycle $(4, 1^2)$ projects to a transposition in $S_3$, which together with the $3$-cycle from the cube of the $6$-cycle generates all of $S_3$, certifying order $48$). Gate~3 also checks $p^2 \nmid (e_3 - 2 p e_1)$ and directly checks that $\operatorname{charpoly}(\pi^m) = \Res_Y(f(Y), X - Y^m)$ stays irreducible of degree $6$ for $m = 1, \dots, 12$ ($180/180$ checks).
+
+By Tate's endomorphism theorem and Honda--Tate local Brauer invariant theory~\cite{tate1966endomorphisms,tate1971classes}, the Brauer invariant of $\End^0_{\F_p}(P_Q)$ at a place $v \mid p$ of $K = \Q(\pi)$ equals $\frac{v(\pi)}{v(p)} [K_v : \Q_p] \pmod 1$ (and vanishes at all places $v \nmid p$). For the $14$ ordinary ($p$-rank $3$) witnesses, $v(\pi)/v(p) \in \{0, 1\}$, so all invariants vanish. For the $p$-rank $2$ witness at $p = 37, Q = (3, 16)$ ($L(T) = 1 - 2 T - 14 T^2 + 111 T^3 - 518 T^4 - 2738 T^5 + 50653 T^6$), the $37$-adic Newton polygon has vertices $(0, 0), (2, 0), (4, 1), (6, 3)$: slopes $0$ (length $2$), $1/2$ (length $2$, with $(3, 1)$ strictly above the segment), and $1$ (length $2$). Because a linear factor over $\Q_{37}$ cannot have half-integral slope, the middle factor is an irreducible quadratic over $\Q_{37}$, giving $[K_v : \Q_{37}] = 2$ and Brauer invariant $\frac{1}{2} \cdot 2 = 1 \equiv 0 \pmod 1$. Thus $\End^0_{\F_p}(P_Q) = \Q(\pi)$ in all $15$ cases, and since $\Q(\pi^m) = \Q(\pi)$ for all $m \ge 1$ (and the local degrees $[K_v : \Q_p]$ are unchanged while the invariants remain $0$), $\End^0_{\overline{\F}_p}(P_Q) = \Q(\pi)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrrrrrc@{}}
+\toprule
+$p$ & $Q = (a, b)$ & $A_6^{(7)}(Q)$ & $(t_1, t_2, t_3)$ & $e_1$ & $e_2$ & $e_3$ & $e_3 - 2 p e_1$ & $p$-rank & $|\Gal|$ & Aux.\ primes $((6), (2,1^4), (4,1^2))$ \\
+\midrule
+$19$ & $(8, 5)$   & $0$  & $(0, -60, -105)$  & $0$  & $30$  & $35$   & $35$   & $3$ & $48$ & $2,\, 157,\, 11$ \\
+$31$ & $(1, 15)$  & $-2$ & $(2, 12, -52)$    & $-2$ & $-4$  & $28$   & $152$  & $3$ & $48$ & $23,\, 191,\, 37$ \\
+$31$ & $(4, 3)$   & $-2$ & $(2, -120, 38)$   & $-2$ & $62$  & $-134$ & $-10$  & $3$ & $48$ & $29,\, 499,\, 5$ \\
+$31$ & $(11, 6)$  & $-3$ & $(3, 23, 108)$    & $-3$ & $-7$  & $-6$   & $180$  & $3$ & $48$ & $7,\, 13,\, 59$ \\
+$37$ & $(3, 16)$  & $-2$ & $(2, 32, -241)$   & $-2$ & $-14$ & $111$  & $259$  & $2$ & $48$ & $2,\, 19,\, 53$ \\
+$37$ & $(5, 13)$  & $6$  & $(-6, -84, -168)$ & $6$  & $60$  & $344$  & $-100$ & $3$ & $48$ & $19,\, 107,\, 29$ \\
+$37$ & $(6, 1)$   & $-2$ & $(2, -2, -694)$   & $-2$ & $3$   & $228$  & $376$  & $3$ & $48$ & $7,\, 131,\, 23$ \\
+$37$ & $(9, 12)$  & $2$  & $(-2, -32, -746)$ & $2$  & $18$  & $282$  & $134$  & $3$ & $48$ & $23,\, 19,\, 71$ \\
+$37$ & $(17, 6)$  & $-2$ & $(2, -16, -670)$  & $-2$ & $10$  & $206$  & $354$  & $3$ & $48$ & $11,\, 127,\, 5$ \\
+$37$ & $(18, 17)$ & $2$  & $(-2, -52, -272)$ & $2$  & $28$  & $144$  & $-4$   & $3$ & $48$ & $17,\, 59,\, 53$ \\
+$43$ & $(2, 12)$  & $-1$ & $(1, 15, 16)$     & $-1$ & $-7$  & $2$    & $88$   & $3$ & $48$ & $7,\, 181,\, 11$ \\
+$43$ & $(7, 7)$   & $0$  & $(0, -98, -480)$  & $0$  & $49$  & $160$  & $160$  & $3$ & $48$ & $59,\, 29,\, 109$ \\
+$43$ & $(13, 21)$ & $-2$ & $(2, -16, -556)$  & $-2$ & $10$  & $168$  & $340$  & $3$ & $48$ & $29,\, 383,\, 11$ \\
+$43$ & $(20, 3)$  & $4$  & $(-4, -98, 116)$  & $4$  & $57$  & $168$  & $-176$ & $3$ & $48$ & $19,\, 61,\, 11$ \\
+$43$ & $(21, 18)$ & $-6$ & $(6, -26, -474)$  & $-6$ & $31$  & $44$   & $560$  & $3$ & $48$ & $13,\, 223,\, 107$ \\
+\bottomrule
+\end{tabular}
+\caption{All $15$ reconstructed Frobenius $L$-polynomials $L(P_Q, T) = 1 + e_1 T + e_2 T^2 + e_3 T^3 + p e_2 T^4 + p^2 e_1 T^5 + p^3 T^6$ on $E_7 : Y^2 = X^3 + 7$ across $p \in \{19, 31, 37, 43\}$. The final column lists explicit squarefree auxiliary primes exhibiting cycle types $(6)$, $(2, 1, 1, 1, 1)$, and $(4, 1, 1)$, certifying $|\Gal_{\Q}(L)| = 48$ and hence absolute simplicity with $\End^0_{\overline{\F}_p}(P_Q) = \Q(\pi)$ ($14$ ordinary $p$-rank $3$, plus $1$ almost-ordinary $p$-rank $2$ at $p = 37, Q = (3, 16)$).}
+\label{tab:15_witnesses}
+\end{table}
+
+\section{Cardano--Lucas Differential Systems and Fixed-Precision \texorpdfstring{$\Z/p^4\Z$}{Z/p4Z} BGS Recovery}
+\label{sec:lucas_bgs}
+
+We now construct denominator-free integer polynomials representing the twisted fiber terms $\leg{S(t)}{p}(N_3(t) - 1)$ modulo $p$, prove their exact $2 \times 2$ polynomial differential system in $\Z[a, b, t]$, and derive the $14 \times 14$ lifted $\Z/p^4\Z$ Bostan--Gaudry--Schost solver.
+
+For indeterminates $(U, S)$, recall the classical Lucas sequences~\cite{lucas1878theorie} defined recursively by
+\begin{equation}
+\label{eq:lucas_def}
+  V_0 = 2,\;\; V_1 = U,\;\; V_{n+2} = U V_{n+1} - S V_n, \qquad
+  U_0 = 0,\;\; U_1 = 1,\;\; U_{n+2} = U U_{n+1} - S U_n,
+\end{equation}
+so that if $g_1, g_2$ are the roots of $g^2 - U g + S = 0$ with $(g_1 - g_2)^2 = \Delta = U^2 - 4 S$, then $V_n(U, S) = g_1^n + g_2^n$ and $U_n(U, S) = (g_1^n - g_2^n)/(g_1 - g_2)$. Substituting $U(t) = t^2 - a$, $S(t) = a t^2 + 2 b t + a^2$, and $\Delta(t) = U(t)^2 - 4 S(t)$, define for every integer $k \ge 1$ the four polynomials in $\Z[a, b, t]$:
+\begin{equation}
+\label{eq:AB_pm_def}
+\begin{aligned}
+  A_+(t) &\;:=\; S(t)^{5k} V_{2k}\bigl(U(t), S(t)\bigr), &
+  A_-(t) &\;:=\; S(t)^{5k} \Delta(t)\, U_{2k}\bigl(U(t), S(t)\bigr), \\
+  B_+(t) &\;:=\; \Delta(t)^{3k} A_+(t), &
+  B_-(t) &\;:=\; \Delta(t)^{3k} A_-(t).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Pointwise Cardano--Lucas Congruence and Exact Characteristic-$0$ $2 \times 2$ ODEs]
+\label{thm:lucas_odes}
+Let $p = 6k + 1$ ($k \ge 1$) be prime, $D \in \F_p^\times$, and $Q = (a, b) \in E_D(\F_p) \setminus \{\calO\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact pointwise mod-$p$ fiber congruence:} For every $t \in \F_p$,
+\begin{equation}
+\label{eq:pointwise_lucas}
+  \frac{1}{2}\bigl(A_+(t) + B_+(t)\bigr) \;\equiv\;
+  \begin{cases}
+    \leg{S(t)}{p}\bigl(N_3(t) - 1\bigr) \pmod p & \text{if } S(t) \ne 0, \\
+    0 \pmod p & \text{if } S(t) = 0.
+  \end{cases}
+\end{equation}
+Uniformly across all shifts, $\deg_t(A_+) \le 14k < 3(p - 1)$ and $\deg_t(B_+) \le 26k < 5(p - 1)$ (with exact degrees $14k, 26k$ when $a \ne 0$ and $9k, 21k$ when $a = 0$). Summing over $t \in \F_p$ yields
+\begin{equation}
+\label{eq:A6_modp_coeffs}
+  A_6^{(D)}(Q) \;\equiv\; -\frac{1}{2}\Bigl([t^{p-1}] A_+ + [t^{2(p-1)}] A_+ + \sum_{j=1}^{4} [t^{j(p-1)}] B_+\Bigr) \pmod p.
+\end{equation}
+\item \emph{Universal characteristic-$0$ $2 \times 2$ differential systems:} Let $W(t) := a t^3 + 3 b t^2 + 3 a^2 t + a b$. In the polynomial ring $\Z[a, b, t]$ with formal derivation ${}' = \frac{d}{dt}$ (and more generally in any commutative differential ring $(R, \partial)$ for elements $a, b, t \in R$ satisfying $\partial a = \partial b = 0$ and $\partial t = 1$), the Wronskian satisfies $2 U' S - U S' = 2 W$, and for every integer $k \ge 1$:
+\begin{align}
+\label{eq:ode_A}
+  2 S \Delta\, A_+' &\;=\; 12 k S' \Delta\, A_+ \;+\; 4 k W\, A_-, \notag \\
+  2 S \Delta\, A_-' &\;=\; (12 k S' \Delta + S \Delta')\, A_- \;+\; 4 k W \Delta\, A_+, \\
+\label{eq:ode_B}
+  2 S \Delta\, B_+' &\;=\; (12 k S' \Delta + 6 k S \Delta')\, B_+ \;+\; 4 k W\, B_-, \notag \\
+  2 S \Delta\, B_-' &\;=\; \bigl(12 k S' \Delta + (6 k + 1) S \Delta'\bigr)\, B_- \;+\; 4 k W \Delta\, B_+.
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $S(t) = 0$, then $S(t)^{5k} = 0$ kills both $A_+(t)$ and $B_+(t)$. Assume $S(t) \ne 0$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $\leg{\Delta(t)}{p} = -1$, then $\Delta(t)^{3k} = \Delta(t)^{(p-1)/2} \equiv -1 \pmod p$, so $B_+(t) \equiv -A_+(t)$ and $\frac{1}{2}(A_+(t) + B_+(t)) \equiv 0 = \leg{S(t)}{p}(N_3(t) - 1) \pmod p$ (since $N_3(t) = 1$ by the proof of Theorem~\ref{thm:prym_tower}(2)).
+\item If $\Delta(t) = 0$, then $g_1 = g_2 = U/2$ with $S = g_1^2 \ne 0$, so $B_+(t) = 0$, $V_{2k}(U, S) = 2 g_1^{2k}$, and $A_+(t) = 2 g_1^{12k} = 2 S^{p-1} \equiv 2 \pmod p$, whence $\frac{1}{2}(A_+ + B_+) \equiv 1 = (+1)(2 - 1) \pmod p$.
+\item If $\leg{\Delta(t)}{p} = +1$, then $\Delta(t)^{3k} \equiv +1 \pmod p$ (so $\frac{1}{2}(A_+ + B_+) \equiv A_+(t) \pmod p$) and $g_1, g_2 \in \F_p^\times$ are the distinct roots $x_1, x_2$ of $x^2 - U x + S = 0$. Since $p - 1 = 6k$, Fermat's Little Theorem gives $g_1^{6k} \equiv g_2^{6k} \equiv 1 \pmod p$, whence
+\[
+  A_+(t) \;=\; (g_1 g_2)^{5k}(g_1^{2k} + g_2^{2k}) \;=\; g_1^{7k} g_2^{5k} + g_1^{5k} g_2^{7k} \;\equiv\; (g_1 / g_2)^k + (g_2 / g_1)^k \pmod p.
+\]
+Setting $\eta := (g_1 / g_2)^k \in \F_p^\times$ (so $\eta^6 = 1$): if $\eta = 1$ ($x_1/x_2$ a $6$-th power), $\eta + \eta^{-1} = 2 = (+1)(3 - 1)$; if $\eta = -1$ (cube, nonsquare), $\eta + \eta^{-1} = -2 = (-1)(3 - 1)$; if $\eta^2 + \eta + 1 = 0$ (square, noncube), $\eta + \eta^{-1} = -1 = (+1)(0 - 1)$; if $\eta^2 - \eta + 1 = 0$ (nonsquare, noncube), $\eta + \eta^{-1} = 1 = (-1)(0 - 1)$. In all four cases $A_+(t) \equiv \leg{S(t)}{p}(N_3(t) - 1) \pmod p$.
+\end{itemize}
+Since $\deg_t(U) = 2$, $\deg_t(\Delta) = 4$, and $\deg_t(S) = 2$ for $a \ne 0$ (resp.\ $\deg_t(S) = 1$ for $a = 0$), we obtain $\deg_t(V_{2k}(U, S)) = 4k$, hence $\deg_t(A_+) = 14k$ and $\deg_t(B_+) = 26k$ when $a \ne 0$, and $\deg_t(A_+) = 9k$, $\deg_t(B_+) = 21k$ when $a = 0$; in both cases $\deg_t(A_+) < 18k = 3(p - 1)$ and $\deg_t(B_+) < 30k = 5(p - 1)$. Using $\sum_{t \in \F_p} t^e \equiv -1 \pmod p$ for $e > 0$ divisible by $p - 1$ (and $0$ otherwise) gives~\eqref{eq:A6_modp_coeffs}.
+
+(2) In any commutative differential ring $(R, \partial)$, two-step induction on $n \ge 0$ (with zero divisions) proves the Lucas algebraic cross-laws $V_{n+1} + 2 S U_n = U U_{n+1}$ and $\Delta U_{n+1} + 2 S V_n = U V_{n+1}$ (\texttt{CardanoWronskianAndLucasCross.lean}), and from those cross-laws proves the differential laws (\texttt{InductiveLucasDifferentialLaws.lean})
+\[
+  2 S V_n' \;=\; n S' V_n + n (2 U' S - U S') U_n, \qquad
+  2 S \Delta U_n' \;=\; (n S' \Delta - S \Delta') U_n + n (2 U' S - U S') V_n.
+\]
+Under $\partial a = \partial b = 0$ and $\partial t = 1$, direct differentiation gives $U' = 2 t$, $S' = 2 a t + 2 b$, and $2 U' S - U S' = 2 W$. Setting $n = 2k$ and applying the Leibniz product rule to $A_+ = S^{5k} V_{2k}$, $A_- = S^{5k} \Delta U_{2k}$, $B_+ = \Delta^{3k} A_+$, and $B_- = \Delta^{3k} A_-$ yields~\eqref{eq:ode_A}--\eqref{eq:ode_B} directly (formalized in \texttt{Parameterized\allowbreak{}Crystalline\allowbreak{}Recurrence.lean}).
+\end{proof}
+
+\begin{theorem}[Fixed-Precision $\Z/p^4\Z$ Pole Crossing and $14 \times 14$ BGS Signed Recovery]
+\label{thm:lifted_bgs}
+Let $p = 6k + 1$ ($k \ge 1$) be prime, $D \in \F_p^\times$, and $Q = (a, b) \in E_D(\F_p)$ with $a \not\equiv 0 \pmod p$. Write $2 S(t)\Delta(t) = \sum_{j=0}^6 L_j t^j$, noting that $L_0 = 2 S(0)\Delta(0) = -6 a^4 \in \Z_p^\times$ is a $p$-adic unit. Let $A_\pm(t) = \sum_{n \ge 0} \alpha_n^\pm t^n$ and $B_\pm(t) = \sum_{n \ge 0} \beta_n^\pm t^n$ in $\Z[t]$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $14$-dimensional companion recurrence with guaranteed numerator $p$-divisibility:} Comparing $[t^{n-1}]$ in~\eqref{eq:ode_A} (resp.~\eqref{eq:ode_B}) gives an order-$8$ (in $\alpha_n^+$ or $\beta_n^+$) coupled with order-$6$ (in $\alpha_n^-$ or $\beta_n^-$) linear recurrence
+\begin{equation}
+\label{eq:14x14_step}
+  n\, L_0\, v_n \;=\; M(n)\, v_{n - 1} \qquad (n \ge 1),
+\end{equation}
+for the $14$-component state vector $v_n \in \Z^{14}$ and an explicit $14 \times 14$ matrix $M(n)$ with linear-in-$n$ entries over $\Z$. Because $\alpha_n^\pm, \beta_n^\pm \in \Z$, the two updated coordinates of $M(n) v_{n-1}$ are \emph{unconditionally divisible by $p$} (with $v_p \ge 1$) at every pole $n \in \{p, 2p, 3p\}$, whereas the denominator $n L_0$ has $p$-adic valuation exactly $1$.
+\item \emph{Precision schedule and $\widetilde{O}(p^{1/2})$ BGS complexity:} Starting from the exact initial vectors $(v_0^{(A)} \bmod p^2,\; v_0^{(B)} \bmod p^4)$ computed via $O(\log k)$ binary matrix exponentiation of $(V_{2k}(-a, a^2), U_{2k}(-a, a^2))$:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{Pass~$A$} advances~\eqref{eq:14x14_step} over $\Z/p^2\Z$ to $n = p - 1$, divides the $p$-divisible numerator by $p$ at $n = p$ (dropping to $\Z/p\Z$), and advances over $\Z/p\Z$ to $n = 2(p - 1)$, yielding $[t^{p-1}] A_+$ and $[t^{2(p-1)}] A_+ \bmod p$.
+  \item \emph{Pass~$B$} advances~\eqref{eq:14x14_step} over $\Z/p^4\Z \to \Z/p^3\Z \to \Z/p^2\Z \to \Z/p\Z$ across the three poles $n = p, 2p, 3p$, yielding $[t^{j(p-1)}] B_+ \bmod p$ for $j = 1, 2, 3, 4$.
+  \end{itemize}
+Evaluating the four pole-free segments $[1, p - 1], [p + 1, 2p - 1], [2p + 1, 3p - 1], [3p + 1, 4(p - 1)]$ by Bostan--Gaudry--Schost baby-step/giant-step shift evaluation~\cite[Theorem~14 and Section~8]{bostan2007linear} over $\Z/p^r\Z$ ($r \le 4$) computes $A_6^{(D)}(Q) \bmod p$ in $\widetilde{O}(p^{1/2})$ bit operations and $\widetilde{O}(p^{1/2})$ space.
+\item \emph{Unconditional signed recovery for $p > 144$:} Since $|A_6^{(D)}(Q)| \le 6\sqrt{p}$ (Theorem~\ref{thm:prym_tower}(2)), the centered lift in $(-p/2, p/2)$ recovers the exact signed integer $A_6^{(D)}(Q)$ unconditionally for every prime $p > 144$ ($6\sqrt{p} < p/2 \iff 144 p < p^2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\deg(2 S \Delta) = 6$, $\deg(S' \Delta) = \deg(S \Delta') = 5$, $\deg(W) = 3$, and $\deg(W \Delta) = 7$, equating coefficients of $t^{n-1}$ in~\eqref{eq:ode_A} or~\eqref{eq:ode_B} expresses $n L_0 c_n^+$ in terms of $c_{n-1}^+, \dots, c_{n-6}^+$ and $c_{n-1}^-, \dots, c_{n-4}^-$, and $n L_0 c_n^-$ in terms of $c_{n-1}^+, \dots, c_{n-8}^+$ and $c_{n-1}^-, \dots, c_{n-6}^-$. Maintaining the $8$ lags $(c_n^+, \dots, c_{n-7}^+)$ and $6$ lags $(c_n^-, \dots, c_{n-5}^-)$ yields the $14 \times 14$ companion system~\eqref{eq:14x14_step}. Because $A_\pm, B_\pm \in \Z[t]$ are exact integer polynomials, $M(n) v_{n-1} = n L_0 v_n$ holds identically over $\Z$ in the two updated rows, so $p \mid n$ forces $p \mid (M(n) v_{n-1})_i$ ($i \in \{0, 8\}$) (with exact valuation $\ge 1$, e.g.\ vanishing at even/odd symmetries when $b = 0$). Because $L_0 = -6 a^4$ and $n / p \in \{1, 2, 3\}$ are units in $\Z/p^r\Z$ ($p \ge 7$), the denominator $n L_0$ has valuation exactly $1$ at each pole, so dividing by $p$ loses exactly one $p$-adic digit per pole, preserving $1$ exact digit modulo $p$ after $1$ pole (Pass~$A$, starting mod $p^2$) and $3$ poles (Pass~$B$, starting mod $p^4$).
+
+On each pole-free segment $[n_0 + 1, n_1]$ of length $L \le p - 1$, let $B = 2^{\lfloor \log_2 \lfloor\sqrt{L}\rfloor \rfloor} \le \sqrt{p - 1}$. Because $2 B < p$ for all $p \ge 7$, all factorials $1!, \dots, B!$, the step $B$, and every Lagrange shift denominator $(\alpha + t - d)$ in the doubling tree of Bostan--Gaudry--Schost~\cite[Section~6, Theorem~14]{bostan2007linear} are units in $\Z/p^r\Z$ ($r \le 4$). We evaluate simultaneously the degree-$B$ matrix block product $\prod_{j=0}^{B-1} M(n + j)$ and the degree-$B$ scalar denominator product $\prod_{j=0}^{B-1} (n + j)$ at the giant-step nodes $n = n_0 + 1 + q B$ ($0 \le q < \lfloor L/B \rfloor$), invert the product of $L_0^{q B}$ and the scalar block denominators (a unit in $\Z/p^r\Z$ since no multiple of $p$ lies in the segment), and finish the at most $B - 1$ tail steps directly. Using fast polynomial multiplication over $\Z/p^r\Z$ ($r \le 4$), each segment takes $\widetilde{O}(p^{1/2})$ bit operations~\cite[Theorem~14 and Section~8]{bostan2007linear}. Finally, $144 p < p^2$ for all $p \ge 145$ guarantees $6\sqrt{p} < p/2$ and unique centered lifting.
+\end{proof}
+
+\begin{remark}[Relation to Kedlaya, Bostan--Gaudry--Schost, and Harvey]
+\label{rem:alg_comparison}
+Bostan--Gaudry--Schost~\cite[Theorem~14 and Section~8, p.~1798]{bostan2007linear} already handle $p$-divisible recurrence denominators by lifting precision in $\Z/p^r\Z$ and tracking factorial valuations. For general hyperelliptic curves, Kedlaya's Monsky--Washnitzer algorithm~\cite{kedlaya2001counting} runs in $\widetilde{O}(g^4 p)$, reduced by Harvey~\cite[Theorem~1]{harvey2007kedlaya} to $\widetilde{O}(p^{1/2})$ for fixed genus. For multi-prime batches $p \le N$, Harvey's average-polynomial-time algorithms run in $g^{8 + o(1)} \log^4 N$ per prime for hyperelliptic curves with bounded coefficients~\cite[Theorem~1]{harvey2014counting} and in $\log^{4 + o(1)} N$ per prime ($N \log^{3 + o(1)} N$ total) for fixed arithmetic schemes, along with single-prime $p^{1/2 + o(1)}$ complexity~\cite[Theorem~1.1]{harvey2015computing}. The specific contribution of Theorems~\ref{thm:lucas_odes} and~\ref{thm:lifted_bgs} is an explicit, low-dimensional ($14 \times 14$) integral-polynomial recurrence tailored directly to the sextic autocorrelation / trigonal Prym trace $A_6^{(D)}(Q)$, requiring only fixed precision $\Z/p^4\Z$ (independent of $p$) and yielding the exact signed trace for $p > 144$ without constructing Monsky--Washnitzer cohomology on the genus-$6$ cover $C_6^{\mathrm{quot}}$. Table~\ref{tab:bgs_recoveries} records four live exact signed recoveries from our zero-dependency pure-Python reference implementation of the $14 \times 14$ BGS block-shift scheme in Gate~4 of \texttt{verify\ub sextic\ub prym\ub lucas\ub odes.py} (note that the reference Python script uses classical $O(d^2)$ convolution inside \texttt{lagrange\ub shift\ub scalar} rather than FFT polynomial multiplication, hence runs in $O(p)$ arithmetic operations in Python while validating the exact $\Z/p^4\Z$ block shifts and pole crossings).
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & $D$ & $Q = (a, b)$ & $A_6^{(7)}(Q)$ (exact $\Z[\zeta_6]$) & $A_6^{(7)}(Q)$ ($14 \times 14$ BGS / $\Z/p^4\Z$) & $6\sqrt{p}$ & $p / 2$ \\
+\midrule
+$151$  & $7$ & $(1, 59)$  & $-16$ & $-16$ & $73.729$  & $75.5$ \\
+$271$  & $7$ & $(1, 79)$  & $-22$ & $-22$ & $98.772$  & $135.5$ \\
+$547$  & $7$ & $(2, 62)$  & $-4$  & $-4$  & $140.328$ & $273.5$ \\
+$1009$ & $7$ & $(1, 131)$ & $-4$  & $-4$  & $190.589$ & $504.5$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact signed $14 \times 14$ Bostan--Gaudry--Schost reference recoveries over $\Z/p^4\Z$ on $E_7 : Y^2 = X^3 + 7$ above the unconditional Weil threshold $p > 144$, matching direct exact $\Z[\zeta_6]$ character sums.}
+\label{tab:bgs_recoveries}
+\end{table}
+
+\section{Formal Lean 4.37.1 and Exact-Cyclotomic Verification}
+\label{sec:verification}
+
+Selected algebraic, differential-ring, and finite arithmetic building blocks together with all finite-field censuses, Frobenius witnesses, and reference $\Z/p^4\Z$ BGS evaluations in this paper are backed by two complementary artifacts in the accompanying repository.
+
+\subsection{Zero-explicit-import Lean 4.37.1 leaf modules and four-pass verification}
+
+Seven standalone Lean~4.37.1~\cite{demoura2021lean4} leaf modules with zero explicit imports (using only Lean's implicit \texttt{Init} environment) under \texttt{lean\ub bundle\slb sextic\ub prym\ub lucas\ub odes\slb} (each $\le 250$ active non-comment lines, literal empty axiom list \texttt{[]}, $25$ exported declarations comprising $23$ substantive algebraic/arithmetic theorems plus $2$ convenience bundle wrappers; Table~\ref{tab:lean_modules}) are audited through four verification passes by \texttt{verifiers\slb verify\ub multikernel.py} (preceded by a planted-fault self-test rejecting \texttt{sorryAx}, a custom axiom, and a corrupted proof):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item standard Lean~4.37.1 elaboration (\texttt{lean}) verifying literal \texttt{[]} axioms on every exported declaration;
+\item \texttt{leanchecker-paranoid}, replaying Lean's kernel on compiled environments;
+\item \texttt{con-leche --verified}, a formally verified Lean kernel checking exported \texttt{ndjson} proof terms;
+\item \texttt{nanoda\ub bin}, an independent Rust kernel implementation checking the same \texttt{ndjson} proof terms.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Lean 4.37.1 leaf module & Lines & Active & Decls & Axioms & Verified algebraic / arithmetic scope \\
+\midrule
+\texttt{ChordConicAndTrigonalQuotient.lean}       & $267$ & $244$ & $5$ & \texttt{[]} & Cleared Vieta~\eqref{eq:vieta_chord}, $\tau$-cubic, conic~\eqref{eq:conic_param}, $\sigma^3$-involution (+ $1$ bundle) \\
+\texttt{DiscriminantsAndDegenerateCases.lean}     & $275$ & $248$ & $3$ & \texttt{[]} & $\Disc(S), I, J$, B\'ezout~\eqref{eq:bezout}, $b{=}0$ \& $a{=}0$ $E_{108 D}$ (+ $1$ bundle) \\
+\texttt{RamificationGenusAndPrymBalance.lean}     & $186$ & $154$ & $6$ & \texttt{[]} & Numerical genus/ramification balances, $144p < p^2$ ($p \ge 145$) \\
+\texttt{CardanoWronskianAndLucasCross.lean}       & $267$ & $243$ & $4$ & \texttt{[]} & Cardano cubic, Wronskian ($\partial a=\partial b=0, \partial t=1$), Lucas cross-laws \\
+\texttt{InductiveLucasDifferentialLaws.lean}      & $248$ & $228$ & $1$ & \texttt{[]} & All-$n$ $(V_n, U_n)$ differential laws conditional on \texttt{hcross} \\
+\texttt{ParameterizedCrystallineRecurrence.lean}  & $244$ & $227$ & $2$ & \texttt{[]} & Leibniz power law and all-$k$ ODEs~\eqref{eq:ode_A}--\eqref{eq:ode_B} conditional on \texttt{hV, hU} \\
+\texttt{WeylGaloisAndHoweZhuSimplicity.lean}      & $257$ & $231$ & $4$ & \texttt{[]} & Resolvent~\eqref{eq:cubic_resolvent}, $48$-element $W(C_3)$ flip, $2v \ge 3 \Rightarrow v \ge 2$, $15$ const.\ checks \\
+\midrule
+\textbf{Total} & \textbf{1,744} & \textbf{1,575} & \textbf{25} & \texttt{[]} & All $7$ leaves pass $4$ verification passes ($30.44$\,s) \\
+\bottomrule
+\end{tabular}
+\caption{Standalone zero-explicit-import Lean~4.37.1 formalization modules in \texttt{lean\ub bundle\slb sextic\ub prym\ub lucas\ub odes\slb}.}
+\label{tab:lean_modules}
+\end{table}
+
+\paragraph{Honest formalization scope.}
+The seven Lean leaves formalize self-contained algebraic, differential-ring, and finite arithmetic building blocks rather than the full curve geometry, point-count theorems, or BGS algorithm:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \texttt{ChordConicAndTrigonalQuotient.lean} and \texttt{DiscriminantsAndDegenerateCases.lean} verify the cleared polynomial identities, quadratic discriminant, quartic invariants $I, J$, B\'ezout identity, and degenerate parameterizations (plus $2$ convenience bundle declarations); the Sylvester resultants $\Res_t(U, S)$ and $\Res_t(\Delta, S)$ are verified in Python Gate~1, while function-field equality and smooth normalization are proved in Theorem~\ref{thm:prym_tower}.
+\item Because each leaf is standalone with zero imports, \texttt{InductiveLucasDifferentialLaws.lean} proves the all-$n$ $(V_n, U_n)$ differential laws assuming the Lucas cross-law hypothesis \texttt{hcross} (proved separately for its local \texttt{CDiffRing} in \texttt{CardanoWronskianAndLucasCross.lean}), and \texttt{ParameterizedCrystallineRecurrence.lean} proves~\eqref{eq:ode_A}--\eqref{eq:ode_B} for all $k \ge 1$ assuming the differential inputs \texttt{hV, hU} (with the composed symbolic ODEs in $\Z[a, b, t]$ verified end-to-end in Python Gate~1).
+\item \texttt{RamificationGenusAndPrymBalance.lean} checks the arithmetic Riemann--Hurwitz balances and $144 p < p^2$ ($p \ge 145$), while \texttt{WeylGaloisAndHoweZhuSimplicity.lean} proves~\eqref{eq:cubic_resolvent}, the exhaustive $48$-element $W(C_3)$ subgroup flip, the integer inequality $2 v \ge 3 \implies v \ge 2$ (applied to $v = v_p(e_3 - 2 p e_1) \in \Z_{\ge 0}$), and $p^2 \nmid (e_3 - 2 p e_1)$ on the $15$ supplied constants (not Galois reconstructions, Brauer invariants, or geometric simplicity).
+\end{itemize}
+All curve normalizations, Prym decompositions, Weil bounds, $2$-torsion splittings, Galois simplicity and Brauer-invariant arguments, and $\widetilde{O}(p^{1/2})$ BGS complexity bounds are proved mathematically in Sections~\ref{sec:geometry}--\ref{sec:lucas_bgs} from standard references~\cite{weil1948courbes,tate1966endomorphisms,tate1971classes,mumford1974prym,kani1989idempotent,howe2002existence,chaioort2012abelian,bostan2007linear}.
+
+\subsection{Exact \texorpdfstring{$\Z[\zeta_6]$}{Z[zeta6]} Python verification suite}
+
+The deterministic script \texttt{verifiers\slb verify\ub sextic\ub prym\ub lucas\ub odes.py} runs under \texttt{python3 -O} with SymPy (approximately $9$\,s on Apple Silicon; runtimes are machine-dependent and separate from mathematical correctness) with zero floating-point roots of unity (encoding $\Z[\zeta_6] = \Z[X]/(X^2 - X + 1)$ by exact integer pairs) and certifies four gates recorded in \texttt{verifiers\slb sextic\ub prym\ub lucas\ub odes\ub receipt.json}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Gate 1 (Symbolic geometry and general-$(a, b, t, k)$ ODEs):} SymPy verification of~\eqref{eq:vieta_chord}--\eqref{eq:conic_param}, the $a = 0$ nodal cubic reduction to $E_{108 D}$, the unspecialized symbolic $(a, b, t, k)$ $2 \times 2$ ODEs~\eqref{eq:ode_A}--\eqref{eq:ode_B} (with $\partial/\partial t$), and direct $\Z[a, b, t]$ polynomial checks for $k \in \{1, 2, 3\}$.
+\item \emph{Gate 2 (Exact $\Z[\zeta_6]$ census):} $12{,}376$ shifts across all $14$ primes $p = 6k + 1 < 128$ (all nonzero $D \in \F_p^\times$ for $p \le 43$; up to $11$ values of $D$ for $p > 43$), stratified into $11{,}820$ $a b \ne 0$ shifts, $288$ $2$-torsion $b = 0$ shifts, and $268$ distinguished $3$-torsion $a = 0$ shifts matching $-a_p(E_{108 D}) - \leg{3}{p}$; pointwise Lucas fiber verification across all $t \in \F_p$ for $p \le 31$ ($37{,}650$ fiber evaluations, evaluating $A_+(t)$ and $B_+(t)$ explicitly at $S(t) = 0$ as well); and exact $\#C_6^{\mathrm{quot}}(\F_p) - (p + 1) = A_3 + A_6$ verification for all $a \ne 0$ shifts with $p \le 19$ ($504$ shifts, $0$ failures).
+\item \emph{Gate 3 ($15$ Frobenius reconstructions and $2$-torsion splits):} Independent $\F_p, \F_{p^2}, \F_{p^3}$ point-count reconstruction of all $15$ degree-$6$ $L$-polynomials on $E_7$, SymPy irreducibility and $|\Gal_{\Q}(L)| = 48$ checks, explicit three-prime cycle-type certificates $((6), (2, 1^4), (4, 1^2))$ (Table~\ref{tab:15_witnesses}), $p^2 \nmid (e_3 - 2 p e_1)$, $180/180$ direct irreducibility checks of $\operatorname{charpoly}(\pi^m)$ for $m = 1, \dots, 12$, plus explicit $L$-polynomial factorizations illustrating Proposition~\ref{prop:two_torsion_split} on $2$-torsion shifts $b = 0$ at $p \in \{19, 31\}$ (with theorem-derived simplicity conclusions labeled separately from directly evaluated checks in the JSON receipt).
+\item \emph{Gate 4 (Lifted $\Z/p^4\Z$ pole crossing and reference $14 \times 14$ BGS):} $91$ generic and $8$ $2$-torsion ($b = 0$) stepwise $\Z/p^4\Z$ pole-crossing audits across $p \in \{13, 19, 31, 37, 43, 61\}$, plus $4/4$ exact signed reference $14 \times 14$ BGS shift-evaluation recoveries on $E_7$ at $p \in \{151, 271, 547, 1009\}$ (Table~\ref{tab:bgs_recoveries}; classical $O(d^2)$ shift convolution in Python).
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

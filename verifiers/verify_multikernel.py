@@ -48,11 +48,15 @@ LEAN_PATTERNS = [
     "lean_bundle/galois_cesaro_zfb_logfree/*.lean",
     "lean_bundle/sharp_logm_doubling_deficit/*.lean",
     "lean_bundle/sparse_carry_mq_projective_rns/*.lean",
+    "lean_bundle/above_depth2_tc03_division_dags_roabp/*.lean",
+    "lean_bundle/quartic_octic_j1728/*.lean",
+    "lean_bundle/sextic_prym_lucas_odes/*.lean",
+    "lean_bundle/resonance_whitney_root_lattices/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
 # standard Lean prelude axioms (propext / Classical.choice / Quot.sound); zero custom axioms
-# and zero sorryAx anywhere. All other 92 modules (including 100% of Papers III, VI..XX)
+# and zero sorryAx anywhere. All other 120 modules (including 100% of Papers III, VI..XXIV)
 # enforce literal `permitted_axioms = []` in nanoda_bin.
 STANDARD_AXIOM_MODULES = {
     "lean_bundle/CurveSections.lean",

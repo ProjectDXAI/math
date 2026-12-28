@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "paper": "21_above_depth2_tc03_division_dags_and_all_order_roabp",
+  "python_debug_flag": false,
+  "total_wall_sec": 4.046,
+  "pillar_timings_sec": {
+    "tc03_wires": 0.216,
+    "division_dags_and_flags": 3.025,
+    "all_order_roabp": 0.806
+  },
+  "pillar_1_tc03_actual_wires": {
+    "mixed_row_pairs_verified": 6784,
+    "distinct_mask_constructions": 5,
+    "dyadic_holder_trials": 5,
+    "arity_band_schedules_checked": 25,
+    "uniform_schedule_failures_caught": 20,
+    "margin_fraction": "7/16",
+    "walsh_fejer_dimensions_checked": 5,
+    "poly_weight_exponent": "6/5",
+    "shared_bottom_exponent": "14/13"
+  },
+  "pillar_2_rational_division_dags": {
+    "grassmannian_planes_enumerated": 3606,
+    "headline_K16383_r16_totalized": {
+      "M": 16384,
+      "K": 16383,
+      "r": 16,
+      "mode": "totalized",
+      "lower": 503,
+      "tail_bits": 153509,
+      "upper": 1448,
+      "d": 182
+    },
+    "headline_K16383_r16_strict": {
+      "M": 16384,
+      "K": 16383,
+      "r": 16,
+      "mode": "strict",
+      "lower": 504,
+      "tail_bits": 20654,
+      "upper": 1448,
+      "d": 182
+    },
+    "single_checksum_M16384_upper": 360,
+    "live_compiler_runs": 14,
+    "M1024_r16_block_rank1_vs_vandermonde_gates": [
+      93,
+      573
+    ],
+    "E0_F43_points_certified": 31
+  },
+  "pillar_3_all_order_roabp": {
+    "scalar_width14_witness_curve": {
+      "q": 32251,
+      "N": 32353,
+      "G": [
+        771,
+        20404
+      ],
+      "H": 8,
+      "sections": 127,
+      "share_inputs": 4096,
+      "max_width": 14
+    },
+    "central_cut_ranks_q32251": [
+      14,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "central_cut_ranks_q32503": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "cubic_pin_H8_23x23_minors": 54,
+    "cubic_pin_H8_seven_var_states": 126,
+    "high_digit_cover_d4": {
+      "d": 4,
+      "grid_states": 729,
+      "rectangles": 85,
+      "sign_entries": 2380,
+      "min_hits": 1
+    },
+    "high_digit_cover_d8": {
+      "d": 8,
+      "grid_states": 85293,
+      "rectangles": 6853,
+      "sign_entries": 3207930,
+      "min_hits": 1
+    },
+    "H8_joint_all_order_barrier": {
+      "blocking_states": 188,
+      "root_selector_states": 32,
+      "direct_matrix_ranks_checked": 376,
+      "min_width": 15
+    },
+    "wrapped_H254_secp256k1": {
+      "s": 31,
+      "rows": 62,
+      "cols": 31,
+      "wraps_over_N": 7,
+      "minor_62x62_nonsingular": true
+    },
+    "H140_all_order_floors": {
+      "cubic_pin_and_shared_A0": 1106804644422573096960,
+      "joint_A0_B0": 885443715538058477568
+    }
+  }
+}

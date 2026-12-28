@@ -1,0 +1,120 @@
+\begin{thebibliography}{10}
+
+\bibitem{artmann2017bimodular}
+Stephan Artmann, Robert Weismantel, and Rico Zenklusen.
+\newblock A strongly polynomial algorithm for bimodular integer linear
+  programming.
+\newblock In {\em Proceedings of the 49th Annual ACM SIGACT Symposium on Theory
+  of Computing (STOC 2017)}, pages 1206--1219. ACM, 2017.
+
+\bibitem{brenner1972hadamard}
+Joel~L. Brenner and Larry~J. Cummings.
+\newblock The {H}adamard maximum determinant problem.
+\newblock {\em The American Mathematical Monthly}, 79(6):626--630, 1972.
+
+\bibitem{brysiewicz2023computing}
+Taylor Brysiewicz, Holger Eble, and Lukas K{\"u}hne.
+\newblock Computing characteristic polynomials of hyperplane arrangements with
+  symmetries.
+\newblock {\em Discrete \& Computational Geometry}, 70:1356--1377, 2023.
+
+\bibitem{conway1999sphere}
+John~H. Conway and Neil J.~A. Sloane.
+\newblock {\em Sphere Packings, Lattices and Groups}, volume 290 of {\em
+  Grundlehren der mathematischen Wissenschaften}.
+\newblock Springer, New York, 3rd edition, 1999.
+
+\bibitem{dadderio2013arithmetic}
+Michele D'Adderio and Luca Moci.
+\newblock Arithmetic matroids, the {T}utte polynomial and toric arrangements.
+\newblock {\em Advances in Mathematics}, 232(1):335--367, 2013.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{grigoryants2026resonance}
+Vardan Grigoryants.
+\newblock The resonance arrangement in dimensions ten and eleven, 2026.
+\newblock arXiv:2612.20979.
+
+\bibitem{heller1957linear}
+Isidore Heller.
+\newblock On linear systems with integral valued solutions.
+\newblock {\em Pacific Journal of Mathematics}, 7(3):1351--1364, 1957.
+
+\bibitem{hoffman1956integral}
+Alan~J. Hoffman and Joseph~B. Kruskal.
+\newblock Integral boundary points of convex polyhedra.
+\newblock In {\em Linear Inequalities and Related Systems}, volume~38 of {\em
+  Annals of Mathematics Studies}, pages 223--246. Princeton University Press,
+  Princeton, NJ, 1956.
+
+\bibitem{kuhne2023universality}
+Lukas K{\"u}hne.
+\newblock The universality of the resonance arrangement and its {B}etti
+  numbers.
+\newblock {\em Combinatorica}, 43(2):277--298, 2023.
+
+\bibitem{lee2023polynomial}
+Jon Lee, Joseph Paat, Ingo Stallknecht, and Luze Xu.
+\newblock Polynomial upper bounds on the number of differing columns of
+  {$\Delta$}-modular integer programs.
+\newblock {\em Mathematics of Operations Research}, 48(4):2267--2286, 2023.
+
+\bibitem{martinet2003perfect}
+Jacques Martinet.
+\newblock {\em Perfect Lattices in {E}uclidean Spaces}, volume 327 of {\em
+  Grundlehren der mathematischen Wissenschaften}.
+\newblock Springer, Berlin, 2003.
+
+\bibitem{moci2012tutte}
+Luca Moci.
+\newblock A {T}utte polynomial for toric arrangements.
+\newblock {\em Transactions of the American Mathematical Society},
+  364(2):1067--1088, 2012.
+
+\bibitem{oxley2011matroid}
+James Oxley.
+\newblock {\em Matroid Theory}, volume~21 of {\em Oxford Graduate Texts in
+  Mathematics}.
+\newblock Oxford University Press, Oxford, 2nd edition, 2011.
+
+\bibitem{oxley2022twomodular}
+James Oxley and Zach Walsh.
+\newblock $2$-modular matrices.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 36(2):1231--1248, 2022.
+
+\bibitem{raghavan1987randomized}
+Prabhakar Raghavan and Clark~D. Tompson.
+\newblock Randomized rounding: A technique for provably good algorithms and
+  algorithmic proofs.
+\newblock {\em Combinatorica}, 7(4):365--374, 1987.
+
+\bibitem{rankin1953positive}
+Robert~A. Rankin.
+\newblock On positive definite quadratic forms.
+\newblock {\em Journal of the London Mathematical Society}, 28(3):309--314,
+  1953.
+
+\bibitem{stanley2007hyperplane}
+Richard~P. Stanley.
+\newblock An introduction to hyperplane arrangements.
+\newblock In {\em Geometric Combinatorics}, volume~13 of {\em IAS/Park City
+  Mathematics Series}, pages 389--496. American Mathematical Society,
+  Providence, RI, 2007.
+
+\bibitem{williamson1946determinants}
+John Williamson.
+\newblock Determinants whose elements are $0$ and $1$.
+\newblock {\em The American Mathematical Monthly}, 53(8):427--434, 1946.
+
+\bibitem{zaslavsky1975facing}
+Thomas Zaslavsky.
+\newblock Facing up to arrangements: Face-count formulas for partitions of
+  space by hyperplanes.
+\newblock {\em Memoirs of the American Mathematical Society}, 1(154), 1975.
+
+\end{thebibliography}

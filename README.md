@@ -23,8 +23,12 @@
   <a href="papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.pdf">Paper XVIII (Galois-Cesaro-Parseval, ZFB Matroids &amp; Log-Free Elliptic Tower)</a> ·
   <a href="papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.pdf">Paper XIX (Sharp Theta(log m) Doubling-Deficit Phase Transition &amp; Cofactor Ideals)</a> ·
   <a href="papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.pdf">Paper XX (Sparse Carry-Coupled MQ, Projective-RNS &amp; Quotient Saturation)</a> ·
+  <a href="papers/21_above_depth2_tc03_division_dags_and_all_order_roabp/main.pdf">Paper XXI (Above Depth-2 TC0_3, Division DAGs &amp; All-Order ROABPs)</a> ·
+  <a href="papers/22_quartic_and_octic_character_autocorrelations_j1728/main.pdf">Paper XXII (Quartic &amp; Octic j=1728 Character Autocorrelations)</a> ·
+  <a href="papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.pdf">Paper XXIII (Sextic j=0 Trigonal Pryms, Weyl Maximality &amp; Cardano-Lucas ODEs)</a> ·
+  <a href="papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.pdf">Paper XXIV (Resonance Arithmetic Whitney Numbers &amp; Root-Lattice Bounds)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (6,454 Theorems · 4 Stages)</a><br>
+  <a href="lean_bundle/">Lean 4 (6,600 Theorems · 4 Stages)</a><br>
   <a href="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml"><img src="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml/badge.svg" alt="Verify Lean 4 and Certificates"></a>
   <a href="https://arxiv.org/abs/2612.29654"><img src="https://img.shields.io/badge/arXiv-2612.29654-B31B1B?style=flat" alt="arXiv 2612.29654"></a>
   <a href="https://arxiv.org/abs/2612.29781"><img src="https://img.shields.io/badge/arXiv-2612.29781-B31B1B?style=flat" alt="arXiv 2612.29781"></a>
@@ -58,6 +62,10 @@
 | **XVIII. Galois-Cesaro-Parseval Fixed-Character Vanishing, Zero-Free Basis Matroid Dichotomy, Semistable Chow-Trace Cancellation, and Log-Free Multi-Limb Elliptic Character Sums**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 25 pages (`math.AG, math.NT, math.CO, cs.CC, cs.LO`)<br>[PDF](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.pdf) · [Download](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.pdf?raw=1) · [TeX](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/main.tex) · [Summary](papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/README.md) · [Verifier](verifiers/verify_galois_cesaro_zfb_logfree.py) | **11 standalone zero-import Lean 4.37.1 leaves** (`1,850` active lines, max `243 <= 250`, `90` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/galois_cesaro_zfb_logfree/`](lean_bundle/galois_cesaro_zfb_logfree/)) + pure-Python verifier (`~2.9s`): Lang-Herbrand trace surjectivity + Deligne Weil II Galois-conjugate Cesaro-Parseval vanishing removing the hyperoctahedral Landau ceiling $|Q| \le 2 g_{\mathrm{Landau}}(g_{\mathrm{eff}})$; Zero-Free Basis (`ZFB`) simplicial-coloop nerve cancellation $O(p^{d - d_{\mathrm{zfb}}/2})$ for arbitrary $\tau \ge 1$ + sharp $d = 5, m = 10$ $\Theta(p^3)$ counterexample; weight-$\ge 3$ vanishing on $2\text{D}$ incidence surfaces, smooth Rapoport-Zink surface invariants ($b_2 = 4k^2 - 6k + 4$), and Saito wild-vs-tame short boxes ($\theta > 3/4$ on $S_6$, $\theta > 11/12$ on $S_8$); and Zero-Hadamard affine Bezout box-counting proving completely log-free single-character bounds across $r = 2..5$ ($p^{3/10}, p^{2/7}, p^{5/18}, p^{3/11}$) and the all-$r$ product-separated tower $p^{1/4 + 1/(2r+1)}$ |
 | **XIX. The Sharp $\Theta(\log m)$ Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 20 pages (`cs.CC, cs.SC, math.AG, math.CO, cs.LO`)<br>[PDF](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.pdf) · [Download](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.pdf?raw=1) · [TeX](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/main.tex) · [Summary](papers/19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/README.md) · [Verifier](verifiers/verify_sharp_logm_doubling_deficit.py) | **7 standalone zero-import Lean 4.37.1 leaves** (`1,343` active lines, max `249 <= 250`, `65` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/sharp_logm_doubling_deficit/`](lean_bundle/sharp_logm_doubling_deficit/)) + deterministic $256$-bit Python verifier: universal $d/4 - 1$ cross-term depth law, commutative-ring wire-cancellation polarization, and exhaustive $c \in \{1, 2, 3\}$ censuses (`3,293,681` chains at $c = 3, m = 22$); integer Fibonacci potential $V = 34 e_i + 21 e_{i-1}$ ($3L < 10(c+1)$), binary Hamming odd-part locking, and AM-GM telescoping proving deterministic pure-$\{\Phi_q\}$ closure up to $c(m) \le (\log_2 m - 20)/14$; matching constructive Scholz-Brauer Fermat-product escape $X^{D-1}(X+1)$ at $c = \log_2(m - c)$ along $D = 2^{2^k}$; and shifted cofactor-power ideals $\Phi_{16,1}$ (closing prime $D = 2^{m-1} + 1$, incl. $257, 65{,}537$) plus polynomial-time order-$11$ holonomic closure for all $k \ge 5$ |
 | **XX. Sparse Carry-Coupled Boolean-Quadratic Systems over Finite Fields: Riemann-Roch Divisor Compression, Non-Ideal Slope-Window Lifts, Unreduced Projective-RNS Subcube Pruning, and Quotient-Saturation Laws**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 23 pages (`cs.SC, math.AG, math.NT, cs.CC, cs.LO`)<br>[PDF](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.pdf) · [Download](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.pdf?raw=1) · [TeX](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/main.tex) · [Summary](papers/20_sparse_carry_mq_projective_rns_and_quotient_saturation/README.md) · [Verifier](verifiers/verify_sparse_carry_mq_projective_rns.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,262` active lines, max `243 <= 250`, `35` exported parametric theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/sparse_carry_mq_projective_rns/`](lean_bundle/sparse_carry_mq_projective_rns/)) + pure-Python verifier (`~8.2s`, incl. cubic Mutant-$F_4$): zero-pole Riemann-Roch multi-block carry compression (`688 -> 87` vars at $n = 139$), critical mean-1 Galton-Watson branching, four-block Kummer fiber crossover ($n/\log_2 p > 2/(1+\mu)$), and Smirnov Fast-MM threshold $\lambda_c = 1$; torsion-free height-2 Atkinson nilpotent histogram collapse and $48$-byte ramified Prony packets; unreduced projective-RNS `5.36x` TTN bond collapse (`193 -> 36`), Eisenstein $\mathbb{Z}[\omega]$ hexagonal 2D vs. 1D shadow separation, and split-prime $4$-product cubic spectral pencils; and etale `RTS-QSLP` / `Super-BLQ` linearization plus universal binomial quotient-saturation law $\frac{1}{2} + \frac{1}{2\log_2 c}$ |
+| **XXI. Above-Depth-2 Threshold Wires, Rational Division-DAGs, and All-Order ROABP Separations on Elliptic-Curve Windows**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 25 pages (`cs.CC, math.AG, cs.SC, cs.LO`)<br>[PDF](papers/21_above_depth2_tc03_division_dags_and_all_order_roabp/main.pdf) · [Download](papers/21_above_depth2_tc03_division_dags_and_all_order_roabp/main.pdf?raw=1) · [TeX](papers/21_above_depth2_tc03_division_dags_and_all_order_roabp/main.tex) · [Summary](papers/21_above_depth2_tc03_division_dags_and_all_order_roabp/README.md) · [Verifier](verifiers/verify_above_depth2_tc03_division_dags_roabp.py) | **8 standalone zero-import Lean 4.37.1 leaves** (`1,434` active lines, max `249 <= 250`, `52` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/above_depth2_tc03_division_dags_roabp/`](lean_bundle/above_depth2_tc03_division_dags_roabp/)) + deterministic Python verifier (`~3.2s`): general $k$-wise closeness $\Omega(k \log k / \log\log k)$ actual-wire bounds for unrestricted real-weight $\mathrm{TC}^0_3$ DAGs via mixed-row mask majorants (and $\Omega_a(w \log w / \log\log w)$ on curve windows); tight $\Theta(\sqrt{r K})$ nonscalar bounds for shared-readout rational division-DAGs (`503`/`504` lower, `1,448` universal upper at $K=16{,}383, r=16$), full-domain `secp256k1` division-free depth (`254`/`253`), and `255`-gate coordinate-flag reciprocal law; and explicit width-`14` scalar $A_0[0]$ ROABP on $E_0(\mathbb{F}_{32251})$ vs. width-$\ge 23$ cubic pin (`54` $23 \times 23$ minors) and field-uniform exponential all-order floors $15 \cdot 2^{H/2 - 4}$ ($H \ge 12$) and $3 \cdot 2^{H/2 - 2}$ (wrapped to $H = 254$) |
+| **XXII. Quartic and Octic Character Autocorrelations on Elliptic Curves with $j = 1728$**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 19 pages (`math.NT, math.AG, cs.SC, cs.LO`)<br>[PDF](papers/22_quartic_and_octic_character_autocorrelations_j1728/main.pdf) · [Download](papers/22_quartic_and_octic_character_autocorrelations_j1728/main.pdf?raw=1) · [TeX](papers/22_quartic_and_octic_character_autocorrelations_j1728/main.tex) · [Summary](papers/22_quartic_and_octic_character_autocorrelations_j1728/README.md) · [Verifier](verifiers/verify_quartic_octic_j1728.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,424` active lines, max `247 <= 250`, `37` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/quartic_octic_j1728/`](lean_bundle/quartic_octic_j1728/)) + exact $\mathbb{Z}[\zeta_8]$ Python verifier (`~1.5s`): rational-square chord law $x(P)/x(P+Q) = g_Q(P)^2/a$ and separable quartic elimination $F_4(s)$ ($\operatorname{Disc}_s(F_4) = -16384 a^{12} D^3$); exact quartic split onto dual $2$-isogenous Weierstrass curves (and $p = 5$ repeated-root counterexample); octic genus-2/genus-4 dichotomy ($A_8 \in \mathbb{Z}$ vs. $\mathbb{Z}\sqrt{2}$) with non-isomorphic sign isogeny $\operatorname{Jac}(H_{Q,r}) \sim_{\mathbb{F}_p} \operatorname{Jac}(H_{Q,-r})$ proved generically non-isomorphic via closed-form Clebsch transvectant ratio $R(u) = I_2^2/I_4$; `58` certified ordinary $D_4$ pairs (`25` triples); and pole-free $4 \times 4$ Cartier-Manin BGS recurrences ($p > 64$) |
+| **XXIII. Sextic Character Autocorrelations on Elliptic Curves with $j = 0$: Trigonal Prym Threefolds, Weyl Galois Maximality, and Cardano-Lucas Differential Systems**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 17 pages (`math.NT, math.AG, cs.SC, cs.LO`)<br>[PDF](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.pdf) · [Download](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.pdf?raw=1) · [TeX](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/main.tex) · [Summary](papers/23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/README.md) · [Verifier](verifiers/verify_sextic_prym_lucas_odes.py) | **7 standalone zero-import Lean 4.37.1 leaves** (`1,575` active lines, max `248 <= 250`, `25` exported declarations, `100%` empty axiom footprint `[]` in [`lean_bundle/sextic_prym_lucas_odes/`](lean_bundle/sextic_prym_lucas_odes/)) + exact $\mathbb{Z}[\zeta_6]$ Python verifier (`~8.6s`): smooth genus-6 double cover $C_6^{\mathrm{quot}} \to C_3^{\mathrm{quot}}$ isolating $3$-dimensional Prym $P_Q$ with $A_6^{(D)}(Q) = -\operatorname{Tr}(\operatorname{Frob}_p \mid H^1(P_Q))$ (`12,376` shifts), explicit $2$-torsion splitting $P_{(a,0)} \sim E_Q^+ \times A_Q^-$, and distinguished $a = 0$ reduction to $-a_p(E_{108 D}) - (3/p)$; unconditional $W(C_3)$ Weyl absolute-simplicity criterion (cf. Chai-Oort & Howe-Zhu) certifying `15` CM threefolds on $E_7$ (`14` $p$-rank `3`, `1` $p$-rank `2`) with 3-prime cycle certificates; and characteristic-0 $2 \times 2$ Cardano-Lucas ODEs yielding fixed-precision $\mathbb{Z}/p^4\mathbb{Z}$ $14 \times 14$ BGS recovery ($p > 144$) |
+| **XXIV. Arithmetic Whitney Numbers of the Resonance Arrangement via Primitive Plucker Heights and Root-Lattice Bounds**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 21 pages (`math.CO, math.MG, math.NT, cs.LO`)<br>[PDF](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.pdf) · [Download](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.pdf?raw=1) · [TeX](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/main.tex) · [Summary](papers/24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/README.md) · [Verifier](verifiers/verify_resonance_whitney_root_lattices.py) | **7 standalone zero-import Lean 4.37.1 leaves** (`1,191` active lines, max `245 <= 250`, `32` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/resonance_whitney_root_lattices/`](lean_bundle/resonance_whitney_root_lattices/)) + pure-Python verifier (`~49s`, incl. rank-5 orbit enumeration): all-dimension primitive Plucker-height Stirling expansions $W_{m,h}(n)$ for ranks $m = 2, 3, 4$ and initial $m = 5$ ($W_5(6) = 28{,}875$, $W_5(7) = 4{,}735{,}983$, permanent rank-3 dominance $W_{3,2}(n) > W_{3,1}(n)$ for $n \ge 8$, rank-4 growth rates $11^n, 13^n, 16^n$, and $j_{\max}(4, 2) = 13$ via `30` $P_3 \sqcup K_2$ covers); sharp four-block crossing bound $N_M(S) \le \frac{3}{4} M^2 (M - \delta)$; root-sublattice determinant floor $\det(\Lambda)^2 \ge c + 1$ in $A_{r-1}$; and projected covering radius $\rho(P_W \mathbb{Z}^r)^2 \le \min((r^2-1)/(12r), d/6)$ |
 
 ---
 
@@ -65,7 +73,7 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (352 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (434 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
@@ -85,8 +93,12 @@ ProjectDXAI/math/
 │   ├── 17_nonlinear_bell_jet_sylvester_schwarzian_pmbasis/
 │   ├── 18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation/
 │   ├── 19_sharp_logm_doubling_deficit_and_cofactor_power_ideals/
-│   └── 20_sparse_carry_mq_projective_rns_and_quotient_saturation/
-├── lean_bundle/                               # 99 zero-import Lean 4.37.x modules (6,454 theorems)
+│   ├── 20_sparse_carry_mq_projective_rns_and_quotient_saturation/
+│   ├── 21_above_depth2_tc03_division_dags_and_all_order_roabp/
+│   ├── 22_quartic_and_octic_character_autocorrelations_j1728/
+│   ├── 23_sextic_character_autocorrelations_trigonal_pryms_and_lucas_odes/
+│   └── 24_arithmetic_whitney_numbers_resonance_arrangement_and_root_lattice_bounds/
+├── lean_bundle/                               # 127 zero-import Lean 4.37.x modules (6,600 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
 │   ├── plucker_channels/                      # 3 modules: PluckerQuartic, DynamicalChannels, CauchyLoewnerHLCP
@@ -105,9 +117,13 @@ ProjectDXAI/math/
 │   ├── nonlinear_bell_jet_pmbasis/            # 6 leaves: ResidualMBasis, EulerComposition, BellJetDepth4, SylvesterResultant, Schwarzian, PMBasisNTT (Paper XVII, 54 [] theorems)
 │   ├── galois_cesaro_zfb_logfree/             # 11 leaves: Semistable..EdgeOrderingDropAndProductAllR (Paper XVIII, 90 [] theorems)
 │   ├── sharp_logm_doubling_deficit/           # 7 leaves: WireCancellation..FermatEscapeAndCofactorCorridor (Paper XIX, 65 [] theorems)
-│   └── sparse_carry_mq_projective_rns/        # 6 leaves: Atkinson..SuperBLQQuotientSaturation (Paper XX, 35 [] theorems)
+│   ├── sparse_carry_mq_projective_rns/        # 6 leaves: Atkinson..SuperBLQQuotientSaturation (Paper XX, 35 [] theorems)
+│   ├── above_depth2_tc03_division_dags_roabp/ # 8 leaves: CubicPinCuts..TC03HolderAndMaskCore (Paper XXI, 52 [] theorems)
+│   ├── quartic_octic_j1728/                   # 6 leaves: CyclotomicEight..RationalSquareAndInvolutions (Paper XXII, 37 [] theorems)
+│   ├── sextic_prym_lucas_odes/                # 7 leaves: CardanoWronskian..WeylGaloisAndHoweZhuSimplicity (Paper XXIII, 25 [] decls)
+│   └── resonance_whitney_root_lattices/       # 7 leaves: FourBlock..RootSublatticeDeterminantFloor (Paper XXIV, 32 [] theorems)
 ├── verifiers/                                 # Deterministic multi-ring verifiers + 4-stage multi-kernel Lean replay harness
-│   ├── run_all.py                             # Single-command runner for all 99 Lean modules and 19 Python verifiers
+│   ├── run_all.py                             # Single-command runner for all 127 Lean modules and 23 Python verifiers
 │   ├── verify_multikernel.py                  # Independent 4-kernel audit (lean, paranoid, con-leche, nanoda_bin)
 │   └── verify_*.py                            # Individual paper certificate verifiers + JSON verification receipts
 ├── certificates/                              # Monic weight-graded Groebner staircase JSON bases (graph0..4.json)
@@ -142,13 +158,13 @@ ProjectDXAI/math/
 
 ## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `99` modules (`6,454` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `127` modules (`6,600` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
 
 ```bash
-# Replay all 99 zero-import Lean 4 modules + all 19 Python verifiers in one command
+# Replay all 127 zero-import Lean 4 modules + all 23 Python verifiers in one command
 python3 verifiers/run_all.py
 
-# Also replay all 99 modules across 4 verification stages (planted-fault tested)
+# Also replay all 127 modules across 4 verification stages (planted-fault tested)
 python3 verifiers/verify_multikernel.py
 
 # Or run the deterministic Python certificate suite alone (requires sympy & numpy)
@@ -178,7 +194,11 @@ for f in \
   lean_bundle/nonlinear_bell_jet_pmbasis/*.lean \
   lean_bundle/galois_cesaro_zfb_logfree/*.lean \
   lean_bundle/sharp_logm_doubling_deficit/*.lean \
-  lean_bundle/sparse_carry_mq_projective_rns/*.lean; do
+  lean_bundle/sparse_carry_mq_projective_rns/*.lean \
+  lean_bundle/above_depth2_tc03_division_dags_roabp/*.lean \
+  lean_bundle/quartic_octic_j1728/*.lean \
+  lean_bundle/sextic_prym_lucas_odes/*.lean \
+  lean_bundle/resonance_whitney_root_lattices/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -201,6 +221,10 @@ python3 -O verifiers/verify_nonlinear_bell_jet_pmbasis.py
 python3 -O verifiers/verify_galois_cesaro_zfb_logfree.py
 python3 -O verifiers/verify_sharp_logm_doubling_deficit.py
 python3 -O verifiers/verify_sparse_carry_mq_projective_rns.py
+python3 -O verifiers/verify_above_depth2_tc03_division_dags_roabp.py
+python3 -O verifiers/verify_quartic_octic_j1728.py
+python3 -O verifiers/verify_sextic_prym_lucas_odes.py
+python3 -O verifiers/verify_resonance_whitney_root_lattices.py
 ```
 
 ---

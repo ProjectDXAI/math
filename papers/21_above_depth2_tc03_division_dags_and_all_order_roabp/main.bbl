@@ -1,0 +1,111 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper1}
+T.J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock {\em arXiv preprint arXiv:2612.29654}, 2026.
+\newblock hexagon:2612.08876, DXRG Paper I.
+
+\bibitem{bombieri1966exponential}
+Enrico Bombieri.
+\newblock On exponential sums in finite fields.
+\newblock {\em American Journal of Mathematics}, 88(1):71--105, 1966.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction --- CADE 28}, volume 12699 of {\em
+  Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{forbes2013quasipolynomial}
+Michael~A. Forbes and Amir Shpilka.
+\newblock Quasipolynomial-time identity testing of non-commutative and
+  read-once oblivious algebraic branching programs.
+\newblock In {\em Proceedings of the 54th Annual IEEE Symposium on Foundations
+  of Computer Science (FOCS)}, pages 243--252. IEEE, 2013.
+
+\bibitem{forster2002linear}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{fu2013weil}
+Lei Fu and Daqing Wan.
+\newblock A class of incomplete character sums.
+\newblock {\em Quarterly Journal of Mathematics}, 65(4):1195--1211, 2014.
+
+\bibitem{goldmann1992majority}
+Mikael Goldmann, Johan H{\aa}stad, and Alexander~A. Razborov.
+\newblock Majority gates vs.\ general weighted threshold gates.
+\newblock {\em Computational Complexity}, 2(4):277--300, 1992.
+
+\bibitem{hajnal1993threshold}
+Andr{\'a}s Hajnal, Wolfgang Maass, Pavel Pudl{\'a}k, M{\'a}ri{\'o} Szegedy, and
+  Gy{\"o}rgy Tur{\'a}n.
+\newblock Threshold circuits of bounded depth.
+\newblock {\em Journal of Computer and System Sciences}, 46(2):129--154, 1993.
+
+\bibitem{impagliazzo1997size}
+Russell Impagliazzo, Ramamohan Paturi, and Michael~E. Saks.
+\newblock Size-depth tradeoffs for threshold circuits.
+\newblock {\em SIAM Journal on Computing}, 26(3):693--707, 1997.
+
+\bibitem{kalorkoti1985lower}
+Kyriakos Kalorkoti.
+\newblock A lower bound for the formula size of rational functions.
+\newblock {\em SIAM Journal on Computing}, 14(3):678--687, 1985.
+
+\bibitem{kane2016super}
+Daniel~M. Kane and Ryan Williams.
+\newblock Super-linear gate and super-quadratic wire lower bounds for depth-two
+  and depth-three threshold circuits.
+\newblock In {\em Proceedings of the 48th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 636--645. ACM, 2016.
+
+\bibitem{montgomery1987speeding}
+Peter~L. Montgomery.
+\newblock Speeding the {Pollard} and elliptic curve methods of factorization.
+\newblock {\em Mathematics of Computation}, 48(177):243--264, 1987.
+
+\bibitem{nisan1991lower}
+Noam Nisan.
+\newblock Lower bounds for non-commutative computation.
+\newblock In {\em Proceedings of the 23rd Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 410--418. ACM, 1991.
+
+\bibitem{paturi1994threshold}
+Ramamohan Paturi and Michael~E. Saks.
+\newblock Approximating threshold circuits by rational functions.
+\newblock {\em Information and Computation}, 112(2):257--272, 1994.
+
+\bibitem{sherstov2011pattern}
+Alexander~A. Sherstov.
+\newblock The pattern matrix method.
+\newblock {\em SIAM Journal on Computing}, 40(6):1969--2000, 2011.
+
+\bibitem{silverman2009arithmetic}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2nd edition, 2009.
+
+\bibitem{sperner1928satz}
+Emanuel Sperner.
+\newblock Ein {Satz} {\"u}ber {Untermengen} einer endlichen {Menge}.
+\newblock {\em Mathematische Zeitschrift}, 27(1):544--548, 1928.
+
+\bibitem{strassen1973vermeidung}
+Volker Strassen.
+\newblock Vermeidung von {Divisionen}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  264:184--202, 1973.
+
+\bibitem{weil1948courbes}
+Andr{\'e} Weil.
+\newblock {\em Sur les courbes alg{\'e}briques et les vari{\'e}t{\'e}s qui s'en
+  d{\'e}duisent}.
+\newblock Hermann, Paris, 1948.
+
+\end{thebibliography}
