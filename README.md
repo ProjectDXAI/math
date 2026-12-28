@@ -34,8 +34,9 @@
   <a href="papers/29_dual_vieta_conics_pell_torus_and_semaev_phase/main.pdf">Paper XXIX (Twisted Cubics 9/14, Mobius Cubes 11/16, Dual-Vieta Staircases &amp; Semaev 7/60)</a> ·
   <a href="papers/30_robin_bessel_splines_cosine_cylinders_and_27q_gates/main.pdf">Paper XXX (Robin-Bessel Splines, Cosine Cylinders, Busemann-Grinberg &amp; 27.12Q Gates)</a> ·
   <a href="papers/31_padic_coleman_koenigs_six_descent/main.pdf">Paper XXXI (p-Adic Coleman, Koenigs 2F1, K6 Six-Descent, AGM3 &amp; Genus-4 Prym)</a> ·
+  <a href="papers/32_elliptic_mittag_leffler_chirpz/main.pdf">Paper XXXII (Elliptic Mittag-Leffler Chirp-Z, Kummer-Hankel, DAG P_V2 &amp; p-Adic Collapse)</a> ·
   <a href="proof-guide.md">Proof Guide</a> ·
-  <a href="lean_bundle/">Lean 4 (6,866 Theorems · 4 Stages)</a><br>
+  <a href="lean_bundle/">Lean 4 (6,895 Theorems · 4 Stages)</a><br>
   <a href="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml"><img src="https://github.com/ProjectDXAI/math/actions/workflows/verify.yml/badge.svg" alt="Verify Lean 4 and Certificates"></a>
   <a href="https://arxiv.org/abs/2612.29654"><img src="https://img.shields.io/badge/arXiv-2612.29654-B31B1B?style=flat" alt="arXiv 2612.29654"></a>
   <a href="https://arxiv.org/abs/2612.29781"><img src="https://img.shields.io/badge/arXiv-2612.29781-B31B1B?style=flat" alt="arXiv 2612.29781"></a>
@@ -80,6 +81,7 @@
 | **XXIX. Surpassing the $1/2$ Single-Conic Small-Root Ceiling on Rationalized Elliptic Transitions: Twisted Cubics ($9/14$), M\"obius Cubes ($11/16$), Dual-Vieta Staircases, GLV Pell-Torus Bijections, and Semaev $7/60$ Phase Transitions**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 17 pages (`math.NT, cs.SC, math.AG, cs.CC`)<br>[hexagon:2612.10390](https://hexagonmath.org/abs/2612.10390) · [PDF](papers/29_dual_vieta_conics_pell_torus_and_semaev_phase/main.pdf) · [Download](papers/29_dual_vieta_conics_pell_torus_and_semaev_phase/main.pdf?raw=1) · [TeX](papers/29_dual_vieta_conics_pell_torus_and_semaev_phase/main.tex) · [Summary](papers/29_dual_vieta_conics_pell_torus_and_semaev_phase/README.md) · [Verifier](verifiers/verify_dual_vieta_conics_pell_torus_semaev.py) | **5 standalone zero-import Lean 4.37.1 leaves** (`568` active lines, max `186 <= 250`, `35` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/dual_vieta_conics_pell_torus/`](lean_bundle/dual_vieta_conics_pell_torus/)) + deterministic stdlib-only Python verifier (`~159s` on live $256$-bit `secp256k1` with truly blind shortest-vector LLL extraction): exact $F_{\mathrm{sym}}$ $1/2$ triangular ceiling, universal `CRing` rational-pair square-discriminant splitting, $\mathrm{GLV}$-invariant Pell-torus bijection, and Eisenstein-CM order-trace obstruction ($117{,}154{,}192 = 2^4 \cdot 7{,}322{,}137$ dividing $p+1$, coprime to $N$); Twisted Cubic $\mathrm{RNC}_3$ $3$-quadric Gr\"obner basis reaching $(9m+3)/(14(m+1)) \nearrow 9/14$ ($9/7$ raw, live $18\text{D}$ $240\text{b}$ blind recovery), Joint Dual-Vieta $11/24$ linear form & $3\text{D}$ starvation cure, and $28\text{D}$ coupled staircase $(3^8, 2, 2)$ flipping $H_{\mathrm{vieta}}$ at $145 > 128\text{b}$ ($+286\text{b}$ surplus, $27/28$ zeros vs.\ $7 \times 4$ $-966\text{b}$ deficit, $20/28$ zeros); coprime $\mathrm{Mat}_2(\mathbb{Z}) \cap \mathrm{GL}_2(\mathbb{Q})$ triple factorization $(-9) \cdot 4 \cdot (-7) = 252$ (`80/200` index-$4$ $H_{qu}$ $\mathbb{Z}$-zeros), $3\text{D}$ M\"obius Cube quartic identity beating $2/3$ at $m \ge 15$ ($641/960 > 2/3 \nearrow 11/16$, completing the $4$-level balanced hierarchy $1/2 < 9/14 < 2/3 < 11/16$), Chasles-Steiner tangent rationalization ($16\text{D}$ $344\text{b}$ blind split recovery, $0/16$ wrong-target zeros), and exact all-$L$ $V(L)$ ordinary-equals-symbolic counts $(7L+4, 4L-2, L-2)$ summing to $12L$; inhomogeneous Koszul $(2, 8, 20, 40, 69)$ & all-$(n, d)$ $\mathbb{P}^1$ partial-fraction drops $\binom{n+d}{n} - (nd + 1)$; and $4\text{D}$ $1/4$ / $15\text{D}$ Semaev $7/60$ phase transitions, exact Crandall $\det = -p$, and balanced volume deficits |
 | **XXX. Continuous-Radius Robin-Bessel Splines, Nonnegative Cosine Bandlimited Cylinders, Busemann-Grinberg Moment Lifts, and Conditional Concrete Multi-Quadrillion Depth-2 Threshold Lower Bounds on `secp256k1`**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 18 pages (`cs.CC, math.MG, math.CA, math.NT, cs.LO`)<br>[hexagon:2612.10466](https://hexagonmath.org/abs/2612.10466) · [PDF](papers/30_robin_bessel_splines_cosine_cylinders_and_27q_gates/main.pdf) · [Download](papers/30_robin_bessel_splines_cosine_cylinders_and_27q_gates/main.pdf?raw=1) · [TeX](papers/30_robin_bessel_splines_cosine_cylinders_and_27q_gates/main.tex) · [Summary](papers/30_robin_bessel_splines_cosine_cylinders_and_27q_gates/README.md) · [Verifier](verifiers/verify_robin_bessel_cosine_cylinders_27q.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`855` active lines, max `161 <= 250`, `45` exported discrete lemmas, `100%` empty axiom footprint `[]` in [`lean_bundle/robin_bessel_cosine_cylinders_27q/`](lean_bundle/robin_bessel_cosine_cylinders_27q/)) + stdlib-only $90$-digit directed-interval verifier ([`verifiers/verify_robin_bessel_cosine_cylinders_27q.py`](verifiers/verify_robin_bessel_cosine_cylinders_27q.py)) & `162` archived $K[s]$ inputs ([`verifiers/secp256k1_k_certificates_p30.json`](verifiers/secp256k1_k_certificates_p30.json)): partition coalescence & $3$-block projection-kernel conservation, weighted Pipage covering $\rho(L_\pi)^2 \le \frac{1}{4}\sum p_j^{-1}$, continuation-invariant $S_K \times S_L$ HKZ symmetry ($A_1 \oplus A_2 \subset A_4$ counterexample), and $3\text{D}$ Hermite dominance ($32 > 27$); nonnegative cosine kernel $K_{\cos}(t; \delta_1)$ ($p_K(1.00) \ge 0.970094$, Fubini collar elimination), Littmann trapezoid ($s_m/(4\delta_1^2)$), two-sided Graham-Vaaler exponential fibers, and Rankin-Markov tilts; bilinear Dirichlet-Bessel parabolas cutting excess up to $5.15\times$ ($d = 16$, $r_+ = 1.3455$) and continuous-radius self-adjoint Robin-Bessel splines $A_\theta(u)$ with negative-Robin roots and $\mu_0(0) = \operatorname{vol}(B_d(1/2))^{-1}$; Busemann-Grinberg $L^{r-1}$ lift $BG_1$ ($+40.727$b at $r = 37, d = 18, \beta = 3$), exact $\Theta(\sqrt{r})$ primal-vs-dual spherical-Laplacian asymmetry ($269.4690 > 148.6971$ at $r = 16, \alpha = 0.15$), and common-target Split-Interval Abel; conditional on Paper XVI's reduction and the $162$ archived $K[s]$ scalars, strict outward-floored improvements to **`32.2441Q` ($r = 15$)**, **`27.1252Q` ($r = 16$, $+2.2791\text{Q}$, $+9.17\%$)**, **`15.8316Q` ($r = 17$, $+16.55\%$)**, and **`9.7404Q` ($r = 18$, $+20.51\%$)** |
 | **XXXI. Logarithmic-Time $p$-Adic Coleman Integrals, Hypergeometric Koenigs-Schroder Linearizers, Order-Free $K_6$ Six-Descent, Level-2 Theta and Cubic Borwein $\mathrm{AGM}_3$ Ladders, and Genus-4 Prym Splitting on $j = 0$ Elliptic Curves**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 22 pages (`math.NT, math.AG, cs.SC, cs.LO`)<br>[hexagon:2612.10549](https://hexagonmath.org/abs/2612.10549) · [PDF](papers/31_padic_coleman_koenigs_six_descent/main.pdf) · [Download](papers/31_padic_coleman_koenigs_six_descent/main.pdf?raw=1) · [TeX](papers/31_padic_coleman_koenigs_six_descent/main.tex) · [Summary](papers/31_padic_coleman_koenigs_six_descent/README.md) · [Verifier](verifiers/verify_padic_coleman_koenigs_six_descent.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,308` active lines, max `239 <= 250`, `24` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/padic_coleman_koenigs_six_descent/`](lean_bundle/padic_coleman_koenigs_six_descent/)) + stdlib-only verifier ([`verifiers/verify_padic_coleman_koenigs_six_descent.py`](verifiers/verify_padic_coleman_koenigs_six_descent.py), `14,893` checks in `1.85s`): $O(\log p)$ $p$-adic Coleman integrals $Z_p(P_{\mathrm{can}})$ matching explicit Kedlaya $H^1_{\mathrm{MW}}$ digit by digit mod $p^4$ and running at `1,024`-bit $\mathbb{Z}/p_{256}^4\mathbb{Z}$ precision alongside Mazur-Tate $\sigma_p(t)$ integrality and Cornacchia lifting; degree-3 CM Lattes Koenigs-Schroder linearizer $\Psi(u) = u({}_2F_1)^2$ with exact Hasse-residue $+a_p$ pole at $r^* = (p-1)/6$ and `3,072`-bit disk ratios; characteristic-$p$ horizontal Gauss-Manin ODE $V_{\mathrm{GM}}$, order-free Verschiebung $[p]\widetilde{P}$, $O(1)$ $K_3$/$K_6$ six-descent division engines, and three 1-line Cauchy norm factorizations ($\xi, \eta, \psi_6$); zero-square-root $\mathbb{F}_{p^6}$ Level-2 Hadamard theta ladder, $j(\lambda_2) = 54000$ Gauss-Landen 2-isogeny, and `1,024`-bit cubic Borwein $\mathrm{AGM}_3$; unconditional Hasse-Davenport genus-4 $C_9$ Prym splitting ($T^6 - p a_p T^3 + p^3$, Newton slopes $\{1/3, 2/3\}$, `768`-bit Mumford-Cantor annihilation), complete zero-axiom Lean proof of Lebesgue (1869) $y^2 \neq x^3 + 7$ over all $\mathbb{Z}$, and Rank $0 \to 3$ $\mathbb{F}_{p_{256}}$-isomorphic $\mathbb{Q}$-lift tower with converged Silverman-Tate regulators (`0.5814, 1.8948, 1.6314`), Kodaira-Tate conductors, and $v_p(j) \ge 3$ rigidity |
+| **XXXII. Elliptic Mittag-Leffler Chirp-Z Evaluation, Self-Dual Kummer-Hankel Duality, Coordinate-Ring DAG Varieties, and $p$-Adic Deformation Collapse**<br>*T.J. Barton (DX Research Group)* · Dec 2026 · 24 pages (`cs.SC, math.NT, math.AG, cs.DS, cs.LO`)<br>[PDF](papers/32_elliptic_mittag_leffler_chirpz/main.pdf) · [Download](papers/32_elliptic_mittag_leffler_chirpz/main.pdf?raw=1) · [TeX](papers/32_elliptic_mittag_leffler_chirpz/main.tex) · [Summary](papers/32_elliptic_mittag_leffler_chirpz/README.md) · [Verifier](verifiers/verify_elliptic_mittag_leffler_chirpz.py) | **6 standalone zero-import Lean 4.37.1 leaves** (`1,143` active lines, max `242 <= 250`, `29` exported theorems, `100%` empty axiom footprint `[]` in [`lean_bundle/elliptic_mittag_leffler_chirpz/`](lean_bundle/elliptic_mittag_leffler_chirpz/)) + stdlib-only verifier ([`verifiers/verify_elliptic_mittag_leffler_chirpz.py`](verifiers/verify_elliptic_mittag_leffler_chirpz.py), `24,927` checks in `2.06s`) & sanitized 5-engine benchmark receipt ([`verifiers/five_engine_scaling_benchmarks_p32.json`](verifiers/five_engine_scaling_benchmarks_p32.json)): cleared-denominator 4-term Frobenius-Stickelberger chord-slope 2-cocycle and L'Hopital Miller-ratio recurrence eliminating giant-step subproduct trees and cutting zero-hash-table evaluation complexity from $\Theta(H^2 2^{0.50 H})$ to $\Theta(H^{3/2} 2^{0.50 H})$ via two 1D Toeplitz FFTs (`3.40x` at $H = 32$); self-dual Kummer-Hankel cancellation ($\sum \gamma_r = 0$, single overlap-save stream) and $O(W)$-EDS Somos-4 sliding-factorial derivatives; coordinate-ring shared-wire DAG dimension bounds $m^2 + 2m + 3$ (poly, exact for $m \le 8$) and $(3m^2 + 7m + 6)/2$ (rational division, exact for $m \le 5$) with universal irreducible degree-5 border hypersurface $P_{V_2} \subset \mathbb{P}^{11}$ over $\overline{K}$ ($\operatorname{char}(K) \notin \{2, 7\}$) excluding $\Psi_{11}^+$ over $\overline{\mathbb{F}}_p$; non-canonical $\mathbb{Z}/p^2\mathbb{Z}$ deformation rank-3 collapse, 2,048-bit $\mathbb{Z}/p^8\mathbb{Z}$ canonical CM Frobenius equivalence, and exact Stern-Brocot $\Delta_{\min}(n, \lambda, 2^H)$ bounds |
 
 ---
 
@@ -87,7 +89,7 @@
 
 ```text
 ProjectDXAI/math/
-├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (563 pages total)
+├── papers/                                    # Self-contained LaTeX sources and compiled PDFs (587 pages total)
 │   ├── 01_resultants_subset_sum_and_ec_syzygies/
 │   ├── 02_plucker_channels_and_lcp/
 │   ├── 03_coalescence_fibring_and_tomography/
@@ -118,8 +120,9 @@ ProjectDXAI/math/
 │   ├── 28_elliptic_pollard_strassen_miller_doubling_and_taylor_shift_slp/
 │   ├── 29_dual_vieta_conics_pell_torus_and_semaev_phase/
 │   ├── 30_robin_bessel_splines_cosine_cylinders_and_27q_gates/
-│   └── 31_padic_coleman_koenigs_six_descent/
-├── lean_bundle/                               # 173 zero-import Lean 4.37.x modules (6,866 theorems)
+│   ├── 31_padic_coleman_koenigs_six_descent/
+│   └── 32_elliptic_mittag_leffler_chirpz/
+├── lean_bundle/                               # 179 zero-import Lean 4.37.x modules (6,895 theorems)
 │   ├── *.lean                                 # 7 core elliptic syzygy, doubling-tower, and tensor modules
 │   ├── companions/                            # 4 modules: Resultant, Round71, IntegralSLP, MorseWidth
 │   ├── plucker_channels/                      # 3 modules: PluckerQuartic, DynamicalChannels, CauchyLoewnerHLCP
@@ -149,9 +152,10 @@ ProjectDXAI/math/
 │   ├── elliptic_pollard_strassen/             # 5 leaves: RiemannRochMiller..FormalGroupCM6Halving (Paper XXVIII, 35 [] theorems)
 │   ├── dual_vieta_conics_pell_torus/          # 5 leaves: SymmetricConic..ChaslesSteinerAndMobiusBoxes (Paper XXIX, 35 [] theorems)
 │   ├── robin_bessel_cosine_cylinders_27q/     # 6 leaves: PartitionCoalescence..BusemannGrinberg (Paper XXX, 45 [] lemmas)
-│   └── padic_coleman_koenigs_six_descent/     # 6 leaves: ColemanKedlaya..Lebesgue1869 (Paper XXXI, 24 [] theorems)
+│   ├── padic_coleman_koenigs_six_descent/     # 6 leaves: ColemanKedlaya..Lebesgue1869 (Paper XXXI, 24 [] theorems)
+│   └── elliptic_mittag_leffler_chirpz/        # 6 leaves: ChordCocycle..AsymptoticBalance (Paper XXXII, 29 [] theorems)
 ├── verifiers/                                 # Deterministic multi-ring verifiers + 4-stage multi-kernel Lean replay harness
-│   ├── run_all.py                             # Single-command runner for all 173 Lean modules and 30 Python verifiers
+│   ├── run_all.py                             # Single-command runner for all 179 Lean modules and 31 Python verifiers
 │   ├── verify_multikernel.py                  # Independent 4-kernel audit (lean, paranoid, con-leche, nanoda_bin)
 │   └── verify_*.py                            # Individual paper certificate verifiers + JSON verification receipts
 ├── certificates/                              # Monic weight-graded Groebner staircase JSON bases (graph0..4.json)
@@ -186,13 +190,13 @@ ProjectDXAI/math/
 
 ## One-Command Bare-Kernel Replay (Zero External Dependencies)
 
-See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `173` modules (`6,866` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
+See [`proof-guide.md`](proof-guide.md) for the complete declaration-by-declaration audit across all `179` modules (`6,895` machine-checked theorems). Every Lean 4 file in [`lean_bundle/`](lean_bundle/) has **zero `import` statements** and replays cleanly through bare `lean` (`v4.37.1`) as well as three additional verification stages (`leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`):
 
 ```bash
-# Replay all 173 zero-import Lean 4 modules + all 30 Python verifiers in one command
+# Replay all 179 zero-import Lean 4 modules + all 31 Python verifiers in one command
 python3 verifiers/run_all.py
 
-# Also replay all 173 modules across 4 verification stages (planted-fault tested)
+# Also replay all 179 modules across 4 verification stages (planted-fault tested)
 python3 verifiers/verify_multikernel.py
 
 # Or run the deterministic Python certificate suite alone (requires sympy & numpy)
@@ -233,7 +237,8 @@ for f in \
   lean_bundle/elliptic_pollard_strassen/*.lean \
   lean_bundle/dual_vieta_conics_pell_torus/*.lean \
   lean_bundle/robin_bessel_cosine_cylinders_27q/*.lean \
-  lean_bundle/padic_coleman_koenigs_six_descent/*.lean; do
+  lean_bundle/padic_coleman_koenigs_six_descent/*.lean \
+  lean_bundle/elliptic_mittag_leffler_chirpz/*.lean; do
   "$LEAN_BIN" "$f"
 done
 
@@ -267,6 +272,7 @@ python3 -O verifiers/verify_elliptic_pollard_strassen_taylor_slp.py
 python3 -O verifiers/verify_dual_vieta_conics_pell_torus_semaev.py
 python3 -O verifiers/verify_robin_bessel_cosine_cylinders_27q.py
 python3 -O verifiers/verify_padic_coleman_koenigs_six_descent.py
+python3 -O verifiers/verify_elliptic_mittag_leffler_chirpz.py
 ```
 
 ---

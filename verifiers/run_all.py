@@ -51,6 +51,7 @@ PYTHON_VERIFIERS = [
     "verify_dual_vieta_conics_pell_torus_semaev.py",
     "verify_robin_bessel_cosine_cylinders_27q.py",
     "verify_padic_coleman_koenigs_six_descent.py",
+    "verify_elliptic_mittag_leffler_chirpz.py",
 ]
 
 LEAN_PATTERNS = [
@@ -84,6 +85,7 @@ LEAN_PATTERNS = [
     "lean_bundle/dual_vieta_conics_pell_torus/*.lean",
     "lean_bundle/robin_bessel_cosine_cylinders_27q/*.lean",
     "lean_bundle/padic_coleman_koenigs_six_descent/*.lean",
+    "lean_bundle/elliptic_mittag_leffler_chirpz/*.lean",
 ]
 
 
@@ -116,8 +118,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 173:
-            raise RuntimeError(f"Expected 173 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 179:
+            raise RuntimeError(f"Expected 179 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

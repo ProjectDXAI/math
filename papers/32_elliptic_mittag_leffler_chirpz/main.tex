@@ -1,0 +1,827 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Elliptic Mittag-Leffler Chirp-Z Evaluation, Self-Dual Kummer-Hankel Duality, Coordinate-Ring DAG Varieties, and p-Adic Deformation Collapse},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+\setlist{itemsep=0.5pt,topsep=2pt,parsep=0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divf}{\operatorname{div}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\widehat{E}}
+\newcommand{\slope}{\lambda}
+
+\title{\large\textbf{Elliptic Mittag--Leffler Chirp-Z Evaluation, Self-Dual Kummer--Hankel}\\
+\large\textbf{Duality, Coordinate-Ring DAG Varieties, and $p$-Adic Deformation Collapse}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical Pollard--Strassen multipoint evaluation over $\mathbb{G}_a$ evaluates a degree-$W$ polynomial on $M$ points via subproduct trees, Newton reciprocals, and Tellegen descent in $\Theta(W\log^2 W + M\log^2 M)$ field operations, giving $\Theta(H^2 2^{0.50 H})$ operations for zero-hash-table interval search over length $N = 2^H$. On a smooth short Weierstrass curve $E_{a,b} : Y^2 = X^3 + a X + b$ over $\F_p$ ($p > 3$), the abscissas $x(P_0 + [j]S)$ are neither additive nor geometric progressions in $\F_p$, obstructing classical Bluestein chirp-$z$ transforms.
+
+First, we give an elementary cleared-denominator ring proof of the universal $4$-term Frobenius--Stickelberger chord-slope $2$-cocycle $\slope(A, B) + \slope(A + B, C) = \slope(B, C) + \slope(A, B + C)$ and pair it with stride-aligned elliptic Mittag--Leffler partial fractions and a zero-tree $\Theta(W \log W)$ L'H\^opital Miller-ratio residue recurrence. This eliminates the giant-step polynomial subproduct tree completely, collapsing giant-step evaluation into two $1\text{D}$ Toeplitz FFT cross-correlations and strictly lowering pure-algebraic zero-hash-table interval evaluation from $\Theta(H^2 2^{0.50 H})$ to $\Theta(H^{3/2} 2^{0.50 H})$ operations (saving $\Theta(\sqrt{H})$ in both algebraic and bit-complexity models). Passing to the Kummer quotient $\PP^1_x = E_b/\{\pm 1\}$ with self-dual poles $-Q_r = Q_{2W+1-r}$ yields an antisymmetric Hankel kernel ($\sum \gamma_r = 0$) requiring one FFT stream, two batch-slope passes, and zero Miller functions, while elliptic divisibility sequences (EDS) collapse all $W$ barycentric derivatives $\Omega_W^{*\prime}(x(Q_k))$ into sliding factorials. Deterministic benchmarks across matched-aspect prime-order $E_7(\F_p)$ curves up to $H = 40$ ($1.10 \times 10^{12}$ keys, $100\%$ blind SAT recovery, $0$ UNSAT false positives) confirm an $8.72\times$ operation reduction at $H = 32$ while preserving the $0.5000 H$ generic exponent floor.
+
+Second, we prove unconditional all-$m$ gauge upper bounds $\dim_{\mathrm{aff}}(V_{m, \F_p[E_{a,b}]}) \le m^2 + 2m + 3$ and $\dim_{\mathrm{aff}}(V_{m, \F_p(E_{a,b})}^{\mathrm{div}}) \le (3m^2 + 7m + 6)/2$ (certified tight for $m = 1 \dots 8$ and $m = 1 \dots 5$), derive the universal irreducible degree-$5$ border hypersurface $P_{V_2}(f_7, \dots, f_{12}) = 0$ in $\PP^{11}$ (excluding $\Psi_{11}^+$ over $\overline{\F}_p$), and prove that all $p^2$ non-canonical $\Z/p^2\Z$ curve deformations $E_{a_1, b_1}$ collapse unconditionally to $\F_p$-rank $\le 3$ on formal-group logarithms (contrasted with $2{,}048$-bit $\Z/p^8\Z$ canonical Serre--Tate lifts). Six zero-import Lean~4.37.1 leaves ($1{,}143$ active LOC, $29$ theorems, literal \texttt{[]} axioms) and a $2.07$\,s stdlib-only Python verifier ($24{,}927$ checks under \texttt{python3 -O}) certify all core claims.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Symbolic Computation (\texttt{cs.SC}); Data Structures and Algorithms (\texttt{cs.DS}); Algebraic Geometry (\texttt{math.AG}); Number Theory (\texttt{math.NT}).
+\end{center}
+
+\section{Introduction, Problem Setting, and Relationship to Prior Work}
+\label{sec:intro}
+
+Fast multipoint evaluation of a degree-$W$ polynomial $F \in \F_p[X]$ at $M$ points $x_0, \dots, x_{M-1} \in \F_p$ is fundamental in computer algebra~\cite{vonzurgathen2013mca}. For unstructured nodes, the fastest known algorithm builds a binary subproduct tree, computes the Newton reciprocal of its root, and descends via Bostan--Lecerf--Schost Tellegen transposition~\cite{bostan2003tellegen,bostan2007linear} in $\Theta(M \log^2 M)$ field operations (under FFT multiplication $M(d) = \Theta(d \log d)$, or with an extra $\log\log M$ factor via Cantor--Kaltofen~\cite{cantor1991fast}). On geometric progressions $x_j = x_0 r^j \in \F_p^\times$, Bluestein's chirp-$z$ identity $j k = \binom{j+k}{2} - \binom{j}{2} - \binom{k}{2}$~\cite{rabiner1969chirp,bluestein1970linear} removes the subproduct tree completely and evaluates all $M$ nodes via one $1\text{D}$ Toeplitz convolution in $\Theta((W + M)\log(W + M))$ operations.
+
+Over an elliptic curve $E_{a,b}(\F_p) : Y^2 = X^3 + a X + b$ ($p > 3$, $4a^3 + 27b^2 \not\equiv 0 \pmod p$), evaluating a baby progression annihilator ($\Pi_W(X) = \prod_{u=1}^W (X - x([u]G))$ or a sign-exact section $\Psi_W^+(X, Y) \in \cL((W + 1)\cO)$) along an elliptic arithmetic progression $P_j = P_0 + [j]S$ ($0 \le j < M$) combines with Pollard--Strassen splitting~\cite{pollard1974theorems,strassen1977einige} to test interval membership $Q \in \{[1]G, \dots, [N]G\}$ ($N = 2^H$) purely algebraically with \emph{zero hash tables, zero sorting, and zero lookup tables}. Because the abscissas $x(P_0 + [j]S)$ follow the nonlinear group law rather than an additive or geometric progression, standard algebraic engines build a degree-$M$ giant-step subproduct tree and pay $\Theta(W \log^2 W + M \log^2 M) = \Theta(H^2 2^{0.50 H})$ field operations.
+
+\subsection{Differentiation from Paper~XXVIII}
+\label{sec:diff_p28}
+
+Paper~XXVIII~\cite{barton2026paper28} (addressing Open Problem~2 of Paper~X~\cite{barton2026paper10}) developed the coordinate-ring Pollard--Strassen calculus in $\cL((q + 1)\cO)$: root-free Miller product-doubling for $\Phi_q$, symbolic Stange midpoint folding, GCD-free \texttt{>> m} Taylor right-shift translation, exact $3$-way simplex cut conservation, Hermite jet-aliasing thresholds, and formal-group CM6 sparsity. The present paper is disjoint from Paper~XXVIII and establishes three orthogonal results:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Tree-free elliptic multipoint evaluation and $\Theta(\sqrt{H})$ speedup (Sections~\ref{sec:mittag_leffler}--\ref{sec:complexity}):} Combining the $4$-term Frobenius--Stickelberger chord-slope $2$-cocycle~\cite{frobenius1880addition} with elliptic Mittag--Leffler partial fractions, self-dual Kummer--Hankel duality on $\PP^1_x$, and EDS sliding factorials~\cite{ward1948memoir,stange2011elliptic}, we eliminate the giant-step subproduct tree completely, lowering pure-algebraic interval search from $\Theta(H^2 2^{0.50 H})$ to $\Theta(H^{3/2} 2^{0.50 H})$ and cutting empirical $H = 32$ operations by $8.72\times$ across five engines scaled to $H = 40$.
+  \item \textbf{Shared-wire coordinate-ring DAG varieties and $P_{V_2}$ (Section~\ref{sec:dag_variety}):} For unrestricted non-multilinear shared-wire straight-line programs over $\F_p[E_{a,b}]$ and rational division-gate DAGs over $\F_p(E_{a,b})$, we establish all-$m$ gauge upper bounds $m^2 + 2m + 3$ and $(3m^2 + 7m + 6)/2$ (certified tight for $m \le 8$ and $m \le 5$) and derive the explicit universal irreducible degree-$5$ border hypersurface $P_{V_2} \subset \PP^{11}$ of $\overline{V_2}$.
+  \item \textbf{$p$-Adic deformation rank-$3$ collapse and canonical lift rigidity (Section~\ref{sec:padic}):} We prove that all $p^2$ non-canonical $\Z/p^2\Z$ curve deformations collapse unconditionally to $\F_p$-rank $\le 3$ on formal-group logarithms, contrast this against $2{,}048$-bit $\Z/p^8\Z$ canonical Serre--Tate lifts and anomalous $E_7(\F_{547})$ recovery~\cite{smart1999discrete,satoh1998fermat}, and audit $\Z/p^4\Z$ Witt sections, Mazur--Tate quadratic heights~\cite{mazur1991padic}, and $\mu_6$ sub-interval obstructions.
+\end{enumerate}
+
+\paragraph{Mathematical Scope.}
+Our multipoint evaluation theorems achieve a rigorous $\Theta(\sqrt{\log N}) = \Theta(\sqrt{H})$ speedup within the pure-algebraic zero-hash-table model while leaving the generic square-root exponent $0.5000 H$ untouched~\cite{shoup1997lower}. Likewise, our DAG dimension bounds, $P_{V_2}$ exclusion, Berlekamp--Massey saturation, and $\Z/p^2\Z$ rank-$3$ collapse prove exact obstructions strictly within their stated algebraic models.
+
+\section{Universal 4-Term Chord-Slope 2-Cocycle and Elliptic Mittag--Leffler Chirp-Z Evaluation}
+\label{sec:mittag_leffler}
+
+Let $E_{a,b} : Y^2 = X^3 + a X + b$ be a smooth short Weierstrass elliptic curve over a prime field $\F_p$ ($p > 3$) with coordinate ring $R_E = \F_p[X, Y]/(Y^2 - X^3 - a X - b)$ and point at infinity $\cO$~\cite{silverman2009aec}. For any two affine points $A = (x_A, y_A)$ and $B = (x_B, y_B)$ on $E_{a,b}(\F_p)$ with $A + B \neq \cO$, let $\slope(A, B) \in \F_p$ denote the chord or tangent slope:
+\begin{equation}
+  \label{eq:slope_def}
+  \slope(A, B) \;:=\;
+  \begin{cases}
+    (y_B - y_A)(x_B - x_A)^{-1} & \text{if } x_A \neq x_B,\\
+    (3 x_A^2 + a)(2 y_A)^{-1} & \text{if } A = B \text{ and } y_A \neq 0.
+  \end{cases}
+\end{equation}
+For any affine point $A$, the negation involution $-(x_A, y_A) = (x_A, -y_A)$ satisfies $\slope(-A, -B) = -\slope(A, B)$ whenever $A + B \neq \cO$. Given $W \ge 1$ and $G \in E_{a,b}(\F_p)$ of prime order $n > 2W$, the sign-exact directed Riemann--Roch section $\Psi_W^+(X, Y) = A_W(X) + Y B_W(X) \in \cL((W + 1)\cO)$ is the unique monic element of $R_E$ with divisor
+\begin{equation}
+  \label{eq:psi_div}
+  \divf(\Psi_W^+) \;=\; \sum_{u=1}^W ([u]G) + (R_W) - (W + 1)(\cO), \qquad R_W := -\left[\frac{W(W + 1)}{2}\right]G,
+\end{equation}
+having exact $X$-degrees $\deg A_W = W/2$ and $\deg B_W = W/2 - 1$ for even $W \ge 2$~\cite{barton2026paper28}.
+
+\subsection{Elementary Ring-Theoretic Proof of the 4-Term Chord-Slope 2-Cocycle}
+\label{sec:cocycle}
+
+Classically, the Frobenius--Stickelberger addition formula~\cite{frobenius1880addition} yields a $2$-cocycle relation among chord slopes via Weierstrass $\zeta$-functions over $\mathbb{C}$. We give a completely elementary, characteristic-free, division-free ring identity proving the $4$-term chord-slope $2$-cocycle simultaneously for secant and tangent chords over every commutative ring.
+
+\begin{theorem}[Universal $4$-Term Frobenius--Stickelberger Chord-Slope $2$-Cocycle]
+  \label{thm:chord_cocycle}
+  Let $R$ be any commutative ring, let $a \in R$, and let $(x_1, y_1), (x_2, y_2), (x_3, y_3), s, t, u, v \in R$ satisfy the chord-addition equations
+  \begin{align}
+    x_{AB} &= s^2 - x_1 - x_2, & y_{AB} &= s(x_1 - x_{AB}) - y_1, \label{eq:coc_ab}\\
+    x_{BC} &= t^2 - x_2 - x_3, & y_{BC} &= t(x_2 - x_{BC}) - y_2. \label{eq:coc_bc}
+  \end{align}
+  Then the following exact polynomial identity holds identically in $R$:
+  \begin{equation}
+    \label{eq:cocycle_cleared}
+    \begin{aligned}
+      \bigl((s + u) - (t + v)\bigr)(x_3 - x_{AB})(x_{BC} - x_1)
+      &= (x_{BC} - x_1)\bigl(u(x_3 - x_{AB}) - (y_3 - y_{AB})\bigr) \\
+      &\quad - (x_3 - x_{AB})\bigl(v(x_{BC} - x_1) - (y_{BC} - y_1)\bigr) \\
+      &\quad + (s + t)\bigl[(x_1^2 + x_1 x_2 + x_2^2 + a - s(y_1 + y_2)) \\
+      &\qquad\qquad\quad - (x_2^2 + x_2 x_3 + x_3^2 + a - t(y_2 + y_3))\bigr] \\
+      &\quad - (s t + t^2)\bigl(y_2 - y_1 - s(x_2 - x_1)\bigr) \\
+      &\quad - (s t + x_1 + x_2 + x_3)\bigl(y_3 - y_2 - t(x_3 - x_2)\bigr).
+    \end{aligned}
+  \end{equation}
+  In particular, for any three affine points $A, B, C \in E_{a,b}(\F_p)$ such that $A + B, B + C, A + B + C \neq \cO$, $A + B \neq \pm C$, and $A \neq \pm(B + C)$ (including tangent cases $A = B$ or $B = C$):
+  \begin{equation}
+    \label{eq:cocycle_field}
+    \slope(A, B) + \slope(A + B, C) \;=\; \slope(B, C) + \slope(A, B + C).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+Substituting \eqref{eq:coc_ab} into $s(x_3 - x_{AB}) + (y_3 - y_{AB})$ cancels $\pm s x_{AB}$ identically (formalized as \texttt{chord\_sum\_linearization\_left} in Leaf~1):
+\[
+  (s + u)(x_3 - x_{AB}) \;=\; \bigl(u(x_3 - x_{AB}) - (y_3 - y_{AB})\bigr) + s(x_3 - x_1) + y_1 + y_3.
+\]
+Symmetrically, substituting \eqref{eq:coc_bc} into $t(x_{BC} - x_1) + (y_{BC} - y_1)$ cancels $\pm t x_{BC}$ identically (\texttt{chord\_sum\_linearization\_right}):
+\[
+  (t + v)(x_{BC} - x_1) \;=\; \bigl(v(x_{BC} - x_1) - (y_{BC} - y_1)\bigr) + t(x_2 - x_1) - y_1 - y_2.
+\]
+Multiplying the first identity by $(x_{BC} - x_1)$ and subtracting $(x_3 - x_{AB})$ times the second gives the first two lines of \eqref{eq:cocycle_cleared} plus the cross-difference
+\[
+  \Delta \;:=\; \bigl(s(x_3 - x_1) + y_1 + y_3\bigr)(t^2 - x_1 - x_2 - x_3) - \bigl(t(x_2 - x_1) - y_1 - y_2\bigr)(s^2 - x_1 - x_2 - x_3).
+\]
+Writing $h_1 := y_2 - y_1 - s(x_2 - x_1)$ and $h_2 := y_3 - y_2 - t(x_3 - x_2)$, direct expansion yields
+\begin{align*}
+  \Delta - (s + t)\bigl[(x_1^2 + x_1 x_2 + x_2^2 + a - s(y_1 + y_2))
+    &- (x_2^2 + x_2 x_3 + x_3^2 + a - t(y_2 + y_3))\bigr]\\
+  &= -(st + t^2)h_1 - (st + x_1 + x_2 + x_3)h_2,
+\end{align*}
+establishing \eqref{eq:cocycle_cleared} identically in $R$. Over $\F_p$, every secant chord $(A \neq B)$ satisfies $y_2 - y_1 = s(x_2 - x_1)$ and $(y_2^2 - y_1^2) = (x_2 - x_1)(x_1^2 + x_1 x_2 + x_2^2 + a)$, hence $s(y_1 + y_2) = x_1^2 + x_1 x_2 + x_2^2 + a$; every tangent $(A = B)$ satisfies $y_2 - y_1 = 0 = s(x_2 - x_1)$ and $2 s y_1 = 3 x_1^2 + a = x_1^2 + x_1 x_2 + x_2^2 + a$. All five bracketed hypotheses on the right of \eqref{eq:cocycle_cleared} therefore vanish (formalized end-to-end over any commutative ring as \texttt{chord\_\allowbreak slope\_\allowbreak four\_\allowbreak term\_\allowbreak cocycle} in Leaf~1), and since $x_3 \neq x_{AB}$ and $x_{BC} \neq x_1$, cancelling $(x_3 - x_{AB})(x_{BC} - x_1) \neq 0$ yields \eqref{eq:cocycle_field}.
+\end{proof}
+
+\begin{remark}[Geometric Laurent Interpretation at $\cO$]
+Over $\F_p$, \eqref{eq:cocycle_field} also has a $4$-line Riemann--Roch proof: the functions $g_1(P) = \ell_{A,B}(P)\ell_{A+B,C}(P)/(X(P) - x(A+B))$ and $g_2(P) = \ell_{B,C}(P)\ell_{A,B+C}(P)/(X(P) - x(B+C))$ share the exact divisor $(A) + (B) + (C) + (-(A+B+C)) - 4(\cO)$ and leading term $t^{-4}$ in the uniformizer $t = -X/Y$ at $\cO$. Since $\ell_{P,Q} = -t^{-3}(1 + \slope(P, Q)t + O(t^3))$ and $X - x_0 = t^{-2}(1 + O(t^2))$, equating the $t^{-3}$ coefficients of $g_1 \equiv g_2$ yields \eqref{eq:cocycle_field} directly.
+\end{remark}
+
+\subsection{Dual-Sign Elliptic Mittag--Leffler Chirp-Z Toeplitz Reduction}
+\label{sec:ml_toeplitz}
+
+Instead of expanding $\Psi_W^+(X, Y)$ in Weierstrass monomials at $\cO$ (which forces a polynomial subproduct tree over $\{x(P_j)\}_{j=0}^{M-1}$), we pass to an elliptic Mittag--Leffler partial-fraction basis whose simple poles form an arithmetic progression aligned with the giant-step stride $S$.
+
+Choose a base anchor $B_0 \in E_{a,b}(\F_p)$ and define $W + 1$ stride-aligned pole points
+\begin{equation}
+  \label{eq:pole_lattice}
+  -Q_k \;:=\; B_0 + [k]S \qquad (k = 0, 1, \dots, W),
+\end{equation}
+so that $Q_k = -B_0 - [k]S$ steps by $-S$. Let $\Omega(P) \in \cL((W + 2)\cO)$ be the unique monic section with divisor
+\begin{equation}
+  \label{eq:omega_div}
+  \divf(\Omega) \;=\; \sum_{k=0}^W (Q_k) + (R_\Omega) - (W + 2)(\cO), \qquad Q_{W+1} := R_\Omega := -\sum_{k=0}^W Q_k.
+\end{equation}
+Assume $B_0$ is chosen generically so that the $W + 2$ poles $Q_0, \dots, Q_{W+1} \notin E_{a,b}[2] \cup \{\pm S\}$ have pairwise distinct abscissas and are disjoint from the zeros of $\Psi_W^+$, and assume the extended giant-step progression $P_m = P_0 + [m]S$ ($0 \le m \le M + W$) satisfies $P_m \notin \{\cO, \pm S\}$ and $\{\pm P_m\}_{m=0}^{M+W} \cap \{Q_0, \dots, Q_{W+1}\} = \emptyset$.
+
+\begin{theorem}[Dual-Sign Elliptic Mittag--Leffler Chirp-Z Toeplitz Evaluation]
+  \label{thm:ml_chirpz}
+  Consider the rational function $R(P) := \Psi_W^+(P)/\Omega(P) \in \F_p(E_{a,b})$ and an elliptic progression $P_j = P_0 + [j]S$ ($0 \le j < M$).
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Elliptic Mittag--Leffler decomposition:} There exist unique scalars $c_0, \alpha_0, \dots, \alpha_{W+1} \in \F_p$ with Cauchy residue sum $\sum_{k=0}^{W+1} \alpha_k = 0$ such that for all affine $P \notin \{Q_0, \dots, Q_{W+1}\}$,
+    \begin{equation}
+      \label{eq:ml_partial_frac}
+      R(P) \;=\; \frac{\Psi_W^+(P)}{\Omega(P)} \;=\; c_0 + \sum_{k=0}^{W+1} \alpha_k\,\slope(P, -Q_k).
+    \end{equation}
+    \item \emph{Dual-sign index separation via the $4$-term $2$-cocycle:} Extend the progression to $L_{\mathrm{ext}} := M + W + 1$ points $P_t = P_0 + [t]S$ ($0 \le t < L_{\mathrm{ext}}$) and define $\Phi_P(t) := \sum_{r=0}^{t-1} \slope(P_r, S)$, $\Phi_Q^+(k) := \sum_{r=0}^{k-1} \slope(S, -Q_r)$, $\Phi_Q^-(k') := \sum_{r=0}^{k'-1} \slope(-S, -Q_{W - r})$, and
+    \begin{equation}
+      \label{eq:z_seqs}
+      Z^+(m) := \slope(P_m, B_0) + \Phi_P(m), \qquad Z^-(m) := \slope(-P_m, B_0 + [W]S) - \Phi_P(m)
+    \end{equation}
+    for $0 \le m < L_{\mathrm{ext}}$. Then for all $0 \le j < M$ and $0 \le k, k' \le W$:
+    \begin{align}
+      \slope(+P_j, -Q_k) &= Z^+(j + k) - \Phi_P(j) - \Phi_Q^+(k), \label{eq:sep_pos}\\
+      \slope(-P_j, -Q_{W - k'}) &= Z^-(j + k') + \Phi_P(j) - \Phi_Q^-(k'). \label{eq:sep_neg}
+    \end{align}
+    \item \emph{Collapse to two $1\text{D}$ Toeplitz cross-correlations:} Substituting \eqref{eq:sep_pos}--\eqref{eq:sep_neg} and $\sum_{k=0}^W \alpha_k = -\alpha_{W+1}$ into \eqref{eq:ml_partial_frac} yields, for every $0 \le j < M$,
+    \begin{align}
+      R(+P_j) &= C^+ + \sum_{k=0}^W \alpha_k Z^+(j + k) + \alpha_{W+1}\bigl(\Phi_P(j) + \slope(P_j, -R_\Omega)\bigr), \label{eq:eval_pos}\\
+      R(-P_j) &= C^- + \sum_{k'=0}^W \alpha_{W - k'} Z^-(j + k') + \alpha_{W+1}\bigl(-\Phi_P(j) + \slope(-P_j, -R_\Omega)\bigr), \label{eq:eval_neg}
+    \end{align}
+    where $C^+ := c_0 - \sum_{k=0}^W \alpha_k \Phi_Q^+(k)$ and $C^- := c_0 - \sum_{k'=0}^W \alpha_{W-k'} \Phi_Q^-(k')$. Thus evaluating $R(\pm P_j)$ across all $M$ giant steps requires zero polynomial subproduct trees, zero Newton reciprocals, and only two $1\text{D}$ Toeplitz FFT cross-correlations of width $W + 1$ over length $M + W + 1$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), view $\slope(P, -Q_k) = (Y(P) + y(Q_k))/(X(P) - x(Q_k))$ as a rational function of $P \in E_{a,b}$. At $P = Q_k$, the numerator equals $2 y(Q_k) \neq 0$ while $X - x(Q_k)$ has a simple zero, whereas at $P = -Q_k$ the zero of $Y + y(Q_k)$ cancels the zero of $X - x(Q_k)$. In the translation-invariant differential $\omega = dX/(2Y)$ (uniformizer $t_k = (X - x(Q_k))/(2 y(Q_k))$ at $Q_k$), $\slope(P, -Q_k)$ has a simple pole at $Q_k$ with exact residue
+\[
+  \operatorname{Res}_{Q_k}\bigl(\slope(P, -Q_k)\,\omega\bigr) \;=\; \left.\frac{Y + y(Q_k)}{2 Y}\right|_{P = Q_k} \;=\; 1,
+\]
+and at $\cO$ ($X = t^{-2} + O(t^2)$, $Y = -t^{-3} + O(t)$) it has a simple pole $\slope(P, -Q_k) = -t^{-1} + O(1)$ with residue $-1$ (since $\omega = (1 + O(t^4))\,dt$). Setting $\alpha_k := \operatorname{Res}_{Q_k}(R\,\omega)$ for $0 \le k \le W + 1$, since $R = \Psi_W^+/\Omega$ is regular at $\cO$ ($\ord_\infty(\Psi_W^+) = W + 1 < W + 2 = \ord_\infty(\Omega)$), the sum of all residues of the differential $R\,\omega$ vanishes by the residue theorem on $E_{a,b}$: $\sum_{k=0}^{W+1} \alpha_k = 0$. Consequently, the difference $R(P) - \sum_{k=0}^{W+1} \alpha_k \slope(P, -Q_k)$ has zero principal part at every $Q_k$ and at $\cO$ (where the $t^{-1}$ coefficient is $-\sum_{k=0}^{W+1} \alpha_k = 0$), hence is holomorphic everywhere on $E_{a,b}$ and therefore equals a constant $c_0 \in \F_p$.
+
+For (ii), apply Theorem~\ref{thm:chord_cocycle} to the triple $(A, B, C) = (P_j, S, -Q_k)$:
+\[
+  \slope(P_j, S) + \slope(P_{j+1}, -Q_k) \;=\; \slope(S, -Q_k) + \slope(P_j, -Q_{k+1}),
+\]
+since $P_j + S = P_{j+1}$ and $S + (-Q_k) = -Q_{k+1}$. Rewriting this as $\slope(P_j, -Q_{k+1}) + \slope(S, -Q_k) = \slope(P_{j+1}, -Q_k) + \slope(P_j, S)$ and inducting on $k \ge 0$ (formalized generically over any commutative ring as \texttt{cocycle\_index\_separation} in Leaf~1) yields \eqref{eq:sep_pos}. For the negative branch, observe that $-P_j = (-P_0) + [j](-S)$ and $-Q_{W - k'} = (B_0 + [W]S) + [k'](-S)$ are progressions of stride $-S$; because $\slope(-P_t, -S) = -\slope(P_t, S)$, the prefix sum along $-P_t$ satisfies $\Phi_{-P}(j) = -\Phi_P(j)$ identically (\texttt{dual\_sign\_prefix\_negation} in Leaf~1), requiring zero extra point additions and yielding \eqref{eq:sep_neg}.
+
+For (iii), substitute \eqref{eq:sep_pos} into \eqref{eq:ml_partial_frac} for $0 \le k \le W$: the factor $-\Phi_P(j)$ collects with coefficient $-\sum_{k=0}^W \alpha_k = +\alpha_{W+1}$ (\texttt{mittag\_leffler\_toeplitz\_collapse} in Leaf~1), giving \eqref{eq:eval_pos}, and identically for \eqref{eq:eval_neg}.
+\end{proof}
+
+\subsection{Zero-Tree L'H\^opital Miller-Ratio Residue Recurrence and Tight Overlap-Save}
+\label{sec:lhopital}
+
+A naive evaluation of the residues $\alpha_k = \Psi_W^+(Q_k)/\Omega'_t(Q_k)$ (where $\Omega'_t := d\Omega/\omega$ is the total invariant curve derivative) would still require constructing $\Omega(X, Y)$ via a subproduct tree and differentiating it. Because the poles $Q_0, \dots, Q_W$ themselves form a stride-$(-S)$ arithmetic progression, the ratio of consecutive derivatives $\Omega'_t(Q_{k+1})/\Omega'_t(Q_k)$ collapses to a single $O(\log W)$ Miller function~\cite{miller2004weil}.
+
+\begin{theorem}[Zero-Tree $\Theta(W\log W)$ L'H\^opital Miller-Ratio Residue Recurrence]
+  \label{thm:lhopital_miller}
+  Let $\Omega(X, Y) = A_\Omega(X) + Y B_\Omega(X) \in \cL((W + 2)\cO)$ have divisor \eqref{eq:omega_div} along $Q_k = -B_0 - [k]S$ ($0 \le k \le W$, $Q_k \notin E_{a,b}[2]$), and let $f_{W+2, S}$ denote the rational Miller function with $\divf(f_{W+2, S}) = (W + 2)(S) - ([(W + 2)]S) - (W + 1)(\cO)$. Define the auxiliary curve points
+  \[
+    U \;:=\; -(Q_0 + R_\Omega + [2]S), \qquad V \;:=\; -(Q_W + R_\Omega).
+  \]
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item $U + [(W + 2)]S = V$ on $E_{a,b}(\F_p)$, and as in \cite[Theorem~2.3(iii)]{barton2026paper28}, the shifted ratio $T_\Omega(P) := \Omega(P - S)/\Omega(P)$ telescopes to
+    \begin{equation}
+      \label{eq:t_omega_miller}
+      T_\Omega(P) \;=\; c_{\mathrm{shift}} \cdot \frac{\ell_{Q_0 + S,\, R_\Omega + S}(P)\,\bigl(X(P) - x(V)\bigr)}{f_{W+2, S}(P)\,\ell_{Q_W, R_\Omega}(P)\,\ell_{[(W+2)]S, U}(P)}
+    \end{equation}
+    for a single $P$-independent scalar $c_{\mathrm{shift}} \in \F_p^\times$ computable in $O(W)$ scalar operations at one test point $P_{\mathrm{test}}$ via chord telescoping.
+    \item \emph{Translation-invariant L'H\^opital derivative stepping and two-point calibration:} For every $0 \le k < W$, $T_\Omega$ is regular and nonzero at $Q_k$, and the total invariant curve derivatives
+    \[
+      \Omega'_t(Q_k) \;:=\; \frac{d\Omega}{\omega}(Q_k) \;=\; 2 y(Q_k)\bigl(A'_\Omega(x(Q_k)) + y(Q_k)B'_\Omega(x(Q_k))\bigr) + \bigl(3x(Q_k)^2 + a\bigr)B_\Omega(x(Q_k))
+    \]
+    satisfy
+    \begin{equation}
+      \label{eq:lhopital_step}
+      \frac{\Omega'_t(Q_{k+1})}{\Omega'_t(Q_k)} \;=\; T_\Omega(Q_k).
+    \end{equation}
+    Hence all $W + 1$ relative denominators $\Omega'_t(Q_k)/\Omega'_t(Q_0)$ (and unnormalized residues $\tilde{\alpha}_k := \Psi_W^+(Q_k)\Omega'_t(Q_0)/\Omega'_t(Q_k)$ with $\tilde{\alpha}_{W+1} = -\sum_{k=0}^W \tilde{\alpha}_k$) are computed in $\Theta(W \log W)$ field operations plus one Montgomery batch inversion without ever building or differentiating $\Omega(X, Y)$. Evaluating $R(P) = \Psi_W^+(P)/\Omega(P)$ and $\sum_{k=0}^{W+1} \tilde{\alpha}_k \slope(P, -Q_k)$ at two generic calibration points $(P_{\mathrm{test}}, P_{\mathrm{ref}})$ with $R(P_{\mathrm{ref}}) \neq R(P_{\mathrm{test}})$ then solves the resulting $2 \times 2$ linear system for $(\Omega'_t(Q_0)^{-1}, c_0)$ in $O(W)$ operations.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), shifting $P \mapsto P - S$ moves each zero $Z$ of $\Omega$ to $Z + S$ and injects a $(W + 2)$-fold pole at $P = S$. Because $Q_{k+1} + S = Q_k$ for $0 \le k < W$, all $W$ interior zeros $Q_0, \dots, Q_{W-1}$ cancel identically in $T_\Omega(P) = \Omega(P - S)/\Omega(P)$, leaving
+\[
+  \divf(T_\Omega) \;=\; (Q_0 + S) + (R_\Omega + S) - (Q_W) - (R_\Omega) - (W + 2)(S) + (W + 2)(\cO).
+\]
+Since $R_\Omega = -\sum_{k=0}^W Q_k$ and $Q_k = Q_0 - [k]S$, we have $(Q_0 + S) + (R_\Omega + S) + U = \cO$ and $Q_W + R_\Omega + V = \cO$. Subtracting gives
+\[
+  V - U \;=\; (Q_0 + R_\Omega + [2]S) - (Q_W + R_\Omega) \;=\; (Q_0 - Q_W) + [2]S \;=\; [W]S + [2]S \;=\; [(W + 2)]S.
+\]
+Hence the line $\ell_{[(W+2)]S, U}$ vanishes at $([(W+2)]S) + (U) + (-V)$. Checking divisors on the right-hand side of \eqref{eq:t_omega_miller}:
+\begin{align*}
+  \divf\bigl(\ell_{Q_0+S, R_\Omega+S}\,(X - x(V))\bigr) &= (Q_0 + S) + (R_\Omega + S) + (U) + (V) + (-V) - 5(\cO),\\
+  \divf\bigl(f_{W+2, S}\,\ell_{Q_W, R_\Omega}\,\ell_{[(W+2)]S, U}\bigr) &= (W + 2)(S) + (Q_W) + (R_\Omega) + (V) + (U) + (-V) - (W + 7)(\cO).
+\end{align*}
+Subtracting cancels $(U) + (V) + (-V)$ and leaves exact divisor $\divf(T_\Omega)$; by Liouville's theorem the ratio is a constant $c_{\mathrm{shift}} \in \F_p^\times$.
+
+For (ii), translation $\tau_{-S}(P) = P - S$ preserves the invariant differential $\omega = dX/(2Y)$ ($\tau_{-S}^* \omega = \omega$). Expanding in the local translation-invariant parameter $u$ around $Q_k$ (so $P = Q_k + u$ and $P - S = Q_{k+1} + u$ share the exact same $u$-coordinate!), $\Omega(Q_k + u) = \Omega'_t(Q_k) u + O(u^2)$ and $\Omega(Q_{k+1} + u) = \Omega'_t(Q_{k+1}) u + O(u^2)$. Taking $u \to 0$ gives $T_\Omega(Q_k) = \lim_{u \to 0} \Omega(Q_{k+1} + u)/\Omega(Q_k + u) = \Omega'_t(Q_{k+1})/\Omega'_t(Q_k)$, proving \eqref{eq:lhopital_step}. Since $f_{W+2, S}$ evaluates at each $Q_k$ in $O(\log W)$ operations, all $W + 1$ relative denominators require $\Theta(W \log W)$ operations.
+\end{proof}
+
+\begin{proposition}[Single-Sign Directed Cover and Tight Overlap-Save Utilization]
+  \label{prop:single_sign_os}
+  Dropping the negative branch $-P_j$ and stepping with stride $S = -[W]G$ ($W M = 2^H$, $P_j = Q - [j W]G$) halves the giant-step convolution streams from $2$ to $1$ and cuts giant-step Montgomery batch-slope inversions from $5$ to $3$. Partitioning the length-$(M + W)$ cross-correlation against the $(W + 1)$-tap kernel via circular overlap-save blocks of radix-$2$ FFT size $N_{\mathrm{FFT}} = 8 W$ (producing $7 W$ non-aliased outputs per block) plus a matched tail transform of size $2 W$ for $M = 64 W$ covers all $64 W$ giant steps in $9(8W) + 2W = 74W$ FFT slots ($86.49\%$ slot utilization), compared with $256 W$ total slots for dual-sign $50\%$ overlap-save ($3.46\times$ fewer FFT slots per giant step).
+\end{proposition}
+
+\section{Self-Dual Symmetric-Pole Kummer--Hankel Duality and \texorpdfstring{$O(W)$}{O(W)}-EDS Sliding Factorials}
+\label{sec:kummer_eds}
+
+While Theorem~\ref{thm:ml_chirpz} eliminates the giant-step polynomial subproduct tree completely, evaluating the coordinate-ring section $\Psi_W^+(X, Y) = A_W(X) + Y B_W(X)$ still carries four structural overheads: bivariate $(A_W, B_W)$ arithmetic, an auxiliary zero $R_\Omega$ with nonzero residue $\alpha_{W+1}$, the calibration pair $(P_{\mathrm{test}}, P_{\mathrm{ref}})$, and $\Theta(W \log W)$ Miller evaluations for $\Omega'_t(Q_k)$. Passing to the Kummer quotient $\PP^1_x = E_b/\{\pm 1\}$ with a \emph{self-dual symmetric pole lattice} removes all four overheads simultaneously.
+
+\subsection{Self-Dual Symmetric-Pole Kummer--Hankel Duality on \texorpdfstring{$\PP^1_x$}{P1x}}
+\label{sec:selfdual_kummer}
+
+Fix $W \ge 2$ and assume $G \in E_{a,b}(\F_p)$ has prime order $n > 4W + 2$ (so the $2W + 2$ poles below are pairwise distinct, affine, and non-$2$-torsion). Let $G_W := [W]G$ and $S := -[2W]G = -[2]G_W$. Over $\PP^1_x$, the degree-$(W - 1)$ univariate Kummer polynomial $\Pi_{W-1}(X) := \prod_{u=1}^{W-1}(X - x([u]G))$ vanishes simultaneously on all $2(W - 1)$ signed baby points $\{\pm[1]G, \dots, \pm[W-1]G\}$ (with boundary states $P_j \in \{\cO, \pm[W]G\}$ checked directly in $O(1)$ comparisons per giant step, i.e., $O(M)$ total across the $2M$ multiples of $W$ in $[1, 2WM]$). Choose $2W + 2$ stride-$S$ symmetric pole points
+\begin{equation}
+  \label{eq:sym_poles}
+  Q_r \;:=\; [(2W + 1 - 2r)W]G \;=\; [2W + 1 - 2r]G_W \qquad (r = 0, 1, \dots, 2W + 1),
+\end{equation}
+and let $\Omega_W^*(X) := \prod_{k=0}^{W-1}(X - x(Q_k))$ be the degree-$W$ univariate pole polynomial built from the first $W$ poles $Q_0, \dots, Q_{W-1}$. Notice the exact self-dual involution
+\begin{equation}
+  \label{eq:pole_involution}
+  Q_{2W + 1 - r} \;=\; -Q_r \quad (0 \le r \le 2W + 1), \qquad Q_W \;=\; +G_W, \qquad Q_{W+1} \;=\; -G_W.
+\end{equation}
+
+\begin{theorem}[Self-Dual Symmetric-Pole Kummer--Hankel Duality]
+  \label{thm:selfdual_kummer}
+  Assume $n = \ord(G) > 4W + 2$ is prime, consider the strictly proper univariate Kummer fraction $R^*(X) := \Pi_{W-1}(X)/\Omega_W^*(X) \in \F_p(X)$, and define the $2W + 2$ antisymmetric Hankel weights $\gamma_0, \dots, \gamma_{2W+1} \in \F_p$ by
+  \begin{equation}
+    \label{eq:gamma_def}
+    \gamma_k \;:=\; -\frac{\Pi_{W-1}(x(Q_k))}{2 y(Q_k)\,\Omega_W^{*\prime}(x(Q_k))}, \quad
+    \gamma_{2W+1-k} \;:=\; -\gamma_k \quad (0 \le k < W), \quad
+    \gamma_W \;=\; \gamma_{W+1} \;:=\; 0.
+  \end{equation}
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Kummer-to-curve chord-slope lift:} For every affine $P \in E_{a,b}(\F_p)$ with $x(P) \neq x(Q_k)$,
+    \begin{equation}
+      \label{eq:kummer_lift}
+      \frac{2 y(Q_k)}{x(P) - x(Q_k)} \;=\; \slope(P, -Q_k) - \slope(P, Q_k) \;=\; \slope(P, Q_{2W+1-k}) - \slope(P, Q_k),
+    \end{equation}
+    and consequently
+    \begin{equation}
+      \label{eq:kummer_exact_sum}
+      R^*(x(P)) \;=\; \frac{\Pi_{W-1}(x(P))}{\Omega_W^*(x(P))} \;=\; \sum_{r=0}^{2W+1} \gamma_r\,\slope(P, Q_r)
+    \end{equation}
+    identically with zero constant term ($c_0 = 0$) and zero auxiliary pole $R_\Omega$.
+    \item \emph{Automatic zero-sum $\Phi_P(j)$ cancellation and two-pass single-FFT evaluation:} Because $\sum_{r=0}^{2W+1} \gamma_r = 0$ automatically by antisymmetry, along any giant-step progression $P_m = P_0 + [m]S$ ($0 \le m < M + 2W + 2$, $P_0 = Q - [W]G$) satisfying the pole-avoidance conditions $P_m \notin \{\cO, -S, \pm Q_0\}$ and $\{P_j\}_{j=0}^{M-1} \cap \{\pm Q_r\}_{r=0}^{2W-1} = \emptyset$ (in particular, for $n > 2M + 8W + 5$, whenever $Q \notin \{[c W]G : -2W \le c \le 2M + 6W + 4\}$), the prefix sum $\Phi_P(j)$ cancels identically and
+    \begin{equation}
+      \label{eq:kummer_hankel_eval}
+      R^*(x(P_j)) \;=\; C_0^* + \sum_{r=0}^{2W+1} \gamma_r\,Z^*(j + r), \qquad (0 \le j < M),
+    \end{equation}
+    where $Z^*(m) := \slope(P_m, Q_0) + \Phi_P(m)$, $\Phi_P(m) := \sum_{t=0}^{m-1} \slope(P_t, S)$, and $C_0^* := -\sum_{r=0}^{2W+1} \gamma_r \Phi_Q^*(r)$ with $\Phi_Q^*(r) := \sum_{t=0}^{r-1} \slope(Q_t, S)$. Evaluating $R^*(x(P_j))$ across all $M$ giant steps requires only \emph{one} overlap-save Hankel FFT stream (covering $2W$ signed baby states per giant step) and \emph{two} giant-step Montgomery batch-slope inversions ($\slope(P_t, S)$ and $\slope(P_m, Q_0)$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), by definition of chord slopes \eqref{eq:slope_def},
+\[
+  \slope(P, -Q_k) - \slope(P, Q_k) \;=\; \frac{-y(Q_k) - y(P)}{x(Q_k) - x(P)} - \frac{y(Q_k) - y(P)}{x(Q_k) - x(P)} \;=\; \frac{-2 y(Q_k)}{x(Q_k) - x(P)} \;=\; \frac{2 y(Q_k)}{x(P) - x(Q_k)},
+\]
+formalized division-free over any commutative ring as \texttt{kummer\_to\_curve\_slope\_lift} in Leaf~2. Since $\deg \Pi_{W-1} = W - 1 < W = \deg \Omega_W^*$ and $\Omega_W^*$ has $W$ distinct roots $x(Q_0), \dots, x(Q_{W-1})$, standard univariate Lagrange partial fractions give
+\begin{align*}
+  R^*(x(P)) &= \sum_{k=0}^{W-1} \frac{\Pi_{W-1}(x(Q_k))}{\Omega_W^{*\prime}(x(Q_k))\,(x(P) - x(Q_k))}\\
+            &= \sum_{k=0}^{W-1} (-\gamma_k)\,\bigl(\slope(P, Q_{2W+1-k}) - \slope(P, Q_k)\bigr)
+            = \sum_{r=0}^{2W+1} \gamma_r\,\slope(P, Q_r).
+\end{align*}
+For (ii), antisymmetry $\gamma_{2W+1-k} = -\gamma_k$ and $\gamma_W = \gamma_{W+1} = 0$ immediately force $\sum_{r=0}^{2W+1} \gamma_r = 0$ (\texttt{antisymmetric\_kernel\_zero\_sum} in Leaf~2). Applying Theorem~\ref{thm:chord_cocycle} to $(P_j, S, Q_r)$ along $Q_{r+1} = Q_r + S$ gives $\slope(P_j, Q_r) = Z^*(j + r) - \Phi_P(j) - \Phi_Q^*(r)$, and weighting by $\gamma_r$ cancels $-\Phi_P(j)\sum_{r=0}^{2W+1} \gamma_r = 0$ identically (\texttt{self\_dual\_hankel\_phi\_cancellation} in Leaf~2), yielding \eqref{eq:kummer_hankel_eval}.
+\end{proof}
+
+Algorithmically, during blind interval search over $[1, 2WM]$, any target $Q = [c W]G$ ($1 \le c \le 2M$) that violates the pole-avoidance condition manifests directly during giant-step generation of $P_0, \dots, P_{M-1}$ as either $P_j = \cO$ (odd $c = 2j + 1$) or $x(P_j) = x([W]G)$ (even $c = 2j$ or $2j + 2$). Trapping these $O(1)$ comparisons per giant step ($O(M)$ total) resolves every multiple-of-$W$ target directly before the Hankel convolution is invoked (verified in Verifier Suite~B); any out-of-range collision $P_m = \pm Q_0$ ($m \ge M$) is trapped identically in the batch-slope denominator test.
+
+\subsection{\texorpdfstring{$O(W)$}{O(W)}-EDS Sliding-Factorial Barycentric Derivative Law}
+\label{sec:eds_factorial}
+
+In Theorem~\ref{thm:selfdual_kummer}, computing the $W$ barycentric derivative denominators $\Omega_W^{*\prime}(x(Q_k)) = \prod_{j \neq k} (x(Q_k) - x(Q_j))$ via polynomial differentiation and Tellegen descent still requires $\Theta(W \log^2 W)$ operations. Because the poles $Q_k = [m_k]G_W$ ($m_k := 2W + 1 - 2k$) are consecutive odd multiples of a single base point $G_W = [W]G$, the Weierstrass elliptic divisibility sequence (EDS)~\cite{ward1948memoir,stange2011elliptic} collapses all $W$ derivatives to $O(W)$ sliding-factorial products plus $O(W \log W)$ scalar exponentiations.
+
+Recall that for any non-torsion (or prime-order) point $G_W \in E_{a,b}(\F_p)$, the division-polynomial sequence $\psi_r := \psi_r(G_W) \in \F_p$ ($\psi_{-r} = -\psi_r$, $\psi_1 = 1$, $\psi_2 = 2 y(G_W)$) satisfies the $O(1)$-per-term recurrence $\psi_{2m+1} = \psi_{m+2}\psi_m^3 - \psi_{m-1}\psi_{m+1}^3$ and $\psi_{2m} = (2 y(G_W))^{-1}\psi_m(\psi_{m+2}\psi_{m-1}^2 - \psi_{m-2}\psi_{m+1}^2)$ together with Weierstrass's abscissa-difference identity
+\begin{equation}
+  \label{eq:weierstrass_xdiff}
+  x([u]G_W) - x([v]G_W) \;=\; -\frac{\psi_{u+v}\,\psi_{u-v}}{\psi_u^2\,\psi_v^2} \qquad (u \neq \pm v).
+\end{equation}
+
+\begin{theorem}[$O(W)$-EDS Sliding-Factorial Barycentric Derivative Law]
+  \label{thm:eds_factorial}
+  Let $W \ge 2$, $G_W = [W]G$, $m_k := 2W + 1 - 2k$ ($0 \le k < W$), and assume $\psi_r := \psi_r(G_W) \neq 0$ for $1 \le r \le 4W + 2$. Define the even EDS prefix factorials $E_r := \prod_{s=1}^r \psi_{2s}$ ($0 \le r \le 2W + 1$, $E_0 := 1$) and the odd product $P_{\mathrm{odd}} := \prod_{j=0}^{W-1} \psi_{m_j}$. Then for every $0 \le k < W$,
+  \begin{equation}
+    \label{eq:eds_omega_deriv}
+    \Omega_W^{*\prime}\bigl(x(Q_k)\bigr) \;=\; (-1)^{W - 1 + k}\,\frac{E_k\,E_{W - 1 - k}\,E_{2W + 1 - k}}{E_{W + 1 - k}\,\psi_{2 m_k}\,P_{\mathrm{odd}}^2\,\psi_{m_k}^{2W - 4}}.
+  \end{equation}
+  Consequently, all $W$ barycentric derivative denominators $\Omega_W^{*\prime}(x(Q_k))$ are computed via $O(W)$ sliding-factorial operations plus $O(W \log W)$ scalar multiplications for $\psi_{m_k}^{2W-4}$ and a single Montgomery batch inversion, with zero polynomial tree or differentiation for $\Omega_W^*(X)$.
+\end{theorem}
+
+\begin{proof}
+Applying \eqref{eq:weierstrass_xdiff} to $\Omega_W^{*\prime}(x(Q_k)) = \prod_{j \neq k} (x([m_k]G_W) - x([m_j]G_W))$ gives
+\[
+  \Omega_W^{*\prime}(x(Q_k)) \;=\; \prod_{\substack{0 \le j < W \\ j \neq k}} \left(-\frac{\psi_{m_k + m_j}\,\psi_{m_k - m_j}}{\psi_{m_k}^2\,\psi_{m_j}^2}\right).
+\]
+Observe the exact index identities (\texttt{eds\_odd\_index\_arithmetic} in Leaf~3):
+\[
+  m_k + m_j \;=\; 2(2W + 1 - k - j), \qquad m_k - m_j \;=\; 2(j - k).
+\]
+We factor the product into four exact pieces:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \emph{Sign factor:} There are $W - 1$ leading minus signs from \eqref{eq:weierstrass_xdiff}. For $0 \le j < k$, $m_k - m_j = -2(k - j) < 0$, so $\psi_{m_k - m_j} = -\psi_{2(k - j)}$ contributes $k$ additional minus signs, giving $(-1)^{W - 1 + k}$.
+  \item \emph{Difference product $\prod_{j \neq k} \psi_{|m_k - m_j|}$:} As $j$ runs over $0, \dots, k - 1$, $2(k - j)$ sweeps $\{2k, \dots, 2\}$, multiplying to $E_k$; as $j$ runs over $k + 1, \dots, W - 1$, $2(j - k)$ sweeps $\{2, \dots, 2(W - 1 - k)\}$, multiplying to $E_{W - 1 - k}$ (\texttt{eds\_diff\_index\_factorial\_split} in Leaf~3).
+  \item \emph{Sum product $\prod_{j \neq k} \psi_{m_k + m_j}$:} Over all $0 \le j < W$, $2(2W + 1 - k - j)$ sweeps $\{2(W + 2 - k), \dots, \allowbreak 2(2W + 1 - k)\}$, whose product equals $E_{2W + 1 - k} / E_{W + 1 - k}$ (\texttt{eds\_sum\_index\_factorial\_ratio}, Leaf~3); omitting $j = k$ divides by $\psi_{2 m_k}$.
+  \item \emph{Denominator product:} $\prod_{j \neq k} (\psi_{m_k}^2 \psi_{m_j}^2) = \psi_{m_k}^{2(W - 1)} \cdot (P_{\mathrm{odd}}^2 / \psi_{m_k}^2) = P_{\mathrm{odd}}^2\,\psi_{m_k}^{2W - 4}$.
+\end{enumerate}
+Multiplying the four pieces yields \eqref{eq:eds_omega_deriv}. Computing $\psi_1, \dots, \psi_{4W+2}$, the prefix products $E_r$, and $P_{\mathrm{odd}}$ takes strictly $O(W)$ field operations, while binary exponentiation for $\psi_{m_k}^{2W - 4}$ across $0 \le k < W$ takes $O(W \log W)$ scalar multiplications plus one Montgomery batch inversion (with zero FFTs, zero subproduct trees, zero polynomial differentiation, and zero Tellegen descent for $\Omega_W^*$).
+\end{proof}
+
+\subsection{Autonomous Somos-4 Elliptic-Net Zero Detection and Berlekamp--Massey Saturation}
+\label{sec:somos4}
+
+Related to the EDS factorization, the elliptic net $W(u, v)$ associated with $(G, Q)$~\cite{stange2011elliptic} reduces interval membership $Q = [k]G$ to zero detection of a \emph{target-independent} autonomous Somos-$4$ nonlinear recurrence.
+
+\begin{proposition}[Autonomous Somos-$4$ Zero Detection and Berlekamp--Massey Saturation]
+  \label{prop:somos4}
+  Let $G, Q \in E_{a,b}(\F_p)$ with $G \neq \cO$ and $Q \notin \{\cO, \pm G, [2]G\}$, and define the sequence $\{s_u\}_{u \ge -1}$ in $\F_p$ by the target-encoded initial values
+  \[
+    s_{-1} := x(G) - x(Q), \qquad s_0 := 1, \qquad s_1 := 1, \qquad s_2 := x(G) - x(Q - G),
+  \]
+  and the target-independent autonomous Somos-$4$ recurrence
+  \begin{equation}
+    \label{eq:somos4_rec}
+    s_{u+2}\,s_{u-2} \;=\; \psi_2(G)^2\,s_{u+1}\,s_{u-1} - \psi_3(G)\,s_u^2 \qquad (u \ge 1).
+  \end{equation}
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Exponential gauge invariance:} Any rescaling $t_u = \lambda \mu^u s_u$ ($\lambda, \mu \in \F_p^\times$) satisfies \eqref{eq:somos4_rec} identically with unchanged coefficients $(\psi_2(G)^2, \psi_3(G))$ (\texttt{somos4\_exponential\_gauge\_invariance}, Leaf~3).
+    \item \emph{Exact zero detection:} For $k \ge 3$, provided no earlier index $2 \le u < k$ vanishes, $s_k = 0$ if and only if $Q = [k]G$.
+    \item \emph{Maximal Berlekamp--Massey linear complexity:} Across non-vanishing windows of length $2M \in \{32, 64, 128, 256\}$ on matched-aspect $E_7(\F_p)$, the Berlekamp--Massey algorithm~\cite{massey1969shift} yields minimal LFSR degree $\Lambda = M$ ($16, 32, 64, 128$, matching uniform random sequences $100\%$, contrasted with $\Lambda = 2$ on a linear recurrence control), ruling out low-order linear recurrence acceleration for stepping $s_u$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) follows immediately from $(u + 2) + (u - 2) = (u + 1) + (u - 1) = 2u$. For (ii), Stange's rank-$2$ elliptic net $W_{(-G, Q)}(u, 1)$ satisfies $W_{(-G, Q)}(u+2, 1)W_{(-G, Q)}(u-2, 1) = \psi_2(G)^2 W_{(-G, Q)}(u+1, 1)W_{(-G, Q)}(u-1, 1) - \psi_3(G)W_{(-G, Q)}(u, 1)^2$ with $W_{(-G, Q)}(u, 1) = 0 \iff Q = [u]G$~\cite{stange2011elliptic}; scaling $s_u := W_{(-G, Q)}(u, 1)/(W_{(-G, Q)}(0, 1)^{1-u} W_{(-G, Q)}(1, 1)^u)$ fixes $s_0 = s_1 = 1$, $s_{-1} = x(G) - x(Q)$, and $s_2 = x(G) - x(Q - G)$ by \eqref{eq:weierstrass_xdiff}. Part (iii) is verified in Verifier Suite~B ($24/24$ blind hits on $E_7$, $k = 53$ on live $256$-bit \texttt{secp256k1}, and all four windows $2M \in \{32, 64, 128, 256\}$).
+\end{proof}
+
+\section{Asymptotic Complexity Analysis and Multi-Engine Empirical Scaling (\texorpdfstring{$H = 12$ to $40$}{H = 12 to 40})}
+\label{sec:complexity}
+
+\subsection{Exact Asymptotic Complexity Theorem and 3-Prime CRT Capacity}
+\label{sec:asymp_thm}
+
+\begin{theorem}[Tree-Free $\Theta(H^{3/2} 2^{0.50 H})$ Pure-Algebraic Interval Evaluation]
+  \label{thm:asymptotic}
+  Let $E_{a,b}(\F_p)$ be a prime-order elliptic curve, let $N = 2^H < n$, and let $M(d)$ be the $\F_p$-operation cost of degree-$d$ polynomial multiplication in $\F_p[X]$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Algebraic model ($M(d) = \Theta(d \log d)$):} Subproduct-tree Pollard--Strassen multipoint evaluation costs $\Theta(W \log^2 W + M \log^2 M)$, minimized at $W \asymp M \asymp \sqrt{N}$ to $\Theta(\sqrt{N}\log^2 N) = \Theta(H^2 2^{0.50 H})$. By contrast, Theorems~\ref{thm:ml_chirpz}, \ref{thm:selfdual_kummer}, and~\ref{thm:eds_factorial} evaluate all $M$ giant steps via overlap-save Toeplitz/Hankel convolution of block size $\Theta(W)$ in $\Theta(M \log W)$ operations, while baby preparation ($\Pi_W$ tree plus Tellegen evaluation of $\Pi_{W-1}$ at $\{x(Q_k)\}$) costs $\Theta(W \log^2 W)$. Balancing $W \log^2 W \asymp M \log W$ subject to $2 W M = N$ selects
+    \begin{equation}
+      \label{eq:opt_wm}
+      W = \Theta\!\left(\sqrt{\frac{N}{\log N}}\right) = \Theta\!\left(H^{-1/2}\,2^{0.50 H}\right), \qquad
+      M = \Theta\!\left(\sqrt{N \log N}\right) = \Theta\!\left(H^{1/2}\,2^{0.50 H}\right),
+    \end{equation}
+    giving exact total cost
+    \begin{equation}
+      \label{eq:opt_cost}
+      T_{\mathrm{ML\text{-}CZ}}(N) \;=\; \Theta\!\left(\sqrt{N}\,(\log N)^{3/2}\right) \;=\; \Theta\!\left(H^{3/2}\,2^{0.50 H}\right)
+    \end{equation}
+    with zero hash tables, zero sorting, and $O(W)$ memory, saving an exact $\Theta(\sqrt{\log N}) = \Theta(\sqrt{H})$ factor.
+    \item \emph{General finite fields and bit complexity:} Over arbitrary primes $p$, Cantor--Kaltofen~\cite{cantor1991fast} multiplies both bounds by $\log\log N$, preserving the $\Theta(\sqrt{\log N})$ speedup. In the RAM bit model with $O(n \log n)$ integer multiplication~\cite{harvey2021integer}, Kronecker substitution gives degree-$d$ multiplication cost $O(d \log p \log(d \log p))$; balancing $W \log W \log(W\log p) \asymp M \log(W\log p)$ again chooses \eqref{eq:opt_wm} and saves the same $\Theta(\sqrt{H})$ factor.
+    \item \emph{$3$-prime $61$-bit Garner CRT NTT capacity:} For $p < 2^{74}$ and $2W + 2 \le 2 \cdot 65{,}536 + 2$ (covering all curves through $H = 40$), the three $61$-bit NTT primes $Q_0 = 1{,}261{,}007{,}895{,}663{,}738{,}881$, $Q_1 = 1{,}945{,}555{,}039{,}024{,}054{,}273$, $Q_2 = 2{,}053{,}641{,}430{,}080{,}946{,}177$ satisfy $2^{20} \mid (Q_i - 1)$ and $2^{181} < Q_0 Q_1 Q_2 \approx 2^{181.717} < 2^{182}$, exceeding $(2W + 2)(p - 1)^2 < 2^{165.01}$ by over $16$ bits (\texttt{ntt\_\allowbreak three\_\allowbreak prime\_\allowbreak crt\_\allowbreak capacity}, Leaf~6).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $M(d) = \Theta(d \log d)$, baby preparation builds $\Pi_W$ in $\Theta(W \log^2 W)$ operations, computes $\Omega_W^{*\prime}(x(Q_k))$ in $O(W \log W)$ via Theorem~\ref{thm:eds_factorial} (eliminating polynomial differentiation of $\Omega_W^*$ and its second Tellegen descent), evaluates the numerator $\Pi_{W-1}$ at $\{x(Q_k)\}_{k=0}^{W-1}$ via a single monic-split pole subproduct tree and shared-NTT cyclic middle-product Tellegen descent in $\Theta(W \log^2 W)$ (cutting per-level work from $24m$ to $10m$, formalized in \texttt{monic\_\allowbreak split\_\allowbreak cyclic\_\allowbreak middle\_\allowbreak product\_\allowbreak savings}, Leaf~6), and pre-transforms the length-$(2W+2)$ kernel into block size $16W$ in $O(W \log W)$. On the giant side, generating $M + 2W + 2$ points $P_t$ via center-tripled Montgomery batch addition and computing $Z^*(m)$ via two batch-slope passes cost $O(M)$, while $\lceil M/(14W - 1) \rceil$ overlap-save Hankel blocks of size $16W$ cost $\Theta(M \log W)$. Upon detecting $R^*(x(P_j)) = 0$, binary descent through $\Pi_W$ isolates the root in $O(W)$ operations. Total cost is $c_1 W \log^2 W + c_2 M \log W$; choosing $M = \Theta(H W)$ with $W M = \Theta(N)$ satisfies $(W H^2 + M H)^2 = 4 N H^3 < N H^4$ for $H \ge 5$ (\texttt{chirpz\_\allowbreak balanced\_\allowbreak sqrt\_\allowbreak h\_\allowbreak savings}, Leaf~6), giving \eqref{eq:opt_wm}--\eqref{eq:opt_cost}. Parts (ii)--(iii) follow by substituting $M(d)$ and exact integer evaluation.
+\end{proof}
+
+\subsection{Five-Engine Deterministic Benchmark Scaling Across \texorpdfstring{$H = 12$ to $40$}{H = 12 to 40}}
+\label{sec:benchmarks}
+
+To test exact operation counts and constant factors without hash tables, sorting, or secret oracles, we benchmarked five deterministic C++20/OpenMP implementations across matched-aspect prime-order curves $E_7(\F_p) : Y^2 = X^3 + 7$ with $H / \log_2 p \in [0.5426, 0.5430]$ ($H \in \{12, 14, \dots, 40\}$, $\log_2 p \in [22.10, 73.67]$, up to $N = 2^{40} = 1{,}099{,}511{,}627{,}776$ keys):
+\textbf{Engine~I} (baseline dual-tree coordinate-ring Bostan--Lecerf--Schost Tellegen, $\Theta(H^2 2^{0.50 H})$);
+\textbf{Engine~II} (dual-sign Mittag--Leffler Chirp-Z, Theorems~\ref{thm:ml_chirpz}--\ref{thm:lhopital_miller}, $W = 2^{H/2-3}$, $M = 2^{H/2+2}$);
+\textbf{Engine~III} (single-sign tight $8W$ overlap-save Chirp-Z, Proposition~\ref{prop:single_sign_os}, $3$ batch slopes, $128$-bit $\F_p$ template);
+\textbf{Engine~IV} (self-dual Kummer--Hankel, Theorem~\ref{thm:selfdual_kummer}, $W = 2^{H/2-4}$, $M = 128 W$, $16W$ blocks, $2$ batch slopes); and
+\textbf{Engine~V} (Engine~IV fused with Theorem~\ref{thm:eds_factorial} EDS sliding factorials, monic-split shared-NTT cyclic middle-product descent, and L2-tiled streaming batch inversions through $H = 40$, $545$\,MB/thread peak RAM).
+Every engine charges $100\%$ of baby preparation, residue calculation, giant-step progression, NTT convolutions, and root isolation to each blind target ($120$ stratified blind SAT + $8$ blind UNSAT trials per rung), with bit-exact x86-64/ARM64 cross-verification across all $600$--$840$ overlapping blind solves. All $15$-rung curve parameters and metered operation receipts for Tables~\ref{tab:five_engines}--\ref{tab:scaling_rungs} are archived in \texttt{verifiers/five\_\allowbreak engine\_\allowbreak scaling\_\allowbreak benchmarks\_\allowbreak p32.json} and cross-checked in Suite~E.
+
+\begin{table}[t]
+\centering
+\caption{Architectural and scaling summary across the five zero-hash-table pure-algebraic engines on matched-aspect prime-order $E_7(\F_p)$ curves ($120$ blind SAT + $8$ blind UNSAT trials per rung; $100\%$ SAT recovery and $0$ UNSAT false positives across every engine).}
+\label{tab:five_engines}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Engine & $H$ & Tree & FFT streams & $\Omega'$ cost & $H{=}32$ norm & vs.\ I & OLS / tail \\
+\midrule
+I.\ Coord-Ring Tellegen & $12$--$32$ & Yes & $2$ (tree) & N/A & $7{,}302.89$ & $1.00\times$ & $0.6626$ / $0.5934$ \\
+II.\ Dual-Sign ML Chirp-Z & $12$--$34$ & No & $2$ ($50\%$) & $\Theta(W\log W)$ & $2{,}147.58$ & $3.40\times$ & $0.5768$ / $0.5570$ \\
+III.\ Single-Sign Tight OS & $12$--$36$ & No & $1$ ($86.5\%$) & $\Theta(W\log W)$ & $1{,}533.96$ & $4.76\times$ & $0.5725$ / $0.5630$ \\
+IV.\ Self-Dual Kummer--Hankel & $12$--$38$ & No & $1$ ($87.5\%$) & $\Theta(W\log^2 W)$ & $1{,}007.65$ & $7.25\times$ & $0.5620$ / $0.5518$ \\
+V.\ EDS Factorial + Cyclic MP & $12$--$40$ & No & $1$ ($87.5\%$) & $O(W\log W)$ & $837.08$ & $8.72\times$ & $0.5433$ / $0.5400$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Mean total metered $\F_p$-operations (normalized by $2^{0.50 H}$) across matched-aspect prime-order curves $E_7(\F_p)$ ($H = 12$ to $40$, $H / \log_2 p \approx 0.543$, $120$ blind SAT trials per rung). Every cell includes $100\%$ of baby preparation and giant-step work.}
+\label{tab:scaling_rungs}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$H$ & $\log_2 p$ & Engine I & Engine II & Engine III & Engine IV & Engine V & Speedup V / I \\
+\midrule
+$12$ & $22.10$ & $656.88$ & $704.19$ & $598.95$ & $443.48$ & $468.72$ & $1.40\times$ \\
+$14$ & $25.78$ & $1{,}108.32$ & $761.89$ & $608.66$ & $459.83$ & $480.55$ & $2.31\times$ \\
+$16$ & $29.47$ & $1{,}609.70$ & $1{,}021.48$ & $650.44$ & $485.69$ & $500.41$ & $3.22\times$ \\
+$18$ & $33.15$ & $2{,}151.22$ & $1{,}124.32$ & $723.37$ & $534.43$ & $540.33$ & $3.98\times$ \\
+$20$ & $36.83$ & $2{,}738.38$ & $1{,}241.93$ & $810.58$ & $584.52$ & $575.48$ & $4.76\times$ \\
+$22$ & $40.52$ & $3{,}373.89$ & $1{,}372.95$ & $910.90$ & $645.60$ & $616.27$ & $5.47\times$ \\
+$24$ & $44.20$ & $4{,}059.00$ & $1{,}512.99$ & $1{,}020.87$ & $715.40$ & $662.47$ & $6.13\times$ \\
+$26$ & $47.88$ & $4{,}794.25$ & $1{,}660.69$ & $1{,}138.20$ & $780.22$ & $701.34$ & $6.84\times$ \\
+$28$ & $51.57$ & $5{,}579.91$ & $1{,}815.79$ & $1{,}262.91$ & $856.66$ & $749.52$ & $7.44\times$ \\
+$30$ & $55.25$ & $6{,}416.11$ & $1{,}978.09$ & $1{,}394.84$ & $933.13$ & $795.46$ & $8.07\times$ \\
+$32$ & $58.94$ & $7{,}302.89$ & $2{,}147.58$ & $1{,}533.96$ & $1{,}007.65$ & $837.08$ & $8.72\times$ \\
+$34$ & $62.62$ & --- & $2{,}324.14$ & $1{,}680.14$ & $1{,}098.79$ & $892.99$ & --- \\
+$36$ & $66.30$ & --- & --- & $1{,}833.41$ & $1{,}181.47$ & $938.11$ & --- \\
+$38$ & $69.99$ & --- & --- & --- & $1{,}269.42$ & $986.15$ & --- \\
+$40$ & $73.67$ & --- & --- & --- & --- & $1{,}042.32$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:five_engines} and~\ref{tab:scaling_rungs} confirm both the asymptotic theory and the finite-horizon crossover behavior cleanly. On Engine~I, the normalized cost $\mathrm{ops}/2^{0.50 H}$ exhibits a near-constant second difference ($\Delta^2 \approx 50.6$), matching the analytical derivative of $H^2 2^{0.50 H}$ at $H = 31$ ($0.5000 + 2/(31 \ln 2) = 0.5931$ versus observed tail slope $0.5934$). On Engine~II, removing the giant-step subproduct tree yields a monotonically growing speedup from $1.45\times$ ($H = 14$) to $3.40\times$ ($H = 32$) with tail slope $0.5570$ matching the $H^{3/2} 2^{0.50 H}$ analytical derivative ($0.5656$ at $H = 33$). On Engines~IV and~V, fixing the aspect ratio $M = 128 W$ places the entire benchmark window $H \in [12, 40]$ inside the giant-step-dominated regime where the $1/128$ prefactor suppresses $\Theta(W \log^2 W)$ baby preparation relative to the single $\Theta(M \log W)$ Hankel FFT; consequently Engine~V's normalized cost grows nearly linearly in $H$ ($468.72$ at $H = 12$ to $1{,}042.32$ at $H = 40$, tail slope $0.5400$ close to the $H \cdot 2^{0.50 H}$ derivative $0.5370$ at $H = 39$), while for asymptotically large $H \gg 128$ balancing $M/W = \Theta(H)$ achieves the proven $\Theta(H^{3/2} 2^{0.50 H})$ optimum. Across all five engines, the exponential base remains locked strictly at $2^{0.5000 H}$.
+
+\section{Coordinate-Ring Shared-Wire DAG Varieties and the Universal Degree-5 Border Hypersurface \texorpdfstring{$P_{V_2}$}{P\_V2}}
+\label{sec:dag_variety}
+
+We now turn from structured multipoint evaluation to the algebraic geometry of unrestricted shared-wire straight-line programs (arithmetic DAGs) over elliptic coordinate rings $R_E = \F_p[X, Y]/(Y^2 - X^3 - a X - b)$ and function fields $\F_p(E_{a,b})$. Over the univariate polynomial ring $\F_p[X]$, Paterson--Stockmeyer parameter counting~\cite{paterson1973number} bounds the affine Zariski dimension of $m$-multiplication shared-wire SLPs by $m^2$ for $m \ge 3$ ($3$ at $m = 1$, $5$ at $m = 2$). Passing to the elliptic coordinate ring $R_E$ adds the generator $Y$ subject to the cubic Weierstrass relation $Y^2 = X^3 + a X + b$ at every intermediate multiplication gate.
+
+\subsection{Exact Dimension Laws for Polynomial and Rational Division-Gate DAGs}
+\label{sec:dag_dims}
+
+\begin{definition}[Polynomial and Rational Division-Gate Coordinate-Ring DAG Varieties]
+  \label{def:dag_varieties}
+  Fix a smooth short Weierstrass curve $E_{a,b}$ over $\F_p$ ($p > 3$) and $m \ge 1$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item A \emph{polynomial $m$-multiplication coordinate-ring DAG} over $R_E$ initializes $(w_{-2}, w_{-1}, w_0) = (1, X, Y)$, computes $m$ shared bilinear gates
+    \[
+      w_r \;=\; \left(\sum_{j=-2}^{r-1} \alpha_{r,j} w_j\right)\left(\sum_{j=-2}^{r-1} \beta_{r,j} w_j\right) \in R_E \qquad (r = 1, \dots, m),
+    \]
+    and outputs $F = \sum_{j=-2}^m \gamma_j w_j \in \cL(3 \cdot 2^m \cO)$. Let $V_{m, \F_p[E_{a,b}]} \subset \cL(3 \cdot 2^m \cO)$ denote the Zariski closure of the image of this polynomial morphism $\Phi_m^{\mathrm{poly}} : \mathbb{A}^{N_{\mathrm{raw}}^{\mathrm{poly}}(m)} \to \cL(3 \cdot 2^m \cO)$.
+    \item A \emph{rational $m$-gate division DAG} over $\F_p(E_{a,b})$ initializes $(w_{-2}, w_{-1}, w_0) = (1, X, Y)$, computes $m$ rational gates with movable finite poles
+    \[
+      w_r \;=\; \frac{L_{r,1}(B_r)\,L_{r,2}(B_r)}{L_{r,3}(B_r)} \in \F_p(E_{a,b}) \qquad \bigl(B_r := (1, X, Y, w_1, \dots, w_{r-1}),\; r = 1, \dots, m\bigr)
+    \]
+    where $L_{r,3}(B_r) \neq 0$, and outputs $F = w_m + \sum_{j=-2}^{m-1} \gamma_j w_j$ (normalizing the top output coefficient to $1$). Let $V_{m, \F_p(E_{a,b})}^{\mathrm{div}}$ denote the closure of the image of this rational map $\Phi_m^{\mathrm{div}}$ evaluated on generic curve points.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Exact Coordinate-Ring Shared-Wire DAG Dimension Laws]
+  \label{thm:dag_dims}
+  For every smooth short Weierstrass curve $E_{a,b}$ over $\F_p$ ($p > 3$) and every $m \ge 1$:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Unconditional all-$m$ gauge upper bounds:} The raw parameter counts are $N_{\mathrm{raw}}^{\mathrm{poly}}(m) = m^2 + 6m + 3$ and $N_{\mathrm{raw}}^{\mathrm{div}}(m) = \frac{1}{2}(3m^2 + 17m + 4)$. Continuous wire-shift and torus-rescaling symmetries act with generic fiber dimension at least $4m$ on $\Phi_m^{\mathrm{poly}}$ and at least $5m - 1$ on $\Phi_m^{\mathrm{div}}$, enforcing for all $m \ge 1$:
+    \begin{align}
+      \dim_{\mathrm{aff}}\bigl(V_{m, \F_p[E_{a,b}]}\bigr) &\;\le\; m^2 + 2m + 3, \qquad
+      \dim_{\mathrm{proj}}\bigl(\PP(V_{m, \F_p[E_{a,b}]})\bigr) \;\le\; m^2 + 2m + 2, \label{eq:poly_dim_bound}\\
+      \dim_{\mathrm{aff}}\bigl(V_{m, \F_p(E_{a,b})}^{\mathrm{div}}\bigr) &\;\le\; \frac{3m^2 + 7m + 6}{2} \;=\; (m^2 + 2m + 3) + \frac{m(m + 3)}{2}. \label{eq:div_dim_bound}
+    \end{align}
+    \item \emph{Certified exact equality via dual-number Jacobian rank:} Evaluating the exact differential $d\Phi_m$ over $\F_p[\varepsilon]/(\varepsilon^2)$ at concrete rational parameter vectors over $E_7(\F_p)$ certifies exact equality in \eqref{eq:poly_dim_bound} for all $m \in \{1, \dots, 8\}$ ($\dim_{\mathrm{aff}} = 6, 11, 18, 27, 38, 51, 66, 83$) and in \eqref{eq:div_dim_bound} for all $m \in \{1, \dots, 5\}$ ($\dim_{\mathrm{aff}} = 8, 16, 27, 41, 58$, constant second difference $3$).
+    \item \emph{Top-pole-cancelling subvariety bound:} For any non-generic parameter subvariety where leading pole orders cancel down to $\cL(w\cO)$ ($w < 3 \cdot 2^m$), the Zariski dimension of the pole-order-preserving slice remains strictly bounded by $\dim_{\mathrm{aff}}(V_{m, \F_p[E_{a,b}]}) \le m^2 + 2m + 3$ (verified via exact tangent-kernel intersection at $m = 3$, $w \in \{6, 9\}$ and $m = 4$, $w \in \{12, 15\}$, giving slice dimensions $6, 9 \le 18$ and $11, 15 \le 27$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), in the polynomial model $N_{\mathrm{raw}}^{\mathrm{poly}}(m) = \sum_{r=1}^m 2(r + 2) + (m + 3) = m^2 + 6m + 3$ (\texttt{poly\_\allowbreak dag\_\allowbreak raw\_\allowbreak and\_\allowbreak gauge\_\allowbreak dim}, Leaf~4). Two continuous gauge families of total dimension $4m$ preserve $F$:
+(1) \emph{Constant-wire absorption ($2m$):} writing $w_r = (c_r + \tilde{L}_r)(d_r + \tilde{R}_r)$ with $\tilde{L}_r, \tilde{R}_r$ free of wire $1$, the difference $w_r - \tilde{L}_r \tilde{R}_r = d_r \tilde{L}_r + c_r \tilde{R}_r + c_r d_r$ lies in $\operatorname{span}(1, X, Y, w_1, \dots, w_{r-1})$ and is absorbed into downstream gates $s > r$ and the output;
+(2) \emph{Torus rescaling ($2m$):} rescaling $(\tilde{L}_r, \tilde{R}_r) \mapsto (\lambda_r \tilde{L}_r, \mu_r \tilde{R}_r)$ multiplies $w_r$ by $\lambda_r \mu_r$, absorbed downstream via $(\lambda_r\mu_r)^{-1}$.
+On the nonempty Zariski-open locus where the transformed $X$-coefficients are nonzero, applying (1)--(2) sequentially from $r = 1$ to $m$ fixes the triangular normal form $\alpha_{r,-2} = \beta_{r,-2} = 0$ and $\alpha_{r,-1} = \beta_{r,-1} = 1$, factoring $\Phi_m^{\mathrm{poly}}$ through $\mathbb{A}^{m^2 + 2m + 3}$ unconditionally and proving \eqref{eq:poly_dim_bound}.
+
+In the rational division-gate model, $N_{\mathrm{raw}}^{\mathrm{div}}(m) = \sum_{r=1}^m 3(r + 2) + (m + 2) = \frac{1}{2}(3m^2 + 17m + 4)$ (\texttt{rat\_\allowbreak div\_\allowbreak dag\_\allowbreak gauge\_\allowbreak dim}, Leaf~4). Each gate $w_r = L_{r,1} L_{r,2} / L_{r,3}$ admits $2m$ denominator-multiple shifts $(L_{r,1}, L_{r,2}) \mapsto (L_{r,1} + c_r L_{r,3}, L_{r,2} + d_r L_{r,3})$ (changing $w_r$ by earlier wires) and $3(m - 1) + 2 = 3m - 1$ torus scalings $(L_{r,1}, L_{r,2}, L_{r,3}) \mapsto (\lambda_r L_{r,1}, \mu_r L_{r,2}, \nu_r L_{r,3})$ (constrained at $r = m$ by $\lambda_m \mu_m = \nu_m$ due to the normalized $1 \cdot w_m$ output); fixing the corresponding triangular normal form on the dense open locus where the $1$- and $X$-coefficients of $L_{r,3}$ and the shifted $X$-coefficients of $L_{r,1}, L_{r,2}$ are nonzero eliminates $5m - 1$ coordinates and yields \eqref{eq:div_dim_bound}.
+
+For (ii), the Jacobian rank $\rk(d\Phi_\theta)$ at any point $\theta \in \F_p^N$ lower-bounds $\dim \overline{\Phi(\mathbb{A}^N)}$; exact dual-number Jacobians certify equality for $m = 1 \dots 8$ (polynomial) and $m = 1 \dots 5$ (rational division-gate; Table~\ref{tab:dag_dims}, Verifier Suite~C). Part (iii) follows because any subvariety of $V_{m,\F_p[E_{a,b}]}$ has dimension at most $\dim_{\mathrm{aff}}(V_{m,\F_p[E_{a,b}]})$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact affine Zariski dimensions of shared-wire DAGs over univariate $\F_p[X]$, elliptic coordinate ring $\F_p[E_7]$, and elliptic function field $\F_p(E_7)$ (Theorem~\ref{thm:dag_dims}), certified via exact dual-number Jacobians.}
+\label{tab:dag_dims}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Gates $m$ & $\F_p[X]$ & Poly $\F_p[E_7]$ ($m^2{+}2m{+}3$) & Excess & RatDiv $\F_p(E_7)$ ($\frac{3m^2+7m+6}{2}$) & Pole gain \\
+\midrule
+$1$ & $3$ & $6$ & $+3$ & $8$ & $+2$ \\
+$2$ & $5$ & $11$ & $+6$ & $16$ & $+5$ \\
+$3$ & $9$ & $18$ & $+9$ & $27$ & $+9$ \\
+$4$ & $16$ & $27$ & $+11$ & $41$ & $+14$ \\
+$5$ & $25$ & $38$ & $+13$ & $58$ & $+20$ \\
+$6$ & $36$ & $51$ & $+15$ & --- & --- \\
+$7$ & $49$ & $66$ & $+17$ & --- & --- \\
+$8$ & $64$ & $83$ & $+19$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Contrast with Univariate Collapse and Positive Controls]
+Over $\F_p[X]$, the first gate $w_1 = X^2$ has zero free gauge-reduced parameters, inducing a $2$-parameter degeneracy for $m \ge 3$ that drops the affine dimension to $m^2$. Over $\F_p[E_{a,b}]$, the first gate $w_1 = (X + \alpha Y)(X + \beta Y) = \alpha\beta X^3 + (\alpha + \beta)X Y + X^2 + \alpha\beta(a X + b)$ already spans $2$ genuinely independent degrees of freedom ($\alpha + \beta$ and $\alpha\beta$), adding $2m + 3$ affine dimensions over $\F_p[X]$ for $3 \le m \le 8$ ($+3$ at $m = 1$, $+6$ at $m = 2$, and at most $2m + 3$ for $m > 8$) yet still locking generic $W$-zero sections to $m \ge \sqrt{W - 1} - 1 = \Omega(\sqrt{W})$ polynomial gates (or $m \ge (\sqrt{24 W + 1} - 7)/6 = \Omega(\sqrt{W})$ rational division gates). By contrast, structured fiber controls shatter the dimension bound: a $5$-wire coordinate-ring DAG evaluates the separable division polynomial $\psi_{503}$ ($\deg_X = 126{,}504$) in $252 < \sqrt{126{,}504} = 355.7$ multiplications, and iterating the $[2]$-Latt\`es map $x([2]P) = (x^4 - 56x)/(4x^3 + 28)$ five times ($3$ Definition~\ref{def:dag_varieties}(ii) gates per step: $w_1 = X^2$, $w_2 = X w_1$, $w_3 = X(w_2 - 56)/(4w_2 + 28)$, so $m = 15$ gates and $\dim_{\mathrm{aff}} \le 393$) annihilates $4^5 = 1{,}024$ $X$-roots ($2{,}048$ curve points) in $\overline{\F}_p$.
+\end{remark}
+
+\subsection{Universal Irreducible Degree-5 Border Hypersurface \texorpdfstring{$P_{V_2} \subset \PP^{11}$}{P\_V2 in P11}}
+\label{sec:pv2}
+
+At $m = 2$, Theorem~\ref{thm:dag_dims} places $\PP(V_{2, \F_p[E_{a,b}]})$ at projective dimension $m^2 + 2m + 2 = 10$ inside the $11$-dimensional projective Riemann--Roch space $\PP(\cL(12\cO)) \cong \PP^{11}$. Thus $\overline{V_{2, \overline{\F}_p[E_{a,b}]}}$ is a projective hypersurface of codimension $1$. We determine its exact defining equation in closed form and prove its universality across \emph{every} short Weierstrass curve $E_{a,b}$.
+
+Write any element $F \in \cL(12\cO)$ in the ordered pole-order basis $(1, X, Y, X^2, XY, X^3,\allowbreak X^2Y, X^4, X^3Y, X^5, X^4Y, X^6)$ as
+\begin{equation}
+  \label{eq:rr12_basis}
+  F \;=\; \bigl(f_0 + f_2 X + f_4 X^2 + f_6 X^3 + f_8 X^4 + f_{10} X^5 + f_{12} X^6\bigr)
+         + Y\bigl(f_3 + f_5 X + f_7 X^2 + f_9 X^3 + f_{11} X^4\bigr).
+\end{equation}
+Define the homogeneous degree-$2$ discriminant $D := 4 f_{10} f_{12} - f_{11}^2$ and the homogeneous degree-$5$ polynomial in the top six coordinates $(f_7, f_8, f_9, f_{10}, f_{11}, f_{12})$:
+\begin{equation}
+  \label{eq:pv2_def}
+  P_{V_2}(f_7, \dots, f_{12}) \;:=\; 2(2 f_{11}^2 - D)(8 f_{12}^2 f_9 - D f_{11})
+                                     - f_{11}(64 f_{12}^3 f_8 - D^2)
+                                     + 128 f_{12}^4 f_7.
+\end{equation}
+
+\begin{theorem}[Universal Irreducible Degree-$5$ Border Hypersurface of $\overline{V_2} \subset \PP^{11}$]
+  \label{thm:pv2}
+  Let $R$ be any commutative ring and let $E_{a,b} : Y^2 = X^3 + a X + b$ ($a, b \in R$) be any short Weierstrass curve over $R$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Exact vanishing over any commutative ring and $(a, b)$-universality:} For every $19$-parameter $m = 2$ coordinate-ring DAG $F \in R[X, Y]/(Y^2 - X^3 - a X - b)$, its top six Riemann--Roch coefficients $(f_7, \dots, f_{12})$ satisfy $P_{V_2}(f_7, \dots, f_{12}) = 0$ identically in $R$, independent of both $a$ and $b$.
+    \item \emph{Absolute irreducibility over $\overline{K}$ ($\operatorname{char}(K) \notin \{2, 7\}$):} Expanding \eqref{eq:pv2_def} yields
+    \begin{equation}
+      \label{eq:pv2_expanded}
+      P_{V_2} \;=\; 128 f_{12}^4 f_7 - 64 f_{11} f_{12}^3 f_8 + 16 f_{12}^2(3 f_{11}^2 - 4 f_{10} f_{12}) f_9
+                    + 48 f_{10}^2 f_{11} f_{12}^2 - 40 f_{10} f_{11}^3 f_{12} + 7 f_{11}^5.
+    \end{equation}
+    Over any field $K$ of characteristic $\operatorname{char}(K) \notin \{2, 7\}$, $P_{V_2}$ is absolutely irreducible in $\overline{K}[f_0, f_2, f_3, \dots, f_{12}]$, and therefore $V(P_{V_2}) = \overline{V_{2, \overline{K}[E_{a,b}]}} \subset \PP^{11}$.
+    \item \emph{Closed-form rational inverse and algebraic-closure exclusion of $\Psi_{11}^+$:} On the dense open stratum $f_{12} \neq 0$, $D \neq 0$ of $V(P_{V_2})$, normalizing the first gate by $M = a_1 b_1 = 1$ (with $p_1 := a_2 b_2$, $s_1 := a_1 b_2 + a_2 b_1$) and the second gate by $l_3 = r_3 = 1$ (with top output weight $g_4$) recovers $(p_1, s_1, g_4)$ uniquely in closed form via $p_1 = 8 f_{12}^2 / D$, $s_1 = 4 f_{11} f_{12} / D$, $g_4 = f_{12} / p_1^2$. Evaluating \eqref{eq:pv2_def} certifies $P_{V_2}(\Psi_{11}^+) \neq 0$ across all $17$ matched-aspect curves $E_7(\F_p)$ ($H = 8, \dots, 40$) and live $256$-bit \texttt{secp256k1}, proving unconditionally that $\Psi_{11}^+$ cannot be computed by any $m = 2$ coordinate-ring DAG even over the algebraic closure $\overline{\F}_p$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $w_1 = (a_0 + a_1 X + a_2 Y)(b_0 + b_1 X + b_2 Y) \in R[X, Y]/(Y^2 - X^3 - a X - b)$, $w_2 = (l_0 + l_1 X + l_2 Y + l_3 w_1)(r_0 + r_1 X + r_2 Y + r_3 w_1)$, and $F = g_0 + g_1 X + g_2 Y + g_3 w_1 + g_4 w_2$. Setting
+\begin{align*}
+  A &:= a_2 b_2, & B &:= a_1 b_2 + a_2 b_1, & M &:= a_1 b_1, & K &:= g_4 l_3 r_3,\\
+  u_X &:= a_0 b_1 + a_1 b_0 + a A, & u_Y &:= a_0 b_2 + a_2 b_0,
+\end{align*}
+the first gate expands as $w_1 = (A X^3 + M X^2 + u_X X + a_0 b_0 + b A) + Y(B X + u_Y)$, so $b$ enters only pole order $0$ and $a$ enters only through the linear coefficient $u_X$. Defining $S_2 := g_4\bigl((l_2 + l_3 u_Y)r_3 + (r_2 + r_3 u_Y)l_3\bigr)$ and $S_1' := g_4\bigl((l_1 + l_3 u_X)r_3 + (r_1 + r_3 u_X)l_3\bigr)$ (which absorbs $2 a K A$ cleanly), direct extraction of the six highest pole orders $(12, \dots, 7)$ of $F$ gives
+\begin{align*}
+  f_{12} &= K A^2, & f_{11} &= 2 K A B, & f_{10} &= K(B^2 + 2 A M),\\
+  f_9 &= 2 K B M + S_2 A, & f_8 &= K M^2 + S_2 B + S_1' A, & f_7 &= S_2 M + S_1' B.
+\end{align*}
+(Note that shifting $a$ shifts $(f_8, f_7) \mapsto (f_8 + 2 a f_{12}, f_7 + a f_{11})$, leaving $P_{V_2}$ strictly invariant as formalized in \texttt{pv2\_weierstrass\_a\_invariance}, Leaf~4.) Now compute the three subexpressions of \eqref{eq:pv2_def} directly in $R$:
+\begin{align*}
+  D &= 4 f_{10} f_{12} - f_{11}^2 = 4 K^2 A^2(B^2 + 2 A M) - 4 K^2 A^2 B^2 = 8 K^2 A^3 M,\\
+  2 f_{11}^2 - D &= 8 K^2 A^2(B^2 - A M),\\
+  8 f_{12}^2 f_9 - D f_{11} &= 8 K^2 A^4(2 K B M + S_2 A) - 16 K^3 A^4 B M = 8 K^2 A^5 S_2,\\
+  64 f_{12}^3 f_8 - D^2 &= 64 K^3 A^6(K M^2 + S_2 B + S_1' A) - 64 K^4 A^6 M^2 = 64 K^3 A^6(S_2 B + S_1' A).
+\end{align*}
+Substituting these four exact factorizations into \eqref{eq:pv2_def} factors out $128 K^4 A^7$:
+\[
+  P_{V_2} = 128 K^4 A^7\bigl[(B^2 - A M)S_2 - B(S_2 B + S_1' A) + A(S_2 M + S_1' B)\bigr] = 0,
+\]
+identically in $R$ (machine-checked over any commutative ring $R$ as \texttt{pv2\_\allowbreak border\_\allowbreak hypersurface\_\allowbreak vanishes} in Leaf~4).
+
+For (ii), \eqref{eq:pv2_expanded} is linear in $f_7$ with leading coefficient $128 f_{12}^4$. Over $\overline{K}$ ($\operatorname{char}(K) \neq 2$), any nontrivial factorization of $P_{V_2}$ must split off a factor dividing $128 f_{12}^4$ (hence a power of $f_{12}$) that also divides the $f_7^0$-coefficient. Evaluating $P_{V_2}$ at $f_{12} = 0$ leaves $7 f_{11}^5$ and at $(1, 0, 0, 0, 0, 1)$ gives $128$ (both proved directly on \texttt{pv2Poly} over any \texttt{CRing} in \texttt{pv2\_\allowbreak irreducibility\_\allowbreak witnesses}, Leaf~4), which are nonzero whenever $\operatorname{char}(K) \notin \{2, 7\}$; hence $P_{V_2}$ is absolutely irreducible. To see $\dim_{\mathrm{proj}}(\overline{V_{2, \overline{K}[E_{a,b}]}}) = 10$ universally for all $a, b \in K$ ($\operatorname{char}(K) \neq 2$), note that for any $(f_8, \dots, f_{12})$ with $f_{12} \neq 0$ and $D \neq 0$, solving $(A, B, K, S_2, S_1')$ explicitly from $(M = 1)$ gives the unique $f_7$ on $V_{\mathrm{aff}}(P_{V_2})$, so $(A, B, M, K, S_1', S_2)$ dominates the $5$-dimensional cone $V_{\mathrm{aff}}(P_{V_2}) \subset \mathbb{A}^6_{(f_7, \dots, f_{12})}$. Setting $l_0 = r_0 = 0$, $l_3 = r_3 = 1$, and varying the $6$-tuple $(\delta_2, \delta_1, g_3, g_2, g_1, g_0)$ where $\delta_2 := (l_2 + u_Y) - (r_2 + u_Y)$ and $\delta_1 := (l_1 + u_X) - (r_1 + u_X)$ keeps $(f_7, \dots, f_{12})$ strictly fixed while yielding $(f_6, f_5, f_4)$-Jacobian determinant $-\frac{1}{4} g_4^2(A\delta_1^2 + B\delta_1\delta_2 + M\delta_2^2) \neq 0$ (e.g.\ at $\delta_2 = 0, \delta_1 = 1$, since $A \neq 0$) and lower-triangular identity action of $(g_2, g_1, g_0)$ on $(f_3, f_2, f_0)$, dominating $\mathbb{A}^6_{(f_6, \dots, f_0)}$ and fixing $\dim_{\mathrm{aff}} = 11$, $\dim_{\mathrm{proj}} = 10 = \dim V(P_{V_2})$. Thus $V(P_{V_2}) = \overline{V_{2, \overline{K}[E_{a,b}]}}$.
+
+For (iii), normalizing $M = 1$, $l_3 = r_3 = 1$ (with $p_1 = A$, $s_1 = B$, $K = g_4$) gives $D = 8 g_4^2 p_1^3$, $f_{12} = g_4 p_1^2$, and $f_{11} = 2 g_4 p_1 s_1$, inverting directly to $p_1 = 8 f_{12}^2 / D$, $s_1 = 4 f_{11} f_{12} / D$, $g_4 = f_{12}/p_1^2$ (verified on planted $m = 2$ circuits and excluded on $\Psi_{11}^+$ across all $17$ matched-aspect $E_7$ curves and \texttt{secp256k1} in Verifier Suite~C).
+\end{proof}
+
+\subsection{Single-Point Multi-Wire Dyadic Recurrence Obstruction}
+\label{sec:dyadic_rec}
+
+Division polynomials $\psi_k(P)$ achieve $O(\log W)$ circuit size by propagating a $5$-wire state $(\psi_{k-2}, \dots, \psi_{k+2})$ at a \emph{single} curve point $P$ without shifting $P \mapsto P - [k]G$. To test whether directed sections $\Psi_k^+(P)$ admit any single-point dyadic recurrence coupling level $k$ to $\Psi_{2k}^+(P)$, we audited a $65$-column basis combining $4$ target columns $\{1, X, Y, X^2\}\Psi_{2k}^+(P)$, all $45$ quadratic pairs of the $9$-wire level-$k$ state $\{1, X, Y, \allowbreak \Psi_{k-1}^+(P),\allowbreak \Psi_k^+(P),\allowbreak \Psi_{k+1}^+(P),\allowbreak D(\Psi_k^+)(P),\allowbreak f_{k,G}(P),\allowbreak \psi_k(P)\}$ ($D := d/\omega$), and $16$ cubic/quartic EDS/Miller-like monomials (Suite~C).
+
+\begin{proposition}[Single-Point Multi-Wire Dyadic Recurrence Separation]
+  \label{prop:dyadic_rec}
+  Inside the $65$-column single-point multi-wire basis over $E_7(\F_p)$:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item Positive controls automatically synthesize the exact $5$-wire quartic division-polynomial doubling identity ($k = 20 \to 41$) and quadratic Miller doubling identity ($k = 32 \to 64$), holding on $100/100$ holdout curve points.
+    \item Across progression widths $k \in \{24, 32, 48, 64\}$ (sub-ambient regime $65 < \dim \cL(4(k + 1)\cO)$), the basis exhibits only the $4$ internal level-$k$ syzygies and \emph{zero} recurrences coupling to $\Psi_{2k}^+(P)$. Likewise, $W \times W$ rational Loewner interpolation matrices on $\{[1]G, \dots, [W]G\}$ saturate full rank $W/W$ ($8/8, 16/16, 32/32$) identically to arbitrary point sets.
+  \end{enumerate}
+\end{proposition}
+
+\section{Non-Canonical \texorpdfstring{$p$}{p}-Adic Curve Deformation Rank-3 Collapse, Canonical Serre--Tate Rigidity, and Witt Section Jets}
+\label{sec:padic}
+
+On an elliptic curve $E_b(\F_p)$ of prime order $n \neq p$, lifting to $\Z/p^m\Z$ offers two contrasting regimes: the unique Serre--Tate canonical lift (where the group law lifts homomorphically and $[n]\tau_{\mathrm{can}}(P) \equiv \cO \pmod{p^m}$ annihilates the $p$-adic formal-group logarithm), and non-canonical Weierstrass lifts $E_{a_1, b_1} : Y^2 = X^3 + (a_1 p)X + (b + b_1 p) \pmod{p^2}$ where $[n]\widetilde{P}$ lands nontrivially inside the formal group $\ker(E_{a_1, b_1}(\Z/p^2\Z) \to E_b(\F_p))$. A natural algebraic question is whether querying many non-canonical deformations $(a_1, b_1) \in (\Z/p\Z)^2$ produces independent modular functions of $P_0 \in E_b(\F_p)$. We prove that the entire $p^2$-element deformation family collapses unconditionally to affine $\F_p$-rank at most $3$.
+
+\subsection{Unconditional Affine Rank-3 Collapse of Non-Canonical \texorpdfstring{$\Z/p^2\Z$}{Z/p2Z} Deformations}
+\label{sec:padic_rank3}
+
+Over any commutative ring $R$ with $p \in R$ satisfying $p^2 = 0$ (modelling $p\Z/p^2\Z$), call a $4$-tuple $x = (u_0, u_1, u_a, u_b) \in R^4$ a \emph{first-order $(a_1, b_1)$-affine deformation jet} representing $\operatorname{eval}_{p, a_1, b_1}(x) := u_0 + p\,(u_1 + a_1 u_a + b_1 u_b) \in R$.
+
+\begin{theorem}[Unconditional Affine Rank-$3$ Collapse of Non-Canonical $\Z/p^2\Z$ Curve Deformations]
+  \label{thm:padic_rank3}
+  Let $E_b : Y^2 = X^3 + b$ over $\F_p$ ($p > 3$) have prime order $n \neq p$, and for $(a_1, b_1) \in (\Z/p\Z)^2$ define $E_{a_1, b_1} : Y^2 = X^3 + (a_1 p)X + (b + b_1 p) \pmod{p^2}$. For any affine point $P_0 = (x_0, y_0) \in E_b(\F_p)$ ($y_0 \neq 0$, lifted via Hensel's lemma with fixed integer abscissa $x_0 \in [0, p)$ to $\widetilde{P}_{a_1, b_1} = (x_0, \tilde{y}_{a_1, b_1}) \in E_{a_1, b_1}(\Z/p^2\Z)$), define the formal-group logarithm digit
+  \begin{equation}
+    \label{eq:noncan_log}
+    L_{a_1, b_1}(P_0) \;:=\; \frac{t\bigl([n]_{E_{a_1, b_1}} \widetilde{P}_{a_1, b_1}\bigr)}{p} \bmod p \;\in\; \F_p,
+  \end{equation}
+  where $t = -X/Y \in p\Z/p^2\Z$ is the formal-group uniformizer at $\cO$. Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Exact closure of first-order deformation jets:} Whenever $p^2 = 0$, affine deformation jets are closed under addition, subtraction, multiplication, and unit inversion ($\operatorname{eval}(x)^{-1} = u_0^{-1} - p u_0^{-2}(u_1 + a_1 u_a + b_1 u_b)$).
+    \item \emph{Strict affine-linearity and rank-$\le 3$ collapse:} There exist three deformation-independent functions $L_{0,0}, K_a, K_b : E_b(\F_p) \setminus E_b[2] \to \F_p$ such that for every $P_0$ and every $(a_1, b_1) \in \F_p^2$,
+    \begin{equation}
+      \label{eq:affine_collapse}
+      L_{a_1, b_1}(P_0) \;\equiv\; L_{0,0}(P_0) + a_1 K_a(P_0) + b_1 K_b(P_0) \pmod{p}.
+    \end{equation}
+    Consequently, for any $W$ points $P_1, \dots, P_W \in E_b(\F_p) \setminus E_b[2]$ and any $M$ deformations $(a_1^{(j)}, b_1^{(j)})$, the $W \times M$ logarithm matrix $\bigl[L_{a_1^{(j)}, b_1^{(j)}}(P_i)\bigr]$ factors through $[L_{0,0}, K_a, K_b] \cdot [1, a_1, b_1]^\top$ and has $\F_p$-rank unconditionally at most $3$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $x = (u_0, u_1, u_a, u_b)$ and $y = (v_0, v_1, v_a, v_b)$ with $\delta_x := u_1 + a_1 u_a + b_1 u_b$ and $\delta_y := v_1 + a_1 v_a + b_1 v_b$. Addition is componentwise (\texttt{jet\_add\_hom}, Leaf~5). For multiplication, using $p^2 = 0$ kills the quadratic term $p^2 \delta_x \delta_y = 0$:
+\begin{align*}
+  (u_0 + p\delta_x)(v_0 + p\delta_y)
+  &= u_0 v_0 + p\bigl[(u_0 v_1 + u_1 v_0)\\
+  &\quad + a_1(u_0 v_a + u_a v_0) + b_1(u_0 v_b + u_b v_0)\bigr],
+\end{align*}
+formalized as \texttt{jet\_mul\_hom} in Leaf~5. If $u_0$ is a unit with $u_0^{-1} u_0 = 1$, multiplying $(u_0^{-1},\allowbreak -u_0^{-2} u_1,\allowbreak -u_0^{-2} u_a,\allowbreak -u_0^{-2} u_b)$ by $x$ cancels all $p$-terms identically and equals $1$ (\texttt{jet\_inv\_exact}, Leaf~5).
+
+For (ii), the Hensel lift $\tilde{y}_{a_1, b_1}$ solving $\tilde{y}^2 \equiv x_0^3 + a_1 p x_0 + b + b_1 p \pmod{p^2}$ is explicitly an affine deformation jet:
+\[
+  \tilde{y}_{a_1, b_1} \;\equiv\; y_0 - \frac{y_0^2 - x_0^3 - b}{2 y_0} + p\left(\frac{x_0}{2 y_0}\,a_1 + \frac{1}{2 y_0}\,b_1\right) \pmod{p^2}.
+\]
+Because $n$ is an odd prime, right-to-left binary double-and-add for $e = n - 1$ performs only doublings of $[2^b]\widetilde{P}$ ($2^b < n$, so $2y([2^b]P_0) \not\equiv 0 \pmod p$) and additions $[s_{b-1}]\widetilde{P} + [2^b]\widetilde{P}$ with $1 \le s_{b-1} < 2^b$ and $s_{b-1} + 2^b \le n - 1 < n$, so $0 < 2^b \pm s_{b-1} < n$ prevents any intermediate collision $x([s_{b-1}]P_0) \equiv x([2^b]P_0) \pmod p$. Hence every step uses only ring additions, subtractions, multiplications, and inversions of units in $\Z/p^2\Z$, with affine jet curve coefficients $a_{\mathrm{def}} = (0, 0, 1, 0)$ and $b_{\mathrm{def}} = (b, 0, 0, 1)$. By induction over this straight-line circuit and part (i), the coordinates of $[n - 1]\widetilde{P}_{a_1, b_1}$ are exact affine deformation jets. On the final addition $\widetilde{P}_{a_1, b_1} + [n - 1]\widetilde{P}_{a_1, b_1} = [n]\widetilde{P}_{a_1, b_1} \in \ker(E_{a_1, b_1}(\Z/p^2\Z) \to E_b(\F_p))$, the chord slope satisfies $\lambda = (\tilde{y} - y_{[n-1]})/(x_0 - x_{[n-1]}) \in p^{-1}\Z_p$ (or $\infty$ when $x_0 = x_{[n-1]}$, where $t = 0$), so $x_3 = \lambda^2 - x_0 - x_{[n-1]}$ and $y_3 = -\lambda^3 + O(\lambda)$ yield $t([n]\widetilde{P}_{a_1, b_1}) = -x_3/y_3 = \lambda^{-1}(1 + O(\lambda^{-2})) \equiv (x_0 - x_{[n-1]})/(\tilde{y} - y_{[n-1]}) \pmod{p^2}$ (an affine deformation jet whose mod-$p$ part vanishes since $[n]P_0 = \cO$). Dividing by $p$ extracts \eqref{eq:affine_collapse}, and the outer-product factorization (\texttt{padic\_\allowbreak deformation\_\allowbreak rank3\_\allowbreak factorization}, Leaf~5) proves $\rk_{\F_p} \le 3$.
+\end{proof}
+
+Verifier Suite~D evaluates all $16$ lifts $(a_1, b_1) \in \{0, 1, 2, 3\}^2$ across $W = 32$ points on $H = 8, 10, 12$, confirming exact constant $\F_p$-rank $3/16$ on both progression points $[1..32]G$ and arbitrary point sets, $32/32$ exact affine fit \eqref{eq:affine_collapse}, and nonzero group-addition defect $L_{1,1}([3]G) - L_{1,1}([1]G) - L_{1,1}([2]G) \not\equiv 0 \pmod p$.
+
+\subsection{2,048-Bit Canonical Serre--Tate Lift Rigidity and Anomalous Contrast}
+\label{sec:canonical_lift}
+
+When $b \neq 0$, $a = 0$, and $p \equiv 1 \pmod 3$, the curve $E_b/\F_p$ has complex multiplication by $\Z[\omega]$ ($\omega^2 + \omega + 1 = 0$) acting via $[\omega](X, Y) = (\beta_0 X, Y)$ with $\beta_0^2 + \beta_0 + 1 \equiv 0 \pmod p$. Over $\Z/p^m\Z$, the $j = 0$ curve $E_b : Y^2 = X^3 + b$ itself is the canonical Serre--Tate lift, carrying the lifted endomorphism $[\tilde{\omega}](X, Y) = (\tilde{\beta} X, Y)$ where $\tilde{\beta} \in \Z/p^m\Z$ is the Hensel lift of $\beta_0$.
+
+\begin{theorem}[Canonical Serre--Tate Lift Rigidity over $\Z/p^m\Z$ and Anomalous CM Splitting]
+  \label{thm:canonical_lift}
+  Let $E_b : Y^2 = X^3 + b$ over $\F_p$ ($p > 3$, $p \equiv 1 \pmod 3$) have prime order $n$ and Frobenius trace $t_p = p + 1 - n$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Eisenstein Frobenius norm-trace decomposition:} Writing the Frobenius endomorphism as $\pi_p = a_\pi + b_\pi \omega \in \Z[\omega]$ with $N(\pi_p) = a_\pi^2 - a_\pi b_\pi + b_\pi^2 = p$, $\Tr(\pi_p) = 2 a_\pi - b_\pi = t_p$, and tangent kernel condition $a_\pi + b_\pi \beta_0 \equiv 0 \pmod p$ satisfies $4p - t_p^2 = 3 b_\pi^2$ (formalized over any commutative ring in \texttt{cm\_\allowbreak frobenius\_\allowbreak discriminant}, Leaf~5), determining $(a_\pi, b_\pi)$ in $O(1)$ integer arithmetic.
+    \item \emph{Projector vs.\ $n$-free CM Frobenius contraction equivalence ($n \neq p$):} Over $\Z/p^m\Z$ equipped with the exception-free Renes--Costello--Batina complete homogeneous addition law~\cite{renes2016complete}, the $n$-torsion projector $\tau_{\mathrm{proj}}(P_0) := [p^{m-1}(p^{-(m-1)} \bmod n)]\widetilde{P}_0$ and the $n$-free CM Frobenius contraction $\tau_{\mathrm{Frob}}(P_0) := \widetilde{\mathrm{Frob}}_p^{\,m-1}(\widetilde{P}_0)$ (where $\widetilde{\mathrm{Frob}}_p(Q) := [a_\pi]Q + [b_\pi](\tilde{\beta} X : Y : Z)$) agree identically modulo $p^m$, define an injective group homomorphism $\tau_{\mathrm{can}} : E_b(\F_p) \hookrightarrow E_b(\Z/p^m\Z)[n]$, and satisfy $[n]\tau_{\mathrm{can}}(P_0) \equiv \cO \pmod{p^m}$ (identically zero $p$-adic formal-group logarithm).
+    \item \emph{Anomalous CM-splitting vs.\ CM-breaking contrast ($n = p$):} On trace-$1$ anomalous curves ($n = p$, exemplified by $E_7(\F_{547})$), every CM-preserving lift $Y^2 = X^3 + (b + b_1 p) \pmod{p^2}$ splits $E(\Z/p^2\Z) \cong (\Z/p\Z)^2$ with $t([p]\widetilde{G}) \equiv 0 \pmod{p^2}$, whereas any CM-breaking linear deformation $a_1 \not\equiv 0 \pmod p$ (despite $j \equiv 0 \pmod{p^3}$) yields cyclic $E_{a_1, 0}(\Z/p^2\Z) \cong \Z/p^2\Z$ and recovers discrete logarithms in $O(\log p)$ operations~\cite{smart1999discrete,satoh1998fermat}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $4(a_\pi^2 - a_\pi b_\pi + b_\pi^2) - (2 a_\pi - b_\pi)^2 = 3 b_\pi^2$, so $b_\pi = \pm\sqrt{(4p - t_p^2)/3}$ and $a_\pi = (t_p + b_\pi)/2$, with the unique sign chosen by $a_\pi + b_\pi \beta_0 \equiv 0 \pmod p$ (the two roots of $z^2 + z + 1 \equiv 0 \pmod p$ correspond to $\pi_p$ and $\bar{\pi}_p$). For (ii), the exact sequence $0 \to \widehat{E}_b(p\Z/p^m\Z) \to E_b(\Z/p^m\Z) \to E_b(\F_p) \to 0$ splits uniquely when $\gcd(n, p) = 1$, because $\widehat{E}_b(p\Z/p^m\Z)$ has order $p^{m-1}$. Both $[p^{m-1}(p^{-(m-1)} \bmod n)]$ and $\widetilde{\mathrm{Frob}}_p^{\,m-1}$ annihilate the formal group $\widehat{E}_b(p\Z/p^m\Z)$ (since $\widetilde{\mathrm{Frob}}_p$ acts on the tangent space $t = -X/Y$ by multiplication by $a_\pi + b_\pi \tilde{\beta} \equiv 0 \pmod p$, contracting $p\Z_p$ into $p^m\Z_p$ in $m - 1$ iterations) while inducing the identity on $E_b(\F_p)$ (since $\pi_p$ acts as Frobenius, which fixes $E_b(\F_p)$ pointwise). Hence both maps land in the unique $n$-torsion section $\tau_{\mathrm{can}}(E_b(\F_p))$. For (iii), when $n = p$, $\widetilde{\mathrm{Frob}}_p$ still lifts on $Y^2 = X^3 + (b + b_1 p)$ and acts on $E(\Z/p^2\Z)$ with characteristic polynomial $T^2 - T + p$, splitting $E(\Z/p^2\Z)$ into $\ker(\widetilde{\mathrm{Frob}}_p - 1)$ (order $p$, mapping onto $E(\F_p)$) and $\ker(\widetilde{\mathrm{Frob}}_p)$ (the formal group, order $p$). Moreover, short-Weierstrass dilations $(X, Y) \mapsto ((1 + 2pu_1)X, (1 + 3pu_1)Y)$ over $\Z/p^2\Z$ map $(a_1 p, b + b_1 p) \mapsto (a_1 p, b + (b_1 - 6 b u_1)p)$ mod $p^2$, trivializing $b_1 p$ while leaving $a_1 p$ invariant; thus $a_1 \equiv 0 \pmod p$ exhausts the unique Serre--Tate canonical lift isomorphism class, forcing every $a_1 \not\equiv 0 \pmod p$ to have nontrivial Serre--Tate parameter and hence cyclic $E_{a_1, 0}(\Z/p^2\Z) \cong \Z/p^2\Z$ (verified on $E_7(\F_{547})$ with $\log_G = 62$ and $20/20$ blind $O(\log p)$ recoveries in Verifier Suite~D).
+\end{proof}
+
+On live $256$-bit \texttt{secp256k1}~\cite{sec2_2010}, Verifier Suite~D computes
+\begin{align*}
+  a_\pi &= 64502973549206556628585045361533709078,\\
+  b_\pi &= -303414439467246543595250775667605759171,
+\end{align*}
+and verifies bit-for-bit equality between $\tau_{\mathrm{proj}}(G)$ and $\tau_{\mathrm{Frob}}(G)$ at $m = 8$ ($2{,}048$-bit integers mod $p_{\mathrm{secp}}^8$), exact homomorphism $\tau_{\mathrm{can}}(G) + \tau_{\mathrm{can}}(2G) = \tau_{\mathrm{can}}(3G) \pmod{p_{\mathrm{secp}}^8}$, and $[n_{\mathrm{secp}}]\tau_{\mathrm{can}}(G) \equiv \cO \pmod{p_{\mathrm{secp}}^8}$.
+
+\subsection{Witt Interval Sections, \texorpdfstring{$p$}{p}-Adic Quadratic Heights, and Sextic \texorpdfstring{$\mu_6$}{mu6} Obstructions}
+\label{sec:witt_heights}
+
+\begin{proposition}[$\Z/p^4\Z$ Witt Sections, Formal-Group Quadratic Heights, and $\mu_6$ Tiling]
+  \label{prop:witt_heights}
+  Let $E_b : Y^2 = X^3 + b$ over $\F_p$ ($p > 3$, $p \equiv 1 \pmod 3$) have prime order $n \neq p$.
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+    \item \emph{Exact mod-$p^4$ formal-group logarithm and unwrapped quadratic height:} On $E_b$ ($a = 0$), the invariant differential $\omega(t) = (1 + O(t^6))\,dt$ integrates to $\log_{\cE}(t) = t + O(t^7)$~\cite{mazur1991padic}. For every point in $\ker(E_b(\Z/p^4\Z) \to E_b(\F_p))$, $t \in p\Z/p^4\Z$ forces $t^7 \equiv 0 \pmod{p^4}$, so $\log_{\cE}(t) \equiv t \equiv -X/Y \pmod{p^4}$ identically. On minimal integer Hensel lifts $G_{\min} \in E_b(\Z/p^4\Z)$, unwrapped multiples $\widetilde{Q} = [k]G_{\min}$ obey $L_p(\widetilde{Q}) \equiv k L_p(G_{\min}) \pmod{p^3}$ and quadratic height scaling $H_p(\widetilde{Q}) := L_p(\widetilde{Q})^2 \equiv k^2 H_p(G_{\min}) \pmod{p^3}$ (recovering $20/20$ blind keys on $E_7$ and $16/16$ on $1{,}024$-bit \texttt{secp256k1} in $O(\log p)$ operations). By contrast, reducing mod $p$ and re-lifting $Q \mapsto Q_{\min}$ replaces $L_p$ with the point-local algebraic defect $Q_{\min} - \tau_{\mathrm{can}}(Q)$, erasing correlation with $k^2$ ($|r| \le 0.12$ across $H = 12, 16, 20$).
+    \item \emph{Degree-preserving $\Z/p^4\Z$ Witt interval sections:} Lifting the zeros $\{[1]G, \dots, [W]G\}$ via $\tau_{\mathrm{can}}$ to $\Z/p^4\Z$ produces $\widehat{\Psi}_W^+(X, Y) = \widehat{A}_W(X) + Y\widehat{B}_W(X)$ with zero degree blowup ($\deg \widehat{A}_W = W/2$, $\deg \widehat{B}_W = W/2 - 1$, verified to $1{,}024$-bit \texttt{secp256k1}) and exact vanishing mod $p^4$ at lifted targets, while the $4$-layer coupled Witt-Hankel catalecticant matrix saturates full column rank ($9/9$ at $W = 16$, $17/17$ at $W = 32$).
+    \item \emph{Eisenstein collimation and sextic $\mu_6$ sub-interval tiling obstruction:} On $\End(E_b) = \Z[\omega]$, the redundant $4$-digit base-$\pi$ ($\pi := 1 - \omega$) expansion over $\{0, 1, \omega, \omega^2\}$ collimates $4^r$ length-$r$ digit words onto $|S_r| = (3^{r+1} - 1)/2$ distinct Eisenstein integers ($4, 13, 40, 121, 364, 1093, 3280$ for $r = 1 \dots 7$; \texttt{eisenstein\_\allowbreak collimation\_\allowbreak closed\_\allowbreak form}, Leaf~6). On $\PP^1_U = E_b/\mu_6$ ($U = X^3$), $\Pi_W^{(6)}(U) = \prod_{u=1}^W (U - x([u]G)^3)$ annihilates $6W$ points $\{\pm[u]G, \pm[\lambda u]G, \pm[\lambda^2 u]G\}$ ($3\times$ more roots per degree than $\PP^1_x$). Define the exact continued-fraction / Stern--Brocot minimum re-entry step
+    \begin{align*}
+      \Delta_{\min}(n, \lambda, 2^H) &\;:=\; \min\bigl\{|\Delta| \ge 1 : (\Delta \lambda \bmod n) < 2^H \text{ or } (-\Delta \lambda \bmod n) < 2^H\bigr\},\\
+      \Delta_{\min}(n_{\mathrm{secp}}, \lambda_{\mathrm{secp}}, 2^{140}) &\;=\; 6{,}838{,}928{,}365{,}392{,}477{,}249{,}167{,}799{,}377{,}706{,}387 \;\approx\; 2^{112.40} \;\gg\; 2^{70}.
+    \end{align*}
+    Exact Stern--Brocot reduction~\cite{gallant2001faster} (Suite~D) further certifies $\Delta_{\min} > W = 2^{0.50 H}$ across all matched-aspect rungs $H \in \{10, 12, \dots, 40\}$ ($\Delta_{\min} \in [301, 7.64 \times 10^9]$, noting the small-$H$ axis-skewed exception $\Delta_{\min} = 6 < 16$ at $H = 8$ where $(-6 \cdot 4569) \bmod 27583 = 169 < 256$), locking the contiguous $1\text{D}$ tiling gain over Kummer $\PP^1_x$ at exactly $1.000\times$ for all $H \ge 10$ and \texttt{secp256k1} $H = 140$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), on $Y^2 = X^3 + b$ the formal-group series $w(t) = t^3 + b w^3$ has support on $3 + 6k$, so $\omega(t) = (1 + O(t^6))\,dt$ and $\log_{\cE}(t) = t + O(t^7)$~\cite{mazur1991padic}, annihilating $t^7 \equiv 0 \pmod{p^4}$ on $p\Z/p^4\Z$. Since $\log_{\cE}$ is homomorphic on $\widehat{E}_b(p\Z/p^4\Z)$, unwrapped multiples satisfy $L_p([k]G_{\min}) \equiv k L_p(G_{\min}) \pmod{p^3}$, while re-lifting $Q \mapsto Q_{\min}$ replaces $[k]G_{\min}$ with $\tau_{\mathrm{can}}(Q) + (Q_{\min} - \tau_{\mathrm{can}}(Q))$, destroying $k$-linearity (Suite~D). For (ii), because $\tau_{\mathrm{can}}$ is an exact homomorphism, $\widehat{R}_W = -\sum_{u=1}^W \tau_{\mathrm{can}}([u]G) = \tau_{\mathrm{can}}(R_W)$ preserves exact quadratic divisor cancellation at every merge mod $p^4$, keeping $\deg \widehat{A}_W = W/2$ and $\deg \widehat{B}_W = W/2 - 1$ (Suite~D). For (iii), with $\pi := 1 - \omega$ ($N(\pi) = 3$, $\omega^2 = -1 - \omega$), the identities $\pi \cdot 0 + d = \pi(\omega^2 d) + d$ ($d \in \{1, \omega, \omega^2\}$) rewrite every word in $\{0, 1, \omega, \omega^2\}^r$ to $0^r$ or $(u_{m-1}, \dots, u_0, 0^{r-m})$ ($1 \le m \le r$, $u_j \in \{1, \omega, \omega^2\}$). All $1 + \sum_{m=1}^r 3^m = (3^{r+1} - 1)/2$ reduced words evaluate to distinct elements of $\Z[\omega]$: $r - m = v_\pi(z)$, and at the lowest differing index $j_0$ of equal-$m$ words, $v_\pi(u_{j_0} - v_{j_0}) = 1$ cannot cancel $\sum_{j > j_0}(u_j - v_j)\pi^{j - j_0} \in \pi^2\Z[\omega]$. Exact Stern--Brocot verification of $\Delta_{\min}$ completes Suite~D.
+\end{proof}
+
+\section{Formal Verification in Zero-Axiom Lean 4.37.1 and Independent Python Verification}
+\label{sec:verification}
+
+\subsection{Zero-Import, Literal Empty-Axiom Lean 4.37.1 Suite}
+\label{sec:lean_audit}
+
+Six standalone Lean~4.37.1~\cite{demoura2021lean4} modules under \texttt{namespace PaperXXXII.<Module>} contain \emph{zero} \texttt{import} statements (implicit \texttt{Init} prelude only), zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\_decide}, zero \texttt{ofReduceBool}, and zero compiler warnings. Every one of the $29$ public theorems is verified via \texttt{\#print axioms} to have literal empty axiom footprint \texttt{[]} (\texttt{does not depend on any axioms}, avoiding \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} via polymorphic \texttt{CRing R} and structural \texttt{Nat} induction). Table~\ref{tab:lean_suite} inventories all six leaves ($1{,}143$ active LOC, max $242 \le 250$).
+
+\begin{table}[t]
+\centering
+\caption{Audit of the $6$ standalone zero-import Lean~4.37.1 leaves verifying Paper~XXXII ($1{,}143$ active LOC, max $242 \le 250$, $29$ public theorems, $0$ warnings, literal \texttt{[]} axiom footprint on every theorem).}
+\label{tab:lean_suite}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Lean 4.37.1 Leaf (\texttt{PaperXXXII.*}) & LOC & Thms & Machine-Checked Theorems (All Literal \texttt{[]} Axioms) \\
+\midrule
+\texttt{ChordCocycleToeplitz.lean} & $242$ & $6$ & Cleared $4$-term cocycle over \texttt{CRing}, chord linearizations, \\
+& & & cocycle index separation, Toeplitz collapse, prefix negation \\
+\texttt{SelfDualKummerHankel.lean} & $196$ & $4$ & Kummer-to-curve chord lift, self-dual pole involution, \\
+& & & antisymmetric zero-sum law, automatic $\Phi_P(j)$ cancellation \\
+\texttt{EdsSlidingFactorial.lean} & $225$ & $4$ & Odd pole index arithmetic, EDS sum-index factorial ratio, \\
+& & & difference-index split, Somos-$4$ exponential gauge invariance \\
+\texttt{CoordRingDagVariety.lean} & $240$ & $5$ & Raw-minus-gauge parameter counts ($m^2{+}2m{+}3$, $\frac{3m^2+7m+6}{2}$), \\
+& & & $P_{V_2}$ $a$-inv., universal $P_{V_2}{=}0$ \& \texttt{pv2Poly} specializations \\
+\texttt{PadicDeformationCollapse.lean} & $138$ & $5$ & First-order $\Z/p^2\Z$ jet add/mul/inv closure ($p^2 = 0$), \\
+& & & rank-$\le 3$ outer factorization, signed CM $4p - t^2 = 3b^2$ \\
+\texttt{AsymptoticBalanceAndNTT.lean} & $102$ & $5$ & $\Theta(\sqrt{N}H^{3/2})$ balance identity, tight overlap-save slots, \\
+& & & $181.7$-bit coprime CRT capacity, Eisenstein recurrence, cyclic MP \\
+\midrule
+\textbf{Total} & $\mathbf{1{,}143}$ & $\mathbf{29}$ & \textbf{$0$ imports, $0$ warnings, $29/29$ literal \texttt{[]} axioms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Standalone Stdlib-Only Python Verifier and Benchmark Receipt}
+\label{sec:py_verifier}
+
+The standalone script \texttt{verifiers/verify\_\allowbreak elliptic\_\allowbreak mittag\_\allowbreak leffler\_\allowbreak chirpz.py} uses only the Python standard library, enforces explicit \texttt{check(cond, msg)} validation (zero bare \texttt{assert}), cross-checks the bundled $15$-rung benchmark archive \texttt{five\_\allowbreak engine\_\allowbreak scaling\_\allowbreak benchmarks\_\allowbreak p32.json}, and runs under \texttt{python3 -O} in $2.07$\,s ($24{,}927$ checks passed, \texttt{"all\_passed": true} in \texttt{elliptic\_\allowbreak mittag\_\allowbreak leffler\_\allowbreak chirpz\_\allowbreak receipt.json}):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Suite~A:} $120$ secant/tangent $4$-term cocycle triples ($E_7(\F_p)$ and \texttt{secp256k1}), total curve derivative $(d\Omega/\omega)(Q_k)$ vs.\ L'H\^opital Miller ratio (plus partial-$X$ failure), $512/512$ dual-sign CRT NTT Toeplitz matches ($H \in \{8, 12, 16, 20\}$, $0$ UNSAT FP), tight $8W$ overlap-save, and live $256$-bit \texttt{secp256k1} isolation.
+  \item \textbf{Suite~B:} Self-dual Kummer--Hankel NTT vs.\ direct $\Pi_{W-1}/\Omega_W^*$, multiple-of-$W$ boundary traps, EDS sliding-factorial derivatives ($H = 12, 16, 20$ and \texttt{secp256k1}), $24/24$ blind Somos-$4$ hits plus \texttt{secp256k1} $k = 53$, and all $4$ Berlekamp--Massey windows ($2M \in \{32, 64, 128, 256\}$ vs.\ random and linear controls).
+  \item \textbf{Suite~C:} Dual-number Jacobian ranks for univariate $\F_p[X]$ and polynomial $\F_p[E_7]$ ($m = 1 \dots 8$) plus rational division-gate ($m = 1 \dots 5$) DAGs (all rows of Table~\ref{tab:dag_dims}), $m = 3, 4$ pole-cancelling slice dims, $50/50$ vanishing of $P_{V_2}$ on $E_{0,7}$ and $E_{5,7}$, $0/50$ generic vanishing, rational inverse recovery, $P_{V_2}(\Psi_{11}^+) \neq 0$ across all $17$ $E_7$ curves + \texttt{secp256k1}, and Proposition~\ref{prop:dyadic_rec}'s $65$-column dyadic recurrence and Loewner rank audits.
+  \item \textbf{Suite~D:} Exact rank-$3$ collapse across $16$ $\Z/p^2\Z$ lifts ($H = 8, 10, 12$), $2{,}048$-bit $\Z/p^8\Z$ projector vs.\ CM Frobenius equality on \texttt{secp256k1}, $20/20$ anomalous $E_7(\F_{547})$ recoveries, unwrapped quadratic heights ($20/20$ on $E_7$, $16/16$ on $1{,}024$-bit \texttt{secp256k1}) + re-lifted $|r| \le 0.12$ decorrelation, $\Z/p^4\Z$ canonical Witt sections and catalecticant ranks ($9/9$, $17/17$), and exact Stern--Brocot $\Delta_{\min}$ across all $17$ $E_7$ curves + \texttt{secp256k1} $H = 140$.
+  \item \textbf{Suite~E:} $3$-prime $61$-bit Garner CRT NTT exactness on the $73.67$-bit $H = 40$ prime, Eisenstein base-$(1 - \omega)$ collimation counts $(3^{r+1}-1)/2$ ($r = 1 \dots 7$), and independent recomputation of all Tables~\ref{tab:five_engines}--\ref{tab:scaling_rungs} metrics from \texttt{five\_\allowbreak engine\_\allowbreak scaling\_\allowbreak benchmarks\_\allowbreak p32.json}.
+\end{itemize}
+
+\section{Concluding Remarks and Open Problems}
+\label{sec:conclusion}
+
+Combining stride-aligned elliptic Mittag--Leffler partial fractions with the $4$-term Frobenius--Stickelberger chord-slope $2$-cocycle eliminates the giant-step polynomial subproduct tree completely from pure-algebraic elliptic multipoint evaluation, cutting zero-hash-table complexity from $\Theta(H^2 2^{0.50 H})$ to $\Theta(H^{3/2} 2^{0.50 H})$ and reducing $H = 32$ field operations by $8.72\times$. On the circuit-geometry and $p$-adic sides, we established coordinate-ring DAG dimension laws, the universal degree-$5$ border hypersurface $P_{V_2}$, and unconditional rank-$3$ collapse of first-order $\Z/p^2\Z$ curve deformations. Three open problems remain:
+\begin{openproblem}[Tree-Free Baby-Side Evaluation of $\Pi_{W-1}(x(Q_k))$]
+  Theorem~\ref{thm:eds_factorial} eliminates polynomial differentiation of $\Omega_W^*$ and its second Tellegen descent, leaving only building the single pole subproduct tree over $\{x(Q_k)\}_{k=0}^{W-1}$ to evaluate $\Pi_{W-1}(x(Q_k))$ in $\Theta(W \log^2 W)$ operations. Can $\Pi_{W-1}(x(Q_k))$ be evaluated along $Q_k = [2W + 1 - 2k]G_W$ in $O(W \log W)$ operations, lowering total zero-hash-table interval search to $\Theta(H \cdot 2^{0.50 H})$?
+\end{openproblem}
+\begin{openproblem}[Defining Border Ideals of $\overline{V_{m, \F_p[E_{a,b}]}}$ for $m \ge 3$]
+  At $m = 3$, $\dim_{\mathrm{proj}}(\PP(V_3)) = 17$ inside $\PP(\cL(24\cO)) = \PP^{23}$ (codimension $6$). What are the minimal generators and degrees of the homogeneous defining ideal of $\overline{V_3}$, and do they remain universal over all $E_{a,b}$?
+\end{openproblem}
+\begin{openproblem}[Higher-Order $\Z/p^d\Z$ Non-Canonical Deformation Jet Rank]
+  Modulo $p^d$ ($d \ge 2$), the $(d - 1)$-th Taylor truncation in $(a_1 p, b_1 p)$ spans at most $\binom{d + 1}{2}$ monomials (tight at $d = 2$ by Theorem~\ref{thm:padic_rank3}). Does the true $\F_p$-rank of the $(d - 1)$-th formal-group logarithm digit saturate $\binom{d + 1}{2}$, or do curve-law syzygies force a strictly smaller ceiling?
+\end{openproblem}
+
+{\small
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
