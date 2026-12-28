@@ -1,6 +1,6 @@
 # Paper XXXIV: Equicharacteristic Gauss-Manin Closure, Buium-Witt Towers, Finite-Field Weierstrass Heat Equations, Rank-3 Appell-Lerch BVPs, Atkin-Ruelle Unitarity, and Pole-Laurent Recovery
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.NT, math.AG, cs.SC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · 22 pages (`math.NT, math.AG, cs.SC, cs.LO`) · [hexagon:2612.10574](https://hexagonmath.org/abs/2612.10574)
 
 ## Summary
 
