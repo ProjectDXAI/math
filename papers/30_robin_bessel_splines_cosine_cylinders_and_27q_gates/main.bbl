@@ -1,0 +1,145 @@
+\begin{thebibliography}{10}
+
+\bibitem{ageev2004pipage}
+Alexander~A. Ageev and Maxim~I. Sviridenko.
+\newblock Pipage rounding: a new method of constructing algorithms with proven
+  performance guarantee.
+\newblock {\em Journal of Combinatorial Optimization}, 8(3):307--328, 2004.
+
+\bibitem{ball1989volumes}
+Keith Ball.
+\newblock Volumes of sections of cubes and related problems.
+\newblock In {\em Geometric Aspects of Functional Analysis (1987--88)}, volume
+  1376 of {\em Lecture Notes in Mathematics}, pages 251--260. Springer, 1989.
+
+\bibitem{barton2026paper13}
+T.~J. Barton.
+\newblock Curve-fiber reduction, tame arrangement cohomology vanishing, and the
+  unconditional multi-limb tower beyond $p^{5/16}$ on \texttt{secp256k1}.
+\newblock HexagonMath preprint \texttt{hexagon:2612.08881} (DXRG Paper XIII),
+  2026.
+
+\bibitem{barton2026paper16}
+T.~J. Barton.
+\newblock Log-free binary {S}chatten bounds, antipodal {B}rascamp--{L}ieb
+  symmetrization, dual-{F}ourier cube slicing, and concrete multi-quadrillion
+  depth-2 threshold lower bounds on \texttt{secp256k1}.
+\newblock HexagonMath preprint \texttt{hexagon:2612.09743} (DXRG Paper XVI),
+  2026.
+
+\bibitem{busemann1953volume}
+Herbert Busemann.
+\newblock Volume in terms of concurrent cross-sections.
+\newblock {\em Pacific Journal of Mathematics}, 3(1):1--12, 1953.
+
+\bibitem{carneiro2014extremal}
+Emanuel Carneiro and Friedrich Littmann.
+\newblock Extremal functions in de {B}ranges and {E}uclidean spaces.
+\newblock {\em Advances in Mathematics}, 260:281--349, 2014.
+
+\bibitem{sec2_2010}
+{Certicom Research}.
+\newblock {SEC 2}: Recommended elliptic curve domain parameters, version 2.0.
+\newblock Standards for Efficient Cryptography Group, January 27, 2010,
+  \url{https://www.secg.org/sec2-v2.pdf}, 2010.
+
+\bibitem{cohn2003new}
+Henry Cohn and Noam Elkies.
+\newblock New upper bounds on sphere packings {I}.
+\newblock {\em Annals of Mathematics}, 157(2):689--714, 2003.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{forster2002linear}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{goldmann1992majority}
+Mikael Goldmann, Johan H{\aa}stad, and Alexander Razborov.
+\newblock Majority gates vs.\ general weighted threshold gates.
+\newblock {\em Computational Complexity}, 2(4):277--300, 1992.
+
+\bibitem{graham1981class}
+Sidney~W. Graham and Jeffrey~D. Vaaler.
+\newblock A class of extremal functions for the {Fourier} transform.
+\newblock {\em Transactions of the American Mathematical Society},
+  265(1):283--302, 1981.
+
+\bibitem{grinberg1991isoperimetric}
+Eric~L. Grinberg.
+\newblock Isoperimetric inequalities and identities for $k$-dimensional
+  cross-sections of convex bodies.
+\newblock {\em Mathematische Annalen}, 291(1):75--86, 1991.
+
+\bibitem{holt1996beurling}
+Jeffrey~J. Holt and Jeffrey~D. Vaaler.
+\newblock The {Beurling--Selberg} extremal functions for a ball in {Euclidean}
+  space.
+\newblock {\em Duke Mathematical Journal}, 83(1):203--248, 1996.
+
+\bibitem{lagarias1990korkin}
+Jeffrey~C. Lagarias, Hendrik W.~Lenstra Jr., and Claus-Peter Schnorr.
+\newblock Korkin--{Zolotarev} bases and successive minima of a lattice and its
+  reciprocal lattice.
+\newblock {\em Combinatorica}, 10(4):333--348, 1990.
+
+\bibitem{leindler1972certain}
+L{\'a}szl{\'o} Leindler.
+\newblock On a certain converse of {H{\"o}lder}'s inequality {II}.
+\newblock {\em Acta Scientiarum Mathematicarum (Szeged)}, 33:217--223, 1972.
+
+\bibitem{littmann2005entire}
+Friedrich Littmann.
+\newblock Entire approximations to the truncated powers.
+\newblock {\em Constructive Approximation}, 22(2):273--295, 2005.
+
+\bibitem{martinet2003perfect}
+Jacques Martinet.
+\newblock {\em Perfect Lattices in {Euclidean} Spaces}.
+\newblock Springer, 2003.
+
+\bibitem{prekopa1973logarithmic}
+Andr{\'a}s Pr{\'e}kopa.
+\newblock On logarithmic concave measures and functions.
+\newblock {\em Acta Scientiarum Mathematicarum (Szeged)}, 34:335--343, 1973.
+
+\bibitem{rankin1953positive}
+Robert~A. Rankin.
+\newblock On positive definite quadratic forms.
+\newblock {\em Journal of the London Mathematical Society}, 28(3):309--314,
+  1953.
+
+\bibitem{sherstov2008halfspace}
+Alexander~A. Sherstov.
+\newblock Halfspace matrices.
+\newblock {\em Computational Complexity}, 17(2):149--178, 2008.
+
+\bibitem{vaaler1985some}
+Jeffrey~D. Vaaler.
+\newblock Some extremal functions in {Fourier} analysis.
+\newblock {\em Bulletin of the American Mathematical Society}, 12(2):183--216,
+  1985.
+
+\bibitem{watson1944treatise}
+George~N. Watson.
+\newblock {\em A Treatise on the Theory of {Bessel} Functions}.
+\newblock Cambridge University Press, 2nd edition, 1944.
+
+\bibitem{weil1948exponential}
+Andr{\'e} Weil.
+\newblock On some exponential sums.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  34(5):204--207, 1948.
+
+\bibitem{yudin1992minimum}
+Vladimir~A. Yudin.
+\newblock Minimum potential energy of a point system of charges.
+\newblock {\em Discrete Mathematics and Applications}, 3(1):75--81, 1993.
+
+\end{thebibliography}
