@@ -161,10 +161,18 @@
           "slack": "-1308382833461355527/136457202431550"
         }
       ]
+    },
+    "monograph_483_dag_and_companion_flagships": {
+      "dag_total_theorems": 483,
+      "dag_edges": 3530,
+      "dag_active_after_45_13_edit": 416,
+      "dag_orphaned_41_to_45_11": 67,
+      "fletcher_x46_volume": "1/420",
+      "fletcher_m3_sharp": 27
     }
   },
   "failures": [],
-  "check_count": 56285,
-  "elapsed_sec": 3.734,
+  "check_count": 60050,
+  "elapsed_sec": 3.7,
   "status": "PASS"
 }

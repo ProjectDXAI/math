@@ -19,3 +19,11 @@ Running [`../verifiers/verify_flagship_certificates.py`](../verifiers/verify_fla
 | [`liuxiv_2611_0006_prop_9_21_certificate.json`](liuxiv_2611_0006_prop_9_21_certificate.json) | Definition 9.15 of `liuxiv:2611.0006` (Section 5.3 of [Paper XXXIX](../papers/39_global_langlands_function_fields_audit_and_simplification/main.pdf)) | `1,396` (`1,368` germs + `28` plurigenera) | `109` (`43` eq + `66` ineq) | `14` | `-1308382833461355527 / 136457202431550 < 0` |
 
 Running [`../verifiers/verify_global_langlands_function_fields_audit.py`](../verifiers/verify_global_langlands_function_fields_audit.py) reconstructs all `1,368` admissible singularity types from Hirzebruch-Jung continued fractions and replays the 14-step integer multiplier certificate in exact `fractions.Fraction` arithmetic.
+
+## Internal 483-Theorem Dependency DAG Certificate for `liuxiv:2612.0205v1`
+
+| File | Scope | Nodes | Directed Edges | Active Reachable Core | Disconnected Exploration Block |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| [`liuxiv_2612_0205_theorem_dag.json`](liuxiv_2612_0205_theorem_dag.json) | Complete numbered theorem citation graph across Sections 1 to 45 of `liuxiv:2612.0205v1` (Section 2 of [Paper XXXIX](../papers/39_global_langlands_function_fields_audit_and_simplification/main.pdf), zero copyrighted text) | `483` (`1.1`, `2.1`, and `481` in Secs. `3` to `45`) | `3,530` (`0` cycles, `0` forward edges) | `416` (`1.1`, `2.1`, `3.1` to `40.8`, `45.12` to `45.14`) | `67` (`41.1` to `45.11`, `301` pages after two local `45.13` edits) |
+
+Certified both by [`../verifiers/verify_global_langlands_function_fields_audit.py`](../verifiers/verify_global_langlands_function_fields_audit.py) and inside four independent Lean 4.37.1 kernels by [`../lean_bundle/global_langlands_function_fields_audit/Monograph483DAGAndOrphanCut.lean`](../lean_bundle/global_langlands_function_fields_audit/Monograph483DAGAndOrphanCut.lean) (`[]` axioms).
