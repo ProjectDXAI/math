@@ -1,0 +1,117 @@
+{
+  "milestone": "paper43_trev_iu_effective_quarter_tower",
+  "status": "PASS",
+  "python_optimize_safe": true,
+  "stdlib_only": true,
+  "total_exact_checks": 586799,
+  "elapsed_seconds": 30.441,
+  "audit1_all_w2_and_real_matroids": {
+    "total_checks": 182348,
+    "witnessC_2P1_rev": 43697700,
+    "witnessD_P3_b": 30120000000,
+    "witnessD_unguarded_P1_Ac_ed": -3459000000,
+    "neg_b_hits": 2573,
+    "neg_ced_hits": 21273,
+    "real_matroids": 152,
+    "real_graphs": 456,
+    "real_dl_lt_r_hits": 4,
+    "real_rall_lt_s_hits": 0
+  },
+  "audit2_multishell_and_signed_bridges": {
+    "total_checks": 400000,
+    "neg_signed_hits": 39172
+  },
+  "audit3_live_sec1_shift_and_kikuchi": {
+    "primes_tested": 8,
+    "primes": [
+      43,
+      67,
+      79,
+      97,
+      163,
+      211,
+      349,
+      433
+    ],
+    "total_fixed_xi_checked": 1434,
+    "total_4pole_weil_checked": 2944,
+    "max_op_over_p38": 1.22329,
+    "max_live_shiftS4_over_p38": 2.07888,
+    "max_4pole_weil_over_sqrt_p": 3.4249,
+    "kikuchi_checks": 2,
+    "curves": [
+      {
+        "p": 43,
+        "N": 31,
+        "L": 5,
+        "max_op_over_p38": 0.94529,
+        "live_shiftS4_over_p38": 1.65785,
+        "bw_ceiling_over_p38": 3.35102
+      },
+      {
+        "p": 67,
+        "N": 79,
+        "L": 8,
+        "max_op_over_p38": 1.22329,
+        "live_shiftS4_over_p38": 2.07888,
+        "bw_ceiling_over_p38": 3.80362
+      },
+      {
+        "p": 79,
+        "N": 67,
+        "L": 8,
+        "max_op_over_p38": 1.05144,
+        "live_shiftS4_over_p38": 1.88967,
+        "bw_ceiling_over_p38": 3.62979
+      },
+      {
+        "p": 97,
+        "N": 79,
+        "L": 8,
+        "max_op_over_p38": 0.94831,
+        "live_shiftS4_over_p38": 1.72302,
+        "bw_ceiling_over_p38": 3.44929
+      },
+      {
+        "p": 163,
+        "N": 139,
+        "L": 11,
+        "max_op_over_p38": 0.92793,
+        "live_shiftS4_over_p38": 1.79015,
+        "bw_ceiling_over_p38": 3.54542
+      },
+      {
+        "p": 211,
+        "N": 199,
+        "L": 14,
+        "max_op_over_p38": 1.00762,
+        "live_shiftS4_over_p38": 1.93158,
+        "bw_ceiling_over_p38": 3.74636
+      },
+      {
+        "p": 349,
+        "N": 313,
+        "L": 17,
+        "max_op_over_p38": 0.92876,
+        "live_shiftS4_over_p38": 1.88351,
+        "bw_ceiling_over_p38": 3.63654
+      },
+      {
+        "p": 433,
+        "N": 397,
+        "L": 19,
+        "max_op_over_p38": 0.9199,
+        "live_shiftS4_over_p38": 1.87963,
+        "bw_ceiling_over_p38": 3.64249
+      }
+    ]
+  },
+  "audit4_effective_tower_x4_and_nonvacuity": {
+    "total_checks": 71,
+    "betti_r_checked": 51,
+    "effective_milestones_checked": 4,
+    "sing_x4_branches": 31,
+    "sing_x4_components": 186,
+    "nonvacuity_witnesses_verified": 6
+  }
+}

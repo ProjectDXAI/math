@@ -1,0 +1,121 @@
+\begin{thebibliography}{10}
+
+\bibitem{adolphson1987exponential}
+Alan Adolphson and Steven Sperber.
+\newblock Newton polyhedra and the degree of the {$L$}-function associated to
+  an exponential sum.
+\newblock {\em Inventiones Mathematicae}, 88:555--569, 1987.
+
+\bibitem{barton2026paper40}
+T.~J. Barton.
+\newblock All-$r$ off-diagonal quotient-matroid filtration closure, complete
+  mode-$0$ blocking bounds, and exact single-block shell refutations.
+\newblock HexagonMath preprint \texttt{hexagon:2612.10743} (DXRG Paper XL),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/40_offdiagonal_quotient_matroid_filtrations_and_shell_refutations},
+  2026.
+
+\bibitem{barton2026paper08}
+T.~J. Barton.
+\newblock Breaking the additive $p^{3/8}$ bilinear reshaping wall to
+  $p^{1/3}(\log p)^3$ and unconditional exponential circuit lower bounds on
+  compressed elliptic curve public keys.
+\newblock HexagonMath preprint \texttt{hexagon:2612.07418} (DXRG Paper VIII),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/08_perverse_x4_p_one_third_and_sec1_circuit_bounds},
+  2026.
+
+\bibitem{barton2026paper25}
+T.~J. Barton.
+\newblock Closed-independent duality, quotient-matroid circuit filtrations, and
+  {Edmonds} intersection bounds for representable matroids.
+\newblock HexagonMath preprint \texttt{hexagon:2612.09969} (DXRG Paper XXV),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/25_closed_independent_duality_quotient_matroids_and_edmonds_intersection},
+  2026.
+
+\bibitem{barton2026paper13}
+T.~J. Barton.
+\newblock Curve-fiber reduction, tame arrangement cohomology vanishing, and the
+  unconditional multi-limb tower beyond $p^{5/16}$ on \texttt{secp256k1}.
+\newblock HexagonMath preprint \texttt{hexagon:2612.08881} (DXRG Paper XIII),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/13_curve_fiber_cohomology_tower},
+  2026.
+
+\bibitem{barton2026paper39}
+T.~J. Barton.
+\newblock Dependency reduction, bad-characteristic coadjoint stalk vanishing,
+  zero-axiom {Lean} 4 cores, and exact companion certificates for
+  \texttt{liuxiv:2612.0205}.
+\newblock HexagonMath preprint \texttt{hexagon:2612.10710} (DXRG Paper XXXIX),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/39_global_langlands_function_fields_audit_and_simplification},
+  2026.
+
+\bibitem{barton2026paper18}
+T.~J. Barton.
+\newblock Galois--{Ces\`aro}--{Parseval} fixed-character vanishing, zero-free
+  basis matroid dichotomy, semistable {Chow}-trace cancellation, and log-free
+  multi-limb elliptic character sums.
+\newblock HexagonMath preprint \texttt{hexagon:2612.09756} (DXRG Paper XVIII),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation},
+  2026.
+
+\bibitem{barton2026paper42}
+T.~J. Barton.
+\newblock Specification, non-vacuity, definition-body, and sharded-kernel audit
+  of the 37,779-line \texttt{constantterm/gln} {Langlands} challenge with
+  bare-kernel {Lean} 4 cores.
+\newblock HexagonMath preprint \texttt{hexagon:2612.11274} (DXRG Paper XLII),
+  \url{https://github.com/ProjectDXAI/math/tree/main/papers/42_constantterm_gln_challenge_specification_audit},
+  2026.
+
+\bibitem{bombieri1966exponential}
+Enrico Bombieri.
+\newblock On exponential sums in finite fields.
+\newblock {\em American Journal of Mathematics}, 88(1):71--105, 1966.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{deligne1980weil2}
+Pierre Deligne.
+\newblock La conjecture de {Weil}. {II}.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 52:137--252,
+  1980.
+
+\bibitem{edmonds1965minimum}
+Jack Edmonds.
+\newblock Minimum partition of a matroid into independent subsets.
+\newblock {\em Journal of Research of the National Bureau of Standards, Section
+  B}, 69B(1--2):67--72, 1965.
+
+\bibitem{edmonds1970submodular}
+Jack Edmonds.
+\newblock Submodular functions, matroids, and certain polyhedra.
+\newblock In {\em Combinatorial Structures and Their Applications}, pages
+  69--87. Gordon and Breach, 1970.
+
+\bibitem{forster2002linear}
+J{\"u}rgen Forster.
+\newblock A linear lower bound on the unbounded error probabilistic
+  communication complexity.
+\newblock {\em Journal of Computer and System Sciences}, 65(4):612--625, 2002.
+
+\bibitem{katz2001sums}
+Nicholas~M. Katz.
+\newblock Sums of {Betti} numbers in arbitrary characteristic.
+\newblock {\em Finite Fields and Their Applications}, 7(1):29--44, 2001.
+
+\bibitem{oxley2011matroid}
+James Oxley.
+\newblock {\em Matroid Theory}, volume~21 of {\em Oxford Graduate Texts in
+  Mathematics}.
+\newblock Oxford University Press, 2nd edition, 2011.
+
+\bibitem{schrijver2003combinatorial}
+Alexander Schrijver.
+\newblock {\em Combinatorial Optimization: Polyhedra and Efficiency}, volume~24
+  of {\em Algorithms and Combinatorics}.
+\newblock Springer, 2003.
+
+\end{thebibliography}

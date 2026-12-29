@@ -1,0 +1,9 @@
+name = "TrevIuEffectiveQuarterTower"
+defaultTargets = ["TrevIuEffectiveQuarterTower"]
+
+[[require]]
+name = "OffDiagonalMatroidFiltration"
+path = "../offdiagonal_quotient_matroid_filtrations"
+
+[[lean_lib]]
+name = "TrevIuEffectiveQuarterTower"

@@ -1,0 +1,368 @@
+{
+  "milestone": "paper43_trev_iu_effective_quarter_tower",
+  "status": "PASS",
+  "lean_file": "lean_bundle/trev_iu_effective_quarter_tower/TrevIuEffectiveQuarterTower.lean",
+  "transitive_companion_packages": [
+    "OffDiagonalMatroidFiltration",
+    "TrevIuEffectiveQuarterTower"
+  ],
+  "lines": 8739,
+  "total_active_loc": 7696,
+  "max_leaf_active_loc": 244,
+  "leaf_modules_count": 50,
+  "modular_files": [
+    {
+      "file": "AllW2CompleteUnification.lean",
+      "total_lines": 92,
+      "active_loc": 70
+    },
+    {
+      "file": "AllW2Formulas.lean",
+      "total_lines": 248,
+      "active_loc": 212
+    },
+    {
+      "file": "AllW2GeqMaster.lean",
+      "total_lines": 212,
+      "active_loc": 188
+    },
+    {
+      "file": "AllW2Global2xT.lean",
+      "total_lines": 190,
+      "active_loc": 176
+    },
+    {
+      "file": "AllW2Miracle1Core.lean",
+      "total_lines": 233,
+      "active_loc": 213
+    },
+    {
+      "file": "AllW2MonsterP2.lean",
+      "total_lines": 222,
+      "active_loc": 193
+    },
+    {
+      "file": "AllW2MonsterP2bb.lean",
+      "total_lines": 72,
+      "active_loc": 61
+    },
+    {
+      "file": "AllW2Piece0.lean",
+      "total_lines": 147,
+      "active_loc": 125
+    },
+    {
+      "file": "AllW2PieceA1.lean",
+      "total_lines": 207,
+      "active_loc": 188
+    },
+    {
+      "file": "AllW2PieceA2.lean",
+      "total_lines": 226,
+      "active_loc": 208
+    },
+    {
+      "file": "AllW2PieceB.lean",
+      "total_lines": 181,
+      "active_loc": 170
+    },
+    {
+      "file": "AllW2PieceC.lean",
+      "total_lines": 181,
+      "active_loc": 166
+    },
+    {
+      "file": "AllW2PieceCHfLeCore.lean",
+      "total_lines": 243,
+      "active_loc": 227
+    },
+    {
+      "file": "AllW2PieceCHzLe.lean",
+      "total_lines": 205,
+      "active_loc": 190
+    },
+    {
+      "file": "AllW2PieceCHzLeP1B.lean",
+      "total_lines": 179,
+      "active_loc": 163
+    },
+    {
+      "file": "AllW2PieceD1C1At3.lean",
+      "total_lines": 109,
+      "active_loc": 96
+    },
+    {
+      "file": "AllW2PieceD1C1Core.lean",
+      "total_lines": 187,
+      "active_loc": 164
+    },
+    {
+      "file": "AllW2PieceD1M2Core.lean",
+      "total_lines": 104,
+      "active_loc": 93
+    },
+    {
+      "file": "AllW2PieceD1Miracle1.lean",
+      "total_lines": 254,
+      "active_loc": 239
+    },
+    {
+      "file": "AllW2PieceD1Miracle1C2.lean",
+      "total_lines": 123,
+      "active_loc": 108
+    },
+    {
+      "file": "AllW2PieceD1W2GeC1.lean",
+      "total_lines": 219,
+      "active_loc": 199
+    },
+    {
+      "file": "AllW2PieceD1W2GeC2.lean",
+      "total_lines": 203,
+      "active_loc": 185
+    },
+    {
+      "file": "AllW2PieceD1W2Le.lean",
+      "total_lines": 263,
+      "active_loc": 240
+    },
+    {
+      "file": "AllW2PieceD1W2LeCore.lean",
+      "total_lines": 102,
+      "active_loc": 92
+    },
+    {
+      "file": "AllW2PieceD2Miracle1.lean",
+      "total_lines": 181,
+      "active_loc": 168
+    },
+    {
+      "file": "AllW2PieceD2W2Ge.lean",
+      "total_lines": 265,
+      "active_loc": 244
+    },
+    {
+      "file": "AllW2PieceD2W2Le.lean",
+      "total_lines": 222,
+      "active_loc": 205
+    },
+    {
+      "file": "AllW2PieceDW2LeCore.lean",
+      "total_lines": 146,
+      "active_loc": 128
+    },
+    {
+      "file": "DeterministicFrozenSec1Shift.lean",
+      "total_lines": 127,
+      "active_loc": 101
+    },
+    {
+      "file": "DiscreteConcaveChordBridge.lean",
+      "total_lines": 132,
+      "active_loc": 120
+    },
+    {
+      "file": "DiscreteConcaveChordCore.lean",
+      "total_lines": 231,
+      "active_loc": 203
+    },
+    {
+      "file": "DiscreteRampCore.lean",
+      "total_lines": 173,
+      "active_loc": 147
+    },
+    {
+      "file": "EffectivePrimeTower.lean",
+      "total_lines": 157,
+      "active_loc": 117
+    },
+    {
+      "file": "GeqEndToEndBridge.lean",
+      "total_lines": 133,
+      "active_loc": 118
+    },
+    {
+      "file": "GrandAllR14Capstone.lean",
+      "total_lines": 203,
+      "active_loc": 161
+    },
+    {
+      "file": "GrandEffectiveCertificate.lean",
+      "total_lines": 51,
+      "active_loc": 30
+    },
+    {
+      "file": "HyperbolicStrataVanishing.lean",
+      "total_lines": 166,
+      "active_loc": 120
+    },
+    {
+      "file": "ListFiltrationCore.lean",
+      "total_lines": 200,
+      "active_loc": 161
+    },
+    {
+      "file": "NatCore.lean",
+      "total_lines": 180,
+      "active_loc": 147
+    },
+    {
+      "file": "NonVacuityWitnessesA.lean",
+      "total_lines": 75,
+      "active_loc": 55
+    },
+    {
+      "file": "NonVacuityWitnessesB.lean",
+      "total_lines": 110,
+      "active_loc": 91
+    },
+    {
+      "file": "P1P2AbelBridge.lean",
+      "total_lines": 230,
+      "active_loc": 204
+    },
+    {
+      "file": "P3AllRegimesBridge.lean",
+      "total_lines": 240,
+      "active_loc": 222
+    },
+    {
+      "file": "PolyNorm.lean",
+      "total_lines": 125,
+      "active_loc": 100
+    },
+    {
+      "file": "PolyNormSound.lean",
+      "total_lines": 163,
+      "active_loc": 143
+    },
+    {
+      "file": "RealMatroidTypes.lean",
+      "total_lines": 178,
+      "active_loc": 163
+    },
+    {
+      "file": "ShellSpreadingBridge.lean",
+      "total_lines": 237,
+      "active_loc": 212
+    },
+    {
+      "file": "TrevDichotomy.lean",
+      "total_lines": 125,
+      "active_loc": 116
+    },
+    {
+      "file": "TrevDivCore.lean",
+      "total_lines": 123,
+      "active_loc": 112
+    },
+    {
+      "file": "TrevIuRealMatroidBridge.lean",
+      "total_lines": 164,
+      "active_loc": 142
+    }
+  ],
+  "exported_theorems_count": 62,
+  "exported_theorems": [
+    "TrevIuEffectiveQuarterTower.unified_gnz_geq_complete_certificate",
+    "TrevIuEffectiveQuarterTower.witnessD_extreme_ratio_p3b_regression",
+    "TrevIuEffectiveQuarterTower.monster_and_R0_a_2x_identities",
+    "TrevIuEffectiveQuarterTower.p1_Ac_ed_exact_reduction",
+    "TrevIuEffectiveQuarterTower.all_w2_geq_complete_master_theorem",
+    "TrevIuEffectiveQuarterTower.all_w2_global_2x_plus_t_ge_2hF_plus_2hZ",
+    "TrevIuEffectiveQuarterTower.pieceD_p3b_guard",
+    "TrevIuEffectiveQuarterTower.pieceD_p3b_compl_D1",
+    "TrevIuEffectiveQuarterTower.pieceD_p3b_compl_D2",
+    "TrevIuEffectiveQuarterTower.case2_dg_dB_master",
+    "TrevIuEffectiveQuarterTower.pieceD1_AY_dB_bound",
+    "TrevIuEffectiveQuarterTower.pieceD2_AY_dB_bound",
+    "TrevIuEffectiveQuarterTower.pieceD_p2bc_side1_engine",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD_p2bc_side1_D1",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD_p2bc_side1_D2",
+    "TrevIuEffectiveQuarterTower.pieceD_p2bb_caseI_engine",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD_p2bb_caseI_D1",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD_p2bb_caseI_D2",
+    "TrevIuEffectiveQuarterTower.all_w2_piece0a_t_ge_hF_plus_hZ",
+    "TrevIuEffectiveQuarterTower.all_w2_piece0b_3t_ge_2s_minus_hF",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceA1_s_le_2hF_xt_hi",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceA2_s_le_2hF_xt_lo",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceB_s_le_2hZ",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceC_hF_le_hZ",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceC_complete",
+    "TrevIuEffectiveQuarterTower.pieceC_hF_le_hZ_dB_bound",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceC_hZ_le_hF",
+    "TrevIuEffectiveQuarterTower.pieceC_p1B_hZ_le_hF_2xt_hi",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD1_caseII_w2_ge_hF",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD1_caseII_complete",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD1_caseII_w2_le_hF",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD2_caseII_w2_ge_hF",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD2_caseII_complete",
+    "TrevIuEffectiveQuarterTower.all_w2_pieceD2_caseII_w2_le_hF",
+    "TrevIuEffectiveQuarterTower.deterministic_frozen_sec1_2L_shift_s4_logfree_p38",
+    "TrevIuEffectiveQuarterTower.universal_mparty_parseval_kikuchi_ceiling_and_7class_obstruction",
+    "TrevIuEffectiveQuarterTower.discrete_chebyshev_and_concave_chord_clamped_sum",
+    "TrevIuEffectiveQuarterTower.discrete_shared_basis_clamped_sum_bound",
+    "TrevIuEffectiveQuarterTower.discrete_ramp_sum_sq_lower_bound",
+    "TrevIuEffectiveQuarterTower.effective_bombieri_katz_betti_bound_all_r",
+    "TrevIuEffectiveQuarterTower.effective_all_r_prime_threshold_and_1_4_tc0_tower",
+    "TrevIuEffectiveQuarterTower.concrete_effective_p0r_milestones_2p20_to_2p30",
+    "TrevIuEffectiveQuarterTower.geq_real_matroid_end_to_end_2r2_theorem",
+    "TrevIuEffectiveQuarterTower.regime0_large_excess_2r2_closure",
+    "TrevIuEffectiveQuarterTower.finite_r_quarter_tower_and_tc0_2p64",
+    "TrevIuEffectiveQuarterTower.grand_unconditional_all_r_quarter_capstone_theorem",
+    "TrevIuEffectiveQuarterTower.concrete_finite_r_secp256k1_2p63_and_2p6396_witnesses",
+    "TrevIuEffectiveQuarterTower.grand_effective_deterministic_and_nonvacuity_theorem",
+    "TrevIuEffectiveQuarterTower.sing_x4_exact_31_branches_over_z_omega",
+    "TrevIuEffectiveQuarterTower.char0_gysin_scalar_invertible_stalk_vanishing",
+    "TrevIuEffectiveQuarterTower.hyperbolic_localization_kunneth_lambda0_vanishing",
+    "TrevIuEffectiveQuarterTower.list_nested_filtration_exact_identity",
+    "TrevIuEffectiveQuarterTower.list_triDeficit_and_shell_budget_hF_cancel",
+    "TrevIuEffectiveQuarterTower.rall_lt_s_shell_absorption_reduction",
+    "TrevIuEffectiveQuarterTower.nv1_nv2_nv3_nonvacuity_and_capstone_discharge",
+    "TrevIuEffectiveQuarterTower.nv4_nv5_nv6_boundary_nonvacuity_and_capstone_discharge",
+    "TrevIuEffectiveQuarterTower.all_six_p1_p2_imply_true_abel_2r2",
+    "TrevIuEffectiveQuarterTower.discrete_shell_clamped_sum_all_3_regimes",
+    "TrevIuEffectiveQuarterTower.p3_b_and_p3_cedm_imply_true_abel_2r2",
+    "TrevIuEffectiveQuarterTower.list_shell_spreading_quadratic_and_mfree_floor",
+    "TrevIuEffectiveQuarterTower.trev_iu_dichotomy_and_k0_cases",
+    "TrevIuEffectiveQuarterTower.real_matroid_trev_iu_structural_derivation"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 12337211,
+  "kernels": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 78.955
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 11.884
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 2.204
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 17.279
+    }
+  },
+  "planted_faults": {
+    "passed": 5,
+    "total": 5,
+    "seconds": 1.767,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche": true,
+      "fault5_false_singx4_branch_count_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 114.827
+}

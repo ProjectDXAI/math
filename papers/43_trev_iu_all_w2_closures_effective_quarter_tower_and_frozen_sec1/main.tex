@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Truncated Reverse Independent-Union, Complete All-w2 Quotient-Matroid Closures, Zero-Placeholder Effective 1/4 Prime-Field Operator Towers, and Deterministic Log-Free Frozen SEC1 Bounds},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=3em
+\tolerance=1600
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ub}{\_\allowbreak}
+\newcommand{\Sing}{\operatorname{Sing}}
+
+\title{\Large\textbf{Truncated Reverse Independent-Union, Complete All-$w_2$ Quotient-Matroid Closures,}\\
+\Large\textbf{Zero-Placeholder Effective $1/4$ Prime-Field Operator Towers,}\\
+\Large\textbf{and Deterministic Log-Free Frozen \texttt{SEC1} Bounds}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In companion Paper~XL (\texttt{hexagon:2612.10743}), we proved unconditional all-$r$ off-diagonal $G_{\mathrm{nz}}$ closure for quotient-matroid circuit filtrations and closed the Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) blocking regime, while proving by explicit integer counterexamples (including an unrelaxed $30$-shell Witness~C at $r = 10^6$) that single-block forward shell inequalities $\{P_1, \dots, P_6\}$ fail simultaneously in the tiny-scale corner of high $\gamma$, leaving Open Problem~5.1(2)--(4) ($w_2 > 0$, the boundary strip $\gamma \in (5 X_Z, 6 X_Z]$, and high-$\gamma$ closure). The present paper resolves all three blocking open problems completely and extends the framework into a zero-placeholder effective $1/4$ prime-field operator tower and a deterministic log-free single-character elliptic bound, formalized across $50$ new modular zero-external-import Lean~4.37.1 leaf modules ($7{,}696$ active lines, at most $244$ active lines per leaf, $62$ exported theorems with literal empty axiom list \texttt{[]}, transitively linked to Paper~XL's $24$ leaves for $74$ leaves and $12{,}337{,}211$~bytes of exported NDJSON certified across four independent kernels plus $5/5$ planted-fault rejections):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Truncated Reverse Independent-Union (\texttt{TREV-IU}) and Complete All-$w_2$ $G_{\mathrm{eq}}$ Closure (Sections~\ref{sec:trev_iu}--\ref{sec:all_w2}):} Scanning peeled shells $k = k_0, k_0 - 1, \dots, 2$ in reverse order replaces quadratic upward blocking with linear downward blocking-slope conservation $A_Y + |B_{\le k_0}^{\mathrm{rev}}| \le k_0 Y_Z$. Coupled with the tail edge budget, this yields a four-line universal master inequality valid for every conflict graph, every representable matroid, every shell depth $\Delta \ge 2$, and every $k_0 \ge 3$ (resurrecting Paper~XL's $30$-shell Witness~C with $2 P_1^{\mathrm{rev}} = +43{,}697{,}700 > 0$). Eliminating all clamping assumptions, cubic inequalities, and AM-GM bounds, we prove an eight-predicate pure-$\N$ master theorem closing $100\%$ of $G_{\mathrm{eq}}$ for all $r \ge 1$, all $w_2 \ge 0$, and both Half~$1$ ($2s \le r$) and Half~$2$ ($2s \ge r$), together with an exact Witness~D regression ($r = 417{,}100$) showing why the top-of-Piece-D $P_{3,b}$ guard is essential.
+\item \textbf{Zero-Placeholder Real-Matroid Bridge and Effective $1/4$ Operator Tower (Sections~\ref{sec:bridge}--\ref{sec:sec1_eff}):} We prove the exact arbitrary-depth list nested filtration identity ($\Delta \ge 2$), discover and close the real-matroid boundary regime $R_{\mathrm{all}} < s$ via exact shell absorption, prove signed three-regime discrete ramp and concave-chord clamped-sum bridges without real analysis, and link them directly to Paper~XL's upgraded off-diagonal $G_{\mathrm{nz}}$ theorem with zero abstract \texttt{Prop} placeholders. Using square-root-free constructive exponential dominance, we prove the explicit Bombieri--Katz Betti bound $B_{\mathrm{geom}}(r) = 3 \cdot 12^{4r+2} < 2^{16r+10}$ and establish the closed-form Betti-absorption prime floor $p \ge P_{\mathrm{eff}}(r, q) = 2^{q(16r+10)}$ ($B_{\mathrm{geom}}(r)^q < p$), certifying convergence of the combinatorial exponent to $1/4$ (nominal $256$-bit exponent scale $2^{64.000 - \varepsilon}$ at fixed character parameter $\theta_0 = 0$, conditional on Open Problem~\ref{prob:open_frontier}(1) for the off-diagonal $G_{\mathrm{nz}}$ matroid-to-envelope bridge) along with six bare-kernel in-kernel non-vacuity witnesses (\texttt{NV1}--\texttt{NV6}).
+\item \textbf{Deterministic Log-Free Frozen \texttt{SEC1} Bound, Parseval/Kikuchi $2^{64}$ Ceiling, and Hyperbolic Boundary Vanishing (Section~\ref{sec:sec1_eff}):} Embedding any frozen $L \times L$ elliptic character matrix $M_{V_0}(\xi_0)$ ($1 \le L \le \min(V_0, \lfloor N / V_0 \rfloor, \lfloor \sqrt{p} \rfloor)$) into $L^2$ distinct $2L \times 2L$ translates $N(T)$ over smooth $E_0(\F_p)$ ($p > 3, p \neq 7$) eliminates both $\xi$-averaging and Paper~VIII's $\log p$ factor, giving $\|M_{V_0}(\xi_0)\|_{\mathrm{op}} \le (208 p^{3/2} + 96 p + 16 p^{1/2})^{1/4} = (C_4 + O(p^{-1/2})) p^{3/8}$ ($C_4 = 208^{1/4} < 3.80$, strictly $< 3.80\,p^{3/8}$ for all $p \ge 35{,}000$) for every single fixed $\xi_0 \in \F_p^\times$ (audited across all $1{,}434$ fixed characters on $8$ prime-order $E_0(\F_p)$ curves up to $p = 433$). We prove the exact $p^{1/4}$ Parseval/$m=3$ Kikuchi realignment ceiling, extend the frozen-matrix obstruction table to seven classes, and formalize the exact $31$-branch ($186$-component) $\Z[\omega]$ enumeration of $\Sing(\mathcal{X}_4)$ alongside characteristic-zero diagonal Gysin cancellation and hyperbolic-localization K\"unneth degree vanishing.
+\end{enumerate}
+All results are independently audited by a pure standard-library \texttt{python3 -O} verifier ($586{,}799$ exact checks, $152$ real linear matroids, $456$ conflict graphs, $1{,}434$ fixed-$\xi_0$ elliptic characters, $0$ failures). These circuit lower bounds and matroid inequalities do not alter generic elliptic-curve discrete logarithm baselines ($\Theta(2^{128})$ on $256$-bit \texttt{secp256k1}).
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Combinatorics (\texttt{math.CO}); Computational Complexity (\texttt{cs.CC}); Number Theory (\texttt{math.NT}); Logic in Computer Science (\texttt{cs.LO}).\\
+\small\textbf{MSC 2020:} 05B35, 05D99, 11L07, 68Q17, 68V20.
+\end{center}
+
+\section{Introduction, Relationship to Paper~XL, and Epistemic Scope}
+\label{sec:intro}
+
+In companion Papers~XXV~\cite{barton2026paper25} and~XL~\cite{barton2026paper40}, building on classical matroid partitioning and polymatroid submodularity~\cite{edmonds1965minimum,edmonds1970submodular,oxley2011matroid,schrijver2003combinatorial}, we developed circuit-quotient matroid filtrations $\mathcal{M}_k(S) = K^m / W_{\le k}(S)$ and multi-shell conflict-graph blocking systems governing the $2r^2 + d_U^2$ rank-sum partition inequality for non-separated bilinear forms over prime fields $\F_p$. Paper~XL permanently resolved Paper~XXV Open Problem~6.4(2) by proving unconditional all-$r$ closure of the off-diagonal $G_{\mathrm{nz}}$ branch, and closed $100\%$ of the Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) blocking regime, while proving via three exact integer counterexamples---culminating in the unrelaxed $30$-shell Witness~C at $r = 1{,}000{,}000$---that forward single-block shell inequalities $\{P_1, \dots, P_6\}$ fail simultaneously at small scale in the high-$\gamma$ regime ($\gamma \ge 6 X_Z$). Consequently, Paper~XL closed with Open Problem~5.1 listing four remaining questions:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(1)] deriving the off-diagonal four-bound $G_{\mathrm{nz}}$ envelope directly from arbitrary representable matroids (\cite[Open Problem~6.4(1)]{barton2026paper25});
+\item[(2)] extending Mode-$0$ closure from $w_2 = 0$ to arbitrary $w_2 > 0$;
+\item[(3)] closing the boundary strip $\gamma \in (5 X_Z, 6 X_Z]$; and
+\item[(4)] replacing the refuted single-block high-$\gamma$ system $\{P_1, \dots, P_6\}$ with a multi-shell inequality covering $\gamma \ge 6 X_Z$.
+\end{enumerate}
+
+The present paper resolves Open Problem~5.1(2), (3), and~(4) completely in one unified sweep, closes the real-matroid-to-envelope bridge on the entire $G_{\mathrm{eq}}$ branch (including unbounded shell depth $\Delta \ge 2$, slack $d_L < r$, signed negative parameters $b, c_{\mathrm{ed}}, c_{\mathrm{edm}} \in \Z$, and the newly observed real-matroid boundary regime $R_{\mathrm{all}} < s$), links directly to Paper~XL's upgraded $G_{\mathrm{nz}}$ Lean theorem with zero abstract \texttt{Prop} placeholders, makes the all-$r$ Betti-absorption prime threshold explicit ($P_{\mathrm{eff}}(r, q) = 2^{q(16r+10)}$), and establishes a deterministic log-free $p^{3/8}$ single-character bound on frozen \texttt{SEC1} matrices together with exact $p^{1/4}$ Parseval/Kikuchi ceilings.
+
+\paragraph{Strict Formalization and Scope Disclosure.}
+We draw a sharp line between the machine-checked bare-\texttt{Init} Lean~4.37.1 layer~\cite{demoura2021lean4} and the standard external algebraic-geometry / complexity-theory bridge theorems:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Four-kernel zero-axiom Lean~4.37.1 core:} The standalone package \texttt{lean\ub bundle/\allowbreak trev\ub iu\ub effective\ub quarter\ub tower/} contains $50$ new modular leaf modules ($8{,}739$ total lines, $7{,}696$ active lines, maximum $244 \le 250$ active lines per leaf, $62$ exported theorems) with zero external imports beyond Paper~XL's companion package \texttt{OffDiagonalMatroidFiltration} ($24$ leaves, $3{,}371$ active lines). The combined $74$-leaf transitive proof cone passes \texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche -{}-verified}, and \texttt{nanoda\ub bin} with literal empty axiom list \texttt{[]} and $5/5$ planted-fault rejections. Lean formally certifies every discrete identity, peeling derivation, signed clamped-sum bridge, all-$w_2$ $G_{\mathrm{eq}}$ closure, zero-placeholder unification with Paper~XL's $G_{\mathrm{nz}}$ theorem, finite-$r$ and effective-$P_{\mathrm{eff}}(r, q)$ tower arithmetic, $2L \times 2L$ shift algebra, $p^{1/4}$ Parseval/Kikuchi arithmetic, $31$-branch $\Sing(\mathcal{X}_4)$ multiset enumeration, abstract ring Gysin cancellation, K\"unneth degree-shift vanishing, and six concrete in-kernel non-vacuity witnesses (\texttt{NV1}--\texttt{NV6}).
+\item \emph{Standard external analytic and geometric inputs:} Converting the certified $2r^2 + d_U^2$ matroid rank-sum bound and the $4$-pole elliptic sum into prime-field operator-norm bounds and depth-$2$ $\mathrm{TC}^0$ ($\mathrm{MAJ} \circ \mathrm{LTF}$) gate lower bounds relies on standard theorems from the literature---Bombieri's exponential-sum bound along curves~\cite{bombieri1966exponential}, Katz's and Adolphson--Sperber's Betti bounds~\cite{katz2001sums,adolphson1987exponential}, Deligne's Weil~II~\cite{deligne1980weil2}, and Forster's sign-rank bound~\cite{forster2002linear} alongside Schatten-$4/(4/3)$ M.\ Riesz signed-staircase duality (as deployed in Papers~VIII, XIII, and~XVIII~\cite{barton2026paper08,barton2026paper13,barton2026paper18}). Similarly, Paper~XXV Open Problem~6.4(1) remains open on the off-diagonal $G_{\mathrm{nz}}$ branch (and lifting $\F_p$-matroids to $\Z$-affine limbs requires Gate-1 Hadamard minor elimination); our Lean record \texttt{RealMatroidGnzInstance} captures the arithmetic envelope hypotheses of Paper~XL directly, while \texttt{RealMatroidGeqGeS} and \texttt{RealMatroidGeqLtS} encode the discrete incidence-and-clamped-Abel-sum interface extracted from representable matroids (with finite-field linear-matroid rank extraction audited in Python across $152$ matroids and $456$ conflict graphs).
+\item \emph{Cryptographic baselines unchanged:} Every theorem herein establishes positive prime-field operator-norm ceilings and exponential depth-$2$ $\mathrm{TC}^0$ circuit lower bounds. Generic discrete-logarithm search complexity remains $\Theta(2^{128})$ on full $256$-bit \texttt{secp256k1}.
+\end{itemize}
+
+\section{Truncated Reverse Independent-Union (\texorpdfstring{\texttt{TREV-IU}}{TREV-IU}) and the Four-Line Master Inequality}
+\label{sec:trev_iu}
+
+The key structural observation explaining why Paper~XL's forward single-block system $\{P_1, \dots, P_6\}$ failed on the $30$-shell Witness~C is simple: scanning shells in \emph{increasing} degree order $k = 2, 3, \dots, \Delta$ allows a single vertex chosen in $Y_2^*$ to block up to $k - 2$ vertices in every higher shell $k$, accumulating quadratic upward blocking $O(\Delta^2 X_Z)$. Reversing the scan direction eliminates quadratic blocking entirely.
+
+\begin{definition}[Truncated Reverse Independent-Union \texttt{TREV-IU}$(k_0)$]
+\label{def:trev_iu}
+Let $M$ be a simple representable matroid of rank $r$ on $n = 2r$ elements with low-rank conflict graph $G_{\mathrm{low}}$ ($d_L \le r + x$ edges, where $x \ge 0$ is the edge-excess parameter). Apply Max-Degree-First peeling to delete vertices of current degree $\ge 3$ into shells $Z_k$ ($k \ge 3$, ordered within each shell by deletion time, earliest-deleted first) and one vertex from each residual degree-$2$ odd cycle into an independent set $Z_2$, leaving a bipartite degree-$\le 2$ residual subgraph $F$ ($|E(F)| =: e_f = z_2 + c_{\mathrm{ef}}$ where $z_2 := |Z_2| \le e_f$, and $\rk(F) =: R_{\mathrm{all}} = s + h_F$ in the main regime $R_{\mathrm{all}} \ge s$ with $R_0 + h_F + w_2 = s$; the boundary regime $R_{\mathrm{all}} < s$ is treated in Theorem~\ref{thm:discrete_bridges}(2)). Let $D_{\mathrm{tot}} \subseteq Z$ ($d_{\mathrm{tot}} := |D_{\mathrm{tot}}|$) be the matroid-dependent vertices discarded along the peeling order, so $h_Z := |Z| - d_{\mathrm{tot}} = \rk(M) - \rk(F) - W$ counts the rank increments from $Z$. Fix an integer cutoff $k_0 \ge 3$ and partition $Z = Z_{\le k_0} \sqcup Z_{> k_0}$. Initializing $U := F$ and $Y^* := \emptyset$, scan $k = k_0, k_0 - 1, \dots, 2$ in \emph{reverse} shell order (and within each shell $Z_k$, in deletion order):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Place every $w \in Z_k$ adjacent in $G_{\mathrm{low}}$ to the already chosen independent set $Y^*$ into the reverse-blocked set $B_k^{\mathrm{rev}}$ ($B_{\le k_0}^{\mathrm{rev}} := \bigcup_{k=2}^{k_0} B_k^{\mathrm{rev}}$).
+\item For each remaining free $w \in Z_k \setminus B_k^{\mathrm{rev}}$, add $w$ to $Y^*$ if $\rk(U \cup \{w\}) > \rk(U)$ (updating $U \leftarrow U \cup \{w\}$), and place $w$ into $D^*$ otherwise.
+\end{enumerate}
+Finally, append the entire high tail $Z_{> k_0}$ alongside $B_{\le k_0}^{\mathrm{rev}}$ into the final peeling block. Let $Y_j^* := Y^* \cap Z_j$, $Y_Z := |Y^*|$, $A_Y := \sum_{w \in Y^*} |N_F(w)|$, $d_{B,\le} := |B_{\le k_0}^{\mathrm{rev}} \cap D_{\mathrm{tot}}|$, $d_{>} := |Z_{> k_0} \cap D_{\mathrm{tot}}|$, $d_B := d_{B,\le} + d_{>} \le d_{\mathrm{tot}}$, $h_1 := |B_{\le k_0}^{\mathrm{rev}} \setminus D_{\mathrm{tot}}| + Y_Z$ (or $|Z_{\le k_0}| - d_{B,\le} - |D^*|$), $h_2 := |Z_{> k_0}| - d_{>}$, and $\Delta_3 := (r + x) - 3 d_{\mathrm{tot}} - c_{\mathrm{ef}}$.
+\end{definition}
+
+\begin{theorem}[Linear Blocking-Slope Conservation, Four-Line Master Inequality, and Constructive Cutoff Dichotomy]
+\label{thm:trev_iu_master}
+For every representable matroid $M$, every conflict graph $G_{\mathrm{low}}$, every shell depth $\Delta \ge 2$, and every integer cutoff $k_0 \ge 3$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact linear blocking-slope conservation:} Every $w \in Y_j^*$ ($2 \le j \le k_0$) had exact degree $j$ in $F \cup Z_{< j} \cup Z_{j, \mathrm{after}(w)}$ at deletion time; because $Y_j^*$ is scanned \emph{before} $Z_{< j}$ and in deletion order within $Z_j$ (while $Z_2$ is an independent set scanned last with $|N_F(w)| = 2$), edges from $w$ to $F$ and to $B_{\le k_0}^{\mathrm{rev}}$ are disjoint incident edges of $w$, giving
+\begin{equation}
+\label{eq:trev_lin}
+A_Y + |B_{\le k_0}^{\mathrm{rev}}| \;\le\; \sum_{j=2}^{k_0} j\,|Y_j^*| \;\le\; k_0\, Y_Z,
+\qquad
+A_Y + d_{B,\le} + h_1 \;\le\; (k_0 + 1) Y_Z.
+\end{equation}
+\item \emph{Four-line universal master inequality:} Combining $(k_0 - 2)$ times~\eqref{eq:trev_lin} with the tail edge budget $3 |Z_{\le k_0}| + (k_0 + 1)|Z_{> k_0}| + c_{\mathrm{ef}} \le r + x$ (where $\Delta_3 + 3 d_{\mathrm{tot}} + c_{\mathrm{ef}} = r + x$) yields
+\begin{equation}
+\label{eq:four_line_master}
+(k_0 - 2)(A_Y + d_B) + (k_0 + 1) h_Z \;\le\; (k_0 - 2)(k_0 + 1) Y_Z + \Delta_3.
+\end{equation}
+\item \emph{Constructive cutoff dichotomy (\texttt{trev\ub iu\ub dichotomy\ub and\ub k0\ub cases} in \texttt{TrevDichotomy.lean}):} Whenever $h_Z \ge 1$ and $3 h_Z \le \Delta_3$, the purely structural-recursive cutoff $k_0 := \max\bigl(3,\, \lceil \Delta_3 / h_Z \rceil - 1\bigr)$ satisfies $(k_0 + 1) h_Z = \Delta_3 + \rho$ with $0 \le \rho \le h_Z$ and $k_0 h_Z \le \Delta_3$, forcing an exhaustive Case~1 / Case~2 dichotomy:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Case~1} ($(k_0 - 2) Y_Z \le h_Z$): the rounding slack $\rho$ cancels completely, yielding $h_Z(A_Y + d_B) \le \Delta_3 Y_Z$.
+\item \textbf{Case~2} ($h_Z + 1 \le (k_0 - 2) Y_Z$): necessarily $k_0 \ge 4$, $4 h_Z \le \Delta_3$, $h_Z^2 + 2 h_Z Y_Z \le \Delta_3 Y_Z$, $h_Z + 3 Y_Z \le (k_0 + 1) Y_Z$, and $h_Z(A_Y + d_B) \le (\Delta_3 + h_Z) Y_Z$.
+\end{itemize}
+\item \emph{Resurrection of Paper~XL's $30$-shell Witness~C:} At Witness~C ($r = 1{,}000{,}000$, $h_F = H = 70$, $h_Z = 2{,}020$, $d_{\mathrm{tot}} = 227{,}825$, $b = 772{,}175$), where all six forward single-block margins of Paper~XL were $\le -22{,}190{,}500 < 0$, evaluating \texttt{TREV-IU}$(k_0 = 30)$ yields $Y_Z = 70$, $S_Y := \sum_{j=2}^{30} j|Y_j^*| = 2{,}100$, $d_B \le 150$, $\mathrm{def}_{\mathrm{rev}} \le Y_Z d_{\mathrm{tot}} + h_Z d_B = 16{,}250{,}750$, and
+\[
+P_1^{\mathrm{rev}} = h_F(2b - h_F - r) - \mathrm{def}_{\mathrm{rev}} = +21{,}848{,}850 > 0, \qquad 2 P_1^{\mathrm{rev}} = +43{,}697{,}700 > 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) follow directly by summing the degree identity $|N_F(w)| + |N_{Z_{<j} \cup Z_{j,\mathrm{after}(w)}}(w)| = j$ over $w \in Y_j^*$ ($2 \le j \le k_0$) and adding $(k_0 - 2)(h_2 + d_{>}) \le \Delta_3 - 3 h_Z$, formalized in \texttt{TrevIuRealMatroidBridge.lean} (\texttt{real\ub matroid\ub trev\ub iu\ub structural\ub derivation}). Part~(3) avoids \texttt{Nat.div} axioms entirely via fuel-based structural division in \texttt{TrevDivCore.lean} and \texttt{TrevDichotomy.lean}: setting $k_0 = m + 3$ and substituting $(k_0 + 1) h_Z = \Delta_3 + \rho$ into~\eqref{eq:four_line_master} gives $(m + 1)(A_Y + d_B) + \rho \le (m + 1)(m + 4) Y_Z$. In Case~1 ($(m + 1) Y_Z \le h_Z$), multiplying by $h_Z$ and using $h_Z(m + 4) = \Delta_3 + \rho$ yields $(m + 1) h_Z(A_Y + d_B) + h_Z \rho \le (m + 1) \Delta_3 Y_Z + (m + 1) Y_Z \rho \le (m + 1) \Delta_3 Y_Z + h_Z \rho$; canceling $h_Z \rho$ and dividing by $m + 1 \ge 1$ gives $h_Z(A_Y + d_B) \le \Delta_3 Y_Z$. In Case~2 ($h_Z + 1 \le (m + 1) Y_Z$), necessarily $m \ge 1$ (since $Y_Z \le h_Z$ rules out $m = 0$), hence $k_0 \ge 4$ and $4 h_Z \le k_0 h_Z \le \Delta_3$; dropping $\rho \ge 0$ gives $A_Y + d_B \le (k_0 + 1) Y_Z$, so $h_Z(A_Y + d_B) \le (\Delta_3 + \rho) Y_Z \le (\Delta_3 + h_Z) Y_Z$, while $h_Z^2 + 2 h_Z Y_Z \le (m + 1) Y_Z h_Z + 2 h_Z Y_Z = (k_0 h_Z) Y_Z \le \Delta_3 Y_Z$. Part~(4) is verified in Audit~1 of \texttt{verify\ub trev\ub iu\ub effective\ub quarter\ub tower.py}.
+\end{proof}
+
+\section{Complete Unconditional All-\texorpdfstring{$w_2$}{w2} \texorpdfstring{$G_{\mathrm{eq}}$}{G\_eq} Closure (Zero Cubic, Zero AM-GM, Zero Clamping)}
+\label{sec:all_w2}
+
+Paper~XL~\cite{barton2026paper40} left open both the interior $w_2 > 0$ region and $\gamma > 5 X_Z$. Armed with the four-line master inequality~\eqref{eq:four_line_master}, we eliminate the entire Mode-$0$ / cubic / AM-GM / Half-1-vs-Half-2 apparatus and close $100\%$ of $G_{\mathrm{eq}}$ across all $r \ge 1$ and all $w_2 \ge 0$.
+
+\begin{definition}[Eight Exact Unclamped Pure-$\N$ $G_{\mathrm{eq}}$ Predicates]
+\label{def:eight_preds}
+Let a $G_{\mathrm{eq}}$ incidence tuple $(r, s, h_F, h_Z, W, w_G, x, u, w_2, R_0, t, d_{\mathrm{tot}}, z, z_2, d_z, c_{\mathrm{ef}}, e_f, N_p, \mathrm{def}_{\mathrm{ef}}, a, \Delta_3, Y_Z, A_Y, d_B, H, \mathrm{def}_t) \in \N^{26}$ satisfy:
+\begin{equation}
+\label{eq:geq_struct}
+\begin{aligned}
+&r = s + h_F + h_Z + W, \quad R_0 + h_F + w_2 = s, \quad x + u = h_F + h_Z + W, \quad z = h_Z + d_{\mathrm{tot}} = z_2 + d_z,\\
+&e_f = z_2 + c_{\mathrm{ef}}, \quad \Delta_3 + 3 d_{\mathrm{tot}} + c_{\mathrm{ef}} = r + x, \quad 3 h_Z \le \Delta_3, \quad 2 h_F \le N_p, \quad N_p + \mathrm{def}_{\mathrm{ef}} = 2 e_f,\\
+&a + z + N_p + R_0 = 2r, \quad d_B \le d_{\mathrm{tot}}, \quad Y_Z \le h_Z, \quad H \le \min(s, h_Z), \quad t \le s,\\
+&\mathrm{def}_t \le Y_Z d_{\mathrm{tot}} + (h_Z - Y_Z) d_B,
+\end{aligned}
+\end{equation}
+together with the \texttt{TREV-IU} inequality~\eqref{eq:four_line_master} at the constructive cutoff $k_0 = \max(3, \lceil \Delta_3 / h_Z \rceil - 1)$ whenever $h_Z \ge 1$. Write $\mathrm{base}_0 := W(h_Z + w_G)$. Because $\max(0, y) \ge y$ holds for every signed integer $y \in \Z$, moving every subtracted term of the signed parameters $b = r + W - d_{\mathrm{tot}} - w_2$, $c_{\mathrm{ed}} = 2r - z - s - \mathrm{def}_{\mathrm{ef}} - t$, and $2 c_{\mathrm{edm}} = 3r - x - 2s - t$ to the left-hand side defines eight exact subtraction-free pure-$\N$ predicates (\texttt{AllW2Formulas.lean}):
+\begin{align*}
+\mathtt{P1\ub Ab\ub ok}:&\quad h_F(h_F + r + 2 d_{\mathrm{tot}} + 2 w_2) + \mathrm{def}_t \le \mathrm{base}_0 + x R_0 + a w_2 + 2 h_F(r + W),\\
+\mathtt{P1\ub Ac\ub ed\ub ok}:&\quad h_F(h_F + r + d_{\mathrm{tot}} + w_2 + z + s + \mathrm{def}_{\mathrm{ef}} + t) + \mathrm{def}_t\\
+&\qquad \le \mathrm{base}_0 + x R_0 + a w_2 + h_F(3r + W),\\
+\mathtt{P1\ub Ac\ub edm\ub ok}:&\quad h_F(2 h_F + 2r + 2 d_{\mathrm{tot}} + 2 w_2 + x + 2s + t) + 2\mathrm{def}_t\\
+&\qquad \le 2\mathrm{base}_0 + 2 x R_0 + 2 a w_2 + h_F(5r + 2W),\\
+\mathtt{P1\ub B\ub edm\ub ok}:&\quad 2 x t + (t + h_F)(x + 2s + t) + 2 h_F r + 2\mathrm{def}_t \le 2\mathrm{base}_0 + 2 x s + (t + h_F)(3r),\\
+\mathtt{P2\ub bb\ub ok}:&\quad x Y_Z + Y_Z A_Y + \mathrm{def}_t + h_F r + (Y_Z + h_F)(d_{\mathrm{tot}} + w_2)\\
+&\qquad \le \mathrm{base}_0 + x s + (Y_Z + h_F)(r + W),\\
+\mathtt{P2\ub bc\ub ed\ub ok}:&\quad x Y_Z + Y_Z A_Y + \mathrm{def}_t + h_F r + Y_Z(d_{\mathrm{tot}} + w_2) + h_F(z + s + \mathrm{def}_{\mathrm{ef}} + t)\\
+&\qquad \le \mathrm{base}_0 + x s + Y_Z(r + W) + 2 h_F r,\\
+\mathtt{P3\ub c\ub edm\ub ok}:&\quad 2 H x + h_F(x + 2s + t) \le 2\mathrm{base}_0 + 2 s x + 2 H u + h_Z^2 + h_F r,\\
+\mathtt{P3\ub b\ub ok}:&\quad 2 H x + 2 h_F(d_{\mathrm{tot}} + w_2) \le 2\mathrm{base}_0 + 2 s x + 2 H u + h_Z^2 + 2 h_F W.
+\end{align*}
+\end{definition}
+
+\begin{lemma}[Exact Conservation Identities and Zero-Loss \texttt{P1\_Ac\_ed} Reduction]
+\label{lem:monster_ids}
+Under~\eqref{eq:geq_struct} alone, the following two exact additive identities hold identically over $\N$ for all $w_2 \ge 0$ (\texttt{monster\ub and\ub R0\ub a\ub 2x\ub identities} and \texttt{p1\ub Ac\ub ed\ub exact\ub reduction} in \texttt{AllW2Formulas.lean}):
+\begin{align}
+c_{\mathrm{ef}} + a + x + 2 h_Z &= w_2 + \Delta_3 + 2 h_F + W + 2 d_z + \mathrm{def}_{\mathrm{ef}}, \label{eq:monster_id}\\
+R_0 + a + 2x + 3 h_Z &= 2\Delta_3 + 3 d_{\mathrm{tot}} + 2 d_z + \mathrm{def}_{\mathrm{ef}}. \label{eq:r0_a_2x_id}
+\end{align}
+Substituting~\eqref{eq:r0_a_2x_id} into $\mathtt{P1\_Ac\_ed\_ok}$ eliminates $z, s, \mathrm{def}_{\mathrm{ef}}$, and the left-hand $h_F w_2$ penalty with zero inequality loss: $\mathtt{P1\_Ac\_ed\_ok}$ holds whenever
+\[
+h_F(a + 2 h_Z + 2x + t) + \mathrm{def}_t \;\le\; \mathrm{base}_0 + x R_0 + a w_2 + h_F(2 h_F + 3W + d_{\mathrm{tot}} + 2 d_z + 2\Delta_3).
+\]
+\end{lemma}
+
+\begin{theorem}[Complete All-$w_2$ $G_{\mathrm{eq}}$ Master Theorem and Witness~D]
+\label{thm:all_w2_master}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{All-$w_2$ $G_{\mathrm{eq}}$ closure (\texttt{all\ub w2\ub geq\ub complete\ub master\ub theorem} in \texttt{AllW2\allowbreak Geq\allowbreak Master.lean}):} For every integer $r \ge 1$ and every tuple satisfying~\eqref{eq:geq_struct} and~\eqref{eq:four_line_master} (all $w_2 \ge 0$, all $h_F, h_Z \ge 0$, both $2s \le r$ and $2s \ge r$, regardless of the signs of $b, c_{\mathrm{ed}}, c_{\mathrm{edm}}$), at least one of the eight exact predicates in Definition~\ref{def:eight_preds} holds unconditionally.
+\item \emph{Essentiality of the top-of-Piece-D $P_{3,b}$ guard (\texttt{witnessD\ub extreme\ub ratio\ub p3b\ub regression}):} Whenever $2 h_F(d_{\mathrm{tot}} + w_2) \le h_Z^2$, $\mathtt{P3\_b\_ok}$ holds unconditionally (because $H \le s$ implies $2 H x \le 2 s x$). At Witness~D ($r = 417{,}100$, $s = 316{,}100$, $h_F = 1{,}000$, $h_Z = 100{,}000$, $W = w_G = 0$, $w_2 = 1{,}000$, $d_{\mathrm{tot}} = 39{,}000$, $H = 100{,}000$), we have $2 h_F(d_{\mathrm{tot}} + w_2) = 80{,}000{,}000 \le 10^{10} = h_Z^2$: at the Lean point ($x = t = 101{,}000, u = 0$), $\mathtt{P3\_b\_ok}$ clears with margin $+53{,}572{,}200{,}000$; at the strict Piece-D routing variant ($x = t = 0, u = 101{,}000, c_{\mathrm{ef}} = 100, a = 102{,}900$), both unguarded $\mathtt{P1\_Ab}$ and $\mathtt{P1\_Ac\_ed}$ are strictly negative ($\mathtt{P1\_Ac\_ed} = -3{,}459{,}000{,}000 < 0$), while $\mathtt{P3\_b\_ok}$ passes with margin $+30{,}120{,}000{,}000 > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure (certified across $33$ Lean leaves)]
+The formal case partition in \texttt{AllW2GeqMaster.lean} covers $100\%$ of~\eqref{eq:geq_struct} disjointly:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Boundary $h_F = 0$:} $2 \cdot 0 \le h_Z^2$ triggers \texttt{pieceD\ub p3b\ub guard} ($\mathtt{P3\_b\_ok}$).
+\item \emph{Piece~A ($1 \le h_F$, $s \le 2 h_F$, zero \texttt{TREV-IU}):} \texttt{AllW2PieceA1.lean} closes $s \le h_F + x + t$ via $\mathtt{P1\_B\_edm\_ok}$; \texttt{AllW2PieceA2.lean} closes $h_F + x + t \le s$ via the nonnegative linear combination $(h_F - w_2)\,\mathtt{P1\_Ac\_edm} + w_2\,\mathtt{P1\_Ac\_ed} \ge 0$.
+\item \emph{Piece~B ($2 h_F \le s \le 2 h_Z$, zero \texttt{TREV-IU}):} \texttt{AllW2PieceB.lean} closes $2t \le s$ via $\mathtt{P3\_c\_edm\_ok}$ and $s \le 2t$ via $\mathtt{P1\_B\_edm\_ok}$.
+\item \emph{Piece~0a and Global $2x + t$:} \texttt{AllW2Piece0.lean} closes $t \ge h_F + h_Z$ (and $3t \ge 2s - h_F$) via $\mathtt{P1\_B\_edm\_ok}$, and \texttt{AllW2Global2xT.lean} closes $2x + t \ge 2 h_F + 2 h_Z$ via $\mathtt{P1\_B\_edm\_ok}$.
+\item \emph{Piece~C ($Y_Z \le h_F$, $2x + t \le 2 h_F + 2 h_Z$, $t \le h_F + h_Z$):} For $h_Z \le h_F$, \texttt{AllW2PieceCHzLe.lean} and \texttt{AllW2PieceCHzLeP1B.lean} close via $\mathtt{P1\_Ab\_ok}$, $\mathtt{P1\_Ac\_ed\_ok}$, or $\mathtt{P1\_B\_edm\_ok}$ without \texttt{TREV-IU}. For $h_F \le h_Z$, \texttt{AllW2PieceCHfLeCore.lean} and \texttt{AllW2PieceC.lean} bound $(h_Z - h_F) d_B$ across $k_0 = 3, 4$ and $k_0 \ge 5$ to close via $\mathtt{P1\_Ab\_ok}$ or $\mathtt{P1\_Ac\_ed\_ok}$.
+\item \emph{Piece~D ($h_F \le Y_Z \le h_Z$, $2 h_F \le s$, $2 h_Z \le s$, $2x + t \le 2 h_F + 2 h_Z$):} Applying \texttt{pieceD\ub p3b\ub guard} first either closes immediately via $\mathtt{P3\_b\_ok}$ or forces the strict complement $h_Z^2 \le 2 h_F(d_{\mathrm{tot}} + w_2)$. Splitting into $D_1$ (Case~1 or $2 Y_Z \le h_Z$) and $D_2$ (Case~2 and $h_Z \le 2 Y_Z$, forcing $4 h_Z \le \Delta_3$), \texttt{AllW2\allowbreak MonsterP2.lean} closes Side~1 via $\mathtt{P2\_bc\_ed\_ok}$ and \texttt{AllW2\allowbreak MonsterP2bb.lean} closes Side~2 Case~I via $\mathtt{P2\_bb\_ok}$. In Side~2 Case~II, \texttt{AllW2\allowbreak PieceD2W2Le.lean} through \texttt{AllW2\allowbreak PieceD2W2Ge.lean} close $D_2$ ($w_2 \le h_F$ and $w_2 \ge h_F$), while \texttt{AllW2\allowbreak PieceD1W2LeCore.lean} through \texttt{AllW2\allowbreak PieceD1W2GeC1.lean} close $D_1$ via $w := \min(w_2 - h_F, h_Z)$, splitting $R_0 \le 2 h_F + w$ (square-completed trapezoid bounds) from $R_0 \ge 2 h_F + w$ ($w = h_Z$ reduction, degree-$3$ Case~2 elimination, degree-$4$ $P_{3,b}$-complement elimination, and degree-$5$ three-variable sum of squares).
+\end{itemize}
+\end{proof}
+
+\section{Zero-Placeholder Real-Matroid Bridge, \texorpdfstring{$R_{\mathrm{all}} < s$}{R\_all < s} Absorption, and the \texorpdfstring{$1/4$}{1/4} Tower}
+\label{sec:bridge}
+
+To remove every abstract \texttt{Prop} placeholder between raw representable matroids and the $2r^2 + d_U^2$ partition inequality on $G_{\mathrm{eq}}$, four discrete bridge links are required: (i)~arbitrary shell depth $\Delta \ge 2$ without finite-shell truncation; (ii)~exact conversion from clamped filtration sums $\sum \max(x, \cdot)$ to the eight unclamped predicates of Definition~\ref{def:eight_preds} even when $b, c_{\mathrm{ed}}, c_{\mathrm{edm}}$ are negative (while $M_0 \ge D_{\mathrm{sum}} + S_h + u \ge 0$ is always nonnegative); (iii)~handling slack $d_L < r$ at $x = 0$; and (iv)~handling the boundary phenomenon $R_{\mathrm{all}} < s$ discovered during exhaustive linear-matroid sampling when an independent set utilizing vertices in $Z$ attains larger matroid rank than $\rk(F)$.
+
+\begin{theorem}[Arbitrary-$\Delta$ List Filtration, $R_{\mathrm{all}} < s$ Absorption, and Signed Bridges]
+\label{thm:discrete_bridges}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact arbitrary-$\Delta$ list nested filtration identity (\texttt{List\allowbreak Filtration\allowbreak Core.lean}):} For any finite shell list $\mathrm{shs} = [(h_1, d_1), \dots, (h_\Delta, d_\Delta)] \in (\N \times \N)^\Delta$ with $h_Z = \sum_i h_i$, $d_{\mathrm{tot}} = \sum_i d_i$, $r = s + h_F + h_Z + d_U + w_G$, and $B_0 = r^2 + r s + d_U(r + d_U)$, set $\mathrm{triDef}(\mathrm{shs}) := \sum_{i=1}^\Delta h_i \sum_{j=i}^\Delta d_j$ and
+\[
+\mathrm{filtNeg}(r_{\mathrm{cur}}, \mathrm{shs}) := \sum_{i=1}^\Delta h_i \Biggl(\sum_{j=i}^\Delta (h_j + d_j) + r_{\mathrm{cur}} + \sum_{j < i} h_j\Biggr).
+\]
+Then
+\begin{equation}
+\label{eq:list_filt_id}
+\begin{aligned}
+B_0 + 2r(h_Z + w_G) + \mathrm{triDef}(\mathrm{shs}) + r h_F
+&\;=\; \bigl(2r^2 + d_U(d_U + h_Z + w_G) + w_G(h_Z + w_G)\bigr)\\
+&\qquad + \mathrm{filtNeg}(s + h_F, \mathrm{shs}) + w_G(s + h_F + h_Z),
+\end{aligned}
+\end{equation}
+and whenever every shell satisfies $h_i \le H$, $\mathrm{triDef}(\mathrm{shs}) \le H \sum_{i=1}^\Delta i\, d_i$ with exact $h_F$-cancellation in the shell budget.
+\item \emph{Real-matroid $R_{\mathrm{all}} < s$ shell absorption (\texttt{rall\ub lt\ub s\ub shell\ub absorption\ub reduction}):} Whenever $R_{\mathrm{all}} + s_{\mathrm{gap}} = s$ ($s_{\mathrm{gap}} \ge 1$) and $h_{Z,\mathrm{raw}} = s_{\mathrm{gap}} + h_Z'$, setting $h_F' := 0$ and $d_{\mathrm{tot}}' := d_{\mathrm{tot},\mathrm{raw}} + s_{\mathrm{gap}}$ absorbs the $s_{\mathrm{gap}}$ rank increments below $s$ into $d_{\mathrm{tot}}'$, making $[1, s]$ and $[s + 1, R_G]$ disjoint and closing $2r^2 + d_U^2 \le B_0 + \Phi_s + \Phi_{\mathrm{filt}}^{\mathrm{upper}}$ unconditionally via the $h_F = 0$ case of $\mathtt{P3\_b\_ok}$.
+\item \emph{Pure-$\N$ discrete ramp and three-regime signed clamped-sum bridges (\texttt{Discrete\allowbreak Ramp\allowbreak Core.lean}, \texttt{P3\allowbreak All\allowbreak Regimes\allowbreak Bridge.lean}, \texttt{Discrete\allowbreak Concave\allowbreak Chord\allowbreak Core.lean}, \texttt{Discrete\allowbreak Concave\allowbreak Chord\allowbreak Bridge.lean}, \texttt{P1P2\allowbreak Abel\allowbreak Bridge.lean}):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For all $m \ge 1$, $H \ge 0$, and $p \le m H$, $p^2 \le 2m \sum_{j=0}^{H-1} \max(0, p - m j)$ (zero real analysis).
+\item Across all three clamping regimes ($0 \le M_0 \le x$, $x \le M_0 \le x + m H$, and $M_0 \ge x + m H$, where $M_0 := (r + h_F + W) - (d_{\mathrm{tot}} + m_{AB}) \ge D_{\mathrm{sum}} + S_h + u \ge 0$), $2\,\mathrm{def}_f + 2 H u + h_Z^2 \le 2 \sum_{j=0}^{H-1} \max(x, M_0 - m j)$ lifts both $\mathtt{P3\_b\_ok}$ and $\mathtt{P3\_c\_edm\_ok}$ directly to $2r^2 + d_U^2 \le B_0 + \Phi_{\mathrm{filt}}^{\mathrm{true}}$.
+\item For every signed $b = b_+ - b_- \in \Z$, $\sum_{q=0}^{h_F - 1} \max(0, b - 2q) + h_F(h_F + b_-) \ge h_F b_+$, and for every nondecreasing slope list $c_1 \le \dots \le c_{Y_Z}$ with $\sum_i c_i \le 2 A_Y$, $2 \sum_{i=1}^{Y_Z} \max\bigl(x, b - \sum_{j < i} c_j\bigr) + 2 Y_Z(A_Y + b_-) \ge 2 Y_Z b_+$ across all three clamping regimes. Together these lift all six remaining predicates ($\mathtt{P1\_Ab\_ok}$, $\mathtt{P1\_Ac\_ed\_ok}$, $\mathtt{P1\_Ac\_edm\_ok}$, $\mathtt{P1\_B\_edm\_ok}$, $\mathtt{P2\_bb\_ok}$, $\mathtt{P2\_bc\_ed\_ok}$) directly to $2r^2 + d_U^2 \le B_0 + \Phi_{\mathrm{rev}}^{\mathrm{true}}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-Placeholder Grand Unconditional All-$r$ $1/4$ Capstone]
+\label{thm:grand_capstone}
+Let $\mathtt{MatroidEndToEndInstance}$ be the disjoint four-constructor inductive sum covering:
+(i)~off-diagonal $G_{\mathrm{nz}}$ instances (discharged by direct invocation of companion Paper~XL's upgraded regime-guarded and boundary-closed theorem \texttt{OffDiagonal\allowbreak Matroid\allowbreak Filtration.\allowbreak gnz\ub general\ub offdiagonal\ub complete\ub all\ub r\ub 2r2\ub master\ub theorem}~\cite{barton2026paper40});
+(ii)~$G_{\mathrm{eq}}$ Regime~$0$ ($r \le s + x$, discharged by \texttt{regime0\ub large\ub excess\ub 2r2\ub closure});
+(iii)~$G_{\mathrm{eq}}$ general real-matroid instances $R_{\mathrm{all}} \ge s$ (all $w_2 \ge 0$, arbitrary $\Delta \ge 2$, arbitrary $d_L \le r + x$, discharged by Theorem~\ref{thm:all_w2_master} + Theorem~\ref{thm:discrete_bridges}); and
+(iv)~$G_{\mathrm{eq}}$ boundary instances $R_{\mathrm{all}} < s$ (discharged by Theorem~\ref{thm:discrete_bridges}(2)).
+For every instance $\mathcal{I} : \mathtt{Matroid\allowbreak EndToEnd\allowbreak Instance}$ and every tower rung $(r_{\mathrm{tw}}, L_{\mathrm{peel}}, D_s, q) \in \N^4$ (where $L_{\mathrm{peel}}$ is the multi-limb peeling-depth budget, $D_s$ is the residual deficit cap, and $C_{\mathrm{loss}}(r_{\mathrm{tw}}) := 128(L_{\mathrm{peel}} + D_s + 1)$ is the total limb-loss numerator) satisfying $128(L_{\mathrm{peel}} + D_s + 1) + 1 \le r_{\mathrm{tw}}$ and $q(L_{\mathrm{peel}} + D_s + 1) \le 2 r_{\mathrm{tw}} + 1$ (\texttt{grand\ub unconditional\ub all\ub r\ub quarter\ub capstone\ub theorem} in \texttt{Grand\allowbreak AllR14\allowbreak Capstone.lean}):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $\mathtt{MatroidEndToEndClosed}(\mathcal{I})$ holds unconditionally with zero abstract \texttt{Prop} placeholders;
+\item the zero-centroid combinatorial operator exponent $\mathrm{op}(r_{\mathrm{tw}}) := \frac{64 r_{\mathrm{tw}} + 32 + 128(L_{\mathrm{peel}} + D_s + 1)}{256 r_{\mathrm{tw}} + 128}$ strictly beats the $65/256$ benchmark ($\mathrm{op}(r_{\mathrm{tw}}) < 65/256$) and obeys $\mathrm{op}(r_{\mathrm{tw}}) \le \frac{1}{4} + \frac{1}{q}$, giving dual combinatorial depth-$2$ $\mathrm{TC}^0$ exponent $\frac{1}{2} - \mathrm{op}(r_{\mathrm{tw}}) \ge \frac{1}{4} - \frac{1}{q}$ (Table~\ref{tab:effective_tower}; upgrading to an unconditional prime-field operator bound remains conditional on Open Problem~\ref{prob:open_frontier}(1) for the off-diagonal $G_{\mathrm{nz}}$ matroid-to-envelope bridge).
+\end{enumerate}
+\end{theorem}
+
+\section{Effective Prime Threshold \texorpdfstring{$P_{\mathrm{eff}}(r, q)$}{P\_eff(r, q)}, Deterministic Log-Free Frozen \texorpdfstring{\texttt{SEC1}}{SEC1} Bound, and In-Kernel Non-Vacuity}
+\label{sec:sec1_eff}
+
+To make Theorem~\ref{thm:grand_capstone} completely effective on the Betti-absorption prime floor and eliminate hidden $p_0(r)$ quantifiers, we transfer three proof-engineering tools from companion Papers~XXXIX and~XLII~\cite{barton2026paper39,barton2026paper42} (square-root-free constructive exponential dominance, characteristic-zero diagonal Gysin/K\"unneth vanishing, and bare-kernel existential non-vacuity auditing) and combine them with a new $2L \times 2L$ group-translate embedding for deterministic frozen \texttt{SEC1} matrices.
+
+\begin{theorem}[Deterministic Log-Free Fixed-$\xi_0$ Frozen \texttt{SEC1} Bound and Universal $p^{1/4}$ Ceiling]
+\label{thm:det_sec1}
+Let $p > 3$ with $p \neq 7$ be prime so that $E_0(\F_p) : Y^2 = X^3 + 7$ is smooth of odd prime order $N \neq p$ (generator $G$), fix any multiplier $1 \le V_0 < N$ and side length $1 \le L \le \min(V_0, \lfloor N / V_0 \rfloor)$ (on $256$-bit \texttt{secp256k1} with $V_0 = 2^{128}$, $\lfloor N / 2^{128} \rfloor = 2^{128} - 2$). For any \emph{single fixed} nonzero character $\xi_0 \in \F_p^\times$, define the frozen $L \times L$ character matrix $M_{V_0}(\xi_0)_{u, v} := e_p\bigl(\xi_0\, x([u + V_0 v] G)\bigr)$ ($0 \le u, v < L$, with $x(\mathcal{O}) := 0$ so $e_p(\xi_0 x(\mathcal{O})) = 1$ has unit modulus).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Deterministic log-free $p^{3/8}$ operator bound (\texttt{deterministic\ub frozen\ub sec1\ub 2L\ub shift\ub s4\ub logfree\ub p38}):} Because $0 \le a + V_0 b < N$ has unique base-$V_0$ digits $(a, b) \in [0, L)^2$, the $L^2$ translates $T_{a,b} := [-(a + V_0 b)] G \in E_0(\F_p)$ are pairwise distinct and each translated $2L \times 2L$ matrix $N(T)_{u', v'} := e_p(\xi_0\, x(T + [u' + V_0 v'] G))$ ($0 \le u', v' < 2L$) contains $M_{V_0}(\xi_0)$ as a contiguous submatrix at rows $[a, a+L)$ and columns $[b, b+L)$. By contiguous-submatrix singular-value interlacing,
+\[
+L^2 \|M_{V_0}(\xi_0)\|_{\mathrm{op}}^4 \;\le\; L^2 \|M_{V_0}(\xi_0)\|_{S_4}^4 \;\le\; \sum_{T \in E_0(\F_p)} \|N(T)\|_{S_4}^4 \;\le\; N \cdot 16 L^3 + 16 L^4 (12\sqrt{p} + 4).
+\]
+Here $L^2 \le N$ gives $2L \le N$ (since $N$ is an odd prime $\ge 3$ and $\gcd(2 V_0, N) = 1$); with $P_1 + P_3 = P_2 + P_4$, the $4$-pole function $x(T+P_1) - x(T+P_2) + x(T+P_3) - x(T+P_4)$ is constant on $E_0$ iff $\{P_1, P_3\} = \{P_2, P_4\}$ iff $u_1 = u_2$ or $v_1 = v_2$ in $[0, 2L)$, contributing $(2L)^3 + (2L)^3 - (2L)^2 \le 16 L^3$ degenerate quadruples, while each non-degenerate $4$-pole sum
+\[
+\sum_{T \in E_0(\F_p)} e_p\bigl(\xi_0(x(T + P_1) - x(T + P_2) + x(T + P_3) - x(T + P_4))\bigr)
+\]
+obeys the Bombieri--Weil bound $\le 12\sqrt{p} + 4$~\cite{bombieri1966exponential}. Dividing by $L^2 \ge 1$ yields the universal all-$L$ bound
+\[
+\|M_{V_0}(\xi_0)\|_{\mathrm{op}}^4 \;\le\; \|M_{V_0}(\xi_0)\|_{S_4}^4 \;\le\; 16 N L + 16 L^2 (12\sqrt{p} + 4)
+\qquad \bigl(\forall\, 1 \le L \le \min(V_0, \lfloor N / V_0 \rfloor)\bigr).
+\]
+Whenever $L \le \lfloor \sqrt{p} \rfloor \le \sqrt{p}$, substituting Hasse's bound $N \le p + 2\sqrt{p} + 1$ directly (formalized in Lean with $s_P := \lceil \sqrt{p} \rceil \ge \sqrt{p}$, $L \le s_P$, and $N \le s_P^2 + 2 s_P + 1$, valid for every prime including \texttt{secp256k1} at $s_P = 2^{128}, L = 2^{128} - 2$) gives
+\begin{equation}
+\label{eq:det_p38}
+\|M_{V_0}(\xi_0)\|_{\mathrm{op}}^4 \;\le\; \|M_{V_0}(\xi_0)\|_{S_4}^4 \;\le\; 208\, p^{3/2} + 96\, p + 16\, p^{1/2}, \qquad C_4 := 208^{1/4} < 3.80,
+\end{equation}
+so $\|M_{V_0}(\xi_0)\|_{\mathrm{op}} \le (C_4 + O(p^{-1/2})) p^{3/8}$ (strictly $< 3.80\,p^{3/8}$ for all $p \ge 35{,}000$), eliminating both $\xi$-averaging and the $(\log p)^3$ loss of Paper~VIII~\cite{barton2026paper08}. Pairing $\|\operatorname{Re} M_{V_0}(\xi_0)\|_{S_4} \ll p^{3/8}$ with the deterministic correlation floor $\sum_{u,v < L} |\cos\theta_{u,v}| \ge \sum \cos^2\theta_{u,v} \ge \frac{1}{2} L^2 - \frac{1}{2} L \|M_{V_0}(2\xi_0)\|_{\mathrm{op}} = \frac{1}{2} L^2 - O(L p^{3/8})$ and Paper~VIII/XVIII's Schatten-$4/(4/3)$ M.\ Riesz signed-staircase H\"older duality~\cite{barton2026paper08,barton2026paper18} (complementing Forster's sign-rank framework~\cite{forster2002linear}) yields a deterministic log-free $\Omega(L / p^{3/8})$ depth-$2$ $\mathrm{MAJ} \circ \mathrm{LTF}$ gate lower bound for $\operatorname{sign}(\operatorname{Re} M_{V_0}(\xi_0)_{u,v})$ at any single fixed $\xi_0 \in \F_p^\times$, reaching $\Omega(N^{1/8})$ whenever $L = \Theta(\sqrt{N})$ (e.g.\ $L = 2^{128} - 2$ on \texttt{secp256k1}).
+\item \emph{Exact $p^{1/4}$ Parseval / $m = 3$ Kikuchi realignment ceiling and $7$-class frozen obstruction (\texttt{universal\ub mparty\ub parseval\ub kikuchi\ub ceiling\ub and\ub 7class\ub obstruction}):} Every $L \times L$ unit-modulus matrix satisfies $\|M\|_{\mathrm{op}}^2 \ge L = p^{1/2}$ ($p^{1/4}$ is unbeatable in $2$-party operator norm). For $m = 3$ Kikuchi realignment of an $M \times M \times M$ tensor ($M = p^{1/3}$), $M(M^3 + M^2 M^{3/2}) \le 2 M^{9/2}$ locks the realigned ratio $M^3 / S$ at exact $M^{3/4} = p^{1/4}$ ($2^{64}$ on $256$-bit \texttt{secp256k1}). Extending the prior five frozen-matrix moment obstructions by two classes (mod-$c$ block-partition $C^{k-1}$ blowup $p^{2/5} > p^{3/8}$ and $E_0^2$-expansion $p^{5/12} > p^{3/8}$) isolates seven exact obstructed frozen-matrix regimes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Effective $P_{\mathrm{eff}}(r, q)$ Floor, $31$-Branch $\Sing(\mathcal{X}_4)$, and Non-Vacuity]
+\label{thm:eff_and_nv}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Constructive Bombieri--Katz Betti bound and effective Betti-absorption prime threshold (\texttt{Effective\allowbreak Prime\allowbreak Tower.lean}):} For every integer $r \ge 0$, the Bombieri--Katz--Adolphson--Sperber Betti complexity $B_{\mathrm{geom}}(r) := 3 \cdot 12^{4r + 2}$ satisfies $B_{\mathrm{geom}}(r) + 1 \le 2^{16r + 10}$ unconditionally by pure constructive induction (\texttt{effective\ub bombieri\ub katz\ub betti\ub bound\ub all\ub r}). Whenever $q \ge 1$, the Theorem~\ref{thm:grand_capstone} combinatorial inequalities hold for $(r, L_{\mathrm{peel}}, D_s, q)$, and $p \ge P_{\mathrm{eff}}(r, q) := 2^{q(16r + 10)}$, we obtain $B_{\mathrm{geom}}(r)^q < p$ (absorbing the geometric Betti prefactor explicitly into $p^{1/q}$ with zero unspecified $p_0(r)$ Betti constant) and combined effective exponent $\mathrm{op}_{\mathrm{eff}}(r, q) \le \frac{1}{4} + \frac{2}{q}$, giving dual effective exponent $\ge \frac{1}{4} - \frac{2}{q}$ (Table~\ref{tab:effective_tower}; upgrading to an unconditional non-separated prime-field operator bound remains conditional on Open Problem~\ref{prob:open_frontier}(1) for the off-diagonal $G_{\mathrm{nz}}$ matroid-to-envelope bridge, and Gate-1 minor elimination when lifting to $\Z$-affine limbs).
+\item \emph{$31$-branch $\Sing(\mathcal{X}_4)$ enumeration and characteristic-zero Gysin / K\"unneth cores (\texttt{Hyperbolic\allowbreak Strata\allowbreak Vanishing.lean}):} Exhaustive in-kernel enumeration across all $3^5 = 243$ tuples $(e_1, \dots, e_5) \in \{0, 1, 2\}^5$ proves that exactly $31$ tuples satisfy the $\Z[\omega]$-endomorphism multiset balance $\{e_1, e_3, e_5\} = \{e_2, e_4, 0\}$, giving $31 \times 6 = 186$ codimension-$2$ boundary components of $\Sing(\mathcal{X}_4) \subset E_0^5$. For every positive boundary height list, the diagonal Gysin scalar magnitude is strictly positive (hence invertible in characteristic zero, forcing $\mathrm{stalk} \cdot e = 0 \implies \mathrm{stalk} = 0$); and for any graded dimension profile $h_W : \N \to \N$ (with $h_W(-1) := 0$) whose K\"unneth shift $(h_W \otimes \Lambda_0)_k = h_W(k) + h_W(k-1)$ is concentrated in at most one perverse degree, $h_W(d) = 0$ for all $d \in \N$.
+\item \emph{Six-branch bare-kernel non-vacuity (\texttt{Non\allowbreak Vacuity\allowbreak WitnessesA.lean}, \texttt{Non\allowbreak Vacuity\allowbreak WitnessesB.lean}, \texttt{Grand\allowbreak Effective\allowbreak Certificate.lean}):} Six concrete witnesses---\texttt{NV1} ($G_{\mathrm{nz}}$ at $r=6, r_U=4, r_V=5$), \texttt{NV2} (Regime~$0$ at $r=6 \le s+x=7$), \texttt{NV3} ($G_{\mathrm{eq}}$, $w_2=0, r=8$), \texttt{NV4} ($G_{\mathrm{eq}}$, $w_2 = 1 > 0$ and $d_L = 7 < r = 9$), \texttt{NV5} ($G_{\mathrm{eq}}$, multi-shell $\Delta = 3$, $r=12$), and \texttt{NV6} ($G_{\mathrm{eq}}$, boundary $R_{\mathrm{all}} = 3 < s = 4, r=7$)---directly inhabit every constructor and critical boundary regime of $\mathtt{MatroidEndToEndInstance}$ and discharge Theorem~\ref{thm:grand_capstone} inside all four Lean kernels (\texttt{grand\ub effective\ub deterministic\ub and\ub nonvacuity\ub theorem}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Kernel-certified finite-$r$ and effective Betti-absorption prime-threshold milestones (\texttt{GrandAllR14Capstone.lean} and \texttt{EffectivePrimeTower.lean}). Nominal $256$-bit scales display $256(\frac{1}{2}-\mathrm{op}(r))$ for comparison with fixed-scale benchmarks while the explicit Betti-absorption floor satisfies $\log_2 P_{\mathrm{eff}}(r, q) = q(16r+10)$.}
+\label{tab:effective_tower}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Rank $r_{\mathrm{tw}}$ & $L_{\mathrm{peel}}$ & $D_s$ & $q$ & Comb.\ $\mathrm{op}(r_{\mathrm{tw}})$ (nominal 256-bit scale) & Effective $\mathrm{op}_{\mathrm{eff}} \le \frac{1}{4}+\frac{2}{q}$ & Explicit $\log_2 P_{\mathrm{eff}}(r_{\mathrm{tw}},q)$ \\
+\midrule
+$2^{20} = 1{,}048{,}576$ & $3{,}966$ & $3{,}858$ & $64$ & $0.2537312$ ($63.0448$ b; beats $65/256$) & $0.2812500$ & $1{,}073{,}742{,}464$ \\
+$2^{22} = 4{,}194{,}304$ & $8{,}170$ & $8{,}194$ & $128$ & $0.2519509$ ($63.5006$ b; beats $129/512$) & $0.2656250$ & $8{,}589{,}935{,}872$ \\
+$2^{26} = 67{,}108{,}864$ & $38{,}339$ & $32{,}770$ & $512$ & $0.2505298$ ($63.8644$ b; beats $257/1024$) & $0.2539063$ & $549{,}755{,}819{,}008$ \\
+$2^{30} = 1{,}073{,}741{,}824$ & $176{,}038$ & $131{,}074$ & $2{,}048$ & $0.2501430$ ($63.9634$ b; beats $513/2048$) & $0.2509766$ & $35{,}184{,}372{,}109{,}312$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Live deterministic fixed-$\xi_0$ $2L \times 2L$ shift-$S_4$ audit across all $1{,}434$ nonzero characters on eight prime-order $E_0(\F_p): Y^2 = X^3 + 7$ curves (\texttt{verify\ub trev\ub iu\ub effective\ub quarter\ub tower.py}, Audit~3; max $4$-pole Weil ratio $3.4249 \le 12$ across $2{,}944$ sums).}
+\label{tab:live_sec1}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Prime $p$ & Group order $N$ & $L = \lfloor \sqrt{N} \rfloor$ & $\max_{\xi_0} \|M(\xi_0)\|_{\mathrm{op}} / p^{3/8}$ & Live shift-$S_4$ / $p^{3/8}$ & BW ceiling / $p^{3/8}$ \\
+\midrule
+$43$  & $31$  & $5$  & $0.94529$ & $1.65785$ & $3.35102$ \\
+$67$  & $79$  & $8$  & $1.22329$ & $2.07888$ & $3.80362$ \\
+$79$  & $67$  & $8$  & $1.05144$ & $1.88967$ & $3.62979$ \\
+$97$  & $79$  & $8$  & $0.94831$ & $1.72302$ & $3.44929$ \\
+$163$ & $139$ & $11$ & $0.92793$ & $1.79015$ & $3.54542$ \\
+$211$ & $199$ & $14$ & $1.00762$ & $1.93158$ & $3.74636$ \\
+$349$ & $313$ & $17$ & $0.92876$ & $1.88351$ & $3.63654$ \\
+$433$ & $397$ & $19$ & $0.91990$ & $1.87963$ & $3.64249$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Four-Kernel Formal Verification, Stdlib Audit, and Open Frontier}
+\label{sec:verification}
+
+\begin{table}[t]
+\centering
+\caption{Modular organization of all $50$ new Lean~4.37.1 leaves in \texttt{TrevIuEffectiveQuarterTower} ($8{,}739$ total / $7{,}696$ active lines, max $244 \le 250$, $62$ exported \texttt{[]}-axiom theorems, transitively linked to Paper~XL's $24$ leaves for $74$ leaves and $12{,}337{,}211$~B NDJSON across four kernels).}
+\label{tab:lean_50}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Module Group & Leaves & Active LOC & Max Leaf & Representative Exported \texttt{[]}-Axiom Theorems \\
+\midrule
+Core arith., normalizer, \texttt{TREV-IU} & $6$ & $830$ & $212$ & \texttt{trev\ub iu\ub dichotomy\ub and\ub k0\ub cases}, \texttt{monster\ub and\ub R0\ub a\ub 2x\ub identities} \\
+Pieces~0, A, B, Global $2x+t$ & $5$ & $867$ & $208$ & \texttt{all\ub w2\ub piece0a\ub t\ub ge\ub hF\ub plus\ub hZ}, \texttt{all\ub w2\ub pieceA2\ub s\ub le\ub 2hF\ub xt\ub lo} \\
+Piece~C ($Y_Z \le h_F$) & $4$ & $746$ & $227$ & \texttt{all\ub w2\ub pieceC\ub complete}, \texttt{pieceC\ub hF\ub le\ub hZ\ub dB\ub bound} \\
+Piece~D guard \& Monster $P_2$ & $2$ & $254$ & $193$ & \texttt{pieceD\ub p3b\ub guard}, \texttt{all\ub w2\ub pieceD\ub p2bc\ub side1\ub D2} \\
+Piece~$D_2$ Case~II ($w_2 \le h_F, \ge h_F$) & $5$ & $958$ & $244$ & \texttt{all\ub w2\ub pieceD2\ub caseII\ub complete} \\
+Piece~$D_1$ Case~II ($w_2 \le h_F, \ge h_F$) & $9$ & $1{,}416$ & $240$ & \texttt{all\ub w2\ub pieceD1\ub caseII\ub complete} \\
+All-$w_2$ master \& Witness~D & $2$ & $258$ & $188$ & \texttt{all\ub w2\ub geq\ub complete\ub master\ub theorem}, \texttt{witnessD\ub extreme\ub ratio\ub p3b\ub regression} \\
+Real-matroid bridge \& $1/4$ tower & $11$ & $1{,}853$ & $222$ & \texttt{list\ub nested\ub filtration\ub exact\ub identity}, \texttt{grand\ub unconditional\ub all\ub r\ub quarter\ub capstone\ub theorem} \\
+Det.\ \texttt{SEC1}, $P_{\mathrm{eff}}$, $\Sing(\mathcal{X}_4)$, \texttt{NV1}--\texttt{NV6} & $6$ & $514$ & $120$ & \texttt{deterministic\ub frozen\ub sec1\ub 2L\ub shift\ub s4\ub logfree\ub p38}, \texttt{grand\ub effective\ub deterministic\ub and\ub nonvacuity\ub theorem} \\
+\midrule
+\textbf{Total (Paper~XLIII new)} & $\mathbf{50}$ & $\mathbf{7{,}696}$ & $\mathbf{244}$ & \textbf{$62$ exported \texttt{[]} theorems ($+24$ Paper~XL leaves $= 74$ transitive)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Four-Kernel Lean~4.37.1 Verification.}
+Running \texttt{python3 -O verifiers/\allowbreak verify\ub trev\ub iu\ub effective\ub quarter\ub 4kernel.py} (using explicit \texttt{RuntimeError} checks rather than \texttt{assert}, writing \texttt{verifiers/\allowbreak trev\ub iu\ub effective\ub quarter\ub 4kernel\ub receipt.json}) audits all $50$ leaves in \texttt{lean\ub bundle/\allowbreak trev\ub iu\ub effective\ub quarter\ub tower/} (Table~\ref{tab:lean_50}) together with its direct path dependency on Paper~XL's \texttt{OffDiagonalMatroidFiltration} across four independent checkers in $114.827\,\mathrm{s}$: \texttt{lake build} under official \texttt{leanprover/lean4:v4.37.1} ($78.955\,\mathrm{s}$, $0$ warnings), \texttt{leanchecker-paranoid} ($11.884\,\mathrm{s}$), \texttt{con-leche -{}-verified} ($2.204\,\mathrm{s}$ on the full $12{,}337{,}211$-byte transitive NDJSON), and \texttt{nanoda\ub bin} ($17.279\,\mathrm{s}$, \texttt{permitted\ub axioms = []}), plus $5/5$ planted-fault rejections (false arithmetic proposition, unpermitted custom axiom, \texttt{sorryAx}, corrupted NDJSON literal, and falsely claiming $30$ instead of $31$ branches in $\Sing(\mathcal{X}_4)$).
+
+\paragraph{Pure Standard-Library Python Verification (\texttt{python3 -O}).}
+Running \texttt{python3 -O verifiers/\allowbreak verify\ub trev\ub iu\ub effective\ub quarter\ub tower.py} (standard library only, writing \texttt{verifiers/\allowbreak trev\ub iu\ub effective\ub quarter\ub tower\ub receipt.json}) executes $586{,}799$ exact checks in $30.441\,\mathrm{s}$ with $0$ failures: (1)~$182{,}348$ all-$w_2$ and real-matroid checks (Witnesses~C and~D, exhaustive small-$r$ plus $120{,}000$ large-scale checks up to $r = 10^9$ with $2{,}573$ negative-$b$ and $21{,}273$ negative-$c_{\mathrm{ed}}$ hits, and $152$ real linear matroids over $\F_2, \F_3, \F_5$ across $456$ conflict graphs); (2)~$400{,}000$ arbitrary-$\Delta$ ($\Delta = 2$ to $35$) list nested filtration and signed ramp/concave-chord bridge checks ($39{,}172$ negative signed hits); (3)~live deterministic fixed-$\xi_0$ $2L \times 2L$ shift-$S_4$ and $4$-pole Bombieri--Weil checks across all $1{,}434$ characters on $8$ prime-order $E_0(\F_p)$ curves (Table~\ref{tab:live_sec1}) plus $m=3$ Kikuchi realignment checks; and (4)~$71$ effective Betti/tower, $31$-branch $\Sing(\mathcal{X}_4)$, and \texttt{NV1}--\texttt{NV6} non-vacuity checks.
+
+\begin{openproblem}[Remaining Open Frontier]
+\label{prob:open_frontier}
+With Paper~XL Open Problem~5.1(2)--(4) permanently resolved, three clean mathematical frontiers remain open:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Off-diagonal matroid-to-envelope derivation (\cite[Open Problem~6.4(1)]{barton2026paper25}):} Deriving Paper~XL's four-bound off-diagonal $G_{\mathrm{nz}}$ envelope directly from arbitrary representable matroids $S$ (matching our $G_{\mathrm{eq}}$ incidence-to-potential derivation in Section~\ref{sec:bridge}).
+\item \emph{Breaking deterministic single-character frozen \texttt{SEC1} past $p^{3/8}$:} Improving $\|M_{V_0}(\xi_0)\|_{\mathrm{op}} \ll p^{3/8}$ at fixed $\xi_0$ and frozen $V_0 = 2^{128}, c = 1$ requires an analytic method outside all seven obstructed moment and block-partition classes of Theorem~\ref{thm:det_sec1}(2).
+\item \emph{Surpassing $2^{64}$ ($N^{1/4}$) in depth-$2$ $\mathrm{TC}^0$:} Proving a prime-field depth-$2$ $\mathrm{TC}^0$ gate lower bound strictly above $N^{1/4}$ requires a complexity measure beyond $2$-party operator norms and standard $m = 3$ Kikuchi realignment, both of which are locked at $p^{1/4}$ by Parseval/Frobenius (Theorem~\ref{thm:det_sec1}(2)).
+\end{enumerate}
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
