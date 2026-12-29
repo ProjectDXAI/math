@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all thirty-eight deterministic Python certificate verifiers and (unless --python-only
+Replays all thirty-nine deterministic Python certificate verifiers and (unless --python-only
 is passed) all 227 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the independent 4-stage audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`) with
-planted-fault self-testing.
+planted-fault self-testing, including the separate Paper XL Lake package.
 """
 from __future__ import annotations
 
@@ -59,6 +59,7 @@ PYTHON_VERIFIERS = [
     "verify_secant_vpips_projective_walsh_solinas.py",
     "verify_boolean_sign_pencils_rank2_cauchy.py",
     "verify_global_langlands_function_fields_audit.py",
+    "verify_offdiagonal_quotient_matroid_filtrations.py",
 ]
 
 LEAN_PATTERNS = [
@@ -118,7 +119,7 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 38 Python certificate scripts.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 39 Python certificate scripts.")
     parser.add_argument("--lean-only", action="store_true", help="Run only the 227 zero-import Lean 4 modules.")
     parser.add_argument("--multikernel", action="store_true", help="Also run the 4-stage multi-kernel Lean audit.")
     args = parser.parse_args()
@@ -154,6 +155,8 @@ def main() -> int:
     if args.multikernel:
         print("=== Running independent 4-kernel Lean audit (lean, paranoid, con-leche, nanoda) ===")
         subprocess.run([sys.executable, "-O", str(VERIFIER_DIR / "verify_multikernel.py")], cwd=REPO_ROOT, check=True)
+        print("=== Running Paper XL four-kernel Lean audit ===")
+        subprocess.run([sys.executable, "-O", str(VERIFIER_DIR / "verify_offdiagonal_matroid_4kernel.py")], cwd=REPO_ROOT, check=True)
 
     total_dt = time.perf_counter() - t_start
     print(f"ALL VERIFICATION SUITES PASSED in {total_dt:.2f}s.")

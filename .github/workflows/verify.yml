@@ -38,3 +38,6 @@ jobs:
 
       - name: Run deterministic Python certificate verifiers
         run: python3 verifiers/run_all.py --python-only
+
+      - name: Run Paper XL four-kernel audit
+        run: python3 verifiers/verify_offdiagonal_matroid_4kernel.py

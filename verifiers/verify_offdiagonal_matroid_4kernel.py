@@ -279,7 +279,7 @@ def main():
     rec = {
         "milestone": "paper40_offdiagonal_quotient_matroid_filtrations",
         "status": "PASS",
-        "lean_file": str(ROOT_LEAN),
+        "lean_file": ROOT_LEAN.relative_to(REPO_ROOT).as_posix(),
         "lines": total_lines,
         "total_active_loc": total_active,
         "max_leaf_active_loc": max_active,

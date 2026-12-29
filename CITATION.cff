@@ -39,3 +39,6 @@ identifiers:
   - type: url
     value: "https://github.com/ProjectDXAI/math/tree/main/papers/14_volterra_jensen_kangaroo_and_compacted_simt"
     description: "Paper XIV: Exact Volterra-Jensen Kangaroo Infimum, Diffusion-Mixing Jump Scaling, and Zero-Divergence 3-Pass Stream-Compacted SIMT GPU Solver"
+  - type: url
+    value: "https://hexagonmath.org/abs/2612.10743"
+    description: "Paper XL (hexagon:2612.10743): All-r Off-Diagonal Quotient-Matroid Filtration Closure, Complete Mode-0 Blocking Bounds, and Exact Single-Block Shell Refutations"
