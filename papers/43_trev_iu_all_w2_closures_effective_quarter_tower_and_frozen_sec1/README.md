@@ -1,6 +1,6 @@
 # Paper XLIII: Truncated Reverse Independent-Union, Complete All-$w_2$ Quotient-Matroid Closures, Zero-Placeholder Effective 1/4 Prime-Field Operator Towers, and Deterministic Log-Free Frozen SEC1 Bounds
 
-- **Manuscript:** [`main.tex`](main.tex) | [`main.pdf`](main.pdf) | [`references.bib`](references.bib)
+- **Manuscript:** [`main.tex`](main.tex) | [`main.pdf`](main.pdf) | [`references.bib`](references.bib) | [hexagon:2612.11657](https://hexagonmath.org/abs/2612.11657)
 - **Lean 4.37.1 Formalization:** [`../../lean_bundle/trev_iu_effective_quarter_tower/`](../../lean_bundle/trev_iu_effective_quarter_tower/) (`50` new modular leaves, `7,696` active LOC, max `244 <= 250` active LOC per leaf, `62` exported empty-axiom `[]` theorems transitively linked to Paper XL's `24` leaves for `74` leaves verified across four independent kernels plus `5/5` planted faults)
 - **Standalone Verifiers:**
   - `python3 -O verifiers/verify_trev_iu_effective_quarter_tower.py` (`586,799` exact checks, `152` real matroids, `1,434` live fixed-$\xi_0$ elliptic characters, `0` failures)

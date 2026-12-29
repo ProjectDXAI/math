@@ -1,6 +1,6 @@
 # Paper XLI: Higher Connections, All-Order `lcm(1, ..., k)` Picard-Fuchs Denominators, Frobenius-Sparse `4p + 6` Witt Addition-Carry Rank Dichotomy, Characteristic-Zero `S_L` Monodromy up to `L = 140`, and Hypothesis-Typed Langlands Corollaries
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 (`math.NT, math.AG, cs.SC, cs.LO`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 (`math.NT, math.AG, cs.SC, cs.LO`) · [hexagon:2612.11643](https://hexagonmath.org/abs/2612.11643)
 
 ## Summary
 

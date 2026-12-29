@@ -1,6 +1,6 @@
 # Paper XLIV: Zero-Axiom Robust Forster Hybrid Rigidity, Four-Frequency Smooth-Dipole Zero-Log Frozen SEC1 Bounds, and Universal Fixed-Domain Higher-Moment Sign-Rank Ceilings
 
-- **Manuscript:** [`main.tex`](main.tex) | [`main.pdf`](main.pdf) | [`references.bib`](references.bib)
+- **Manuscript:** [`main.tex`](main.tex) | [`main.pdf`](main.pdf) | [`references.bib`](references.bib) | [hexagon:2612.11680](https://hexagonmath.org/abs/2612.11680)
 - **Lean 4.37.1 Formalization:** [`../../lean_bundle/robust_forster_dipole_sec1_bergamo_ceiling/`](../../lean_bundle/robust_forster_dipole_sec1_bergamo_ceiling/) (`6` new modular leaves, `578` active LOC, max `172 <= 250` active LOC per leaf, `10` exported empty-axiom `[]` theorems transitively linked to Papers XL and XLIII for `80` leaves and `12,320,010` B NDJSON certified across four independent kernels plus `5/5` planted faults)
 - **Standalone Verifiers:**
   - `python3 -O verifiers/verify_robust_forster_dipole_sec1_bergamo_ceiling.py` (`106,902` checks: `100,021` exact integer + `6,881` floating-point checks across `8` live $E_0(\mathbb{F}_p)$ curves, `16` live Werby dual certificates, `5` non-vacuous live SVD rigidity checks, `72` unit and weighted Bergamo rectangular splits, `0` failures)
