@@ -30,7 +30,8 @@ GY = 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8
 
 VERIFIER_DIR = Path(__file__).resolve().parent
 REPO_ROOT = VERIFIER_DIR.parent
-CERT_DIR = REPO_ROOT / "certificates"
+_LOCAL_CERT_DIR = VERIFIER_DIR / "certificates"
+CERT_DIR = _LOCAL_CERT_DIR if _LOCAL_CERT_DIR.is_dir() else (REPO_ROOT / "certificates")
 OUT_JSON = VERIFIER_DIR / "flagship_verification_receipt.json"
 
 
