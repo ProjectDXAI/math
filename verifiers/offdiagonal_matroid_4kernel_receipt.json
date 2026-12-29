@@ -1,7 +1,7 @@
 {
   "milestone": "paper40_offdiagonal_quotient_matroid_filtrations",
   "status": "PASS",
-  "lean_file": "/Users/punkyrest/Documents/antigravity/math/lean_bundle/offdiagonal_quotient_matroid_filtrations/OffDiagonalMatroidFiltration/OffDiagonalFiltrationCore.lean",
+  "lean_file": "lean_bundle/offdiagonal_quotient_matroid_filtrations/OffDiagonalMatroidFiltration/OffDiagonalFiltrationCore.lean",
   "lines": 3793,
   "total_active_loc": 3371,
   "max_leaf_active_loc": 223,
