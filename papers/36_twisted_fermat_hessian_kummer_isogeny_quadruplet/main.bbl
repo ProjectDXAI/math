@@ -1,0 +1,164 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper10}
+T.~J. Barton.
+\newblock Absorbed-target non-homomorphic overcomplete filtering, {Parseval}
+  correlation duality, universal {$K_3$} square-class and radix-$3$ {Pell}
+  divisors, and zero-known-bit {$\mathbb{F}_2$}-affine subgroup search.
+\newblock DX Research Group Monograph, Paper~X (\texttt{hexagon:2612.08874}),
+  2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/10_nonhomomorphic_parseval_pell_and_gf2_loci/main.pdf}.
+
+\bibitem{barton2026paper31}
+T.~J. Barton.
+\newblock Logarithmic-time $p$-adic {Coleman} integrals, hypergeometric
+  {Koenigs--Schr{\"o}der} linearizers, order-free {$K_6$} six-descent,
+  level-$2$ theta and cubic {Borwein} {$\mathrm{AGM}_3$} ladders, and genus-$4$
+  {Prym} splitting on $j = 0$ elliptic curves.
+\newblock DX Research Group Monograph, Paper~XXXI
+  (\texttt{hexagon:2612.10549}), 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/31_padic_coleman_koenigs_six_descent/main.pdf}.
+
+\bibitem{barton2026paper15}
+T.~J. Barton.
+\newblock Polynomial-time holonomic annihilators for multiplier-augmented power
+  sums, {Paterson--Stockmeyer} compositions, zero-root {Wronskian} {Latt{\`e}s}
+  linearization, and elliptic coordinate-ring pullbacks.
+\newblock DX Research Group Monograph, Paper~XV (\texttt{hexagon:2612.09742}),
+  2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/15_holonomic_paterson_stockmeyer_and_elliptic_lattes/main.pdf}.
+
+\bibitem{barton2026paper27}
+T.~J. Barton.
+\newblock Zero-root logarithmic-{Bell} and syzygy-graded bilinear-{Macaulay}
+  linearization of multiplier-augmented {Latt{\`e}s} pullbacks,
+  characteristic-$q$ cofactor--{Painlev{\'e}} phase transitions, and
+  endomorphism-tower bases.
+\newblock DX Research Group Monograph, Paper~XXVII
+  (\texttt{hexagon:2612.10312}), 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/27_multiplier_lattes_painleve_phase_and_endomorphism_towers/main.pdf}.
+
+\bibitem{belyi1979galois}
+Gennadii~Vladimirovich Belyi.
+\newblock On {Galois} extensions of a maximal cyclotomic field.
+\newblock {\em Mathematics of the USSR-Izvestiya}, 14(2):247--256, 1980.
+\newblock Russian original: Izv. Akad. Nauk SSSR Ser. Mat. 43 (1979), no. 2,
+  267--276.
+
+\bibitem{bosma1995complete}
+Wieb Bosma and Hendrik~W. Lenstra, Jr.
+\newblock Complete systems of two addition laws for elliptic curves.
+\newblock {\em Journal of Number Theory}, 53(2):229--240, 1995.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In Andr{\'e} Platzer and Geoff Sutcliffe, editors, {\em Automated
+  Deduction -- CADE 28}, volume 12699 of {\em Lecture Notes in Artificial
+  Intelligence (LNAI)}, pages 625--635. Springer, 2021.
+
+\bibitem{frobenius1880additionstheorem}
+Ferdinand~Georg Frobenius and Ludwig Stickelberger.
+\newblock Ueber die {Addition} und {Multiplication} der elliptischen
+  {Functionen}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  88:146--184, 1880.
+
+\bibitem{gaudry2009index}
+Pierrick Gaudry.
+\newblock Index calculus for abelian varieties of small dimension and the
+  elliptic curve discrete logarithm problem.
+\newblock {\em Journal of Symbolic Computation}, 44(12):1690--1702, 2009.
+
+\bibitem{ireland1990classical}
+Kenneth Ireland and Michael Rosen.
+\newblock {\em A Classical Introduction to Modern Number Theory}, volume~84 of
+  {\em Graduate Texts in Mathematics}.
+\newblock Springer, New York, 2 edition, 1990.
+
+\bibitem{kohel1996endomorphism}
+David~Russell Kohel.
+\newblock {\em Endomorphism Rings of Elliptic Curves over Finite Fields}.
+\newblock PhD thesis, University of California, Berkeley, Berkeley, CA, 1996.
+
+\bibitem{kolda2009tensor}
+Tamara~G. Kolda and Brett~W. Bader.
+\newblock Tensor decompositions and applications.
+\newblock {\em SIAM Review}, 51(3):455--500, 2009.
+
+\bibitem{lange1985complete}
+Herbert Lange and Wolfgang~M. Ruppert.
+\newblock Complete systems of addition laws on abelian varieties.
+\newblock {\em Inventiones Mathematicae}, 79(3):603--610, 1985.
+
+\bibitem{lange1987addition}
+Herbert Lange and Wolfgang~M. Ruppert.
+\newblock Addition laws on elliptic curves in arbitrary characteristics.
+\newblock {\em Journal of Algebra}, 107(1):106--116, 1987.
+
+\bibitem{milnor2006lattes}
+John Milnor.
+\newblock On {Latt{\`e}s} maps.
+\newblock In Poul~G. Hjorth and Carsten~Lunde Petersen, editors, {\em Dynamics
+  on the Riemann Sphere: A Bodil Branner Festschrift}, pages 9--43. European
+  Mathematical Society, 2006.
+
+\bibitem{rubin2003torus}
+Karl Rubin and Alice Silverberg.
+\newblock Torus-based cryptography.
+\newblock In Dan Boneh, editor, {\em Advances in Cryptology -- CRYPTO 2003},
+  volume 2729 of {\em Lecture Notes in Computer Science}, pages 349--365.
+  Springer, 2003.
+
+\bibitem{semaev2004summation}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock Cryptology ePrint Archive, Paper 2004/031, 2004.
+
+\bibitem{silverman1994advanced}
+Joseph~H. Silverman.
+\newblock {\em Advanced Topics in the Arithmetic of Elliptic Curves}, volume
+  151 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, New York, 1994.
+
+\bibitem{silverman2009arithmetic}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, New York, 2 edition, 2009.
+
+\bibitem{smart2001hessian}
+Nigel~P. Smart.
+\newblock The {Hessian} form of an elliptic curve.
+\newblock In {\c{C}}etin~Kaya Ko{\c{c}}, David Naccache, and Christof Paar,
+  editors, {\em Cryptographic Hardware and Embedded Systems -- CHES 2001},
+  volume 2162 of {\em Lecture Notes in Computer Science}, pages 118--125.
+  Springer, 2001.
+
+\bibitem{sutherland2013isogeny}
+Andrew~V. Sutherland.
+\newblock Isogeny volcanoes.
+\newblock In Everett~W. Howe and Kiran~S. Kedlaya, editors, {\em ANTS X:
+  Proceedings of the Tenth Algorithmic Number Theory Symposium}, volume~1 of
+  {\em Open Book Series}, pages 507--530. Mathematical Sciences Publishers,
+  2013.
+
+\bibitem{velu1971isogenies}
+Jacques V{\'e}lu.
+\newblock Isog{\'e}nies entre courbes elliptiques.
+\newblock {\em Comptes Rendus Hebdomadaires des S{\'e}ances de l'Acad{\'e}mie
+  des Sciences, S{\'e}rie A}, 273:A238--A241, 1971.
+
+\bibitem{vidunas2008transformations}
+Raimundas Vid{\=u}nas.
+\newblock Transformations of hypergeometric elliptic integrals.
+\newblock arXiv:0811.4641 [math.CA], 2008.
+\newblock \S3, eq.~(32) and the polynomial triple following~(35);
+  \url{https://arxiv.org/pdf/0811.4641}.
+
+\end{thebibliography}

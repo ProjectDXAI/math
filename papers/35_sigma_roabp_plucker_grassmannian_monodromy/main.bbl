@@ -1,0 +1,264 @@
+\begin{thebibliography}{10}
+
+\bibitem{appell1884fonctions}
+Paul Appell.
+\newblock Sur les fonctions doublement p{\'e}riodiques de troisi{\`e}me
+  esp{\`e}ce.
+\newblock {\em Annales Scientifiques de l'{\'E}cole Normale Sup{\'e}rieure
+  (3)}, 1:135--164, 1884.
+
+\bibitem{barnes1900gfunction}
+E.~W. Barnes.
+\newblock The theory of the {G}-function.
+\newblock {\em Quarterly Journal of Pure and Applied Mathematics}, 31:264--314,
+  1900.
+
+\bibitem{barton2026paper21}
+T.~J. Barton.
+\newblock Above-depth-2 threshold wires, rational division-{DAG}s, and
+  all-order {ROABP} separations on elliptic-curve windows.
+\newblock DX Research Group monograph series, Paper~XXI, 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/21_above_depth2_tc03_division_dags_and_all_order_roabp/main.pdf}.
+
+\bibitem{barton2026paper2}
+T.~J. Barton.
+\newblock Compound {Pl{\"u}cker} contraction for division-free resultants,
+  bipartite separation rank of dynamical channels, and rank-2 {Cauchy--Loewner}
+  complementarity.
+\newblock DX Research Group monograph series, Paper~II, 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/02_plucker_channels_and_lcp/main.pdf}.
+
+\bibitem{barton2026paper1}
+T.~J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock \texttt{arXiv:2612.29654}; DX Research Group monograph series,
+  Paper~I, 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/01_resultants_subset_sum_and_ec_syzygies/main.pdf}.
+
+\bibitem{barton2026paper31}
+T.~J. Barton.
+\newblock Logarithmic-time $p$-adic {Coleman} integrals, hypergeometric
+  {Koenigs--Schr{\"o}der} linearizers, order-free $k_6$ six-descent, level-$2$
+  theta and cubic {Borwein} $\mathrm{AGM}_3$ ladders, and genus-$4$ {Prym}
+  splitting on $j = 0$ elliptic curves.
+\newblock \texttt{hexagon:2612.10549}; DX Research Group monograph series,
+  Paper~XXXI, 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/31_padic_coleman_koenigs_six_descent/main.pdf}.
+
+\bibitem{barton2026paper29}
+T.~J. Barton.
+\newblock Surpassing the $1/2$ single-conic small-root ceiling on rationalized
+  elliptic transitions: Twisted cubics ($9/14$), {M{\"o}bius} cubes ($11/16$),
+  dual-{Vieta} staircases, {GLV} {Pell}-torus bijections, and {Semaev} $7/60$
+  phase transitions.
+\newblock \texttt{hexagon:2612.10390}; DX Research Group monograph series,
+  Paper~XXIX, 2026.
+\newblock
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/29_dual_vieta_conics_pell_torus_and_semaev_phase/main.pdf}.
+
+\bibitem{buchsbaum1977algebra}
+David~A. Buchsbaum and David Eisenbud.
+\newblock Algebra structures for finite free resolutions, and some structure
+  theorems for ideals of codimension 3.
+\newblock {\em American Journal of Mathematics}, 99(3):447--485, 1977.
+
+\bibitem{burgisser1997algebraic}
+Peter B{\"u}rgisser, Michael Clausen, and M.~Amin Shokrollahi.
+\newblock {\em Algebraic Complexity Theory}, volume 315 of {\em Grundlehren der
+  mathematischen Wissenschaften}.
+\newblock Springer-Verlag, Berlin, 1997.
+
+\bibitem{cayley1849triple}
+Arthur Cayley.
+\newblock On the triple tangent planes of surfaces of the third order.
+\newblock {\em The Cambridge and Dublin Mathematical Journal}, 4:118--132,
+  1849.
+
+\bibitem{sec2_2010}
+{Certicom Research}.
+\newblock {SEC 2}: Recommended elliptic curve domain parameters, version 2.0.
+\newblock Standards for Efficient Cryptography Group, 2010.
+\newblock \url{https://www.secg.org/sec2-v2.pdf}.
+
+\bibitem{cox2015ideals}
+David~A. Cox, John Little, and Donal O'Shea.
+\newblock {\em Ideals, Varieties, and Algorithms: An Introduction to
+  Computational Algebraic Geometry and Commutative Algebra}.
+\newblock Undergraduate Texts in Mathematics. Springer, Cham, 4th edition,
+  2015.
+
+\bibitem{darboux1882proposition}
+Gaston Darboux.
+\newblock Sur une proposition relative aux {\'e}quations lin{\'e}aires.
+\newblock {\em Comptes Rendus Hebdomadaires des S{\'e}ances de l'Acad{\'e}mie
+  des Sciences}, 94:1456--1459, 1882.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635, Cham, 2021. Springer.
+
+\bibitem{dedekind1878congruenzen}
+Richard Dedekind.
+\newblock {\"U}ber den {Z}usammenhang zwischen der {T}heorie der {I}deale und
+  der {T}heorie der h{\"o}heren {K}ongruenzen.
+\newblock {\em Abhandlungen der K{\"o}niglichen Gesellschaft der Wissenschaften
+  zu G{\"o}ttingen}, 23:1--38, 1878.
+
+\bibitem{fisher2013explicit}
+Tom Fisher.
+\newblock Explicit $5$-descent on elliptic curves.
+\newblock In {\em {ANTS X}: Proceedings of the Tenth Algorithmic Number Theory
+  Symposium}, volume~1 of {\em Open Book Series}, pages 395--411. Mathematical
+  Sciences Publishers, 2013.
+\newblock Example~4.2, p.~4 of the author's preprint
+  \url{https://www.dpmms.cam.ac.uk/~taf1000/papers/5descent.pdf}.
+
+\bibitem{forbes2013quasipolynomial}
+Michael~A. Forbes and Amir Shpilka.
+\newblock Quasipolynomial-time identity testing of non-commutative and
+  read-once oblivious algebraic branching programs.
+\newblock In {\em Proceedings of the 54th Annual IEEE Symposium on Foundations
+  of Computer Science (FOCS)}, pages 243--252. IEEE, 2013.
+
+\bibitem{frobenius1880addition}
+Georg Frobenius and Ludwig Stickelberger.
+\newblock {\"U}ber die {A}ddition und {M}ultiplication der elliptischen
+  {F}unctionen.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  88:146--184, 1880.
+
+\bibitem{gallant2001glv}
+Robert~P. Gallant, Robert~J. Lambert, and Scott~A. Vanstone.
+\newblock Faster point multiplication on elliptic curves with efficient
+  endomorphisms.
+\newblock In {\em Advances in Cryptology -- CRYPTO 2001}, volume 2139 of {\em
+  Lecture Notes in Computer Science}, pages 190--200. Springer, 2001.
+
+\bibitem{griffiths1978principles}
+Phillip Griffiths and Joseph Harris.
+\newblock {\em Principles of Algebraic Geometry}.
+\newblock Pure and Applied Mathematics. Wiley-Interscience, New York, 1978.
+
+\bibitem{hone2005elliptic}
+Andrew N.~W. Hone.
+\newblock Elliptic curves and quadratic recurrence sequences.
+\newblock {\em Bulletin of the London Mathematical Society}, 37(2):161--171,
+  2005.
+
+\bibitem{iarrobino1999power}
+Anthony Iarrobino and Vassil Kanev.
+\newblock {\em Power Sums, {G}orenstein Algebras, and Determinantal Loci},
+  volume 1721 of {\em Lecture Notes in Mathematics}.
+\newblock Springer, Berlin, 1999.
+
+\bibitem{jordan1870traite}
+Camille Jordan.
+\newblock {\em Trait{\'e} des substitutions et des {\'e}quations
+  alg{\'e}briques}.
+\newblock Gauthier-Villars, Paris, 1870.
+
+\bibitem{kuznetsov2002backlund}
+Vadim Kuznetsov and Pol Vanhaecke.
+\newblock B{\"a}cklund transformations for finite-dimensional integrable
+  systems: a geometric approach.
+\newblock {\em Journal of Geometry and Physics}, 44(1):1--40, 2002.
+\newblock arXiv:nlin/0004003.
+
+\bibitem{lax1968integrals}
+Peter~D. Lax.
+\newblock Integrals of nonlinear equations of evolution and solitary waves.
+\newblock {\em Communications on Pure and Applied Mathematics}, 21(5):467--490,
+  1968.
+
+\bibitem{mumford1966equations}
+David Mumford.
+\newblock On the equations defining abelian varieties. {I}.
+\newblock {\em Inventiones Mathematicae}, 1(4):287--354, 1966.
+
+\bibitem{nisan1991lower}
+Noam Nisan.
+\newblock Lower bounds for non-commutative computation.
+\newblock In {\em Proceedings of the Twenty-Third Annual ACM Symposium on
+  Theory of Computing (STOC '91)}, pages 410--418. ACM, 1991.
+
+\bibitem{paterson1973number}
+Michael~S. Paterson and Larry~J. Stockmeyer.
+\newblock On the number of nonscalar multiplications necessary to evaluate
+  polynomials.
+\newblock {\em SIAM Journal on Computing}, 2(1):60--66, 1973.
+
+\bibitem{quispel1989integrable}
+G.~R.~W. Quispel, J.~A.~G. Roberts, and C.~J. Thompson.
+\newblock Integrable mappings and soliton equations {II}.
+\newblock {\em Physica D: Nonlinear Phenomena}, 34(1--2):183--192, 1989.
+
+\bibitem{ritt1922prime}
+J.~F. Ritt.
+\newblock Prime and composite polynomials.
+\newblock {\em Transactions of the American Mathematical Society},
+  23(1):51--66, 1922.
+
+\bibitem{salmon1849triple}
+George Salmon.
+\newblock On the triple tangent planes of a surface of the third order.
+\newblock {\em The Cambridge and Dublin Mathematical Journal}, 4:252--260,
+  1849.
+
+\bibitem{semaev2004summation}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock Cryptology ePrint Archive, Paper 2004/031, 2004.
+\newblock \url{https://eprint.iacr.org/2004/031}.
+
+\bibitem{semaev1998evaluation}
+Igor~A. Semaev.
+\newblock Evaluation of discrete logarithms in a group of $p$-torsion points of
+  an elliptic curve in characteristic $p$.
+\newblock {\em Mathematics of Computation}, 67(221):353--356, 1998.
+
+\bibitem{silverman2009arithmetic}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, New York, 2nd edition, 2009.
+
+\bibitem{stange2011elliptic}
+Katherine~E. Stange.
+\newblock Elliptic nets and elliptic curves.
+\newblock {\em Algebra \& Number Theory}, 5(2):197--229, 2011.
+
+\bibitem{velu1971isogenies}
+Jacques V{\'e}lu.
+\newblock Isog{\'e}nies entre courbes elliptiques.
+\newblock {\em Comptes Rendus Hebdomadaires des S{\'e}ances de l'Acad{\'e}mie
+  des Sciences, S{\'e}rie A}, 273:238--241, 1971.
+
+\bibitem{gathen2013modern}
+Joachim von~zur Gathen and J{\"u}rgen Gerhard.
+\newblock {\em Modern Computer Algebra}.
+\newblock Cambridge University Press, Cambridge, 3rd edition, 2013.
+
+\bibitem{ward1948memoir}
+Morgan Ward.
+\newblock Memoir on elliptic divisibility sequences.
+\newblock {\em American Journal of Mathematics}, 70(1):31--74, 1948.
+
+\bibitem{whittaker1927course}
+E.~T. Whittaker and G.~N. Watson.
+\newblock {\em A Course of Modern Analysis}.
+\newblock Cambridge University Press, Cambridge, 4th edition, 1927.
+
+\bibitem{wielandt1964finite}
+Helmut Wielandt.
+\newblock {\em Finite Permutation Groups}.
+\newblock Academic Press, New York, 1964.
+
+\end{thebibliography}
