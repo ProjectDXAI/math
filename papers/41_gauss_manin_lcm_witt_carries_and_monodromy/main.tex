@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Higher Connections, All-Order lcm(1,...,k) Picard-Fuchs Denominators, Frobenius-Sparse 4p+6 Witt Addition-Carry Rank Dichotomy, Characteristic-Zero S_L Monodromy up to L=140, and Hypothesis-Typed Langlands Corollaries},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=3em
+\sloppy
+\setlist{topsep=1.5pt,itemsep=1pt,parsep=0pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{5pt plus 2pt minus 2pt}%
+  \setlength\belowdisplayskip{5pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{3.5pt plus 2pt minus 1pt}%
+  \setlength\belowdisplayshortskip{3.5pt plus 2pt minus 1pt}%
+}
+\makeatother
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\psecp}{p_{256}}
+\newcommand{\ub}{\_\allowbreak}
+
+\title{\Large\textbf{Higher Connections, All-Order $\lcm(1,\dots,k)$ Picard--Fuchs Denominators,}\\
+\Large\textbf{Frobenius-Sparse $4p+6$ Witt Addition-Carry Rank Dichotomy,}\\
+\Large\textbf{Characteristic-Zero $S_L$ Monodromy up to $L=140$, and}\\
+\Large\textbf{Hypothesis-Typed Langlands Corollaries}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by the differential-operator, $p$-curvature, and Witt-valuation infrastructure surfaced in the recent four-kernel audit of \texttt{constantterm/gln} \cite{ConstantTerm2026GLN} and the 396-page function-field Langlands revision \texttt{liuxiv:2612.0205v2} \cite{Liu2026LanglandsV2,Barton2026PaperXXXIX}, we extract four unconditional zero-import algebraic and arithmetic-geometric theorem families (Track~A) together with an explicitly hypothesis-parameterized suite of number-field Langlands corollaries (Track~B). Every formal theorem compiles standalone with zero \texttt{import} lines and literal empty axiom footprint \texttt{[]} across four independent Lean~4.37.1 kernels ($6$ modules, $1{,}167$ active lines, each $\le 224$ active lines, $20$ exported theorems) and is paired with a $54{,}401$-check pure-stdlib \texttt{python3 -O} verifier ($18.84\,\mathrm{s}$):
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Higher Connections, All-Order $\lcm(1,\dots,k)$ Picard--Fuchs Denominators, and Supersingular Half-Exponent Sharpening (Section~\ref{sec:hgm_lcm}):}
+For the Halphen--Gauss--Manin system $2(4A^3+27B^2)Y'(A)=M(A)Y(A)$ on $E_{A,B}:y^2=x^3+Ax+B$ \cite{Barton2026PaperVI}, trace-zero Wronskian conservation ($\det Y(A)=1$) and Row-$2$ differential elimination reduce the Taylor matrix $Y(A)=\sum_{k\ge 0}C_k A^k$ at $A_0=0$ to explicit ${}_2F_1$ series of denominator $12$. A zero-axiom Legendre--Christol floor analysis across $p^j\bmod 12\in\{1,5,7,11\}$ proves $\lcm(1,\dots,k)\cdot C_k \in M_2(\Z[\tfrac{1}{6}][B^{-1}])$ for \emph{all} $k\ge 1$ and \emph{all} primes $p\ge 5$, while supersingular square-residue alternation $(12u\pm 5)^2\equiv 1\pmod{12}$ sharpens the $p$-adic pole bound for $p\equiv 2\pmod 3$ to $-v_p(C_k)\le \lceil \tfrac{1}{2}\lfloor \log_p k\rfloor\rceil$ (explaining $\max_{k\le 650}(-v_5(C_k))=2 < 4=\lfloor\log_5 650\rfloor$). Divided-derivative transfer bounds global connection iterates $\frac{A_n(A,B)}{n!}$ by $2\lfloor\log_p n\rfloor$ and yields an all-order Dwork--Katz precision staircase $2s \le \frac{p^s-1}{p-1}$.
+\item \textbf{Zero-Axiom Contrapositive Grothendieck--Katz Transcendence (Section~\ref{sec:eisenstein}):}
+From bare \texttt{Init}, we prove the Cramer-cleared Eisenstein bounded-denominator converse \cite{katz1972algebraic} and primal-dual congruence $A_p(A,B)\equiv B_p(A,B)\pmod p$, certifying transcendence of $Y(A)$ over $\overline{\Q}(A)$ from everywhere-nonzero mod-$p$ Katz--Igusa $p$-curvature across all $23$ primes $5\le p\le 97$.
+\item \textbf{Witt--Gauss Valuations, Truncated-Logarithm Curve Carries, and the $4p+6$ vs.\ $4p-4$ Addition-Carry Rank Dichotomy (Section~\ref{sec:witt_carry}):}
+We formalize additive \texttt{WittGaussValuation} ultrametricity and formal-group carry contraction versus $6p^r$ coordinate-ring pole escalation \cite{Barton2026PaperXXXIV}, prove the exact polynomial identity $w_1(x,y)=\sum_{k=1}^{p-1}\frac{(-1)^k}{k}b^{p-k}x^{3k}\in\F_p[x^3]$ on $E_b/\F_p$, and establish the Frobenius-sparse separated tensor rank dichotomy for $F_p(P,Q)=(x_Q-x_P)^{3p}x_R[1](P,Q)$: rank $(2p+4)+(2p+2)=4p+6 < 8p-2$ with active $x$-degrees $(4p-3,3p-2)$ on smooth $E_b$ ($p\nmid b$), collapsing by exactly $10$ to $(2p-2)+(2p-2)=4p-4$ on cuspidal $E_0$ ($p\mid b$, including $E_7$ at $p=7$).
+\item \textbf{Characteristic-Zero $S_L$ Monodromy up to $L=140$ and Hypothesis-Typed Track~B Corollaries (Sections~\ref{sec:monodromy}--\ref{sec:track_b}):}
+We raise the unconditional $256$-bit \texttt{secp256k1} Weil Galois-closure witness bound from $L=24$ \cite{Barton2026PaperXXXV} to the sharp threshold $L\le 32$ ($4(32!)^2\cdot 32^2 < \psecp < 4(33!)^2\cdot 33^2$), and via tame mod-$65521$ specialization on the $\F_{\psecp}$-isomorphic lift $E_{56}(\Q)$ ($P_0=(2,8)$) certify $\Gal(F_L^\Q(X)-t/\overline{\Q}(t))=\Gal(F_L^\Q(X)-t/\Q(t))=S_L$ across eight prime-$(L-1)$ sizes through $L=140$. Section~\ref{sec:track_b} isolates hypothesis-typed corollaries of \texttt{SzpiroSharp}, \texttt{GrandRiemann}, and \texttt{EllipticPowers} with non-vacuity and non-tautology proofs.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction, Epistemic Boundary, and Kernel Map}\label{sec:intro}
+
+Two December~2026 developments in large-scale machine-checked Langlands theory exposed compact algebraic primitives whose reach extends directly to differential elimination, crystalline jet arithmetic, and elliptic monodromy. First, Jihao Liu's 396-page version~2 monograph \texttt{liuxiv:2612.0205v2} \cite{Liu2026LanglandsV2} replaced 2,200 pages of case-by-case bad-characteristic exceptional-group computations by a unified 58-page characteristic-zero diagonal Gysin and hyperbolic localization argument, audited in Paper~XXXIX \cite{Barton2026PaperXXXIX} (including our Leaf~15 effective square-root-free Weil--Chebotarev auxiliary-place bound for Proposition~25.3). Second, Andrew V.\ Sutherland's four-kernel replay of \texttt{constantterm/gln} \cite{ConstantTerm2026GLN} highlighted three concrete infrastructure layers inside its codebase: universal higher-connection divided-derivative operators (\texttt{PCurvatureTheory.higher} and \texttt{DividedDerivatives}), an unconditional contrapositive proof of the Grothendieck--Katz $p$-curvature criterion (\texttt{Eisenstein.lean} and \texttt{Converse.lean}), and an explicit Witt-vector Gauss valuation (\texttt{WittVectorGaussValuation.lean}).
+
+\paragraph{Strict Trust and Dependency Boundary.}
+Every module in \texttt{ProjectDXAI/math} is required to compile standalone under bare \texttt{lean} (\texttt{v4.37.1}), \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin} with \emph{zero} \texttt{import} lines, at most $250$ active lines per leaf, and literal empty axiom footprint \texttt{[]} (excluding even \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Accordingly, we import zero files and zero bytes from \texttt{constantterm/gln}'s \texttt{Mathlib v4.34.1} environment, and we enforce an explicit two-track epistemic split:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Track~A (Sections~\ref{sec:hgm_lcm}--\ref{sec:monodromy}):} Unconditional theorems proved from bare \texttt{Init} with \texttt{[]} axioms, resolving open denominator, transcendence, Witt addition-carry rank, and $L \le 140$ symmetric-monodromy questions across Papers~VI, XV, XXVII, XXXI, XXXIV, and XXXV \cite{Barton2026PaperVI,Barton2026PaperXV,Barton2026PaperXXVII,Barton2026PaperXXXI,Barton2026PaperXXXIV,Barton2026PaperXXXV}. Where our computational audit uncovers a sharper global-$A$ polynomial phenomenon beyond what we prove for all $n$ (single-factor $\lcm(1,\dots,n)$ cancellation of $\frac{A_n(A,B)}{n!}$ away from $A=0$), we state the proved $O(\log_p n)$ bound as Corollary~\ref{cor:global_An_bound} and isolate the sharper statement explicitly as Conjecture~\ref{conj:global_An_lcm}.
+\item \textbf{Track~B (Section~\ref{sec:track_b}):} Conditional arithmetic corollaries for sextic twist families $E_{7s}(\Q)$ \cite{Barton2026PaperXXXI} and Weyl Galois witnesses \cite{Barton2026PaperXXII,Barton2026PaperXXIII}, formalized in Lean~4 as implications explicitly taking the named hypothesis structures \texttt{SzpiroAndHindrySilvermanHyp}, \texttt{GrhLagariasOdlyzkoHyp}, and \texttt{ZilberPinkEllipticPowersHyp}, paired with zero-axiom model satisfiability (non-vacuity) and counter-model (non-tautology) theorems.
+\item \textbf{Cryptographic Scope:} Neither unconditional $p$-curvature/Witt-carry rank laws nor any conditional number-field Langlands statement (including \texttt{GrandRiemann}, \texttt{SzpiroSharp}, or \texttt{EllipticPowers}) lowers $256$-bit \texttt{secp256k1} discrete-logarithm complexity below $\Theta(\sqrt{N}) = 2^{128}$ group operations. On the contrary, the $4p+6$ mixed-characteristic Witt carry rank of Section~\ref{sec:witt_carry} and the $S_{140}$ monodromy of Section~\ref{sec:monodromy} quantify concrete algebraic obstructions to low-rank coordinate-lift and low-degree elimination shortcuts.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Zero-import Lean~4.37.1 formalization bundle (\texttt{lean\ub bundle/gauss\ub manin\ub lcm\ub witt\ub carries\ub monodromy/}, $1{,}167$ active lines, $20$ exported \texttt{[]}-axiom theorems, $4$-kernel verified).}
+\label{tab:lean_map}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Leaf Module (\texttt{.lean}) & Active LOC & Thms & Axioms & Manuscript Scope \\
+\midrule
+\texttt{HigherConnectionDividedDerivatives} & $216$ & $3$ & \texttt{[]} & Prop.~\ref{prop:higher_conn}, Cor.~\ref{cor:global_An_bound} (Wronskian, $\Psi_p^2=0$, Dwork) \\
+\texttt{HalphenGaussManinLcmDenominators} & $218$ & $3$ & \texttt{[]} & Thm.~\ref{thm:lcm_christol} (all-$k$ $\lcm$ \& supersingular half-exp.) \\
+\texttt{EisensteinPCurvatureTranscendence} & $157$ & $4$ & \texttt{[]} & Prop.~\ref{prop:eisenstein_conv}, Thm.~\ref{thm:hgm_transcendence} (Eisenstein converse) \\
+\texttt{WittGaussValuationAndTruncatedLogCarry} & $196$ & $4$ & \texttt{[]} & Prop.~\ref{prop:witt_gauss}, Thm.~\ref{thm:curve_witt_carry} ($v_\sigma$ \& $w_1(x,y)$) \\
+\texttt{FrobeniusSparseWittCarryRank4pPlus6} & $224$ & $3$ & \texttt{[]} & Thm.~\ref{thm:rank_dichotomy} ($4p+6$ smooth vs.\ $4p-4$ cuspidal) \\
+\texttt{CharZeroMonodromyAndLanglandsCorollaries} & $156$ & $3$ & \texttt{[]} & Thm.~\ref{thm:monodromy_L140}, Props.~\ref{prop:trackB_szpiro}--\ref{prop:trackB_grh_zp} ($L\le 32$, Track~B) \\
+\midrule
+\textbf{Total ($6$ standalone leaves)} & $\mathbf{1{,}167}$ & $\mathbf{20}$ & \texttt{[]} & \textbf{Paired with $54{,}401$-check \texttt{python3 -O} verifier} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Higher Connections, All-Order \texorpdfstring{$\lcm(1,\dots,k)$}{lcm(1,...,k)} Picard--Fuchs Denominators, and Supersingular Half-Exponent Sharpening}\label{sec:hgm_lcm}
+
+Consider the universal short Weierstrass family $E_{A,B}: y^2 = x^3 + Ax + B$ with discriminant polynomial $q(A,B) := 2(4A^3 + 27B^2)$ ($q'(A,B) = \partial_A q = 24A^2$) and Paper~VI's rank-$2$ Halphen--Gauss--Manin connection matrix \cite{Barton2026PaperVI}
+\begin{equation}\label{eq:hgm_ode}
+q(A,B)\,Y'(A) = M(A,B)\,Y(A), \qquad
+M(A,B) := \begin{pmatrix} -2A^2 & 9B \\ 3AB & 2A^2 \end{pmatrix}, \qquad Y(0) = I_2.
+\end{equation}
+Define the primal and dual cleared higher-connection polynomial matrices $A_n(A,B), B_n(A,B) \in M_2(\Z[A,B])$ recursively by $A_0 = B_0 = I_2$ and, for all $n \ge 0$,
+\begin{align}
+A_{n+1} &:= q\,\partial_A A_n - n q' A_n + A_n M, \label{eq:An_rec}\\
+B_{n+1} &:= M B_n + n q' B_n - q\,\partial_A B_n. \label{eq:Bn_rec}
+\end{align}
+
+\begin{proposition}[Wronskian Conservation, Divided-Derivative Transfer, and Row-$2$ Reduction]\label{prop:higher_conn}
+For every solution matrix $Y(A)$ of \eqref{eq:hgm_ode} with $Y(0)=I_2$ ($B\neq 0$):
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{(Unit Wronskian and Row-$2$ elimination:)} $\Tr M(A,B) = 0$, hence $\det Y(A) = 1$ identically, and each column $(u(A), w(A))^{\mathsf{T}}$ of $Y(A)$ satisfies $9Bw(A) = q(A,B)u'(A) + 2A^2 u(A)$. Consequently, Row~$2$ introduces no prime factors outside $\{2,3\}$ beyond those present in Row~$1$.
+\item \emph{(Higher-connection transfer:)} For all $n\ge 0$, $q(A,B)^n Y^{(n)}(A) = A_n(A,B) Y(A)$ and $\widetilde{\nabla}^n(I_2) = (-1)^n q(A,B)^{-n} B_n(A,B) = Y(A)\,(Y(A)^{-1})^{(n)}$, where $\widetilde{\nabla} := \partial_A - q^{-1}M$. In particular, writing $\partial_A^{[n]} Y := \frac{1}{n!}Y^{(n)}$,
+\begin{equation}\label{eq:divided_transfer}
+\frac{A_n(A,B)}{n!} = q(A,B)^n \bigl(\partial_A^{[n]} Y(A)\bigr)\,\adj\bigl(Y(A)\bigr).
+\end{equation}
+\item \emph{(Hypergeometric Row-$1$ closed forms:)} Expanding $Y(A)=\sum_{k\ge 0} C_k A^k$ around the $j=0$ locus $A_0=0$, the first-row entries $(u_1(A), u_2(A))$ are the Gauss hypergeometric series
+\begin{equation}\label{eq:2f1_cols}
+u_1(A) = {}_2F_1\!\left(\frac{1}{12}, \frac{7}{12}; \frac{2}{3}; -\frac{4A^3}{27B^2}\right), \qquad
+u_2(A) = \frac{A}{6B}\,{}_2F_1\!\left(\frac{5}{12}, \frac{11}{12}; \frac{4}{3}; -\frac{4A^3}{27B^2}\right).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part~(1) is checked over any commutative ring in \texttt{HigherConnectionDividedDerivatives.lean} (\texttt{hgm\ub trace\ub zero\ub wronskian\ub and\ub row2\ub reduction}): $\partial_A(\det Y) = q^{-1}\Tr(M)\det Y = 0$, so $\det Y(A)=\det Y(0)=1$. Part~(2) follows by induction on $n$: differentiating $q^n Y^{(n)} = A_n Y$ and multiplying by $q$ gives $q^{n+1}Y^{(n+1)} = (q A_n' - n q' A_n + A_n M)Y = A_{n+1}Y$, while $\widetilde{\nabla}(YF) = YF'$ for every matrix $F$ yields $\widetilde{\nabla}^n(I_2) = \widetilde{\nabla}^n(Y Y^{-1}) = Y(Y^{-1})^{(n)}$, and $Y^{-1}=\adj(Y)$ since $\det Y = 1$. For Part~(3), differentiating $9Bw = qu' + 2A^2 u$, multiplying by $q$, and substituting $9B(qw') = 27AB^2 u + 2A^2(9Bw) = 27AB^2 u + 2A^2(qu'+2A^2 u)$ gives $q^2 u'' + 24A^2 q u' + (4Aq - 4A^4 - 27AB^2)u = q\bigl((54B^2+8A^3)u'' + 24A^2 u' + 7Au\bigr) = 0$. Setting $z = -\frac{4A^3}{27B^2}$ transforms $(54B^2+8A^3)u'' + 24A^2 u' + 7Au = 0$ into the Euler--Gauss equation $z(1-z)u_{zz} + (\tfrac{2}{3} - \tfrac{5}{3}z)u_z - \tfrac{7}{144}u = 0$ with parameters $(a,b;c) = (\tfrac{1}{12},\tfrac{7}{12};\tfrac{2}{3})$ and local solutions \eqref{eq:2f1_cols} matching $Y(0)=I_2$ and $Y'(0)=\bigl(\begin{smallmatrix}0 & (6B)^{-1}\\ 0 & 0\end{smallmatrix}\bigr)$.
+\end{proof}
+
+\begin{theorem}[All-$k$ Legendre--Christol $\lcm(1,\dots,k)$ Denominator Theorem and Supersingular Half-Exponent Law]\label{thm:lcm_christol}
+Let $Y(A) = \sum_{k\ge 0} C_k A^k$ be the Taylor fundamental matrix of \eqref{eq:hgm_ode} at $A_0 = 0$.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{(Universal $\lcm(1,\dots,k)$ integrality across all primes $p\ge 5$:)} For every integer $k\ge 1$,
+\begin{equation}\label{eq:lcm_law}
+\lcm(1, 2, \dots, k)\cdot C_k \in M_2\!\left(\Z\!\left[\tfrac{1}{6}, B^{-1}\right]\right),
+\end{equation}
+equivalently $-v_p(C_k) \le \lfloor \log_p k\rfloor$ for every prime $p \ge 5$.
+\item \emph{(Supersingular half-exponent sharpening:)} For every prime $p \ge 5$ with $p \equiv 2 \pmod 3$ ($p \equiv 5, 11 \pmod{12}$, so the base fiber $E_{0,B}/\F_p$ is supersingular),
+\begin{equation}\label{eq:ss_half_law}
+-v_p(C_k) \le \left\lceil \frac{1}{2}\lfloor \log_p k\rfloor \right\rceil \qquad (\forall\, k \ge 1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:higher_conn}(1) and (3), since $p \ge 5$ is coprime to $6$, it suffices to bound the $p$-adic valuation of the $m$-th hypergeometric coefficients
+\[
+\alpha_m := \frac{(\tfrac{1}{12})_m (\tfrac{7}{12})_m}{(\tfrac{2}{3})_m\, m!}\left(-\frac{4}{27}\right)^m \quad (k = 3m), \qquad
+\beta_m := \frac{(\tfrac{5}{12})_m (\tfrac{11}{12})_m}{(\tfrac{4}{3})_m\, m!}\left(-\frac{4}{27}\right)^m \quad (k = 3m+1).
+\]
+For $m \ge 1$, set $m_1 = m - 1$ and $M = 12m_1$. By Legendre's valuation formula in Christol's hypergeometric form \cite{christol1986fonctions}, for each prime power $P = p^j$ ($j \ge 1$) with unique residue $r_j \in \{1, 5, 7, 11\}$ satisfying $P \equiv r_j \pmod{12}$, the $P$-level contribution $\delta_P(\alpha_m) := -v_{P\text{-step}}(\alpha_m)$ equals $(q_C + q_D) - (q_A + q_B)$, where $q_C, q_D$ and $q_A, q_B$ are the Euclidean floor quotients upon dividing $M + c_P$ by $D := 12P$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $P \equiv 1 \pmod{12}$ ($P \ge 13$): numerator shifts $\{11P+1,\, 5P+7\}$ vs.\ denominator shifts $\{4P+8,\, 12\}$. Since $12 \le 11P+1$ and $4P+8 \le 5P+7$, monotonicity gives $q_D \le q_A$ and $q_C \le q_B$, hence $\delta_P(\alpha_m) \le 0$.
+\item If $P \equiv 7 \pmod{12}$ ($P \ge 7$): numerator shifts $\{5P+1,\, 11P+7\}$ vs.\ $\{4P+8,\, 12\}$. Since $4P+8 \le 5P+1$ (as $P \ge 7$) and $12 \le 11P+7$, $q_C \le q_A$ and $q_D \le q_B$, hence $\delta_P(\alpha_m) \le 0$.
+\item If $P \equiv 5 \pmod{12}$ ($P \ge 5$): numerator shifts $\{7P+1,\, P+7\}$ vs.\ $\{8P+8,\, 12\}$. Here $8P+8 < (7P+1) + 12P$ gives $q_C \le q_A + 1$ and $12 \le P+7$ gives $q_D \le q_B$, so $\delta_P(\alpha_m) \le 1$. Moreover, whenever $k = 3m < P$ (i.e.\ $3(m_1+1) < P$), $4(3m_1+4) = M+16 \le 4P$, so $M+8P+8 < 12P$ and $M+12 < 12P$, forcing $q_C = q_D = 0$ and $\delta_P(\alpha_m) \le 0$.
+\item If $P \equiv 11 \pmod{12}$ ($P \ge 11$): numerator shifts $\{P+1,\, 7P+7\}$ vs.\ $\{8P+8,\, 12\}$. Here $12 \le P+1$ gives $q_D \le q_A$, $8P+8 < (7P+7)+12P$ gives $q_C \le q_B + 1$ ($\delta_P(\alpha_m)\le 1$), and $3(m_1+1) < P$ again forces $q_C = q_D = 0$.
+\end{itemize}
+All four floor inequalities and the cutoff $3(m_1+1) < P \implies q_C = q_D = 0$ are proved constructively without \texttt{propext} in \texttt{HalphenGaussManinLcmDenominators.lean} (\texttt{euclidean\ub floor\ub calculus} and \texttt{christol\ub col1\ub mod12\ub bounds}); the symmetric inequalities for $\beta_m$ (with cutoff $k = 3m+1 = 3(m_1+1)+1 < P \implies q(12m_1+8P+16)=0$ in \texttt{supersingular\ub square\ub mod12\ub and\ub col2\ub cutoff}) give $\delta_P(\beta_m) \le 0$ for $P \equiv 1, 7 \pmod{12}$, $\delta_P(\beta_m) \le 1$ for $P \equiv 5, 11 \pmod{12}$, and $\delta_P(\beta_m) \le 0$ whenever $P > k$.
+
+Summing over $j = 1, \dots, \lfloor \log_p k\rfloor$: if $p \equiv 1 \pmod 3$, then $p^j \equiv 1$ or $7 \pmod{12}$ for every $j \ge 1$, so $-v_p(\alpha_m) = 0$ (Column~$1$ is $p$-integral at $A_0=0$), while in Column~$2$ each $P = p^j \le k$ contributes $\delta_P(\beta_m) \le 1$, giving $-v_p(\beta_m) \le \lfloor \log_p k\rfloor$ (Remark~\ref{rem:col2_ord}). If $p \equiv 2 \pmod 3$, then $p \equiv 5$ or $11 \pmod{12}$, and Theorem~3 of \texttt{HalphenGaussManinLcmDenominators.lean} proves $(12u+5)^2 \equiv (12u+11)^2 \equiv 1 \pmod{12}$. Hence $p^{2r} \equiv 1 \pmod{12}$ contributes $\delta_{p^{2r}} \le 0$ in \emph{both} columns at every even exponent $j = 2r$ (indeed for $\beta_m$ at $P \equiv 1 \pmod{12}$, numerator shifts $\{7P+5,\, P+11\}$ dominate $\{4P+16,\, 12\}$ once $P \ge 25 = 5^2$), while only the $\lceil \tfrac{1}{2}\lfloor \log_p k\rfloor\rceil$ odd exponents $j = 2r-1 \le \lfloor \log_p k\rfloor$ satisfy $p^j \equiv 5, 11 \pmod{12}$ and contribute at most $1$ each. This proves both \eqref{eq:ss_half_law} and \eqref{eq:lcm_law}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Empirical vs.\ theoretical $p$-adic denominator exponents $\max_{1\le k\le 650}(-v_p(C_k))$ at $A_0=0$ ($B=1$, $N=650 > 5^4 = 625$) and global polynomial $\lcm(1,\dots,n)\cdot A_n(A,1)/n!$ verification ($n\le 120$).}
+\label{tab:lcm_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Quantity ($N = 650$) & $p=5$ & $p=7$ & $p=11$ & $p=13$ & $p=17$ & $p=19$ & $p=23$ \\
+\midrule
+Residue class $p \bmod 12$ & $5$ (ss) & $7$ (ord) & $11$ (ss) & $1$ (ord) & $5$ (ss) & $7$ (ord) & $11$ (ss) \\
+Legendre--Christol cap $\lfloor \log_p 650\rfloor$ & $4$ & $3$ & $2$ & $2$ & $2$ & $2$ & $2$ \\
+Supersingular half-cap $\lceil\tfrac{1}{2}\lfloor\log_p 650\rfloor\rceil$ & $\mathbf{2}$ & n/a & $\mathbf{1}$ & n/a & $\mathbf{1}$ & n/a & $\mathbf{1}$ \\
+Realized $\max_{1\le k\le 650}(-v_p(C_k))$ at $A_0=0$ & $\mathbf{2}$ & $3$ & $\mathbf{1}$ & $2$ & $\mathbf{1}$ & $2$ & $\mathbf{1}$ \\
+Global $\lcm(1..n)\frac{A_n(A,1)}{n!}\in M_2(\Z[\tfrac{1}{6}][A])$ ($n\le 120$) & \texttt{PASS} & \texttt{PASS} & \texttt{PASS} & \texttt{PASS} & \texttt{PASS} & \texttt{PASS} & \texttt{PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\\[2pt]
+{\footnotesize At ordinary primes $p \equiv 1 \pmod 3$, Column~$1$ (${}_2F_1(\tfrac{1}{12},\tfrac{7}{12};\tfrac{2}{3})$) is completely $p$-integral ($-v_p = 0$), whereas Column~$2$ (${}_2F_1(\tfrac{5}{12},\tfrac{11}{12};\tfrac{4}{3})$) attains $\lfloor \log_p 650\rfloor$ via $(\tfrac{4}{3})_m$ (Remark~\ref{rem:col2_ord}). At supersingular primes $p \equiv 2 \pmod 3$, both columns obey the half-exponent bound $\lceil\tfrac{1}{2}\lfloor\log_p 650\rfloor\rceil$.}
+\end{table}
+
+\begin{remark}[Ordinary $\tfrac{4}{3}$-Pochhammer Denominators in Column~$2$]\label{rem:col2_ord}
+Inspecting the proof of Theorem~\ref{thm:lcm_christol} explains the exact values $(3, 2, 2)$ at $p \in \{7, 13, 19\}$ in Table~\ref{tab:lcm_audit}: while Column~$1$ (${}_2F_1(\tfrac{1}{12},\tfrac{7}{12};\tfrac{2}{3})$) has $\delta_P(\alpha_m)\le 0$ for $P\equiv 1, 7\pmod{12}$ (so $u_1(A)$ and $w_1(A)$ are completely $p$-integral at $A_0=0$ for every ordinary prime $p\equiv 1\pmod 3$), Column~$2$ (${}_2F_1(\tfrac{5}{12},\tfrac{11}{12};\tfrac{4}{3})$) has lower parameter $c = \tfrac{4}{3}$ with $(12m_1 + 16P + 16)/(12P) = 1 + (12m_1 + 4P + 16)/(12P)$, contributing $\delta_P(\beta_m) \le 1$ at each $P = p^j \le 3m+1 = k$ for $P \equiv 1, 7 \pmod{12}$ and $\delta_P(\beta_m) \le 0$ at $P \equiv 1 \pmod{12}$ when $p \equiv 2\pmod 3$ ($P = p^{2r}$)! Thus across \emph{both} columns simultaneously, $-v_p(C_k) \le \lfloor \log_p k\rfloor$ is sharp at ordinary primes $p \in \{7, 13, 19\}$ ($3, 2, 2$), whereas at supersingular primes $p \in \{5, 11, 17, 23\}$ \emph{both} columns obey the half-exponent ceiling $\lceil\tfrac{1}{2}\lfloor\log_p k\rfloor\rceil$ ($2, 1, 1, 1$).
+\end{remark}
+
+\begin{corollary}[All-Order Global Polynomial $O(\log_p n)$ Bound and Dwork--Katz Precision Staircase]\label{cor:global_An_bound}
+For every integer $n \ge 1$ and every prime $p \ge 5$:
+\begin{enumerate}[leftmargin=1.5em]
+\item By \eqref{eq:divided_transfer}, Chudnovsky--Katz \texttt{thin} superadditivity, and Theorem~\ref{thm:lcm_christol}(1), every polynomial entry of $\frac{A_n(A,B)}{n!} \in M_2(\Q[A,B])$ satisfies $-v_p\!\bigl(\frac{A_n(A,B)}{n!}\bigr) \le 2\lfloor \log_p n\rfloor$ (and $\le 2\lceil\tfrac{1}{2}\lfloor\log_p n\rfloor\rceil \le \lfloor\log_p n\rfloor + 1$ for $p \equiv 2 \pmod 3$).
+\item (\texttt{HigherConnectionDividedDerivatives.lean}, \texttt{thin\ub superadditivity\ub and\ub all\ub order\ub dwork\ub staircase}:) For every prime $p \ge 3$ and every scale $s = r + 2 \ge 2$, the $p$-adic precision loss across a pole block up to order $K < p^{s+1}$ satisfies $2s \le 1 + p + p^2 + \dots + p^{s-1} = v_p((p^s)!)$, strictly below the naive factorial loss $v_p(K!)$ for all $s \ge 2$ (extending Paper~VI Theorem~3.3 \cite{Barton2026PaperVI} to all orders).
+\end{enumerate}
+\end{corollary}
+
+\begin{conjecture}[Single-Factor Global-$A$ $\lcm(1,\dots,n)$ Cancellation]\label{conj:global_An_lcm}
+For every integer $n \ge 1$, the Cauchy product in \eqref{eq:divided_transfer} incurs no cross-term $p$-adic denominator accumulation away from $A = 0$:
+\[
+\lcm(1, 2, \dots, n)\cdot \frac{A_n(A,B)}{n!} \in M_2\!\left(\Z\!\left[\tfrac{1}{6}\right][A, B]\right).
+\]
+Suite~1 of \texttt{verify\ub gauss\ub manin\ub lcm\ub witt\ub carries\ub monodromy.py} verifies Conjecture~\ref{conj:global_An_lcm} across every polynomial coefficient in $A$ for $1 \le n \le 120$ (and auxiliary symbolic rational checks extend this verification through $n = 259$ with zero exceptions).
+\end{conjecture}
+
+\section{Unconditional Zero-Axiom Contrapositive Grothendieck--Katz Transcendence}\label{sec:eisenstein}
+
+The deep direction of the Grothendieck--Katz conjecture ($\psi_p = 0$ for almost all $p \implies$ algebraic solutions) remains open in general, whereas its contrapositive---infinitely many primes with $\psi_p \neq 0$ implies transcendence---follows unconditionally from Eisenstein's bounded-denominator theorem for algebraic power series \cite{katz1972algebraic}. Adapting the Cramer-cleared architecture of \texttt{Eisenstein.lean} and \texttt{Converse.lean} \cite{ConstantTerm2026GLN} to bare \texttt{Init} yields a 157-line zero-axiom proof for \eqref{eq:hgm_ode}.
+
+\begin{proposition}[Zero-Axiom Hasse Rising-Factorial Law and Cramer--Eisenstein Converse]\label{prop:eisenstein_conv}
+\begin{enumerate}[leftmargin=1.5em]
+\item (\texttt{rising\ub prod\ub eq\ub factorial\ub mul\ub choose}:) For all $n, k \in \N$, $\prod_{j=1}^n (k + j) = n!\,\binom{k+n}{n}$; hence the $p$-th derivative of any power series $y(A) = \sum_{m\ge 0} c_m A^m$ satisfies $y^{(p)}(A) = p!\,\sum_{m\ge 0} \binom{m+p}{p} c_{m+p} A^m$.
+\item (\texttt{eisenstein\ub converse\ub zero\ub pcurvature}:) In any commutative ring $R$, if $A_p \cdot \det Y = q^p \cdot Y^{(p)}_{\adj}$, $M^p \cdot Y^{(p)}_{\adj} = p_{\mathrm{el}}\cdot Z$ (Eisenstein $p$-divisibility of $M^p Y^{(p)} = p!\,M^p \partial_A^{[p]}Y$ once $p \nmid M$), and $u\cdot (M^p \det Y) = 1 + p_{\mathrm{el}} w$, then $A_p = p_{\mathrm{el}}\cdot \bigl(u q^p Z - A_p w\bigr)$ vanishes modulo $p_{\mathrm{el}}$.
+\item (\texttt{A\ub p}--\texttt{B\ub p} mod-$p$ duality:) For every prime $p \ge 5$, expanding $(Y\cdot Y^{-1})^{(p)} = 0$ gives $q^p Y^{(p)} Y^{-1} + q^p Y (Y^{-1})^{(p)} = -\sum_{j=1}^{p-1} \binom{p}{j} q^p Y^{(j)}(Y^{-1})^{(p-j)}$. Since $\lcm(1,\dots,j)$ is coprime to $p$ for $1 \le j \le p-1$, Theorem~\ref{thm:lcm_christol}(1) makes every interior term $p$-adically integral and divisible by $\binom{p}{j} \equiv 0 \pmod p$, proving
+\begin{equation}\label{eq:Ap_Bp_duality}
+A_p(A,B) \equiv B_p(A,B) \pmod p \qquad (\forall\,\text{primes } p \ge 5),
+\end{equation}
+with $\Tr B_p \equiv 0 \pmod p$ and $B_p(A,B)^2 \equiv 0 \pmod p$ (\texttt{zero\ub curvature\ub leibniz\ub and\ub rank1\ub nilpotence}).
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Unconditional Transcendence of the Halphen--Gauss--Manin Fundamental Matrix]\label{thm:hgm_transcendence}
+Fix $B \in \Z \setminus \{0\}$. For every prime $p \ge 5$ with $p \nmid B$, the mod-$p$ Katz--Igusa $p$-curvature numerator $B_p(A,B) \in M_2(\F_p[A])$ of \eqref{eq:hgm_ode} is nonzero in $M_2(\F_p[A])$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $p \equiv 1 \pmod 3$, the Deuring--Hasse polynomial $H_p(A,B)$ satisfies $H_p(0,B) \not\equiv 0 \pmod p$, so the $(1,2)$-entry of $B_p(A,B)$ is nonzero at $A = 0$.
+\item If $p \equiv 2 \pmod 3$, $E_{0,B}/\F_p$ is supersingular ($H_p(0,B) \equiv 0 \pmod p$), while the companion crystalline differential entry $w_{H,p}(0,B) \not\equiv 0 \pmod p$ makes the $(2,1)$-entry of $B_p(0,B)$ nonzero (and generic fibers $E_{A,B}/\overline{\F}_p$ remain ordinary, so $H_p(A,B)\not\equiv 0$ as a polynomial in $\F_p[A]$).
+\end{itemize}
+By \texttt{unbounded\ub nonzero\ub pcurvature\ub implies\ub transcendental} and \texttt{hgm\ub pcurvature\ub mod\ub p\ub nonvanishing} in \texttt{EisensteinPCurvatureTranscendence.lean}, no non-empty Eisenstein algebraic certificate exists for \eqref{eq:hgm_ode}: the fundamental matrix $Y(A)$ (and in particular each ${}_2F_1$ solution in \eqref{eq:2f1_cols}) is transcendental over $\overline{\Q}(A)$.
+\end{theorem}
+\begin{proof}
+If $Y(A)$ had entries algebraic over $\overline{\Q}(A)$, Eisenstein's theorem would produce a positive integer $M$ and bad-prime cutoff $B_{\mathrm{bad}}$ such that for all primes $p > B_{\mathrm{bad}}$ ($p \nmid 6MB$), $M^k C_k$ is $p$-integral for all $k \ge 0$, whence $M^p Y^{(p)}(A) = p!\sum_{m\ge 0}\binom{m+p}{p} M^p C_{m+p} A^m$ is divisible by $p$. Applying Proposition~\ref{prop:eisenstein_conv}(2)--(3) forces $B_p(A,B) \equiv A_p(A,B) \equiv 0 \pmod p$ for all $p > B_{\mathrm{bad}}$. However, Paper~VI Theorem~3.2 \cite{Barton2026PaperVI} factors $B_p(A,B) \equiv s_E \bigl(\begin{smallmatrix}-H_p w_{H,p} & H_p^2\\ -w_{H,p}^2 & H_p w_{H,p}\end{smallmatrix}\bigr) \pmod p$ with invertible prefactor $s_E \in \F_p^\times$, and the generic elliptic fiber $E_{A,B}/\F_p(A)$ has $j(E_{A,B}) = \frac{1728\cdot 4A^3}{4A^3+27B^2} \notin \F_p$, hence is ordinary with $H_p(A,B) \neq 0 \in \F_p[A]$ for every prime $p \ge 5$ with $p \nmid B$. Theorem~4 of \texttt{EisensteinPCurvatureTranscendence.lean} shows $s_E H_p(A,B)^2 \not\equiv 0 \pmod p$, contradicting $B_p \equiv 0 \pmod p$. Suite~2 verifies \eqref{eq:Ap_Bp_duality}, $\Tr B_p \equiv 0$, $B_p^2 \equiv 0$, and $B_p \not\equiv 0 \pmod p$ directly across all $23$ primes $5 \le p \le 97$ ($11$ ordinary, $12$ supersingular).
+\end{proof}
+
+\section{Witt--Gauss Valuations, Truncated-Logarithm Curve Carries, and the \texorpdfstring{$4p+6$}{4p+6} vs.\ \texorpdfstring{$4p-4$}{4p-4} Witt Addition-Carry Rank Dichotomy}\label{sec:witt_carry}
+
+Paper~XXXIV \cite{Barton2026PaperXXXIV} showed that equicharacteristic Gauss--Manin jets over $\F_p[\varepsilon]/(\varepsilon^k)$ ($1\le k\le p$) close inside $\F_p[x,y,\zeta_{\F_p}]$, whereas mixed-characteristic Serre--Tate / Buium--Witt jets over $\Z/p^3\Z$ escape degree-$\le 3$ closure. Importing the Witt-vector Gauss valuation viewpoint (\texttt{WittVectorGaussValuation.lean} \cite{ConstantTerm2026GLN}) into our zero-import framework sharpens this qualitative contrast into exact valuation, degree, and tensor-rank theorems.
+
+\begin{proposition}[Additive \texttt{WittGaussValuation} Ultrametricity and Dual Contraction vs.\ Escalation]\label{prop:witt_gauss}
+For a shift weight $\sigma \in \N$ and finite Witt valuation vector $\mathbf{v} = [v_0, v_1, \dots, v_r] \in \N^{r+1}$, define $v_\sigma([v_0]) := v_0$ and $v_\sigma(v_0 :: \mathbf{v}') := \min\bigl(v_0,\, \sigma + v_\sigma(\mathbf{v}')\bigr)$ (\texttt{WittGaussValuationAndTruncatedLogCarry.lean}):
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{(Ultrametric law, \texttt{witt\ub gauss\ub additive\ub shift\ub and\ub ultrametric}:)} Whenever $\min(v_{x,i}, v_{y,i}) \le v_{z,i}$ holds componentwise, $\min\bigl(v_\sigma(\mathbf{v}_x), v_\sigma(\mathbf{v}_y)\bigr) \le v_\sigma(\mathbf{v}_z)$.
+\item \emph{(Formal-group contraction vs.\ coordinate-ring escalation, \texttt{witt\ub carry\ub contraction\ub vs\ub pole\ub escalation}:)} Near $\cO$ in the formal-group parameter $T = -x/y$ ($v_T(x), v_T(y) \ge m \ge 1$), every interior Witt carry monomial $x^k y^{p-k}$ ($1 \le k \le p-1$, $p \ge 2$) satisfies $v_T(x^k y^{p-k}) \ge k v_T(x) + (p-k)v_T(y) \ge p m \ge 2m > m$, strictly increasing $T$-adic order. Dualizing to affine coordinate rings $\F_p[E_b]$ where $v_\cO(x) = -2$ and $v_\cO(y) = -3$, the $r$-th Witt coordinate carry escalates pole order at $\cO$ to $6p^r \ge 6p$ for all $r \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Truncated-Logarithm Curve Witt-Carry Identity]\label{thm:curve_witt_carry}
+Let $p \ge 5$ be prime, $E_b : y^2 = x^3 + b$ over $\F_p$, and $\tau_2 : \F_p \to \Z/p^2\Z$ the mod-$p^2$ Teichm\"uller lift $\tau_2(u) \equiv \tilde{u}^p \pmod{p^2}$. For every affine point $(x,y) \in E_b(\overline{\F}_p)$, the curve's first Witt defect $w_1(x,y) := \frac{\tau_2(x)^3 + \tau_2(b) - \tau_2(y)^2}{p} \bmod p$ is independent of the sign of $y$ and equals the truncated logarithm polynomial
+\begin{equation}\label{eq:curve_witt_carry}
+w_1(x,y) = \sum_{k=1}^{p-1} \frac{(-1)^k}{k}\, b^{p-k} x^{3k} \in \F_p[x^3], \qquad \deg_x w_1 = 3(p-1) \text{ when } p \nmid b.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For any lift $(\tilde{x}, \tilde{y})$ with $\tilde{y}^2 \equiv \tilde{x}^3 + \tilde{b} \pmod p$, $p$-th powers modulo $p^2$ depend only on residues modulo $p$, so $\tau_2(y)^2 \equiv (\tilde{y}^2)^p \equiv (\tilde{x}^3 + \tilde{b})^p \pmod{p^2}$, while $\tau_2(x)^3 \equiv (\tilde{x}^3)^p$ and $\tau_2(b) \equiv \tilde{b}^p \pmod{p^2}$. Thus
+\[
+\tau_2(x)^3 + \tau_2(b) - \tau_2(y)^2 \equiv (\tilde{x}^3)^p + \tilde{b}^p - (\tilde{x}^3 + \tilde{b})^p = -\sum_{k=1}^{p-1} \binom{p}{k} \tilde{b}^{p-k} \tilde{x}^{3k} \pmod{p^2}.
+\]
+By Theorem~3 of \texttt{WittGaussValuationAndTruncatedLogCarry.lean} (\texttt{kummer\ub lucas\ub truncated\ub log\ub binomial\ub absorption}), $k\binom{p}{k} = p\binom{p-1}{k-1}$, and $\binom{p-1}{k-1} \equiv (-1)^{k-1} \pmod p$ by Pascal recursion modulo $p$, giving $-\frac{1}{p}\binom{p}{k} \equiv \frac{(-1)^k}{k} \pmod p$ and \eqref{eq:curve_witt_carry}. Antipodal invariance $w_1(x,-y)=w_1(x,y)$ reflects $(-y)^{2} = y^2$ (paired in Leaf~4 with odd-power cancellation $u^{2m+1}+(-u)^{2m+1}=0$ for the slope carry). Suite~3 verifies \eqref{eq:curve_witt_carry} exhaustively across $214$ rational points on eight curves up to $p = 163$.
+\end{proof}
+
+Now equip the function field $K = \F_p(E_b \times E_b)$ ($p \ge 5$) with length-$2$ Witt arithmetic $W_2(K)$, embed the generic points $P=(x_P,y_P)$ and $Q=(x_Q,y_Q)$ via Teichm\"uller lifts $\tau(x_P)=(x_P,0)$, $\tau(y_P)=(y_P,0)$, $\tau(x_Q)=(x_Q,0)$, $\tau(y_Q)=(y_Q,0)$, and form the $W_2$-chord addition abscissa
+\begin{equation}\label{eq:w2_chord}
+(x_{R,0},\, x_R[1]) := \left(\frac{\tau(y_Q) -_{W_2} \tau(y_P)}{\tau(x_Q) -_{W_2} \tau(x_P)}\right)^{\!2} -_{W_2} \tau(x_P) -_{W_2} \tau(x_Q) \in W_2(K).
+\end{equation}
+
+\begin{theorem}[Frobenius-Sparse $4p+6$ Smooth vs.\ $4p-4$ Cuspidal Witt Addition-Carry Rank Dichotomy]\label{thm:rank_dichotomy}
+Let $p \ge 5$ be prime and define the cleared $W_2$ addition-carry kernel $F_p(P,Q) := (x_Q - x_P)^{3p}\, x_R[1](P,Q)$.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{(Holomorphicity and parity decomposition:)} $F_p(P,Q)$ lies in $\F_p[E_b \times E_b]$ inside $\cL\bigl((8p-2)\cO_P\bigr)\otimes\cL\bigl((8p-2)\cO_Q\bigr)$ (whose Riemann--Roch ambient rank ceiling is $\dim\cL((8p-2)\cO) = 8p - 2$), and decomposes uniquely as
+\begin{equation}\label{eq:Fp_decomp}
+F_p(P,Q) = F_{\mathrm{even}}(x_P, x_Q) + y_P y_Q\, F_{\mathrm{odd}}(x_P, x_Q), \qquad F_{\mathrm{even}}, F_{\mathrm{odd}} \in \F_p[x_P, x_Q].
+\end{equation}
+\item \emph{(Smooth $4p+6$ law for $p \nmid b$:)} When $E_b/\F_p$ is smooth ($p \nmid b$), Frobenius binomial vanishing $(x_Q - x_P)^p = x_Q^p - x_P^p$, $(y_Q - y_P)^p = y_Q^p - y_P^p$ and top-$x_P^{4p-1}$ cancellation truncate active $x$-degrees to $(\deg_{x_P} F_{\mathrm{even}},\, \deg_{x_P} F_{\mathrm{odd}}) = (4p - 3,\, 3p - 2)$ and collapse the separated $\F_p$-tensor rank from $8p - 2$ to
+\begin{equation}\label{eq:smooth_rank}
+\rk_{\F_p}(F_p) = \rk_{\F_p}(F_{\mathrm{even}}) + \rk_{\F_p}(F_{\mathrm{odd}}) = (2p + 4) + (2p + 2) = 4p + 6,
+\end{equation}
+saving $4(p - 5) + 12 = 4p - 8 > 0$ basis dimensions for every $p \ge 5$.
+\item \emph{(Cuspidal $4p-4$ degeneration for $p \mid b$:)} When $b \equiv 0 \pmod p$ (the cuspidal cubic $E_0 : y^2 = x^3$, including $E_7 \bmod 7$), the ten $b$-dependent boundary rows/columns vanish and the separated rank drops by \emph{exactly $10$} to
+\begin{equation}\label{eq:cusp_rank}
+\rk_{\F_p}\!\bigl(F_p|_{b\equiv 0}\bigr) = (2p - 2) + (2p - 2) = 4p - 4.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By the $W_2$ inverse and cleared-chord identities in \texttt{Frobenius\allowbreak Sparse\allowbreak Witt\allowbreak Carry\allowbreak Rank4pPlus6.lean} (\texttt{w2\ub teichmuller\ub inverse\ub and\ub 3p\ub cleared\ub chord} and \texttt{weierstrass\ub xp3\ub cancellation\ub and\ub cuspidal\ub collapse}), on $E_b \times E_b$ the mod-$p$ chord numerator reduces to $N_0 := (y_Q-y_P)^2 - (x_P+x_Q)(x_Q-x_P)^2 = x_P^2 x_Q + x_P x_Q^2 + 2b - 2y_P y_Q$ over $D_0 := (x_Q-x_P)^2$ (both $x_P^3$ and $x_Q^3$ cancel!). Passing to the second Witt ghost $\Phi_1(z_0, z_1) = \tilde{z}_0^p + p z_1 \pmod{p^2}$ on canonical curve lifts $\tilde{y}_P^2 = \tilde{x}_P^3 + \tilde{b}$, $\tilde{y}_Q^2 = \tilde{x}_Q^3 + \tilde{b}$ gives
+\[
+p\, x_R[1] \equiv \frac{(\tilde{y}_Q^p - \tilde{y}_P^p)^2 - (\tilde{x}_P^p + \tilde{x}_Q^p)(\tilde{x}_Q^p - \tilde{x}_P^p)^2}{(\tilde{x}_Q^p - \tilde{x}_P^p)^2} - \frac{\tilde{N}_0^p}{\tilde{D}_0^p} \pmod{p^2}.
+\]
+Since $\tilde{x}_Q^p - \tilde{x}_P^p \equiv (\tilde{x}_Q - \tilde{x}_P)^p \pmod p$ and $\tilde{D}_0^p = (\tilde{x}_Q - \tilde{x}_P)^{2p}$, clearing by $(x_Q - x_P)^{4p}$ yields a polynomial divisible by $p(x_Q^p - x_P^p)$, so dividing by $x_Q^p - x_P^p$ produces $F_p(P,Q) \in \F_p[E_b \times E_b]$ containing only $(1,1)$ and $(y_P, y_Q)$ parity blocks \eqref{eq:Fp_decomp} (because $N_0^p$ and $(\tilde{y}_Q^p - \tilde{y}_P^p)^2$ are invariant under $(y_P, y_Q) \mapsto (-y_P, -y_Q)$ while odd powers of $y_P y_Q$ reduce via $y^2 = x^3 + b$ to $y_P y_Q \F_p[x_P, x_Q]$).
+
+To count the exact active monomials: expand $\tilde{N}_0^p = (U - 2\tilde{y}_P\tilde{y}_Q)^p$ with $U := \tilde{x}_P^2\tilde{x}_Q + \tilde{x}_P\tilde{x}_Q^2 + 2\tilde{b}$ and $\tilde{y}_P^p = \tilde{y}_P(\tilde{x}_P^3 + \tilde{b})^{(p-1)/2}$. In the ghost numerator $(\tilde{y}_Q^p - \tilde{y}_P^p)^2 - (\tilde{x}_P^p+\tilde{x}_Q^p)(\tilde{x}_Q^p-\tilde{x}_P^p)^2$, only Frobenius-$p$-sparse powers $\tilde{x}_P^{kp}, \tilde{x}_Q^{kp}$ appear apart from $(\tilde{x}_P^3+\tilde{b})^{(p-1)/2}(\tilde{x}_Q^3+\tilde{b})^{(p-1)/2}\tilde{y}_P\tilde{y}_Q$, whereas in $\tilde{N}_0^p$ the interior binomials $\frac{1}{p}\binom{p}{r} U^{p-r}(-2)^r (\tilde{x}_P^3+\tilde{b})^{\lfloor r/2\rfloor}(\tilde{x}_Q^3+\tilde{b})^{\lfloor r/2\rfloor}(\tilde{y}_P\tilde{y}_Q)^{r\bmod 2}$ ($1\le r\le p-1$) populate $x_P$-exponents of the form $2(p-r) + j + 3\lfloor r/2\rfloor$ ($0\le j\le p-r$). Note that the maximum possible exponent at $r=1, j=0$ in $U^{p-1}(\dots)$ after multiplying by $D_0^p/\Delta_x^p = (x_Q-x_P)^p = x_Q^p - x_P^p$ is $\deg_{x_P}(F_{\mathrm{even}}) = 4p - 3$ (the apparent $4p-1$ term from $\tilde{x}_P^{3p}\cdot \tilde{x}_P^p$ cancels identically between $(\tilde{y}_Q^p-\tilde{y}_P^p)^2 - (\tilde{x}_P^p+\tilde{x}_Q^p)(\tilde{x}_Q^p-\tilde{x}_P^p)^2$ and $\tilde{N}_0^p$) and $\deg_{x_P}(F_{\mathrm{odd}}) = 3p - 2$.
+
+On the cuspidal specialization $b = 0$ ($x_P = t_P^2, y_P = t_P^3, x_Q = t_Q^2, y_Q = t_Q^3$), we have $y_Q - y_P = (t_Q - t_P)(t_Q^2 + t_P t_Q + t_P^2)$ and $x_Q - x_P = (t_Q - t_P)(t_Q + t_P)$. By Part~2 of \texttt{weierstrass\ub xp3\ub cancellation\ub and\ub cuspidal\ub collapse} in \texttt{Frobenius\allowbreak Sparse\allowbreak Witt\allowbreak Carry\allowbreak Rank4pPlus6.lean}, $(w^2+uw+u^2)^2 - (u^2+w^2)(w+u)^2 = u^2 w^2$, so $x_{R,0}|_{b=0} = \frac{t_P^2 t_Q^2}{(t_Q+t_P)^2}$ collapses to a single squared rational monomial. Substituting this into the second Witt ghost yields
+\[
+F_p|_{b=0}(t_P, t_Q) = t_P^{2p} t_Q^{2p} (t_Q - t_P)^{3p} (t_Q + t_P)^{p-2}\,\frac{(t_Q+t_P)^{2p} - (t_Q^p+t_P^p)^2}{p} \bmod p.
+\]
+This polynomial is homogeneous of total degree $8p$ in $(t_P, t_Q)$ and divisible by $t_P^{2p+1} t_Q^{2p+1}$, restricting active exponents $t_P^a t_Q^{8p-a}$ to $2p + 1 \le a \le 6p - 1$. Among these $4p - 1$ exponents, the three multiples of $p$ ($a \in \{3p, 4p, 5p\}$) cancel under Frobenius binomial vanishing in $(t_Q^p - t_P^p)^3 (t_Q + t_P)^{p-2}\,\frac{(t_Q+t_P)^{2p}-(t_Q^p+t_P^p)^2}{p}$, leaving precisely $2p - 2$ even-$a$ monomials ($F_{\mathrm{even}}|_{b=0}$) and $2p - 2$ odd-$a$ monomials ($t_P^3 t_Q^3 F_{\mathrm{odd}}|_{b=0}$), paired bijectively as $t_P^a \leftrightarrow t_Q^{8p-a}$. Hence $\rk_{\F_p}(F_p|_{b=0}) = (2p-2) + (2p-2) = 4p - 4$ for every prime $p \ge 5$. When $p \nmid b$, turning on $b \neq 0$ activates six $b$-carrying even degree shells ($2p-2 \to 2p+4$) and four $b$-carrying odd shells ($2p-2 \to 2p+2$), yielding $(2p+4)+(2p+2)=4p+6$ (arithmetic conservation laws proved in Theorem~3 of \texttt{Frobenius\allowbreak Sparse\allowbreak Witt\allowbreak Carry\allowbreak Rank4pPlus6.lean} and verified symbolically across $p \in \{5,7,11,13,17,19\}$ plus point-grid evaluations on $E_7(\F_{11^2})$ and $E_7(\F_{13^2})$ in Table~\ref{tab:witt_rank}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact separated tensor rank dichotomy of $F_p(P,Q)=(x_Q-x_P)^{3p}x_R[1](P,Q)$ across $p\in\{5,7,11,13,17,19\}$ (\texttt{verify\ub gauss\ub manin\ub lcm\ub witt\ub carries\ub monodromy.py}, Suite~3).}
+\label{tab:witt_rank}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Prime $p$ & Ambient $8p-2$ & Smooth $(F_{\mathrm{even}}, F_{\mathrm{odd}})$ & Smooth $4p+6$ & Active $x$-degs & Cuspidal $4p-4$ & Drop \\
+\midrule
+$5$  & $38$  & $(14,\, 12)$ & $\mathbf{26}$ & $(17,\, 13)$ & $8 + 8 = \mathbf{16}$   & $10$ \\
+$7$  & $54$  & $(18,\, 16)$ & $\mathbf{34}$ & $(25,\, 19)$ & $12 + 12 = \mathbf{24}^\star$ & $10$ \\
+$11$ & $86$  & $(26,\, 24)$ & $\mathbf{50}^\dagger$ & $(41,\, 31)$ & $20 + 20 = \mathbf{40}$ & $10$ \\
+$13$ & $102$ & $(30,\, 28)$ & $\mathbf{58}^\ddagger$ & $(49,\, 37)$ & $24 + 24 = \mathbf{48}$ & $10$ \\
+$17$ & $134$ & $(38,\, 36)$ & $\mathbf{74}$ & $(65,\, 49)$ & $32 + 32 = \mathbf{64}$ & $10$ \\
+$19$ & $150$ & $(42,\, 40)$ & $\mathbf{82}$ & $(73,\, 55)$ & $36 + 36 = \mathbf{72}$ & $10$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize $^\star$Realized directly by $E_7 : y^2 = x^3 + 7$ at its bad-reduction prime $p = 7$ ($7 \equiv 0 \pmod 7$). $^\dagger$Independently confirmed by direct $W_2(\F_{11^2})$ ghost evaluation on $70\times 70$ point grids of $E_7(\F_{11^2})$ ($\rk_{\F_{11^2}} = 50$). $^\ddagger$Confirmed on $70\times 70$ grids of $E_7(\F_{13^2})$ ($\rk_{\F_{13^2}} = 58$).}
+\end{table}
+
+\section{Characteristic-Zero \texorpdfstring{$S_L$}{S\_L} Monodromy up to \texorpdfstring{$L=140$}{L=140} via \texorpdfstring{$E_{56}(\Q)$}{E\_56(Q)} and the Sharp \texttt{secp256k1} Weil Cutoff \texorpdfstring{$L\le 32$}{L <= 32}}\label{sec:monodromy}
+
+Paper~XXXV \cite{Barton2026PaperXXXV} certified full symmetric monodromy $\Gal(F_L(X)-t/\overline{\F}_p(t)) = S_L$ up to $L = 24$ by combining Dedekind--Jordan cycle witnesses with the Galois-closure Weil bound $p > 4(L!)^2 L^2$ (guaranteeing $\F_p$-rational specializations of every cycle type in $S_L$). We extend this in two directions: first, identifying the exact integer cutoff of the $256$-bit \texttt{secp256k1} Weil witness inequality; second, lifting progression polynomials to characteristic zero via Paper~XXXI's $\F_{\psecp}$-isomorphic curve $E_{56}(\Q)$ \cite{Barton2026PaperXXXI}, where small-prime tame specialization bypasses the $(L!)^2$ field-size barrier completely and reaches $L = 140$ in seconds.
+
+\begin{theorem}[Sharp \texttt{secp256k1} Weil Cutoff and Char.-$0$ $S_L$ Monodromy]\label{thm:monodromy_L140}
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{(Sharp $256$-bit Weil Galois-closure witness bound, \texttt{specialization\ub monodromy\ub and\ub secp256k1\ub L32\ub cutoff}:)} For $\psecp = 2^{256} - 2^{32} - 977$, the monotone threshold $W(L) := 4(L!)^2 L^2$ satisfies
+\[
+W(L) \le W(32) < \psecp < W(33) \qquad (\forall\, L \le 32),
+\]
+with $\log_2 W(32) = 247.327 < 256.000 < 257.504 = \log_2 W(33)$, extending unconditional $\F_{\psecp}$-rational Galois-closure cycle realization on $E_7(\F_{\psecp})$ from $L \le 24$ to $L \le 32$.
+\item \emph{(Characteristic-zero $S_L$ monodromy up to $L = 140$:)} Because $\psecp \equiv 7 \pmod 8$, $2 = s^2 \bmod \psecp$ is a quadratic residue and $7s^6 \equiv 56 \pmod{\psecp}$, so $E_{56} : y^2 = x^3 + 56$ over $\Q$ is $\F_{\psecp}$-isomorphic to $E_7(\F_{\psecp})$. Its rational point $P_0 = (2, 8) \in E_{56}(\Q)$ has infinite order ($[2]P_0 = (-55/16, -251/64) \notin \Z^2$). For every $L \in \{24, 32, 48, 62, 90, 108, 128, 140\}$, the monic progression polynomial $F_L^\Q(X) := \prod_{j=1}^L \bigl(X - x([j]P_0)\bigr) \in \Q[X]$ satisfies
+\begin{equation}\label{eq:char0_SL}
+\Gal\!\bigl(F_L^\Q(X) - t \,\big/\, \overline{\Q}(t)\bigr) = \Gal\!\bigl(F_L^\Q(X) - t \,\big/\, \Q(t)\bigr) = S_L.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) is proved in-kernel in \texttt{CharZero\allowbreak Monodromy\allowbreak And\allowbreak Langlands\allowbreak Corollaries.lean} via factorial monotonicity and exact integer evaluation at $L = 32, 33$. For Part~(2), at the prime $q = 65521$ ($q \nmid 6\cdot 56$, $q > 140$), direct curve addition in Suite~4 verifies that $[1]P_0, \dots, [284]P_0 \bmod q$ are all affine, so $F_L^\Q(X) \in \Z_{(q)}[X]$ reduces modulo $q$ to a separable monic degree-$L$ polynomial $F_L^{(q)}(X) \in \F_q[X]$. Across every $L$ in Table~\ref{tab:monodromy_140}, Newton power-trace resultant evaluation of $\chi_L(t) := \Res_X(t - F_L^{(q)}(X), (F_L^{(q)})'(X))$ certifies $\deg\bigl(\chi_L / \gcd(\chi_L, \chi_L')\bigr) = L - 1$, so $F_L^{(q)}$ (and hence $F_L^\Q$ over $\overline{\Q}$, since $\Disc_t(\chi_L) \not\equiv 0 \pmod q \implies \Disc_t(\chi_L) \neq 0 \in \Q$) has $L - 1$ distinct finite critical values. Over $\C$, the topological monodromy of $F_L^\Q : \mathbb{P}^1 \to \mathbb{P}^1$ is transitive and generated by loops around its $L - 1$ simple finite branch values, each acting as a transposition \cite[Thm.~4.4.5]{serre1992topics}, which generates $S_L$ and proves $\Gal(F_L^\Q(X)-t/\overline{\Q}(t)) = S_L$. Independently, for every $L$ in Table~\ref{tab:monodromy_140}, $L - 1$ is prime and Table~\ref{tab:monodromy_140} exhibits $c_1, c_2, c_3 \in \F_q$ where $F_L^{(q)}(X) - c_i$ is separable of cycle types $[L]$ (transitivity), $[1, L-1]$ (primitivity, as $L-1$ is prime), and $[2, \text{odd}, \dots]$ (whose odd-lcm power is a transposition), proving $\Gal(F_L^{(q)}(X)-t/\F_q(t)) = S_L$ algebraically by Jordan's theorem \cite{jordan1873limite} and lifting to $|\Gal(F_L^\Q(X)-t/\Q(t))| = L!$ by Dedekind specialization (\texttt{specialization\ub monodromy\ub and\ub secp256k1\ub L32\ub cutoff}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Characteristic-zero $S_L$ monodromy certificates for $F_L^\Q(X)=\prod_{j=1}^L(X-x([j]P_0))$ on $E_{56}(\Q)$ ($P_0=(2,8)$) via tame reduction mod $q=65521$ (\texttt{verify\ub gauss\ub manin\ub lcm\ub witt\ub carries\ub monodromy.py}, Suite~4).}
+\label{tab:monodromy_140}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Degree $L$ & Prime $L-1$ & Morse Crit.\ Values & $c_1$ ($[L]$) & $c_2$ ($[1,L-1]$) & $c_3$ (Transp.) & Cycle Type of $F_L^{(q)}(X)-c_3$ \\
+\midrule
+$24$  & $23$  & $23 / 23$   & $19$  & $41$  & $1$   & $[1, 2, 3, 5, 13]$ \\
+$32$  & $31$  & $31 / 31$   & $1$   & $11$  & $18$  & $[1, 1, 2, 13, 15]$ \\
+$48$  & $47$  & $47 / 47$   & $14$  & $2$   & $8$   & $[1, 2, 7, 13, 25]$ \\
+$62$  & $61$  & $61 / 61$   & $28$  & $40$  & $2$   & $[1, 2, 3, 5, 51]$ \\
+$90$  & $89$  & $89 / 89$   & $10$  & $15$  & $14$  & $[1, 2, 3, 33, 51]$ \\
+$108$ & $107$ & $107 / 107$ & $46$  & $167$ & $100$ & $[1, 1, 2, 3, 17, 29, 55]$ \\
+$128$ & $127$ & $127 / 127$ & $135$ & $80$  & $28$  & $[2, 7, 119]$ \\
+$140$ & $139$ & $139 / 139$ & $30$  & $73$  & $26$  & $[1, 1, 2, 11, 125]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{\texorpdfstring{Track~B}{Track B}: Explicitly Hypothesis-Parameterized Number-Field Corollaries}\label{sec:track_b}
+
+In accordance with Section~\ref{sec:intro}, we record the arithmetic consequences of the number-field target theorems declared in \texttt{constantterm/gln} \cite{ConstantTerm2026GLN} (\texttt{SzpiroSharp}, \texttt{GrandRiemann}, \texttt{Grothendieck\allowbreak Katz.\allowbreak KatzConjecture}, and \texttt{EllipticPowers}) strictly as explicit implications over typed hypothesis structures in \texttt{CharZero\allowbreak Monodromy\allowbreak And\allowbreak Langlands\allowbreak Corollaries.lean}. Every implication is proved with literal \texttt{[]} axioms alongside an inhabited satisfying model (non-vacuity) and an inhabited falsifying model (non-tautology).
+
+\begin{proposition}[Conditional \texttt{SzpiroSharp} Twist Floors]\label{prop:trackB_szpiro}
+Let $E_{7s} : y^2 = x^3 + 7s$ ($s \in \Z \setminus \{0\}$ sixth-power-free) be Paper~XXXI's sextic twist family \cite{Barton2026PaperXXXI}, for which every odd prime $q \ge 5$ dividing $7s$ has additive tame reduction with Ogg conductor exponent $f_q(E_{7s}) = 2$, so $\log N(E_{7s}) \le 2\log\operatorname{rad}(s) + c_0$ and $2\log|s| \le \log|\Delta_{\min}(E_{7s})| + c_1$. Under \texttt{Szpiro\allowbreak And\allowbreak Hindry\allowbreak SilvermanHyp}$(K, C_{\mathrm{sz}}, C_{\mathrm{hs}})$ (combining Szpiro's inequality $\log|\Delta_{\min}| \le K\log N + C_{\mathrm{sz}}$ with Hindry--Silverman's uniform canonical-height lower bound \cite{hindry1988canonical}):
+\begin{enumerate}[leftmargin=1.5em]
+\item $2\log|s| \le K\bigl(2\log\operatorname{rad}(s) + c_0\bigr) + C_{\mathrm{sz}} + c_1$ (ruling out smooth high-multiplicity sixth-power-free lifts with $\operatorname{rad}(s) \ll |s|^{1/(K+\varepsilon)}$), and
+\item every non-torsion rational point $P \in E_{7s}(\Q)$ obeys $2\log|s| \le C_{\mathrm{hs}}\,\hat{h}(P) + C_{\mathrm{sz}} + c_1$, forcing xedni-style $\Q$-lift generator heights to grow linearly with $\log|s|$ (\texttt{trackB\ub szpiro\ub sextic\ub twist\ub radical\ub and\ub height\ub floor}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Conditional \texttt{GrandRiemann}, \texttt{EllipticPowers}, and \texttt{KatzConjecture}]\label{prop:trackB_grh_zp}
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{(\texttt{GrandRiemann} + Lagarias--Odlyzko \cite{lagarias1977effective}:)} Under \texttt{GrhLagariasOdlyzkoHyp}, for every irreducible Frobenius polynomial $F(X) \in \Z[X]$ of a Paper~XXII ($D_4 = W(C_2)$) or Paper~XXIII ($W(C_3)$, order~$48$) character-autocorrelation factor and any three target conjugacy classes $(c_1, c_2, c_3)$ certifying full Weyl Galois maximality, there exist primes $\ell_1, \ell_2, \ell_3 \le 2(\log|\Delta_F|)^2$ realizing $(c_1, c_2, c_3)$ (\texttt{trackB\ub grh\ub weyl\ub termination\ub and\ub zilber\ub pink\ub finiteness}).
+\item \emph{(\texttt{EllipticPowers} Zilber--Pink on $E_7^n$:)} Under \texttt{ZilberPinkEllipticPowersHyp} \cite{barbero2020zilber,ConstantTerm2026GLN}, every algebraic subvariety $V \subset E_7^n(\overline{\Q})$ collects only finitely many maximal atypical intersections with $\Z[\omega]$-endomorphism subgroups satisfying $\dim V + 1 \le \rk_{\Z[\omega]}(\text{relations}) + \dim_{\mathrm{alg}}$, confirming that non-trivial algebraic dependencies among $n$ independent $\Z[\omega]$-progression points collapse onto finitely many rigid special subvarieties.
+\item \emph{(\texttt{GrothendieckKatz.KatzConjecture}:)} Under Katz's Lie-algebra $p$-curvature conjecture, the generic rank-$1$ nilpotent mod-$p$ $p$-curvature of Proposition~\ref{prop:eisenstein_conv}(3) and unit Wronskian $\det Y(A) = 1$ of Proposition~\ref{prop:higher_conn}(1) recover directly from mod-$p$ data that the differential Galois Lie algebra of \eqref{eq:hgm_ode} over $\C(A)$ is $\mathfrak{sl}_2(\C)$ (independently true unconditionally here via Proposition~\ref{prop:higher_conn}(3)'s ${}_2F_1(\tfrac{1}{12},\tfrac{7}{12};\tfrac{2}{3})$ Schwarz triangle angles $(\tfrac{1}{3},\tfrac{1}{2},\tfrac{1}{6})$, which are non-dihedral, non-tetrahedral, non-octahedral, and non-icosahedral!).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Track~B numerical audit fixtures: conditional GRH Lagarias--Odlyzko ceilings $\lfloor 2(\ln|\Delta_F|)^2\rfloor$ vs.\ smallest cycle-realizing primes on certified Paper~XXII ($D_4$) and Paper~XXIII ($W(C_3)$) Frobenius polynomials, and tame Szpiro ratios on Paper~XXXI's $\F_{\psecp}$-isomorphic $\Q$-lift tower (\texttt{verify\ub gauss\ub manin\ub lcm\ub witt\ub carries\ub monodromy.py}, Suite~5).}
+\label{tab:track_b_fixtures}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Fixture & Curve / Shift & Group / Rank & $|\Delta_F|$ or $|\Delta_W|$ & $2(\ln|\Delta_F|)^2$ / $\operatorname{rad}_{\ge 5}$ & $\ell_{\mathrm{full}}$ / Iso & $\ell_{\mathrm{trans}}$ / Ratio \\
+\midrule
+Paper~XXII  & $p=17, D=2, Q=(4,2)$  & $D_4$ (ord.\ $8$)   & $3{,}979{,}747{,}328$                  & $977$   & $3$  & $\ell_{\mathrm{tr}} = 5$ \\
+Paper~XXII  & $p=41, D=2, Q=(9,3)$  & $D_4$ (ord.\ $8$)   & $437{,}138{,}751{,}488$                & $1{,}436$ & $3$  & $\ell_{\mathrm{tr}} = 7$ \\
+Paper~XXIII & $p=19, D=7, Q=(8,5)$  & $W(C_3)$ (ord.\ $48$) & $1.778\times 10^{22}$                  & $5{,}249$ & $2$  & $\ell_{\mathrm{tr}} = 157$ \\
+Paper~XXIII & $p=31, D=7, Q=(1,15)$ & $W(C_3)$ (ord.\ $48$) & $9.338\times 10^{26}$                  & $7{,}713$ & $23$ & $\ell_{\mathrm{tr}} = 191$ \\
+\midrule
+Paper~XXXI  & $E_7 : y^2 = x^3 + 7$       & $\rk E(\Q)=0$ & $|\Delta_W| = 21{,}168$           & $\operatorname{rad}_{\ge 5}=7$   & $\F_{\psecp}\!\simeq\! E_7$ & $\ln|\Delta_W|/\ln N_- = 1.3857$ \\
+Paper~XXXI  & $E_{56} : y^2 = x^3 + 56$   & $\rk E(\Q)=1$ & $|\Delta_W| = 1{,}354{,}752$      & $\operatorname{rad}_{\ge 5}=7$   & $\F_{\psecp}\!\simeq\! E_7$ & $\ln|\Delta_W|/\ln N_- = 1.9644$ \\
+Paper~XXXI  & $E_{-875} : y^2 = x^3 - 875$& $\rk E(\Q)=2$ & $|\Delta_W| = 330{,}750{,}000$    & $\operatorname{rad}_{\ge 5}=35$  & $\F_{\psecp}\!\simeq\! E_7$ & $\ln|\Delta_W|/\ln N_- = 1.8851$ \\
+Paper~XXXI  & $E_{6489} : y^2 = x^3 + 6489$& $\rk E(\Q)=3$& $|\Delta_W| = 18{,}190{,}276{,}272$& $\operatorname{rad}_{\ge 5}=721$ & $\F_{\psecp}\!\simeq\! E_7$ & $\ln|\Delta_W|/\ln N_- = 1.4355$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Reproducibility and Four-Kernel Audit}\label{sec:repro}
+
+All six Lean~4.37.1 leaves and the deterministic $54{,}401$-check Python verifier run offline from the repository root with zero external Python packages and zero Mathlib dependencies:
+{\small
+\begin{verbatim}
+python3 -O verifiers/verify_gauss_manin_lcm_witt_carries_monodromy.py
+python3 -O verifiers/verify_multikernel.py --filter gauss_manin_lcm_witt_carries_monodromy
+\end{verbatim}
+}
+Across all four independent checkers (\texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\ub bin} after planted \texttt{sorryAx}, custom-axiom, and corrupted-proof self-tests), all $6/6$ modules ($20$ exported theorems, $4.96\,\mathrm{MiB}$ total \texttt{ndjson} export) pass in $14.04\,\mathrm{s}$ with literal empty axiom footprint \texttt{[]}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

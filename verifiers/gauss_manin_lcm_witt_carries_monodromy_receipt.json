@@ -1,0 +1,401 @@
+{
+  "paper": "Paper XLI: Higher Connections, All-Order Legendre-Christol lcm(1, ..., k) Picard-Fuchs Denominators, Witt-Gauss Carry Rank Dichotomy, Characteristic-Zero S_L Monodromy up to L = 140, and Hypothesis-Typed Langlands Corollaries",
+  "all_passed": true,
+  "checks_passed": 54401,
+  "timings_sec": {
+    "suite_1_hgm_lcm_denominators": 1.054,
+    "suite_2_eisenstein_pcurvature_transcendence": 1.189,
+    "suite_3_witt_gauss_and_carry_rank_dichotomy": 6.711,
+    "suite_4_char0_monodromy_up_to_L140": 100.69,
+    "suite_5_track_b_langlands_fixtures": 0.089,
+    "total_sec": 109.733
+  },
+  "suite_1_hgm_lcm_denominators": {
+    "taylor_order_N": 650,
+    "wronskian_unit_order_checked": 120,
+    "primes_audited": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "max_minus_vp_Ck_up_to_650": {
+      "5": 2,
+      "7": 3,
+      "11": 1,
+      "13": 2,
+      "17": 1,
+      "19": 2,
+      "23": 1
+    },
+    "supersingular_p5_log_exponent_at_650": 4,
+    "supersingular_p5_realized_max_pole": 2,
+    "global_polynomial_lcm_order_checked": 120
+  },
+  "suite_2_eisenstein_pcurvature_transcendence": {
+    "primes_tested_count": 23,
+    "prime_range": [
+      5,
+      97
+    ],
+    "ordinary_primes_nonzero": 11,
+    "supersingular_primes_nonzero": 12,
+    "sample_entry_degrees": {
+      "5": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "7": [
+        2,
+        0,
+        4,
+        2
+      ],
+      "11": [
+        4,
+        2,
+        6,
+        4
+      ],
+      "13": [
+        5,
+        6,
+        4,
+        5
+      ],
+      "17": [
+        7,
+        8,
+        6,
+        7
+      ],
+      "19": [
+        8,
+        6,
+        10,
+        8
+      ]
+    }
+  },
+  "suite_3_witt_gauss_and_carry_rank_dichotomy": {
+    "witt_gauss_ultrametric_checks": 120,
+    "truncated_log_curve_carry_points_verified": 214,
+    "frobenius_sparse_rank_dichotomy": [
+      {
+        "p": 5,
+        "riemann_roch_ambient": 38,
+        "smooth_even_rank": 14,
+        "smooth_odd_rank": 12,
+        "smooth_total_rank": 26,
+        "smooth_active_x_degrees": [
+          17,
+          13
+        ],
+        "cuspidal_even_rank": 8,
+        "cuspidal_odd_rank": 8,
+        "cuspidal_total_rank": 16,
+        "degeneration_drop": 10
+      },
+      {
+        "p": 7,
+        "riemann_roch_ambient": 54,
+        "smooth_even_rank": 18,
+        "smooth_odd_rank": 16,
+        "smooth_total_rank": 34,
+        "smooth_active_x_degrees": [
+          25,
+          19
+        ],
+        "cuspidal_even_rank": 12,
+        "cuspidal_odd_rank": 12,
+        "cuspidal_total_rank": 24,
+        "degeneration_drop": 10
+      },
+      {
+        "p": 11,
+        "riemann_roch_ambient": 86,
+        "smooth_even_rank": 26,
+        "smooth_odd_rank": 24,
+        "smooth_total_rank": 50,
+        "smooth_active_x_degrees": [
+          41,
+          31
+        ],
+        "cuspidal_even_rank": 20,
+        "cuspidal_odd_rank": 20,
+        "cuspidal_total_rank": 40,
+        "degeneration_drop": 10
+      },
+      {
+        "p": 13,
+        "riemann_roch_ambient": 102,
+        "smooth_even_rank": 30,
+        "smooth_odd_rank": 28,
+        "smooth_total_rank": 58,
+        "smooth_active_x_degrees": [
+          49,
+          37
+        ],
+        "cuspidal_even_rank": 24,
+        "cuspidal_odd_rank": 24,
+        "cuspidal_total_rank": 48,
+        "degeneration_drop": 10
+      },
+      {
+        "p": 17,
+        "riemann_roch_ambient": 134,
+        "smooth_even_rank": 38,
+        "smooth_odd_rank": 36,
+        "smooth_total_rank": 74,
+        "smooth_active_x_degrees": [
+          65,
+          49
+        ],
+        "cuspidal_even_rank": 32,
+        "cuspidal_odd_rank": 32,
+        "cuspidal_total_rank": 64,
+        "degeneration_drop": 10
+      },
+      {
+        "p": 19,
+        "riemann_roch_ambient": 150,
+        "smooth_even_rank": 42,
+        "smooth_odd_rank": 40,
+        "smooth_total_rank": 82,
+        "smooth_active_x_degrees": [
+          73,
+          55
+        ],
+        "cuspidal_even_rank": 36,
+        "cuspidal_odd_rank": 36,
+        "cuspidal_total_rank": 72,
+        "degeneration_drop": 10
+      }
+    ],
+    "fp2_point_grid_ranks": {
+      "E_7(F_11^2)": 50,
+      "E_7(F_13^2)": 58
+    }
+  },
+  "suite_4_char0_monodromy_up_to_L140": {
+    "secp256k1_weil_L32_bits": 247.327,
+    "secp256k1_p_bits": 256.0,
+    "secp256k1_weil_L33_bits": 257.504,
+    "e56_isomorphic_to_e7_over_Fp256": true,
+    "specialization_prime_q": 65521,
+    "certified_char0_SL_degrees": [
+      {
+        "L": 24,
+        "L_minus_1_prime": 23,
+        "morse_critical_values": "23/23",
+        "W1_c": 19,
+        "W2_c": 41,
+        "W3_c": 1,
+        "W3_cycle_type": [
+          1,
+          2,
+          3,
+          5,
+          13
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_24"
+      },
+      {
+        "L": 32,
+        "L_minus_1_prime": 31,
+        "morse_critical_values": "31/31",
+        "W1_c": 1,
+        "W2_c": 11,
+        "W3_c": 18,
+        "W3_cycle_type": [
+          1,
+          1,
+          2,
+          13,
+          15
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_32"
+      },
+      {
+        "L": 48,
+        "L_minus_1_prime": 47,
+        "morse_critical_values": "47/47",
+        "W1_c": 14,
+        "W2_c": 2,
+        "W3_c": 8,
+        "W3_cycle_type": [
+          1,
+          2,
+          7,
+          13,
+          25
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_48"
+      },
+      {
+        "L": 62,
+        "L_minus_1_prime": 61,
+        "morse_critical_values": "61/61",
+        "W1_c": 28,
+        "W2_c": 40,
+        "W3_c": 2,
+        "W3_cycle_type": [
+          1,
+          2,
+          3,
+          5,
+          51
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_62"
+      },
+      {
+        "L": 90,
+        "L_minus_1_prime": 89,
+        "morse_critical_values": "89/89",
+        "W1_c": 10,
+        "W2_c": 15,
+        "W3_c": 14,
+        "W3_cycle_type": [
+          1,
+          2,
+          3,
+          33,
+          51
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_90"
+      },
+      {
+        "L": 108,
+        "L_minus_1_prime": 107,
+        "morse_critical_values": "107/107",
+        "W1_c": 46,
+        "W2_c": 167,
+        "W3_c": 100,
+        "W3_cycle_type": [
+          1,
+          1,
+          2,
+          3,
+          17,
+          29,
+          55
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_108"
+      },
+      {
+        "L": 128,
+        "L_minus_1_prime": 127,
+        "morse_critical_values": "127/127",
+        "W1_c": 135,
+        "W2_c": 80,
+        "W3_c": 28,
+        "W3_cycle_type": [
+          2,
+          7,
+          119
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_128"
+      },
+      {
+        "L": 140,
+        "L_minus_1_prime": 139,
+        "morse_critical_values": "139/139",
+        "W1_c": 30,
+        "W2_c": 73,
+        "W3_c": 26,
+        "W3_cycle_type": [
+          1,
+          1,
+          2,
+          11,
+          125
+        ],
+        "galois_over_Qbar_t_and_Q_t": "S_140"
+      }
+    ],
+    "ritt_imprimitive_controls": {
+      "x16_minus_1_morse": 1,
+      "chebyshev_T16_morse": 2
+    }
+  },
+  "suite_5_track_b_langlands_fixtures": {
+    "track_b_scope": "Explicitly hypothesis-parameterized corollaries (GrandRiemann, SzpiroSharp, EllipticPowers)",
+    "grh_weyl_galois_fixtures": [
+      {
+        "paper": "XXII",
+        "group": "D_4 = W(C_2)",
+        "curve_shift": "p=17, D=2, Q=(4,2)",
+        "abs_poly_disc": 3979747328,
+        "grh_lagarias_odlyzko_2_ln2_disc": 977,
+        "smallest_full_cycle_prime": 3,
+        "smallest_transposition_prime": 5
+      },
+      {
+        "paper": "XXII",
+        "group": "D_4 = W(C_2)",
+        "curve_shift": "p=41, D=2, Q=(9,3)",
+        "abs_poly_disc": 437138751488,
+        "grh_lagarias_odlyzko_2_ln2_disc": 1436,
+        "smallest_full_cycle_prime": 3,
+        "smallest_transposition_prime": 7
+      },
+      {
+        "paper": "XXIII",
+        "group": "W(C_3) (order 48)",
+        "curve_shift": "p=19, D=7, Q=(8,5)",
+        "abs_poly_disc": 17775292688817496649019,
+        "grh_lagarias_odlyzko_2_ln2_disc": 5249,
+        "smallest_full_cycle_prime": 2,
+        "smallest_transposition_prime": 157
+      },
+      {
+        "paper": "XXIII",
+        "group": "W(C_3) (order 48)",
+        "curve_shift": "p=31, D=7, Q=(1,15)",
+        "abs_poly_disc": 933823383502123820364721920,
+        "grh_lagarias_odlyzko_2_ln2_disc": 7713,
+        "smallest_full_cycle_prime": 23,
+        "smallest_transposition_prime": 191
+      }
+    ],
+    "szpiro_sextic_twist_tower": [
+      {
+        "b": 7,
+        "mordell_weil_rank_Q": 0,
+        "fp256_isomorphic_to_E7": true,
+        "abs_weierstrass_disc": 21168,
+        "tame_ge5_radical": 7,
+        "szpiro_ratio_against_tame_conductor_floor": 1.3857
+      },
+      {
+        "b": 56,
+        "mordell_weil_rank_Q": 1,
+        "fp256_isomorphic_to_E7": true,
+        "abs_weierstrass_disc": 1354752,
+        "tame_ge5_radical": 7,
+        "szpiro_ratio_against_tame_conductor_floor": 1.9644
+      },
+      {
+        "b": -875,
+        "mordell_weil_rank_Q": 2,
+        "fp256_isomorphic_to_E7": true,
+        "abs_weierstrass_disc": 330750000,
+        "tame_ge5_radical": 35,
+        "szpiro_ratio_against_tame_conductor_floor": 1.8851
+      },
+      {
+        "b": 6489,
+        "mordell_weil_rank_Q": 3,
+        "fp256_isomorphic_to_E7": true,
+        "abs_weierstrass_disc": 18190276272,
+        "tame_ge5_radical": 721,
+        "szpiro_ratio_against_tame_conductor_floor": 1.4355
+      }
+    ]
+  }
+}
