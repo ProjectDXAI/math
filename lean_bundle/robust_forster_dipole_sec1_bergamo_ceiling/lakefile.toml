@@ -1,0 +1,10 @@
+name = "RobustForsterDipoleBergamo"
+version = "0.1.0"
+defaultTargets = ["RobustForsterDipoleBergamo"]
+
+[[require]]
+name = "TrevIuEffectiveQuarterTower"
+path = "../trev_iu_effective_quarter_tower"
+
+[[lean_lib]]
+name = "RobustForsterDipoleBergamo"

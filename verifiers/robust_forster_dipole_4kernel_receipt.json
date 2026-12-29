@@ -1,0 +1,97 @@
+{
+  "milestone": "paper44_robust_forster_dipole_sec1_bergamo_ceiling",
+  "status": "PASS",
+  "lean_file": "lean_bundle/robust_forster_dipole_sec1_bergamo_ceiling/RobustForsterDipoleBergamo.lean",
+  "transitive_companion_packages": [
+    "OffDiagonalMatroidFiltration",
+    "TrevIuEffectiveQuarterTower",
+    "RobustForsterDipoleBergamo"
+  ],
+  "lines": 744,
+  "total_active_loc": 578,
+  "max_leaf_active_loc": 172,
+  "leaf_modules_count": 6,
+  "modular_files": [
+    {
+      "file": "BergamoHigherMomentCeiling.lean",
+      "total_lines": 154,
+      "active_loc": 122
+    },
+    {
+      "file": "BulgaruDipoleFrozenSec1.lean",
+      "total_lines": 123,
+      "active_loc": 93
+    },
+    {
+      "file": "ConcreteHybridRigidityMilestones.lean",
+      "total_lines": 42,
+      "active_loc": 22
+    },
+    {
+      "file": "GrandRobustDipoleBergamoCertificate.lean",
+      "total_lines": 54,
+      "active_loc": 36
+    },
+    {
+      "file": "WerbyRigidityAndQuarterLift.lean",
+      "total_lines": 158,
+      "active_loc": 133
+    },
+    {
+      "file": "WerbyRobustForsterCore.lean",
+      "total_lines": 213,
+      "active_loc": 172
+    }
+  ],
+  "exported_theorems_count": 10,
+  "exported_theorems": [
+    "RobustForsterDipoleBergamo.bergamo_fixed_domain_higher_moment_ceiling_le_1_4",
+    "RobustForsterDipoleBergamo.werby_mblock_multilinear_escape_and_unified_quarter_ceiling",
+    "RobustForsterDipoleBergamo.bulgaru_dipole_2L_shift_frozen_sec1_logfree_srank_and_mc",
+    "RobustForsterDipoleBergamo.frozen_sec1_boolean_halfplane_werby_hybrid_and_rigidity",
+    "RobustForsterDipoleBergamo.concrete_effective_hybrid_rigidity_milestones",
+    "RobustForsterDipoleBergamo.grand_robust_forster_dipole_bergamo_certificate",
+    "RobustForsterDipoleBergamo.werby_sign_matrix_rigidity_general_and_hadamard",
+    "RobustForsterDipoleBergamo.effective_all_r_hybrid_and_rigidity_tower",
+    "RobustForsterDipoleBergamo.werby_robust_forster_linear_loss_dual_certificate",
+    "RobustForsterDipoleBergamo.werby_endpoint_strict_positivity_and_crossover_27_32"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 12320010,
+  "kernels": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 65.404
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 2.71
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 1.763
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 13.638
+    }
+  },
+  "planted_faults": {
+    "passed": 5,
+    "total": 5,
+    "seconds": 1.527,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche": true,
+      "fault5_false_bergamo_p2_ceiling_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 87.441
+}
