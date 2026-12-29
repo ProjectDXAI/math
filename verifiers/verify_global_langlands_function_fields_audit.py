@@ -37,6 +37,7 @@ import time
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CERT_PATH = REPO_ROOT / "certificates" / "liuxiv_2611_0006_prop_9_21_certificate.json"
 DAG_CERT_PATH = REPO_ROOT / "certificates" / "liuxiv_2612_0205_theorem_dag.json"
+V2_DAG_CERT_PATH = REPO_ROOT / "certificates" / "liuxiv_2612_0205v2_dag.json"
 RECEIPT_PATH = Path(__file__).resolve().parent / "global_langlands_function_fields_audit_receipt.json"
 
 RESULTS: dict[str, object] = {
@@ -649,6 +650,201 @@ def verify_monograph_483_dag_and_companion_flagships() -> dict[str, object]:
     }
 
 
+# ---------------------------------------------------------------- 7. 2612.0205v2 204-DAG, Lemma 11.1 & Lemma 10.12
+def verify_v2_monograph_204_dag_and_part3_chern_scalars() -> dict[str, object]:
+    v2 = json.loads(V2_DAG_CERT_PATH.read_text(encoding="utf-8"))
+    nodes = v2["nodes"]
+    check(v2["total_pages"] == 396 and v2["total_sections"] == 25, "v2 metadata 396 pages, 25 sections")
+    check(len(nodes) == 204, f"Expected 204 declarations in v2, got {len(nodes)}")
+    edge_count = sum(len(nd["deps"]) for nd in nodes)
+    check(edge_count == 669, f"Expected 669 directed proof/setup edges in v2, got {edge_count}")
+
+    # Contiguous numbering across all 25 sections and strict topological acyclicity
+    by_sec: dict[int, list[int]] = {}
+    idx_by_lbl: dict[str, int] = {}
+    for nd in nodes:
+        u = int(nd["idx"])
+        idx_by_lbl[str(nd["label"])] = u
+        by_sec.setdefault(int(nd["section"]), []).append(int(nd["number"]))
+        for v in nd["deps"]:
+            check(0 <= int(v) < u, f"v2 topological violation at {nd['label']}: {v} >= {u}")
+    check(sorted(by_sec.keys()) == list(range(1, 26)), "v2 covers all 25 sections")
+    for s_no, nums in by_sec.items():
+        s_sorted = sorted(nums)
+        check(s_sorted == list(range(1, len(s_sorted) + 1)), f"v2 section {s_no} numbering contiguous")
+
+    check(idx_by_lbl["1.3"] == 202 and idx_by_lbl["1.2"] == 203, "v2 Theorems 1.3 and 1.2 sit at indices 202, 203")
+    deps_25_6 = {nodes[v]["label"] for v in nodes[idx_by_lbl["25.6"]]["deps"]}
+    check(
+        {"2.1", "5.5", "5.10", "6.4", "6.6", "9.9", "25.5"}.issubset(deps_25_6),
+        f"v2 Theorem 25.6 simple-type dispatch completeness: {deps_25_6}",
+    )
+    deps_1_3 = {nodes[v]["label"] for v in nodes[idx_by_lbl["1.3"]]["deps"]}
+    deps_1_2 = {nodes[v]["label"] for v in nodes[idx_by_lbl["1.2"]]["deps"]}
+    check({"2.1", "3.8", "25.6"}.issubset(deps_1_3), f"v2 Theorem 1.3 proof spine: {deps_1_3}")
+    check({"1.3", "2.4", "2.5"}.issubset(deps_1_2), f"v2 Theorem 1.2 proof spine: {deps_1_2}")
+
+    adj_map = {int(nd["idx"]): list(nd["deps"]) for nd in nodes}
+    vis: set[int] = set()
+    stack = [idx_by_lbl["1.2"]]
+    while stack:
+        cur = stack.pop()
+        if cur not in vis:
+            vis.add(cur)
+            stack.extend(adj_map[cur])
+    unreach_lbls = sorted(nodes[i]["label"] for i in range(len(nodes)) if i not in vis)
+    check(len(vis) == 201, f"Expected 201/204 reachable declarations from Theorem 1.2, got {len(vis)}")
+    check(
+        unreach_lbls == ["1.1", "18.3", "25.4"],
+        f"Expected unreached set ['1.1', '18.3', '25.4'] (Conjecture, Remark, Example), got {unreach_lbls}",
+    )
+
+    # Lemma 11.1 (2*kappa = 2*rho^vee + zeta) & Lemma 10.12 (m! * prod_{beta in Phi} (2 * ht(beta)) != 0 in Q_l)
+    # Cartan convention C[i][j] = <alpha_i, alpha_j^vee>
+    specs = {
+        "G2": ([[2, -1], [-3, 2]], []),
+        "F4": ([[2, -1, 0, 0], [-1, 2, -2, 0], [0, -1, 2, -1], [0, 0, -1, 2]], []),
+        "D4": ([[2, -1, 0, 0], [-1, 2, -1, -1], [0, -1, 2, 0], [0, -1, 0, 2]], [0, 2, 3]),
+        "E6": (
+            [
+                [2, 0, -1, 0, 0, 0],
+                [0, 2, 0, -1, 0, 0],
+                [-1, 0, 2, -1, 0, 0],
+                [0, -1, -1, 2, -1, 0],
+                [0, 0, 0, -1, 2, -1],
+                [0, 0, 0, 0, -1, 2],
+            ],
+            [0, 5],
+        ),
+        "E7": (
+            [
+                [2, 0, -1, 0, 0, 0, 0],
+                [0, 2, 0, -1, 0, 0, 0],
+                [-1, 0, 2, -1, 0, 0, 0],
+                [0, -1, -1, 2, -1, 0, 0],
+                [0, 0, 0, -1, 2, -1, 0],
+                [0, 0, 0, 0, -1, 2, -1],
+                [0, 0, 0, 0, 0, -1, 2],
+            ],
+            [6],
+        ),
+        "E8": (
+            [
+                [2, 0, -1, 0, 0, 0, 0, 0],
+                [0, 2, 0, -1, 0, 0, 0, 0],
+                [-1, 0, 2, -1, 0, 0, 0, 0],
+                [0, -1, -1, 2, -1, 0, 0, 0],
+                [0, 0, 0, -1, 2, -1, 0, 0],
+                [0, 0, 0, 0, -1, 2, -1, 0],
+                [0, 0, 0, 0, 0, -1, 2, -1],
+                [0, 0, 0, 0, 0, 0, -1, 2],
+            ],
+            [],
+        ),
+    }
+    expected_n_zeta = {
+        "G2": ([], []),
+        "F4": ([], []),
+        "D4": ([3, 3, 3], [0, 0, 0]),
+        "E6": ([8, 8], [0, 0]),
+        "E7": ([14], [1]),
+        "E8": ([], []),
+    }
+    chern_log2_summary: dict[str, dict[str, object]] = {}
+
+    for name, (cartan, m_nodes) in specs.items():
+        rk = len(cartan)
+        # Generate positive roots in simple-root coordinates using C[i][j] = <alpha_i, alpha_j^vee>:
+        # s_j(sum c_i alpha_i) = sum c_i alpha_i - (sum_i c_i C[i][j]) alpha_j
+        simple = [tuple(int(i == j) for j in range(rk)) for i in range(rk)]
+        roots = set(simple)
+        todo = list(simple)
+        while todo:
+            cur = todo.pop()
+            for j in range(rk):
+                pair_val = sum(cur[i] * cartan[i][j] for i in range(rk))
+                nxt = tuple(cur[k] - (pair_val if k == j else 0) for k in range(rk))
+                if nxt not in roots:
+                    roots.add(nxt)
+                    todo.append(nxt)
+        pos_roots = sorted(rt for rt in roots if min(rt) >= 0)
+
+        # Generate positive coroots using transpose C^T[j][i] = <alpha_i, alpha_j^vee>
+        coroots = set(simple)
+        todo_c = list(simple)
+        while todo_c:
+            cur = todo_c.pop()
+            for i in range(rk):
+                pair_val = sum(cartan[i][j] * cur[j] for j in range(rk))
+                nxt = tuple(cur[k] - (pair_val if k == i else 0) for k in range(rk))
+                if nxt not in coroots:
+                    coroots.add(nxt)
+                    todo_c.append(nxt)
+        pos_coroots = sorted(cr for cr in coroots if min(cr) >= 0)
+        two_rho_vee = [sum(cr[j] for cr in pos_coroots) for j in range(rk)]
+
+        # Check <alpha_i, 2*rho^vee> == 2 for every simple root alpha_i
+        for i in range(rk):
+            pair_2rho = sum(cartan[i][j] * two_rho_vee[j] for j in range(rk))
+            check(pair_2rho == 2, f"{name} <alpha_{i}, 2*rho^vee> == 2 (got {pair_2rho})")
+
+        # Lemma 11.1(2)-(3): n_i = ceil(<omega_i, rho^vee>) = (two_rho_vee[i] + 1) // 2, zeta_i = 2*n_i - two_rho_vee[i]
+        n_vals = [(two_rho_vee[i] + 1) // 2 for i in m_nodes]
+        zeta_vals = [2 * n_v - two_rho_vee[i] for n_v, i in zip(n_vals, m_nodes)]
+        check(
+            (n_vals, zeta_vals) == expected_n_zeta[name],
+            f"Lemma 11.1 ({name}) (n_i, zeta_i): got {(n_vals, zeta_vals)}, expected {expected_n_zeta[name]}",
+        )
+        # Check <chi_i, 2*kappa> == 0 where 2*kappa = 2*rho^vee + zeta and chi_i = (omega_i - n_i alpha_i, eps_i):
+        # <omega_i - n_i alpha_i, 2*rho^vee> + <eps_i, zeta> = two_rho_vee[i] - 2*n_i + zeta_i == 0!
+        for idx_m, i in enumerate(m_nodes):
+            chi_pair = two_rho_vee[i] - 2 * n_vals[idx_m] + zeta_vals[idx_m]
+            check(chi_pair == 0, f"Lemma 11.1 ({name}) <chi_{i}, 2*rho^vee + zeta> == 0")
+
+        # Primitivity of every coroot in X_*(T_G) (hence in X_*(T_J) since X_*(T_J)/X_*(T_G) is torsion-free)
+        for cr in coroots:
+            g_cr = 0
+            for c_val in cr:
+                g_cr = gcd(g_cr, abs(c_val))
+            check(g_cr == 1, f"Lemma 11.1(1) ({name}) coroot {cr} primitive")
+
+        # Lemma 10.12(3): m = |Phi| = 2*|Phi^+|, scalar e = m! * prod_{beta in Phi} (2 * ht(beta)) != 0 in Q_l
+        m_roots = 2 * len(pos_roots)
+        pos_heights = [sum(rt) for rt in pos_roots]
+        check(min(pos_heights) == 1, f"{name} min positive root height == 1")
+        half_prod = 1
+        for h_val in pos_heights:
+            half_prod *= 2 * h_val
+        sign_e = -1 if (len(pos_roots) % 2 == 1) else 1
+        fact_m = 1
+        for k in range(2, m_roots + 1):
+            fact_m *= k
+        scalar_mag = fact_m * half_prod * half_prod
+        check(scalar_mag > 0, f"Lemma 10.12 ({name}) |e| > 0 in characteristic-zero Q_l")
+        chern_log2_summary[name] = {
+            "m_roots": m_roots,
+            "max_height": max(pos_heights),
+            "two_rho_vee": two_rho_vee,
+            "n_i": n_vals,
+            "zeta": zeta_vals,
+            "sign": sign_e,
+            "scalar_digits": len(str(scalar_mag)),
+        }
+
+    # Proposition 12.8 Step 7 degree comparison: if k1 <= k2, then {k1, k2 + 1} has size >= 2 (k1 < k2 + 1)
+    for k1 in range(-5, 6):
+        for k2 in range(k1, 6):
+            check(k1 < k2 + 1, "Proposition 12.8 Step 7 cohomological 2-degree span")
+
+    return {
+        "v2_total_declarations": len(nodes),
+        "v2_total_edges": edge_count,
+        "v2_reachable_from_1_2": len(vis),
+        "v2_unreached_non_load_bearing": unreach_lbls,
+        "part3_groups_verified": chern_log2_summary,
+    }
+
+
 def main() -> int:
     t0 = time.perf_counter()
     sections = RESULTS["sections"]
@@ -659,6 +855,7 @@ def main() -> int:
     sections["lomeli_u2_and_abundance_cor_11_2"] = verify_lomeli_u2_and_abundance_cor_11_2()
     sections["prop_9_21_exact_certificate"] = verify_2611_0006_prop_9_21()
     sections["monograph_483_dag_and_companion_flagships"] = verify_monograph_483_dag_and_companion_flagships()
+    sections["v2_monograph_204_dag_and_part3_chern_scalars"] = verify_v2_monograph_204_dag_and_part3_chern_scalars()
 
     elapsed = round(time.perf_counter() - t0, 3)
     RESULTS["elapsed_sec"] = elapsed

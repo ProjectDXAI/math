@@ -169,10 +169,131 @@
       "dag_orphaned_41_to_45_11": 67,
       "fletcher_x46_volume": "1/420",
       "fletcher_m3_sharp": 27
+    },
+    "v2_monograph_204_dag_and_part3_chern_scalars": {
+      "v2_total_declarations": 204,
+      "v2_total_edges": 669,
+      "v2_reachable_from_1_2": 201,
+      "v2_unreached_non_load_bearing": [
+        "1.1",
+        "18.3",
+        "25.4"
+      ],
+      "part3_groups_verified": {
+        "G2": {
+          "m_roots": 12,
+          "max_height": 5,
+          "two_rho_vee": [
+            6,
+            10
+          ],
+          "n_i": [],
+          "zeta": [],
+          "sign": 1,
+          "scalar_digits": 17
+        },
+        "F4": {
+          "m_roots": 48,
+          "max_height": 11,
+          "two_rho_vee": [
+            22,
+            42,
+            30,
+            16
+          ],
+          "n_i": [],
+          "zeta": [],
+          "sign": 1,
+          "scalar_digits": 103
+        },
+        "D4": {
+          "m_roots": 24,
+          "max_height": 5,
+          "two_rho_vee": [
+            6,
+            10,
+            6,
+            6
+          ],
+          "n_i": [
+            3,
+            3,
+            3
+          ],
+          "zeta": [
+            0,
+            0,
+            0
+          ],
+          "sign": 1,
+          "scalar_digits": 39
+        },
+        "E6": {
+          "m_roots": 72,
+          "max_height": 11,
+          "two_rho_vee": [
+            16,
+            22,
+            30,
+            42,
+            30,
+            16
+          ],
+          "n_i": [
+            8,
+            8
+          ],
+          "zeta": [
+            0,
+            0
+          ],
+          "sign": 1,
+          "scalar_digits": 165
+        },
+        "E7": {
+          "m_roots": 126,
+          "max_height": 17,
+          "two_rho_vee": [
+            34,
+            49,
+            66,
+            96,
+            75,
+            52,
+            27
+          ],
+          "n_i": [
+            14
+          ],
+          "zeta": [
+            1
+          ],
+          "sign": -1,
+          "scalar_digits": 336
+        },
+        "E8": {
+          "m_roots": 240,
+          "max_height": 29,
+          "two_rho_vee": [
+            92,
+            136,
+            182,
+            270,
+            220,
+            168,
+            114,
+            58
+          ],
+          "n_i": [],
+          "zeta": [],
+          "sign": 1,
+          "scalar_digits": 754
+        }
+      }
     }
   },
   "failures": [],
-  "check_count": 60050,
-  "elapsed_sec": 3.7,
+  "check_count": 61397,
+  "elapsed_sec": 11.893,
   "status": "PASS"
 }

@@ -1,0 +1,2911 @@
+{
+  "source_preprint": "liuxiv:2612.0205v2",
+  "note": "Structural 204-declaration proof-completion citation DAG across Sections 1 to 25 (zero copyrighted text).",
+  "total_pages": 396,
+  "total_sections": 25,
+  "total_declarations": 204,
+  "total_edges": 669,
+  "proof_forward_violations": 0,
+  "theorem_1_3_idx": 202,
+  "theorem_1_2_idx": 203,
+  "reachable_from_1_2": 201,
+  "kind_counts": {
+    "Claim": 14,
+    "Conjecture": 1,
+    "Construction": 12,
+    "Construction-Proposition": 1,
+    "Corollary": 3,
+    "Definition": 5,
+    "Definition-Lemma": 1,
+    "Definition-Proposition": 1,
+    "Example": 1,
+    "Lemma": 62,
+    "Proposition": 63,
+    "Remark": 1,
+    "Set-up": 28,
+    "Theorem": 11
+  },
+  "nodes": [
+    {
+      "idx": 0,
+      "label": "1.1",
+      "section": 1,
+      "number": 1,
+      "kind": "Conjecture",
+      "start_page": 2,
+      "complete_page": 3,
+      "deps": []
+    },
+    {
+      "idx": 1,
+      "label": "2.1",
+      "section": 2,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 7,
+      "complete_page": 10,
+      "deps": []
+    },
+    {
+      "idx": 2,
+      "label": "2.2",
+      "section": 2,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 10,
+      "complete_page": 11,
+      "deps": []
+    },
+    {
+      "idx": 3,
+      "label": "2.3",
+      "section": 2,
+      "number": 3,
+      "kind": "Lemma",
+      "start_page": 11,
+      "complete_page": 13,
+      "deps": []
+    },
+    {
+      "idx": 4,
+      "label": "2.4",
+      "section": 2,
+      "number": 4,
+      "kind": "Proposition",
+      "start_page": 13,
+      "complete_page": 15,
+      "deps": [
+        1,
+        3
+      ]
+    },
+    {
+      "idx": 5,
+      "label": "2.5",
+      "section": 2,
+      "number": 5,
+      "kind": "Proposition",
+      "start_page": 15,
+      "complete_page": 16,
+      "deps": [
+        1
+      ]
+    },
+    {
+      "idx": 6,
+      "label": "2.6",
+      "section": 2,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 16,
+      "complete_page": 17,
+      "deps": [
+        1,
+        2
+      ]
+    },
+    {
+      "idx": 7,
+      "label": "2.7",
+      "section": 2,
+      "number": 7,
+      "kind": "Proposition",
+      "start_page": 17,
+      "complete_page": 18,
+      "deps": [
+        1
+      ]
+    },
+    {
+      "idx": 8,
+      "label": "3.1",
+      "section": 3,
+      "number": 1,
+      "kind": "Lemma",
+      "start_page": 18,
+      "complete_page": 19,
+      "deps": [
+        3
+      ]
+    },
+    {
+      "idx": 9,
+      "label": "3.2",
+      "section": 3,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 19,
+      "complete_page": 20,
+      "deps": [
+        1
+      ]
+    },
+    {
+      "idx": 10,
+      "label": "3.4",
+      "section": 3,
+      "number": 4,
+      "kind": "Claim",
+      "start_page": 23,
+      "complete_page": 23,
+      "deps": []
+    },
+    {
+      "idx": 11,
+      "label": "3.5",
+      "section": 3,
+      "number": 5,
+      "kind": "Claim",
+      "start_page": 24,
+      "complete_page": 24,
+      "deps": [
+        1,
+        10
+      ]
+    },
+    {
+      "idx": 12,
+      "label": "3.6",
+      "section": 3,
+      "number": 6,
+      "kind": "Claim",
+      "start_page": 25,
+      "complete_page": 25,
+      "deps": []
+    },
+    {
+      "idx": 13,
+      "label": "3.3",
+      "section": 3,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 20,
+      "complete_page": 27,
+      "deps": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "idx": 14,
+      "label": "3.7",
+      "section": 3,
+      "number": 7,
+      "kind": "Proposition",
+      "start_page": 27,
+      "complete_page": 28,
+      "deps": [
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "idx": 15,
+      "label": "3.8",
+      "section": 3,
+      "number": 8,
+      "kind": "Proposition",
+      "start_page": 28,
+      "complete_page": 29,
+      "deps": [
+        6,
+        7,
+        13,
+        14
+      ]
+    },
+    {
+      "idx": 16,
+      "label": "4.1",
+      "section": 4,
+      "number": 1,
+      "kind": "Lemma",
+      "start_page": 30,
+      "complete_page": 30,
+      "deps": []
+    },
+    {
+      "idx": 17,
+      "label": "4.2",
+      "section": 4,
+      "number": 2,
+      "kind": "Set-up",
+      "start_page": 30,
+      "complete_page": 30,
+      "deps": [
+        16
+      ]
+    },
+    {
+      "idx": 18,
+      "label": "4.3",
+      "section": 4,
+      "number": 3,
+      "kind": "Lemma",
+      "start_page": 30,
+      "complete_page": 32,
+      "deps": [
+        17
+      ]
+    },
+    {
+      "idx": 19,
+      "label": "4.4",
+      "section": 4,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 32,
+      "complete_page": 33,
+      "deps": []
+    },
+    {
+      "idx": 20,
+      "label": "4.5",
+      "section": 4,
+      "number": 5,
+      "kind": "Lemma",
+      "start_page": 33,
+      "complete_page": 36,
+      "deps": [
+        1,
+        2,
+        19
+      ]
+    },
+    {
+      "idx": 21,
+      "label": "4.6",
+      "section": 4,
+      "number": 6,
+      "kind": "Lemma",
+      "start_page": 36,
+      "complete_page": 37,
+      "deps": [
+        1,
+        3
+      ]
+    },
+    {
+      "idx": 22,
+      "label": "4.7",
+      "section": 4,
+      "number": 7,
+      "kind": "Proposition",
+      "start_page": 37,
+      "complete_page": 40,
+      "deps": [
+        1,
+        3,
+        4,
+        8,
+        17,
+        21
+      ]
+    },
+    {
+      "idx": 23,
+      "label": "5.1",
+      "section": 5,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 40,
+      "complete_page": 41,
+      "deps": []
+    },
+    {
+      "idx": 24,
+      "label": "5.2",
+      "section": 5,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 41,
+      "complete_page": 41,
+      "deps": [
+        23
+      ]
+    },
+    {
+      "idx": 25,
+      "label": "5.3",
+      "section": 5,
+      "number": 3,
+      "kind": "Set-up",
+      "start_page": 41,
+      "complete_page": 42,
+      "deps": [
+        17,
+        23,
+        24
+      ]
+    },
+    {
+      "idx": 26,
+      "label": "5.4",
+      "section": 5,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 42,
+      "complete_page": 42,
+      "deps": [
+        1,
+        25
+      ]
+    },
+    {
+      "idx": 27,
+      "label": "5.5",
+      "section": 5,
+      "number": 5,
+      "kind": "Proposition",
+      "start_page": 42,
+      "complete_page": 43,
+      "deps": [
+        18,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "idx": 28,
+      "label": "5.6",
+      "section": 5,
+      "number": 6,
+      "kind": "Construction",
+      "start_page": 43,
+      "complete_page": 44,
+      "deps": [
+        23
+      ]
+    },
+    {
+      "idx": 29,
+      "label": "5.7",
+      "section": 5,
+      "number": 7,
+      "kind": "Proposition",
+      "start_page": 44,
+      "complete_page": 48,
+      "deps": [
+        24,
+        28
+      ]
+    },
+    {
+      "idx": 30,
+      "label": "5.8",
+      "section": 5,
+      "number": 8,
+      "kind": "Construction",
+      "start_page": 48,
+      "complete_page": 49,
+      "deps": [
+        28
+      ]
+    },
+    {
+      "idx": 31,
+      "label": "5.9",
+      "section": 5,
+      "number": 9,
+      "kind": "Lemma",
+      "start_page": 49,
+      "complete_page": 50,
+      "deps": [
+        24,
+        29,
+        30
+      ]
+    },
+    {
+      "idx": 32,
+      "label": "5.10",
+      "section": 5,
+      "number": 10,
+      "kind": "Proposition",
+      "start_page": 50,
+      "complete_page": 51,
+      "deps": [
+        18,
+        20,
+        22,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "idx": 33,
+      "label": "6.1",
+      "section": 6,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 51,
+      "complete_page": 52,
+      "deps": []
+    },
+    {
+      "idx": 34,
+      "label": "6.3",
+      "section": 6,
+      "number": 3,
+      "kind": "Claim",
+      "start_page": 53,
+      "complete_page": 55,
+      "deps": []
+    },
+    {
+      "idx": 35,
+      "label": "6.2",
+      "section": 6,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 52,
+      "complete_page": 56,
+      "deps": [
+        1,
+        3,
+        33,
+        34
+      ]
+    },
+    {
+      "idx": 36,
+      "label": "6.5",
+      "section": 6,
+      "number": 5,
+      "kind": "Claim",
+      "start_page": 57,
+      "complete_page": 58,
+      "deps": []
+    },
+    {
+      "idx": 37,
+      "label": "6.4",
+      "section": 6,
+      "number": 4,
+      "kind": "Theorem",
+      "start_page": 56,
+      "complete_page": 60,
+      "deps": [
+        17,
+        18,
+        20,
+        22,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        33,
+        35,
+        36
+      ]
+    },
+    {
+      "idx": 38,
+      "label": "6.7",
+      "section": 6,
+      "number": 7,
+      "kind": "Claim",
+      "start_page": 62,
+      "complete_page": 63,
+      "deps": []
+    },
+    {
+      "idx": 39,
+      "label": "6.6",
+      "section": 6,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 60,
+      "complete_page": 64,
+      "deps": [
+        1,
+        2,
+        17,
+        21,
+        22,
+        27,
+        33,
+        37,
+        38
+      ]
+    },
+    {
+      "idx": 40,
+      "label": "7.1",
+      "section": 7,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 64,
+      "complete_page": 65,
+      "deps": []
+    },
+    {
+      "idx": 41,
+      "label": "7.2",
+      "section": 7,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 65,
+      "complete_page": 66,
+      "deps": [
+        40
+      ]
+    },
+    {
+      "idx": 42,
+      "label": "7.3",
+      "section": 7,
+      "number": 3,
+      "kind": "Lemma",
+      "start_page": 66,
+      "complete_page": 66,
+      "deps": [
+        40
+      ]
+    },
+    {
+      "idx": 43,
+      "label": "7.4",
+      "section": 7,
+      "number": 4,
+      "kind": "Proposition",
+      "start_page": 66,
+      "complete_page": 68,
+      "deps": [
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "idx": 44,
+      "label": "7.5",
+      "section": 7,
+      "number": 5,
+      "kind": "Lemma",
+      "start_page": 68,
+      "complete_page": 69,
+      "deps": [
+        42,
+        43
+      ]
+    },
+    {
+      "idx": 45,
+      "label": "7.6",
+      "section": 7,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 69,
+      "complete_page": 77,
+      "deps": [
+        3
+      ]
+    },
+    {
+      "idx": 46,
+      "label": "8.1",
+      "section": 8,
+      "number": 1,
+      "kind": "Lemma",
+      "start_page": 77,
+      "complete_page": 78,
+      "deps": []
+    },
+    {
+      "idx": 47,
+      "label": "8.2",
+      "section": 8,
+      "number": 2,
+      "kind": "Set-up",
+      "start_page": 78,
+      "complete_page": 80,
+      "deps": [
+        40
+      ]
+    },
+    {
+      "idx": 48,
+      "label": "8.3",
+      "section": 8,
+      "number": 3,
+      "kind": "Construction-Proposition",
+      "start_page": 80,
+      "complete_page": 81,
+      "deps": []
+    },
+    {
+      "idx": 49,
+      "label": "8.4",
+      "section": 8,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 81,
+      "complete_page": 82,
+      "deps": [
+        40
+      ]
+    },
+    {
+      "idx": 50,
+      "label": "8.5",
+      "section": 8,
+      "number": 5,
+      "kind": "Proposition",
+      "start_page": 82,
+      "complete_page": 85,
+      "deps": [
+        40,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "idx": 51,
+      "label": "8.6",
+      "section": 8,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 85,
+      "complete_page": 86,
+      "deps": [
+        47,
+        48,
+        50
+      ]
+    },
+    {
+      "idx": 52,
+      "label": "8.7",
+      "section": 8,
+      "number": 7,
+      "kind": "Set-up",
+      "start_page": 86,
+      "complete_page": 88,
+      "deps": [
+        40,
+        47
+      ]
+    },
+    {
+      "idx": 53,
+      "label": "8.8",
+      "section": 8,
+      "number": 8,
+      "kind": "Proposition",
+      "start_page": 88,
+      "complete_page": 93,
+      "deps": [
+        44,
+        52
+      ]
+    },
+    {
+      "idx": 54,
+      "label": "8.9",
+      "section": 8,
+      "number": 9,
+      "kind": "Proposition",
+      "start_page": 93,
+      "complete_page": 95,
+      "deps": [
+        47,
+        50,
+        53
+      ]
+    },
+    {
+      "idx": 55,
+      "label": "9.1",
+      "section": 9,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 96,
+      "complete_page": 96,
+      "deps": []
+    },
+    {
+      "idx": 56,
+      "label": "9.2",
+      "section": 9,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 96,
+      "complete_page": 98,
+      "deps": [
+        55
+      ]
+    },
+    {
+      "idx": 57,
+      "label": "9.3",
+      "section": 9,
+      "number": 3,
+      "kind": "Construction",
+      "start_page": 98,
+      "complete_page": 98,
+      "deps": [
+        40,
+        43,
+        44,
+        45,
+        47,
+        52,
+        54
+      ]
+    },
+    {
+      "idx": 58,
+      "label": "9.5",
+      "section": 9,
+      "number": 5,
+      "kind": "Claim",
+      "start_page": 100,
+      "complete_page": 101,
+      "deps": [
+        44,
+        53
+      ]
+    },
+    {
+      "idx": 59,
+      "label": "9.4",
+      "section": 9,
+      "number": 4,
+      "kind": "Proposition",
+      "start_page": 98,
+      "complete_page": 101,
+      "deps": [
+        3,
+        40,
+        43,
+        45,
+        47,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "idx": 60,
+      "label": "9.6",
+      "section": 9,
+      "number": 6,
+      "kind": "Lemma",
+      "start_page": 101,
+      "complete_page": 101,
+      "deps": [
+        1,
+        40
+      ]
+    },
+    {
+      "idx": 61,
+      "label": "9.7",
+      "section": 9,
+      "number": 7,
+      "kind": "Proposition",
+      "start_page": 101,
+      "complete_page": 102,
+      "deps": [
+        1,
+        4,
+        8,
+        21,
+        40,
+        43,
+        57,
+        59,
+        60
+      ]
+    },
+    {
+      "idx": 62,
+      "label": "9.8",
+      "section": 9,
+      "number": 8,
+      "kind": "Proposition",
+      "start_page": 103,
+      "complete_page": 104,
+      "deps": [
+        1,
+        24,
+        40,
+        42,
+        43
+      ]
+    },
+    {
+      "idx": 63,
+      "label": "9.9",
+      "section": 9,
+      "number": 9,
+      "kind": "Theorem",
+      "start_page": 104,
+      "complete_page": 106,
+      "deps": [
+        1,
+        17,
+        18,
+        20,
+        40,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "idx": 64,
+      "label": "10.1",
+      "section": 10,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 107,
+      "complete_page": 108,
+      "deps": []
+    },
+    {
+      "idx": 65,
+      "label": "10.2",
+      "section": 10,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 108,
+      "complete_page": 109,
+      "deps": [
+        64
+      ]
+    },
+    {
+      "idx": 66,
+      "label": "10.3",
+      "section": 10,
+      "number": 3,
+      "kind": "Set-up",
+      "start_page": 109,
+      "complete_page": 109,
+      "deps": []
+    },
+    {
+      "idx": 67,
+      "label": "10.4",
+      "section": 10,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 109,
+      "complete_page": 110,
+      "deps": []
+    },
+    {
+      "idx": 68,
+      "label": "10.5",
+      "section": 10,
+      "number": 5,
+      "kind": "Corollary",
+      "start_page": 110,
+      "complete_page": 111,
+      "deps": [
+        66,
+        67
+      ]
+    },
+    {
+      "idx": 69,
+      "label": "10.6",
+      "section": 10,
+      "number": 6,
+      "kind": "Lemma",
+      "start_page": 111,
+      "complete_page": 111,
+      "deps": []
+    },
+    {
+      "idx": 70,
+      "label": "10.7",
+      "section": 10,
+      "number": 7,
+      "kind": "Set-up",
+      "start_page": 111,
+      "complete_page": 112,
+      "deps": [
+        64,
+        69
+      ]
+    },
+    {
+      "idx": 71,
+      "label": "10.8",
+      "section": 10,
+      "number": 8,
+      "kind": "Set-up",
+      "start_page": 112,
+      "complete_page": 114,
+      "deps": [
+        70
+      ]
+    },
+    {
+      "idx": 72,
+      "label": "10.9",
+      "section": 10,
+      "number": 9,
+      "kind": "Lemma",
+      "start_page": 114,
+      "complete_page": 114,
+      "deps": [
+        70,
+        71
+      ]
+    },
+    {
+      "idx": 73,
+      "label": "10.10",
+      "section": 10,
+      "number": 10,
+      "kind": "Lemma",
+      "start_page": 114,
+      "complete_page": 116,
+      "deps": [
+        65,
+        69,
+        71
+      ]
+    },
+    {
+      "idx": 74,
+      "label": "10.11",
+      "section": 10,
+      "number": 11,
+      "kind": "Lemma",
+      "start_page": 116,
+      "complete_page": 117,
+      "deps": []
+    },
+    {
+      "idx": 75,
+      "label": "10.12",
+      "section": 10,
+      "number": 12,
+      "kind": "Lemma",
+      "start_page": 117,
+      "complete_page": 121,
+      "deps": [
+        71,
+        73,
+        74
+      ]
+    },
+    {
+      "idx": 76,
+      "label": "10.13",
+      "section": 10,
+      "number": 13,
+      "kind": "Theorem",
+      "start_page": 121,
+      "complete_page": 125,
+      "deps": [
+        64,
+        67,
+        68,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "idx": 77,
+      "label": "10.14",
+      "section": 10,
+      "number": 14,
+      "kind": "Corollary",
+      "start_page": 122,
+      "complete_page": 122,
+      "deps": [
+        70,
+        76
+      ]
+    },
+    {
+      "idx": 78,
+      "label": "11.1",
+      "section": 11,
+      "number": 1,
+      "kind": "Lemma",
+      "start_page": 125,
+      "complete_page": 127,
+      "deps": []
+    },
+    {
+      "idx": 79,
+      "label": "11.2",
+      "section": 11,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 127,
+      "complete_page": 130,
+      "deps": [
+        78
+      ]
+    },
+    {
+      "idx": 80,
+      "label": "11.3",
+      "section": 11,
+      "number": 3,
+      "kind": "Lemma",
+      "start_page": 130,
+      "complete_page": 136,
+      "deps": [
+        64,
+        69,
+        70,
+        71,
+        78,
+        79
+      ]
+    },
+    {
+      "idx": 81,
+      "label": "12.1",
+      "section": 12,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 136,
+      "complete_page": 138,
+      "deps": [
+        64,
+        78
+      ]
+    },
+    {
+      "idx": 82,
+      "label": "12.2",
+      "section": 12,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 138,
+      "complete_page": 144,
+      "deps": [
+        78,
+        81
+      ]
+    },
+    {
+      "idx": 83,
+      "label": "12.3",
+      "section": 12,
+      "number": 3,
+      "kind": "Definition-Proposition",
+      "start_page": 144,
+      "complete_page": 148,
+      "deps": [
+        78,
+        81,
+        82
+      ]
+    },
+    {
+      "idx": 84,
+      "label": "12.4",
+      "section": 12,
+      "number": 4,
+      "kind": "Definition",
+      "start_page": 148,
+      "complete_page": 149,
+      "deps": [
+        64,
+        81
+      ]
+    },
+    {
+      "idx": 85,
+      "label": "12.5",
+      "section": 12,
+      "number": 5,
+      "kind": "Lemma",
+      "start_page": 149,
+      "complete_page": 150,
+      "deps": [
+        81,
+        84
+      ]
+    },
+    {
+      "idx": 86,
+      "label": "12.6",
+      "section": 12,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 151,
+      "complete_page": 154,
+      "deps": [
+        64,
+        65,
+        69,
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "idx": 87,
+      "label": "12.7",
+      "section": 12,
+      "number": 7,
+      "kind": "Lemma",
+      "start_page": 154,
+      "complete_page": 158,
+      "deps": [
+        67,
+        81,
+        82,
+        83,
+        86
+      ]
+    },
+    {
+      "idx": 88,
+      "label": "12.8",
+      "section": 12,
+      "number": 8,
+      "kind": "Proposition",
+      "start_page": 158,
+      "complete_page": 162,
+      "deps": [
+        81,
+        83,
+        84,
+        85,
+        86,
+        87
+      ]
+    },
+    {
+      "idx": 89,
+      "label": "12.9",
+      "section": 12,
+      "number": 9,
+      "kind": "Theorem",
+      "start_page": 163,
+      "complete_page": 164,
+      "deps": [
+        64,
+        70,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "idx": 90,
+      "label": "13.1",
+      "section": 13,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 165,
+      "complete_page": 169,
+      "deps": [
+        70
+      ]
+    },
+    {
+      "idx": 91,
+      "label": "13.2",
+      "section": 13,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 169,
+      "complete_page": 173,
+      "deps": [
+        90
+      ]
+    },
+    {
+      "idx": 92,
+      "label": "13.3",
+      "section": 13,
+      "number": 3,
+      "kind": "Construction",
+      "start_page": 174,
+      "complete_page": 174,
+      "deps": [
+        90
+      ]
+    },
+    {
+      "idx": 93,
+      "label": "13.4",
+      "section": 13,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 174,
+      "complete_page": 179,
+      "deps": [
+        90,
+        92
+      ]
+    },
+    {
+      "idx": 94,
+      "label": "14.1",
+      "section": 14,
+      "number": 1,
+      "kind": "Definition",
+      "start_page": 179,
+      "complete_page": 180,
+      "deps": [
+        90
+      ]
+    },
+    {
+      "idx": 95,
+      "label": "14.2",
+      "section": 14,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 180,
+      "complete_page": 184,
+      "deps": [
+        90,
+        94
+      ]
+    },
+    {
+      "idx": 96,
+      "label": "14.3",
+      "section": 14,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 184,
+      "complete_page": 190,
+      "deps": [
+        94
+      ]
+    },
+    {
+      "idx": 97,
+      "label": "14.4",
+      "section": 14,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 190,
+      "complete_page": 190,
+      "deps": []
+    },
+    {
+      "idx": 98,
+      "label": "14.5",
+      "section": 14,
+      "number": 5,
+      "kind": "Construction",
+      "start_page": 190,
+      "complete_page": 192,
+      "deps": [
+        97
+      ]
+    },
+    {
+      "idx": 99,
+      "label": "14.6",
+      "section": 14,
+      "number": 6,
+      "kind": "Lemma",
+      "start_page": 192,
+      "complete_page": 194,
+      "deps": [
+        98
+      ]
+    },
+    {
+      "idx": 100,
+      "label": "14.7",
+      "section": 14,
+      "number": 7,
+      "kind": "Lemma",
+      "start_page": 194,
+      "complete_page": 198,
+      "deps": [
+        91,
+        98,
+        99
+      ]
+    },
+    {
+      "idx": 101,
+      "label": "14.8",
+      "section": 14,
+      "number": 8,
+      "kind": "Theorem",
+      "start_page": 198,
+      "complete_page": 199,
+      "deps": []
+    },
+    {
+      "idx": 102,
+      "label": "14.9",
+      "section": 14,
+      "number": 9,
+      "kind": "Lemma",
+      "start_page": 199,
+      "complete_page": 200,
+      "deps": [
+        101
+      ]
+    },
+    {
+      "idx": 103,
+      "label": "14.10",
+      "section": 14,
+      "number": 10,
+      "kind": "Theorem",
+      "start_page": 200,
+      "complete_page": 200,
+      "deps": [
+        101
+      ]
+    },
+    {
+      "idx": 104,
+      "label": "14.11",
+      "section": 14,
+      "number": 11,
+      "kind": "Set-up",
+      "start_page": 200,
+      "complete_page": 200,
+      "deps": [
+        91,
+        94,
+        98,
+        101
+      ]
+    },
+    {
+      "idx": 105,
+      "label": "14.12",
+      "section": 14,
+      "number": 12,
+      "kind": "Proposition",
+      "start_page": 200,
+      "complete_page": 204,
+      "deps": [
+        91,
+        94,
+        96,
+        98,
+        100,
+        101,
+        103,
+        104
+      ]
+    },
+    {
+      "idx": 106,
+      "label": "14.13",
+      "section": 14,
+      "number": 13,
+      "kind": "Lemma",
+      "start_page": 204,
+      "complete_page": 205,
+      "deps": []
+    },
+    {
+      "idx": 107,
+      "label": "14.14",
+      "section": 14,
+      "number": 14,
+      "kind": "Proposition",
+      "start_page": 205,
+      "complete_page": 207,
+      "deps": [
+        90,
+        91,
+        96,
+        104,
+        105,
+        106
+      ]
+    },
+    {
+      "idx": 108,
+      "label": "15.1",
+      "section": 15,
+      "number": 1,
+      "kind": "Lemma",
+      "start_page": 208,
+      "complete_page": 210,
+      "deps": [
+        94,
+        98,
+        101,
+        102
+      ]
+    },
+    {
+      "idx": 109,
+      "label": "15.2",
+      "section": 15,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 210,
+      "complete_page": 216,
+      "deps": [
+        90,
+        94,
+        98,
+        99,
+        100,
+        104,
+        105,
+        108
+      ]
+    },
+    {
+      "idx": 110,
+      "label": "15.3",
+      "section": 15,
+      "number": 3,
+      "kind": "Lemma",
+      "start_page": 216,
+      "complete_page": 220,
+      "deps": [
+        90,
+        108
+      ]
+    },
+    {
+      "idx": 111,
+      "label": "15.4",
+      "section": 15,
+      "number": 4,
+      "kind": "Proposition",
+      "start_page": 220,
+      "complete_page": 222,
+      "deps": [
+        90,
+        93,
+        96,
+        104,
+        107,
+        109,
+        110
+      ]
+    },
+    {
+      "idx": 112,
+      "label": "15.5",
+      "section": 15,
+      "number": 5,
+      "kind": "Construction",
+      "start_page": 222,
+      "complete_page": 223,
+      "deps": [
+        90,
+        93
+      ]
+    },
+    {
+      "idx": 113,
+      "label": "15.6",
+      "section": 15,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 223,
+      "complete_page": 225,
+      "deps": [
+        90,
+        93,
+        112
+      ]
+    },
+    {
+      "idx": 114,
+      "label": "15.7",
+      "section": 15,
+      "number": 7,
+      "kind": "Construction",
+      "start_page": 226,
+      "complete_page": 226,
+      "deps": [
+        110
+      ]
+    },
+    {
+      "idx": 115,
+      "label": "15.8",
+      "section": 15,
+      "number": 8,
+      "kind": "Lemma",
+      "start_page": 226,
+      "complete_page": 227,
+      "deps": [
+        112,
+        114
+      ]
+    },
+    {
+      "idx": 116,
+      "label": "15.9",
+      "section": 15,
+      "number": 9,
+      "kind": "Lemma",
+      "start_page": 227,
+      "complete_page": 228,
+      "deps": [
+        115
+      ]
+    },
+    {
+      "idx": 117,
+      "label": "15.10",
+      "section": 15,
+      "number": 10,
+      "kind": "Lemma",
+      "start_page": 228,
+      "complete_page": 231,
+      "deps": [
+        92,
+        93,
+        112
+      ]
+    },
+    {
+      "idx": 118,
+      "label": "15.11",
+      "section": 15,
+      "number": 11,
+      "kind": "Proposition",
+      "start_page": 231,
+      "complete_page": 231,
+      "deps": [
+        90,
+        93,
+        113,
+        116,
+        117
+      ]
+    },
+    {
+      "idx": 119,
+      "label": "15.12",
+      "section": 15,
+      "number": 12,
+      "kind": "Proposition",
+      "start_page": 231,
+      "complete_page": 232,
+      "deps": [
+        90,
+        95,
+        96,
+        104,
+        107,
+        111,
+        113,
+        118
+      ]
+    },
+    {
+      "idx": 120,
+      "label": "16.1",
+      "section": 16,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 232,
+      "complete_page": 233,
+      "deps": [
+        90
+      ]
+    },
+    {
+      "idx": 121,
+      "label": "16.2",
+      "section": 16,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 233,
+      "complete_page": 234,
+      "deps": [
+        93
+      ]
+    },
+    {
+      "idx": 122,
+      "label": "16.4",
+      "section": 16,
+      "number": 4,
+      "kind": "Claim",
+      "start_page": 237,
+      "complete_page": 238,
+      "deps": [
+        91,
+        93
+      ]
+    },
+    {
+      "idx": 123,
+      "label": "16.3",
+      "section": 16,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 234,
+      "complete_page": 239,
+      "deps": [
+        90,
+        91,
+        93,
+        120,
+        121,
+        122
+      ]
+    },
+    {
+      "idx": 124,
+      "label": "16.5",
+      "section": 16,
+      "number": 5,
+      "kind": "Lemma",
+      "start_page": 239,
+      "complete_page": 239,
+      "deps": [
+        90,
+        93,
+        113,
+        118
+      ]
+    },
+    {
+      "idx": 125,
+      "label": "16.6",
+      "section": 16,
+      "number": 6,
+      "kind": "Corollary",
+      "start_page": 239,
+      "complete_page": 240,
+      "deps": [
+        90,
+        118,
+        123,
+        124
+      ]
+    },
+    {
+      "idx": 126,
+      "label": "16.8",
+      "section": 16,
+      "number": 8,
+      "kind": "Claim",
+      "start_page": 242,
+      "complete_page": 243,
+      "deps": []
+    },
+    {
+      "idx": 127,
+      "label": "16.9",
+      "section": 16,
+      "number": 9,
+      "kind": "Claim",
+      "start_page": 243,
+      "complete_page": 243,
+      "deps": [
+        124
+      ]
+    },
+    {
+      "idx": 128,
+      "label": "16.7",
+      "section": 16,
+      "number": 7,
+      "kind": "Proposition",
+      "start_page": 240,
+      "complete_page": 244,
+      "deps": [
+        90,
+        93,
+        124,
+        125,
+        126,
+        127
+      ]
+    },
+    {
+      "idx": 129,
+      "label": "17.1",
+      "section": 17,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 245,
+      "complete_page": 245,
+      "deps": [
+        90,
+        96,
+        98
+      ]
+    },
+    {
+      "idx": 130,
+      "label": "17.2",
+      "section": 17,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 245,
+      "complete_page": 246,
+      "deps": [
+        90
+      ]
+    },
+    {
+      "idx": 131,
+      "label": "17.3",
+      "section": 17,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 246,
+      "complete_page": 248,
+      "deps": [
+        94,
+        96,
+        130
+      ]
+    },
+    {
+      "idx": 132,
+      "label": "17.4",
+      "section": 17,
+      "number": 4,
+      "kind": "Construction",
+      "start_page": 249,
+      "complete_page": 249,
+      "deps": [
+        90
+      ]
+    },
+    {
+      "idx": 133,
+      "label": "17.5",
+      "section": 17,
+      "number": 5,
+      "kind": "Proposition",
+      "start_page": 249,
+      "complete_page": 252,
+      "deps": [
+        90,
+        104,
+        107,
+        110,
+        111,
+        130,
+        132
+      ]
+    },
+    {
+      "idx": 134,
+      "label": "17.6",
+      "section": 17,
+      "number": 6,
+      "kind": "Lemma",
+      "start_page": 253,
+      "complete_page": 255,
+      "deps": [
+        90,
+        91,
+        94,
+        96,
+        98,
+        100,
+        104,
+        105,
+        129
+      ]
+    },
+    {
+      "idx": 135,
+      "label": "17.7",
+      "section": 17,
+      "number": 7,
+      "kind": "Lemma",
+      "start_page": 255,
+      "complete_page": 255,
+      "deps": []
+    },
+    {
+      "idx": 136,
+      "label": "17.8",
+      "section": 17,
+      "number": 8,
+      "kind": "Lemma",
+      "start_page": 255,
+      "complete_page": 258,
+      "deps": [
+        90,
+        91,
+        93,
+        129,
+        132,
+        133
+      ]
+    },
+    {
+      "idx": 137,
+      "label": "17.9",
+      "section": 17,
+      "number": 9,
+      "kind": "Lemma",
+      "start_page": 258,
+      "complete_page": 259,
+      "deps": [
+        135
+      ]
+    },
+    {
+      "idx": 138,
+      "label": "17.10",
+      "section": 17,
+      "number": 10,
+      "kind": "Proposition",
+      "start_page": 259,
+      "complete_page": 264,
+      "deps": [
+        90,
+        100,
+        119,
+        125,
+        128,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ]
+    },
+    {
+      "idx": 139,
+      "label": "18.1",
+      "section": 18,
+      "number": 1,
+      "kind": "Proposition",
+      "start_page": 264,
+      "complete_page": 269,
+      "deps": [
+        90,
+        94,
+        95,
+        96,
+        98,
+        104,
+        105,
+        109,
+        110,
+        111,
+        119,
+        124,
+        129,
+        134,
+        136
+      ]
+    },
+    {
+      "idx": 140,
+      "label": "18.2",
+      "section": 18,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 269,
+      "complete_page": 271,
+      "deps": [
+        90,
+        110,
+        113,
+        124,
+        125,
+        129,
+        136,
+        139
+      ]
+    },
+    {
+      "idx": 141,
+      "label": "18.3",
+      "section": 18,
+      "number": 3,
+      "kind": "Remark",
+      "start_page": 271,
+      "complete_page": 272,
+      "deps": [
+        140
+      ]
+    },
+    {
+      "idx": 142,
+      "label": "19.1",
+      "section": 19,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 272,
+      "complete_page": 273,
+      "deps": [
+        90,
+        94
+      ]
+    },
+    {
+      "idx": 143,
+      "label": "19.2",
+      "section": 19,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 273,
+      "complete_page": 274,
+      "deps": [
+        142
+      ]
+    },
+    {
+      "idx": 144,
+      "label": "19.3",
+      "section": 19,
+      "number": 3,
+      "kind": "Construction",
+      "start_page": 274,
+      "complete_page": 275,
+      "deps": [
+        142
+      ]
+    },
+    {
+      "idx": 145,
+      "label": "19.4",
+      "section": 19,
+      "number": 4,
+      "kind": "Lemma",
+      "start_page": 275,
+      "complete_page": 275,
+      "deps": [
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "idx": 146,
+      "label": "19.5",
+      "section": 19,
+      "number": 5,
+      "kind": "Construction",
+      "start_page": 276,
+      "complete_page": 276,
+      "deps": [
+        90,
+        142
+      ]
+    },
+    {
+      "idx": 147,
+      "label": "19.6",
+      "section": 19,
+      "number": 6,
+      "kind": "Lemma",
+      "start_page": 276,
+      "complete_page": 278,
+      "deps": [
+        143,
+        144,
+        145
+      ]
+    },
+    {
+      "idx": 148,
+      "label": "19.7",
+      "section": 19,
+      "number": 7,
+      "kind": "Construction",
+      "start_page": 278,
+      "complete_page": 278,
+      "deps": [
+        142,
+        146
+      ]
+    },
+    {
+      "idx": 149,
+      "label": "19.8",
+      "section": 19,
+      "number": 8,
+      "kind": "Lemma",
+      "start_page": 278,
+      "complete_page": 279,
+      "deps": [
+        94,
+        96,
+        148
+      ]
+    },
+    {
+      "idx": 150,
+      "label": "19.9",
+      "section": 19,
+      "number": 9,
+      "kind": "Proposition",
+      "start_page": 279,
+      "complete_page": 282,
+      "deps": [
+        142,
+        144,
+        145,
+        148
+      ]
+    },
+    {
+      "idx": 151,
+      "label": "19.10",
+      "section": 19,
+      "number": 10,
+      "kind": "Construction",
+      "start_page": 282,
+      "complete_page": 283,
+      "deps": [
+        147,
+        148,
+        150
+      ]
+    },
+    {
+      "idx": 152,
+      "label": "19.11",
+      "section": 19,
+      "number": 11,
+      "kind": "Proposition",
+      "start_page": 283,
+      "complete_page": 285,
+      "deps": [
+        94,
+        147,
+        151
+      ]
+    },
+    {
+      "idx": 153,
+      "label": "19.12",
+      "section": 19,
+      "number": 12,
+      "kind": "Lemma",
+      "start_page": 285,
+      "complete_page": 286,
+      "deps": [
+        142
+      ]
+    },
+    {
+      "idx": 154,
+      "label": "19.13",
+      "section": 19,
+      "number": 13,
+      "kind": "Proposition",
+      "start_page": 286,
+      "complete_page": 289,
+      "deps": [
+        142,
+        143,
+        144,
+        145,
+        147,
+        150,
+        153
+      ]
+    },
+    {
+      "idx": 155,
+      "label": "19.14",
+      "section": 19,
+      "number": 14,
+      "kind": "Proposition",
+      "start_page": 289,
+      "complete_page": 291,
+      "deps": [
+        142,
+        143,
+        147,
+        150,
+        151,
+        152,
+        154
+      ]
+    },
+    {
+      "idx": 156,
+      "label": "19.15",
+      "section": 19,
+      "number": 15,
+      "kind": "Definition",
+      "start_page": 291,
+      "complete_page": 292,
+      "deps": [
+        95,
+        96,
+        105,
+        119,
+        142
+      ]
+    },
+    {
+      "idx": 157,
+      "label": "19.16",
+      "section": 19,
+      "number": 16,
+      "kind": "Proposition",
+      "start_page": 292,
+      "complete_page": 294,
+      "deps": [
+        95,
+        96,
+        105,
+        134,
+        140,
+        142,
+        147,
+        148,
+        149,
+        152,
+        155,
+        156
+      ]
+    },
+    {
+      "idx": 158,
+      "label": "20.1",
+      "section": 20,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 295,
+      "complete_page": 296,
+      "deps": [
+        90,
+        91
+      ]
+    },
+    {
+      "idx": 159,
+      "label": "20.2",
+      "section": 20,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 296,
+      "complete_page": 303,
+      "deps": [
+        91,
+        93,
+        158
+      ]
+    },
+    {
+      "idx": 160,
+      "label": "20.3",
+      "section": 20,
+      "number": 3,
+      "kind": "Theorem",
+      "start_page": 303,
+      "complete_page": 304,
+      "deps": [
+        90,
+        119,
+        125,
+        138,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "idx": 161,
+      "label": "21.1",
+      "section": 21,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 305,
+      "complete_page": 307,
+      "deps": [
+        1,
+        78,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "idx": 162,
+      "label": "21.2",
+      "section": 21,
+      "number": 2,
+      "kind": "Lemma",
+      "start_page": 307,
+      "complete_page": 307,
+      "deps": [
+        161
+      ]
+    },
+    {
+      "idx": 163,
+      "label": "21.4",
+      "section": 21,
+      "number": 4,
+      "kind": "Claim",
+      "start_page": 310,
+      "complete_page": 311,
+      "deps": []
+    },
+    {
+      "idx": 164,
+      "label": "21.5",
+      "section": 21,
+      "number": 5,
+      "kind": "Claim",
+      "start_page": 311,
+      "complete_page": 311,
+      "deps": [
+        163
+      ]
+    },
+    {
+      "idx": 165,
+      "label": "21.6",
+      "section": 21,
+      "number": 6,
+      "kind": "Claim",
+      "start_page": 311,
+      "complete_page": 312,
+      "deps": [
+        164
+      ]
+    },
+    {
+      "idx": 166,
+      "label": "21.3",
+      "section": 21,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 308,
+      "complete_page": 312,
+      "deps": [
+        163,
+        164,
+        165
+      ]
+    },
+    {
+      "idx": 167,
+      "label": "21.7",
+      "section": 21,
+      "number": 7,
+      "kind": "Set-up",
+      "start_page": 313,
+      "complete_page": 313,
+      "deps": [
+        161
+      ]
+    },
+    {
+      "idx": 168,
+      "label": "21.8",
+      "section": 21,
+      "number": 8,
+      "kind": "Proposition",
+      "start_page": 313,
+      "complete_page": 315,
+      "deps": [
+        161,
+        166
+      ]
+    },
+    {
+      "idx": 169,
+      "label": "21.9",
+      "section": 21,
+      "number": 9,
+      "kind": "Set-up",
+      "start_page": 315,
+      "complete_page": 316,
+      "deps": [
+        161,
+        167,
+        168
+      ]
+    },
+    {
+      "idx": 170,
+      "label": "21.10",
+      "section": 21,
+      "number": 10,
+      "kind": "Lemma",
+      "start_page": 316,
+      "complete_page": 317,
+      "deps": []
+    },
+    {
+      "idx": 171,
+      "label": "21.11",
+      "section": 21,
+      "number": 11,
+      "kind": "Proposition",
+      "start_page": 317,
+      "complete_page": 322,
+      "deps": [
+        167,
+        168,
+        169,
+        170
+      ]
+    },
+    {
+      "idx": 172,
+      "label": "21.12",
+      "section": 21,
+      "number": 12,
+      "kind": "Proposition",
+      "start_page": 322,
+      "complete_page": 325,
+      "deps": [
+        1,
+        2,
+        16,
+        20,
+        81,
+        82,
+        161,
+        162,
+        167,
+        168,
+        171
+      ]
+    },
+    {
+      "idx": 173,
+      "label": "22.1",
+      "section": 22,
+      "number": 1,
+      "kind": "Lemma",
+      "start_page": 326,
+      "complete_page": 326,
+      "deps": [
+        172
+      ]
+    },
+    {
+      "idx": 174,
+      "label": "22.2",
+      "section": 22,
+      "number": 2,
+      "kind": "Set-up",
+      "start_page": 326,
+      "complete_page": 327,
+      "deps": [
+        161,
+        172,
+        173
+      ]
+    },
+    {
+      "idx": 175,
+      "label": "22.3",
+      "section": 22,
+      "number": 3,
+      "kind": "Lemma",
+      "start_page": 327,
+      "complete_page": 327,
+      "deps": [
+        174
+      ]
+    },
+    {
+      "idx": 176,
+      "label": "22.4",
+      "section": 22,
+      "number": 4,
+      "kind": "Set-up",
+      "start_page": 329,
+      "complete_page": 330,
+      "deps": [
+        83,
+        84,
+        161
+      ]
+    },
+    {
+      "idx": 177,
+      "label": "22.6",
+      "section": 22,
+      "number": 6,
+      "kind": "Definition-Lemma",
+      "start_page": 330,
+      "complete_page": 331,
+      "deps": [
+        83,
+        176
+      ]
+    },
+    {
+      "idx": 178,
+      "label": "22.7",
+      "section": 22,
+      "number": 7,
+      "kind": "Lemma",
+      "start_page": 331,
+      "complete_page": 332,
+      "deps": [
+        84,
+        85
+      ]
+    },
+    {
+      "idx": 179,
+      "label": "22.8",
+      "section": 22,
+      "number": 8,
+      "kind": "Set-up",
+      "start_page": 335,
+      "complete_page": 337,
+      "deps": [
+        161
+      ]
+    },
+    {
+      "idx": 180,
+      "label": "22.5",
+      "section": 22,
+      "number": 5,
+      "kind": "Proposition",
+      "start_page": 330,
+      "complete_page": 335,
+      "deps": [
+        176,
+        177,
+        178,
+        179
+      ]
+    },
+    {
+      "idx": 181,
+      "label": "22.9",
+      "section": 22,
+      "number": 9,
+      "kind": "Lemma",
+      "start_page": 337,
+      "complete_page": 343,
+      "deps": [
+        158,
+        179
+      ]
+    },
+    {
+      "idx": 182,
+      "label": "22.10",
+      "section": 22,
+      "number": 10,
+      "kind": "Proposition",
+      "start_page": 343,
+      "complete_page": 346,
+      "deps": [
+        161,
+        172,
+        173,
+        174,
+        175,
+        176,
+        180,
+        181
+      ]
+    },
+    {
+      "idx": 183,
+      "label": "22.11",
+      "section": 22,
+      "number": 11,
+      "kind": "Lemma",
+      "start_page": 347,
+      "complete_page": 347,
+      "deps": [
+        2,
+        172,
+        174,
+        182
+      ]
+    },
+    {
+      "idx": 184,
+      "label": "22.12",
+      "section": 22,
+      "number": 12,
+      "kind": "Proposition",
+      "start_page": 348,
+      "complete_page": 349,
+      "deps": [
+        161,
+        172,
+        173,
+        174,
+        175,
+        182,
+        183
+      ]
+    },
+    {
+      "idx": 185,
+      "label": "23.1",
+      "section": 23,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 349,
+      "complete_page": 350,
+      "deps": [
+        78,
+        90,
+        179
+      ]
+    },
+    {
+      "idx": 186,
+      "label": "23.2",
+      "section": 23,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 350,
+      "complete_page": 357,
+      "deps": [
+        78,
+        90,
+        91,
+        93,
+        158,
+        159,
+        160,
+        181,
+        185
+      ]
+    },
+    {
+      "idx": 187,
+      "label": "23.3",
+      "section": 23,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 357,
+      "complete_page": 360,
+      "deps": [
+        78,
+        81,
+        83,
+        84,
+        86,
+        90,
+        91,
+        158,
+        159,
+        178,
+        185
+      ]
+    },
+    {
+      "idx": 188,
+      "label": "23.4",
+      "section": 23,
+      "number": 4,
+      "kind": "Proposition",
+      "start_page": 360,
+      "complete_page": 361,
+      "deps": [
+        78,
+        83,
+        90,
+        160,
+        161,
+        172,
+        173,
+        181,
+        185,
+        186,
+        187
+      ]
+    },
+    {
+      "idx": 189,
+      "label": "24.1",
+      "section": 24,
+      "number": 1,
+      "kind": "Set-up",
+      "start_page": 361,
+      "complete_page": 363,
+      "deps": [
+        81,
+        82,
+        161,
+        172,
+        173,
+        174,
+        179,
+        181
+      ]
+    },
+    {
+      "idx": 190,
+      "label": "24.2",
+      "section": 24,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 363,
+      "complete_page": 368,
+      "deps": [
+        64,
+        77,
+        86,
+        89,
+        172,
+        179,
+        181,
+        189
+      ]
+    },
+    {
+      "idx": 191,
+      "label": "24.3",
+      "section": 24,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 368,
+      "complete_page": 373,
+      "deps": [
+        82,
+        83,
+        84,
+        85,
+        161,
+        172,
+        189
+      ]
+    },
+    {
+      "idx": 192,
+      "label": "24.4",
+      "section": 24,
+      "number": 4,
+      "kind": "Proposition",
+      "start_page": 373,
+      "complete_page": 373,
+      "deps": [
+        81,
+        83,
+        89,
+        161,
+        172,
+        174,
+        182,
+        184,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "idx": 193,
+      "label": "24.5",
+      "section": 24,
+      "number": 5,
+      "kind": "Definition",
+      "start_page": 374,
+      "complete_page": 375,
+      "deps": [
+        161,
+        189
+      ]
+    },
+    {
+      "idx": 194,
+      "label": "24.7",
+      "section": 24,
+      "number": 7,
+      "kind": "Claim",
+      "start_page": 378,
+      "complete_page": 380,
+      "deps": [
+        179,
+        181,
+        189
+      ]
+    },
+    {
+      "idx": 195,
+      "label": "24.6",
+      "section": 24,
+      "number": 6,
+      "kind": "Proposition",
+      "start_page": 375,
+      "complete_page": 381,
+      "deps": [
+        81,
+        82,
+        83,
+        85,
+        161,
+        172,
+        173,
+        181,
+        189,
+        192,
+        193,
+        194
+      ]
+    },
+    {
+      "idx": 196,
+      "label": "25.1",
+      "section": 25,
+      "number": 1,
+      "kind": "Definition",
+      "start_page": 381,
+      "complete_page": 382,
+      "deps": []
+    },
+    {
+      "idx": 197,
+      "label": "25.2",
+      "section": 25,
+      "number": 2,
+      "kind": "Proposition",
+      "start_page": 382,
+      "complete_page": 388,
+      "deps": [
+        1,
+        22,
+        193,
+        196
+      ]
+    },
+    {
+      "idx": 198,
+      "label": "25.3",
+      "section": 25,
+      "number": 3,
+      "kind": "Proposition",
+      "start_page": 388,
+      "complete_page": 389,
+      "deps": [
+        1,
+        2,
+        196
+      ]
+    },
+    {
+      "idx": 199,
+      "label": "25.4",
+      "section": 25,
+      "number": 4,
+      "kind": "Example",
+      "start_page": 389,
+      "complete_page": 389,
+      "deps": []
+    },
+    {
+      "idx": 200,
+      "label": "25.5",
+      "section": 25,
+      "number": 5,
+      "kind": "Theorem",
+      "start_page": 389,
+      "complete_page": 390,
+      "deps": [
+        1,
+        161,
+        172,
+        189,
+        192,
+        195,
+        197,
+        198
+      ]
+    },
+    {
+      "idx": 201,
+      "label": "25.6",
+      "section": 25,
+      "number": 6,
+      "kind": "Theorem",
+      "start_page": 390,
+      "complete_page": 391,
+      "deps": [
+        1,
+        27,
+        32,
+        37,
+        39,
+        63,
+        200
+      ]
+    },
+    {
+      "idx": 202,
+      "label": "1.3",
+      "section": 1,
+      "number": 3,
+      "kind": "Theorem",
+      "start_page": 4,
+      "complete_page": 391,
+      "deps": [
+        1,
+        15,
+        201
+      ]
+    },
+    {
+      "idx": 203,
+      "label": "1.2",
+      "section": 1,
+      "number": 2,
+      "kind": "Theorem",
+      "start_page": 3,
+      "complete_page": 391,
+      "deps": [
+        4,
+        5,
+        202
+      ]
+    }
+  ]
+}

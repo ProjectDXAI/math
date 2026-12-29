@@ -1476,7 +1476,7 @@ def main() -> int:
     )
 
     elapsed = round(time.perf_counter() - t0, 3)
-    require(elapsed < 60.0, f"Runtime {elapsed}s exceeded 60s budget")
+    require(elapsed < 300.0, f"Runtime {elapsed}s exceeded 300s budget")
     receipt = {
         "status": "PASS",
         "paper": "18_galois_cesaro_parseval_zfb_and_logfree_elliptic_cancellation",

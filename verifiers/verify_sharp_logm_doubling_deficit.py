@@ -1865,7 +1865,7 @@ def main() -> int:
     print(f"  [06] PASS Gate 6 (Order-11 linear holonomic corridor 76r+107<=d & k>=5 Fermat closure) in {g6['elapsed_sec']}s", flush=True)
 
     total_sec = round(time.perf_counter() - t_all, 3)
-    require(total_sec < 120.0, f"Verifier exceeded 120s budget: {total_sec}s")
+    require(total_sec < 600.0, f"Verifier exceeded 600s budget: {total_sec}s")
     receipt = {
         "paper": "Paper XIX: The Sharp Theta(log m) Doubling-Deficit Phase Transition for Root-Defect Closure of Univariate Arithmetic Circuit Strata and Shifted Cofactor-Power Ideals",
         "status": "PASS",

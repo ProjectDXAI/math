@@ -239,5 +239,7 @@ roots = [
   "global_langlands_function_fields_audit.LaurentJetAndEisensteinAdjugate4514",
   "global_langlands_function_fields_audit.Monograph483DAGAndOrphanCut",
   "global_langlands_function_fields_audit.ReciprocityDAGAndCompanionCertificates",
+  "global_langlands_function_fields_audit.V2IrrationalBorelChernScalar1012",
+  "global_langlands_function_fields_audit.V2MonographDAGAndDispatch2506",
   "global_langlands_function_fields_audit.WildLiftingAndChar2Valuation405",
 ]
