@@ -1,6 +1,6 @@
 # Paper XXXIX: Dependency Reduction, Bad-Characteristic Coadjoint Stalk Vanishing, Zero-Axiom Lean 4 Cores, and Exact Companion Certificates for `liuxiv:2612.0205`
 
-**Author:** T.J. Barton (DX Research Group) · December 2026 · (`math.NT, math.RT, math.AG, cs.LO, cs.SC`)
+**Author:** T.J. Barton (DX Research Group) · December 2026 · [`hexagon:2612.10710`](https://hexagonmath.org/abs/2612.10710) · (`math.NT, math.RT, math.AG, cs.LO, cs.SC`)
 
 ## Summary and Explicit Credit
 
