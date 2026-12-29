@@ -29,7 +29,8 @@ from __future__ import annotations
 from collections import Counter
 from fractions import Fraction
 from itertools import product
-from math import comb, gcd, lcm
+from math import comb, gcd, isqrt as _isqrt, lcm
+import math
 from pathlib import Path
 import json
 import time
@@ -346,14 +347,16 @@ def verify_vandermonde_root_coverage() -> dict[str, object]:
 
 # ---------------------------------------------------------------- 4. Lomeli U_2 & 2610.0001 Cor. 11.2
 def verify_lomeli_u2_and_abundance_cor_11_2() -> dict[str, object]:
-    # In Q[X] where X = q_l^{-s} = q^{-2s} and q_half = q (so q_l^{1/2} = q, q_l^{-1/2} = 1/q):
-    # L(s, Ind_B^{U_2}(1 |.|_l^{1/2}) x 1)^{-1} = (1 - q * X)(1 - (1/q) * X)
-    # L(s, St_2 x 1)^{-1} = (1 - (1/q) * X)
+    # In Q[X] where X = q_l^{-s} = q^{-2s} and unramified nontrivial quadratic character delta of E^x
+    # (delta|_{k^x} = eta_{E/k}):
+    # L(s, Ind_B^{SL_2/U_2} -> GL_2(E))^{-1} = (1 + q * X)(1 + (1/q) * X) vs generic St_2 x delta: (1 + (1/q) * X),
+    # and likewise for trivial twist (1 - q * X)(1 - (1/q) * X) != (1 - (1/q) * X):
     for q in (2, 3, 4, 5, 7):
         for x_val in (Fraction(1, 3), Fraction(1, 5), Fraction(2, 7)):
-            inv_l_u2 = (1 - Fraction(q, 1) * x_val) * (1 - Fraction(1, q) * x_val)
-            inv_l_st2 = 1 - Fraction(1, q) * x_val
-            check(inv_l_u2 != inv_l_st2, f"Lomeli Thm 5.5 untempered U_2 Euler factor mismatch at q={q}")
+            for sgn in (1, -1):
+                inv_l_std = (1 + sgn * Fraction(q, 1) * x_val) * (1 + sgn * Fraction(1, q) * x_val)
+                inv_l_st2 = 1 + sgn * Fraction(1, q) * x_val
+                check(inv_l_std != inv_l_st2, f"Lomeli Thm 5.5 untempered Euler factor mismatch at q={q}, sgn={sgn}")
     # Tempered V_1 = 0 sum of squares / monodromy nilpotents:
     # Any non-negative integer list of Jordan block off-diagonal ranks summing to 0 vanishes identically.
     for v1 in range(5):
@@ -877,9 +880,10 @@ def verify_effective_weil_chebotarev_2503() -> dict[str, object]:
         Q = q**k
         two_g_tilde = 2 * M_geom * (g - 1) + 2
         weil_lower = Q * Q + 1 - two_g_tilde * Q
-        # Exact divisor sub-degree upper bound vs Leaf 15 closed bound M*(g+1)*(2*Q + k)
+        # Exact integer-arithmetic divisor sub-degree upper bound (via math.isqrt, zero float overflow!)
+        # vs Leaf 15 closed bounds M*(g+1)*(2*Q + k) and strengthened 2*M*(g+1)*Q (`4*M*g + 2 <= Q`)
         exact_sub = sum(
-            M_geom * (q**d + 1 + int(2 * g * (q ** (d / 2))))
+            M_geom * (q**d + 1 + math.isqrt(4 * g * g * (q**d)))
             for d in range(1, 2 * k)
             if (2 * k) % d == 0
         )
@@ -889,9 +893,38 @@ def verify_effective_weil_chebotarev_2503() -> dict[str, object]:
             two_g_tilde * Q + closed_sub < Q * Q + 1,
             f"Leaf 15 Weil positivity failed on {name}",
         )
+        # Also verify strengthened `4*M*g + 2 <= q^k` threshold (`k - 1` cannot divide `2*k` for `k >= 4`)
+        thresh4 = 4 * M_geom * g + 2
+        k4_min = 1
+        pw4 = q
+        while pw4 < thresh4:
+            k4_min += 1
+            pw4 *= q
+        k4 = f_const * ((k4_min + f_const - 1) // f_const)
+        Q4 = q**k4
+        exact_sub4 = sum(
+            M_geom * (q**d + 1 + math.isqrt(4 * g * g * (q**d)))
+            for d in range(1, 2 * k4)
+            if (2 * k4) % d == 0
+        )
+        check(Q4 * Q4 + 1 - two_g_tilde * Q4 > exact_sub4, f"Strengthened 4Mg+2 Weil positivity failed on {name}")
+        check((4 * M_geom * g + 2) * Q4 < Q4 * Q4 + 1, f"4Mg+2 algebraic bound failed on {name}")
         check(weil_lower > exact_sub, f"Primitive splitting count <= 0 on {name}")
         check(Q * Q > 5, f"q_v = Q^2 > 5 failed on {name}")
-        witness_degrees[name] = {"q": q, "g": g, "n_deg": 2 * k, "half_deg_k": k}
+        witness_degrees[name] = {"q": q, "g": g, "n_deg": 2 * k, "half_deg_k": k, "strengthened_half_deg_k4": k4}
+
+    # Verify Leaf 16 (`V2RegularizedEisensteinLeading307`) & Leaf 17 (`V2KacMoodyOperApparentNonresonance1403`)
+    exp_d4, exp_e6, exp_g2, exp_f4 = [1, 3, 3, 5], [1, 4, 5, 7, 8, 11], [1, 5], [1, 5, 7, 11]
+    check(sum(exp_d4) == 12 and sum(2 * e + 1 for e in exp_d4) == 28, "D4 oper Hitchin count")
+    check(sum(exp_e6) == 36 and sum(2 * e + 1 for e in exp_e6) == 78, "E6 oper Hitchin count")
+    check(sum(2 * e + 1 for e in exp_g2) == 14 != 28, "Folded G2 deficit")
+    check(sum(2 * e + 1 for e in exp_f4) == 52 != 78, "Folded F4 deficit")
+    # Prop 3.7 leading-Taylor extraction check across orders k = 0..5:
+    for k_ord in range(6):
+        f_seq = [0] * k_ord + [7, 11, -3, 5]
+        lam_seq = [13, 2, -5, 9, 4, 1, 8, 3]
+        cauchy_k = sum(lam_seq[i] * f_seq[k_ord - i] for i in range(k_ord + 1))
+        check(cauchy_k == lam_seq[0] * f_seq[k_ord], f"Prop 3.7 leading extraction failed at k={k_ord}")
 
     return {"effective_chebotarev_witnesses": witness_degrees}
 

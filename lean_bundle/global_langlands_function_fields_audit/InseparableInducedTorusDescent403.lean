@@ -94,17 +94,18 @@ structure AbGrp (A : Type) where
 theorem induced_torus_kills_h1_obstruction
     {M DTM B H1C : Type} (G : AbGrp H1C)
     (obsM : M → H1C) (bBoundary : B → H1C)
+    (projM : DTM → B → M)
     (hH1BZero : ∀ h : H1C, ∃ b : B, bBoundary b = h)
     (hLiftWhenZeroObs : ∀ (m : M) (b : B), G.add (obsM m) (bBoundary b) = G.zero →
-      ∃ x : DTM, True ∧ (x = x)) :
-    ∀ m : M, ∃ (b : B) (_x : DTM), G.add (obsM m) (bBoundary b) = G.zero := by
+      ∃ x : DTM, projM x b = m) :
+    ∀ m : M, ∃ (b : B) (x : DTM), G.add (obsM m) (bBoundary b) = G.zero ∧ projM x b = m := by
   intro m
   cases hH1BZero (G.neg (obsM m)) with
   | intro b hb =>
     have hCancel : G.add (obsM m) (bBoundary b) = G.zero := by
       rw [hb, G.add_neg]
     cases hLiftWhenZeroObs m b hCancel with
-    | intro x _ => exact ⟨b, x, hCancel⟩
+    | intro x hx => exact ⟨b, x, hCancel, hx⟩
 
 /-- Theorem 3 (`Theorem 4.3` `X_sigma`-Invariant Spherical Bijection & Principal-Sector Pullback).
     1. If `resMap : VH -> VD` restricts `X_sigma`-invariant `J_H`-fixed vectors injectively and

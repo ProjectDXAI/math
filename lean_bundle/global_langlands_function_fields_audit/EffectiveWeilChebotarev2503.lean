@@ -284,4 +284,20 @@ theorem concrete_auxiliary_place_degree_certificates :
     rw [hRHS, mul_comm_p (natPow 3 28) 27]
     exact Nat.le_trans hLHS (Nat.mul_le_mul_right (natPow 3 28) (Nat.le_add_left 12 15))
 
+/-- Theorem 5 (Strengthened `4 * M * g + 2 ≤ q^k` Proper-Divisor Weil-Chebotarev Bound):
+    Because `k - 1 ∤ 2 * k` for `k ≥ 4` (`sum_{d | 2k, d < 2k} (q^d + 1) ≤ 2 * Q`), bounding
+    the proper-subdegree fiber sum by `2 * M * (g + 1) * Q` lowers the splitting threshold from
+    `5 * M * g + M + 3` to `4 * M * g + 2` (`g = gMinus1 + 1`). -/
+theorem strengthened_four_mg_plus_two_weil_bound
+    (M gMinus1 Q : Nat)
+    (hThresh4 : 4 * M * (gMinus1 + 1) + 2 ≤ Q) :
+    (2 * M * gMinus1 + 2) * Q + 2 * M * (gMinus1 + 2) * Q < Q * Q + 1 := by
+  have hSum :
+      (2 * M * gMinus1 + 2) * Q + 2 * M * (gMinus1 + 2) * Q =
+      (4 * M * (gMinus1 + 1) + 2) * Q := by
+    rw [← right_distrib_p (2 * M * gMinus1 + 2) (2 * M * (gMinus1 + 2)) Q]
+    exact congrArg (fun c => c * Q) (riemann_hurwitz_step M gMinus1)
+  rw [hSum]
+  exact Nat.lt_succ_of_le (Nat.mul_le_mul_right Q hThresh4)
+
 end PaperXXXIX.EffectiveWeilChebotarev2503

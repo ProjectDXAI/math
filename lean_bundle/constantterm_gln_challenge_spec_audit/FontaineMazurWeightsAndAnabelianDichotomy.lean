@@ -10,11 +10,9 @@
        multiplicity `mMinus = d * rMinus` with zero trace (`mPlus = mMinus`), total rank
        `n = mPlus + mMinus = (2 * d) * rPlus` is divisible by `2 * d`, and
        `2 * g = n * d * e_F` (`Correspondence.dimension`, L19328) yields `g = rPlus * d^2 * e_F`.
-    2. Norm-twist critical-line reflection & Hasse-Weil Archimedean shift parity
-       (`GrandRiemannIsobaric` L22056 and `HasseWeilWithTrueFactors` L7708):
-       `2 * re_s + 2 * x = 1 ↔ 2 * (1 - (re_s + 2 * x)) + 2 * x = 1`, and for weight `w ∈ {0, 1}`,
-       `k ≤ w + 2 ∧ k % 2 = w % 2` restricts Gamma shifts exclusively to `{0, 2}` (`w = 0`)
-       and `{1, 3}` (`w = 1`).
+    2. Hasse-Weil Archimedean shift parity (`HasseWeilWithTrueFactors`, L7708):
+       for weights `w ∈ {0, 1, 2}`, filtering `[0, 1, 2, 3, 4]` by `k ≤ w + 2 ∧ parityBit k = parityBit w`
+       restricts Gamma shifts to `{0, 2}` (`w = 0`), `{1, 3}` (`w = 1`), and `{0, 2, 4}` (`w = 2`).
     3. Anabelian `OpenConjecture` hyperbolic Euler-characteristic threshold (`L35083`) and
        interior-vs-cuspidal section dichotomy (`OpenConclusion.dichotomy`, L35073-35076):
        `2 < 2 * g + r ↔ (2 ≤ g) ∨ (g = 1 ∧ 1 ≤ r) ∨ (g = 0 ∧ 3 ≤ r)`, excluding precisely

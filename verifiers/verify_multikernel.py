@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Independent 4-kernel verification suite for ProjectDXAI/math.
+"""Independent 5-checker verification suite for ProjectDXAI/math.
 
 Implements the multi-kernel verification discipline used in `anthropics/crypto-notes/tools/lean/`
 directly against every standalone zero-import Lean 4 module in `lean_bundle/`:
   1. `lean` (official Lean 4.37.1 C++ kernel)
   2. `leanchecker-paranoid` (paranoid C++ environment replay checker)
-  3. `con-leche --verified` (formally verified external Rust kernel)
-  4. `nanoda_bin` (independent external Rust kernel with strict `permitted_axioms` enforcement)
+  3. `con-leche --verified` (external Rust kernel)
+  4. `con-ron --verified` (formally verified-in-Lean external kernel)
+  5. `nanoda_bin` (independent external Rust kernel with strict `permitted_axioms` enforcement)
 
-Every run starts with a planted-fault self-test confirming that both `con-leche`
-and `nanoda_bin` reject a planted `sorryAx` and a planted custom axiom before
-certifying any repository module.
+Every run starts with a planted-fault self-test confirming that `con-leche`,
+`con-ron`, and `nanoda_bin` reject planted `sorryAx`, custom axioms, and corrupted
+proof terms before certifying any repository module.
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -231,14 +233,17 @@ def run_planted_fault_selftest(bins: dict[str, Path], lib_dir: Path) -> dict[str
         nd3 = tmp / "fault_corrupt.ndjson"
         nd3.write_text("\n".join(corrupt_lines) + "\n", encoding="utf-8")
         cl3 = subprocess.run([str(bins["con-leche"]), "--verified", str(nd3)], capture_output=True, text=True)
+        cr3 = subprocess.run([str(bins["con-ron"]), "--verified", str(nd3)], capture_output=True, text=True)
         na3 = run_nanoda(bins["nanoda_bin"], nd3, [], tmp)
         require(cl3.returncode != 0, "con-leche failed to reject corrupted proof term!")
+        require(cr3.returncode != 0, "con-ron failed to reject corrupted proof term!")
         require(na3.returncode != 0, "nanoda_bin failed to reject corrupted proof term!")
 
         return {
             "sorryAx_rejected_by_nanoda": na1.returncode != 0,
             "custom_axiom_rejected_by_nanoda": na2.returncode != 0,
             "corrupted_proof_rejected_by_con_leche": cl3.returncode != 0,
+            "corrupted_proof_rejected_by_con_ron": cr3.returncode != 0,
             "corrupted_proof_rejected_by_nanoda": na3.returncode != 0,
             "con_leche_sorry_exit": cl1.returncode,
         }
@@ -327,7 +332,19 @@ def verify_module(lf: Path, bins: dict[str, Path], lib_dir: Path, tmp_root: Path
     cl_decls = int(m_cl.group(1)) if m_cl else 0
     require(cl_decls >= len(thms), f"con-leche checked only {cl_decls} < {len(thms)} declarations on {rel}")
 
-    # 5. External Rust kernel #2: nanoda_bin (strict permitted_axioms)
+    # 4b. External verified-in-Lean kernel #2: con-ron --verified
+    t0 = time.perf_counter()
+    r_cr = subprocess.run(
+        [str(bins["con-ron"]), "--verified", str(ndjson_path)],
+        capture_output=True, text=True,
+    )
+    t_cr = time.perf_counter() - t0
+    require(r_cr.returncode == 0, f"con-ron --verified failed on {rel}: {r_cr.stderr[:400]}")
+    m_cr = re.search(r"accepted\s+(\d+)\s+declarations", r_cr.stdout + r_cr.stderr)
+    cr_decls = int(m_cr.group(1)) if m_cr else 0
+    require(cr_decls >= len(thms), f"con-ron checked only {cr_decls} < {len(thms)} declarations on {rel}")
+
+    # 5. External Rust kernel #3: nanoda_bin (strict permitted_axioms)
     t0 = time.perf_counter()
     r_na = run_nanoda(bins["nanoda_bin"], ndjson_path, allowed, mod_tmp)
     t_na = time.perf_counter() - t0
@@ -343,12 +360,14 @@ def verify_module(lf: Path, bins: dict[str, Path], lib_dir: Path, tmp_root: Path
         "strict_empty_axioms": len(exported_axioms) == 0,
         "ndjson_bytes": ndjson_bytes,
         "con_leche_decls": cl_decls,
+        "con_ron_decls": cr_decls,
         "nanoda_decls": na_decls,
         "times_sec": {
             "lean": round(t_lean, 3),
             "leanchecker_paranoid": round(t_para, 3),
             "leanexport": round(t_exp, 3),
             "con_leche": round(t_cl, 3),
+            "con_ron": round(t_cr, 3),
             "nanoda_bin": round(t_na, 3),
         },
         "status": "PASS",
@@ -356,19 +375,20 @@ def verify_module(lf: Path, bins: dict[str, Path], lib_dir: Path, tmp_root: Path
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run 4-kernel independent verification on ProjectDXAI/math.")
+    parser = argparse.ArgumentParser(description="Run 5-checker verification on ProjectDXAI/math.")
     parser.add_argument("--filter", type=str, default="", help="Optional substring filter on module path.")
+    parser.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 4), help="Worker threads for parallel module checks.")
     args = parser.parse_args()
 
     t_all = time.perf_counter()
     tc = find_toolchain_dir()
     bin_dir = tc / "bin"
     lib_dir = tc / "lib" / "lean"
-    bins = {name: bin_dir / name for name in ("lean", "leanchecker-paranoid", "leanexport", "con-leche", "nanoda_bin")}
+    bins = {name: bin_dir / name for name in ("lean", "leanchecker-paranoid", "leanexport", "con-leche", "con-ron", "nanoda_bin")}
     for name, path in bins.items():
         require(path.exists(), f"Missing binary {name} at {path}")
 
-    print(f"=== Independent 4-Kernel Audit ({tc.name}) ===")
+    print(f"=== Independent 5-Checker Audit ({tc.name}) ===")
     print("  [00] Running planted-fault self-test (sorryAx, custom axiom, corrupted proof)...")
     faults = run_planted_fault_selftest(bins, lib_dir)
     print(f"  [00] PASS planted-fault self-test: {faults}")
@@ -383,17 +403,34 @@ def main() -> int:
     results: list[dict[str, object]] = []
     with tempfile.TemporaryDirectory(prefix="dxrg_mk_run_") as td:
         tmp_root = Path(td)
-        for idx, lf in enumerate(lean_files, 1):
-            rec = verify_module(lf, bins, lib_dir, tmp_root)
-            results.append(rec)
-            ts = rec["times_sec"]
-            ax_str = "[]" if rec["strict_empty_axioms"] else str(rec["exported_axioms"])
-            print(
-                f"  [{idx:02d}/{len(lean_files)}] PASS {rec['module']} "
-                f"(thms={rec['exported_theorems']}, ax={ax_str}, ndjson={rec['ndjson_bytes']//1024}KiB, "
-                f"lean={ts['lean']:.2f}s, para={ts['leanchecker_paranoid']:.2f}s, "
-                f"con-leche={ts['con_leche']:.2f}s, nanoda={ts['nanoda_bin']:.2f}s)"
-            )
+        if args.jobs > 1 and len(lean_files) > 1:
+            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                futs = [pool.submit(verify_module, lf, bins, lib_dir, tmp_root) for lf in lean_files]
+                for idx, fut in enumerate(futs, 1):
+                    rec = fut.result()
+                    results.append(rec)
+                    ts = rec["times_sec"]
+                    ax_str = "[]" if rec["strict_empty_axioms"] else str(rec["exported_axioms"])
+                    print(
+                        f"  [{idx:03d}/{len(lean_files)}] PASS {rec['module']} "
+                        f"(thms={rec['exported_theorems']}, ax={ax_str}, ndjson={rec['ndjson_bytes']//1024}KiB, "
+                        f"lean={ts['lean']:.2f}s, para={ts['leanchecker_paranoid']:.2f}s, "
+                        f"con-leche={ts['con_leche']:.2f}s, con-ron={ts['con_ron']:.2f}s, nanoda={ts['nanoda_bin']:.2f}s)",
+                        flush=True,
+                    )
+        else:
+            for idx, lf in enumerate(lean_files, 1):
+                rec = verify_module(lf, bins, lib_dir, tmp_root)
+                results.append(rec)
+                ts = rec["times_sec"]
+                ax_str = "[]" if rec["strict_empty_axioms"] else str(rec["exported_axioms"])
+                print(
+                    f"  [{idx:03d}/{len(lean_files)}] PASS {rec['module']} "
+                    f"(thms={rec['exported_theorems']}, ax={ax_str}, ndjson={rec['ndjson_bytes']//1024}KiB, "
+                    f"lean={ts['lean']:.2f}s, para={ts['leanchecker_paranoid']:.2f}s, "
+                    f"con-leche={ts['con_leche']:.2f}s, con-ron={ts['con_ron']:.2f}s, nanoda={ts['nanoda_bin']:.2f}s)",
+                    flush=True,
+                )
 
     total_dt = time.perf_counter() - t_all
     total_thms = sum(r["exported_theorems"] for r in results)
@@ -402,7 +439,7 @@ def main() -> int:
     receipt = {
         "status": "PASS",
         "toolchain": tc.name,
-        "kernels": ["lean", "leanchecker-paranoid", "con-leche --verified", "nanoda_bin"],
+        "kernels": ["lean", "leanchecker-paranoid", "con-leche --verified", "con-ron --verified", "nanoda_bin"],
         "planted_fault_selftest": faults,
         "modules_verified": len(results),
         "strict_empty_axiom_modules": empty_ax_mods,
@@ -414,7 +451,7 @@ def main() -> int:
     if not args.filter:
         RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(
-        f"ALL 4 INDEPENDENT KERNELS PASSED ON {len(results)}/{len(results)} MODULES "
+        f"ALL 5 INDEPENDENT CHECKERS PASSED ON {len(results)}/{len(results)} MODULES "
         f"({total_thms} exported theorems, {empty_ax_mods}/{len(results)} strict []-axiom modules, "
         f"{total_ndjson_mb:.2f} MiB total export) in {total_dt:.2f}s."
     )

@@ -7,8 +7,8 @@
        `GrothendieckKatz.higherMatrix` (`L36045`): when `q = 1` (`q' = 0`) and `A' = 0`,
        `H_{m+1} = q * H_m' - m * q' * H_m + H_m * A` collapses identically to `H_m = A^m`
        (so for `y' = y`, `H_p = 1 ≠ 0 mod p` at every prime `p ≥ 2`, excluding `exp(X)`).
-    2. Fuchsian Euler falling-factorial law for `v * X * y' = u * y` (`q = v * X`, `q' = v`,
-       `A = u` constant): `H_m` is constant in `X` (`H_m' = 0`) and satisfies
+    2. Fuchsian Euler falling-factorial law for `v * X * y' = u * y` (`q * Y' = A * Y` at L35747
+       with `q = v * X`, `q' = v`, `A = u` constant): `H_m` is constant in `X` (`H_m' = 0`) and satisfies
        `H_{m+1} = H_m * (u - m * v)`, yielding `H_p = prod_{k=0}^{p-1} (u - k * v)`.
        Whenever `v` is invertible modulo `p` (`v * vInv = 1`), the factor at `k_* = u * vInv`
        vanishes identically (`u - (u * vInv) * v = 0`), certifying `ZeroCurvature` for all

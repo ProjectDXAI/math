@@ -2,9 +2,9 @@
 """Unified runner for the ProjectDXAI/math verification suite.
 
 Replays all forty deterministic Python certificate verifiers and (unless --python-only
-is passed) all 241 standalone zero-import Lean 4.37.1 modules under bare `lean`.
-Pass --multikernel to additionally run the independent 4-stage audit
-(`lean`, `leanchecker-paranoid`, `con-leche --verified`, `nanoda_bin`) with
+is passed) all 248 standalone zero-import Lean 4.37.1 modules under bare `lean`.
+Pass --multikernel to additionally run the 5-checker audit
+(`lean`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) with
 planted-fault self-testing.
 """
 from __future__ import annotations
@@ -123,8 +123,8 @@ def find_lean_binary() -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
     parser.add_argument("--python-only", action="store_true", help="Run only the 40 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 241 zero-import Lean 4 modules.")
-    parser.add_argument("--multikernel", action="store_true", help="Also run the 4-stage multi-kernel Lean audit.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 248 zero-import Lean 4 modules.")
+    parser.add_argument("--multikernel", action="store_true", help="Also run the 5-checker Lean audit.")
     args = parser.parse_args()
 
     t_start = time.perf_counter()
@@ -136,8 +136,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 241:
-            raise RuntimeError(f"Expected 241 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 248:
+            raise RuntimeError(f"Expected 248 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)
@@ -156,7 +156,7 @@ def main() -> int:
             print(f"  [{idx:02d}/{len(PYTHON_VERIFIERS)}] PASS verifiers/{script_name} ({dt:.2f}s)")
 
     if args.multikernel:
-        print("=== Running independent 4-kernel Lean audit (lean, paranoid, con-leche, nanoda) ===")
+        print("=== Running 5-checker Lean audit (lean, paranoid, con-leche, con-ron, nanoda) ===")
         subprocess.run([sys.executable, "-O", str(VERIFIER_DIR / "verify_multikernel.py")], cwd=REPO_ROOT, check=True)
 
     total_dt = time.perf_counter() - t_start

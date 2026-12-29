@@ -1,32 +1,37 @@
 {
   "paper": "XLII",
+  "schema_version": "2.0",
   "verifier": "verify_constantterm_gln_challenge_spec.py",
-  "checks_passed": 14545,
-  "elapsed_seconds": 0.0521,
-  "lean_leaves": 5,
-  "total_active_lines": 668,
-  "max_active_lines": 186,
-  "exported_theorems": 15,
+  "checks_passed": 12441,
+  "raw_source_verified": true,
+  "negative_control_mutations_rejected": 6,
+  "con_ron_sharding_selftest": true,
+  "elapsed_seconds": 2.7304,
+  "lean_leaves": 10,
+  "total_active_lines": 1489,
+  "max_active_lines": 199,
+  "exported_theorems": 30,
   "leaves": [
     {
       "file": "Challenge29DAGAndNonVacuityAudit.lean",
-      "active_lines": 107,
+      "active_lines": 125,
       "exported_theorems": 3,
       "theorem_names": [
-        "results_29_clause_and_rollup_accounting",
+        "results_29_dag_suppression_and_manifest_accounting",
         "non_vacuity_witness_discharge",
-        "challenge_pillar_spine_consistency_and_nontautology"
+        "nine_component_conjunction_universal_deletion_sensitivity"
       ]
     },
     {
       "file": "ChevalleySplitIwahoriAndAdelicPivot.lean",
-      "active_lines": 116,
-      "exported_theorems": 4,
+      "active_lines": 199,
+      "exported_theorems": 5,
       "theorem_names": [
         "chevalley_weight_span_forces_nonzero_generators",
         "height_one_whittaker_coordinate_isolation",
         "iwahori_closure_and_weyl_exclusion",
-        "uniform_adelic_sl2_elementary_gauss_pivot"
+        "uniform_adelic_sl2_elementary_gauss_pivot",
+        "sl2_nine_elementary_idele_factorization"
       ]
     },
     {
@@ -40,6 +45,35 @@
       ]
     },
     {
+      "file": "GrothendieckKatzFGSpreadAndMatrixLiePCurvature.lean",
+      "active_lines": 164,
+      "exported_theorems": 2,
+      "theorem_names": [
+        "zero_mod_p_fg_guard_and_non_fg_collapse",
+        "tannakian_dual_transpose_and_unipotent_log_p_curvature"
+      ]
+    },
+    {
+      "file": "JordanBlockPCurvatureSingleZeroCriterion.lean",
+      "active_lines": 110,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "jordan_diagonal_prefix_nonzero",
+        "jordan_fuchsian_single_zero_nilpotent_criterion",
+        "unitary_flow_eigenvector_forces_critical_line"
+      ]
+    },
+    {
+      "file": "NdjsonDagConeShardingAndArthurTemperedGap.lean",
+      "active_lines": 166,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "sharded_compare_soundness",
+        "sharding_hypotheses_necessity_countermodels",
+        "saito_kurokawa_sp4_untempered_satake_excess"
+      ]
+    },
+    {
       "file": "PCurvatureHigherMatrixAndKatzContraction.lean",
       "active_lines": 114,
       "exported_theorems": 3,
@@ -50,12 +84,32 @@
       ]
     },
     {
+      "file": "SatoTateChebyshevAndArthurRankOneGap.lean",
+      "active_lines": 125,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "arthur_rank_one_weyl_energy_gap",
+        "chebyshev_moment_peeling_and_haar_orthonormality",
+        "sato_tate_virtual_character_moment_positivity"
+      ]
+    },
+    {
       "file": "SelbergWeylRhoLaplaceAndMaassHolomorphic.lean",
       "active_lines": 145,
       "exported_theorems": 2,
       "theorem_names": [
         "weyl_rho_sln_laplace_floor_identity",
         "holomorphic_maass_and_place_multiplicity_bridge"
+      ]
+    },
+    {
+      "file": "ShtukaModularRankAndCupQuaternionicDuality.lean",
+      "active_lines": 155,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "shtuka_modular_complement_slice_rank",
+        "quaternionic_j_sq_isometry_and_alternating_cup",
+        "cm_curve_gaussian_endomorphism_invariance"
       ]
     }
   ]

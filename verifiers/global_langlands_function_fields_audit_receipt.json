@@ -297,43 +297,49 @@
           "q": 2,
           "g": 1,
           "n_deg": 42,
-          "half_deg_k": 21
+          "half_deg_k": 21,
+          "strengthened_half_deg_k4": 21
         },
         "G2_mod9_q3_g2": {
           "q": 3,
           "g": 2,
           "n_deg": 62,
-          "half_deg_k": 31
+          "half_deg_k": 31,
+          "strengthened_half_deg_k4": 30
         },
         "E6_mod9_q2_g2": {
           "q": 2,
           "g": 2,
           "n_deg": 504,
-          "half_deg_k": 252
+          "half_deg_k": 252,
+          "strengthened_half_deg_k4": 252
         },
         "E7_mod4_q3_g2": {
           "q": 3,
           "g": 2,
           "n_deg": 342,
-          "half_deg_k": 171
+          "half_deg_k": 171,
+          "strengthened_half_deg_k4": 170
         },
         "E8_mod4_q2_g3": {
           "q": 2,
           "g": 3,
           "n_deg": 1002,
-          "half_deg_k": 501
+          "half_deg_k": 501,
+          "strengthened_half_deg_k4": 500
         },
         "E8_mod9_q5_g2": {
           "q": 5,
           "g": 2,
           "n_deg": 682,
-          "half_deg_k": 341
+          "half_deg_k": 341,
+          "strengthened_half_deg_k4": 340
         }
       }
     }
   },
   "failures": [],
-  "check_count": 61577,
-  "elapsed_sec": 3.113,
+  "check_count": 61614,
+  "elapsed_sec": 6.234,
   "status": "PASS"
 }
