@@ -127,32 +127,32 @@ theorem trackB_szpiro_sextic_twist_radical_and_height_floor :
 structure GrhAndEllipticZilberPinkSpec where
   LPoly : Type
   CycleClass : Type
-  logAbsDisc : LPoly → Nat
+  logAbsGaloisDisc : LPoly → Nat
   RealizedAtPrime : LPoly → CycleClass → Nat → Prop
   Subvariety : Type
-  ambientDim : Subvariety → Nat
+  subvarDim : Subvariety → Nat
   relRankPlusTrdeg : Subvariety → Nat
   maxAtypicalCount : Subvariety → Option Nat
 
 def GrhLagariasOdlyzkoHyp (S : GrhAndEllipticZilberPinkSpec) : Prop :=
   ∀ (f : S.LPoly) (c : S.CycleClass),
-    ∃ p : Nat, p ≤ 2 * (S.logAbsDisc f * S.logAbsDisc f) ∧ S.RealizedAtPrime f c p
+    ∃ p : Nat, p ≤ 70 * (S.logAbsGaloisDisc f * S.logAbsGaloisDisc f) ∧ S.RealizedAtPrime f c p
 
 def ZilberPinkEllipticPowersHyp (S : GrhAndEllipticZilberPinkSpec) : Prop :=
-  ∀ V : S.Subvariety, S.ambientDim V < S.relRankPlusTrdeg V →
+  ∀ V : S.Subvariety, S.subvarDim V < S.relRankPlusTrdeg V →
     ∃ N : Nat, S.maxAtypicalCount V = some N
 
-/-- Theorem 3 (Track B Corollary: `GrandRiemann` `3`-Cycle Weyl Galois Termination for Papers XXII/XXIII
-    & `EllipticPowers` Atypical `Z[omega]`-Relation Finiteness, with Non-Vacuity & Non-Tautology). -/
+/-- Theorem 3 (Track B Corollary: `GrandRiemann` Oesterle `70*(log|d_L|)^2` `3`-Cycle Weyl Galois Termination
+    for Papers XXII/XXIII & `EllipticPowers` Atypical `Z[omega]`-Relation Finiteness, with Non-Vacuity & Non-Tautology). -/
 theorem trackB_grh_weyl_termination_and_zilber_pink_finiteness :
     (∀ (S : GrhAndEllipticZilberPinkSpec),
       GrhLagariasOdlyzkoHyp S → ZilberPinkEllipticPowersHyp S →
       (∀ (f : S.LPoly) (c1 c2 c3 : S.CycleClass),
         ∃ p1 p2 p3 : Nat,
-          p1 ≤ 2 * (S.logAbsDisc f * S.logAbsDisc f) ∧ S.RealizedAtPrime f c1 p1 ∧
-          p2 ≤ 2 * (S.logAbsDisc f * S.logAbsDisc f) ∧ S.RealizedAtPrime f c2 p2 ∧
-          p3 ≤ 2 * (S.logAbsDisc f * S.logAbsDisc f) ∧ S.RealizedAtPrime f c3 p3) ∧
-      (∀ V : S.Subvariety, S.ambientDim V + 1 ≤ S.relRankPlusTrdeg V →
+          p1 ≤ 70 * (S.logAbsGaloisDisc f * S.logAbsGaloisDisc f) ∧ S.RealizedAtPrime f c1 p1 ∧
+          p2 ≤ 70 * (S.logAbsGaloisDisc f * S.logAbsGaloisDisc f) ∧ S.RealizedAtPrime f c2 p2 ∧
+          p3 ≤ 70 * (S.logAbsGaloisDisc f * S.logAbsGaloisDisc f) ∧ S.RealizedAtPrime f c3 p3) ∧
+      (∀ V : S.Subvariety, S.subvarDim V + 1 ≤ S.relRankPlusTrdeg V →
         ∃ N : Nat, S.maxAtypicalCount V = some N)) ∧
     (∃ S : GrhAndEllipticZilberPinkSpec,
       GrhLagariasOdlyzkoHyp S ∧ ZilberPinkEllipticPowersHyp S) ∧
@@ -167,17 +167,17 @@ theorem trackB_grh_weyl_termination_and_zilber_pink_finiteness :
         cases hGrh f c3 with | intro p3 hp3 =>
           exact ⟨p1, p2, p3, hp1.1, hp1.2, hp2.1, hp2.2, hp3.1, hp3.2⟩
   · let S1 : GrhAndEllipticZilberPinkSpec :=
-      { LPoly := Nat, CycleClass := Unit, logAbsDisc := fun d => d + 1,
+      { LPoly := Nat, CycleClass := Unit, logAbsGaloisDisc := fun d => d + 1,
         RealizedAtPrime := fun _ _ p => p = 2,
-        Subvariety := Nat, ambientDim := fun n => n, relRankPlusTrdeg := fun n => n + 1,
+        Subvariety := Nat, subvarDim := fun n => n, relRankPlusTrdeg := fun n => n + 1,
         maxAtypicalCount := fun _ => some 1 }
     refine ⟨S1, fun f _ => ⟨2, ?_, rfl⟩, fun _ _ => ⟨1, rfl⟩⟩
     have h1 : 1 ≤ (f + 1) * (f + 1) := Nat.mul_le_mul (Nat.le_add_left 1 f) (Nat.le_add_left 1 f)
-    exact Nat.mul_le_mul_left 2 h1
+    exact Nat.le_trans (by decide : 2 ≤ 70) (Nat.mul_le_mul_left 70 h1)
   · let S0 : GrhAndEllipticZilberPinkSpec :=
-      { LPoly := Unit, CycleClass := Unit, logAbsDisc := fun _ => 1,
+      { LPoly := Unit, CycleClass := Unit, logAbsGaloisDisc := fun _ => 1,
         RealizedAtPrime := fun _ _ _ => False,
-        Subvariety := Unit, ambientDim := fun _ => 2, relRankPlusTrdeg := fun _ => 3,
+        Subvariety := Unit, subvarDim := fun _ => 2, relRankPlusTrdeg := fun _ => 3,
         maxAtypicalCount := fun _ => none }
     refine ⟨S0, fun hG => ?_, fun hZ => ?_⟩
     · cases hG () () with | intro _ hp => exact hp.2

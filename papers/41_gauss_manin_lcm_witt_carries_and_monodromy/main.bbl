@@ -1,9 +1,15 @@
 \begin{thebibliography}{10}
 
-\bibitem{barbero2020zilber}
-Stefano Barbero and Gabriel~A. Dill.
-\newblock Effective {Z}ilber--{P}ink for powers of an elliptic curve with {CM}.
-\newblock {\em Selecta Mathematica (N.S.)}, 26:1--38, 2020.
+\bibitem{bach1996explicit}
+Eric Bach and Jonathan Sorenson.
+\newblock Explicit bounds for primes in residue classes.
+\newblock {\em Mathematics of Computation}, 65(216):1717--1735, 1996.
+
+\bibitem{barroero2022zilber}
+Fabrizio Barroero and Gabriel~A. Dill.
+\newblock On the {Z}ilber--{P}ink conjecture for complex abelian varieties.
+\newblock {\em Annales Scientifiques de l'{\'E}cole Normale Sup{\'e}rieure
+  (4)}, 55(1):261--282, 2022.
 
 \bibitem{Barton2026PaperXXXIX}
 T.J. Barton.
@@ -80,10 +86,21 @@ T.J. Barton.
 \newblock \texttt{hexagon:2612.10312},
   \url{https://github.com/ProjectDXAI/math}, 2026.
 
+\bibitem{buium1995differential}
+Alexandru Buium.
+\newblock Differential characters of abelian varieties over $p$-adic fields.
+\newblock {\em Inventiones Mathematicae}, 122(2):309--340, 1995.
+
 \bibitem{christol1986fonctions}
 Gilles Christol.
 \newblock Fonctions et {\'e}l{\'e}ments alg{\'e}briques.
 \newblock {\em Pacific Journal of Mathematics}, 125(1):1--37, 1986.
+
+\bibitem{chudnovsky1985applications}
+David~V. Chudnovsky and Gregory~V. Chudnovsky.
+\newblock Applications of {P}ad{\'e} approximations to {D}iophantine
+  inequalities in values of {$G$}-functions.
+\newblock {\em Lecture Notes in Mathematics}, 1135:9--51, 1985.
 
 \bibitem{ConstantTerm2026GLN}
 {ConstantTerm} and Andrew~V. Sutherland.
@@ -93,6 +110,11 @@ Gilles Christol.
   \url{https://github.com/constantterm/gln}, 2026.
 \newblock Lean~4.34.1 formalization audited across four independent kernels on
   29 December 2026.
+
+\bibitem{dwork1960rationality}
+Bernard Dwork.
+\newblock On the rationality of the zeta function of an algebraic variety.
+\newblock {\em American Journal of Mathematics}, 82(3):631--648, 1960.
 
 \bibitem{hindry1988canonical}
 Marc Hindry and Joseph~H. Silverman.
@@ -104,6 +126,13 @@ Camille Jordan.
 \newblock Sur la limite de transitivit{\'e} des groupes non altern{\'e}s.
 \newblock {\em Bulletin de la Soci{\'e}t{\'e} Math{\'e}matique de France},
   1:40--71, 1873.
+
+\bibitem{katz1970nilpotent}
+Nicholas~M. Katz.
+\newblock Nilpotent connections and the monodromy theorem: Applications of a
+  result of {T}urrittin.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 39:175--232,
+  1970.
 
 \bibitem{katz1972algebraic}
 Nicholas~M. Katz.
@@ -125,6 +154,12 @@ Jihao Liu.
 \newblock \texttt{liuxiv:2612.0205v2},
   \url{https://jihaoliu.org/abs/2612.0205/}, 2026.
 \newblock 396 pages, version 2 posted 29 December 2026.
+
+\bibitem{oesterle1979versions}
+Joseph Oesterl{\'e}.
+\newblock Versions effectives du th{\'e}or{\`e}me de {C}hebotarev sous
+  l'hypoth{\`e}se de {R}iemann g{\'e}n{\'e}ralis{\'e}e.
+\newblock {\em Ast{\'e}risque}, 61:165--167, 1979.
 
 \bibitem{serre1992topics}
 Jean-Pierre Serre.

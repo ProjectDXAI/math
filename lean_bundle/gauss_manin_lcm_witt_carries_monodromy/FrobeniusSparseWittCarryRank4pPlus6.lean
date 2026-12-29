@@ -182,29 +182,29 @@ theorem w2_teichmuller_inverse_and_3p_cleared_chord
         ((((v 0).mul (v 1)).cube).mul ((cn 2).mul ((v 3).mul (((v 0).mul (v 4)).sub ((v 3).mul (v 2)))))) rfl
     rw [h2, hUnit]; unfold cube; rw [one_mul, one_mul, one_mul]
 
-/-- Theorem 2 (Weierstrass Chord `x_P^3`-Cancellation & Cuspidal Rational Monomial Collapse). -/
+/-- Theorem 2 (Weierstrass Chord `x_P^3, x_Q^3`-Cancellation & Cuspidal Rational Monomial Collapse). -/
 theorem weierstrass_xp3_cancellation_and_cuspidal_collapse
     (xP yP xQ yQ b u w : R)
     (hEP : sq yP = add (cube xP) b) (hEQ : sq yQ = add (cube xQ) b) :
-    sub (sq (sub yQ yP)) (mul xP (sq (sub xQ xP))) =
-      sub (add (add (sub (mul (ofNat 2) (mul (sq xP) xQ)) (mul xP (sq xQ))) (cube xQ))
-               (mul (ofNat 2) b))
+    sub (sq (sub yQ yP)) (mul (add xP xQ) (sq (sub xQ xP))) =
+      sub (add (add (mul (sq xP) xQ) (mul xP (sq xQ))) (mul (ofNat 2) b))
           (mul (ofNat 2) (mul yP yQ)) ∧
     sub (sq (add (add (sq w) (mul u w)) (sq u)))
         (mul (add (sq u) (sq w)) (sq (add w u))) = mul (sq u) (sq w) := by
   refine ⟨?_, ?_⟩
-  · have hExp : sub (sq (sub yQ yP)) (mul xP (sq (sub xQ xP))) =
-        sub (add (add (sq yP) (sq yQ)) (neg (mul xP (sq (sub xQ xP))))) (mul (ofNat 2) (mul yP yQ)) :=
+  · have hExp : sub (sq (sub yQ yP)) (mul (add xP xQ) (sq (sub xQ xP))) =
+        sub (add (add (sq yP) (sq yQ)) (neg (mul (add xP xQ) (sq (sub xQ xP)))))
+            (mul (ofNat 2) (mul yP yQ)) :=
       ring_eq (env6 xP yP xQ yQ b zero)
-        ((((v 3).sub (v 1)).sq).sub ((v 0).mul (((v 2).sub (v 0)).sq)))
-        (((((v 1).sq).add ((v 3).sq)).add (((v 0).mul (((v 2).sub (v 0)).sq)).neg)).sub
+        ((((v 3).sub (v 1)).sq).sub (((v 0).add (v 2)).mul (((v 2).sub (v 0)).sq)))
+        (((((v 1).sq).add ((v 3).sq)).add ((((v 0).add (v 2)).mul (((v 2).sub (v 0)).sq)).neg)).sub
          ((cn 2).mul ((v 1).mul (v 3)))) rfl
     rw [hExp, hEP, hEQ]
     exact ring_eq (env6 xP yP xQ yQ b zero)
       ((((((v 0).cube).add (v 4)).add (((v 2).cube).add (v 4))).add
-        (((v 0).mul (((v 2).sub (v 0)).sq)).neg)).sub ((cn 2).mul ((v 1).mul (v 3))))
-      (((((((cn 2).mul ((v 0).sq.mul (v 2))).sub ((v 0).mul (v 2).sq)).add (v 2).cube).add
-         ((cn 2).mul (v 4)))).sub ((cn 2).mul ((v 1).mul (v 3)))) rfl
+        ((((v 0).add (v 2)).mul (((v 2).sub (v 0)).sq)).neg)).sub ((cn 2).mul ((v 1).mul (v 3))))
+      ((((((v 0).sq.mul (v 2)).add ((v 0).mul (v 2).sq)).add ((cn 2).mul (v 4)))).sub
+       ((cn 2).mul ((v 1).mul (v 3)))) rfl
   · exact ring_eq (env6 u w zero zero zero zero)
       ((((((v 1).sq.add ((v 0).mul (v 1))).add (v 0).sq).sq)).sub
        ((((v 0).sq.add (v 1).sq)).mul (((v 1).add (v 0)).sq)))

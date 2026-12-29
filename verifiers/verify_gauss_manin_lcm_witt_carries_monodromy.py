@@ -356,7 +356,7 @@ def run_suite_1() -> Dict[str, object]:
     A00, A01, A10, A11 = [1], [0], [0], [1]
     fact_n = 1
     lcm_n = 1
-    N_GLOBAL = 120
+    N_GLOBAL = 259
     for n in range(1, N_GLOBAL + 1):
         # Compute A_n from A_{n-1}
         nm1 = n - 1
@@ -531,7 +531,7 @@ def run_suite_2() -> Dict[str, object]:
             )
             a00, a01, a10, a11 = na00, na01, na10, na11
 
-        # 1. Exact mod-p duality A_p(A) == B_p(A) mod p (since lcm(1..j) is coprime to p for j < p)
+        # 1. Exact mod-p duality A_p(A) == B_p(A) mod p (by inserting Y^{-1} Y = I_2 into (Y Y^{-1})^{(p)} = 0)
         check(
             (a00, a01, a10, a11) == (b00, b01, b10, b11),
             f"A_p(A) != B_p(A) mod {p}",
@@ -849,6 +849,31 @@ def run_suite_3() -> Dict[str, object]:
         check(
             rk_ec == 2 * p - 2 and rk_oc == 2 * p - 2,
             f"Cuspidal W_2 carry rank != (2p-2, 2p-2) at p={p}: got ({rk_ec}, {rk_oc})",
+        )
+        # Verify exact degree-8p closed form on x_P=t_P^2, y_P=t_P^3, x_Q=t_Q^2, y_Q=t_Q^3:
+        # F_p|_{b=0}(t_P, t_Q) = 2 t_P^{2p} t_Q^{2p} (t_Q^p - t_P^p)^3 sum_{k=1}^{p-1} (1/p)*binom(p,k) t_P^k t_Q^{p-k} mod p
+        cusp_from_sym: Dict[Tuple[int, int], int] = {}
+        for (ii, jj), cc in fe_c.items():
+            key = (2 * ii, 2 * jj)
+            cusp_from_sym[key] = (cusp_from_sym.get(key, 0) + cc) % p
+        for (ii, jj), cc in fo_c.items():
+            key = (2 * ii + 3, 2 * jj + 3)
+            cusp_from_sym[key] = (cusp_from_sym.get(key, 0) + cc) % p
+        cusp_from_sym = {k: v for k, v in cusp_from_sym.items() if v}
+        cusp_expected: Dict[Tuple[int, int], int] = {}
+        cube_terms = ((0, 3 * p, 1), (p, 2 * p, -3), (2 * p, p, 3), (3 * p, 0, -1))
+        for k in range(1, p):
+            c_bin = (math.comb(p, k) // p) % p
+            for da, db, mult in cube_terms:
+                a_exp = 2 * p + da + k
+                b_exp = 2 * p + db + (p - k)
+                val = (2 * mult * c_bin) % p
+                if val:
+                    cusp_expected[(a_exp, b_exp)] = (cusp_expected.get((a_exp, b_exp), 0) + val) % p
+        cusp_expected = {k: v for k, v in cusp_expected.items() if v}
+        check(
+            cusp_from_sym == cusp_expected and len(cusp_expected) == 4 * p - 4,
+            f"Exact degree-8p cuspidal closed form mismatch at p={p}",
         )
         check(
             (rk_es + rk_os) - (rk_ec + rk_oc) == 10,
@@ -1259,12 +1284,14 @@ def int_poly_discriminant(coeffs_low_to_high: Sequence[int]) -> int:
 
 
 def run_suite_5() -> Dict[str, object]:
-    # 5A. Certified Paper XXII (D_4, deg 4) & Paper XXIII (W(C_3), deg 6) Frobenius polynomials:
-    #     Compare empirical cycle-certificate primes against conditional GRH Lagarias-Odlyzko 2 (ln |Delta|)^2
+    # 5A. Certified Paper XXII (D_4, deg 4, |G|=8) & Paper XXIII (W(C_3), deg 6, |G|=48) Frobenius polynomials:
+    #     Compare empirical cycle-certificate primes against conditional GRH Oesterle 70*(ln|d_L|)^2
+    #     and Bach-Sorenson (4*ln|d_L| + 2.5*|G| + 5)^2 using Galois-closure bound ln|d_L| <= (|G|/2)*ln|Delta_F|
     weyl_fixtures = [
         {
             "paper": "XXII",
             "group": "D_4 = W(C_2)",
+            "group_order": 8,
             "curve_shift": "p=17, D=2, Q=(4,2)",
             # F(X) = X^4 - 2 X^3 - 6 X^2 - 34 X + 289 (low-to-high)
             "coeffs": [289, -34, -6, -2, 1],
@@ -1272,6 +1299,7 @@ def run_suite_5() -> Dict[str, object]:
         {
             "paper": "XXII",
             "group": "D_4 = W(C_2)",
+            "group_order": 8,
             "curve_shift": "p=41, D=2, Q=(9,3)",
             # F(X) = X^4 - 4 X^3 + 54 X^2 - 164 X + 1681
             "coeffs": [1681, -164, 54, -4, 1],
@@ -1279,6 +1307,7 @@ def run_suite_5() -> Dict[str, object]:
         {
             "paper": "XXIII",
             "group": "W(C_3) (order 48)",
+            "group_order": 48,
             "curve_shift": "p=19, D=7, Q=(8,5)",
             # F(X) = X^6 + 30 X^4 + 35 X^3 + 570 X^2 + 6859
             "coeffs": [6859, 0, 570, 35, 30, 0, 1],
@@ -1286,6 +1315,7 @@ def run_suite_5() -> Dict[str, object]:
         {
             "paper": "XXIII",
             "group": "W(C_3) (order 48)",
+            "group_order": 48,
             "curve_shift": "p=31, D=7, Q=(1,15)",
             # F(X) = X^6 - 2 X^5 - 4 X^4 + 28 X^3 - 124 X^2 - 1922 X + 29791
             "coeffs": [29791, -1922, -124, 28, -4, -2, 1],
@@ -1295,9 +1325,12 @@ def run_suite_5() -> Dict[str, object]:
     for item in weyl_fixtures:
         f_c = item["coeffs"]
         deg = len(f_c) - 1
+        g_ord = int(item["group_order"])
         disc = int_poly_discriminant(f_c)
         check(disc != 0, f"Zero discriminant on {item['curve_shift']}")
-        lo_bound = int(2.0 * (math.log(abs(disc)) ** 2))
+        log_dL_upper = (g_ord / 2.0) * math.log(abs(disc))
+        oesterle_bound = int(70.0 * (log_dL_upper ** 2))
+        bs_bound = int((4.0 * log_dL_upper + 2.5 * g_ord + 5.0) ** 2)
         # Find smallest primes l not dividing disc realizing [deg] and a transposition-bearing cycle
         p_full = None
         p_trans = None
@@ -1315,15 +1348,18 @@ def run_suite_5() -> Dict[str, object]:
                 break
         check(p_full is not None and p_trans is not None, f"Failed cycle search on {item['curve_shift']}")
         check(
-            p_full <= lo_bound and p_trans <= lo_bound,
-            f"Cycle primes ({p_full}, {p_trans}) exceeded 2*(ln|Delta|)^2 = {lo_bound}",
+            p_full <= min(oesterle_bound, bs_bound) and p_trans <= min(oesterle_bound, bs_bound),
+            f"Cycle primes ({p_full}, {p_trans}) exceeded GRH bounds ({oesterle_bound}, {bs_bound})",
         )
         grh_reports.append({
             "paper": item["paper"],
             "group": item["group"],
+            "group_order": g_ord,
             "curve_shift": item["curve_shift"],
             "abs_poly_disc": abs(disc),
-            "grh_lagarias_odlyzko_2_ln2_disc": lo_bound,
+            "log_galois_closure_disc_upper": round(log_dL_upper, 2),
+            "grh_oesterle_70_ln2_dL": oesterle_bound,
+            "grh_bach_sorenson_bound": bs_bound,
             "smallest_full_cycle_prime": p_full,
             "smallest_transposition_prime": p_trans,
         })
