@@ -1,0 +1,94 @@
+{
+  "milestone": "paper40_offdiagonal_quotient_matroid_filtrations",
+  "status": "PASS",
+  "total_failures": 0,
+  "total_exact_integer_checks": 1359330,
+  "elapsed_seconds": 4.061,
+  "audit1_all_r_general_offdiag_gnz": {
+    "exhaustive_def21_r1_to_3_checks": 57717,
+    "tail_deficit_checks": 100000,
+    "slope_and_q2_checks": 252080,
+    "superdiag_lift_checks": 176040,
+    "full_8d_general_gnz_checks": 178801,
+    "exhaustive_superdiag_r1_to_20_checks": 36600,
+    "failures": 0
+  },
+  "audit2_complete_mode0_and_universal_both_halves": {
+    "p1ab_p1b0_refutation_witness": {
+      "r": 10000,
+      "hF": 4276,
+      "s": 5724,
+      "x": 620,
+      "P1_Ab": -1753360,
+      "2P1_B0": -1745008,
+      "2P1_Ac0": 14777456
+    },
+    "sharp_6xz_refutation_witness": {
+      "r": 16634,
+      "XZ": 100,
+      "gam": 600,
+      "hF": 100,
+      "Wdiff": 8984,
+      "8B3": 117649000000,
+      "9XZ_BW2": 117662720400,
+      "P1_Ab": -11600,
+      "P2_b": -21600,
+      "2P1_B0": -4093400,
+      "2P1_Ac0": -1156600
+    },
+    "universal_all_s_edmonds_checks": 96842,
+    "universal_small_s_combo_checks": 86327,
+    "sharp_6xz_low_hF_combo_checks": 100000,
+    "sharp_6xz_hF_ge_2XZ_checks": 100000,
+    "complete_mode0_100pct_checks": 94923,
+    "failures": 0
+  },
+  "audit3_half2_cubic_law_and_refutations": {
+    "cubic_56_hZ_checks": 80000,
+    "witnessA_reduced_four_bound_m0": {
+      "r": 100000,
+      "bud": 87006,
+      "Wdiff": 40133,
+      "D1_2": 4291784,
+      "D2": 4407628,
+      "2P1": -5172760,
+      "2P3m_b": -325820,
+      "2P4": -4831260,
+      "2P5": -649288,
+      "2P2": 6019620
+    },
+    "witnessB_shell_free_six_bound_m0": {
+      "r": 1000000,
+      "bud": 995212,
+      "Wdiff": 305537,
+      "D1_2": 103590100,
+      "D2": 49656500,
+      "2P1": -23113800,
+      "2P2": -30842650,
+      "2P3": -27381100,
+      "2P4": -23104000,
+      "2P5": -27390900,
+      "2P6": -23104000
+    },
+    "witnessC_unrelaxed_30shell_six_bound": {
+      "r": 1000000,
+      "edge_tot": 995750,
+      "def_f_exact": 49194850,
+      "def_iu_exact": 49656500,
+      "2P1_ex": -23113800,
+      "2P2_ex": -30842650,
+      "2P3_ex": -22195400,
+      "2P4_ex": -23118700,
+      "2P5_ex": -22190500,
+      "2P6_ex": -22210100
+    },
+    "failures": 0
+  },
+  "audit4_real_small_field_matroids": {
+    "matroids_tested": 120,
+    "matroid_graph_instances": 360,
+    "low_gamma_sharp6xz_checks": 360,
+    "high_gamma_cubic56_checks": 0,
+    "failures": 0
+  }
+}

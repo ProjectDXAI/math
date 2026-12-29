@@ -1,0 +1,190 @@
+{
+  "milestone": "paper40_offdiagonal_quotient_matroid_filtrations",
+  "status": "PASS",
+  "lean_file": "/Users/punkyrest/Documents/antigravity/math/lean_bundle/offdiagonal_quotient_matroid_filtrations/OffDiagonalMatroidFiltration/OffDiagonalFiltrationCore.lean",
+  "lines": 3793,
+  "total_active_loc": 3371,
+  "max_leaf_active_loc": 223,
+  "leaf_modules_count": 24,
+  "modular_files": [
+    {
+      "file": "BlockingCore.lean",
+      "total_lines": 202,
+      "active_loc": 185
+    },
+    {
+      "file": "CompleteMode0Master.lean",
+      "total_lines": 55,
+      "active_loc": 41
+    },
+    {
+      "file": "DiagBaseHelpers.lean",
+      "total_lines": 155,
+      "active_loc": 135
+    },
+    {
+      "file": "DiagSub1Core.lean",
+      "total_lines": 152,
+      "active_loc": 136
+    },
+    {
+      "file": "DiagSub2Core.lean",
+      "total_lines": 233,
+      "active_loc": 215
+    },
+    {
+      "file": "GnzGeneralMaster.lean",
+      "total_lines": 219,
+      "active_loc": 202
+    },
+    {
+      "file": "GnzOffDiagBranchA.lean",
+      "total_lines": 122,
+      "active_loc": 112
+    },
+    {
+      "file": "GnzOffDiagHelpers.lean",
+      "total_lines": 216,
+      "active_loc": 200
+    },
+    {
+      "file": "GnzOffDiagSub1.lean",
+      "total_lines": 187,
+      "active_loc": 174
+    },
+    {
+      "file": "GnzOffDiagSub2.lean",
+      "total_lines": 154,
+      "active_loc": 145
+    },
+    {
+      "file": "GnzQ2AndU0Slope.lean",
+      "total_lines": 150,
+      "active_loc": 133
+    },
+    {
+      "file": "GnzSuperDiagLift.lean",
+      "total_lines": 98,
+      "active_loc": 79
+    },
+    {
+      "file": "GnzTailAndMSlope.lean",
+      "total_lines": 164,
+      "active_loc": 146
+    },
+    {
+      "file": "Half2CubicAndBudget.lean",
+      "total_lines": 78,
+      "active_loc": 63
+    },
+    {
+      "file": "Half2Refutations.lean",
+      "total_lines": 125,
+      "active_loc": 88
+    },
+    {
+      "file": "NatCore.lean",
+      "total_lines": 191,
+      "active_loc": 161
+    },
+    {
+      "file": "OffDiagonalFiltrationCore.lean",
+      "total_lines": 7,
+      "active_loc": 3
+    },
+    {
+      "file": "PolyNorm.lean",
+      "total_lines": 125,
+      "active_loc": 100
+    },
+    {
+      "file": "PolyNormSound.lean",
+      "total_lines": 163,
+      "active_loc": 143
+    },
+    {
+      "file": "Sharp6XZClosures.lean",
+      "total_lines": 241,
+      "active_loc": 223
+    },
+    {
+      "file": "Sharp6XZHelpers.lean",
+      "total_lines": 182,
+      "active_loc": 175
+    },
+    {
+      "file": "Sharp6XZLowHFCombo.lean",
+      "total_lines": 153,
+      "active_loc": 137
+    },
+    {
+      "file": "UniversalEdmondsAllS.lean",
+      "total_lines": 202,
+      "active_loc": 173
+    },
+    {
+      "file": "UniversalSmallSCombo.lean",
+      "total_lines": 219,
+      "active_loc": 202
+    }
+  ],
+  "exported_theorems_count": 18,
+  "exported_theorems": [
+    "OffDiagonalMatroidFiltration.mode0_w2zero_100pct_complete_master_closure",
+    "OffDiagonalMatroidFiltration.gnz_general_offdiagonal_complete_all_r_2r2_master_theorem",
+    "OffDiagonalMatroidFiltration.gnz_offdiag_branchA_all_r",
+    "OffDiagonalMatroidFiltration.gnz_offdiag_branchB_sub1_4h_le_s1_all_r",
+    "OffDiagonalMatroidFiltration.gnz_offdiag_branchB_sub2_4h_ge_s1_all_r",
+    "OffDiagonalMatroidFiltration.gnz_q2_clamp_exact_slope_and_u0_reduction_all_branches",
+    "OffDiagonalMatroidFiltration.gnz_superdiagonal_deltaU_lift_all_five_pieces",
+    "OffDiagonalMatroidFiltration.gnz_exact_tail_deficit_and_rU_symmetry_reduction",
+    "OffDiagonalMatroidFiltration.gnz_universal_m_slope_half_rU_all_branches",
+    "OffDiagonalMatroidFiltration.half2_cubic_56_hZ_scaling_and_M0_u_budget_lower_bound",
+    "OffDiagonalMatroidFiltration.reduced_four_bound_m0_exact_integer_refutation",
+    "OffDiagonalMatroidFiltration.shell_free_six_bound_m0_exact_integer_refutation",
+    "OffDiagonalMatroidFiltration.unrelaxed_30shell_six_bound_exact_integer_refutation",
+    "OffDiagonalMatroidFiltration.sharp_6XZ_closure5A_hF_ge_2XZ_and_5XZ_closures_with_sharpness_witness",
+    "OffDiagonalMatroidFiltration.sharp_6XZ_zero_XZ2_P2b_plus_2P1B_small_s_low_hF",
+    "OffDiagonalMatroidFiltration.universal_all_s_edmonds_P1_B_3t_ge_2s_minus_hF",
+    "OffDiagonalMatroidFiltration.mode0_P1Ab_P1B0_refutation_witness_necessity_of_P1Ac",
+    "OffDiagonalMatroidFiltration.universal_zero_amgm_small_s_P1Ac_P1B_both_halves"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 4575021,
+  "kernels": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 17.566
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 0.894
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 0.998
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 3.609
+    }
+  },
+  "planted_faults": {
+    "passed": 5,
+    "total": 5,
+    "seconds": 1.766,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche": true,
+      "fault5_refuted_shell_free_P4_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 26.069
+}

@@ -1,0 +1,6 @@
+name = "offdiagonal_matroid_filtration"
+version = "0.1.0"
+defaultTargets = ["OffDiagonalMatroidFiltration"]
+
+[[lean_lib]]
+name = "OffDiagonalMatroidFiltration"

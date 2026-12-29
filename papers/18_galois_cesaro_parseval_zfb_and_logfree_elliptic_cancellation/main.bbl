@@ -22,6 +22,16 @@ T.~J. Barton.
 \newblock HexagonMath preprint \texttt{hexagon:2612.08881} (DXRG Paper XIII),
   2026.
 
+\bibitem{barton2026paper11}
+T.~J. Barton.
+\newblock Explicit root-defect ideals for unrestricted border arithmetic
+  circuits, log-free {Schatten}-moment and character-correlation bounds, and
+  effective {$N^{1/6}$}-regime threshold-circuit lower bounds on prime-order
+  elliptic curves.
+\newblock HexagonMath preprint \texttt{hexagon:2612.07414} (DXRG Paper XI),
+  \url{https://github.com/ProjectDXAI/math/blob/main/papers/11_border_circuit_ideals_and_logfree_elliptic_tc0/main.tex},
+  2026.
+
 \bibitem{barton2026paper16}
 T.~J. Barton.
 \newblock Log-free binary {Schatten} bounds, antipodal {Brascamp--Lieb}
@@ -80,11 +90,6 @@ Joos Heintz.
 \newblock Definability and fast quantifier elimination in algebraically closed
   fields.
 \newblock {\em Theoretical Computer Science}, 24(3):239--277, 1983.
-
-\bibitem{kanirosen1989}
-Ernst Kani and Michael Rosen.
-\newblock Idempotent relations and factors of {Jacobians}.
-\newblock {\em Mathematische Annalen}, 284(2):307--327, 1989.
 
 \bibitem{katz2001betti}
 Nicholas~M. Katz.

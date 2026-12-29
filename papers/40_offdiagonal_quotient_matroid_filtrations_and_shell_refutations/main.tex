@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={All-r Off-Diagonal Quotient-Matroid Filtration Closure, Complete Mode-0 Blocking Bounds, and Exact Single-Block Shell Refutations},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dcl}{d_{\mathrm{cl}}}
+\newcommand{\PhiEnv}{\Phi^{\mathrm{env}}}
+
+\title{\Large\textbf{All-$r$ Off-Diagonal Quotient-Matroid Filtration Closure,}\\
+\Large\textbf{Complete Mode-$0$ Blocking Bounds, and Exact Single-Block Shell Refutations}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In companion Paper~XXV (\texttt{hexagon:2612.10305}), we introduced the circuit-quotient matroid filtration $\mathcal{M}_k(S) = K^m / W_{\le k}(S)$ of a $K$-representable matroid, closed its four-bound arithmetic filtration envelope along the balanced diagonal $u_0 = v_0 = 2r, m = 3r, r_U = r_V = r$, and posed the general off-diagonal all-$r$ symbolic closure as Open Problem~6.4(2) after exhaustive verification only through $r \le 30$. The present paper resolves that open problem completely for all integers $r \ge 1$ and analyzes the companion multi-shell blocking inequality systems across both low-$\gamma$ and high-$\gamma$ regimes, establishing three families of unconditional arithmetic theorems formalized in $24$ modular zero-external-import Lean~4.37.1 leaves ($3{,}371$ active lines, at most $223$ active lines per leaf, $18$ exported theorems with literal empty axiom list \texttt{[]} verified across four independent kernels):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Complete Unconditional All-$r$ Off-Diagonal Filtration Closure (Section~\ref{sec:gnz}):} Combining an exact tail-deficit identity, piecewise boundary closures ($u_0 \le r$, $r_U = 0$, $s_1 = 0$), and $r_U \le r_V$ symmetry reduction, a universal $-r_U/2$ slope bound in $m$ that eliminates arbitrary edge excess $e \ge u_0 + v_0$, a three-case discrete derivative for the quadratic clamp $q_2 = \min(2h, b_0)$ proving $u_0$-slope $\le r_U$ at fixed offset $m - u_0 = 2r - r_U$, and exact $K_{\mathrm{ac}}$ invariance ($8 d_U - 8 d_U = 0$) with a zero-$d_U^2$ super-diagonal lift gaining at least $d_U a_g$ on every diagonal piece, we prove unconditionally that $\max(d_U + d_V,\, d_V + \PhiEnv_U,\, d_U + \PhiEnv_V) + r s_E + 2 r^2 \ge r(2 u_0 + 2 v_0 - e)$ holds for every $r \ge 1$ and every admissible off-diagonal tuple, settling Open Problem~6.4(2) of Paper~XXV permanently.
+\item \textbf{Complete Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) Blocking-Envelope Closure and $\gamma = 6 X_Z$ Sharpness (Section~\ref{sec:mode0}):} In the multi-shell conflict-graph blocking system, we prove an unrestricted all-$s$ Edmonds closure $2 P_{1,B}(t) \ge 0$ for all $s \ge h_F$ and $3t \ge 2s - h_F$ without AM-GM or cubic hypotheses, exhibit a concrete integer refutation ($r = 10{,}000$) proving that $P_{1,Ab}$ and $P_{1,B}(0)$ fail simultaneously while $P_{1,Ac}(0) > 0$, close $100\%$ of $s \in [h_F, 2 h_F]$ across all $\gamma \ge 0$ via the zero-AM-GM linear combination $s(2 P_{1,Ac}(t)) + 2(2 h_F - s)(2 P_{1,B}(t)) \ge 0$ on $3t \le 2s - h_F$ (paired with $2 P_{1,B}(t) \ge 0$ on $3t \ge 2s - h_F$), prove sharp $\gamma \le 6 X_Z$ closures on $h_F \le X_Z \le s \le 2 X_Z$ ($2 h_F \le s$) and on $h_F \ge 2 X_Z$ ($s \ge 2 h_F$), assemble a $100\%$ gap-free four-region master theorem closing all feasible Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) tuples, and prove an exact integer sharpness witness ($X_Z = h_F = 100, \gamma = 600, r = 16{,}634$) where $P_{1,Ab}, P_{2,b}, 2 P_{1,B}(0)$, and $2 P_{1,Ac}(0)$ are simultaneously negative at $\gamma = 6 X_Z$.
+\item \textbf{High-$\gamma$ Cubic-$56$ Law and Exact Single-Block Shell Refutations (Section~\ref{sec:high_gamma}):} For $\gamma \ge 6 X_Z$, we prove the scaling law $56 B^3 \le 9 h_Z (B + W_{\mathrm{diff}})^2$ and the exact budget lower bound $u + (d^* + 2 d_B + X_Z + 2\gamma + W_{\mathrm{diff}}) \le M_0$. We then construct three explicit integer counterexamples proving that the reduced four-bound system ($r = 10^5$, all four margins $\le -325{,}820$ while omitted $2 P_2 = +6{,}019{,}620$), the full six-bound shell-free single-block system $\{P_1, \dots, P_6\}$ ($r = 10^6$, maximum margin $-23{,}104{,}000 < 0$), and even an explicit unrelaxed $30$-shell vector ($k = 2, \dots, 30$, $r = 10^6$, obeying $B_k \le (k - 2) X_Z$ at every shell and exact edge sum $995{,}750 \le 10^6$, maximum unrelaxed margin $-22{,}190{,}500 < 0$) all fail simultaneously in the tiny-scale corner ($h_F, H \approx 10^{-4} r$, $h_Z \approx 10^{-3} r$).
+\end{enumerate}
+All results are strictly scoped to these explicit arithmetic filtration and blocking systems (while deriving the four-bound filtration hypotheses directly from arbitrary representable matroids remains open, as stated in Paper~XXV Open Problem~6.4(1)), and are independently audited by a deterministic standard-library Python verifier covering $1{,}359{,}330$ exact integer checks (including $57{,}717$ exhaustive Definition~\ref{def:offdiag_env} checks across $1 \le r \le 3$) and $360$ small-field matroid conflict-graph instances over $\F_2, \F_3, \F_5$.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Subjects:} Combinatorics (\texttt{math.CO}); Discrete Mathematics (\texttt{cs.DM}); Logic in Computer Science (\texttt{cs.LO}).\\
+\small\textbf{MSC 2020:} 05B35, 05D99, 68V20, 15A03.
+\end{center}
+
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+
+In companion Paper~XXV~\cite{barton2026paper25}, we studied finite simple $K$-representable matroids $M = M(S)$ on $m$ vectors $S = \{w_1, \dots, w_m\} \subset K^R$ of rank $R \le r$ with maximum independent flat size $s = \dcl(M)$ (the claw invariant of Nelson and Norin~\cite{nelson2021smallest}; see also~\cite{oxley2011matroid,yuzvinsky1993first,falk2002lineclosed,dipasquale2025geometric}). Filtering $\ker(S) \subseteq K^m$ by circuit rank yields the circuit-quotient matroids $\mathcal{M}_k(S) = K^m / W_{\le k}(S)$ of rank $b_k^*(S) = m - \dim_K W_{\le k}(S)$ and the filtration potential $\Phi_U(S; u_0) = \sum_{k=1}^{R-1} \max(0, u_0 - b_k^*(S))$. Combining Edmonds matroid-intersection peeling~\cite{edmonds1965minimum,edmonds1970submodular,schrijver2003combinatorial}, $2$-core feedback vertex sets, Jordan centroid splitting, and basis-complement submodular collapse led to a four-bound rational filtration envelope $\PhiEnv(r, u_0, m, r_U, s_1)$ built from four competing branch bounds $(B_{\mathrm{nom}}, B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}})$.
+
+Paper~XXV proved symbolically for all $r \ge 1$ that along the \emph{balanced diagonal} ($u_0 = v_0 = 2r$, $m = 3r$, $r_U = r_V = r$), this four-bound envelope forces $\PhiEnv \ge r(r - s_1)$, while leaving two explicit open problems (\cite[Open Problem~6.4]{barton2026paper25}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Open Problem~6.4(1) (Matroid-to-envelope derivation):} Deriving the four conditional filtration hypotheses directly from arbitrary representable matroids $S$ (accounting for the $(R - 2L)_+ e_0$ boundary offset and single-edge deletions). This remains open.
+\item \emph{Open Problem~6.4(2) (Off-diagonal all-$r$ symbolic closure):} Proving the general two-sided off-diagonal inequality
+\begin{equation}
+\label{eq:intro_gnz}
+\max\bigl(d_U + d_V,\ d_V + \PhiEnv_U,\ d_U + \PhiEnv_V\bigr) + r s_E + 2 r^2 \;\ge\; r(2 u_0 + 2 v_0 - e)
+\end{equation}
+for every $r \ge 1$ and every admissible off-diagonal integer tuple $(r_U, r_V, u_0, v_0, e, s_u, s_v, s_E)$ (verified in~\cite{barton2026paper25} only via finite exhaustive search for $2 \le r \le 30$).
+\end{itemize}
+
+The present paper settles~\eqref{eq:intro_gnz} completely and unconditionally for all $r \ge 1$ (Section~\ref{sec:gnz}), and then carries the exact same pure-arithmetic discipline to the multi-shell conflict-graph blocking inequality systems arising from the independent-union shell identity of~\cite[Theorem~5.2(3)]{barton2026paper25}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Pillar I (Section~\ref{sec:gnz}, Lean Theorems~1--8):} We resolve Paper~XXV Open Problem~6.4(2) for every $r \ge 1$ via a five-stage monotone reduction: (i)~exact tail-deficit identity and $r_U \le r_V$ symmetry (plus a direct three-line closure of the piecewise boundary cases $u_0 \le r_U$, $r_U = 0$, $s_1 = 0$); (ii)~a universal $-r_U/2$ $m$-slope law eliminating arbitrary $e \ge u_0 + v_0$ and lifting $m_U \le u_0 + 2r - r_U$; (iii)~a three-case discrete derivative of the quadratic clamp $q_2 = \min(2h, b_0)$ establishing $u_0$-slope $\le r_U$ across all five branches at fixed offset $m - u_0 = 2r - r_U$, reducing arbitrary $u_0 \in [r_U, 2r]$ to the super-diagonal point $(2r, 4r - r_U)$; (iv)~exact $K_{\mathrm{ac}}$ invariance ($8 d_U - 8 d_U = 0$) and a zero-$d_U^2$ super-diagonal lift proving every diagonal piece gains at least $+d_U a_g$; and (v)~complete assembly across Branch~A and all five Branch~B selectors.
+\item \textbf{Pillar II (Section~\ref{sec:mode0}, Lean Theorems~9--14):} In the Mode-$0$ ($w_2 = 0$) multi-shell blocking system governed by the cubic Tur\'an-blocking constraint $8 B^3 \le 9 X_Z (B + W_{\mathrm{diff}})^2$ and the peeling budget $3 d_{\mathrm{tot}} + 3 h_Z + S_{\mathrm{ex}} + W_{\mathrm{diff}} \le r + x$, we prove an unrestricted all-$s$ Edmonds closure $2 P_{1,B}(t) \ge 0$ ($s \ge h_F$, $3t \ge 2s - h_F$, zero AM-GM), prove by explicit integer witness that $P_{1,Ab}$ and $P_{1,B}(0)$ can fail simultaneously while $P_{1,Ac}(0) > 0$, close $100\%$ of $s \in [h_F, 2 h_F]$ across both low-$\gamma$ and high-$\gamma$ regimes via $s(2 P_{1,Ac}(t)) + 2(2 h_F - s)(2 P_{1,B}(t)) \ge 0$ on $3t \le 2s - h_F$ (paired with $2 P_{1,B}(t) \ge 0$ on $3t \ge 2s - h_F$) with zero AM-GM, prove sharp $\gamma \le 6 X_Z$ closures on $h_F \le X_Z \le s \le 2 X_Z$ ($2 h_F \le s$) and on $h_F \ge 2 X_Z$ ($s \ge 2 h_F$), assemble a $100\%$ gap-free Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) master theorem, and exhibit an exact integer sharpness witness at $\gamma = 6 X_Z, h_F = X_Z$ where $P_{1,Ab}, P_{2,b}, 2 P_{1,B}(0)$, and $2 P_{1,Ac}(0)$ are simultaneously negative.
+\item \textbf{Pillar III (Section~\ref{sec:high_gamma}, Lean Theorems~15--18):} In the high-$\gamma$ regime ($\gamma \ge 6 X_Z$), we prove the sharp cubic-$56$ scaling law $56 B^3 \le 9 h_Z (B + W_{\mathrm{diff}})^2$ and the exact budget lower bound $u + (d^* + 2 d_B + X_Z + 2\gamma + W_{\mathrm{diff}}) \le M_0$, and then prove three exact integer counterexamples refuting simultaneously the reduced four-bound system ($r = 10^5$), the full six-bound shell-free single-block system $\{P_1, \dots, P_6\}$ ($r = 10^6$), and an explicit unrelaxed $30$-shell vector ($k = 2, \dots, 30$, $r = 10^6$) satisfying $B_k \le (k - 2) X_Z$ at every shell and exact total edge count $995{,}750 \le 10^6$. These refutations prove that closing the tiny-scale corner ($h_F, H \approx 10^{-4} r$, $h_Z \approx 10^{-3} r$) of the high-$\gamma$ regime requires new multi-block or degree-weighted matroid inequalities beyond single-block $\{P_1, \dots, P_6\}$.
+\end{enumerate}
+
+\paragraph{Scope and Formal Verification Disclosure.}
+Every theorem in Sections~\ref{sec:gnz}--\ref{sec:high_gamma} is proved as an unconditional statement over $\N$ (and cleared integer forms over $\Z$ and $\Q$) for the explicitly defined filtration and shell-blocking systems, and formalized in $24$ modular zero-external-import Lean~4.37.1 leaf modules (\texttt{lean\_bundle/\allowbreak offdiagonal\_\allowbreak quotient\_\allowbreak matroid\_\allowbreak filtrations/}, $3{,}371$ active lines, maximum $223 \le 250$ active lines per leaf, $18$ exported theorems with literal empty axiom list \texttt{[]} verified across four independent kernels plus $5/5$ planted-fault rejections; Table~\ref{tab:master_index}). As in~\cite{barton2026paper25}, these Lean modules certify the discrete polynomial and arithmetic inequalities rather than general matroid axiomatics; deriving the conditional filtration and blocking inequalities directly from arbitrary representable matroids remains open (Open Problem~\ref{prob:remaining_frontier}), while our standalone Python verifier audits the sharp $6 X_Z$ blocking inequality directly on $360$ random conflict graphs over $120$ small-field representable matroids ($\F_2, \F_3, \F_5$). In the broader series~\cite{barton2026paper13,barton2026paper18,barton2026paper25}, these structural matroid bounds do not alter elliptic-curve discrete-logarithm baselines ($\Theta(2^{128})$ on $256$-bit \texttt{secp256k1}).
+
+\begin{table}[t]
+\centering
+\caption{All $18$ exported zero-axiom (\texttt{[]}) Lean~4.37.1 theorems in \texttt{OffDiagonalMatroidFiltration}.}
+\label{tab:master_index}
+\smallskip
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\# & Result & Exported Lean~4.37.1 Theorem (\texttt{[]} Axioms) & Leaf Module \\
+\midrule
+1 & Lem.~\ref{lem:tail_sym} & \texttt{gnz\_exact\_tail\_deficit\_and\_rU\_symmetry\_reduction} & \texttt{GnzTailAndMSlope.lean} \\
+2 & Lem.~\ref{lem:m_slope} & \texttt{gnz\_universal\_m\_slope\_half\_rU\_all\_branches} & \texttt{GnzTailAndMSlope.lean} \\
+3 & Lem.~\ref{lem:q2_u0_slope} & \texttt{gnz\_q2\_clamp\_exact\_slope\_and\_u0\_reduction\_all\_branches} & \texttt{GnzQ2AndU0Slope.lean} \\
+4 & Lem.~\ref{lem:superdiag_lift} & \texttt{gnz\_superdiagonal\_deltaU\_lift\_all\_five\_pieces} & \texttt{GnzSuperDiagLift.lean} \\
+5 & Thm.~\ref{thm:offdiag_master} & \texttt{gnz\_offdiag\_branchA\_all\_r} & \texttt{GnzOffDiagBranchA.lean} \\
+6 & Thm.~\ref{thm:offdiag_master} & \texttt{gnz\_offdiag\_branchB\_sub1\_4h\_le\_s1\_all\_r} & \texttt{GnzOffDiagSub1.lean} \\
+7 & Thm.~\ref{thm:offdiag_master} & \texttt{gnz\_offdiag\_branchB\_sub2\_4h\_ge\_s1\_all\_r} & \texttt{GnzOffDiagSub2.lean} \\
+8 & Thm.~\ref{thm:offdiag_master} & \texttt{gnz\_general\_offdiagonal\_complete\_all\_r\_2r2\_master\_theorem} & \texttt{GnzGeneralMaster.lean} \\
+\midrule
+9 & Thm.~\ref{thm:all_s_edmonds}(1) & \texttt{universal\_all\_s\_edmonds\_P1\_B\_3t\_ge\_2s\_minus\_hF} & \texttt{UniversalEdmondsAllS.lean} \\
+10 & Thm.~\ref{thm:all_s_edmonds}(2) & \texttt{mode0\_P1Ab\_P1B0\_refutation\_witness\_necessity\_of\_P1Ac} & \texttt{UniversalEdmondsAllS.lean} \\
+11 & Thm.~\ref{thm:small_s_combo} & \texttt{universal\_zero\_amgm\_small\_s\_P1Ac\_P1B\_both\_halves} & \texttt{UniversalSmallSCombo.lean} \\
+12 & Thm.~\ref{thm:sharp_6xz}(1) & \texttt{sharp\_6XZ\_zero\_XZ2\_P2b\_plus\_2P1B\_small\_s\_low\_hF} & \texttt{Sharp6XZLowHFCombo.lean} \\
+13 & Thm.~\ref{thm:sharp_6xz}(2--4) & \texttt{sharp\_6XZ\_closure5A\_hF\_ge\_2XZ\_and\_5XZ\_closures\_with\_sharpness\_witness} & \texttt{Sharp6XZClosures.lean} \\
+14 & Thm.~\ref{thm:mode0_master} & \texttt{mode0\_w2zero\_100pct\_complete\_master\_closure} & \texttt{CompleteMode0Master.lean} \\
+\midrule
+15 & Thm.~\ref{thm:cubic56_budget} & \texttt{half2\_cubic\_56\_hZ\_scaling\_and\_M0\_u\_budget\_lower\_bound} & \texttt{Half2CubicAndBudget.lean} \\
+16 & Thm.~\ref{thm:refute_4bound} & \texttt{reduced\_four\_bound\_m0\_exact\_integer\_refutation} & \texttt{Half2Refutations.lean} \\
+17 & Thm.~\ref{thm:refute_6bound} & \texttt{shell\_free\_six\_bound\_m0\_exact\_integer\_refutation} & \texttt{Half2Refutations.lean} \\
+18 & Thm.~\ref{thm:refute_30shell} & \texttt{unrelaxed\_30shell\_six\_bound\_exact\_integer\_refutation} & \texttt{Half2Refutations.lean} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Complete Unconditional All-\texorpdfstring{$r$}{r} Off-Diagonal Filtration Closure}
+\label{sec:gnz}
+
+We first recall verbatim the off-diagonal rational filtration envelope from~\cite[Open Problem~6.4(2)]{barton2026paper25} and then prove that~\eqref{eq:intro_gnz} holds for every integer $r \ge 1$ and every admissible tuple.
+
+\begin{definition}[Off-Diagonal Four-Bound Filtration Envelope~\cite{barton2026paper25}]
+\label{def:offdiag_env}
+Let $r \ge 1$ be an integer, and let integers $(u_0, v_0, e, r_U, r_V, s_u, s_v, s_E)$ satisfy
+\begin{equation}
+\label{eq:offdiag_domain}
+\begin{aligned}
+&0 \le r_U \le \min(r, u_0),\quad u_0 \le 2r, \qquad 0 \le r_V \le \min(r, v_0),\quad v_0 \le 2r,\\
+&u_0 + v_0 \le e \le 4r, \qquad 0 \le s_u \le r_U, \qquad 0 \le s_v \le r_V, \qquad \max(s_u, s_v) \le s_E.
+\end{aligned}
+\end{equation}
+(Note that~\eqref{eq:offdiag_domain} strictly generalizes the domain of~\cite[Open Problem~6.4(2)]{barton2026paper25}, where $\max(2u_0, 2v_0) \le e$ implies $u_0 + v_0 \le e$.) Set
+\begin{align*}
+s_1 &:= \min\bigl(r_U,\, (s_E - s_v)_+\bigr), & s_2 &:= \min\bigl(r_V,\, (s_E - s_u)_+\bigr),\\
+d_U &:= (u_0 - r_U)(r - s_u), & d_V &:= (v_0 - r_V)(r - s_v),
+\end{align*}
+so that $s_1 + s_v \le s_E$ and $s_2 + s_u \le s_E$. For any $(r, u_0, m, r_U, s_1)$ with $a_g := (r_U - s_1)_+$, define $\PhiEnv(r, u_0, m, r_U, s_1)$ sequentially to be $r u_0$ if $s_1 = 0$, else $(r - r_U)(u_0 - r_U)_+$ if $u_0 \le r_U$ or $r_U = 0$, and otherwise $(r - r_U)(u_0 - r_U)_+$ plus the minimum over integers $0 \le h \le \min(a_g, s_1)$, $0 \le R_0 \le s_1 - h$, and $0 \le t \le s_1$ of
+\[
+\max\bigl(B_{\mathrm{nom}},\, B_{\mathrm{ac}},\, B_{\mathrm{clo}},\, B_{\mathrm{ed}}\bigr) \quad (\text{with } B_{\mathrm{ac}}, B_{\mathrm{clo}}, B_{\mathrm{ed}} \text{ included only when } 2h \le s_1),
+\]
+where $b_{R_0} := (u_0 - 2 s_1 + R_0)_+$, $q_2 := \min(2h, b_{R_0})$, and
+\begin{align}
+B_{\mathrm{nom}} &:= \bigl(a_g(u_0 - s_1) + h(2 b_{R_0} - u_0 - r_U + 2 s_1)\bigr)_+, \label{eq:def_Bnom}\\
+B_{\mathrm{ac}} &:= \frac{r_U\bigl(a_g(u_0 - s_1) + h(4 u_0 - 2m - s_1 - t - r_U)\bigr)}{r_U + (4h - s_1)_+}, \label{eq:def_Bac}\\
+B_{\mathrm{clo}} &:= \frac{q_2(2 b_{R_0} - q_2)}{4} + \frac{h(3 u_0 - m - 2 s_1 - t)}{2} + (a_g - h)(u_0 - s_1 - h), \label{eq:def_Bclo}\\
+B_{\mathrm{ed}} &:= \frac{r_U\bigl((t + h)(3 u_0 - m - 2 s_1 - t) + 2(a_g - h)(u_0 - s_1 - h)\bigr)}{2 r_U + (3t + h - 2 s_1)_+}. \label{eq:def_Bed}
+\end{align}
+Finally, set $m_U := e - r_V$, $m_V := e - r_U$, $\PhiEnv_U := \PhiEnv(r, u_0, m_U, r_U, s_1)$, and $\PhiEnv_V := \PhiEnv(r, v_0, m_V, r_V, s_2)$.
+\end{definition}
+
+Notice immediately that $B_{\mathrm{nom}}$ is nondecreasing in $b_{R_0}$ (hence in $R_0$), $B_{\mathrm{ac}}$ and $B_{\mathrm{ed}}$ are independent of $R_0$, and $b \mapsto q_2(2b - q_2)$ equals $b^2$ for $0 \le b \le 2h$ and $4h(b - h)$ for $b \ge 2h$, so $B_{\mathrm{clo}}$ is also nondecreasing in $R_0$. Consequently, the minimum over $0 \le R_0 \le s_1 - h$ is attained at $R_0 = 0$ (where $b_0 := (u_0 - 2 s_1)_+$), while on the upper sub-range $R_0 \ge (s_1 - 2h)_+$ one has $b_{R_0} \ge b_{\mathrm{hi}} := (u_0 + (s_1 - 2h)_+ - 2 s_1)_+$.
+
+\begin{lemma}[Exact Tail-Deficit Identity, Universal $V$-Side Bound, and Boundary Closure]
+\label{lem:tail_sym}
+Assume~\eqref{eq:offdiag_domain} with $r_U = s_1 + a_g$, $d_U^{\mathrm{rk}} := r - r_U \ge 0$, $d_u := u_0 - r_U \ge 0$, $d_e := e - (u_0 + v_0) \ge 0$, and $s_1 + s_v \le s_E$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal $V$-side bound:} $r v_0 \le d_V + r s_v + r^2$.
+\item \emph{Exact tail-deficit identity:}
+\begin{equation}
+\label{eq:tail_deficit_id}
+(r - r_U)(u_0 - r_U) + r a_g + r s_1 + r^2 + r_U u_0 \;=\; r u_0 + (r - r_U)^2 + 2 r r_U.
+\end{equation}
+\item \emph{Scaled two-sided reduction:} For any integer denominator $D \ge 1$ and integer numerator $\phi_{\mathrm{num}}$ satisfying the inner inequality
+\begin{equation}
+\label{eq:inner_goal}
+D(r a_g + r_U u_0) \;\le\; \phi_{\mathrm{num}} + D(2 r r_U) + D(r d_e),
+\end{equation}
+one has
+\begin{equation}
+\label{eq:outer_goal}
+D\cdot r(2 u_0 + 2 v_0 - e) \;\le\; D\bigl(d_V + (r - r_U)(u_0 - r_U) + r s_E + 2 r^2\bigr) + \phi_{\mathrm{num}}.
+\end{equation}
+\item \emph{Direct closure of piecewise boundary regimes:} Whenever $u_0 \le r$ (in particular $u_0 \le r_U$), $r_U = 0$, or $s_1 = 0$, inequality~\eqref{eq:intro_gnz} holds unconditionally via $d_V + \PhiEnv_U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Write $d_V = (v_0 - r_V)(r - s_v)$; direct expansion gives $d_V + r s_v + r^2 - r v_0 = (r - r_V)(r - s_v) + (2r - v_0) s_v \ge 0$ (\texttt{gnz\_v\_side\_universal} in \texttt{BlockingCore.lean}).
+
+(2) Substituting $r = r_U + d_U^{\mathrm{rk}}$, $u_0 = r_U + d_u$, and $r_U = s_1 + a_g$ turns both sides of~\eqref{eq:tail_deficit_id} into the identical polynomial in $(s_1, a_g, d_U^{\mathrm{rk}}, d_u)$ (\texttt{gnz\_exact\_tail\_deficit\_and\_rU\_symmetry\_reduction}).
+
+(3) Adding $D\bigl(d_U^{\mathrm{rk}} d_u + r s_1 + r^2\bigr)$ to~\eqref{eq:inner_goal}, applying~\eqref{eq:tail_deficit_id}, dropping the nonnegative term $D(d_U^{\mathrm{rk}})^2$ on the left, and canceling $D(2 r r_U)$ yields
+\[
+D(r u_0) \;\le\; D\bigl(d_U^{\mathrm{rk}} d_u + r s_1 + r^2 + r d_e\bigr) + \phi_{\mathrm{num}}.
+\]
+Adding $D$ times Part~(1) ($D(r v_0) \le D(d_V + r s_v + r^2)$), using $s_1 + s_v \le s_E$, and adding $D r(u_0 + v_0)$ to both sides (with $u_0 + v_0 + d_e = e$) yields~\eqref{eq:outer_goal}.
+
+(4) If $u_0 \le r$, then $e \ge u_0 + v_0$ and Part~(1) give $r(2 u_0 + 2 v_0 - e) \le r u_0 + r v_0 \le r^2 + (d_V + r s_v + r^2) \le d_V + r s_E + 2 r^2 \le d_V + \PhiEnv_U + r s_E + 2 r^2$ (using $\PhiEnv_U \ge B_{\mathrm{nom}} \ge 0$ in the interior branch, $\PhiEnv_U \ge 0$ in every boundary branch, and $s_v \le s_E$). If $r_U = 0$ or $s_1 = 0$, then $\PhiEnv_U = r u_0$, so $r(2 u_0 + 2 v_0 - e) \le r u_0 + r v_0 \le \PhiEnv_U + d_V + r s_v + r^2 \le d_V + \PhiEnv_U + r s_E + 2 r^2$ (both boundary closures are formalized directly as the first two conjuncts of \texttt{gnz\_\allowbreak general\_\allowbreak offdiagonal\_\allowbreak complete\_\allowbreak all\_\allowbreak r\_\allowbreak 2r2\_\allowbreak master\_\allowbreak theorem}).
+\end{proof}
+
+By symmetry between $(U, u_0, r_U, s_u, s_1)$ and $(V, v_0, r_V, s_v, s_2)$, we may assume without loss of generality that $r_U \le r_V$. The next three lemmas execute the monotone reduction of~\eqref{eq:inner_goal} from arbitrary $(e, v_0, r_V, u_0)$ to the super-diagonal point $(u_0, m) = (2r, 4r - r_U)$.
+
+\begin{lemma}[Universal Half-$r_U$ $m$-Slope Law and Monotone $(e, m_U)$-Elimination]
+\label{lem:m_slope}
+Assume $1 \le r_U \le r_V \le r$, $2h \le s_1 \le r_U$, $t \le s_1$, $v_0 \le 2r$, and $m_U + r_V = u_0 + v_0 + d_e$. Then the negative $m$-slope coefficient $c_M / D$ of every Branch~B piece in~\eqref{eq:def_Bac}--\eqref{eq:def_Bed} satisfies $c_M / D \le r_U / 2 \le r$:
+\begin{equation}
+\label{eq:m_slopes}
+\begin{aligned}
+\text{($B_{\mathrm{ac}}$):} &\quad \frac{2h r_U}{r_U + (4h - s_1)_+} \le \frac{r_U}{2} \quad \bigl(\text{i.e.\ } 4h \le r_U + (4h - s_1)_+\bigr),\\
+\text{($B_{\mathrm{clo}}$):} &\quad \frac{h}{2} \le \frac{r_U}{4},\\
+\text{($B_{\mathrm{ed}}$):} &\quad \frac{(t + h) r_U}{2 r_U + (3t + h - 2 s_1)_+} \le \frac{r_U}{2} \quad \bigl(\text{i.e.\ } 2(t + h) \le 2 r_U + (3t + h - 2 s_1)_+\bigr).
+\end{aligned}
+\end{equation}
+Consequently, for every piece with $c_M \le D r$, putting $m_{\mathrm{hi}}(u_0) := u_0 + 2r - r_U$ yields
+\begin{equation}
+\label{eq:mU_lift}
+c_M m_U \;\le\; c_M\, m_{\mathrm{hi}}(u_0) + D(r d_e),
+\end{equation}
+so replacing $m_U$ by $m_{\mathrm{hi}}(u_0)$ and setting $d_e = 0$ can only tighten~\eqref{eq:inner_goal}.
+\end{lemma}
+
+\begin{proof}
+For $B_{\mathrm{ac}}$, if $4h \le s_1$ then $4h \le s_1 \le r_U$; if $s_1 \le 4h$ then $4h = s_1 + (4h - s_1) \le r_U + (4h - s_1)$. For $B_{\mathrm{clo}}$, $2h \le s_1 \le r_U$. For $B_{\mathrm{ed}}$, if $3t + h \le 2 s_1$ then adding $2h \le s_1$ gives $3(t + h) \le 3 s_1 \implies t + h \le s_1 \le r_U$; if $2 s_1 \le 3t + h$ then $4h \le 2 s_1 \le 3t + h \implies h \le t$, so $2(t + h) - (3t + h - 2 s_1) = 2 s_1 - (t - h) \le 2 s_1 \le 2 r_U$. Since $r_U \le r_V$ and $v_0 \le 2r$, $m_U = u_0 + v_0 - r_V + d_e \le (u_0 + 2r - r_U) + d_e$; multiplying by $c_M \le D r$ yields~\eqref{eq:mU_lift} (\texttt{gnz\_universal\_m\_slope\_half\_rU\_all\_branches}).
+\end{proof}
+
+\begin{lemma}[Three-Case $q_2$-Clamp Derivative and Universal $r_U$-Slope $u_0$-Reduction]
+\label{lem:q2_u0_slope}
+Let $r_U = s_1 + a_g \ge 1$, $h \le \min(a_g, s_1)$, $t \le s_1$, and $b_0, \Delta b, \Delta u \in \N$. Define $q_2(b) := \min(2h, b)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Three-case $q_2$-clamp derivative:} Setting $q_2 := q_2(b_0)$ and $q_2' := q_2(b_0 + \Delta b)$,
+\begin{equation}
+\label{eq:q2_deriv}
+q_2'\bigl(2(b_0 + \Delta b) - q_2'\bigr) \;\le\; q_2(2 b_0 - q_2) + 4 h\, \Delta b.
+\end{equation}
+\item \emph{Universal $u_0$-slope bound $\le r_U$ at fixed offset $m_{\mathrm{hi}}(u_0) = u_0 + 2r - r_U$:} Increasing $u_0$ by $\Delta u := 2r - u_0 \ge 0$ (and $m_{\mathrm{hi}}$ by $\Delta u$) increases each branch expression in~\eqref{eq:def_Bnom}--\eqref{eq:def_Bed} by at most $r_U \Delta u$:
+\begin{equation}
+\label{eq:u0_slopes}
+\begin{aligned}
+\text{($B_{\mathrm{nom}}$):} &\quad a_g + h \le r_U, \qquad
+\text{($B_{\mathrm{ac}}$):} \quad \frac{r_U(a_g + 2h)}{r_U + (4h - s_1)_+} \le r_U,\\
+\text{($B_{\mathrm{clo}}$):} &\quad h + h + (a_g - h) = a_g + h \le r_U, \qquad
+\text{($B_{\mathrm{ed}}$):} \quad \frac{2 r_U(t + a_g)}{2 r_U + (3t + h - 2 s_1)_+} \le r_U.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Case $2h \le b_0$: $q_2 = q_2' = 2h$, so $q_2'(2(b_0 + \Delta b) - q_2') - q_2(2 b_0 - q_2) = 4h \Delta b$ and equality holds in~\eqref{eq:q2_deriv}. Case $b_0 < 2h \le b_0 + \Delta b$: write $2h = b_0 + q$ and $\Delta b = q + d_2$ ($q, d_2 \ge 0$); then $q_2'(2(b_0 + \Delta b) - q_2') - q_2(2 b_0 - q_2) = (b_0 + q)(b_0 + q + 2 d_2) - b_0^2 = 2 b_0 q + q^2 + 2(b_0 + q) d_2 \le 2(b_0 + q)(q + d_2) = 4h \Delta b$. Case $b_0 + \Delta b < 2h$: $(b_0 + \Delta b)^2 - b_0^2 = (2 b_0 + \Delta b)\Delta b \le 4h \Delta b$.
+
+(2) Since $h \le s_1$, $a_g + h \le a_g + s_1 = r_U$. For $B_{\mathrm{ac}}$, at fixed $m_{\mathrm{hi}} - u_0$, the $u_0$-coefficient of $a_g(u_0 - s_1) + h(4 u_0 - 2 m_{\mathrm{hi}} - s_1 - t - r_U)$ is $a_g + 2h$; if $4h \le s_1$ then $a_g + 2h \le a_g + s_1 = r_U$, and if $s_1 \le 4h$ then $a_g + 2h \le a_g + 4h = r_U + (4h - s_1)$. For $B_{\mathrm{clo}}$, by~\eqref{eq:q2_deriv} the increment in $\frac{1}{4}q_2(2 b_0 - q_2)$ is at most $h \Delta u$ (since $\Delta b \le \Delta u$), the increment in $\frac{1}{2} h(3 u_0 - m_{\mathrm{hi}} - \dots)$ is $h \Delta u$, and $(a_g - h)\Delta u$ completes $(a_g + h)\Delta u \le r_U \Delta u$. For $B_{\mathrm{ed}}$, the numerator $u_0$-coefficient is $2(t + h) + 2(a_g - h) = 2(t + a_g) \le 2(s_1 + a_g) = 2 r_U \le 2 r_U + (3t + h - 2 s_1)_+$ (\texttt{gnz\_q2\_clamp\_exact\_slope\_and\_u0\_reduction\_all\_branches}).
+\end{proof}
+
+Because the left-hand side of~\eqref{eq:inner_goal} has $u_0$-slope $r_U$ while every branch on the right-hand side has $u_0$-slope at most $r_U$, evaluating at $u_0 = 2r$ (so $m_{\mathrm{hi}}(2r) = 4r - r_U = 3 r_U + 4 d_U^{\mathrm{rk}}$) cancels $r_U u_0 = 2 r r_U$ identically and reduces~\eqref{eq:inner_goal} to the super-diagonal inequality $\Phi_{\mathrm{inner}}(2r, 4r - r_U) \ge r a_g = (r_U + d_U^{\mathrm{rk}}) a_g$!
+
+\begin{lemma}[Exact $K_{\mathrm{ac}}$ Invariance and Zero-$d_U^2$ Super-Diagonal Lift]
+\label{lem:superdiag_lift}
+Let $r_U = s_1 + a_g \ge 1$, $a_g = h + d_a$, $r = r_U + d_U^{\mathrm{rk}}$, $u_0 = 2r = 2 r_U + 2 d_U^{\mathrm{rk}}$, and $m = 4r - r_U = 3 r_U + 4 d_U^{\mathrm{rk}}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $K_{\mathrm{ac}}$ invariance and $K_{\mathrm{ed}}$ shift:}
+\begin{equation}
+\label{eq:kac_invariance}
+4 u_0 - 2 m - s_1 - r_U \;=\; a_g \quad (8 d_U^{\mathrm{rk}} - 8 d_U^{\mathrm{rk}} = 0), \qquad
+3 u_0 - m - 2 s_1 \;=\; r_U + 2 a_g + 2 d_U^{\mathrm{rk}}.
+\end{equation}
+\item \emph{Zero-$d_U^2$ super-diagonal lift on all five pieces:} Relative to the balanced diagonal $d_U^{\mathrm{rk}} = 0$ (where each selected piece is $\ge r_U a_g$ by~\cite[Theorem~6.3]{barton2026paper25}), advancing $0 \mapsto d_U^{\mathrm{rk}}$ increases every one of the five pieces by at least $+d_U^{\mathrm{rk}} a_g$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Branch~A and $B_{\mathrm{nom}}$: increment $2 d_U^{\mathrm{rk}}(a_g + h) \ge d_U^{\mathrm{rk}} a_g$.
+\item $B_{\mathrm{ac}}$: when $4h \le s_1$, increment $2 d_U^{\mathrm{rk}} a_g \ge d_U^{\mathrm{rk}} a_g$; when $2h \le s_1 \le 4h$, $r_U + (4h - s_1) \le 2 r_U$ yields $\frac{r_U \cdot 2 d_U^{\mathrm{rk}} a_g}{r_U + (4h - s_1)} \ge d_U^{\mathrm{rk}} a_g$.
+\item $B_{\mathrm{clo}}$: at $u_0 = 2r$ with $2h \le s_1$, $b_0 = 2 a_g + 2 d_U^{\mathrm{rk}} \ge 2h$ (unclamped), giving increment $(2 a_g + h) d_U^{\mathrm{rk}} \ge d_U^{\mathrm{rk}} a_g$.
+\item $B_{\mathrm{ed}}$: increment $\frac{r_U(4 a_g + 2t - 2h) d_U^{\mathrm{rk}}}{2 r_U + (3t + h - 2 s_1)_+} \ge d_U^{\mathrm{rk}} a_g$ (for $3t + h \le 2 s_1$ since $2 a_g + t - h \ge a_g$, and for $2 s_1 \le 3t + h$ under $2 a_g \le s_1$ since $(2 a_g + 3t + h) a_g + 2 r_U h \le r_U(4 a_g + 2t)$).
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Identities~\eqref{eq:kac_invariance} follow by expanding $u_0 = 2 r_U + 2 d_U^{\mathrm{rk}}$ and $m = 3 r_U + 4 d_U^{\mathrm{rk}}$. In the final $B_{\mathrm{ed}}$ inequality under $s_1 = 2 a_g + d_s$ ($a_g = h + d_a$), $r_U(4 a_g + 2t) - (2 a_g + 3t + h) a_g - 2 r_U h$ expands to a polynomial in $(h, d_a, d_s, t)$ with nonnegative coefficients (\texttt{gnz\_\allowbreak superdiagonal\_\allowbreak deltaU\_\allowbreak lift\_\allowbreak all\_\allowbreak five\_\allowbreak pieces} in \texttt{GnzSuperDiagLift.lean}).
+\end{proof}
+
+\begin{theorem}[Complete Unconditional All-$r$ Off-Diagonal Filtration Closure]
+\label{thm:offdiag_master}
+For every integer $r \ge 1$ and every admissible tuple satisfying~\eqref{eq:offdiag_domain},
+\begin{equation}
+\label{eq:offdiag_master}
+\max\bigl(d_U + d_V,\ d_V + \PhiEnv_U,\ d_U + \PhiEnv_V\bigr) + r s_E + 2 r^2 \;\ge\; r(2 u_0 + 2 v_0 - e).
+\end{equation}
+More precisely, whenever $r_U \le r_V$, the bound $d_V + \PhiEnv_U + r s_E + 2 r^2 \ge r(2 u_0 + 2 v_0 - e)$ holds unconditionally (and symmetrically via $d_U + \PhiEnv_V$ when $r_V \le r_U$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Branch~A (all $0 \le h \le \min(a_g, s_1)$, $R_0 \ge (s_1 - 2h)_+$):} $B_{\mathrm{nom}}$ alone satisfies~\eqref{eq:outer_goal} at $D = 1$. In particular, when $2h > s_1$, $(s_1 - 2h)_+ = 0$ so $B_{\mathrm{nom}}$ alone closes all $R_0 \ge 0$.
+\item \emph{Branch~B ($2h \le s_1$, all $0 \le t \le s_1$, all $R_0 \ge 0$):} Evaluating at $R_0 = 0$ (where every branch attains its minimum over $R_0 \ge 0$), the deterministic single-piece selector
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $B_{\mathrm{nom}}$ if $s_1 \le 2 a_g$;
+\item $B_{\mathrm{ac}}$ (with $D = 1$) if $s_1 > 2 a_g$, $4h \le s_1$, and $t \le a_g$;
+\item $B_{\mathrm{clo}}$ (with $D = 4$) if $s_1 > 2 a_g$, $s_1 < 4h$, $8t \le r_U$, and $7 s_1 \le 5 r_U$;
+\item $B_{\mathrm{ac}}$ (with $D = r_U + 4h - s_1$) if $s_1 > 2 a_g$, $s_1 < 4h$, $8t \le r_U$, and $7 s_1 > 5 r_U$;
+\item $B_{\mathrm{ed}}$ (with $D = 2$ if $3t + h \le 2 s_1$, and $D = 2 r_U + 3t + h - 2 s_1$ if $3t + h > 2 s_1$) in all remaining cases
+\end{itemize}
+satisfies~\eqref{eq:outer_goal} unconditionally for every $r \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By symmetry assume $r_U \le r_V$. If $u_0 \le r_U$, $r_U = 0$, or $s_1 = 0$, Lemma~\ref{lem:tail_sym}(4) closes~\eqref{eq:offdiag_master} immediately. Otherwise $1 \le r_U < u_0 \le 2r$ and $s_1 \ge 1$. Fix any admissible $(h, R_0, t)$. By monotonicity of $B_{\mathrm{nom}}$ and $B_{\mathrm{clo}}$ in $R_0$, it suffices to prove the bound at $R_0 = (s_1 - 2h)_+$ in Part~(1) (which equals $R_0 = 0$ whenever $2h > s_1$) and at $R_0 = 0$ in Part~(2) (whenever $2h \le s_1$). Applying Lemma~\ref{lem:m_slope} eliminates $d_e$ and lifts $m_U$ to $m_{\mathrm{hi}}(u_0) = u_0 + 2r - r_U$. Applying Lemma~\ref{lem:q2_u0_slope} lifts $(u_0, m_{\mathrm{hi}}(u_0))$ to $(2r, 4r - r_U)$. At $(2r, 4r - r_U)$, combining the balanced diagonal closure at $d_U^{\mathrm{rk}} = 0$ (\texttt{DiagBaseHelpers.lean}, \texttt{DiagSub1Core.lean}, \texttt{DiagSub2Core.lean}, matching~\cite[Theorem~6.3]{barton2026paper25}) with Lemma~\ref{lem:superdiag_lift} proves~\eqref{eq:inner_goal} for the selected piece, and Lemma~\ref{lem:tail_sym}(3) assembles~\eqref{eq:outer_goal}. The complete case-split assembly---including explicit regime guards ($4h \le s_1$, $s_1 \le 4h$, $3t + h \le 2 s_1$, $2 s_1 \le 3t + h$, and $r_U \ge 1$) on every Branch~B disjunct together with both piecewise boundary closures ($u_0 \le r$ and $s_1 = 0 \lor r_U = 0$)---is kernel-verified in \texttt{gnz\_\allowbreak general\_\allowbreak offdiagonal\_\allowbreak complete\_\allowbreak all\_\allowbreak r\_\allowbreak 2r2\_\allowbreak master\_\allowbreak theorem} (\texttt{GnzGeneralMaster.lean}).
+\end{proof}
+
+\section{Complete Mode-\texorpdfstring{$0$}{0} Blocking-Envelope Closure and \texorpdfstring{$\gamma = 6 X_Z$}{gamma = 6 X\_Z} Sharpness}
+\label{sec:mode0}
+
+We now turn to the multi-shell conflict-graph blocking inequality system arising from the independent-union three-shell polynomial conservation identity of~\cite[Theorem~5.2(3)]{barton2026paper25}. To make the presentation completely self-contained, we state the exact integer constraints and margin functionals before proving Theorems~\ref{thm:all_s_edmonds}--\ref{thm:mode0_master}.
+
+\begin{definition}[Mode-$0$ ($w_2 = 0$) Multi-Shell Blocking System]
+\label{def:mode0_system}
+Let nonnegative integers $(r, s, t, x, h_F, X_Z, \gamma, B, d_B, d^*, S_{\mathrm{ex}}, W_{\mathrm{diff}}, \delta_U, w_G, d_{\mathrm{tot}}, h_Z, D_2, b)$ satisfy the structural conservation equations
+\begin{equation}
+\label{eq:mode0_struct}
+\begin{aligned}
+&h_Z = X_Z + \gamma, \qquad B = \gamma + d_B, \qquad d_{\mathrm{tot}} = d^* + d_B, \qquad D_2 = X_Z d^* + h_Z d_B,\\
+&r = s + h_F + h_Z + \delta_U + w_G, \qquad b + d_{\mathrm{tot}} = r + \delta_U + w_G,
+\end{aligned}
+\end{equation}
+the ordering constraints $h_F \le s$, $X_Z \le s$, $t \le s$, $x + s \le r$, the cubic Tur\'an-blocking inequality
+\begin{equation}
+\label{eq:cubic_blocking}
+8 B^3 \;\le\; 9 X_Z (B + W_{\mathrm{diff}})^2,
+\end{equation}
+and the peeling-budget inequality
+\begin{equation}
+\label{eq:peeling_budget}
+3 d_{\mathrm{tot}} + 3 h_Z + S_{\mathrm{ex}} + W_{\mathrm{diff}} \;\le\; r + x.
+\end{equation}
+Define the four integer Mode-$0$ ($w_2 = 0$) margin functionals (writing $E_0 := (\delta_U + w_G)(h_Z + w_G)$):
+\begin{align}
+P_{1,Ab} &:= E_0 + x(s - h_F) + h_F(2b - h_F - r) - D_2, \label{eq:def_P1Ab}\\
+2 P_{1,Ac}(t) &:= 2 E_0 + x(2s - 3 h_F) + h_F(2b + r - 2s - 2 h_F - t) - 2 D_2, \label{eq:def_P1Ac}\\
+2 P_{1,B}(t) &:= 2 E_0 + 2 x(s - t) + (t + h_F)(3r - x - 2s - t) - 2 r h_F - 2 D_2, \label{eq:def_P1B}\\
+P_{2,b} &:= E_0 + x(s - X_Z) + X_Z(b - 2 X_Z - S_{\mathrm{ex}}) - D_2 - h_F(r - b). \label{eq:def_P2b}
+\end{align}
+\end{definition}
+
+In a conflict graph peeled iteratively by removing highest-degree vertices down to a $2$-core forest $F$ (Audit~4 of our verifier), $X_Z$ counts rank-increasing unblocked shell elements, $\gamma = h_Z - X_Z$ counts rank-increasing blocked shell elements, $B = \gamma + d_B$ counts all blocked elements, $W_{\mathrm{diff}} = W_B - 2 B \ge 0$ measures excess shell degree above $2$, and~\eqref{eq:cubic_blocking} is the sharp cubic AM-GM consequence of the Caro--Wei / Tur\'an~\cite{turan1941external,caro1979new,wei1981lower} degree-blocking bound. The regime $\gamma \le 6 X_Z$ is the \emph{low-$\gamma$} regime and $\gamma \ge 6 X_Z$ is the \emph{high-$\gamma$} regime.
+
+\begin{lemma}[Sharp $5 X_Z$ and Zero-$X_Z^2$ $6 X_Z$ Blocking Lemmas]
+\label{lem:blocking_5_6}
+Let $X_Z, \gamma, B, d_B, W_{\mathrm{diff}} \in \N$ satisfy $B = \gamma + d_B$ and~\eqref{eq:cubic_blocking}.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item If $\gamma \le 5 X_Z$, then $\gamma d_B \le X_Z(X_Z + 3\gamma + W_{\mathrm{diff}})$.
+\item If $\gamma \le 6 X_Z$, then $\gamma d_B \le X_Z(\gamma + d_B + W_{\mathrm{diff}})$ (zero $X_Z^2$ term).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $X_Z = 0$, $\gamma = 0$ and both bounds are trivial. Assume $X_Z \ge 1$ and set $Y := B + W_{\mathrm{diff}}$, $U := 3 X_Z^2 Y$. Both parts follow from the three-term integer AM-GM inequality $27 U^2 V \le (2U + V)^3$ (\texttt{nat\_three\_term\_amgm\_cubic} in \texttt{BlockingCore.lean}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For~(1), $\gamma \le 5 X_Z$ gives $(X_Z + \gamma)^3 \le V := 6 X_Z(X_Z^2 + 3 X_Z \gamma + \gamma^2)$ (since $6 X_Z(X_Z^2 + 3 X_Z \gamma + \gamma^2) - (X_Z + \gamma)^3 = (5 X_Z - \gamma)(X_Z^2 + 2 X_Z \gamma + \gamma^2) + 6 X_Z^2 \gamma \ge 0$, verified in $5$-scaled polynomial form in \texttt{blocking\_cancel\_5XZ}). Multiplying~\eqref{eq:cubic_blocking} by $27 X_Z^3 V$ yields $(6 X_Z B(X_Z + \gamma))^3 \le 27 U^2 V \le (2U + V)^3$. Taking cube roots, dividing by $6 X_Z$, and canceling $X_Z B + \gamma^2$ yields $\gamma d_B \le X_Z(X_Z + 3\gamma + W_{\mathrm{diff}})$.
+\item For~(2), take $V := \gamma^3$. Multiplying~\eqref{eq:cubic_blocking} by $27 X_Z^3 \gamma^3$ gives $(6 X_Z \gamma B)^3 \le 27 U^2 V \le (6 X_Z^2 Y + \gamma^3)^3$. Using $\gamma^3 \le 6 X_Z \gamma^2$, taking cube roots, dividing by $6 X_Z$, and canceling $\gamma^2$ yields $\gamma d_B \le X_Z Y = X_Z(\gamma + d_B + W_{\mathrm{diff}})$ (\texttt{sharp\_zero\_XZ2\_blocking\_6XZ}). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Universal All-$s$ Edmonds Closure and Necessity of $P_{1,Ac}$]
+\label{thm:all_s_edmonds}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal all-$s$ Edmonds closure (zero AM-GM, all $\gamma \ge 0$):} Let $r, s, t, x, h_F, h_Z, \delta_U, w_G, d_{\mathrm{tot}}, D_2 \in \N$ satisfy $r = s + h_F + h_Z + \delta_U + w_G$, $h_F \le s$, $2s \le 3t + h_F$, $t \le s$, $x + s \le r$, $3 d_{\mathrm{tot}} + 3 h_Z \le r + x$, and $D_2 \le h_Z d_{\mathrm{tot}}$ (with \emph{no} upper bound on $s/h_F$ and \emph{no} assumption on $\gamma / X_Z$). Then $2 P_{1,B}(t) \ge 0$, i.e.\
+\begin{equation}
+\label{eq:thm9}
+2 r h_F + 2 D_2 + (t + h_F)(x + 2s + t) + 2 x t \;\le\; 2(\delta_U + w_G)(h_Z + w_G) + 2 x s + (t + h_F)(3r).
+\end{equation}
+\item \emph{Necessity of $P_{1,Ac}$ on $s \in [h_F, 2 h_F]$:} Set
+\[
+r = 10{,}000,\quad h_F = 4{,}276,\quad s = 5{,}724,\quad x = 620,\quad d^* = d_{\mathrm{tot}} = 3{,}172,\quad b = 6{,}828,
+\]
+with $X_Z = \gamma = B = d_B = S_{\mathrm{ex}} = W_{\mathrm{diff}} = \delta_U = w_G = h_Z = D_2 = 0$ and budget slack $c_{\mathrm{ef}} = 1{,}104$. Then every Mode-$0$ constraint of Definition~\ref{def:mode0_system} holds ($s + h_F = r$, $h_F \le s \le 2 h_F$, $x + s \le r$, $3 d_{\mathrm{tot}} + c_{\mathrm{ef}} = r + x$, $h_F = d_{\mathrm{tot}} + c_{\mathrm{ef}}$, $b + d_{\mathrm{tot}} = r$, and~\eqref{eq:cubic_blocking}--\eqref{eq:peeling_budget} hold identically), yet simultaneously
+\[
+P_{1,Ab} = -1{,}753{,}360 < 0, \qquad 2 P_{1,B}(0) = -1{,}745{,}008 < 0,
+\]
+whereas $2 P_{1,Ac}(0) = +14{,}777{,}456 > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Multiply~\eqref{eq:thm9} by $9$, set $T := 3t \in [2s - h_F, 3s]$, and eliminate $18 D_2 \le 18 h_Z d_{\mathrm{tot}} \le 6 h_Z(r + x) - 18 h_Z^2$. The resulting inequality is affine in $x \in [0, M]$ ($M := r - s = h_F + h_Z + \delta_U + w_G$) and concave quadratic in $T \in [2s - h_F, 3s]$ (since the $T^2$-coefficient on the left is $+1$ and the $T$-coefficient gap $9r - (9x + 6s + 3 h_F) = 9(r - x - s) + 3(s - h_F) \ge 0$). Writing $s = h_F + d_s$, all four corner polynomials at $(T, x) \in \{h_F + 2 d_s, 3s\} \times \{0, M\}$ normalize to nonnegative sums of monomials in $(h_F, d_s, h_Z, \delta_U, w_G)$ (\texttt{universal\_all\_s\_edmonds\_P1\_B\_3t\_ge\_2s\_minus\_hF}). Part~(2) is checked by exact integer evaluation (\texttt{mode0\_P1Ab\_P1B0\_refutation\_witness\_necessity\_of\_P1Ac}).
+\end{proof}
+
+\begin{theorem}[{Universal Zero-AM-GM Closure of $s \in [h_F, 2 h_F]$ Across All $\gamma \ge 0$}]
+\label{thm:small_s_combo}
+Assume $r = s + h_F + h_Z + \delta_U + w_G$, $b + d_{\mathrm{tot}} = r + \delta_U + w_G$, $h_F \le s \le 2 h_F$, $t \le s$, $x + s \le r$, $3 d_{\mathrm{tot}} + 3 h_Z \le r + x$, and $D_2 \le h_Z d_{\mathrm{tot}}$ (zero AM-GM and zero cubic hypothesis). Then
+\begin{equation}
+\label{eq:thm11_disj}
+2 P_{1,Ac}(t) \ge 0 \qquad\text{or}\qquad 2 P_{1,B}(t) \ge 0.
+\end{equation}
+Specifically, for $3t \ge 2s - h_F$ we have $2 P_{1,B}(t) \ge 0$ by Theorem~\ref{thm:all_s_edmonds}(1), while for $3t \le 2s - h_F$ the nonnegative linear combination satisfies
+\begin{equation}
+\label{eq:thm11_combo}
+s\cdot \bigl(2 P_{1,Ac}(t)\bigr) + 2(2 h_F - s)\cdot \bigl(2 P_{1,B}(t)\bigr) \;\ge\; 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $3t \ge 2s - h_F$, Theorem~\ref{thm:all_s_edmonds}(1) gives $2 P_{1,B}(t) \ge 0$. Assume $3t \le 2s - h_F$ and write $h_F = u + v$, $s = 2u + v$ ($u, v \ge 0$, so $2 h_F - s = v$ and $2s - h_F = 3u + v$). Substituting $2b = 2r + 2(\delta_U + w_G) - 2 d_{\mathrm{tot}}$ in $2 P_{1,Ac}(t)$, multiplying~\eqref{eq:thm11_combo} by $9$, and eliminating $18(s + 2v) D_2 + 18 s h_F d_{\mathrm{tot}} \le 6(s h_F + (s + 2v) h_Z)(r + x) - 18(s h_F + (s + 2v) h_Z) h_Z$ produces an inequality affine in $x \in [0, r - s]$ and concave quadratic in $T = 3t \in [0, 3u + v]$ (with $+2v T^2$ on the left). All four corners $(T, x) \in \{0, 3u + v\} \times \{0, r - s\}$ normalize to nonnegative polynomials in $(u, v, h_Z, \delta_U, w_G)$ (\texttt{universal\_zero\_amgm\_small\_s\_P1Ac\_P1B\_both\_halves}). If $s = 0$ then $h_F = t = 0$ and Theorem~\ref{thm:all_s_edmonds}(1) yields $2 P_{1,B}(0) \ge 0$; if $s \ge 1$, nonnegativity of~\eqref{eq:thm11_combo} forces $2 P_{1,Ac}(t) \ge 0$ or $2 P_{1,B}(t) \ge 0$.
+\end{proof}
+
+\begin{theorem}[Sharp $6 X_Z$ Closures, Complete $5 X_Z$ Closures, and Exact $\gamma = 6 X_Z$ Sharpness Witness]
+\label{thm:sharp_6xz}
+Assume Definition~\ref{def:mode0_system} (equations~\eqref{eq:mode0_struct}--\eqref{eq:peeling_budget}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sharp $6 X_Z$ low-$h_F$ small-$s$ closure:} If $\gamma \le 6 X_Z$ and $h_F \le X_Z \le s \le 2 X_Z$ with $2 h_F \le s$, then $P_{2,b} \ge 0$ or $2 P_{1,B}(t) \ge 0$ (via $P_{2,b} + 2 P_{1,B}(t) \ge 0$ on $3t \le 2s - h_F$ and Theorem~\ref{thm:all_s_edmonds}(1) on $3t \ge 2s - h_F$).
+\item \emph{Sharp $6 X_Z$ large-$s$ high-$h_F$ closure ($h_F \ge 2 X_Z$):} If $\gamma \le 6 X_Z$, $h_F \ge 2 X_Z$, and $s \ge 2 h_F$, then $P_{1,Ab} \ge 0$.
+\item \emph{Complete $5 X_Z$ large-$s$ closures:} If $\gamma \le 5 X_Z$, then ($h_F \ge X_Z$ and $s \ge 2 h_F$) $\implies P_{1,Ab} \ge 0$, and ($h_F \le X_Z$ and $s \ge 2 X_Z$) $\implies P_{2,b} \ge 0$.
+\item \emph{Exact sharpness refutation at $\gamma = 6 X_Z, h_F = X_Z$:} Set
+\[
+r = 16{,}634,\quad s = 15{,}834,\quad h_F = X_Z = 100,\quad \gamma = 600,\quad d_B = 1{,}850,\quad W_{\mathrm{diff}} = 8{,}984,
+\]
+with $d^* = S_{\mathrm{ex}} = \delta_U = w_G = t = x = 0$ ($B = 2{,}450$, $h_Z = 700$, $b = 14{,}784$, $D_2 = 1{,}295{,}000$). Both~\eqref{eq:cubic_blocking} ($8 B^3 = 117{,}649{,}000{,}000 \le 9 X_Z(B + W_{\mathrm{diff}})^2 = 117{,}662{,}720{,}400$) and~\eqref{eq:peeling_budget} ($3 d_B + 3 h_Z + W_{\mathrm{diff}} = 16{,}634 = r$) hold, yet simultaneously
+\[
+P_{1,Ab} = -11{,}600 < 0, \qquad P_{2,b} = -21{,}600 < 0, \qquad 2 P_{1,B}(0) = -4{,}093{,}400 < 0
+\]
+(and also $2 P_{1,Ac}(0) = -1{,}156{,}600 < 0$, so all four Mode-$0$ margins fail simultaneously at $\gamma = 6 X_Z, h_F = X_Z, t = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Parts~(1) and~(2), Lemma~\ref{lem:blocking_5_6}(2) bounds $D_2 = X_Z d^* + (X_Z + \gamma) d_B \le X_Z(2 d_{\mathrm{tot}} + \gamma + W_{\mathrm{diff}})$. For Part~(1) on $3t \le 2s - h_F$, substituting $b = r + \delta_U + w_G - d_{\mathrm{tot}}$ and adding~\eqref{eq:peeling_budget} reduces $9(P_{2,b} + 2 P_{1,B}(t)) \ge 0$ to an affine-in-$x$, concave-quadratic-in-$T = 3t$ inequality split on $h_F \le s - X_Z$ versus $s - X_Z \le h_F$, with all eight corners verified nonnegative by polynomial normalization (\texttt{sharp\_6XZ\_zero\_XZ2\_P2b\_plus\_2P1B\_small\_s\_low\_hF}). For Part~(2), writing $h_F = 2 X_Z + d_h$ and $s = 2 h_F + d_s$ splits $6 h_F = 3 X_Z + 3(3 X_Z + 2 d_h)$ to absorb $3 D_2 + 6 h_F d_{\mathrm{tot}}$ into $3 X_Z(r + x) + (3 X_Z + 2 d_h)(r + x)$ across both $x$-endpoints. Part~(3) uses Lemma~\ref{lem:blocking_5_6}(1) ($D_2 \le X_Z(d_{\mathrm{tot}} + X_Z + 3\gamma + W_{\mathrm{diff}})$) across both regimes, and Part~(4) is verified by exact integer evaluation (\texttt{sharp\_6XZ\_closure5A\_hF\_ge\_2XZ\_and\_5XZ\_closures\_with\_sharpness\_witness}).
+\end{proof}
+
+\begin{theorem}[Complete $100\%$ Gap-Free Mode-$0$ Master Closure at $w_2 = 0, \gamma \le 5 X_Z$]
+\label{thm:mode0_master}
+Under Definition~\ref{def:mode0_system}, for every feasible tuple satisfying $\gamma \le 5 X_Z$,
+\begin{equation}
+\label{eq:mode0_master}
+\max\bigl(2 P_{1,Ab},\; 2 P_{1,Ac}(t),\; 2 P_{1,B}(t),\; 2 P_{2,b}\bigr) \;\ge\; 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Partition the parameter space exhaustively into four regions: (i)~$s \le 2 h_F$: Theorem~\ref{thm:small_s_combo} gives $2 P_{1,Ac}(t) \ge 0$ or $2 P_{1,B}(t) \ge 0$; (ii)~$s \ge 2 h_F$ and $h_F \ge X_Z$: Theorem~\ref{thm:sharp_6xz}(3) gives $P_{1,Ab} \ge 0$; (iii)~$s \ge 2 h_F$, $h_F \le X_Z$, and $s \ge 2 X_Z$: Theorem~\ref{thm:sharp_6xz}(3) gives $P_{2,b} \ge 0$; (iv)~$s \ge 2 h_F$, $h_F \le X_Z$, and $X_Z \le s \le 2 X_Z$: Theorem~\ref{thm:sharp_6xz}(1) (using $\gamma \le 5 X_Z \le 6 X_Z$) gives $P_{2,b} \ge 0$ or $2 P_{1,B}(t) \ge 0$ (\texttt{mode0\_w2zero\_100pct\_complete\_master\_closure}).
+\end{proof}
+
+\section{High-\texorpdfstring{$\gamma$}{gamma} Cubic-\texorpdfstring{$56$}{56} Law and Exact Single-Block Shell Refutations}
+\label{sec:high_gamma}
+
+In the high-$\gamma$ regime ($\gamma \ge 6 X_Z$), two natural single-block inequality families have been proposed to close the remaining gap $s > 2 h_F$, $3t < 2s - h_F$ (where Theorem~\ref{thm:all_s_edmonds} and Theorem~\ref{thm:small_s_combo} do not apply): a shell-free six-bound single-block relaxation $\{P_1, \dots, P_6\}$ (together with its reduced four-bound subset $\{P_1, P_{3m,b}, P_4, P_5\}$), and an unrelaxed multi-shell single-block vector system tracking each shell level $k \ge 2$ explicitly. We first prove the sharp cubic-$56$ scaling law and exact budget lower bound for $\gamma \ge 6 X_Z$, and then prove three explicit integer refutations showing that \emph{every} single-block family fails in the tiny-scale corner.
+
+\begin{definition}[High-$\gamma$ Single-Block Shell-Free and Unrelaxed Multi-Shell Systems]
+\label{def:high_gamma_systems}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Shell-free single-block system ($\gamma \ge 6 X_Z$, $m = 0$ slice):} Given $(r, X_Z, \gamma, d_B, d^*, h_F, H, c_{\mathrm{ef}}, W_{\mathrm{diff}}) \in \N^9$ with $h_Z = X_Z + \gamma$, $B = \gamma + d_B$, $d_{\mathrm{tot}} = d^* + d_B$, $u = h_F + h_Z$, $b = M_0 = r - d_{\mathrm{tot}}$, $D_2 = X_Z d^* + h_Z d_B$, and $2 D_1 := 2 H(M_0 - u) - (h_Z^2 + H h_Z) \ge 0$, subject to $\gamma \ge 6 X_Z$,~\eqref{eq:cubic_blocking}, $h_F \le X_Z + d^* + c_{\mathrm{ef}}$, and $3 d_{\mathrm{tot}} + 3 h_Z + W_{\mathrm{diff}} + c_{\mathrm{ef}} \le r$, the six shell-free single-block margins (scaled by $2$) are
+\begin{align*}
+2 P_1 &:= 2 h_F(2b - h_F - r) - 2 D_2, & 2 P_2 &:= 2 X_Z(b - 2 X_Z) - 2 D_2 - 2 h_F d_{\mathrm{tot}},\\
+2 P_3 &:= 2 H M_0 - 2 D_1 - 2 h_F d_{\mathrm{tot}}, & 2 P_4 &:= 2 H M_0 - 2 D_2 - 2 h_F d_{\mathrm{tot}},\\
+2 P_5 &:= 2 h_F(2b - h_F - r) - 2 D_1, & 2 P_6 &:= 2 H b - \min(2 D_1, 2 D_2) - 2 h_F d_{\mathrm{tot}},
+\end{align*}
+while the reduced four-bound system replaces $2 P_3$ by $2 P_{3m,b} := 2 H u + h_Z^2 - 2 h_F d_{\mathrm{tot}}$ and drops $2 P_2$ and $2 P_6$ (keeping $\{2 P_1, 2 P_{3m,b}, 2 P_4, 2 P_5\}$).
+\item \emph{Unrelaxed $K$-shell single-block vector system:} Given shell vectors $(x_k, \gamma_k, d_{B,k}, d^*_k)_{k=2}^K$ with $h_k := x_k + \gamma_k$, $B_k := \gamma_k + d_{B,k}$, $d_k := d^*_k + d_{B,k}$, aggregate sums $X_Z = \sum x_k$, $\gamma = \sum \gamma_k$, $h_Z = X_Z + \gamma$, $d_B = \sum d_{B,k}$, $d^* = \sum d^*_k$, $d_{\mathrm{tot}} = d^* + d_B$, $b = M_0 = r - d_{\mathrm{tot}}$, obeying the shell-capacity law $B_k \le (k - 2) X_Z$ for every $2 \le k \le K$ (in particular $B_2 = 0$, since no prior $X_Z$ elements exist to block shell~$2$) and total edge budget $E_{\mathrm{tot}} := 3(x_2 + d^*_2) + \sum_{k=3}^K k(x_k + d^*_k + B_k) + c_{\mathrm{rem}} \le r$ (where $c_{\mathrm{rem}} \ge 0$ accounts for forest/boundary edges), define the exact unrelaxed nested and independent-union deficits and best single-shell gains
+\begin{align*}
+\mathrm{def}_f &:= \sum_{k=2}^K h_k \sum_{j=k}^K d_j, &
+\mathrm{def}_{\mathrm{iu}} &:= \sum_{k=2}^K x_k \sum_{j=k}^K d^*_j + h_Z d_B,\\
+\mathrm{best}_{M_0}^{(2)} &:= \max_{\substack{2 \le k \le K \\ h_k > 0}} \bigl(2 h_k M_0 - (k - 1) h_k^2\bigr), &
+\mathrm{best}_{b}^{(2)} &:= \max_{\substack{2 \le k \le K \\ h_k > 0}} 2 h_k\bigl(b - (k - 1) h_k\bigr),
+\end{align*}
+yielding the six exact unrelaxed single-block margins $2 P_1^{\mathrm{ex}} := 2 h_F(2b - h_F - r) - 2\,\mathrm{def}_{\mathrm{iu}}$, $2 P_2^{\mathrm{ex}} := 2 X_Z(b - 2 X_Z) - 2\,\mathrm{def}_{\mathrm{iu}} - 2 h_F d_{\mathrm{tot}}$, $2 P_3^{\mathrm{ex}} := \mathrm{best}_{M_0}^{(2)} - 2\,\mathrm{def}_f - 2 h_F d_{\mathrm{tot}}$, $2 P_4^{\mathrm{ex}} := \mathrm{best}_{M_0}^{(2)} - 2\,\mathrm{def}_{\mathrm{iu}} - 2 h_F d_{\mathrm{tot}}$, $2 P_5^{\mathrm{ex}} := 2 h_F(2b - h_F - r) - 2\,\mathrm{def}_f$, and $2 P_6^{\mathrm{ex}} := \mathrm{best}_b^{(2)} - 2\min(\mathrm{def}_f, \mathrm{def}_{\mathrm{iu}}) - 2 h_F d_{\mathrm{tot}}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[High-$\gamma$ Cubic-$56$ Scaling Law and Exact $M_0 - u$ Budget Floor]
+\label{thm:cubic56_budget}
+For nonnegative integers $(r, M_0, u, m, h_F, X_Z, \gamma, B, d_B, d^*, d_{\mathrm{tot}}, h_Z, W_{\mathrm{diff}}, c_{\mathrm{ef}}, \delta_U, w_G) \in \N^{16}$, suppose $h_Z = X_Z + \gamma$, $d_{\mathrm{tot}} = d^* + d_B$, $\gamma \ge 6 X_Z$, $8 B^3 \le 9 X_Z (B + W_{\mathrm{diff}})^2$, $M_0 + d_{\mathrm{tot}} + m = r + \delta_U + w_G$, $u = h_F + h_Z$, $h_F + m \le X_Z + d^* + c_{\mathrm{ef}}$, and $3 d_{\mathrm{tot}} + 3 h_Z + W_{\mathrm{diff}} + c_{\mathrm{ef}} \le r$. Then
+\begin{align}
+7 X_Z &\;\le\; h_Z, \qquad 56 B^3 \;\le\; 9 h_Z (B + W_{\mathrm{diff}})^2, \qquad 56 (h_Z B)^3 \;\le\; 9 h_Z^4 (B + W_{\mathrm{diff}})^2, \label{eq:cubic56}\\
+u &+ \bigl(d^* + 2 d_B + X_Z + 2\gamma + W_{\mathrm{diff}}\bigr) \;\le\; M_0. \label{eq:M0_u_floor}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Adding $X_Z$ to $6 X_Z \le \gamma$ yields $7 X_Z \le h_Z$; multiplying $8 B^3 \le 9 X_Z(B + W_{\mathrm{diff}})^2$ by $7$ gives $56 B^3 \le 9(7 X_Z)(B + W_{\mathrm{diff}})^2 \le 9 h_Z(B + W_{\mathrm{diff}})^2$, and multiplying by $h_Z^3$ yields the third inequality of~\eqref{eq:cubic56}. For~\eqref{eq:M0_u_floor}, adding $2 d^* + 3 d_B + 2 X_Z + 3\gamma + W_{\mathrm{diff}}$ to $h_F + m \le X_Z + d^* + c_{\mathrm{ef}}$ yields $(u + d^* + 2 d_B + X_Z + 2\gamma + W_{\mathrm{diff}}) + (d_{\mathrm{tot}} + m) \le 3 d_{\mathrm{tot}} + 3 h_Z + W_{\mathrm{diff}} + c_{\mathrm{ef}} \le r \le M_0 + d_{\mathrm{tot}} + m$; canceling $d_{\mathrm{tot}} + m$ gives~\eqref{eq:M0_u_floor} (\texttt{half2\_cubic\_56\_hZ\_scaling\_and\_M0\_u\_budget\_lower\_bound}).
+\end{proof}
+
+\begin{theorem}[Witness~A: Exact Integer Refutation of the Reduced Four-Bound System]
+\label{thm:refute_4bound}
+Set
+\begin{gather*}
+r = 100{,}000,\quad X_Z = 92,\quad \gamma = 552,\quad d_B = 5{,}491,\quad d^* = 9{,}472,\\
+h_F = 26,\quad H = 28,\quad c_{\mathrm{ef}} = 52,\quad W_{\mathrm{diff}} = 40{,}133
+\end{gather*}
+($h_Z = 644$, $B = 6{,}043$, $d_{\mathrm{tot}} = 14{,}963$, $b = M_0 = 85{,}037$, $u = 670$). Every constraint of Definition~\ref{def:high_gamma_systems}(1) holds ($\gamma = 6 X_Z$, budget $87{,}006 \le 100{,}000$, $8 B^3 \le 9 X_Z(B + W_{\mathrm{diff}})^2$, $2 D_1 = 4{,}291{,}784 \ge 0$, $D_2 = 4{,}407{,}628$), yet all four reduced margins are strictly negative:
+\[
+2 P_1 = -5{,}172{,}760, \qquad 2 P_{3m,b} = -325{,}820, \qquad 2 P_4 = -4{,}831{,}260, \qquad 2 P_5 = -649{,}288,
+\]
+whereas the omitted margin satisfies $2 P_2 = +6{,}019{,}620 > 0$ (\texttt{reduced\_\allowbreak four\_\allowbreak bound\_\allowbreak m0\_\allowbreak exact\_\allowbreak integer\_\allowbreak refutation}).
+\end{theorem}
+
+\begin{theorem}[Witness~B: Exact Integer Refutation of the Shell-Free Six-Bound System $\{P_1, \dots, P_6\}$]
+\label{thm:refute_6bound}
+Set
+\begin{gather*}
+r = 1{,}000{,}000,\quad X_Z = 65,\quad \gamma = 1{,}955,\quad d_B = 17{,}825,\quad d^* = 210{,}000,\\
+h_F = H = 70,\quad c_{\mathrm{ef}} = 140,\quad W_{\mathrm{diff}} = 305{,}537
+\end{gather*}
+($h_Z = 2{,}020$, $B = 19{,}780$, $d_{\mathrm{tot}} = 227{,}825$, $b = M_0 = 772{,}175$, $u = 2{,}090$). Every constraint of Definition~\ref{def:high_gamma_systems}(1) holds ($6 X_Z = 390 \le 1{,}955 = \gamma$, budget $995{,}212 \le 1{,}000{,}000$, $8 B^3 \le 9 X_Z(B + W_{\mathrm{diff}})^2$, $2 D_1 = 103{,}590{,}100 \ge 0$, $D_2 = 49{,}656{,}500$), yet \emph{all six} single-block margins are strictly negative:
+\begin{align*}
+2 P_1 &= -23{,}113{,}800, & 2 P_2 &= -30{,}842{,}650, & 2 P_3 &= -27{,}381{,}100,\\
+2 P_4 &= -23{,}104{,}000, & 2 P_5 &= -27{,}390{,}900, & 2 P_6 &= -23{,}104{,}000,
+\end{align*}
+with $\max_{1 \le i \le 6} (2 P_i) = -23{,}104{,}000 < 0$ (\texttt{shell\_\allowbreak free\_\allowbreak six\_\allowbreak bound\_\allowbreak m0\_\allowbreak exact\_\allowbreak integer\_\allowbreak refutation}).
+\end{theorem}
+
+\begin{theorem}[Witness~C: Exact Unrelaxed $30$-Shell Refutation of Single-Block $\{P_1, \dots, P_6\}$]
+\label{thm:refute_30shell}
+At $r = 1{,}000{,}000$, $h_F = 70$, $c_{\mathrm{rem}} = 75$, define the explicit $29$-shell vector up to level $K = 30$ ($2 \le k \le 30$):
+\[
+\begin{aligned}
+x_k &= \begin{cases} 65 & k = 2,\\ 0 & k \ge 3,\end{cases}
+&
+\gamma_k &= \begin{cases} 65 & k = 3,\\ 70 & 4 \le k \le 30,\\ 0 & k = 2,\end{cases}\\[4pt]
+d_{B,k} &= \begin{cases} 65(k - 2) - 70 & 4 \le k \le 26,\\ 0 & \text{otherwise},\end{cases}
+&
+d^*_k &= \begin{cases} 210{,}000 & k = 3,\\ 0 & k \neq 3.\end{cases}
+\end{aligned}
+\]
+Then the aggregate totals match Witness~B identically ($X_Z = 65$, $\gamma = 1{,}955$, $h_Z = 2{,}020$, $d_B = 17{,}825$, $d^* = 210{,}000$, $d_{\mathrm{tot}} = 227{,}825$, $b = M_0 = 772{,}175$), the shell-capacity law $B_k \le (k - 2) X_Z$ holds at \emph{every} shell $k \in \{2, \dots, 30\}$ (with $B_2 = 0$), the exact unrelaxed edge total is $E_{\mathrm{tot}} = 995{,}750 \le 1{,}000{,}000$, the exact unrelaxed deficits are $\mathrm{def}_f = 49{,}194{,}850$ and $\mathrm{def}_{\mathrm{iu}} = 49{,}656{,}500$, and \emph{all six} exact unrelaxed single-block margins remain strictly negative:
+\begin{align*}
+2 P_1^{\mathrm{ex}} &= -23{,}113{,}800, & 2 P_2^{\mathrm{ex}} &= -30{,}842{,}650, & 2 P_3^{\mathrm{ex}} &= -22{,}195{,}400,\\
+2 P_4^{\mathrm{ex}} &= -23{,}118{,}700, & 2 P_5^{\mathrm{ex}} &= -22{,}190{,}500, & 2 P_6^{\mathrm{ex}} &= -22{,}210{,}100,
+\end{align*}
+with $\max_{1 \le i \le 6} (2 P_i^{\mathrm{ex}}) = -22{,}190{,}500 < 0$ (\texttt{unrelaxed\_\allowbreak 30shell\_\allowbreak six\_\allowbreak bound\_\allowbreak exact\_\allowbreak integer\_\allowbreak refutation}).
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:refute_4bound}--\ref{thm:refute_30shell}]
+Every constraint, shell sum, shell-capacity check ($3 \le k \le 30$), exact unrelaxed deficit, and strictly negative margin identity is verified directly by exact rational-free natural-number computation in \texttt{Half2Refutations.lean} and replayed independently in Audit~3 of \texttt{verify\_offdiagonal\_quotient\_matroid\_filtrations.py} (Table~\ref{tab:witnesses}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the five exact integer refutation and sharpness witnesses certified in Lean~4.37.1.}
+\label{tab:witnesses}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Witness & $r$ & $X_Z$ & $\gamma$ & $h_F$ & Budget / Edges & Max Tested Margin & Exact Scope Refuted \\
+\midrule
+Thm.~\ref{thm:all_s_edmonds}(2) & $10{,}000$ & $0$ & $0$ & $4{,}276$ & $10{,}620 = r + x$ & $-1{,}745{,}008$ & $\{P_{1,Ab}, 2 P_{1,B}(0)\}$ ($2 P_{1,Ac}(0) = +14.78\text{M}$) \\
+Thm.~\ref{thm:sharp_6xz}(4) & $16{,}634$ & $100$ & $600$ & $100$ & $16{,}634 = r$ & $-11{,}600$ & $\{P_{1,Ab}, P_{2,b}, 2 P_{1,B}(0)\}$ at $\gamma = 6 X_Z, h_F = X_Z$ \\
+Thm.~\ref{thm:refute_4bound} (A) & $100{,}000$ & $92$ & $552$ & $26$ & $87{,}006 \le r$ & $-325{,}820$ & Reduced $4$-bound system ($2 P_2 = +6.02\text{M}$) \\
+Thm.~\ref{thm:refute_6bound} (B) & $1{,}000{,}000$ & $65$ & $1{,}955$ & $70$ & $995{,}212 \le r$ & $-23{,}104{,}000$ & Shell-free single-block $\{P_1, \dots, P_6\}$ \\
+Thm.~\ref{thm:refute_30shell} (C) & $1{,}000{,}000$ & $65$ & $1{,}955$ & $70$ & $995{,}750 \le r$ & $-22{,}190{,}500$ & Unrelaxed $30$-shell single-block $\{P_1, \dots, P_6\}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{remark}[Exact Scope of the Single-Block Shell Refutations]
+\label{rem:refutation_scope}
+Theorems~\ref{thm:refute_4bound}--\ref{thm:refute_30shell} prove only that single-block shell inequality systems $\{P_1, \dots, P_6\}$ cannot close the tiny-scale corner ($h_F, H \approx 10^{-4} r$, $h_Z \approx 10^{-3} r$, $d^* \approx 0.21 r$) of the high-$\gamma$ regime, even when all shell relaxations are removed up to shell level $K = 30$. Notice why Witness~C succeeds: concentrating shell height across $29$ active shells $k = 2, \dots, 30$ ($h_2 = h_3 = 65$ and $h_4 = \dots = h_{30} = 70$) caps every single-shell gain $\mathrm{best}_{M_0}^{(2)} \approx 2 \cdot 70 \cdot 772{,}175 \approx 1.08 \times 10^8$, whereas the cumulative cross-shell deficit $2\,\mathrm{def}_f \approx 9.84 \times 10^7$ plus $2 h_F d_{\mathrm{tot}} \approx 3.19 \times 10^7$ totals $1.30 \times 10^8$. These witnesses do \emph{not} refute the underlying representable-matroid filtration problem; rather, they show that closing $\gamma \ge 6 X_Z$ requires coupling multiple shells simultaneously (multi-block gains or degree-weighted matroid inequalities) instead of taking the maximum over a single shell $k$.
+\end{remark}
+
+\section{Exact Open Frontier and Multi-Kernel Formal Verification}
+\label{sec:verification}
+
+\begin{openproblem}[Remaining Open Boundary After Sections~\ref{sec:gnz}--\ref{sec:high_gamma}]
+\label{prob:remaining_frontier}
+With Paper~XXV Open Problem~6.4(2) permanently closed by Theorem~\ref{thm:offdiag_master} and $100\%$ of Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) closed by Theorem~\ref{thm:mode0_master}, four explicit problems remain open:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Matroid-to-envelope derivation (\cite[Open Problem~6.4(1)]{barton2026paper25}):} Deriving the four conditional filtration hypotheses directly from arbitrary representable matroids $S$ (absorbing the $(R - 2L)_+ e_0$ offset).
+\item \emph{Mode-$0$ positive-$w_2$ interior:} Extending Theorem~\ref{thm:mode0_master} from $w_2 = 0$ to $0 < w_2 < h_F$ (and $w_2 \ge h_F$ when $h_F < X_Z$).
+\item \emph{Boundary strip $\gamma \in (5 X_Z, 6 X_Z]$:} Closing the narrow strip $5 X_Z < \gamma \le 6 X_Z$ with $X_Z \le h_F < 2 X_Z$ and $s > 2 h_F$, where Theorem~\ref{thm:sharp_6xz}(4) shows $\{P_{1,Ab}, P_{2,b}, P_{1,B}(0)\}$ fail simultaneously at $\gamma = 6 X_Z, h_F = X_Z$.
+\item \emph{Multi-block / degree-weighted high-$\gamma$ closure:} Replacing single-block $\{P_1, \dots, P_6\}$ (refuted by Theorems~\ref{thm:refute_4bound}--\ref{thm:refute_30shell}) with a multi-block or degree-weighted matroid inequality covering $\gamma \ge 6 X_Z, s > 2 h_F, 3t < 2s - h_F$.
+\end{enumerate}
+\end{openproblem}
+
+\paragraph{Four-Kernel Lean~4.37.1 Verification.}
+The standalone Lean~4.37.1 package~\cite{demoura2021lean4} in \texttt{lean\_bundle/\allowbreak offdiagonal\_\allowbreak quotient\_\allowbreak matroid\_\allowbreak filtrations/} comprises $24$ modular leaf files ($3{,}793$ total lines, $3{,}371$ active non-comment lines, largest leaf \texttt{Sharp6XZClosures.lean} at $223 \le 250$ active lines; Table~\ref{tab:lean_24}) with zero external imports beyond implicit \texttt{Init}, zero \texttt{sorry}, zero custom axioms, and literal empty axiom footprint \texttt{[]} on all $18$ exported theorems. Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak offdiagonal\_\allowbreak matroid\_\allowbreak 4kernel.py} (which enforces every invariant via explicit \texttt{RuntimeError} checks rather than \texttt{assert}) replays the full exported NDJSON ($4{,}575{,}021$~bytes) across four independent checking stages: (1)~\texttt{lake build} under official \texttt{leanprover/lean4:v4.37.1}; (2)~\texttt{leanchecker-paranoid}; (3)~\texttt{con-leche -{}-verified}; and (4)~\texttt{nanoda\_bin} enforcing \texttt{permitted\_axioms = []}, together with $5/5$ planted-fault rejections (false proposition rejected by \texttt{lean}, custom axiom rejected by \texttt{nanoda\_bin}, \texttt{sorryAx} rejected by \texttt{nanoda\_bin}, corrupted NDJSON rejected by \texttt{con-leche -{}-verified}, and a refuted shell-free $P_4$ claim rejected by \texttt{lean}).
+
+\begin{table}[t]
+\centering
+\caption{All $24$ modular zero-external-import Lean~4.37.1 leaves in \texttt{OffDiagonalMatroidFiltration} (\texttt{[]} axioms across four kernels; \texttt{verifiers/offdiagonal\_matroid\_4kernel\_receipt.json}).}
+\label{tab:lean_24}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Leaf Module & Total & Active & Leaf Module & Total & Active \\
+\midrule
+\texttt{NatCore.lean} & $191$ & $161$ & \texttt{GnzOffDiagSub2.lean} & $154$ & $145$ \\
+\texttt{PolyNorm.lean} & $125$ & $100$ & \texttt{GnzGeneralMaster.lean} & $219$ & $202$ \\
+\texttt{PolyNormSound.lean} & $163$ & $143$ & \texttt{UniversalEdmondsAllS.lean} & $202$ & $173$ \\
+\texttt{BlockingCore.lean} & $202$ & $185$ & \texttt{UniversalSmallSCombo.lean} & $219$ & $202$ \\
+\texttt{DiagBaseHelpers.lean} & $155$ & $135$ & \texttt{Sharp6XZHelpers.lean} & $182$ & $175$ \\
+\texttt{DiagSub1Core.lean} & $152$ & $136$ & \texttt{Sharp6XZLowHFCombo.lean} & $153$ & $137$ \\
+\texttt{DiagSub2Core.lean} & $233$ & $215$ & \texttt{Sharp6XZClosures.lean} & $241$ & $223$ \\
+\texttt{GnzTailAndMSlope.lean} & $164$ & $146$ & \texttt{CompleteMode0Master.lean} & $55$ & $41$ \\
+\texttt{GnzQ2AndU0Slope.lean} & $150$ & $133$ & \texttt{Half2CubicAndBudget.lean} & $78$ & $63$ \\
+\texttt{GnzSuperDiagLift.lean} & $98$ & $79$ & \texttt{Half2Refutations.lean} & $125$ & $88$ \\
+\texttt{GnzOffDiagHelpers.lean} & $216$ & $200$ & \texttt{OffDiagonalFiltrationCore.lean} & $7$ & $3$ \\
+\texttt{GnzOffDiagBranchA.lean} & $122$ & $112$ & & & \\
+\texttt{GnzOffDiagSub1.lean} & $187$ & $174$ & \textbf{Total ($24$ leaves, max $223 \le 250$)} & $\mathbf{3{,}793}$ & $\mathbf{3{,}371}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Standalone Python Verification (\texttt{python3 -O}).}
+Running \texttt{python3 -O verifiers/\allowbreak verify\_\allowbreak offdiagonal\_\allowbreak quotient\_\allowbreak matroid\_\allowbreak filtrations.py} (standard library only, avoiding \texttt{assert}-only checks, writing \texttt{verifiers/\allowbreak offdiagonal\_\allowbreak quotient\_\allowbreak matroid\_\allowbreak filtrations\_\allowbreak receipt.json}) executes four deterministic audit suites totaling $1{,}359{,}330$ exact integer checks plus $360$ small-field matroid instances with zero failures:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Audit~1 (Off-diagonal filtration closure):} Evaluates Definition~\ref{def:offdiag_env}'s exact rational piecewise envelope $\PhiEnv$ exhaustively across all $57{,}717$ admissible tuples for $1 \le r \le 3$ (covering $r_U = 0$, $r_V = 0$, $u_0 = r_U$, $s_1 = 0$, $R_0 > 0$, $s_u < 2 r_U - u_0$, and $s_E > r_U + r_V$), alongside $100{,}000$ tail-deficit identities, $252{,}080$ slope and $q_2$-clamp inequalities, $176{,}040$ super-diagonal lifts, $178{,}801$ full $8\text{D}$ piecewise off-diagonal tuples up to $r = 100$, and all $36{,}600$ exhaustive super-diagonal tuples for $1 \le r \le 20$.
+\item \emph{Audit~2 (Complete Mode-$0$ closure):} Verifies both Theorem~\ref{thm:all_s_edmonds}(2)'s $r = 10{,}000$ witness and Theorem~\ref{thm:sharp_6xz}(4)'s $r = 16{,}634$ sharpness witness (including $8 B^3 = 117{,}649{,}000{,}000 \le 117{,}662{,}720{,}400 = 9 X_Z(B + W_{\mathrm{diff}})^2$ and $2 P_{1,Ac}(0) = -1{,}156{,}600$), plus $96{,}842$ universal all-$s$ Edmonds checks, $86{,}327$ small-$s$ zero-AM-GM checks, $100{,}000$ sharp $6 X_Z$ low-$h_F$ checks, $100{,}000$ sharp $6 X_Z$ $h_F \ge 2 X_Z$ checks, and $94{,}923$ full Mode-$0$ ($w_2 = 0$, $\gamma \le 5 X_Z$) master checks including boundary draws $X_Z = 0, B = 0$.
+\item \emph{Audit~3 (High-$\gamma$ cubic-$56$ law and Witnesses~A, B, C):} Verifies $80{,}000$ cubic-$56$ scaling tuples and exact integer margins for Theorems~\ref{thm:refute_4bound}--\ref{thm:refute_30shell}.
+\item \emph{Audit~4 (Small-field representable matroids):} Samples $120$ simple representable matroids over $\F_2, \F_3, \F_5$ (dimensions $4$ and $5$, $7$ to $10$ vectors) across three random conflict-graph densities ($360$ total instances). Every instance satisfied $\gamma \ge 0$, $d_B \ge 0$, $W_{\mathrm{diff}} \ge 0$, and fell in the low-$\gamma$ regime ($\gamma \le 6 X_Z$, $360/360$ passing Lemma~\ref{lem:blocking_5_6}(2) with $0$ failures; $0$ small-field instances landed in $\gamma > 6 X_Z$).
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
