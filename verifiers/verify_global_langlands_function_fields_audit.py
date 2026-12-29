@@ -845,6 +845,57 @@ def verify_v2_monograph_204_dag_and_part3_chern_scalars() -> dict[str, object]:
     }
 
 
+def verify_effective_weil_chebotarev_2503() -> dict[str, object]:
+    """Unconditional function-field Weil-Chebotarev auxiliary-place bound (Leaf 15)."""
+    # Check sub-degree geometric sum and even-degree Weil positivity across (q, g, M, f)
+    for q in [2, 3, 4, 5, 7, 9]:
+        for k in range(1, 14):
+            Q = q**k
+            geom_sum = sum(q**d for d in range(1, k + 1))
+            check(k < Q, f"k < q^k failed at q={q}, k={k}")
+            check(geom_sum < 2 * Q, f"geomSum < 2*q^k failed at q={q}, k={k}")
+
+    witness_degrees: dict[str, dict[str, int]] = {}
+    cases = [
+        ("SL2_mod4_q2_g1", 2, 1, 1, 4**9),
+        ("G2_mod9_q3_g2", 3, 2, 1, 3**28),
+        ("E6_mod9_q2_g2", 2, 2, 2, 3**156),
+        ("E7_mod4_q3_g2", 3, 2, 1, 2**266),
+        ("E8_mod4_q2_g3", 2, 3, 1, 2**496),
+        ("E8_mod9_q5_g2", 5, 2, 1, 3**496),
+    ]
+    for name, q, g, f_const, M_geom in cases:
+        thresh = 5 * M_geom * g + M_geom + 3
+        # Smallest multiple k = f_const * s with q^k >= thresh (pure integer arithmetic)
+        k_min = 1
+        pw = q
+        while pw < thresh:
+            k_min += 1
+            pw *= q
+        s = (k_min + f_const - 1) // f_const
+        k = f_const * s
+        Q = q**k
+        two_g_tilde = 2 * M_geom * (g - 1) + 2
+        weil_lower = Q * Q + 1 - two_g_tilde * Q
+        # Exact divisor sub-degree upper bound vs Leaf 15 closed bound M*(g+1)*(2*Q + k)
+        exact_sub = sum(
+            M_geom * (q**d + 1 + int(2 * g * (q ** (d / 2))))
+            for d in range(1, 2 * k)
+            if (2 * k) % d == 0
+        )
+        closed_sub = M_geom * (g + 1) * (2 * Q + k)
+        check(exact_sub <= closed_sub, f"exact_sub <= closed_sub failed on {name}")
+        check(
+            two_g_tilde * Q + closed_sub < Q * Q + 1,
+            f"Leaf 15 Weil positivity failed on {name}",
+        )
+        check(weil_lower > exact_sub, f"Primitive splitting count <= 0 on {name}")
+        check(Q * Q > 5, f"q_v = Q^2 > 5 failed on {name}")
+        witness_degrees[name] = {"q": q, "g": g, "n_deg": 2 * k, "half_deg_k": k}
+
+    return {"effective_chebotarev_witnesses": witness_degrees}
+
+
 def main() -> int:
     t0 = time.perf_counter()
     sections = RESULTS["sections"]
@@ -856,6 +907,7 @@ def main() -> int:
     sections["prop_9_21_exact_certificate"] = verify_2611_0006_prop_9_21()
     sections["monograph_483_dag_and_companion_flagships"] = verify_monograph_483_dag_and_companion_flagships()
     sections["v2_monograph_204_dag_and_part3_chern_scalars"] = verify_v2_monograph_204_dag_and_part3_chern_scalars()
+    sections["effective_weil_chebotarev_2503"] = verify_effective_weil_chebotarev_2503()
 
     elapsed = round(time.perf_counter() - t0, 3)
     RESULTS["elapsed_sec"] = elapsed
