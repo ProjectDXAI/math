@@ -1,0 +1,92 @@
+\begin{thebibliography}{10}
+
+\bibitem{Barton2026Paper39}
+T.J. Barton.
+\newblock Dependency reduction, bad-characteristic coadjoint stalk vanishing,
+  zero-axiom {L}ean~4 cores, and exact companion certificates for
+  \texttt{liuxiv:2612.0205}.
+\newblock \texttt{hexagon:2612.10710},
+  \url{https://github.com/ProjectDXAI/math}, December 2026.
+
+\bibitem{ConstantTerm2026GLN}
+{Constant Term LLC}.
+\newblock \texttt{constantterm/gln}: {L}ean~4 formalization of {L}anglands
+  reciprocity for {$\mathrm{GL}_n$} over number fields and related theorems.
+\newblock \url{https://github.com/constantterm/gln}, December 2026.
+\newblock Lean v4.34.1 and Mathlib v4.34.1; 129,496 files, 18,164,373 lines,
+  comparator specification \texttt{Challenge.lean} (37,779 lines, 3,858
+  obligations).
+
+\bibitem{deMoura2021Lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean~4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{FontaineMazur1995}
+Jean-Marc Fontaine and Barry Mazur.
+\newblock Geometric {G}alois representations.
+\newblock In {\em Elliptic Curves, Modular Forms, \& {F}ermat's Last Theorem
+  ({H}ong {K}ong, 1993)}, volume~1 of {\em Series in Number Theory}, pages
+  41--78. International Press, 1995.
+
+\bibitem{Grothendieck1983Esquisse}
+Alexander Grothendieck.
+\newblock Brief an {G}.~{F}altings (27 {J}une 1983) and {E}squisse d'un
+  {P}rogramme.
+\newblock Reprinted in \emph{Geometric Galois Actions~1}, London Math.\ Soc.\
+  Lecture Note Ser.\ 242, pp.~5--58, 1997.
+
+\bibitem{HarrisTaylor2001}
+Michael Harris and Richard Taylor.
+\newblock {\em The Geometry and Cohomology of Some Simple {S}himura Varieties},
+  volume 151 of {\em Annals of Mathematics Studies}.
+\newblock Princeton University Press, 2001.
+
+\bibitem{Henniart2000}
+Guy Henniart.
+\newblock Une preuve simple des conjectures de {L}anglands pour
+  {$\mathrm{GL}(n)$} sur un corps $p$-adique.
+\newblock {\em Inventiones Mathematicae}, 139(2):439--455, 2000.
+
+\bibitem{Katz1972}
+Nicholas~M. Katz.
+\newblock Algebraic solutions of differential equations ($p$-curvature and the
+  {H}odge filtration).
+\newblock {\em Inventiones Mathematicae}, 18:1--118, 1972.
+
+\bibitem{Liu2026LanglandsV2}
+Jihao Liu.
+\newblock Global {L}anglands reciprocity and functoriality over function
+  fields.
+\newblock \texttt{liuxiv:2612.0205v2},
+  \url{https://jihaoliu.org/abs/2612.0205/}, December 2026.
+\newblock Version 2 (396 pages), posted 29 December 2026; Version 1 (2,596
+  pages) posted 28 December 2026.
+
+\bibitem{Selberg1965}
+Atle Selberg.
+\newblock On the estimation of {F}ourier coefficients of modular forms.
+\newblock {\em Proceedings of Symposia in Pure Mathematics}, 8:1--15, 1965.
+
+\bibitem{Sutherland2026GLN}
+Andrew~V. Sutherland.
+\newblock Verification files for {L}ean proofs of {L}anglands reciprocity for
+  {$\mathrm{GL}_n$} and related results.
+\newblock Massachusetts Institute of Technology,
+  \url{https://math.mit.edu/~drew/gln/}, December 2026.
+\newblock Posted 29 December 2026.
+
+\bibitem{Sutherland2026TwoMachine}
+Andrew~V. Sutherland.
+\newblock Verifying a {L}ean proof on two isolated machines.
+\newblock Massachusetts Institute of Technology,
+  \url{https://math.mit.edu/~drew/abc-lean/procedure/index.html}, 2026.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {L}ean mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

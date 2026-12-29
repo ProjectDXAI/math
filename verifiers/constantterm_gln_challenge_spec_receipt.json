@@ -1,0 +1,62 @@
+{
+  "paper": "XLII",
+  "verifier": "verify_constantterm_gln_challenge_spec.py",
+  "checks_passed": 14545,
+  "elapsed_seconds": 0.0521,
+  "lean_leaves": 5,
+  "total_active_lines": 668,
+  "max_active_lines": 186,
+  "exported_theorems": 15,
+  "leaves": [
+    {
+      "file": "Challenge29DAGAndNonVacuityAudit.lean",
+      "active_lines": 107,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "results_29_clause_and_rollup_accounting",
+        "non_vacuity_witness_discharge",
+        "challenge_pillar_spine_consistency_and_nontautology"
+      ]
+    },
+    {
+      "file": "ChevalleySplitIwahoriAndAdelicPivot.lean",
+      "active_lines": 116,
+      "exported_theorems": 4,
+      "theorem_names": [
+        "chevalley_weight_span_forces_nonzero_generators",
+        "height_one_whittaker_coordinate_isolation",
+        "iwahori_closure_and_weyl_exclusion",
+        "uniform_adelic_sl2_elementary_gauss_pivot"
+      ]
+    },
+    {
+      "file": "FontaineMazurWeightsAndAnabelianDichotomy.lean",
+      "active_lines": 186,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "real_conjugation_trace_zero_parity_and_dimension",
+        "hasse_weil_gamma_shift_parity_classification",
+        "anabelian_open_curve_hyperbolic_threshold_and_dichotomy"
+      ]
+    },
+    {
+      "file": "PCurvatureHigherMatrixAndKatzContraction.lean",
+      "active_lines": 114,
+      "exported_theorems": 3,
+      "theorem_names": [
+        "higher_constant_coeff_power_and_exp_obstruction",
+        "fuchsian_falling_factorial_and_radical_zero_p_curvature",
+        "dual_number_tangent_lie_linearization"
+      ]
+    },
+    {
+      "file": "SelbergWeylRhoLaplaceAndMaassHolomorphic.lean",
+      "active_lines": 145,
+      "exported_theorems": 2,
+      "theorem_names": [
+        "weyl_rho_sln_laplace_floor_identity",
+        "holomorphic_maass_and_place_multiplicity_bridge"
+      ]
+    }
+  ]
+}

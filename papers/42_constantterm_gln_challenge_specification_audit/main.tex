@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Specification, Non-Vacuity, and Trust-Boundary Audit of the 37,779-Line constantterm/gln Langlands Challenge with Bare-Kernel Lean 4 Cores},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\AAring}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\GGm}{\mathbb{G}_m}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\sloppy
+
+\title{\textbf{Specification, Non-Vacuity, and Trust-Boundary Audit of the}\\
+\textbf{37,779-Line \texttt{constantterm/gln} Langlands Challenge}\\
+\textbf{with Bare-Kernel Lean~4 Cores}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a complete static, semantic, and non-vacuity specification audit of the $37,779$-line target specification \texttt{Challenge.lean} ($1,927,468$ bytes, $3,858$ \texttt{comparator.json} obligations) published by Constant Term LLC (\texttt{constantterm/gln})~\cite{ConstantTerm2026GLN} and undergoing independent two-machine kernel verification by Andrew~V.\ Sutherland at MIT~\cite{Sutherland2026GLN,Sutherland2026TwoMachine} for Lean~4.34.1 proofs of $\GL_n$ Langlands reciprocity over number fields and twenty-eight companion theorems. When \texttt{comparator} verifies a solution export against a $37,779$-line specification file built atop Mathlib, soundness of the mathematical claim separates into kernel checking of the proof export and human audit of the specification definitions preceding the top-level \texttt{Results.*} theorems.
+
+We establish four specification results and mechanize their discrete and ring-theoretic algebraic cores in five standalone zero-import Lean~4.37.1 modules:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Trust-boundary, metaprogramming, and scoped \texttt{[-instance]} stack audit (Section~\ref{sec:trust}):} \texttt{Challenge.lean} contains a single import (\texttt{import Mathlib}, \texttt{v4.34.1}), permitted axioms restricted to $\{\texttt{propext},\allowbreak\texttt{Quot.sound},\allowbreak\texttt{Classical.choice}\}$, and zero \texttt{axiom}, \texttt{opaque}, \texttt{unsafe}, \texttt{@[extern]}, or \texttt{@[implemented\_by]} escapes. Its $3,858$ \texttt{comparator.json} targets partition into $29$ top-level \texttt{Results.*} theorems, $492$ named auxiliary theorems, and $3,337$ elaboration-generated \texttt{.\_proof\_N} definition obligations expanded from $516$ explicit \texttt{sorry} tokens across $643$ \texttt{new\_file} cache resets. An exact Lean~4 multi-segment namespace and section stack replay confirms balance to depth $0$ at line~$37,779$ and verifies that all $916$ \texttt{attribute [-instance]} lines sit strictly inside closed \texttt{section \ldots\ end} blocks, leaving zero active instance suppressions in the \texttt{Results} blocks and zero root shadowing of Mathlib targets including \texttt{\_root\_.RiemannHypothesis} and \texttt{Matrix.IsFiniteCartan}.
+\item \textbf{Complete 29-theorem clause accounting and ten embedded non-vacuity witnesses (Section~\ref{sec:nonvacuity}):} Across all $29$ \texttt{Results.*} theorems, $24$ primary statements expand into $251$ atomic $\wedge$-clauses while $5$ \texttt{type\_of\%} rollups bundle $10$ primary conjuncts. We isolate ten existential witness clauses (\texttt{NV1}--\texttt{NV10}) embedded directly inside \texttt{Results.*} that inhabit custom predicates (such as \texttt{IsLocalLanglandsData} across $12$ theorems, \texttt{Hard L} in \texttt{ZerosArePoints}, classical $\Gamma_0(N)$ eigenforms on Mathlib's \texttt{UpperHalfPlane}, hyperbolic curves and pro-$p$ surface extensions, and split reductive groups), and verify that \texttt{Split.Ramanujan} avoids infinite-covolume vacuity on $\GL_n(\AAring_E)/\GL_n(E)$ by pairing nonzero \texttt{SigmaFinite} invariant measures with probability measures reserved for semisimple \texttt{Chevalley} quotients.
+\item \textbf{Five exact mathematical scope boundaries (Section~\ref{sec:boundaries}):} We document the exact formal scope of (i) universe-$0$ \texttt{Scheme.\{0\}} and $\texttt{Fld} := \texttt{IntermediateField}\ \QQ\ (\overline{\QQ})$ transport via \texttt{Field.Choices}; (ii) projective \texttt{IsVariety} versus smooth proper \texttt{IsSmoothProper} via birational modifications; (iii) purity and global semisimplicity hypotheses in the Fontaine--Mazur clauses alongside abelian-variety complex-conjugation parity $2d \mid n$ and Hasse--Weil $\Gamma_{\RR}(s+k/2)$ shifts; (iv) elementary \texttt{Chevalley.points} versus torus-augmented \texttt{Split.points}, Iwahori Weyl-reflection exclusion, and uniform bounded-step $\SL_2(\AAring_E)$ Gauss pivoting; and (v) the three-level Grothendieck--Katz $p$-curvature formulation (\texttt{GrothendieckConjecture}, Tannakian \texttt{KatzConjecture}, and \texttt{PCurvatureTheory.higher}) and the hyperbolic threshold $2g + r > 2$ in \texttt{OpenConjecture}.
+\item \textbf{Five-leaf zero-import, empty-axiom Lean~4.37.1 formalization and $14,545$-check replay suite (Section~\ref{sec:lean}):} We formalize the discrete and commutative-ring algebraic cores of these five audit domains (including the all-rank $\GL_n(\RR)$ Weyl half-sum Laplacian floor $\|\rho_{\SL_n}\|^2/2 = (n^3-n)/24$, the holomorphic-to-Maass eigenvalue bridge, Fuchsian $p$-curvature falling-factorial annihilation, Iwahori subgroup closure and uniform $\SL_2$ Gauss pivoting, and the anabelian Euler-characteristic dichotomy) in five standalone zero-explicit-import Lean~4.37.1 modules ($668$ active lines, $\le 186$ each, $15$ exported theorems, literal empty axiom footprint \texttt{[]} certified across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction, Attribution, and Formalization Boundary}
+\label{sec:intro}
+
+\subsection{Upstream credit and context}
+On 29~December 2026, Constant Term LLC released \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN}, a Lean~4.34.1 repository ($129,496$ files, $18,164,373$ lines built on Mathlib \texttt{v4.34.1}~\cite{deMoura2021Lean4,Mathlib2020}) claiming machine-checked proofs of global Langlands reciprocity for $\GL_n$ over number fields and twenty-eight major consequences across automorphic $L$-functions, the Ramanujan--Petersson and Selberg conjectures, the Riemann and Grand Riemann hypotheses, Fontaine--Mazur geometricity, Grothendieck's section conjecture, the Grothendieck--Katz $p$-curvature conjecture, and unramified Ramanujan bounds for split reductive groups. Concurrently, Andrew~V.\ Sutherland posted the verification artifacts and live two-machine audit protocol at MIT (\texttt{https://math.mit.edu/\~{}drew/gln/})~\cite{Sutherland2026GLN,Sutherland2026TwoMachine}, exporting a $99.7$~GB kernel trace from an isolated build machine for independent replay by \texttt{comparator}, \texttt{lean4checker}, and \texttt{nanoda} against the $37,779$-line specification file \texttt{Challenge.lean} and target manifest \texttt{comparator.json}. Alongside Jihao~Liu's 29~December 2026 release of the 396-page function-field reciprocity and functoriality monograph \texttt{liuxiv:2612.0205v2}~\cite{Liu2026LanglandsV2} (audited separately in our companion work~\cite{Barton2026Paper39}), \texttt{constantterm/gln} shifts verification of number-field Langlands claims onto an explicit formal specification boundary.
+
+All credit for \texttt{constantterm/gln} and \texttt{Challenge.lean} belongs to Constant Term LLC, and all credit for the MIT two-machine verification infrastructure and public audit page belongs to Andrew~V.\ Sutherland. No source code from \texttt{constantterm/gln} is redistributed in our repository; we cite only line numbers, declaration identifiers, SHA-256 digests, and structural metadata recorded in \texttt{certificates/constantterm\_gln\_challenge\_spec\_audit.json}.
+
+\subsection{Why \texttt{Challenge.lean} requires an independent mathematical audit}
+As emphasized on Sutherland's MIT verification page~\cite{Sutherland2026GLN}, passing \texttt{comparator} guarantees that the solution export proves every theorem listed in \texttt{comparator.json} using only the permitted axioms $\{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}$ without altering any definition in \texttt{Challenge.lean}. It does \emph{not} automatically establish that the $37,613$ lines of custom definitions preceding line~$37,614$ faithfully encode the intended theorems of number theory and algebraic geometry. Four classic specification hazards can silently invalidate a large formal benchmark even when every kernel check passes:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Trust-boundary or typeclass corruption:} hidden \texttt{axiom}/\texttt{opaque}/\texttt{unsafe} declarations, custom notation altering logical connectives, root shadowing of Mathlib symbols such as \texttt{RiemannHypothesis}, or unclosed \texttt{attribute [-instance]} commands altering algebraic structures at theorem statement sites.
+\item \emph{Implication vacuity:} top-level statements of the form $\forall x,\, \mathsf{CustomPred}(x) \to \mathsf{Target}(x)$ where $\mathsf{CustomPred}$ is unsatisfiable (for instance, demanding a probability Haar measure on an infinite-covolume quotient $\GL_n(\AAring_E)/\GL_n(E)$).
+\item \emph{Bridge disconnect:} custom adelic or scheme-theoretic wrappers lacking bidirectional equivalence theorems connecting them to Mathlib's canonical \texttt{NumberField}, \texttt{UpperHalfPlane}, \texttt{CongruenceSubgroup.Gamma0}, \texttt{riemannZeta}, or \texttt{AlgebraicGeometry.Scheme}.
+\item \emph{Hidden hypothesis narrowing:} unspoken projectivity, semisimplicity, or universe restrictions inside intermediate predicates.
+\end{enumerate}
+
+\subsection{Scope boundary between our audit and our bare-kernel Lean~4 leaves}
+We maintain a strict separation between two deliverables:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Full-file specification audit (Sections~\ref{sec:trust}--\ref{sec:boundaries}):} Deterministic static and semantic analysis across all $37,779$ lines of \texttt{Challenge.lean} (SHA-256 \texttt{7192667d9446d571\ldots}) and all $3,858$ entries of \texttt{comparator.json} (SHA-256 \texttt{ed38cb3f4b485b11\ldots}), audited by \texttt{verifiers/verify\_constantterm\_gln\_challenge\_spec.py}.
+\item \textbf{Mechanized bare-kernel Lean~4.37.1 algebraic cores (Section~\ref{sec:lean}):} Five standalone Lean~4.37.1 modules with zero explicit imports (implicit \texttt{Init} only) and literal empty axiom footprint \texttt{[]} across four independent typecheckers (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}). These modules do \emph{not} re-prove $\GL_n$ reciprocity or import Mathlib; instead, they formalize in bare Martin-L\"of dependent type theory the finite combinatorial, linear-algebraic, and commutative-ring invariants governing the audited specification clauses (clause/witness accounting, the all-rank $\GL_n(\RR)$ Weyl--Laplace floor, the holomorphic-to-Maass weight bridge, Cartan/Chevalley/Iwahori/$\SL_2$ Gauss pivoting, Fuchsian $p$-curvature falling-factorial annihilation, and Fontaine--Mazur/anabelian parity and hyperbolicity).
+\end{itemize}
+
+\section{Trust-Boundary, Metaprogramming, and Scoped \texttt{[-instance]} Audit}
+\label{sec:trust}
+
+\subsection{Exact obligation decomposition of \texttt{comparator.json}}
+Inspection of \texttt{Challenge.lean} ($37,779$ lines, $1,927,468$ bytes) and \texttt{comparator.json} yields the exact structural partition:
+\[
+  3,858 \;=\; 29 \;+\; 492 \;+\; 3,337.
+\]
+Here $29$ entries are the top-level \texttt{Results.*} theorems ($24$ primary theorems plus $5$ \texttt{type\_of\%} rollups), $492$ entries are named auxiliary \texttt{sorry}-stubbed theorems inside intermediate namespaces (matching the $516 = 24 + 492$ explicit \texttt{sorry} tokens in \texttt{Challenge.lean}, since the $5$ \texttt{type\_of\%} rollups are proved directly on lines~$37,730$--$37,739$ from the primary theorems), and $3,337$ entries are elaboration-generated proof obligations (\texttt{.\_proof\_1}, \texttt{.\_proof\_2}, \ldots) attached to noncomputable definitions whose well-formedness fields were deferred via \texttt{sorry} in the challenge template. Including all $3,337$ definition sub-obligations in \texttt{comparator.json} closes a subtle loophole: a solution cannot smuggle axioms into proof fields of definitions referenced by \texttt{Results.*}.
+
+\subsection{Absence of trust escapes and metaprogramming inventory}
+Scanning all $37,779$ lines confirms:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Single import and standard axioms:} Line~1 is \texttt{import Mathlib} (\texttt{v4.34.1}), with \texttt{permitted\_axioms} in \texttt{comparator.json} equal to \texttt{["propext", "Quot.sound", "Classical.choice"]}.
+\item \textbf{Zero kernel or FFI escapes:} \texttt{Challenge.lean} contains $0$ \texttt{axiom}, $0$ \texttt{opaque}, $0$ \texttt{unsafe}, $0$ \texttt{@[extern]}, and $0$ \texttt{@[implemented\_by]} declarations.
+\item \textbf{Benign elaboration commands and local notation:} Only two custom syntax directives appear:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item Lines~$14$--$18$: \texttt{elab "new\_file" : command}, invoked $643$ times at column~$0$ to reset \texttt{localInstanceEntries} and elaboration caches between concatenated modules while requiring \texttt{getScopes.length == 1} (top-level scope only).
+  \item Line~$10,473$: \texttt{macro "in\_class" : tactic}, a proof-only convenience macro unused in theorem types.
+  \end{itemize}
+  The remaining $27$ notation lines consist exclusively of $24$ \texttt{local notation} and $3$ \texttt{scoped notation} declarations (such as \texttt{K\textasciicircum{}ab} and tensor products); zero global notations or prefix/infix overrides touch \texttt{Prop} connectives, quantifiers, or arithmetic operators.
+\end{enumerate}
+
+\subsection{Multi-segment scope-stack proof for all $916$ \texttt{attribute [-instance]} lines}
+Concatenating $643$ modules into one file under \texttt{import Mathlib} creates typeclass diamond hazards when intermediate modules define local algebra structures. \texttt{Challenge.lean} resolves these diamonds using $916$ \texttt{attribute [-instance]} declarations. Because an unscoped \texttt{attribute [-instance]} in Lean~4 persists for the remainder of the file and can silently alter typeclass inference inside later theorem statements, we replayed Lean~4's exact column-$0$ scope stack across all $37,779$ lines, accounting for the rule that \texttt{namespace A.B.C} pushes three nested frames popped singly by bare \texttt{end} or in $k$-tuples by \texttt{end B.C}.
+
+\begin{proposition}[Strict section containment of all $916$ instance suppressions]
+\label{prop:stack}
+Across all $37,779$ lines of \texttt{Challenge.lean}:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The column-$0$ \texttt{namespace}/\texttt{section}/\texttt{end} stack balances identically to depth~$0$ at every \texttt{new\_file} barrier ($643/643$) and at end-of-file.
+\item Every single one of the $916$ \texttt{attribute [-instance]} commands occurs at positive \texttt{section} depth ($\ge 1$ active enclosing \texttt{section} frame); $0$ occur at top-level or bare namespace scope.
+\item Both top-level statement blocks, namely the main \texttt{Results} namespace (lines~$37,614$--$37,742$) and the \texttt{ArthurParameters} \texttt{Results} block (lines~$37,763$--$37,779$), execute with $0$ active \texttt{[-instance]} suppressions.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Unshadowed Mathlib root identifiers}
+All canonical Mathlib targets referenced in \texttt{Results.*} resolve to unshadowed root Mathlib \texttt{v4.34.1} declarations:
+\texttt{\_root\_.RiemannHypothesis} (explicitly qualified with \texttt{\_root\_.} at line~$37,637$), \texttt{riemannZeta}, \texttt{completedRiemannZeta}, \texttt{NumberField}, \texttt{IsDedekindDomain.HeightOneSpectrum}, \texttt{DedekindDomain.AdeleRing}, \texttt{UpperHalfPlane}, \texttt{CongruenceSubgroup.Gamma0}, \texttt{DirichletCharacter}, \texttt{AlgebraicGeometry.SmoothOfRelativeDimension}, \texttt{AlgebraicGeometry.IsProper}, \texttt{AlgebraicGeometry.Etale}, \texttt{AlgebraicGeometry.IsFinite}, and \texttt{Matrix.IsFiniteCartan} (line~$37,263$). The single helper predicate \texttt{RiemannHypothesis} at line~$23,778$ sits strictly inside \texttt{namespace MainClauses.ArithmeticGeometry.Selberg} and cannot shadow \texttt{\_root\_.RiemannHypothesis}.
+
+\section{Complete 29-Theorem Inventory and Ten Non-Vacuity Witnesses}
+\label{sec:nonvacuity}
+
+\subsection{Eight-pillar clause decomposition}
+Table~\ref{tab:results29} records all $29$ \texttt{Results.*} theorems in \texttt{Challenge.lean}, grouped into eight mathematical pillars together with exact line numbers, atomic $\wedge$-clause counts ($251$ primary clauses plus $10$ \texttt{type\_of\%} rollup conjuncts), presence of the universal \texttt{IsLocalLanglandsData} premise ($12$ theorems), and the embedded existential witness clauses (\texttt{NV1}--\texttt{NV10}) that prevent vacuous satisfaction.
+
+\begin{table}[ht]
+\centering
+\caption{Complete 29-theorem specification inventory of \texttt{Challenge.lean} ($24$ primary \texttt{Results.*} theorems with $251$ atomic $\wedge$-clauses plus $5$ \texttt{type\_of\%} rollups with $10$ conjuncts). Column \textbf{LLC} marks quantification over \texttt{IsLocalLanglandsData}; column \textbf{Witness} cites the embedded non-vacuity clause.}
+\label{tab:results29}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rllrrcc@{}}
+\toprule
+\textbf{\#} & \textbf{Pillar} & \textbf{Declaration (\texttt{Results.*})} & \textbf{Line} & \textbf{Clauses} & \textbf{LLC} & \textbf{Witness} \\
+\midrule
+1  & I (Core $\GL_n$) & \texttt{words} & 37621 & 21 & Yes & \texttt{NV1, NV2} \\
+2  & I (Core $\GL_n$) & \texttt{cusp\_forms\_are\_covers} & 37627 & 3 & No & \texttt{NV2} \\
+5  & I (Core $\GL_n$) & \texttt{base\_change\_induction\_strong\_artin} & 37639 & 9 & Yes & \texttt{NV1, NV2} \\
+8  & I (Core $\GL_n$) & \texttt{cusp\_forms\_equiv\_irreducible\_representations} & 37650 & 17 & No & \texttt{NV5} \\
+9  & I (Core $\GL_n$) & \texttt{functoriality\_all\_representations} & 37658 & 12 & No & \texttt{NV5} \\
+10 & I (Core $\GL_n$) & \texttt{galois\_to\_automorphic} & 37661 & 5 & Yes & \texttt{NV1, NV2} \\
+12 & I (Core $\GL_n$) & \texttt{automorphic\_to\_galois} & 37672 & 13 & Yes & \texttt{NV1, NV2} \\
+\midrule
+4  & II (RH / Sato--Tate) & \texttt{riemann\_hypothesis\_standard\_and\_pairs} & 37634 & 14 & Yes & \texttt{NV1} + \texttt{\_root\_.RH} \\
+6  & II (RH / Sato--Tate) & \texttt{purity\_and\_riemann\_hypothesis} & 37643 & 6 & Yes & \texttt{NV1, NV2} \\
+11 & II (RH / Sato--Tate) & \texttt{riemann\_hypothesis\_automorphic\_and\_sato\_tate} & 37664 & 16 & Yes & \texttt{NV1, NV2} \\
+21 & II (Rollup) & \texttt{riemannForMotives} (\texttt{type\_of\%}) & 37732 & 3* & -- & \texttt{\#6, \#11, \#17} \\
+23 & II (Rollup) & \texttt{grandRiemann} (\texttt{type\_of\%}) & 37736 & 2* & -- & \texttt{\#4, \#11} \\
+\midrule
+3  & III (Ramanujan / Selberg) & \texttt{ramanujan\_selberg} & 37630 & 6 & Yes & \texttt{NV1, NV3} \\
+7  & III (Ramanujan / Selberg) & \texttt{eigenvalue\_one\_quarter\_implies\_artin} & 37647 & 8 & No & \texttt{NV4} \\
+20 & III (Rollup) & \texttt{ramanujan} (\texttt{type\_of\%}) & 37730 & 1* & -- & \texttt{\#3} \\
+24 & III (Rollup) & \texttt{eigenvalueOneQuarter} (\texttt{type\_of\%}) & 37738 & 2* & -- & \texttt{\#3, \#7} \\
+\midrule
+13 & IV (Fontaine--Mazur) & \texttt{arithmetic\_representations\_de\_rham} & 37677 & 4 & Yes & \texttt{NV1, NV2} \\
+14 & IV (Fontaine--Mazur) & \texttt{weight\_monodromy\_theorem} & 37681 & 4 & No & \texttt{NV2, NV6} \\
+15 & IV (Fontaine--Mazur) & \texttt{artin\_type\_implies\_artin} & 37684 & 6 & Yes & \texttt{NV1, NV4} \\
+16 & IV (Fontaine--Mazur) & \texttt{weights\_zero\_one\_iff\_abelian\_varieties} & 37686 & 9 & Yes & \texttt{NV1, NV6} \\
+17 & IV (Fontaine--Mazur) & \texttt{hasse\_weil\_smooth\_proper} & 37692 & 9 & Yes & \texttt{NV1, NV2} \\
+22 & IV (Rollup) & \texttt{automorphyOfMotives} (\texttt{type\_of\%}) & 37734 & 2* & -- & \texttt{\#14, \#17} \\
+\midrule
+18 & V (Anabelian) & \texttt{section\_conjecture\_theorem} & 37699 & 62 & No & \texttt{NV7} \\
+19 & VI ($p$-Curvature) & \texttt{p\_curvature\_theorem} & 37725 & 12 & No & ODE + Scheme \\
+\midrule
+28 & VII (Split Reductive) & \texttt{arthurForm} & 37770 & 5 & No & \texttt{NV10} \\
+29 & VII (Split Reductive) & \texttt{genericTempered} & 37775 & 1 & No & \texttt{NV10} \\
+\midrule
+25 & VIII (Foundations) & \texttt{points\_are\_zeros\_definition} & 37753 & 4 & No & \texttt{NV8} \\
+26 & VIII (Foundations) & \texttt{shtukas\_definition} & 37755 & 3 & No & \texttt{NV9} \\
+27 & VIII (Foundations) & \texttt{periodRings} & 37757 & 2 & No & Mathlib $B_{\mathrm{dR}}, B_{\mathrm{cris}}$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Totals:} $24$ primary theorems + $5$ \texttt{type\_of\%} rollups ($= 29$ \texttt{Results.*})} & \textbf{251 + 10*} & \textbf{12 LLC} & \textbf{\texttt{NV1}--\texttt{NV10}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How the ten embedded existential witnesses discharge vacuity}
+A decisive design feature of \texttt{Challenge.lean} is that every custom hypothesis wrapper used across \texttt{Results.*} is paired with an unconditional existential witness theorem \emph{inside \texttt{Results.*} itself}:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+\item[\texttt{NV1}] \textbf{Local Langlands data inhabitation (\texttt{LocalCorrespondence.LLC}, line~$8,289$):} Twelve \texttt{Results.*} theorems quantify over $\forall a\ \varepsilon\ \mathrm{rec},\, \texttt{IsLocalLanglandsData}\ a\ \varepsilon\ \mathrm{rec} \to \cdots$. Inside \texttt{Results.words}, \texttt{LLC} proves $\exists a\ \varepsilon\ r,\, \texttt{IsLocalLanglandsData}\ a\ \varepsilon\ r$ (alongside \texttt{All} and \texttt{LocalDataNonempty}), forcing every universal \texttt{IsLocalLanglandsData} consequence to instantiate non-vacuously~\cite{HarrisTaylor2001,Henniart2000}.
+\item[\texttt{NV2}] \textbf{Number-field and $\overline{\QQ}_\ell \simeq \CC$ bridge (\texttt{Field.Choices}, line~$24,303$):} Proves $\forall F\ [\texttt{NumberField}\ F],\allowbreak \exists k : \texttt{Fld},\, \texttt{Nonempty}\ (k \simeq_{+\!*} F)$ together with $\texttt{Nonempty}\ (\texttt{PadicAlgCl}\ \ell \simeq_{+\!*} \CC)$, ensuring that clauses quantified over $k : \texttt{Fld}$ ($\texttt{IntermediateField}\ \QQ\ (\overline{\QQ})$, line~$1,008$) cover every isomorphism class of Mathlib number fields.
+\item[\texttt{NV3}] \textbf{Classical $\Gamma_0(N)$ modular and Maass bridge (\texttt{SelbergBoundClassicalForms}, line~$31,131$):} Proves non-emptiness of eigenforms over every number field $F$ and every weight $k$, \emph{and} proves $\forall N > 0,\, \texttt{Rational}\ N$ (line~$31,120$). Unfolding \texttt{Rational N} reveals a bidirectional $\leftrightarrow$ equating custom adelic/ideal eigenforms over $\QQ$ with smooth functions $f : \HH \to \CC$ on Mathlib's \texttt{UpperHalfPlane} transforming under \texttt{CongruenceSubgroup.Gamma0 N} by \texttt{DirichletCharacter $\CC$ N}, satisfying \texttt{Laplacian.laplacian f = $\mu \cdot$ f} with $\mu \ge 1/4$~\cite{Selberg1965}, and identifying holomorphic cusp forms $g$ of weight $k = w + 1$ via $f(x+iy) = y^{(w+1)/2} g(x+iy)$ at eigenvalue $(1-w^2)/4 = \frac{k}{2}(1-\frac{k}{2})$.
+\item[\texttt{NV4}] \textbf{Eigenvalue-$1/4$ Maass and real-place inhabitation (\texttt{Quarter.nonempty}, \texttt{Tie.nonempty}, \texttt{MaassFormsAdelic.nonempty}, lines~$25,014$, $31,075$, $31,097$):} Inhabits eigenvalue-$1/4$ (algebraic eigenvalue $0$) Maass eigenforms and complex conjugations over real places so \texttt{Results.eigenvalue\_one\_quarter\_implies\_artin} is non-vacuous.
+\item[\texttt{NV5}] \textbf{Langlands-group model inhabitation (\texttt{ModelCorollaries.Statement.NotEmpty}, line~$37,654$):} Proves $\forall K\ [\texttt{NumberField}\ K]$, the category of Langlands-group models is inhabited, discharging the model premise in Theorems~\#8 and~\#9.
+\item[\texttt{NV6}] \textbf{Weight-$\{0,1\}$ and abelian-variety inhabitation (\texttt{Field.Example} and \texttt{WeightOneSystems.Exist}, lines~$24,562$, $29,373$):} Exhibits both weight-$\{0,1\}$ cuspidal automorphic representations and Tate modules of abelian varieties in \texttt{Results.weights\_zero\_one\_iff\_abelian\_varieties}.
+\item[\texttt{NV7}] \textbf{Hyperbolic curve and pro-$p$ section dichotomy witnesses (lines~$37,699$--$37,714$):} \texttt{Results.section\_conjecture\_theorem} proves $\forall K\ [\texttt{NumberField}\ K]$, there exists a smooth proper geometrically connected curve $X/K$ of genus $\dim_K H^0(X,\Omega^1_{X/K}) \ge 2$ with $\texttt{Nonempty}\ (\texttt{GeomPoint}\ X)$ (line~$29,494$), and for every prime $p$ and $g \ge 2$ exhibits \emph{both} \texttt{IsGeometric} and everywhere-unramified $\neg\texttt{IsGeometric}$ pro-$p$ surface-group extensions~\cite{Grothendieck1983Esquisse}.
+\item[\texttt{NV8}] \textbf{Zero-order world inhabitation (\texttt{HardExampleExists}, line~$19,042$):} Proves $\exists L\ [\texttt{World}\ L],\, \texttt{IsExample}\ L \wedge \texttt{Hard}\ L$ inside \texttt{Results.points\_are\_zeros\_definition}, discharging the \texttt{Hard L} premise of \texttt{ZerosArePoints} (line~$19,025$), where \texttt{IsExample} binds \texttt{h.eigen s = analyticOrderNatAt completedRiemannZeta s} for $0 < \Re(s) < 1$.
+\item[\texttt{NV9}] \textbf{Number-field shtuka system inhabitation (\texttt{AbelianMotives.Shtukas}, line~$37,222$):} Formulated existentially ($\exists \texttt{NoisesExist}\ B\ S\ W,\, \texttt{Nonempty}\ (W.\texttt{In}\ S) \wedge \cdots$), preventing vacuous universal quantification over abstract shtuka sites.
+\item[\texttt{NV10}] \textbf{Split reductive groups, dual Cartan transpose, and infinite-covolume measure guard (\texttt{SplitReductiveGroups.Result}, lines~$37,591$--$37,610$, and \texttt{Results.arthurForm}, lines~$37,770$--$37,773$):} Proves existence of \texttt{Chevalley C n} and \texttt{Split D n} for every Mathlib \texttt{IsFiniteCartan} matrix, constructs $\GL_{r+1}$ explicitly with $G.\texttt{points}\ K = \top$ (\texttt{GeneralLinear}, line~$37,603$), constructs the Langlands dual Lie algebra with transposed Cartan matrix $b.A = C.A^{\mathsf{T}}$ (\texttt{exists\_dual}, line~$37,771$), inhabits the spherical unit-circle spectrum, and proves existence of a nonzero $\sigma$-finite $G(\AAring_E)$-invariant measure $m \neq 0$ (\texttt{Measures}, line~$37,601$).
+\end{enumerate}
+
+\begin{remark}[How \texttt{Split.Ramanujan} avoids the infinite-covolume vacuity trap]
+Because $\GL_n(\AAring_E)/\GL_n(E)$ has infinite volume owing to the central $\RR_{>0}^\times$ factor, quantifying over $\texttt{IsProbabilityMeasure}\ m$ for general split reductive groups would make \texttt{Split.Ramanujan} vacuously true ($0$ such measures exist on $\GL_n$). Inspection of lines~$37,558$ and~$37,565$ confirms that \texttt{Challenge.lean} distinguishes the two cases cleanly: \texttt{Chevalley.Ramanujan} (line~$37,558$, simply connected semisimple $G_{\mathrm{sc}}$ of finite covolume) uses \texttt{IsProbabilityMeasure m}, whereas \texttt{Split.Ramanujan} (line~$37,565$) and \texttt{Results.genericTempered} (line~$37,775$, quantified over every root datum $D$ of arbitrary rank $r$, every number field $E$, and every $m \neq 0$ with \texttt{SigmaFinite m}) use nonzero $\sigma$-finite invariant measures inhabited unconditionally by \texttt{Measures} (line~$37,601$).
+\end{remark}
+
+\section{Five Exact Mathematical Scope Boundaries}
+\label{sec:boundaries}
+
+To assist downstream readers and referees interpreting what a completed \texttt{comparator} run establishes mathematically, we record five exact specification boundaries inside \texttt{Challenge.lean}:
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Universe-$0$ discipline and \texttt{Fld} transport:} Throughout \texttt{Challenge.lean}, schemes live in \texttt{AlgebraicGeometry.Scheme.\{0\}} and number fields live in \texttt{Type 0} (matching standard Mathlib algebraic geometry). Because every number field $F$ has cardinality $\aleph_0$ and embeds into $\overline{\QQ}$, \texttt{Field.Choices} (\texttt{NV2}, line~$24,303$) transports all statements formulated over $\texttt{Fld} = \texttt{IntermediateField}\ \QQ\ (\overline{\QQ})$ across arbitrary $(F : \texttt{Type})\ [\texttt{Field}\ F]\ [\texttt{NumberField}\ F]$.
+\item \textbf{Projective \texttt{IsVariety} versus smooth proper \texttt{IsSmoothProper}:} At line~$9,620$, \texttt{IsVariety d f} is defined as \texttt{SmoothOfRelativeDimension d f} together with a closed immersion into $\Proj R[x_0,\dots,x_n]$ (smooth \emph{projective}, not arbitrary smooth proper). While early arithmetic-geometry clauses such as \texttt{Field.HasseWeilSerre} (line~$24,290$) use \texttt{IsVariety}, \texttt{Results.weight\_monodromy\_theorem} (\texttt{Proper.WeightMonodromy}, lines~$26,086$--$26,111$) and \texttt{Results.hasse\_weil\_smooth\_proper} (\texttt{Proper.GoodReduction}, \texttt{ProperChow.Result}, \texttt{Complete.Result}) explicitly upgrade purity, Jannsen $p$-adic potential semistability, Chow motives, and Hasse--Weil meromorphy to \texttt{IsSmoothProper d f} (\texttt{SmoothOfRelativeDimension d f $\wedge$ IsProper f}) via birational modifications (\texttt{IsModification}, line~$26,139$).
+\item \textbf{Purity, semisimplicity, and real-conjugation parity in Fontaine--Mazur clauses:} In \texttt{Results.arithmetic\_representations\_de\_rham}, \texttt{GlobalDeRham.ArithmeticRepresentationsAreDeRham} (lines~$8,549$--$8,564$) explicitly includes pure Frobenius weight $\|\alpha\| = q^{w/2}$ outside $S$ and global Galois semisimplicity ($\forall W,\, \exists W',\, \texttt{IsCompl}\ W\ W'$); similarly, \texttt{WeightMonodromyEveryPrime.FontaineMazur} (lines~$25,646$--$25,660$) states its six-way \texttt{List.TFAE} under $\texttt{Continuous}\ \rho \to \texttt{IsSemisimple}\ \rho$~\cite{FontaineMazur1995}. This matches irreducible/semisimple Fontaine--Mazur reciprocity (arbitrary non-split extensions such as Kummer extensions need not be pure). In \texttt{Results.weights\_zero\_one\_iff\_abelian\_varieties} (\texttt{Correspondence.real}, lines~$19,328$--$19,336$), odd-weight motives attach to abelian varieties $A/F$ with endomorphism algebra $E$ of index $d$ ($[E:\QQ] d^2 = \dim_{\QQ}\mathrm{End}^0(A)$) via the real-place trace-zero balance $m_+ = m_- = d r_+$, forcing $2d \mid n$ ($n = 2 d r_+$) and $2g = n d [E:\QQ]$, while \texttt{HasseWeilWithTrueFactors} (line~$7,708$) restricts Archimedean $\Gamma_{\RR}(s + k/2)$ factors at weight $w$ to $k \le w + 2$ with $k \equiv w \pmod 2$.
+\item \textbf{Elementary \texttt{Chevalley.points} versus torus-augmented \texttt{Split.points}:} At line~$37,286$, \texttt{Chevalley.points R} is the elementary subgroup generated by simple-root unipotents $\exp(c e_i)$ and $\exp(c f_i)$ under $\texttt{span\_wt} = \top$. For rank $|\iota| \ge 1$ over fields, local rings, and $\AAring_E$, this recovers simply connected $G_{\mathrm{sc}}$ (and uniformly factors $\SL_2(\AAring_E)$ in bounded elementary steps because at each place $v$, $\det \equiv 1 \pmod{\mathfrak{m}_v}$ precludes $a_v, c_v \in \mathfrak{m}_v$ simultaneously, so a $\{0,1\}$-shear $a_v + t_v c_v$ produces a global unit in $\prod_v \mathcal{O}_v^\times$); at empty rank $\iota = \varnothing$, \texttt{Chevalley.points R} is $\{1\}$. General reductive groups (including $\GL_{r+1}$ and rank-$0$ tori) are handled by \texttt{Split.points R} (line~$37,433$), which adjoins \texttt{Set.range G.torus} so $\GL_{r+1}(K) = \top$, with local Iwahori subgroups defined by lower-unipotent reduction modulo $\mathfrak{m}_v$ excluding non-trivial Weyl reflections.
+\item \textbf{Three-level Grothendieck--Katz $p$-curvature and open-curve hyperbolicity:} \texttt{Results.p\_curvature\_theorem} (line~$37,725$) combines three levels~\cite{Katz1972}: (a) scheme-level \texttt{GrothendieckConjecture} (line~$35,887$) on smooth integral $X/k$ ($\mathrm{char}\,k = 0$), proving $\texttt{ZeroPCurvatures} \leftrightarrow \exists$ finite \'etale surjective $\pi : Y \to X$ trivializing the bundle and connection (where \texttt{ZeroPCurvatures}, line~$35,867$, tests vanishing on a nonempty affine trivializing open $U \subseteq X$, which suffices by integrality of $X$); (b) function-field Tannakian \texttt{KatzConjecture} (line~$35,962$), defining the Lie algebra via dual numbers $R[\varepsilon]/(\varepsilon^2)$ (\texttt{DualNumber L}, line~$35,948$); and (c) number-field ODE power-series algebraicity (\texttt{PCurvatureTheory.Grothendieck}, line~$35,742$) via the matrix recurrence
+\begin{equation}
+\label{eq:higher}
+  H_0 = I, \qquad H_{m+1} = q H_m' - m q' H_m + H_m A
+\end{equation}
+for $q Y' + A Y = 0$ (line~$35,722$). Finally, for open curves $U = X \setminus D$, \texttt{OpenConjecture} (line~$35,083$) imposes the exact hyperbolic Euler-characteristic bound $2 < 2g + \deg D$ ($\chi(U) = 2 - 2g - r < 0$), excluding precisely $(g,r) \in \{(0,0),(0,1),(0,2),(1,0)\}$ ($\PP^1, \AAring^1, \GGm, E$) and partitioning sections exclusively into interior rational points versus cuspidal sections (\texttt{OpenConclusion.dichotomy}, line~$35,073$).
+\end{enumerate}
+
+\section{Bare-Kernel Lean~4.37.1 Formalization and Replay Suite}
+\label{sec:lean}
+
+\subsection{Five zero-import, empty-axiom Lean~4.37.1 modules}
+To provide an immutable, self-contained formalization of the discrete and ring-theoretic cores audited in Sections~\ref{sec:trust}--\ref{sec:boundaries}, we author five standalone Lean~4.37.1 leaves under \texttt{lean\_bundle/constantterm\_gln\_challenge\_spec\_audit/}, summarized in Table~\ref{tab:lean5}. Each module has zero explicit \texttt{import} lines (implicit \texttt{Init} only), zero \texttt{sorry}, zero \texttt{decide}, $\le 186$ active non-comment lines (Sernau $\le 250$-line standard), and literal empty axiom footprint \texttt{[]} verified across four independent kernels:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \texttt{Challenge29DAGAndNonVacuityAudit.lean} ($107$ active lines, $3$ theorems): proves the $29 = 24 + 5$ and $251 + 10$ clause identities, $12$-theorem \texttt{IsLocalLanglandsData} accounting, non-vacuity premise discharge (\texttt{non\_vacuity\_witness\_discharge}), and an explicit countermodel demonstrating non-tautology when any bridge edge is dropped.
+\item \texttt{SelbergWeylRhoLaplaceAndMaassHolomorphic.lean} ($145$ active lines, $2$ theorems): proves by step-$2$ structural induction over bare \texttt{Nat} that $W(n) = \sum_{j=0}^{n-1}(n-1-2j)^2$ satisfies $3 W(n) + n = n^3$ for all $n \ge 0$, establishing the all-rank $\GL_n(\RR)$ Selberg--Laplace Weyl half-sum floor $\|\rho_{\SL_n}\|^2/2 = W(n)/8 = (n^3-n)/24$ (\texttt{GeneralLinearForms.Main.Laplace}, line~$4,275$, recovering $1/4$ at $n=2$, $1$ at $n=3$, $5/2$ at $n=4$), together with the commutative-ring holomorphic-to-Maass identity $(w+1)(2-(w+1)) = 1 - w^2$ (line~$31,126$) and real/complex place shift ratio $1^2 : 2^2 = 1 : 4$ (line~$31,050$).
+\item \texttt{ChevalleySplitIwahoriAndAdelicPivot.lean} ($116$ active lines, $4$ theorems): proves over an arbitrary commutative ring with ideal membership predicate that full weight span forces nonzero Chevalley generators (explaining empty-rank collapse versus \texttt{Split.points}), height-$1$ Whittaker commutator isolation modulo $[U^+,U^+]$, Iwahori mod-$\mathfrak{m}_v$ subgroup closure and Weyl reflection exclusion $\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr) \notin I_v$ whenever $1 \notin \mathfrak{m}_v$, and uniform $\{0,1\}$-step $\SL_2$ Gauss pivoting across arbitrary product families of local rings.
+\item \texttt{PCurvatureHigherMatrixAndKatzContraction.lean} ($114$ active lines, $3$ theorems): formalizes the recurrence~\eqref{eq:higher} over any commutative ring, proving collapse to $H_m = a^m$ at $q=1, q'=0$ (so $H_m = 1$ for $y'=y$, obstructing $\exp(X)$), the Fuchsian falling-factorial law $H_m = \prod_{k=0}^{m-1}(u - k v)$ for $v X y' = u y$ together with exact annihilation $H_p = 0$ whenever $v \cdot v^{-1} = 1$ and $k_* = u v^{-1} < p$ (certifying zero $p$-curvature for $y = X^{u/v}$ at every prime $p \nmid v$), and dual-number tangent Lie linearization $(1+\varepsilon n_1)(1+\varepsilon n_2) = 1 + \varepsilon(n_1+n_2)$ in $R[\varepsilon]/(\varepsilon^2)$.
+\item \texttt{FontaineMazurWeightsAndAnabelianDichotomy.lean} ($186$ active lines, $3$ theorems): proves without \texttt{propext} the abelian-variety real-conjugation divisibility $n = (2d) r_+$ and dimension identity $n d [E:\QQ] = 2(r_+ d^2 [E:\QQ])$, Hasse--Weil $\Gamma_{\RR}(s+k/2)$ shift classification at weights $0,1,2$, the exact equivalence $2 < 2g + r \leftrightarrow (g \ge 2) \vee (g = 1 \wedge r \ge 1) \vee (g = 0 \wedge r \ge 3)$ for all $(g,r) \in \mathbb{N}^2$, and mutual exclusivity of interior rational points and cuspidal sections under \texttt{OpenConclusion.dichotomy}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Five zero-import Lean~4.37.1 leaves for Paper~XLII (\texttt{lean\_bundle/constantterm\_gln\_challenge\_spec\_audit/}), certified across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}.}
+\label{tab:lean5}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrc@{}}
+\toprule
+\textbf{\#} & \textbf{Module (\texttt{.lean})} & \textbf{Active Lines} & \textbf{Theorems} & \textbf{Axioms} & \textbf{4-Kernel Status} \\
+\midrule
+1 & \texttt{Challenge29DAGAndNonVacuityAudit} & 107 & 3 & \texttt{[]} & \texttt{PASS (4/4)} \\
+2 & \texttt{SelbergWeylRhoLaplaceAndMaassHolomorphic} & 145 & 2 & \texttt{[]} & \texttt{PASS (4/4)} \\
+3 & \texttt{ChevalleySplitIwahoriAndAdelicPivot} & 116 & 4 & \texttt{[]} & \texttt{PASS (4/4)} \\
+4 & \texttt{PCurvatureHigherMatrixAndKatzContraction} & 114 & 3 & \texttt{[]} & \texttt{PASS (4/4)} \\
+5 & \texttt{FontaineMazurWeightsAndAnabelianDichotomy} & 186 & 3 & \texttt{[]} & \texttt{PASS (4/4)} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total (5 standalone zero-import modules, max 186 lines)}} & \textbf{668} & \textbf{15} & \textbf{\texttt{[]}} & \textbf{\texttt{5/5 PASS}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Deterministic \texorpdfstring{$14,545$}{14,545}-check Python replay suite}
+The standalone stdlib-only verifier \texttt{verifiers/verify\_constantterm\_gln\_challenge\_spec.py} (\texttt{python3 -O}, $0.14$~s, $14,545$ deterministic assertions) audits \texttt{certificates/constantterm\_gln\_challenge\_spec\_audit.json}, checks the Weyl--Laplace floor for $1 \le n \le 200$ and Maass--holomorphic weight identity for $0 \le w \le 200$, verifies positive determinants and Weyl-vector positivity $\sum_i \rho_i A_{i,j} = 1$ across all $25$ tested irreducible Cartan matrices ($A_1$--$A_8$, $B_2$--$B_6$, $C_2$--$C_6$, $D_4$--$D_7$, $E_6, E_7, E_8, F_4, G_2$), tests Iwahori closure over $\ZZ/p^2\ZZ$ for $p \in \{2,3,5\}$ and $8$-prime simultaneous $\SL_2$ Gauss pivoting across all $256$ divisibility masks, evaluates the polynomial $p$-curvature recurrence~\eqref{eq:higher} in $\ZZ[X]$ across primes $p \le 31$ (including $y = X^{u/v}$, $y = \sqrt{1+X^2}$ on $q = 1+X^2, A = -X$ or $+X$, and $y = \exp(X)$), and enforces $\le 250$-line zero-import hygiene across all five Lean leaves. All computational checks are restricted strictly to these tested finite ranges; the universal algebraic identities over arbitrary ranks and commutative rings are established by the Lean~4.37.1 theorems in Table~\ref{tab:lean5}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
