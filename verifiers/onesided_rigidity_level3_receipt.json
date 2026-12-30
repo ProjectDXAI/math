@@ -1,0 +1,1015 @@
+{
+  "suite_a_thm1_onesided_rigidity": {
+    "status": "PASS",
+    "doubled_cycles_checked": {
+      "C_4": 10,
+      "C_6": 14,
+      "C_8": 18,
+      "C_10": 22
+    },
+    "total_tours": 64,
+    "two_sided_shifts": 0
+  },
+  "suite_b_thm2_eulerian_potential": {
+    "status": "PASS",
+    "total_walks_checked": 476,
+    "by_r": {
+      "r=1": {
+        "k=2": {
+          "exact": 1,
+          "ub": 1
+        }
+      },
+      "r=2": {
+        "k=2": {
+          "exact": 1,
+          "ub": 4
+        },
+        "k=3": {
+          "exact": 2,
+          "ub": 2
+        }
+      },
+      "r=3": {
+        "k=2": {
+          "exact": 1,
+          "ub": 15
+        },
+        "k=3": {
+          "exact": 6,
+          "ub": 60
+        },
+        "k=4": {
+          "exact": 5,
+          "ub": 5
+        }
+      },
+      "r=4": {
+        "k=2": {
+          "exact": 1,
+          "ub": 56
+        },
+        "k=3": {
+          "exact": 14,
+          "ub": 1344
+        },
+        "k=4": {
+          "exact": 33,
+          "ub": 504
+        },
+        "k=5": {
+          "exact": 14,
+          "ub": 14
+        }
+      },
+      "r=5": {
+        "k=2": {
+          "exact": 1,
+          "ub": 210
+        },
+        "k=3": {
+          "exact": 30,
+          "ub": 26880
+        },
+        "k=4": {
+          "exact": 155,
+          "ub": 34020
+        },
+        "k=5": {
+          "exact": 170,
+          "ub": 3360
+        },
+        "k=6": {
+          "exact": 42,
+          "ub": 42
+        }
+      }
+    }
+  },
+  "suite_c_thm3_level3_inertia": {
+    "status": "PASS",
+    "live_primes": [
+      {
+        "p": 31,
+        "omega4_div_p": 0.0323,
+        "s6_222_div_p4": 8.3673,
+        "s6_tw_div_p4": 0.2181,
+        "nc3_2U23_div_p4": 24.8502,
+        "nc3_2U23_div_p4p5": 4.4632,
+        "c8_twist_split_div_p6": 0.7508
+      },
+      {
+        "p": 37,
+        "omega4_div_p": 3.9189,
+        "s6_222_div_p4": 2.7516,
+        "s6_tw_div_p4": 0.6004,
+        "nc3_2U23_div_p4": 10.2549,
+        "nc3_2U23_div_p4p5": 1.6859,
+        "c8_twist_split_div_p6": 0.1709
+      },
+      {
+        "p": 43,
+        "omega4_div_p": 1.6977,
+        "s6_222_div_p4": 5.2445,
+        "s6_tw_div_p4": 0.9374,
+        "nc3_2U23_div_p4": 23.7788,
+        "nc3_2U23_div_p4p5": 3.6262,
+        "c8_twist_split_div_p6": 0.7321
+      },
+      {
+        "p": 61,
+        "omega4_div_p": 0.4098,
+        "s6_222_div_p4": 4.9086,
+        "s6_tw_div_p4": 1.0445,
+        "nc3_2U23_div_p4": 12.4937,
+        "nc3_2U23_div_p4p5": 1.5997,
+        "c8_twist_split_div_p6": 0.2473
+      },
+      {
+        "p": 67,
+        "omega4_div_p": 4.3134,
+        "s6_222_div_p4": 2.9087,
+        "s6_tw_div_p4": 0.6303,
+        "nc3_2U23_div_p4": 8.0626,
+        "nc3_2U23_div_p4p5": 0.985,
+        "c8_twist_split_div_p6": 0.7933
+      },
+      {
+        "p": 79,
+        "omega4_div_p": 2.7215,
+        "s6_222_div_p4": 2.8959,
+        "s6_tw_div_p4": 1.0059,
+        "nc3_2U23_div_p4": 32.9599,
+        "nc3_2U23_div_p4p5": 3.7083
+      }
+    ],
+    "adversarial_matroids_passed": 583
+  },
+  "suite_d_90digit_gates": {
+    "status": "PASS",
+    "global_eq1_peak": {
+      "r": 37,
+      "M": 11,
+      "G_ideal_Q_floor4": 67.4429
+    },
+    "frontier": [
+      {
+        "r": 13,
+        "M": 920,
+        "G_ideal_Q": 24.4202,
+        "ce1_thm1_b": -105.26,
+        "ce1_legacy_b": -60.38,
+        "esub_thm2_b": -117.12,
+        "esub_legacy_b": -86.81
+      },
+      {
+        "r": 14,
+        "M": 565,
+        "G_ideal_Q": 28.5059,
+        "ce1_thm1_b": -103.72,
+        "ce1_legacy_b": -53.9,
+        "esub_thm2_b": -116.78,
+        "esub_legacy_b": -82.33
+      },
+      {
+        "r": 15,
+        "M": 370,
+        "G_ideal_Q": 32.2477,
+        "ce1_thm1_b": -102.19,
+        "ce1_legacy_b": -47.34,
+        "esub_thm2_b": -116.45,
+        "esub_legacy_b": -77.73
+      },
+      {
+        "r": 16,
+        "M": 256,
+        "G_ideal_Q": 36.2941,
+        "ce1_thm1_b": -100.62,
+        "ce1_legacy_b": -40.64,
+        "esub_thm2_b": -116.19,
+        "esub_legacy_b": -73.09
+      },
+      {
+        "r": 17,
+        "M": 184,
+        "G_ideal_Q": 38.5208,
+        "ce1_thm1_b": -99.18,
+        "ce1_legacy_b": -33.98,
+        "esub_thm2_b": -115.81,
+        "esub_legacy_b": -68.24
+      },
+      {
+        "r": 18,
+        "M": 138,
+        "G_ideal_Q": 42.3791,
+        "ce1_thm1_b": -97.58,
+        "ce1_legacy_b": -27.1,
+        "esub_thm2_b": -115.61,
+        "esub_legacy_b": -63.46
+      },
+      {
+        "r": 19,
+        "M": 106,
+        "G_ideal_Q": 43.5162,
+        "ce1_thm1_b": -96.16,
+        "ce1_legacy_b": -20.31,
+        "esub_thm2_b": -115.24,
+        "esub_legacy_b": -58.43
+      },
+      {
+        "r": 20,
+        "M": 84,
+        "G_ideal_Q": 46.3214,
+        "ce1_thm1_b": -94.6,
+        "ce1_legacy_b": -13.31,
+        "esub_thm2_b": -115.03,
+        "esub_legacy_b": -53.46
+      },
+      {
+        "r": 21,
+        "M": 68,
+        "G_ideal_Q": 48.5071,
+        "ce1_thm1_b": -93.07,
+        "ce1_legacy_b": -6.27,
+        "esub_thm2_b": -114.8,
+        "esub_legacy_b": -48.4
+      },
+      {
+        "r": 22,
+        "M": 56,
+        "G_ideal_Q": 49.3744,
+        "ce1_thm1_b": -91.61,
+        "ce1_legacy_b": 0.76,
+        "esub_thm2_b": -114.52,
+        "esub_legacy_b": -43.21
+      },
+      {
+        "r": 23,
+        "M": 47,
+        "G_ideal_Q": 51.1125,
+        "ce1_thm1_b": -90.08,
+        "ce1_legacy_b": 7.93,
+        "esub_thm2_b": -114.31,
+        "esub_legacy_b": -38.02
+      },
+      {
+        "r": 24,
+        "M": 40,
+        "G_ideal_Q": 52.2486,
+        "ce1_thm1_b": -88.57,
+        "ce1_legacy_b": 15.13,
+        "esub_thm2_b": -114.09,
+        "esub_legacy_b": -32.75
+      },
+      {
+        "r": 25,
+        "M": 34,
+        "G_ideal_Q": 44.873,
+        "ce1_thm1_b": -87.58,
+        "ce1_legacy_b": 21.86,
+        "esub_thm2_b": -113.37,
+        "esub_legacy_b": -26.91
+      },
+      {
+        "r": 26,
+        "M": 30,
+        "G_ideal_Q": 52.3561,
+        "ce1_thm1_b": -85.65,
+        "ce1_legacy_b": 29.59,
+        "esub_thm2_b": -113.59,
+        "esub_legacy_b": -21.95
+      },
+      {
+        "r": 27,
+        "M": 26,
+        "G_ideal_Q": 42.765,
+        "ce1_thm1_b": -84.8,
+        "ce1_legacy_b": 36.29,
+        "esub_thm2_b": -112.76,
+        "esub_legacy_b": -15.88
+      },
+      {
+        "r": 28,
+        "M": 23,
+        "G_ideal_Q": 39.9918,
+        "ce1_thm1_b": -83.53,
+        "ce1_legacy_b": 43.45,
+        "esub_thm2_b": -112.34,
+        "esub_legacy_b": -10.17
+      },
+      {
+        "r": 29,
+        "M": 21,
+        "G_ideal_Q": 51.5949,
+        "ce1_thm1_b": -81.29,
+        "ce1_legacy_b": 51.63,
+        "esub_thm2_b": -112.9,
+        "esub_legacy_b": -5.37
+      },
+      {
+        "r": 30,
+        "M": 19,
+        "G_ideal_Q": 53.3297,
+        "ce1_thm1_b": -79.72,
+        "ce1_legacy_b": 59.18,
+        "esub_thm2_b": -112.81,
+        "esub_legacy_b": 0.12
+      },
+      {
+        "r": 31,
+        "M": 17,
+        "G_ideal_Q": 42.2524,
+        "ce1_thm1_b": -78.95,
+        "ce1_legacy_b": 65.96,
+        "esub_thm2_b": -111.94,
+        "esub_legacy_b": 6.45
+      },
+      {
+        "r": 32,
+        "M": 16,
+        "G_ideal_Q": 65.7075,
+        "ce1_thm1_b": -76.16,
+        "ce1_legacy_b": 74.82,
+        "esub_thm2_b": -113.09,
+        "esub_legacy_b": 10.81
+      },
+      {
+        "r": 33,
+        "M": 14,
+        "G_ideal_Q": 29.9853,
+        "ce1_thm1_b": -77.06,
+        "ce1_legacy_b": 79.98,
+        "esub_thm2_b": -110.6,
+        "esub_legacy_b": 18.86
+      },
+      {
+        "r": 34,
+        "M": 13,
+        "G_ideal_Q": 31.9544,
+        "ce1_thm1_b": -75.42,
+        "ce1_legacy_b": 87.75,
+        "esub_thm2_b": -110.64,
+        "esub_legacy_b": 24.42
+      },
+      {
+        "r": 35,
+        "M": 12,
+        "G_ideal_Q": 28.6149,
+        "ce1_thm1_b": -74.3,
+        "ce1_legacy_b": 95.0,
+        "esub_thm2_b": -110.17,
+        "esub_legacy_b": 30.54
+      },
+      {
+        "r": 36,
+        "M": 11,
+        "G_ideal_Q": 20.9577,
+        "ce1_thm1_b": -73.81,
+        "ce1_legacy_b": 101.65,
+        "esub_thm2_b": -109.11,
+        "esub_legacy_b": 37.29
+      },
+      {
+        "r": 37,
+        "M": 11,
+        "G_ideal_Q": 67.4429,
+        "ce1_thm1_b": -68.84,
+        "ce1_legacy_b": 112.9,
+        "esub_thm2_b": -112.45,
+        "esub_legacy_b": 39.69
+      }
+    ],
+    "cert_evals": [
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 13,
+        "M": 920,
+        "branch": "classical",
+        "L2": {
+          "r": 13,
+          "M": 920,
+          "G_ideal_Q": 24.4202,
+          "G_exist_Q": 24.4202,
+          "G_99_Q": 20.4562,
+          "G_xi_Q": 17.7295,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -105.26,
+          "esub_phi0_bits": -117.12,
+          "d_r_max_ex": -157.28,
+          "d_rp1_max_ex": -155.4,
+          "dom": [
+            14,
+            6,
+            7,
+            -155.4
+          ]
+        },
+        "L3": {
+          "r": 13,
+          "M": 920,
+          "G_ideal_Q": 24.4202,
+          "G_exist_Q": 24.4202,
+          "G_99_Q": 20.4562,
+          "G_xi_Q": 17.7295,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -105.26,
+          "esub_phi0_bits": -117.12,
+          "d_r_max_ex": -157.28,
+          "d_rp1_max_ex": -256.41,
+          "dom": [
+            13,
+            6,
+            6,
+            -157.28
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 13,
+        "M": 920,
+        "branch": "elementary",
+        "L2": {
+          "r": 13,
+          "M": 920,
+          "G_ideal_Q": 24.4202,
+          "G_exist_Q": 24.4202,
+          "G_99_Q": 20.4562,
+          "G_xi_Q": 17.7295,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -105.26,
+          "esub_phi0_bits": -117.12,
+          "d_r_max_ex": -155.86,
+          "d_rp1_max_ex": -153.3,
+          "dom": [
+            14,
+            6,
+            7,
+            -153.3
+          ]
+        },
+        "L3": {
+          "r": 13,
+          "M": 920,
+          "G_ideal_Q": 24.4202,
+          "G_exist_Q": 24.4202,
+          "G_99_Q": 20.4562,
+          "G_xi_Q": 17.7295,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -105.26,
+          "esub_phi0_bits": -117.12,
+          "d_r_max_ex": -155.86,
+          "d_rp1_max_ex": -254.31,
+          "dom": [
+            13,
+            6,
+            6,
+            -155.86
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 14,
+        "M": 565,
+        "branch": "classical",
+        "L2": {
+          "r": 14,
+          "M": 565,
+          "G_ideal_Q": 28.5059,
+          "G_exist_Q": 28.5059,
+          "G_99_Q": 24.1827,
+          "G_xi_Q": 20.7979,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -103.72,
+          "esub_phi0_bits": -116.78,
+          "d_r_max_ex": -147.61,
+          "d_rp1_max_ex": -138.82,
+          "dom": [
+            15,
+            7,
+            7,
+            -138.82
+          ]
+        },
+        "L3": {
+          "r": 14,
+          "M": 565,
+          "G_ideal_Q": 28.5059,
+          "G_exist_Q": 28.5059,
+          "G_99_Q": 24.1827,
+          "G_xi_Q": 20.7979,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -103.72,
+          "esub_phi0_bits": -116.78,
+          "d_r_max_ex": -147.61,
+          "d_rp1_max_ex": -238.05,
+          "dom": [
+            14,
+            6,
+            7,
+            -147.61
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 14,
+        "M": 565,
+        "branch": "elementary",
+        "L2": {
+          "r": 14,
+          "M": 565,
+          "G_ideal_Q": 28.5059,
+          "G_exist_Q": 28.5059,
+          "G_99_Q": 24.1827,
+          "G_xi_Q": 20.7979,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -103.72,
+          "esub_phi0_bits": -116.78,
+          "d_r_max_ex": -144.41,
+          "d_rp1_max_ex": -134.28,
+          "dom": [
+            15,
+            7,
+            7,
+            -134.28
+          ]
+        },
+        "L3": {
+          "r": 14,
+          "M": 565,
+          "G_ideal_Q": 28.5059,
+          "G_exist_Q": 28.5059,
+          "G_99_Q": 24.1827,
+          "G_xi_Q": 20.7979,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -103.72,
+          "esub_phi0_bits": -116.78,
+          "d_r_max_ex": -144.41,
+          "d_rp1_max_ex": -233.51,
+          "dom": [
+            14,
+            6,
+            7,
+            -144.41
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 15,
+        "M": 370,
+        "branch": "classical",
+        "L2": {
+          "r": 15,
+          "M": 370,
+          "G_ideal_Q": 32.2477,
+          "G_exist_Q": 32.2477,
+          "G_99_Q": 27.6587,
+          "G_xi_Q": 23.6286,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -102.19,
+          "esub_phi0_bits": -116.45,
+          "d_r_max_ex": -127.34,
+          "d_rp1_max_ex": -122.73,
+          "dom": [
+            16,
+            7,
+            8,
+            -122.73
+          ]
+        },
+        "L3": {
+          "r": 15,
+          "M": 370,
+          "G_ideal_Q": 32.2477,
+          "G_exist_Q": 32.2477,
+          "G_99_Q": 27.6587,
+          "G_xi_Q": 23.6286,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -102.19,
+          "esub_phi0_bits": -116.45,
+          "d_r_max_ex": -127.34,
+          "d_rp1_max_ex": -220.2,
+          "dom": [
+            15,
+            7,
+            7,
+            -127.34
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 15,
+        "M": 370,
+        "branch": "elementary",
+        "L2": {
+          "r": 15,
+          "M": 370,
+          "G_ideal_Q": 32.2477,
+          "G_exist_Q": 32.2477,
+          "G_99_Q": 27.6587,
+          "G_xi_Q": 23.6286,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -102.19,
+          "esub_phi0_bits": -116.45,
+          "d_r_max_ex": -121.63,
+          "d_rp1_max_ex": -118.11,
+          "dom": [
+            16,
+            7,
+            8,
+            -118.11
+          ]
+        },
+        "L3": {
+          "r": 15,
+          "M": 370,
+          "G_ideal_Q": 32.2477,
+          "G_exist_Q": 32.2477,
+          "G_99_Q": 27.6587,
+          "G_xi_Q": 23.6286,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -102.19,
+          "esub_phi0_bits": -116.45,
+          "d_r_max_ex": -121.63,
+          "d_rp1_max_ex": -215.58,
+          "dom": [
+            15,
+            7,
+            7,
+            -121.63
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 16,
+        "M": 256,
+        "branch": "classical",
+        "L2": {
+          "r": 16,
+          "M": 256,
+          "G_ideal_Q": 36.2941,
+          "G_exist_Q": 36.2941,
+          "G_99_Q": 31.4294,
+          "G_xi_Q": 26.6929,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -100.62,
+          "esub_phi0_bits": -116.19,
+          "d_r_max_ex": -113.92,
+          "d_rp1_max_ex": -101.8,
+          "dom": [
+            17,
+            8,
+            8,
+            -101.8
+          ]
+        },
+        "L3": {
+          "r": 16,
+          "M": 256,
+          "G_ideal_Q": 36.2941,
+          "G_exist_Q": 36.2941,
+          "G_99_Q": 31.4294,
+          "G_xi_Q": 26.6929,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -100.62,
+          "esub_phi0_bits": -116.19,
+          "d_r_max_ex": -113.92,
+          "d_rp1_max_ex": -197.51,
+          "dom": [
+            16,
+            7,
+            8,
+            -113.92
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 16,
+        "M": 256,
+        "branch": "elementary",
+        "L2": {
+          "r": 16,
+          "M": 256,
+          "G_ideal_Q": 36.2941,
+          "G_exist_Q": 36.2941,
+          "G_99_Q": 31.4294,
+          "G_xi_Q": 26.6929,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -100.62,
+          "esub_phi0_bits": -116.19,
+          "d_r_max_ex": -107.44,
+          "d_rp1_max_ex": -94.65,
+          "dom": [
+            17,
+            8,
+            8,
+            -94.65
+          ]
+        },
+        "L3": {
+          "r": 16,
+          "M": 256,
+          "G_ideal_Q": 36.2941,
+          "G_exist_Q": 36.2941,
+          "G_99_Q": 31.4294,
+          "G_xi_Q": 26.6929,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -100.62,
+          "esub_phi0_bits": -116.19,
+          "d_r_max_ex": -107.44,
+          "d_rp1_max_ex": -190.36,
+          "dom": [
+            16,
+            7,
+            8,
+            -107.44
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 17,
+        "M": 184,
+        "branch": "classical",
+        "L2": {
+          "r": 17,
+          "M": 184,
+          "G_ideal_Q": 38.5208,
+          "G_exist_Q": 38.5208,
+          "G_99_Q": 33.6412,
+          "G_xi_Q": 28.424,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -99.18,
+          "esub_phi0_bits": -115.81,
+          "d_r_max_ex": -87.07,
+          "d_rp1_max_ex": -79.28,
+          "dom": [
+            18,
+            8,
+            9,
+            -79.28
+          ]
+        },
+        "L3": {
+          "r": 17,
+          "M": 184,
+          "G_ideal_Q": 38.5208,
+          "G_exist_Q": 38.5208,
+          "G_99_Q": 33.6412,
+          "G_xi_Q": 28.424,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -99.18,
+          "esub_phi0_bits": -115.81,
+          "d_r_max_ex": -87.07,
+          "d_rp1_max_ex": -173.24,
+          "dom": [
+            17,
+            8,
+            8,
+            -87.07
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 17,
+        "M": 184,
+        "branch": "elementary",
+        "L2": {
+          "r": 17,
+          "M": 184,
+          "G_ideal_Q": 38.5208,
+          "G_exist_Q": 38.5208,
+          "G_99_Q": 33.6412,
+          "G_xi_Q": 28.424,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -99.18,
+          "esub_phi0_bits": -115.81,
+          "d_r_max_ex": -78.36,
+          "d_rp1_max_ex": -71.72,
+          "dom": [
+            18,
+            8,
+            9,
+            -71.72
+          ]
+        },
+        "L3": {
+          "r": 17,
+          "M": 184,
+          "G_ideal_Q": 38.5208,
+          "G_exist_Q": 38.5208,
+          "G_99_Q": 33.6412,
+          "G_xi_Q": 28.424,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -99.18,
+          "esub_phi0_bits": -115.81,
+          "d_r_max_ex": -78.36,
+          "d_rp1_max_ex": -165.68,
+          "dom": [
+            17,
+            8,
+            8,
+            -78.36
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 18,
+        "M": 138,
+        "branch": "classical",
+        "L2": {
+          "r": 18,
+          "M": 138,
+          "G_ideal_Q": 42.3791,
+          "G_exist_Q": 42.3791,
+          "G_99_Q": 37.2903,
+          "G_xi_Q": 31.3627,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -97.58,
+          "esub_phi0_bits": -115.61,
+          "d_r_max_ex": -65.0,
+          "d_rp1_max_ex": -48.03,
+          "dom": [
+            19,
+            9,
+            9,
+            -48.03
+          ]
+        },
+        "L3": {
+          "r": 18,
+          "M": 138,
+          "G_ideal_Q": 42.3791,
+          "G_exist_Q": 42.3791,
+          "G_99_Q": 37.2903,
+          "G_xi_Q": 31.3627,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -97.58,
+          "esub_phi0_bits": -115.61,
+          "d_r_max_ex": -65.0,
+          "d_rp1_max_ex": -140.25,
+          "dom": [
+            18,
+            8,
+            9,
+            -65.0
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p46.json",
+        "sha256": "79e66e3e5044ac87",
+        "r": 18,
+        "M": 138,
+        "branch": "elementary",
+        "L2": {
+          "r": 18,
+          "M": 138,
+          "G_ideal_Q": 42.3791,
+          "G_exist_Q": 42.3791,
+          "G_99_Q": 37.2903,
+          "G_xi_Q": 31.3627,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -97.58,
+          "esub_phi0_bits": -115.61,
+          "d_r_max_ex": -58.52,
+          "d_rp1_max_ex": -41.74,
+          "dom": [
+            19,
+            9,
+            9,
+            -41.74
+          ]
+        },
+        "L3": {
+          "r": 18,
+          "M": 138,
+          "G_ideal_Q": 42.3791,
+          "G_exist_Q": 42.3791,
+          "G_99_Q": 37.2903,
+          "G_xi_Q": 31.3627,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -97.58,
+          "esub_phi0_bits": -115.61,
+          "d_r_max_ex": -58.52,
+          "d_rp1_max_ex": -133.96,
+          "dom": [
+            18,
+            8,
+            9,
+            -58.52
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p53.json",
+        "sha256": "41229645360017bb",
+        "r": 19,
+        "M": 106,
+        "branch": "classical",
+        "L2": {
+          "r": 19,
+          "M": 106,
+          "G_ideal_Q": 43.5162,
+          "G_exist_Q": 43.467,
+          "G_99_Q": 38.5059,
+          "G_xi_Q": 24.7886,
+          "gap_bits": 0.001632,
+          "ce1_phi0_bits": -96.16,
+          "esub_phi0_bits": -115.24,
+          "d_r_max_ex": -21.92,
+          "d_rp1_max_ex": -5.91,
+          "dom": [
+            20,
+            9,
+            10,
+            -5.91
+          ]
+        },
+        "L3": {
+          "r": 19,
+          "M": 106,
+          "G_ideal_Q": 43.5162,
+          "G_exist_Q": 43.5162,
+          "G_99_Q": 38.5495,
+          "G_xi_Q": 32.1799,
+          "gap_bits": 0.0,
+          "ce1_phi0_bits": -96.16,
+          "esub_phi0_bits": -115.24,
+          "d_r_max_ex": -21.92,
+          "d_rp1_max_ex": -96.39,
+          "dom": [
+            19,
+            9,
+            9,
+            -21.92
+          ]
+        }
+      },
+      {
+        "file": "secp256k1_k_certificates_p53.json",
+        "sha256": "41229645360017bb",
+        "r": 19,
+        "M": 106,
+        "branch": "elementary",
+        "L2": {
+          "r": 19,
+          "M": 106,
+          "G_ideal_Q": 43.5162,
+          "G_exist_Q": 40.4271,
+          "G_99_Q": 35.813,
+          "G_xi_Q": 21.2459,
+          "gap_bits": 0.106228,
+          "ce1_phi0_bits": -96.16,
+          "esub_phi0_bits": -115.24,
+          "d_r_max_ex": -14.51,
+          "d_rp1_max_ex": 2.55,
+          "dom": [
+            20,
+            9,
+            10,
+            2.55
+          ]
+        },
+        "L3": {
+          "r": 19,
+          "M": 106,
+          "G_ideal_Q": 43.5162,
+          "G_exist_Q": 43.5161,
+          "G_99_Q": 38.5495,
+          "G_xi_Q": 29.6816,
+          "gap_bits": 2e-06,
+          "ce1_phi0_bits": -96.16,
+          "esub_phi0_bits": -115.24,
+          "d_r_max_ex": -14.51,
+          "d_rp1_max_ex": -87.94,
+          "dom": [
+            19,
+            9,
+            9,
+            -14.51
+          ]
+        }
+      }
+    ]
+  }
+}

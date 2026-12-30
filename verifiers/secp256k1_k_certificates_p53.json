@@ -1,0 +1,45 @@
+{
+  "engine": "paper53_additive_k_engine",
+  "rungs": [
+    {"r": 19, "M": 106, "R0_zs": 7, "R0_as": 5, "branches": {
+      "classical": {"certs": [
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 1, "Th": 119.2000, "depth": 0, "first1": 0, "K_bits": 22.308001},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 2, "Th": 97.3000, "depth": 0, "first1": 0, "K_bits": 46.915865},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 3, "Th": 77.1000, "depth": 0, "first1": 0, "K_bits": 67.736398},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 4, "Th": 72.6000, "depth": 1, "first1": 0, "K_bits": 79.574731},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 5, "Th": 72.4000, "depth": 1, "first1": 0, "K_bits": 91.773095},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 6, "Th": 67.6000, "depth": 1, "first1": 0, "K_bits": 103.363125},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 7, "Th": 62.0000, "depth": 2, "first1": 0, "K_bits": 110.081579},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 8, "Th": 58.0000, "depth": 1, "first1": 0, "K_bits": 117.441804},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 9, "Th": 52.0000, "depth": 1, "first1": 0, "K_bits": 122.676304},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 10, "Th": 50.0000, "depth": 1, "first1": 0, "K_bits": 120.628491},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 11, "Th": 53.1000, "depth": 1, "first1": 1, "K_bits": 124.209912},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 12, "Th": 47.2000, "depth": 1, "first1": 1, "K_bits": 119.185028},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 13, "Th": 41.3000, "depth": 1, "first1": 1, "K_bits": 111.480933},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 14, "Th": 35.4000, "depth": 1, "first1": 1, "K_bits": 100.344634},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 15, "Th": 29.5000, "depth": 1, "first1": 1, "K_bits": 88.088856},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 16, "Th": 19.4000, "depth": 1, "first1": 1, "K_bits": 68.830540},
+        {"cert_rec": 1, "r": 19, "mode": 0, "s": 17, "Th": 14.6000, "depth": 1, "first1": 1, "K_bits": 43.679274}
+      ]},
+      "elementary": {"certs": [
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 1, "Th": 119.2000, "depth": 0, "first1": 0, "K_bits": 22.308001},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 2, "Th": 97.3000, "depth": 0, "first1": 0, "K_bits": 46.915865},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 3, "Th": 77.1000, "depth": 0, "first1": 0, "K_bits": 67.737042},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 4, "Th": 72.6000, "depth": 1, "first1": 0, "K_bits": 79.594914},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 5, "Th": 72.4000, "depth": 1, "first1": 0, "K_bits": 91.834864},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 6, "Th": 67.6000, "depth": 1, "first1": 0, "K_bits": 105.362948},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 7, "Th": 62.0000, "depth": 2, "first1": 0, "K_bits": 111.425491},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 8, "Th": 58.0000, "depth": 1, "first1": 0, "K_bits": 120.936900},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 9, "Th": 64.8000, "depth": 2, "first1": 1, "K_bits": 126.381614},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 10, "Th": 50.0000, "depth": 1, "first1": 0, "K_bits": 125.381357},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 11, "Th": 53.1000, "depth": 2, "first1": 1, "K_bits": 129.158537},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 12, "Th": 47.2000, "depth": 1, "first1": 1, "K_bits": 119.197335},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 13, "Th": 41.3000, "depth": 1, "first1": 1, "K_bits": 111.487916},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 14, "Th": 35.4000, "depth": 1, "first1": 1, "K_bits": 99.736996},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 15, "Th": 29.5000, "depth": 1, "first1": 1, "K_bits": 89.278282},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 16, "Th": 19.4000, "depth": 1, "first1": 1, "K_bits": 68.831889},
+        {"cert_rec": 1, "r": 19, "mode": 1, "s": 17, "Th": 14.6000, "depth": 1, "first1": 1, "K_bits": 43.742241}
+      ]}
+    }}
+  ]
+}

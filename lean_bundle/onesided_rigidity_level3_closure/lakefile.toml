@@ -1,0 +1,5 @@
+name = "OneSidedRigidityLevel3Closure"
+defaultTargets = ["OneSidedRigidityLevel3Closure"]
+
+[[lean_lib]]
+name = "OneSidedRigidityLevel3Closure"

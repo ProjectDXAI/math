@@ -1,0 +1,162 @@
+{
+  "milestone": "onesided_rigidity_level3_closure_43q",
+  "status": "PASS",
+  "toolchain": "leanprover--lean4---v4.37.1",
+  "root_lean": "OneSidedRigidityLevel3Closure.lean",
+  "total_lines": 958,
+  "total_active_loc": 810,
+  "max_leaf_active_loc": 242,
+  "leaf_modules_count": 4,
+  "modular_files": [
+    {
+      "file": "EulerianOddEdgePotential.lean",
+      "active_loc": 234,
+      "total_lines": 272,
+      "exported_theorems_count": 11,
+      "private_helper_lemmas": 9,
+      "exported_axioms": [],
+      "ndjson_bytes": 738019,
+      "times_sec": {
+        "lean": 0.422,
+        "leanchecker_paranoid": 1.043,
+        "con_leche_verified": 0.032,
+        "nanoda_bin": 0.037
+      }
+    },
+    {
+      "file": "Level3MatroidReductions.lean",
+      "active_loc": 242,
+      "total_lines": 276,
+      "exported_theorems_count": 7,
+      "private_helper_lemmas": 11,
+      "exported_axioms": [],
+      "ndjson_bytes": 863376,
+      "times_sec": {
+        "lean": 0.344,
+        "leanchecker_paranoid": 0.977,
+        "con_leche_verified": 0.023,
+        "nanoda_bin": 0.032
+      }
+    },
+    {
+      "file": "OneSidedRigidity.lean",
+      "active_loc": 229,
+      "total_lines": 259,
+      "exported_theorems_count": 11,
+      "private_helper_lemmas": 9,
+      "exported_axioms": [],
+      "ndjson_bytes": 668978,
+      "times_sec": {
+        "lean": 0.363,
+        "leanchecker_paranoid": 1.276,
+        "con_leche_verified": 0.022,
+        "nanoda_bin": 0.027
+      }
+    },
+    {
+      "file": "Secp256k1HigherRungBrackets.lean",
+      "active_loc": 105,
+      "total_lines": 151,
+      "exported_theorems_count": 10,
+      "private_helper_lemmas": 5,
+      "exported_axioms": [],
+      "ndjson_bytes": 588723,
+      "times_sec": {
+        "lean": 0.981,
+        "leanchecker_paranoid": 1.597,
+        "con_leche_verified": 0.02,
+        "nanoda_bin": 0.028
+      }
+    }
+  ],
+  "exported_theorems_count": 39,
+  "exported_theorems": [
+    "PaperLIII.EulerianOddEdgePotential.transition_u_new_active",
+    "PaperLIII.EulerianOddEdgePotential.transition_u_new_isolated",
+    "PaperLIII.EulerianOddEdgePotential.transition_u_old_inc1_active",
+    "PaperLIII.EulerianOddEdgePotential.transition_u_old_inc1_reenter",
+    "PaperLIII.EulerianOddEdgePotential.transition_d_forced_w_deg1",
+    "PaperLIII.EulerianOddEdgePotential.transition_d_forced_w_deg_ge2",
+    "PaperLIII.EulerianOddEdgePotential.transition_d_ambig_active",
+    "PaperLIII.EulerianOddEdgePotential.transition_d_ambig_bridge_w_deg1",
+    "PaperLIII.EulerianOddEdgePotential.ambiguous_d_steps_le_u_old",
+    "PaperLIII.EulerianOddEdgePotential.evenWalkUpper_tree_exact",
+    "PaperLIII.EulerianOddEdgePotential.evenWalkUpper_small_r_checks",
+    "PaperLIII.Level3MatroidReductions.even_list_sum_even",
+    "PaperLIII.Level3MatroidReductions.branch3_complement_odd_forces_unpaired",
+    "PaperLIII.Level3MatroidReductions.rk_unp_one_class_size_dichotomy",
+    "PaperLIII.Level3MatroidReductions.eisenstein_plus_lt_p",
+    "PaperLIII.Level3MatroidReductions.eisenstein_minus_pos_and_lt_p",
+    "PaperLIII.Level3MatroidReductions.heavy_flat_slack_le_three",
+    "PaperLIII.Level3MatroidReductions.heavy_flat_switch_m2_m3",
+    "PaperLIII.OneSidedRigidity.onesided_rank_coset_squeeze_left",
+    "PaperLIII.OneSidedRigidity.onesided_rank_coset_squeeze_right",
+    "PaperLIII.OneSidedRigidity.onesided_line2_impossible",
+    "PaperLIII.OneSidedRigidity.twosided_rank_coset_exact_r",
+    "PaperLIII.OneSidedRigidity.edge_multiplicity_dichotomy",
+    "PaperLIII.OneSidedRigidity.leaf_peeling_left_forces_zero_shift",
+    "PaperLIII.OneSidedRigidity.leaf_peeling_right_forces_zero_shift",
+    "PaperLIII.OneSidedRigidity.case2b_four_walk_pairing1_zero",
+    "PaperLIII.OneSidedRigidity.case2b_four_walk_pairing2_zero",
+    "PaperLIII.OneSidedRigidity.case2b_four_walk_pairing3_zero",
+    "PaperLIII.OneSidedRigidity.case2a_doubled_even_cycle_zero_shift",
+    "PaperLIII.Secp256k1HigherRungBrackets.gate_exist_bracket_transfer",
+    "PaperLIII.Secp256k1HigherRungBrackets.gate_99_bracket_transfer",
+    "PaperLIII.Secp256k1HigherRungBrackets.gate_xi_bracket_transfer",
+    "PaperLIII.Secp256k1HigherRungBrackets.gate_exist_upper_ceiling_transfer",
+    "PaperLIII.Secp256k1HigherRungBrackets.level3_over_level2_exact_bit_gains",
+    "PaperLIII.Secp256k1HigherRungBrackets.secp256k1_level3_r19_classical_43_5162Q",
+    "PaperLIII.Secp256k1HigherRungBrackets.secp256k1_level3_r19_elementary_43_5161Q",
+    "PaperLIII.Secp256k1HigherRungBrackets.secp256k1_packing_witnesses_r19_to_r37",
+    "PaperLIII.Secp256k1HigherRungBrackets.nc_r19_cannot_exceed_catalan_ceiling_43_5163Q",
+    "PaperLIII.Secp256k1HigherRungBrackets.secp256k1_r32_r37_catalan_ceilings"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 1567471,
+  "con_leche_decls": 470,
+  "nanoda_decls": 545,
+  "checkers_count": 4,
+  "independent_kernel_implementations_count": 3,
+  "kernel_independence_note": "4 checker executions across 3 independent kernel implementations: Lean 4.37.1 reference kernel (lean lake build + leanchecker-paranoid), con-leche --verified, and nanoda_bin",
+  "checkers": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 2.202,
+      "kernel_impl": "lean_reference"
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 4.701,
+      "kernel_impl": "lean_reference"
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 0.061,
+      "kernel_impl": "con_leche"
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 0.064,
+      "kernel_impl": "nanoda_bin"
+    }
+  },
+  "planted_faults": {
+    "passed": 6,
+    "total": 6,
+    "seconds": 2.931,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche_and_nanoda": true,
+      "fault5_false_twosided_rank_squeeze_rejected_by_lean": true,
+      "fault6_false_43_5163Q_overclaim_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 21.957
+}
