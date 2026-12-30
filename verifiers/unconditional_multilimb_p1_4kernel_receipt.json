@@ -1,0 +1,191 @@
+{
+  "milestone": "unconditional_multilimb_p1_closure_theorems_ABC",
+  "status": "PASS",
+  "toolchain": "leanprover--lean4---v4.37.1",
+  "root_lean": "UnconditionalMultilimbP1Closure.lean",
+  "total_lines": 1295,
+  "total_active_loc": 1025,
+  "max_leaf_active_loc": 238,
+  "leaf_modules_count": 5,
+  "modular_files": [
+    {
+      "file": "BigNefIntersectionFloor.lean",
+      "active_loc": 192,
+      "total_lines": 248,
+      "exported_theorems_count": 14,
+      "private_helper_lemmas": 7,
+      "exported_axioms": [],
+      "ndjson_bytes": 715839,
+      "times_sec": {
+        "lean": 0.267,
+        "leanchecker_paranoid": 0.898,
+        "con_leche_verified": 0.02,
+        "nanoda_bin": 0.026
+      }
+    },
+    {
+      "file": "ExplicitGOSConstantsAndHadamard.lean",
+      "active_loc": 171,
+      "total_lines": 221,
+      "exported_theorems_count": 12,
+      "private_helper_lemmas": 6,
+      "exported_axioms": [],
+      "ndjson_bytes": 776153,
+      "times_sec": {
+        "lean": 0.472,
+        "leanchecker_paranoid": 1.336,
+        "con_leche_verified": 0.031,
+        "nanoda_bin": 0.026
+      }
+    },
+    {
+      "file": "NarayanaCatalanTreeBound.lean",
+      "active_loc": 222,
+      "total_lines": 278,
+      "exported_theorems_count": 10,
+      "private_helper_lemmas": 10,
+      "exported_axioms": [],
+      "ndjson_bytes": 857835,
+      "times_sec": {
+        "lean": 4.452,
+        "leanchecker_paranoid": 3.729,
+        "con_leche_verified": 1.736,
+        "nanoda_bin": 1.157
+      }
+    },
+    {
+      "file": "PrincipalPartitionEdmonds.lean",
+      "active_loc": 238,
+      "total_lines": 292,
+      "exported_theorems_count": 14,
+      "private_helper_lemmas": 12,
+      "exported_axioms": [],
+      "ndjson_bytes": 736054,
+      "times_sec": {
+        "lean": 0.3,
+        "leanchecker_paranoid": 0.798,
+        "con_leche_verified": 0.02,
+        "nanoda_bin": 0.027
+      }
+    },
+    {
+      "file": "Secp256k1Unconditional36QBrackets.lean",
+      "active_loc": 202,
+      "total_lines": 256,
+      "exported_theorems_count": 10,
+      "private_helper_lemmas": 9,
+      "exported_axioms": [],
+      "ndjson_bytes": 772094,
+      "times_sec": {
+        "lean": 0.493,
+        "leanchecker_paranoid": 0.849,
+        "con_leche_verified": 0.018,
+        "nanoda_bin": 0.027
+      }
+    }
+  ],
+  "exported_theorems_count": 60,
+  "exported_theorems": [
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.div2_euclidean_spec",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.div3_euclidean_spec",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.floor_half_three_le_two_pred",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.floor_half_ratio_sharp_at_four",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.list_affine_group_a_scaled_bound",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.list_affine_group_a_floor_bound",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.six_times_line_subtraction_strict_lt",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.six_times_line_subtraction_lt_target",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.line_intersection_ge_one_universal",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.line_intersection_list_ge_one",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.bigness_two_L_eff_sq_ge_three_m",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.three_still_satisfies_per_point_ratio",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.nc_uncoupled_additive_budget_fails_pos_at_k2_a1",
+    "UnconditionalMultilimbP1Closure.BigNefIntersectionFloor.nc_uncoupled_additive_budget_fails_nef_at_k4_a2",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.two_mul_tri",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.tri_two_r",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.gosTerm_mono_step",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.gosTerm_le_max_at_two_r",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.C2_closed_form_eq_max_plus_diag",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.C2Tw_eq_C2_plus_twist",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.C2_and_C2Tw_exact_r13_to_r18",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.C2_r16_secp256k1_237bit_margin",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.secp256k1_prime_preconditions",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.exact_128bit_packing_r13_to_r18_r32_r37",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.hadamard_no_mod_p_rank_collapse_r13_to_r18",
+    "UnconditionalMultilimbP1Closure.ExplicitGOSConstantsAndHadamard.hadamard_no_mod_p_rank_collapse_r32_and_r37",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.chooseRec_pascal",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.choose_eq_chooseRec_small",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.narayana_sum_eq_catalan_r1_to_r6",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.narayana_sum_eq_catalan_r13_to_r18",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.catalan_recurrence_r1_to_r17",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.tree_rank_deficiency_decomp",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.tree_remaining_indep_edges",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.tree_deficient_exponent_ge_two_delta",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.clamped_scale_upper_bound_sound",
+    "UnconditionalMultilimbP1Closure.NarayanaCatalanTreeBound.secp256k1_catalan_tree_excess_lt_1e_neg10_r13_to_r18",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.principal_contraction_edmonds_nat",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.principal_contraction_edmonds_cleared",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.dual_rank_edmonds_exact_identity",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.dual_rank_edmonds_partition_ineq",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.parseval_exponent_pos_identity",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.parseval_exponent_neg_identity",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.parseval_exponent_universal_balance",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.parseval_cauchy_schwarz_p_exponent_balance",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.nine_le_p_power_mono",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.theorem_a_contraction_factor_le_one",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.paper16_exponent_min_eq",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.paper16_boundary_two_r_minus_one",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.odd_reduction_rank_drop_dominates",
+    "UnconditionalMultilimbP1Closure.PrincipalPartitionEdmonds.odd_reduction_improves_theorem_a_bound",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.floorDiv_euclidean_spec",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.gate_exist_bracket_transfer",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.gate_xi_bracket_transfer",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.secp256k1_r15_unconditional_gt_32_2477Q",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.secp256k1_r16_paper46_unconditional_gt_36_1849Q_and_2pow55",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.secp256k1_r16_elem_and_r17_classical_brackets",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.nc_r16_paper46_cannot_exceed_catalan_ceiling_36_295Q",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.ceven1_shift_span_le_floor_div",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.ceven1_ceiling_shift_scale_bound",
+    "UnconditionalMultilimbP1Closure.Secp256k1Unconditional36QBrackets.ceven1_mu3_no_collapse_and_secp_lock"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 1639791,
+  "con_leche_decls": 502,
+  "nanoda_decls": 571,
+  "kernels": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 5.136
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 5.233
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 1.746
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 1.204
+    }
+  },
+  "planted_faults": {
+    "passed": 6,
+    "total": 6,
+    "seconds": 2.198,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche_and_nanoda": true,
+      "fault5_false_uncoupled_budget_claim_rejected_by_lean": true,
+      "fault6_false_36_295Q_overclaim_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 38.485
+}

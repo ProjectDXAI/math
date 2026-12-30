@@ -1,0 +1,5 @@
+name = "UnconditionalMultilimbP1Closure"
+defaultTargets = ["UnconditionalMultilimbP1Closure"]
+
+[[lean_lib]]
+name = "UnconditionalMultilimbP1Closure"
