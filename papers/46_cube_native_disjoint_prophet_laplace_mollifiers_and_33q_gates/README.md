@@ -1,6 +1,7 @@
 # Paper XLVI: Cube-Native Disjoint-Polarity Prophet Inequalities, Anderson-Khintchine Variance Majorization, Variationally Optimal Laplace-Tail Cube Mollifiers, and Conditional 33-Quadrillion Depth-2 Threshold Lower Bounds on `secp256k1`
 
-**Author:** T.J. Barton (DX Research Group / DXRG Inc., ORCID `0009-0002-1182-9992`)
+**Author:** T.J. Barton (DX Research Group / DXRG Inc., ORCID `0009-0002-1182-9992`)  
+**HexagonMath:** [`hexagon:2612.12211`](https://hexagonmath.org/abs/2612.12211) (`2612.12211v1`)
 
 ## Overview
 
