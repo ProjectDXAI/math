@@ -1,6 +1,7 @@
 # Paper LIII: Exact One-Sided Rigidity, Eulerian Odd-Edge Potentials, 2-Primary Tame Inertia Level-3 Cancellation, and Higher-Rung Threshold Gates on `secp256k1`
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.12659`](https://hexagonmath.org/abs/2612.12659)
 - **Files:** `main.tex`, `main.pdf`, `references.bib`, `main.bbl`
 - **Pure-Stdlib 90-Digit Verifier:** `../../verifiers/verify_onesided_rigidity_level3_higher_rungs.py` (receipt: `../../verifiers/onesided_rigidity_level3_receipt.json`)
 - **Sound `K[s]` Certificates:** `../../verifiers/secp256k1_k_certificates_p46.json` (`r = 13..18`, zero-regression re-verified) and `../../verifiers/secp256k1_k_certificates_p53.json` (`r = 19`, `34/34` certs independently re-verified at `max_diff_bits = 4.98e-7`)
