@@ -3,10 +3,10 @@
   "status": "PASS",
   "python_optimize_safe": true,
   "stdlib_only": true,
-  "total_checks": 106902,
+  "total_checks": 106930,
   "exact_integer_checks": 100021,
-  "floating_point_checks": 6881,
-  "elapsed_seconds": 21.5,
+  "floating_point_checks": 6909,
+  "elapsed_seconds": 46.007,
   "audit1_live_bulgaru_dipole_frozen_sec1": {
     "primes_tested": 8,
     "total_checks": 6585,
@@ -160,8 +160,9 @@
   },
   "audit3_bergamo_ceiling_and_exact_trials": {
     "rect_bergamo_checks": 72,
+    "hadamard_equality_cases": 4,
     "exact_integer_trials": 100000,
-    "total_checks": 100237,
+    "total_checks": 100265,
     "rect_rows": [
       {
         "M": 4,
@@ -198,6 +199,36 @@
         "m": 8,
         "N": 1024,
         "p1_cap": 2.8284
+      }
+    ],
+    "hadamard_equality_rows": [
+      {
+        "M": 4,
+        "N": 16,
+        "R_Berg_p1": 2.0,
+        "N_quarter": 2.0,
+        "R_Berg_perturbed": 1.82620137
+      },
+      {
+        "M": 8,
+        "N": 64,
+        "R_Berg_p1": 2.82842712,
+        "N_quarter": 2.82842712,
+        "R_Berg_perturbed": 2.66666667
+      },
+      {
+        "M": 16,
+        "N": 256,
+        "R_Berg_p1": 4.0,
+        "N_quarter": 4.0,
+        "R_Berg_perturbed": 3.84794235
+      },
+      {
+        "M": 32,
+        "N": 1024,
+        "R_Berg_p1": 5.65685425,
+        "N_quarter": 5.65685425,
+        "R_Berg_perturbed": 5.51221967
       }
     ],
     "effective_hybrid_rigidity_milestones": [

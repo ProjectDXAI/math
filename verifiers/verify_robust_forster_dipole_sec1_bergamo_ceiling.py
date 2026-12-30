@@ -9,9 +9,10 @@ for Paper XLIV:
      rigidity audit on Sylvester Hadamard matrices (H_16, H_32, H_64) and live prime-order
      E_0(F_p) Boolean half-plane matrices (p = 67, 163, 349) using pure-stdlib Jacobi eigensolver
      and two-pass modified Gram-Schmidt QR.
-  3. Bergamo higher-moment K_p(B)^2 fixed-domain rectangular ceiling audit (36 live M*m = 1024
-     splits, p = 1..6), 100,000 exact integer Werby/Bergamo/multilinear-escape trials, and
-     concrete effective hybrid & rigidity milestones (r = 2^20..2^30).
+  3. Bergamo higher-moment K_p(B)^2 fixed-domain rectangular ceiling audit (72 live M*m = 1024
+     unit & weighted splits, p = 1..6), exact scaled-Hadamard equality classification on
+     H_4, H_8, H_16, H_32 (exact R_Berg = N^{1/4} at p=1 vs strict drop for p>=2 or perturbation),
+     100,000 exact integer Werby/Bergamo/multilinear-escape trials, and concrete milestones.
 Writes verifiers/robust_forster_dipole_sec1_bergamo_ceiling_receipt.json.
 """
 from __future__ import annotations
@@ -643,6 +644,42 @@ def audit3_bergamo_ceiling_and_exact_trials() -> dict:
                 total_checks += 3
         rect_rows.append({"M": M, "m": m, "N": N_live, "p1_cap": round((M / max(1.0, M / m)) ** 0.5, 4)})
 
+    # 1b. Scaled-Hadamard equality classification audit for R_Berg(B, p_mom) = N^{1/4} (N > 1):
+    #     On gamma * H_M (M = m = 4, 8, 16, 32, N = M^2 > 1, gamma = 2.5), p_mom = 1 achieves
+    #     exact R_Berg = N^{1/4} = sqrt(M), whereas every p_mom >= 2 or any single-entry perturbation
+    #     |B_{0,0}| = 1.25 * gamma strictly drops R_Berg < N^{1/4}.
+    hadamard_eq_rows = []
+    gamma_eq = 2.5
+    for k_h in (2, 3, 4, 5):
+        M_h = 1 << k_h
+        N_h = M_h * M_h
+        H_raw = sylvester_hadamard(k_h)
+        B_h = [[gamma_eq * H_raw[i][j] for j in range(M_h)] for i in range(M_h)]
+        op_h, _, _, _ = op_norm_and_top_svd_real(B_h, 1)
+        r_p1 = (M_h * gamma_eq) / op_h
+        target_q = N_h ** 0.25
+        require(abs(r_p1 - target_q) <= 1e-11, f"Hadamard equality failed at M={M_h}: {r_p1} vs {target_q}")
+        total_checks += 1
+        # Strict drop under p_mom >= 2 (exact exponent cap N^{p/(p+1)^2} < N^{1/4})
+        for p_mom in range(2, 7):
+            cap_p = N_h ** (p_mom / ((p_mom + 1.0) ** 2))
+            require(cap_p < target_q - 1e-9, f"Hadamard p={p_mom} did not strictly drop at M={M_h}")
+            total_checks += 1
+        # Strict drop under single-entry magnitude perturbation |B_{0,0}| = 1.25 * gamma
+        B_pert = [row[:] for row in B_h]
+        B_pert[0][0] *= 1.25
+        op_pert, _, _, _ = op_norm_and_top_svd_real(B_pert, 1)
+        r_pert = (M_h * gamma_eq) / op_pert
+        require(r_pert < target_q - 1e-6, f"Perturbed Hadamard did not strictly drop at M={M_h}: {r_pert} vs {target_q}")
+        total_checks += 1
+        hadamard_eq_rows.append({
+            "M": M_h,
+            "N": N_h,
+            "R_Berg_p1": round(r_p1, 8),
+            "N_quarter": round(target_q, 8),
+            "R_Berg_perturbed": round(r_pert, 8),
+        })
+
     # 2. 100,000 exact arbitrary-precision integer trials across Werby, Bulgaru, Bergamo & m>=3 escape
     int_trials = 0
     # 2a. Exact Werby endpoint F(rho) > 0, cubic elimination, and 27/32 crossover (50,000 checks)
@@ -714,9 +751,11 @@ def audit3_bergamo_ceiling_and_exact_trials() -> dict:
 
     return {
         "rect_bergamo_checks": rect_checks,
+        "hadamard_equality_cases": len(hadamard_eq_rows),
         "exact_integer_trials": int_trials,
         "total_checks": total_checks,
         "rect_rows": rect_rows,
+        "hadamard_equality_rows": hadamard_eq_rows,
         "effective_hybrid_rigidity_milestones": m_rows,
     }
 

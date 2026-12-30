@@ -72,13 +72,14 @@ private theorem le_of_sq_le_sq_p {x y : Nat} (h : x * x <= y * y) : x <= y := by
           have hbad := Nat.le_trans hstrict hcomb
           exact False.elim (Nat.not_succ_le_self (y * y) hbad)
 
-/-- Theorem 1 (Werby Dual-Certificate Linear-Loss Robust Forster Core, `2612.07654v2` `thm:lin` + `cor:lin`):
-    Certifies all three algebraic steps of Werby's explicit dual-certificate proof (`Z = Delta * P_tilde * S * I'_G`):
-      1. Exact AM-GM step: `c_sum^2 <= r*sig^2*EG -> 4*eps*Lam*c_sum <= 4*eps^2*Lam^2*EG + r*sig^2`,
+/-- Theorem 1 (Werby Dual-Certificate Linear-Loss Algebraic Sublemmas, `2612.07654v2` `thm:lin` + `cor:lin`):
+    Certifies three cleared-denominator `Nat` sublemmas used by Werby's dual-certificate proof
+    (with the real matrix construction `Z = Delta * P_tilde * S * I'_G` and trace assembly audited externally):
+      1. Exact AM-GM column-truncation step: `c_sum^2 <= r*sig^2*EG -> 4*eps*Lam*c_sum <= 4*eps^2*Lam^2*EG + r*sig^2`,
       2. Exact cleared-denominator `a = sqrt(rho)` elimination (`2*s <= m`):
          `s^3 + 4*(m - s)*(m^2 - 2*m*s) <= 4*(m - s)^3` (proving `(1-a)^2 - a^3/(4(1-a)) >= 1 - 2a`),
-      3. Exact linear-loss hybrid margin lower bound:
-         whenever `1 <= m`, `2*r*sig <= m`, `trPB <= m*g2B`, and `m*(m - 2*r*sig) <= sig*trPB`,
+      3. Exact trace-to-`gamma_2` deduction taking the linear-loss trace bound `m*(m - 2*r*sig) <= sig*trPB`
+         as hypothesis: whenever `1 <= m`, `2*r*sig <= m`, and `trPB <= m*g2B`,
          proves `m <= sig * (g2B + 2 * r)` (i.e. `gamma_2(B) >= D - 2*r` with `D = m/sig`). -/
 theorem werby_robust_forster_linear_loss_dual_certificate :
     (∀ eps Lam r sig EG c_sum : Nat,

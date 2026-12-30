@@ -72,14 +72,15 @@ theorem deterministic_frozen_sec1_2L_shift_s4_logfree_p38
       (208 * pv 0 + 96 * pv 1 + 16 * pv 2) rfl
   exact ⟨hdiag_id, h4le, hop, nat_le_of_ble_true rfl⟩
 
-/-- Theorem 2 (Universal `m`-Party Parseval / Kikuchi-Realignment `2^{64}` Ceiling & 7-Class Frozen Obstruction):
-    Proves:
+/-- Theorem 2 (Parseval, `m = 3` Kikuchi-Realignment Polynomial Envelope, & 7-Class Fraction Arithmetic):
+    Certifies inside bare-`Nat` Lean:
       1. Exact 2-party Frobenius/Parseval floor: for any `L >= 1`, `L * L <= L * op2 -> L <= op2`
-         (proving `||M||_op >= L^{1/2} = p^{1/4}` is unbeatable for every `L x L` unit-modulus matrix),
-      2. Exact `m = 3` Kikuchi realignment ceiling (`M = u^2`, `u >= 1`):
-         `M * (M^3 + M^2 * u^3) <= 2 * u^9` (locking `M^3 / S` at `M^{3/4} = p^{1/4} = 2^{64}`),
-      3. Complete 7-class frozen-matrix obstruction arithmetic (the prior five-class benchmark Classes i-v + Class vi mod-`c`
-         block-partition `2/5 > 3/8 > 1/3` + Class vii `E_0^2`-expansion `5/12 > 3/8 > 1/3`). -/
+         (proving `||M||_op >= L^{1/2} = p^{1/4}` for every `L x L` unit-modulus matrix),
+      2. Cleared-denominator polynomial envelope for `m = 3` Kikuchi realignment (`M = u^2`, `u >= 1`):
+         `M * (M^3 + M^2 * u^3) <= 2 * u^9` (analytically paired with the `M x M^2` Frobenius/CS
+         lower bound `S >= Omega(M^{9/4})` to lock `M^3 / S` at `M^{3/4} = p^{1/4}`),
+      3. Explicit exponent comparisons across the seven frozen-matrix moment/partition classes
+         (`13/32 > 1/3`, `31/64 > 3/8`, `2/5 > 3/8`, `5/12 > 3/8`). -/
 theorem universal_mparty_parseval_kikuchi_ceiling_and_7class_obstruction :
     (∀ L op2 : Nat, 1 <= L -> L * L <= L * op2 -> L <= op2) ∧
     (∀ u : Nat, 1 <= u ->

@@ -6,10 +6,12 @@
     "OffDiagonalMatroidFiltration",
     "TrevIuEffectiveQuarterTower"
   ],
-  "lines": 8739,
+  "lines": 8747,
   "total_active_loc": 7696,
   "max_leaf_active_loc": 244,
   "leaf_modules_count": 50,
+  "reachable_transitive_leaves_count": 65,
+  "family_total_leaves_count": 74,
   "modular_files": [
     {
       "file": "AllW2CompleteUnification.lean",
@@ -153,7 +155,7 @@
     },
     {
       "file": "DeterministicFrozenSec1Shift.lean",
-      "total_lines": 127,
+      "total_lines": 128,
       "active_loc": 101
     },
     {
@@ -173,7 +175,7 @@
     },
     {
       "file": "EffectivePrimeTower.lean",
-      "total_lines": 157,
+      "total_lines": 159,
       "active_loc": 117
     },
     {
@@ -193,7 +195,7 @@
     },
     {
       "file": "HyperbolicStrataVanishing.lean",
-      "total_lines": 166,
+      "total_lines": 168,
       "active_loc": 120
     },
     {
@@ -213,7 +215,7 @@
     },
     {
       "file": "NonVacuityWitnessesB.lean",
-      "total_lines": 110,
+      "total_lines": 111,
       "active_loc": 91
     },
     {
@@ -238,7 +240,7 @@
     },
     {
       "file": "RealMatroidTypes.lean",
-      "total_lines": 178,
+      "total_lines": 180,
       "active_loc": 163
     },
     {
@@ -333,29 +335,29 @@
   "print_axioms_empty": true,
   "exported_axioms": [],
   "permitted_axioms": [],
-  "ndjson_bytes": 12337211,
+  "ndjson_bytes": 12340336,
   "kernels": {
     "lean_4_37_1_lake_build": {
       "pass": true,
-      "seconds": 78.955
+      "seconds": 103.55
     },
     "leanchecker_paranoid": {
       "pass": true,
-      "seconds": 11.884
+      "seconds": 9.754
     },
     "con_leche_verified": {
       "pass": true,
-      "seconds": 2.204
+      "seconds": 2.268
     },
     "nanoda_bin": {
       "pass": true,
-      "seconds": 17.279
+      "seconds": 17.022
     }
   },
   "planted_faults": {
     "passed": 5,
     "total": 5,
-    "seconds": 1.767,
+    "seconds": 2.372,
     "details": {
       "fault1_false_prop_rejected_by_lean": true,
       "fault2_unpermitted_axiom_rejected_by_nanoda": true,
@@ -364,5 +366,5 @@
       "fault5_false_singx4_branch_count_rejected_by_lean": true
     }
   },
-  "total_seconds": 114.827
+  "total_seconds": 137.585
 }

@@ -26,15 +26,15 @@ def nv2_regime0 : RealMatroidRegime0Instance where
   r := 6; s := 4; dU := 1; rU := 5; x := 3
   hrU := rfl; hx := nat_le_of_ble_true rfl
 
-/-- `NV3`: Concrete inhabited `G_eq` standard instance (`w_2 = 0, hF = 1, hZ = 1, d_L = r + x = 9`). -/
+/-- `NV3`: Concrete graph-realizable `G_eq` instance (`w_2 = 0, hF = 1, hZ = 1, d_L = 9 = e_f + A_Y = 6 + 3`). -/
 def nv3_geq_w2_zero : RealMatroidGeqGeS where
   r := 8; s := 4; dU := 1; hF := 1; hZ := 1; wG := 1; W := 2
   x := 1; u := 3; w2 := 0; R0 := 3; t := 1; dtot := 0; z := 1; z2 := 0; dz := 1
-  c_ef := 1; ef := 1; lenA := 1; lenB := 1; Np := 2; def_ef := 0; u0 := 6; dL := 9; Delta3 := 8
+  c_ef := 6; ef := 6; lenA := 3; lenB := 3; Np := 6; def_ef := 6; u0 := 10; dL := 9; Delta3 := 3
   dstar := 0; dB := 0; dB_le := 0; d_gt := 0; h1 := 1; h2 := 0; gam_le := 0; B_le := 0
-  z_le := 1; z_gt := 0; YZ := 1; AY := 1; H := 1; m := 1; wstar := 1; mAB := 1; M0 := 10
+  z_le := 1; z_gt := 0; YZ := 1; AY := 3; H := 1; m := 1; wstar := 1; mAB := 1; M0 := 10
   B0 := 105; Phi_F := 23; phi1_rev := 10; phi2_rev := 10; Phi_filt_upper := 20; def_t := 0; phi_top := 10
-  shs := [(1, 0)]; hs_list := [1]; hs_rest := []; cs := [1]
+  shs := [(1, 0)]; hs_list := [1]; hs_rest := []; cs := [6]
   hW := rfl; hr := rfl; hs := rfl; hxu := rfl; hdz := rfl; hef := rfl; hNp := rfl
   hBA := nat_le_of_ble_true rfl; hhFB := nat_le_of_ble_true rfl; hdef_ef := rfl
   hu0_le := nat_le_of_ble_true rfl; hdisj := nat_le_of_ble_true rfl

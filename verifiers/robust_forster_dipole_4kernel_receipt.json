@@ -7,15 +7,17 @@
     "TrevIuEffectiveQuarterTower",
     "RobustForsterDipoleBergamo"
   ],
-  "lines": 744,
-  "total_active_loc": 578,
-  "max_leaf_active_loc": 172,
+  "lines": 906,
+  "total_active_loc": 730,
+  "max_leaf_active_loc": 205,
   "leaf_modules_count": 6,
+  "reachable_transitive_leaves_count": 70,
+  "family_total_leaves_count": 80,
   "modular_files": [
     {
       "file": "BergamoHigherMomentCeiling.lean",
-      "total_lines": 154,
-      "active_loc": 122
+      "total_lines": 243,
+      "active_loc": 205
     },
     {
       "file": "BulgaruDipoleFrozenSec1.lean",
@@ -34,12 +36,12 @@
     },
     {
       "file": "WerbyRigidityAndQuarterLift.lean",
-      "total_lines": 158,
-      "active_loc": 133
+      "total_lines": 230,
+      "active_loc": 202
     },
     {
       "file": "WerbyRobustForsterCore.lean",
-      "total_lines": 213,
+      "total_lines": 214,
       "active_loc": 172
     }
   ],
@@ -62,29 +64,29 @@
   "print_axioms_empty": true,
   "exported_axioms": [],
   "permitted_axioms": [],
-  "ndjson_bytes": 12320010,
+  "ndjson_bytes": 12424251,
   "kernels": {
     "lean_4_37_1_lake_build": {
       "pass": true,
-      "seconds": 65.404
+      "seconds": 77.191
     },
     "leanchecker_paranoid": {
       "pass": true,
-      "seconds": 2.71
+      "seconds": 3.225
     },
     "con_leche_verified": {
       "pass": true,
-      "seconds": 1.763
+      "seconds": 1.973
     },
     "nanoda_bin": {
       "pass": true,
-      "seconds": 13.638
+      "seconds": 16.27
     }
   },
   "planted_faults": {
     "passed": 5,
     "total": 5,
-    "seconds": 1.527,
+    "seconds": 1.738,
     "details": {
       "fault1_false_prop_rejected_by_lean": true,
       "fault2_unpermitted_axiom_rejected_by_nanoda": true,
@@ -93,5 +95,5 @@
       "fault5_false_bergamo_p2_ceiling_rejected_by_lean": true
     }
   },
-  "total_seconds": 87.441
+  "total_seconds": 102.982
 }

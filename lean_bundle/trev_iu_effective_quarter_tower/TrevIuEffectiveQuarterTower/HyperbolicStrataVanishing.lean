@@ -75,9 +75,11 @@ def countSingX4Aux : List Nat -> Nat
 
 def singX4BranchCountG : Nat := countSingX4Aux [0, 1, 2]
 
-/-- Theorem 6 (Exact 31-Branch Codimension-2 Singular Locus of `X_4 subset E_0^5` over `Z[omega]`):
+/-- Theorem 6 (Exact 31-Branch Affine CM-Balanced Diagonal Enumeration for `X_4^aff subset (E_0 \ {O})^5`):
     Exhaustive kernel-verified multiset enumeration across all `3^5 = 243` tuples proving
-    `singX4BranchCountG = 31` and `31 * 6 = 186` total boundary components (`codim = 2` in 4-fold `X_4`). -/
+    `singX4BranchCountG = 31`, `31 * 6 = 186` CM-balanced diagonal strata (`codim = 2` on the
+    affine open locus `X_4^aff`, distinct from the codimension-1 projective boundary at infinity
+    where `P_i = P_j = O`), and `4 - 2 = 2`. -/
 theorem sing_x4_exact_31_branches_over_z_omega :
     singX4BranchCountG = 31 ∧ singX4BranchCountG * 6 = 186 ∧ 4 - 2 = 2 :=
   ⟨rfl, rfl, rfl⟩

@@ -1,14 +1,14 @@
 {
   "paper": "Paper XLI: Higher Connections, All-Order Legendre-Christol lcm(1, ..., k) Picard-Fuchs Denominators, Witt-Gauss Carry Rank Dichotomy, Characteristic-Zero S_L Monodromy up to L = 140, and Hypothesis-Typed Langlands Corollaries",
   "all_passed": true,
-  "checks_passed": 125065,
+  "checks_passed": 163788,
   "timings_sec": {
-    "suite_1_hgm_lcm_denominators": 2.907,
-    "suite_2_eisenstein_pcurvature_transcendence": 0.837,
-    "suite_3_witt_gauss_and_carry_rank_dichotomy": 4.221,
-    "suite_4_char0_monodromy_up_to_L140": 77.965,
-    "suite_5_track_b_langlands_fixtures": 0.032,
-    "total_sec": 85.962
+    "suite_1_hgm_lcm_denominators": 7.297,
+    "suite_2_eisenstein_pcurvature_transcendence": 1.966,
+    "suite_3_witt_gauss_and_carry_rank_dichotomy": 9.7,
+    "suite_4_char0_monodromy_up_to_L140": 116.74,
+    "suite_5_track_b_langlands_fixtures": 0.024,
+    "total_sec": 135.726
   },
   "suite_1_hgm_lcm_denominators": {
     "taylor_order_N": 650,
@@ -178,8 +178,14 @@
       }
     ],
     "fp2_point_grid_ranks": {
-      "E_7(F_11^2)": 50,
-      "E_7(F_13^2)": 58
+      "E_7(F_11^2)": {
+        "rank": 50,
+        "direct_w2_chord_evals": 4764
+      },
+      "E_7(F_13^2)": {
+        "rank": 58,
+        "direct_w2_chord_evals": 4760
+      }
     }
   },
   "suite_4_char0_monodromy_up_to_L140": {

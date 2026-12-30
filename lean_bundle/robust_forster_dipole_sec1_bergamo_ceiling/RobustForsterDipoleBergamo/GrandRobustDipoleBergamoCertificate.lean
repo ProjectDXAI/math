@@ -49,6 +49,6 @@ theorem grand_robust_forster_dipole_bergamo_certificate
   have hb := bergamo_fixed_domain_higher_moment_ceiling_le_1_4 M_b m_b N_b r_b p_mom hN1 hp1 hMm hbasis hcol
   exact ⟨hg.1, ⟨ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2⟩,
          ⟨nat_le_of_ble_true rfl, nat_le_of_ble_true rfl⟩,
-         hb.2.2.2, ⟨hg.2.2.2.2.1, hg.2.2.2.2.2.2.2.2.2⟩⟩
+         hb.2.2.2.1, ⟨hg.2.2.2.2.1, hg.2.2.2.2.2.2.2.2.2⟩⟩
 
 end RobustForsterDipoleBergamo

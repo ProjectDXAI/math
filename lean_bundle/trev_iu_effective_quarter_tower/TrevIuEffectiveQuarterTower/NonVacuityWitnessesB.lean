@@ -10,15 +10,16 @@ namespace TrevIuEffectiveQuarterTower
 
 open TrevIuEffectiveQuarterTower.Internal
 
-/-- `NV4`: Concrete `G_eq` instance with `w_2 = 1 > 0` AND `d_L = 7 < r = 9` (`x = 0`). -/
+/-- `NV4`: Concrete graph-realizable `G_eq` instance with `w_2 = 1 > 0` AND `d_L = 7 < r = 9`
+    (`x = 0`, single deleted degree-3 vertex `z = 1` with `e_f = 4`, `A_Y = d_L - e_f = 3`). -/
 def nv4_geq_w2_pos_dL_lt_r : RealMatroidGeqGeS where
   r := 9; s := 5; dU := 1; hF := 1; hZ := 1; wG := 1; W := 2
   x := 0; u := 4; w2 := 1; R0 := 3; t := 1; dtot := 0; z := 1; z2 := 0; dz := 1
-  c_ef := 2; ef := 2; lenA := 1; lenB := 1; Np := 2; def_ef := 2; u0 := 6; dL := 7; Delta3 := 7
+  c_ef := 4; ef := 4; lenA := 2; lenB := 2; Np := 4; def_ef := 4; u0 := 8; dL := 7; Delta3 := 5
   dstar := 0; dB := 0; dB_le := 0; d_gt := 0; h1 := 1; h2 := 0; gam_le := 0; B_le := 0
-  z_le := 1; z_gt := 0; YZ := 1; AY := 1; H := 1; m := 1; wstar := 1; mAB := 1; M0 := 11
-  B0 := 136; Phi_F := 32; phi1_rev := 11; phi2_rev := 11; Phi_filt_upper := 22; def_t := 0; phi_top := 10
-  shs := [(1, 0)]; hs_list := [1]; hs_rest := []; cs := [2]
+  z_le := 1; z_gt := 0; YZ := 1; AY := 3; H := 1; m := 1; wstar := 1; mAB := 1; M0 := 11
+  B0 := 136; Phi_F := 30; phi1_rev := 11; phi2_rev := 11; Phi_filt_upper := 22; def_t := 0; phi_top := 10
+  shs := [(1, 0)]; hs_list := [1]; hs_rest := []; cs := [6]
   hW := rfl; hr := rfl; hs := rfl; hxu := rfl; hdz := rfl; hef := rfl; hNp := rfl
   hBA := nat_le_of_ble_true rfl; hhFB := nat_le_of_ble_true rfl; hdef_ef := rfl
   hu0_le := nat_le_of_ble_true rfl; hdisj := nat_le_of_ble_true rfl

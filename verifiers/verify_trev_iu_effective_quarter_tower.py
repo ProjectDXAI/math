@@ -385,15 +385,49 @@ def audit1_all_w2_and_real_matroids() -> dict:
                 # Verify linear blocking-slope conservation A_Y + |B_{<=k0}^rev| <= k0 * |Y^*| = k0 * YZ
                 require(AY_real + len(B_rev) <= k0 * YZ_real, f"TREV-IU linear conservation failed: {AY_real}+{len(B_rev)} > {k0}*{YZ_real}")
                 checks += 1
-            # Check if an independent set in full graph exceeds rk_F (Rall < s phenomenon)
-            # Greedy independent set check
-            indep: set[int] = set()
-            for v in sorted(range(n), key=lambda u: len(adj[u])):
-                if not (adj[v] & indep):
-                    indep.add(v)
-            s_est = gf_rank([vecs[i] for i in indep], q)
-            if rk_F < s_est:
+            # Exact maximum-matroid-rank independent set check (catches R_all < s instances such as Graph 262!)
+            best_s = 0
+            best_indep: tuple[int, ...] = ()
+            adj_masks = [0] * n
+            for u_v in range(n):
+                m_mask = 0
+                for nb in adj[u_v]:
+                    m_mask |= (1 << nb)
+                adj_masks[u_v] = m_mask
+
+            def _dfs_indep(idx: int, cur: list[int], ban: int) -> None:
+                nonlocal best_s, best_indep
+                if len(cur) + (n - idx) <= best_s:
+                    return
+                if idx == n:
+                    rk_cur = gf_rank([vecs[i] for i in cur], q)
+                    if rk_cur > best_s:
+                        best_s = rk_cur
+                        best_indep = tuple(cur)
+                    return
+                if not (ban & (1 << idx)):
+                    cur.append(idx)
+                    _dfs_indep(idx + 1, cur, ban | adj_masks[idx])
+                    cur.pop()
+                _dfs_indep(idx + 1, cur, ban)
+
+            _dfs_indep(0, [], 0)
+            if rk_F < best_s:
                 rall_lt_s_hits += 1
+                # Verify exact shell-absorption reduction on this real R_all < s instance
+                s_gap_real = best_s - rk_F
+                hZ_raw_real = r - rk_F
+                require(s_gap_real >= 1 and hZ_raw_real >= s_gap_real, f"Rall < s absorption invariant failed on graph {real_graphs}")
+                checks += 1
+                if real_graphs == 262:
+                    require(
+                        n == 10 and r == 5 and q == 2 and rk_F == 4 and best_s == 5,
+                        f"Graph 262 regression signature changed: n={n}, r={r}, q={q}, rk_F={rk_F}, best_s={best_s}",
+                    )
+                    checks += 1
+
+    require(rall_lt_s_hits >= 1, "Expected at least one real-matroid R_all < s boundary hit (including Graph 262)")
+    checks += 1
 
     return {
         "total_checks": checks,
@@ -551,8 +585,56 @@ def is_prime(n: int) -> bool:
     return True
 
 
+def sym_eigh_max_eval(mat: list[list[float]], tol: float = 1e-13, max_sweeps: int = 40) -> float:
+    """Exact top eigenvalue of a real symmetric matrix via convergence-checked cyclic Jacobi."""
+    n = len(mat)
+    A = [row[:] for row in mat]
+    if n == 0:
+        return 0.0
+    if n == 1:
+        return A[0][0]
+    max_off = 0.0
+    for _ in range(max_sweeps):
+        max_off = 0.0
+        for p in range(n - 1):
+            Ap = A[p]
+            for q in range(p + 1, n):
+                apq = Ap[q]
+                if abs(apq) > max_off:
+                    max_off = abs(apq)
+                if abs(apq) <= tol:
+                    continue
+                app = A[p][p]
+                aqq = A[q][q]
+                tau = (aqq - app) / (2.0 * apq)
+                if tau >= 0.0:
+                    t = 1.0 / (tau + math.sqrt(1.0 + tau * tau))
+                else:
+                    t = -1.0 / (-tau + math.sqrt(1.0 + tau * tau))
+                c = 1.0 / math.sqrt(1.0 + t * t)
+                s = t * c
+                A[p][p] = app - t * apq
+                A[q][q] = aqq + t * apq
+                A[p][q] = 0.0
+                A[q][p] = 0.0
+                for k in range(n):
+                    if k != p and k != q:
+                        akp = A[k][p]
+                        akq = A[k][q]
+                        nkp = c * akp - s * akq
+                        nkq = s * akp + c * akq
+                        A[k][p] = nkp
+                        A[p][k] = nkp
+                        A[k][q] = nkq
+                        A[q][k] = nkq
+        if max_off <= tol:
+            break
+    require(max_off <= tol, f"Jacobi sym_eigh_max_eval failed to converge: max_off={max_off}")
+    return max(A[i][i] for i in range(n))
+
+
 def schatten4_and_op_norm_pure_python(M: list[list[complex]]) -> tuple[float, float]:
-    """Computes exact ||M||_{S_4}^4 = Tr((M^* M)^2) and tight power-iteration ||M||_op in pure stdlib Python."""
+    """Computes exact ||M||_{S_4}^4 = Tr((M^* M)^2) and exact ||M||_op via 2n x 2n Jacobi eigensolver."""
     n = len(M)
     # Compute G = M^* M (Hermitian n x n)
     G = [[0j] * n for _ in range(n)]
@@ -569,18 +651,18 @@ def schatten4_and_op_norm_pure_python(M: list[list[complex]]) -> tuple[float, fl
         s4_pow4 += (G[i][i].real ** 2)
         for j in range(i + 1, n):
             s4_pow4 += 2.0 * (G[i][j].real ** 2 + G[i][j].imag ** 2)
-    # Power iteration for top eigenvalue of G (= ||M||_op^2)
-    v = [complex(1.0 / math.sqrt(n), 0.0)] * n
-    lam = 0.0
-    for _ in range(30):
-        w = [sum(G[i][j] * v[j] for j in range(n)) for i in range(n)]
-        nrm = math.sqrt(sum(z.real * z.real + z.imag * z.imag for z in w))
-        if nrm == 0.0:
-            lam = 0.0
-            break
-        v = [z / nrm for z in w]
-        lam = nrm
-    return s4_pow4, math.sqrt(lam)
+    # Exact top eigenvalue of Hermitian G via 2n x 2n real symmetric lift [[Re G, -Im G], [Im G, Re G]]
+    R = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for i in range(n):
+        for j in range(n):
+            re = G[i][j].real
+            im = G[i][j].imag
+            R[i][j] = re
+            R[i + n][j + n] = re
+            R[i][j + n] = -im
+            R[i + n][j] = im
+    lam = sym_eigh_max_eval(R)
+    return s4_pow4, math.sqrt(max(0.0, lam))
 
 
 def audit3_live_sec1_shift_and_kikuchi() -> dict:
@@ -643,44 +725,79 @@ def audit3_live_sec1_shift_and_kikuchi() -> dict:
             weil_checks_p += 1
         total_weil4 += weil_checks_p
 
-        # Check EVERY fixed xi_0 in F_p^*!
+        # Exact translation-invariant phase-frequency histogram for sum_{T in E_0(F_p)} ||N(T; xi_0)||_{S_4}^4
+        # across EVERY SINGLE nonzero character xi_0 in F_p^*!
+        L2 = 2 * L
+        hist = [0] * p
+        # Degenerate quadruples (a = 0 or b = 0): (2L)^2 * (4L - 1) pairs, each constant over all N shifts
+        hist[0] += N * L2 * L2 * (2 * L2 - 1)
+        # Non-degenerate quadruples: a = u1 - u2 != 0, b = v1 - v2 != 0.
+        # Replacing (a, b) -> (-a, -b) conjugates the phase, so doubling a in [1, L2 - 1]
+        # and symmetrizing hist[r] and hist[(p - r) % p] is exact!
+        for a in range(1, L2):
+            wa = L2 - a
+            for b in range(-(L2 - 1), L2):
+                if b == 0:
+                    continue
+                wt = wa * (L2 - abs(b))
+                sh_a = a % N
+                sh_vb = (V0 * b) % N
+                sh_avb = (a + V0 * b) % N
+                for T in range(N):
+                    r_val = (
+                        x_coords[(T + sh_avb) % N]
+                        - x_coords[(T + sh_a) % N]
+                        + x_coords[T]
+                        - x_coords[(T + sh_vb) % N]
+                    ) % p
+                    hist[r_val] += wt
+                    hist[(p - r_val) % p] += wt
+        require(sum(hist) == N * (L2 ** 4), f"Phase histogram mass mismatch at p={p}")
+
+        # Check EVERY fixed xi_0 in F_p^* for BOTH exact Jacobi ||M(xi_0)||_op AND exact live translate S_4!
         p38 = p ** 0.375
         max_op_p = 0.0
+        max_shift_ratio_p = 0.0
         # Exact theoretical Bombieri-Weil shift S_4 upper bound: (1/L^2)*(N*16*L^3 + 16*L^4*(12*sqrt(p)+4))
         bw_rhs = (N * 16 * (L ** 3) + 16 * (L ** 4) * (12.0 * math.sqrt(p) + 4.0)) / (L * L)
         bw_c4 = (bw_rhs ** 0.25) / p38
-        # Also verify exact algebraic shift-average inequality on the first 6 fixed xi_0 per prime (since full N-sum is O(N*L^3))
+        cos_tbl = [math.cos(2.0 * math.pi * k / p) for k in range(p)]
         for xi0 in range(1, p):
             M = [[omega[(xi0 * x_coords[idx_mat[u][v]]) % p] for v in range(L)] for u in range(L)]
             s4_4, op_n = schatten4_and_op_norm_pure_python(M)
+            shift_sum_s4_xi = sum(hist[r_val] * cos_tbl[(xi0 * r_val) % p] for r_val in range(p))
             require(op_n ** 4 <= s4_4 + 1e-6, "Schatten-4 domination failed")
+            require((L * L) * (op_n ** 4) <= shift_sum_s4_xi + 1e-5, f"Live 2L x 2L shift embedding failed at p={p}, xi0={xi0}")
+            require(shift_sum_s4_xi / (L * L) <= bw_rhs + 1e-5, f"Live 2L x 2L Bombieri-Weil shift sum exceeded at p={p}, xi0={xi0}")
             require(op_n ** 4 <= bw_rhs + 1e-6, f"Deterministic shift S_4 bound failed at p={p}, xi0={xi0}")
             # Parseval/Frobenius floor: ||M||_op^2 >= L
             require(op_n * op_n >= L - 1e-6, f"Parseval floor failed at p={p}, xi0={xi0}")
             max_op_p = max(max_op_p, op_n / p38)
+            shift_ratio_xi = ((shift_sum_s4_xi / (L * L)) ** 0.25) / p38
+            max_shift_ratio_p = max(max_shift_ratio_p, shift_ratio_xi)
             total_xi += 1
 
-        # Exact live average of ||N(T)||_{S_4}^4 over ALL T in E_0(F_p) on xi0 = 1 (2L x 2L embedded matrices)
-        L2 = 2 * L
-        shift_sum_s4 = 0.0
-        xi0 = 1
+        # Cross-check histogram at xi0 = 1 against direct N-sum over 2L x 2L matrices
+        shift_sum_direct = 0.0
         for T in range(N):
-            NT = [[omega[(xi0 * x_coords[(T + u + V0 * v) % N]) % p] for v in range(L2)] for u in range(L2)]
-            s4_t, _ = schatten4_and_op_norm_pure_python(NT)
-            shift_sum_s4 += s4_t
-        M1 = [[omega[(xi0 * x_coords[idx_mat[u][v]]) % p] for v in range(L)] for u in range(L)]
-        _, op1 = schatten4_and_op_norm_pure_python(M1)
-        require((L * L) * (op1 ** 4) <= shift_sum_s4 + 1e-5, f"Live 2L x 2L shift embedding failed at p={p}")
-        require(shift_sum_s4 / (L * L) <= bw_rhs + 1e-5, f"Live 2L x 2L Bombieri-Weil shift sum exceeded at p={p}")
-        shift_ratio_p = ((shift_sum_s4 / (L * L)) ** 0.25) / p38
+            NT = [[omega[(x_coords[(T + u + V0 * v) % N]) % p] for v in range(L2)] for u in range(L2)]
+            # Exact ||NT||_{S_4}^4 without eigensolve
+            G_t = [[sum(NT[k][i].conjugate() * NT[k][j] for k in range(L2)) for j in range(L2)] for i in range(L2)]
+            for i in range(L2):
+                shift_sum_direct += G_t[i][i].real ** 2
+                for j in range(i + 1, L2):
+                    shift_sum_direct += 2.0 * (G_t[i][j].real ** 2 + G_t[i][j].imag ** 2)
+        shift_sum_hist1 = sum(hist[r_val] * cos_tbl[r_val] for r_val in range(p))
+        require(abs(shift_sum_direct - shift_sum_hist1) <= 1e-4, f"Histogram vs direct mismatch at p={p}: {shift_sum_direct} vs {shift_sum_hist1}")
+
         max_op_ratio = max(max_op_ratio, max_op_p)
-        max_s4_shift_ratio = max(max_s4_shift_ratio, shift_ratio_p)
+        max_s4_shift_ratio = max(max_s4_shift_ratio, max_shift_ratio_p)
         curve_rows.append({
             "p": p,
             "N": N,
             "L": L,
             "max_op_over_p38": round(max_op_p, 5),
-            "live_shiftS4_over_p38": round(shift_ratio_p, 5),
+            "max_live_shiftS4_over_p38": round(max_shift_ratio_p, 5),
             "bw_ceiling_over_p38": round(bw_c4, 5),
         })
 

@@ -7,8 +7,9 @@ namespace TrevIuEffectiveQuarterTower
 
 open TrevIuEffectiveQuarterTower.Internal
 
-/-- Complete real-matroid `G_eq` (`Rall >= s`, `d_L <= 2*r - s`, ALL `w_2 >= 0`, BOTH halves,
-    arbitrary unbounded shell depth `Delta >= 2`) instance bundle. -/
+/-- Discrete incidence-and-potential record interface for `G_eq` (`Rall >= s`, `d_L <= 2*r - s`,
+    ALL `w_2 >= 0`, BOTH halves, arbitrary shell depth `Delta >= 2`). Encodes the peeling,
+    shell-spreading, and clamped Abel-sum inequalities extracted externally from representable matroids. -/
 structure RealMatroidGeqGeS : Type where
   r : Nat
   s : Nat
@@ -124,7 +125,8 @@ structure RealMatroidGeqGeS : Type where
   htop_ced : hF * (2 * r) <= phi_top + hF * (z + s + def_ef + t)
   htop_cedm : hF * (3 * r) <= 2 * phi_top + hF * (x + 2 * s + t)
 
-/-- Real-matroid `G_eq` boundary bundle for `Rall < s` (`hF = 0`, closed via exact shell absorption + `P3`). -/
+/-- Discrete incidence-and-potential record interface for the `G_eq` boundary regime `Rall < s`
+    (`hF = 0`, closed via exact shell absorption + `P3`). -/
 structure RealMatroidGeqLtS : Type where
   r : Nat
   s : Nat

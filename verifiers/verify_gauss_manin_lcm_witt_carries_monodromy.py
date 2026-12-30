@@ -302,6 +302,30 @@ def run_suite_1() -> Dict[str, object]:
                 rhs += (8 * (k - 2) + 2) * C[k - 2][col]
             check(lhs == rhs, f"Row-2 differential reduction mismatch at k={k}, col={col}")
 
+    # Direct check of the exact scalar Picard-Fuchs ODE (54 + 8 A^3) u'' + 24 A^2 u' + (7/2) A u = 0
+    for k in range(N - 1):
+        for col in (0, 1):
+            val = 54 * (k + 2) * (k + 1) * C[k + 2][col]
+            if k >= 1:
+                val += (8 * (k - 1) * (k - 2) + 24 * (k - 1) + Fraction(7, 2)) * C[k - 1][col]
+            check(val == F0, f"Scalar Picard-Fuchs ODE mismatch at k={k}, col={col}: {val}")
+
+    # Verify exact single-pole transcendence witnesses for u_1 (p == 5 mod 12) and u_2 (p == 1 mod 12),
+    # plus the uncancelled supersingular Col-2 witness m = 10, k = 31 at p = 5
+    check(vp_int(C[31][1].denominator, 5) == 1 and vp_int(C[31][1].numerator, 5) == 0, "Expected v_5(beta_10) = -1")
+    for p_tr in [5, 17, 29, 41, 53, 89, 101]:
+        k_u1 = 3 * ((p_tr + 1) // 3)
+        check(
+            vp_int(C[k_u1][0].denominator, p_tr) == 1 and vp_int(C[k_u1][0].numerator, p_tr) == 0,
+            f"Expected v_{p_tr}(alpha_(p+1)/3) = -1 at k={k_u1}",
+        )
+    for p_tr in [13, 37, 61, 73, 97]:
+        k_u2 = 3 * ((p_tr - 1) // 3) + 1
+        check(
+            vp_int(C[k_u2][1].denominator, p_tr) == 1 and vp_int(C[k_u2][1].numerator, p_tr) == 0,
+            f"Expected v_{p_tr}(beta_(p-1)/3) = -1 at k={k_u2}",
+        )
+
     # 1B. All-k Legendre-Christol lcm(1, ..., k) Denominator Law & Supersingular Half-Exponent Law
     primes_audit = [5, 7, 11, 13, 17, 19, 23]
     max_pole_by_p: Dict[str, int] = {str(p): 0 for p in primes_audit}
@@ -1006,19 +1030,18 @@ def run_suite_3() -> Dict[str, object]:
 
         grid_pts = all_pts[: min(len(all_pts), 70)]
         off_diag_matches = 0
-        # Build F_{p^2} matrix (encoding each F_{p^2} entry v0 + v1*u via F_{p^2}-linear Gaussian elimination,
-        # or 2x2 F_p block -> F_{p^2}-rank == F_p-block-rank // 2!)
+        # Build F_{p^2} rank matrix DIRECTLY from independent W_2(F_{p^2}) ghost-chord evaluation
+        # across ALL unequal-abscissa pairs (verifying exact match with val_sym on every entry!)
+        g_pts = [(ghost1_teich(pt[0]), ghost1_teich(pt[1])) for pt in grid_pts]
         block_rows: List[List[int]] = []
         for i_pt, P_pt in enumerate(grid_pts):
             r0: List[int] = []
             r1: List[int] = []
-            g_xp = ghost1_teich(P_pt[0])
-            g_yp = ghost1_teich(P_pt[1])
+            g_xp, g_yp = g_pts[i_pt]
             for j_pt, Q_pt in enumerate(grid_pts):
                 val_sym = eval_sym_fp2(P_pt, Q_pt)
-                if P_pt[0] != Q_pt[0] and off_diag_matches < 120:
-                    g_xq = ghost1_teich(Q_pt[0])
-                    g_yq = ghost1_teich(Q_pt[1])
+                if P_pt[0] != Q_pt[0]:
+                    g_xq, g_yq = g_pts[j_pt]
                     dy_g = ((g_yq[0] - g_yp[0]) % p2, (g_yq[1] - g_yp[1]) % p2)
                     dx_g = ((g_xq[0] - g_xp[0]) % p2, (g_xq[1] - g_xp[1]) % p2)
                     lam_g = fp2_mul(dy_g, fp2_inv(dx_g, p, p2, nr2), p2, nr2)
@@ -1038,16 +1061,20 @@ def run_suite_3() -> Dict[str, object]:
                     val_w2 = fp2_mul(dx_3p, xr1, p, nr1)
                     check(val_w2 == val_sym, f"Direct W_2(F_{p}^2) carry != symbolic F_{p} at {(i_pt, j_pt)}")
                     off_diag_matches += 1
+                    cell = val_w2
+                else:
+                    check(val_sym == (0, 0), f"Expected zero cleared carry on equal abscissa at {(i_pt, j_pt)}")
+                    cell = (0, 0)
                 # Multiply (v0 + v1 u) by (a + b u) = (v0 a + nr1 v1 b) + (v1 a + v0 b) u
-                r0.extend([val_sym[0], (nr1 * val_sym[1]) % p])
-                r1.extend([val_sym[1], val_sym[0]])
+                r0.extend([cell[0], (nr1 * cell[1]) % p])
+                r1.extend([cell[1], cell[0]])
             block_rows.append(r0)
             block_rows.append(r1)
         rk_fp_blk = mat_rank_mod_p(block_rows, p)
         check(rk_fp_blk % 2 == 0, "Expected even F_p block rank for F_{p^2} matrix")
         rk_fp2 = rk_fp_blk // 2
         check(rk_fp2 == 4 * p + 6, f"Point-grid rank on E_7(F_{p}^2) != 4p+6: got {rk_fp2}")
-        fp2_grid_ranks[f"E_7(F_{p}^2)"] = rk_fp2
+        fp2_grid_ranks[f"E_7(F_{p}^2)"] = {"rank": rk_fp2, "direct_w2_chord_evals": off_diag_matches}
 
     return {
         "witt_gauss_ultrametric_checks": ultrametric_checks,

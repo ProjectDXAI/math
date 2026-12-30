@@ -18,7 +18,9 @@ def natPowG : Nat -> Nat -> Nat
   | _, 0 => 1
   | b, n + 1 => natPowG b n * b
 
-/-- Explicit Bombieri-Katz-Adolphson-Sperber Betti complexity upper bound `B_geom(r) = 3 * 12^{4r + 2}`. -/
+/-- Explicit Betti-budget ansatz `B_geom(r) = 3 * 12^{4r + 2}` parameterizing the Katz /
+    Adolphson-Sperber cohomology bound (deriving `sum_i dim H_c^i <= B_geom(r)` from explicit
+    defining-equation degrees on the variety family is external to this bare-`Nat` module). -/
 def bombieriKatzBetti (r : Nat) : Nat :=
   3 * natPowG 12 (4 * r + 2)
 
