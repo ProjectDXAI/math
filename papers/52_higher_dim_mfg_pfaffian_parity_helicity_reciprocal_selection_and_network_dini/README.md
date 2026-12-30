@@ -1,6 +1,7 @@
 # Paper LII: Higher-Dimensional Non-Potential Mean-Field Game Master Equations: Symplectic Pfaffian Parity, Master Helicity, Global $L^1$ Reciprocal-Response Selection, and Directed-Network Dini Locality
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.12602`](https://hexagonmath.org/abs/2612.12602) (`2612.12602v1`)
 - **Companion to:** Paper LI ([`hexagon:2612.12493`](https://hexagonmath.org/abs/2612.12493))
 - **Files:** `main.tex`, `main.pdf` (11 pages)
 - **Pure-Stdlib Offline Verifier:** `../../verifiers/verify_higher_dim_mfg_pfaffian_reciprocal_dini.py` (`1,265` checks, `-O`-safe)
