@@ -1,0 +1,72 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "prelude_zero_import": true,
+  "permitted_axioms": [],
+  "planted_fault_rejected": true,
+  "module_count": 4,
+  "total_active_loc": 715,
+  "total_public_theorems": 20,
+  "total_con_leche_declarations": 154,
+  "modules": [
+    {
+      "file": "BressanHyperbolicityAndLInf.lean",
+      "active_loc": 248,
+      "public_theorems": [
+        "BressanNash.polarization_four_uv",
+        "BressanNash.coaligned_strict_hyperbolicity",
+        "BressanNash.orthogonal_wavevector_predatory_elliptic",
+        "BressanNash.kelvin_helmholtz_uv_peak",
+        "BressanNash.monotone_markov_ring_max_principle",
+        "BressanNash.rank2_composition_shear_rest"
+      ],
+      "public_theorem_count": 6,
+      "con_leche_declarations": 47,
+      "permitted_axioms": [],
+      "four_checkers_passed": true
+    },
+    {
+      "file": "MajorMinorDiniBarrier.lean",
+      "active_loc": 148,
+      "public_theorems": [
+        "MajorMinorDini.major_minor_step_monotone",
+        "MajorMinorDini.major_minor_iterated_barrier",
+        "MajorMinorDini.telegraph_cross_damping_antitone",
+        "MajorMinorDini.cleared_denom_gives_supersolution",
+        "MajorMinorDini.major_minor_explicit_restoration_witness"
+      ],
+      "public_theorem_count": 5,
+      "con_leche_declarations": 29,
+      "permitted_axioms": [],
+      "four_checkers_passed": true
+    },
+    {
+      "file": "MajorMinorQuotientAndTrap.lean",
+      "active_loc": 143,
+      "public_theorems": [
+        "MajorMinorTrap.major_minor_k2_quotient_dim",
+        "MajorMinorTrap.major_minor_k3_grid_count",
+        "MajorMinorTrap.predatory_whale_trap_and_sign_reversal"
+      ],
+      "public_theorem_count": 3,
+      "con_leche_declarations": 35,
+      "permitted_axioms": [],
+      "four_checkers_passed": true
+    },
+    {
+      "file": "OpenLoopClosedLoopSplit.lean",
+      "active_loc": 176,
+      "public_theorems": [
+        "SelectionSplit.open_loop_bistable_separation",
+        "SelectionSplit.shock_wedge_factor_identity",
+        "SelectionSplit.three_way_shock_wedge_strict",
+        "SelectionSplit.price_of_feedback_gap_pos",
+        "SelectionSplit.z2_equivariant_forbids_asymmetric_mixture",
+        "SelectionSplit.deterministic_markov_forbids_two_branch_support"
+      ],
+      "public_theorem_count": 6,
+      "con_leche_declarations": 43,
+      "permitted_axioms": [],
+      "four_checkers_passed": true
+    }
+  ]
+}

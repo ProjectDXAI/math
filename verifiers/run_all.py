@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all forty-five deterministic Python certificate verifiers and (unless --python-only
-is passed) all 294 standalone zero-import Lean 4.37.1 modules under bare `lean`.
+Replays all forty-six deterministic Python certificate verifiers and (unless --python-only
+is passed) all 298 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the 5-checker audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) with
 planted-fault self-testing.
@@ -66,6 +66,7 @@ PYTHON_VERIFIERS = [
     "verify_cross_repo_d13f23b7_c4_hodge_and_permanent_abp.py",
     "verify_nonpotential_mfg_master.py",
     "verify_higher_dim_mfg_pfaffian_reciprocal_dini.py",
+    "verify_information_bressan_majorminor_nash.py",
 ]
 
 LEAN_PATTERNS = [
@@ -114,6 +115,7 @@ LEAN_PATTERNS = [
     "lean_bundle/cross_repo_d13f23b7_c4_hodge_and_permanent_abp/*.lean",
     "lean_bundle/nonpotential_mfg_master_vortex_sheets/*.lean",
     "lean_bundle/higher_dim_mfg_pfaffian_reciprocal_dini/*.lean",
+    "lean_bundle/information_bressan_majorminor_nash/*.lean",
 ]
 
 

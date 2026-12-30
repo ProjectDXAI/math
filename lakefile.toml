@@ -273,4 +273,8 @@ roots = [
   "higher_dim_mfg_pfaffian_reciprocal_dini.HarmonicShockSpeedGap",
   "higher_dim_mfg_pfaffian_reciprocal_dini.HigherDimSymplecticParity",
   "higher_dim_mfg_pfaffian_reciprocal_dini.ReciprocalKruzkovSelection",
+  "information_bressan_majorminor_nash.BressanHyperbolicityAndLInf",
+  "information_bressan_majorminor_nash.MajorMinorDiniBarrier",
+  "information_bressan_majorminor_nash.MajorMinorQuotientAndTrap",
+  "information_bressan_majorminor_nash.OpenLoopClosedLoopSplit",
 ]

@@ -123,8 +123,9 @@ def main() -> int:
         ensure(r.returncode != 0, "Planted type-mismatch fault was not rejected")
     c51 = verify_dir("lean_bundle/nonpotential_mfg_master_vortex_sheets", require_prelude=False)
     c52 = verify_dir("lean_bundle/higher_dim_mfg_pfaffian_reciprocal_dini", require_prelude=True)
-    ensure(c51 == 8 and c52 == 4, f"Unexpected counts {c51}, {c52}")
-    print("ALL 12 NON-POTENTIAL MFG MODULES (8 Paper LI + 4 prelude Paper LII) PASSED 4 CHECKERS WITH [] AXIOMS.")
+    c54 = verify_dir("lean_bundle/information_bressan_majorminor_nash", require_prelude=True)
+    ensure(c51 == 8 and c52 == 4 and c54 == 4, f"Unexpected counts {c51}, {c52}, {c54}")
+    print("ALL 16 NON-POTENTIAL MFG & NASH MODULES (8 Paper LI + 4 prelude Paper LII + 4 prelude Paper LIV) PASSED 4 CHECKERS WITH [] AXIOMS.")
     return 0
 
 
