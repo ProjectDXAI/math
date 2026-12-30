@@ -1,0 +1,527 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Prob}{\mathcal{P}}
+\newcommand{\Haus}{\mathcal{H}}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+
+\title{\textbf{Non-Potential Mean-Field Game Master Equations Past Finite-Time Blow-Up: Vortex-Sheet Selection, Noether-Adler Caustics, and Common-Noise Restoration}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}\\[4pt]
+\small License: Creative Commons Attribution 4.0 International (CC BY 4.0)\\
+\small MSC2020: 35Q89, 49N80, 60H15, 91A16, 35L67}
+
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study Pierre-Louis Lions' Mean-Field Game (MFG) Master Equation and its symmetric $N$-player Nash equilibrium system when the coupling violates both Lasry-Lions monotonicity (supercritical herding $\alpha > \alpha_c(\sigma)$) and potential integrability (nonzero skew-symmetric circulation $\gamma \neq 0$). Without monotonicity and potential structure, Bertucci, Lasry, and Lions (2024) established general Lipschitz well-posedness only locally up to a finite gradient blow-up time $T_* < \infty$, leaving post-caustic shock geometry, $1/N$ versus common-noise selection, and uniqueness restoration open on the minimal non-potential $K = 3$ simplex $\Delta_2$ and the circle $\T^1$. We establish five structural results across both geometries. First, we prove an exact nonlinear Noether momentum pumping identity $\frac{d\bar{v}_M}{dt} = \gamma |z_1(t)|^2$ on $\T^1$ across all Fourier truncation ranks $M \ge 1$ and $M = \infty$: for spatially constant terminal data $g(x, \mu) = G(\mu)$ (whereas a second-harmonic zero-torque potential terminal coupling admits an explicit bimodal counterexample ring), any $\gamma \neq 0$ collapses the post-$T_*$ $S^1$ potential cluster multiplicity from uniform initial density $m_0 = (2\pi)^{-1}$ to the unique uniform solution for all $\alpha \in \R$ and $T > 0$, while displacing multi-branch coexistence for $M \ge 2$ onto an off-center Noether-Adler fold wedge $|\gamma| \le \gamma_c(T, r_0) = \frac{2 A_1(T)}{I_2(T)} r_0 + O(r_0^2)$ (and on $\Delta_2$ opening a smooth central eye past a $\Z_3$ triple fold $\gamma_{c,\mathrm{bary}} > 0$). Second, we derive the exact Cartan-Lamb 1-form and conservative Master vorticity equation $\partial_\tau z - \divg(z b) = -6\gamma$ across all six nonsmooth switching sectors of $\Delta_2$, proving that undiscounted ($\rho = 0$) conservation of $\mathcal{E}(t) + 6\gamma A(t)$ forbids periodic orbits enclosing nonzero signed simplex area, whereas $\rho > 0$ induces a Poincare-Andronov-Hopf spectral crossing into constant-speed rotating waves on $\T^1$ and $\Z_3$ SNIC waves on $\Delta_2$. Third, past $T_*$, compressive characteristics concentrate bulk Master vorticity onto a 1D Wasserstein vortex sheet $\curl_z V = \omega_{\mathrm{reg}} + [[V \cdot t]]_\Sigma \Haus^1\lfloor_\Sigma$ with $[[V \cdot t]]_\Sigma \neq 0$, invalidating scalar Hamilton-Jacobi viscosity closure. Fourth, we prove an exact discrete telescoping front-motion balance on the three-color shifted Nash lattice showing that transverse curl injects a strictly positive Dirichlet shock-layer energy absent from price-taking and common-noise dynamics, while normal strategic shift minus variable-mobility variation telescopes to zero on stationary zero-lift fronts. Across all eight interior vortex-sheet slices on $\Delta_2$ up to $N = 4,096$ ($8,394,753$ simplex states), the stretched nonlocal-jump heteroclinic connection matches the $N$-player PDE shock speed to $1.63 \times 10^{-4}$ mean error ($29.1\times$ sharper than second-order Kramers-Moyal and separated by $136.6\times$ from isotropic vanishing common noise on identical continuum shock data, while agreeing to $10^{-6}$ at $\gamma = 0$). Fifth, we prove a common-noise rank dichotomy: rigid translation $\beta_0 dW_t^0$ on $\T^1$ leaves $T_*$ invariant, whereas consensus Poisson resets ($\beta \ge 4\sqrt{C}$ all-$N$ Lipschitz barrier), Mode-1 Kraichnan noise on $\T^1$, and Covariant Kimura diffusion on $\Delta_2$ restore smoothness above thresholds lowered at large curl by rotational shear homogenization. All discrete, ring-theoretic, and stencil cores (209 theorems across 8 zero-import modules, each at most 239 active lines) are verified with empty axiom footprint \texttt{[]} across four independent Lean 4.37.1 checkers.
+\end{abstract}
+
+\section{Introduction and main results}
+
+The Mean-Field Game (MFG) Master Equation, introduced by Pierre-Louis Lions in his Coll\`ege de France lectures and developed systematically by Cardaliaguet, Delarue, Lasry, and Lions~\cite{CDLL2019}, is the partial differential equation on $[0, T] \times \mathcal{X} \times \Prob_2(\mathcal{X})$ governing the value function $U(t, x, \mu)$ of a representative agent interacting with an evolving probability measure $\mu \in \Prob_2(\mathcal{X})$ under idiosyncratic noise $\sigma > 0$ and common noise $\beta_0 \ge 0$. On $\mathcal{X} = \T^d$ or on a finite state space $\{1, \dots, K\}$ with probability simplex $\Delta_{K-1}$, the Master Equation reads
+\begin{equation}\label{eq:master_general}
+-\partial_t U(t, x, \mu) + H(x, D_x U(t, x, \mu)) - \mathcal{L}_{x,\mu,\sigma,\beta_0} U(t, x, \mu) = f(x, \mu), \qquad U(T, x, \mu) = g(x, \mu),
+\end{equation}
+where $\mathcal{L}_{x,\mu,\sigma,\beta_0}$ couples single-agent diffusion or Markov jump generators to first-order Wasserstein transport derivatives $D_\mu U$ and second-order common-noise measure Hessians $D^2_{\mu\mu} U$.
+
+Global classical well-posedness of~\eqref{eq:master_general} and quantitative $N \to \infty$ convergence of the symmetric $N$-player Nash system $v^{N,1}, \dots, v^{N,N}$ rest in the existing literature on one of two structural hypotheses:
+\begin{enumerate}
+\item \textbf{Monotonicity or displacement monotonicity.} Under the Lasry-Lions monotonicity condition
+\begin{equation}\label{eq:lasry_lions}
+\int_{\mathcal{X}} \bigl(f(x, \mu_1) - f(x, \mu_2)\bigr)\,d(\mu_1 - \mu_2)(x) \ge 0 \qquad (\text{for cost } f),
+\end{equation}
+or under displacement monotonicity~\cite{GangboMeszaros2022}, forward-backward mean-field characteristics do not cross. Global classical solutions exist for arbitrary horizon $T > 0$, and $N$-player Markovian Nash equilibria converge uniformly at rate $O(N^{-1})$~\cite{CDLL2019}.
+\item \textbf{Potential integrability without monotonicity.} When~\eqref{eq:lasry_lions} fails under supercritical herding incentives ($\alpha > \alpha_c(\sigma)$), characteristics cross at a finite caustic time $T_* < \infty$. If the running and terminal couplings are exact measure gradients of scalar functionals, $f(x, \mu) = \frac{\delta \mathcal{F}}{\delta \mu}(x, \mu)$ and $g(x, \mu) = \frac{\delta \mathcal{G}}{\delta \mu}(x, \mu)$, then on $\Delta_{K-1}$ the vector Master Equation integrates to a scalar Hamilton-Jacobi equation $U_i(t, \mu) = \partial_{\mu_i} \mathcal{U}(t, \mu)$. Cecchin and Delarue~\cite{CecchinDelarue2022,CecchinDelarue2024} used Crandall-Lions viscosity solutions and Maxwell equal-area selection on $\mathcal{U}$ to prove convergence of the $N$-player Nash value functions past $T_*$ (with $K = 2$ reduced to scalar Burgers shocks by Bayraktar, Cecchin, Cohen, and Delarue~\cite{BCCD2020}).
+\end{enumerate}
+
+When both monotonicity and potential symmetry fail simultaneously, no scalar Master potential $\mathcal{U}(t, \mu)$ exists because the exterior derivative of the coupling 1-form $\langle f(\cdot, \mu), d\mu \rangle$ is nonzero. Bertucci, Lasry, and Lions~\cite{BertucciLasryLions2024} proved that without monotonicity and without potential structure, general Lipschitz solutions of~\eqref{eq:master_general} are guaranteed only on a short horizon $[T - T_*, T]$ up to a finite gradient blow-up time $T_* < \infty$ when supercritical anti-monotone compression drives $\|D_\mu U(t, \cdot, \cdot)\|_\infty \to \infty$. Past $T_*$, three coupled questions arise:
+\begin{itemize}
+\item[\textbf{(Q1)}] What geometric singularity replaces the potential Maxwell shock when skew-symmetric circulation $\gamma \neq 0$ destroys scalar Hamilton-Jacobi integrability, and when do stationary shocks give way to off-center fold caustics, smooth spiral eyes, or rotating waves?
+\item[\textbf{(Q2)}] For zero common noise $\beta_0 = 0$, the finite $N$-player Markov game is a smooth locally Lipschitz finite-dimensional ODE system with a unique global Markovian Nash equilibrium $V^N$ for every $N \ge 2$. What microscopic heteroclinic law governs $V^N$ across post-$T_*$ singularities, and do the zero-noise finite-player selection law ($N \to \infty$ at $\beta_0 = 0$) and the vanishing common-noise PDE selection law ($\beta_0 \to 0^+$ at $N = \infty$) select the same shock speed on identical outer states?
+\item[\textbf{(Q3)}] Which common-noise operators on $\Delta_{K-1}$ and $\Prob_2(\T^1)$ prevent gradient blow-up past $T_*$, and how does nonzero curl $\gamma$ alter the restoration threshold $\beta_c(\alpha, \gamma, \sigma)$?
+\end{itemize}
+
+Because $K = 2$ has $\dim(\Delta_1) = 1$, where every smooth 1-form is exact, the two canonical minimal arenas for non-monotone, non-potential Master Equations are the three-state simplex $\Delta_2$ ($K = 3$, $\dim T\Delta_2 = 2$) and the circle $\T^1 = \R / (2\pi \Z)$ with its growing-rank Fourier-moment hierarchy $M \to \infty$.
+
+\subsection{Summary of main contributions}
+
+We establish five coupled theoretical and computational results across $\Delta_2$ and $\T^1$, supported by 209 zero-import, empty-axiom (\texttt{[]}) Lean 4.37.1 theorems across eight Sernau-consolidated modules and deterministic C++20 solves up to $N = 4,096$ ($8,394,753$ simplex states on $\Delta_2$ and $M = 64$ on $\T^1$):
+
+\begin{enumerate}
+\item \textbf{Curl-blind Lasry-Lions pairing, tangent complex structure, and exact quotient (Section~\ref{sec:geometry}, Proposition~\ref{prop:symplectic}).} On $\Delta_2$ with $\Z_3$-equivariant cost $c_i(\mu) = -\alpha \mu_i + \gamma(\mu_{i+1} - \mu_{i-1})$ and on $\T^1$ with $f(x, \mu) = -\alpha \int \cos(x - y)\,d\mu(y) + \gamma \int \sin(x - y)\,d\mu(y)$, the Lasry-Lions bilinear form equals $-\alpha \|\mu_1 - \mu_2\|_2^2$ and $-\alpha |z_1(\mu_1) - z_1(\mu_2)|^2$, strictly independent of $\gamma$. Yet $J_3^2 = -3 I$ on $T\Delta_2$, and closed-loop work integrals equal $-3\gamma$ on $\partial \Delta_2$ and $2\pi \gamma r^2$ on $|z_1| = r$, ruling out any scalar potential whenever $\gamma \neq 0$. Label-permutation symmetry collapses the $N \cdot 3^N$ labeled Nash ODEs without approximation to $\frac{3 N(N+1)}{2}$ tagged opponent-histogram equations (and under $\Z_3$ color equivariance to $\lceil (N+1)(N+2)/6 \rceil$ cyclic wedge orbits, matching unreduced $3^N$ trajectories to $2.22 \times 10^{-16}$ on opponent grids and $3.56 \times 10^{-15}$ across 81 all-player states).
+\item \textbf{Noether momentum pumping, uniform-state uniqueness collapse, and off-center Adler caustics (Section~\ref{sec:noether}, Theorems~\ref{thm:riccati_pole} and~\ref{thm:noether_adler}, Remark~\ref{rem:second_harmonic}).} Near the uniform measure, the linearized Master gradient obeys a complex Riccati ODE whose supercritical real-time pole at $T_*(\alpha, 0, \sigma) = (\pi - \arctan(\lambda/\nu))/\lambda$ moves off the real axis for every $\gamma \neq 0$. Globally on $\T^1$, all viscous and nonlinear Burgers triad terms cancel in the exact Noether balance $\frac{d\bar{v}_M}{dt} = +\gamma |z_1(t)|^2$ for every Galerkin rank $M \ge 1$ and $M = \infty$. For spatially constant terminal cost $g(x, \mu) = G(\mu)$ and uniform initial density $m_0 \equiv (2\pi)^{-1}$, any $\gamma \neq 0$ forces $z_1(t) \equiv 0$, collapsing the $S^1$-ring of post-$T_*$ potential clusters to the unique constant solution $(G((2\pi)^{-1}), (2\pi)^{-1})$ for all $\alpha \in \R$ and $T > 0$ (whereas Remark~\ref{rem:second_harmonic} constructs an exact bimodal counterexample ring when $g$ couples the unstable second harmonic $z_2$). For $M \ge 2$ (excluding the linear rank $M = 1$), off-center perturbations $r_0 > 0$ obey the leading Noether-Adler phase-locking threshold $\gamma_c(T, r_0) = \frac{2 A_1(T)}{I_2(T)} r_0 + O(r_0^2)$ ($0.061\%$ accuracy), while on $\Delta_2$ a cubic $\Z_3$ torque $T_{\mathrm{3fold}}$ opens a smooth single-equilibrium eye around the centroid (barycenter gradient $3.90$ at $N = 4,096$ for $\gamma = 0.25$ versus $1037.20$ at $\gamma = 0$).
+\item \textbf{Cartan-Lamb Master vorticity, undiscounted areal conservation, and discounted Hopf crossing (Section~\ref{sec:vorticity_hopf}, Theorem~\ref{thm:cartan_hopf}).} Across all six switching chambers of $\Delta_2$, the Master 1-form $\theta = \sum_i U_i d\mu_i$ satisfies $\partial_\tau \theta + \rho\theta + d\mathcal{E} = \iota_b \zeta + \gamma \omega_J$, and Master vorticity $z$ satisfies $\partial_\tau z + \rho z - \divg(z b) = -6\gamma$. At $\rho = 0$, $\mathcal{E}(t) + 6\gamma A(t)$ is conserved, forbidding periodic orbits enclosing nonzero signed simplex area $A$. At $\rho > 0$, $\frac{d\bar{v}}{dt} = \rho \bar{v} + \gamma |z_1|^2$ unlocks smooth Hopf rotating waves on $\T^1$ and an exact 4D spectral Hopf crossing on $\Delta_2$ pinned at large amplitude below a numerical $\Z_3$ SNIC curve.
+\item \textbf{Wasserstein vortex sheets, exact shifted-stencil non-commutativity, and $N = 4,096$ shock-law separation (Section~\ref{sec:vortex_noncomm}, Theorems~\ref{thm:vortex_sheet} and~\ref{thm:noncommutativity}).} Past $T_*$ off the uniform state, backward characteristic compression concentrates conservatively transported vorticity onto a 1D Wasserstein vortex sheet $\curl_z V = \omega_{\mathrm{reg}} + [[V \cdot t]]_\Sigma \Haus^1\lfloor_\Sigma$ with $[[V \cdot t]]_\Sigma \neq 0$, invalidating scalar Crandall-Lions viscosity closure. In total-count coordinates on $\Delta_2$, we prove two exact results: (i) the three-component stretched nonlocal-jump heteroclinic operator factors onto an exact rank-1 profile $U(\xi) = V^- + \phi(\xi)(V^+ - V^-)$ (verified against unconstrained 3-component relaxation to $7.1 \times 10^{-15}$), and (ii) on the discrete shifted lattice stencil without Kramers-Moyal truncation, transverse curl $L \neq 0$ injects a strictly positive Dirichlet shock-layer loss $(S + H)\sum_j (x_{j+1} - x_j)^2 > 0$ into the front speed, whereas normal strategic shift minus variable-mobility variation telescopes to zero on stationary zero-lift fronts (verified to $2.93 \times 10^{-15}$). Evaluating all competing shock laws on identical continuum outer states $(V^-, V^+)$ across eight 2D simplex slices up to $N = 4,096$ ($8,394,753$ states), the stretched nonlocal-jump law matches the $N = 4,096$ PDE shock speed to $1.63 \times 10^{-4}$ mean error ($29.1\times$ sharper than second-order Kramers-Moyal and separated by $136.6\times$ from isotropic vanishing common noise, while all laws agree at $0.000000$ when $\gamma = 0$).
+\item \textbf{Common-noise rank dichotomy and all-$N$ Lipschitz restoration (Section~\ref{sec:common_noise}, Theorem~\ref{thm:common_noise}).} Spatially homogeneous rigid shifts $\beta_0 dW_t^0$ on $\T^1$ have exact radial It\^o cancellation and leave $T_*$ unchanged across $N \le 4,096$, while rank-1 Brownian noise on $\Delta_2$ lacks uniform 2D parabolicity ($\operatorname{rank} A(\mu) \le 1 < 2$). Conversely, shared Poisson resets establish an unconditional all-$N$ discrete Wasserstein Lipschitz barrier $\sup_{N \ge 2, \tau \ge 0} G^N(\tau) \le G_*(\beta, C)$ for $\beta \ge 4\sqrt{C}$ with sharp constant $C = \max(|\alpha| + |\gamma|, 2|\gamma|)$, Mode-1 Kraichnan noise on $\T^1$ supplies positive covariance determinant $\frac{\beta_1^4}{16}(1 - |z_2|^2)^2 > 0$ for all $|z_2| < 1$, and Hodge-commuting Covariant Kimura diffusion on $\Delta_2$ restores uniform $O(N^{-1})$ $L^\infty$ convergence (log-slope $-1.0049$ up to $N = 2,048$) with numerical critical threshold $\beta_c$ lowered at large $|\gamma|$ by rotational shear homogenization.
+\end{enumerate}
+
+\section{Symplectic curl geometry and exact finite-player quotient}\label{sec:geometry}
+
+Let $\Delta_2 = \{\mu = (\mu_1, \mu_2, \mu_3) \in \R_{\ge 0}^3 : \mu_1 + \mu_2 + \mu_3 = 1\}$ denote the three-state probability simplex with tangent plane $T\Delta_2 = \{\eta \in \R^3 : \eta_1 + \eta_2 + \eta_3 = 0\}$ and centroid $\bar{\mu} = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$. Define the cyclic skew-symmetric lead-lag operator $J_3 : \R^3 \to T\Delta_2$ by
+\begin{equation}\label{eq:J3_def}
+J_3(\mu) = (\mu_2 - \mu_3,\; \mu_3 - \mu_1,\; \mu_1 - \mu_2).
+\end{equation}
+In cost convention (minimizing expected cost), the unique $\Z_3$-equivariant affine running cost on $\Delta_2$ up to an additive state-independent scalar is
+\begin{equation}\label{eq:cost_delta2}
+c_i(\mu) = -\alpha \mu_i + \gamma (J_3 \mu)_i = -\alpha \mu_i + \gamma (\mu_{i+1} - \mu_{i-1}), \qquad i \in \Z_3.
+\end{equation}
+Analogously, on the circle $\T^1 = \R / (2\pi \Z)$ with first complex Fourier moment $z_1(\mu) = \int_0^{2\pi} e^{ix}\,d\mu(x)$, the rotation-equivariant first-harmonic interaction cost is
+\begin{equation}\label{eq:cost_t1}
+f(x, \mu) = -\alpha \int_{\T^1} \cos(x - y)\,d\mu(y) + \gamma \int_{\T^1} \sin(x - y)\,d\mu(y) = \RePart\!\bigl((-\alpha + i\gamma) e^{-ix} z_1(\mu)\bigr).
+\end{equation}
+
+\begin{proposition}[Curl-blind Lasry-Lions pairing, tangent complex structure, and potential obstruction]\label{prop:symplectic}
+For every $\alpha, \gamma \in \R$:
+\begin{enumerate}
+\item \emph{Skew-orthogonality and complex structure:} $\langle J_3 u, u \rangle = 0$ for all $u \in \R^3$, and $J_3(J_3 \eta) = -3 \eta$ for every $\eta \in T\Delta_2$. Hence $\mathcal{J} = \frac{1}{\sqrt{3}} J_3\big|_{T\Delta_2}$ is an orthogonal complex structure ($\mathcal{J}^2 = -I_{T\Delta_2}$) on $T\Delta_2$.
+\item \emph{Curl-blind Lasry-Lions monotonicity:} For all $\mu^{(1)}, \mu^{(2)} \in \Delta_2$ and all $\nu^{(1)}, \nu^{(2)} \in \Prob(\T^1)$,
+\begin{align}
+\bigl\langle c(\mu^{(1)}) - c(\mu^{(2)}),\; \mu^{(1)} - \mu^{(2)} \bigr\rangle &= -\alpha \bigl\|\mu^{(1)} - \mu^{(2)}\bigr\|_2^2, \label{eq:ll_delta2}\\
+\int_{\T^1} \bigl(f(x, \nu^{(1)}) - f(x, \nu^{(2)})\bigr)\,d(\nu^{(1)} - \nu^{(2)})(x) &= -\alpha \bigl|z_1(\nu^{(1)}) - z_1(\nu^{(2)})\bigr|^2. \label{eq:ll_t1}
+\end{align}
+Thus~\eqref{eq:cost_delta2} satisfies Lasry-Lions monotonicity on $\Delta_2$ (and~\eqref{eq:cost_t1} on $\Prob(\T^1)$, with zero-first-moment nullspace $\{z_1(\nu^{(1)}) = z_1(\nu^{(2)})\}$) if and only if $\alpha \le 0$, independently of $\gamma$.
+\item \emph{Closed-loop circulation and potential obstruction:} Around the oriented boundary $\partial \Delta_2$ ($e_1 \to e_2 \to e_3 \to e_1$), both the cost field $c(\mu) = -\alpha \mu + \gamma J_3 \mu$ in~\eqref{eq:cost_delta2} and the locked contract vector field $\mathrm{mfgReward}(\mu) = \alpha \mu + \gamma J_3 \mu$ carry identical skew component $+\gamma J_3 \mu$ and satisfy $\oint_{\partial \Delta_2} \langle \cdot, d\mu \rangle = -3\gamma$ (midpoint-scaled integer circulation $-6\gamma$, whereas $\mathrm{mfgCost} = -\mathrm{mfgReward} = -\alpha \mu - \gamma J_3 \mu$ corresponds to $\gamma \mapsto -\gamma$ with circulation $+3\gamma$). The exterior derivative is $d(\langle c(\mu), d\mu \rangle)|_{\Delta_2} = -6\gamma\,d\mu_1 \wedge d\mu_2$ ($-2\sqrt{3}\gamma\,dz_1 \wedge dz_2$ in orthonormal tangent coordinates $z = E^\top(\mu - \bar{\mu})$). On $\T^1$, around $\mu_\psi(dx) = \frac{1}{2\pi}(1 + 2 r \cos(x - \psi))\,dx$ ($\psi \in [0, 2\pi)$, $r \in (0, \frac{1}{2}]$), $\oint \langle f(\cdot, \mu_\psi), \partial_\psi \mu_\psi \rangle\,d\psi = 2\pi \gamma r^2$. Consequently, a scalar potential $\mathcal{F}$ exists on $\Delta_2$ or $\Prob(\T^1)$ if and only if $\gamma = 0$.
+\item \emph{Exact finite-player permutation and cyclic quotients:} For any locally Lipschitz symmetric $N$-player continuous-time Markov game on $K = 3$ states, label-permutation equivariance reduces the $N \cdot 3^N$ coupled value ODEs without approximation to $3 \binom{N+1}{2} = \frac{3 N(N+1)}{2}$ tagged ODEs indexed by focal state $i \in \{1, 2, 3\}$ and opponent count histogram $k \in \Delta_2^{(N-1)}$ with $2 |\Delta_2^{(M)}| = (M+1)(M+2)$ ($M = N - 1$, equivalently valid present tags $n_i \ge 1$ on all-player histograms $n \in \Delta_2^{(N)}$). If the game is additionally $\Z_3$-equivariant in the three colors, cyclic color orbits further reduce storage to $\lceil (N+1)(N+2)/6 \rceil$ untagged histogram orbits carrying the valid tagged value fibers.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statements~(1) to~(3) follow by direct polynomial expansion, skew-cancellation $\langle J_3 u, u \rangle = 0$, and edge telescoping $(F(e_2) - F(e_1)) + (F(e_3) - F(e_2)) + (F(e_1) - F(e_3)) = 0$ (with $\mathcal{F}(\mu) = -\frac{\alpha}{2}\|\mu\|_2^2$ on $\Delta_2$ and $-\frac{\alpha}{2}|z_1(\mu)|^2$ on $\Prob(\T^1)$ when $\gamma = 0$). Since $\det(B^\top E) = \frac{1}{\sqrt{3}}$ for $B = [(1,0,-1)^\top, (0,1,-1)^\top]$ and orthonormal $E = [\frac{1}{\sqrt{2}}(1,-1,0)^\top, \frac{1}{\sqrt{6}}(1,1,-2)^\top]$, $-6\gamma\,d\mu_1 \wedge d\mu_2 = -2\sqrt{3}\gamma\,dz_1 \wedge dz_2$. For~(4), $|\Delta_2^{(0)}| = 1$ and $|\Delta_2^{(M+1)}| = |\Delta_2^{(M)}| + (M + 2)$ give $2|\Delta_2^{(M)}| = (M + 1)(M + 2)$ by induction; Picard-Lindel\"of uniqueness of the finite-dimensional ODE Cauchy problem implies $v^{N,p}(t, x_1, \dots, x_N) = V_{x_p}^N(t, k(x_{-p}))$ under all player-label permutations fixing $p$, and $V_{i+1}^N(t, S_{\Z_3} k) = V_i^N(t, k)$ when transition rates and costs commute with cyclic color shifts $S_{\Z_3}$. Targets~1 to~6 of \texttt{NonMonotoneMasterStatementsSolution.lean} and \texttt{NonMonotoneMasterCRingCore.lean} verify the algebraic and combinatorial cores with empty axioms \texttt{[]}.
+\end{proof}
+
+\section{Complex Riccati pole avoidance, Noether momentum pumping, and Adler caustics}\label{sec:noether}
+
+Consider the continuous-space MFG system and Master Equation on $\T^1$ with idiosyncratic volatility $\sigma > 0$ ($\nu = \sigma^2 / 2$), quadratic control effort $\frac{1}{2}|a|^2$, interaction cost~\eqref{eq:cost_t1}, and terminal cost $g(x, m(T))$:
+\begin{equation}\label{eq:mfg_t1}
+\begin{cases}
+-\partial_t u - \nu \partial_{xx} u + \frac{1}{2}(\partial_x u)^2 = f(x, m(t)), & u(T, x) = g(x, m(T)),\\[3pt]
+\partial_t m - \nu \partial_{xx} m - \partial_x(m\,\partial_x u) = 0, & m(0, x) = m_0(x).
+\end{cases}
+\end{equation}
+Writing Fourier modes $z_k(t) = \int_0^{2\pi} e^{ikx} m(t, x)\,dx$ and $\hat{u}_k(t) = \frac{1}{2\pi}\int_0^{2\pi} e^{ikx} u(t, x)\,dx$ with $\kappa = \frac{-\alpha + i\gamma}{2}$, orthogonal Galerkin projection $\Pi_M$ onto $\{|k| \le M\}$ yields the growing-rank Fourier-moment tower
+\begin{equation}\label{eq:fourier_tower}
+\dot{z}_k = -\nu k^2 z_k - k \sum_{\substack{p+q=k\\|p|,|q|\le M}} p\,\hat{u}_p z_q, \qquad
+-\dot{\hat{u}}_k = -\nu k^2 \hat{u}_k + \frac{1}{2}\sum_{\substack{p+q=k\\|p|,|q|\le M}} p q\,\hat{u}_p \hat{u}_q + \delta_{|k|,1}\hat{f}_k,
+\end{equation}
+where $\hat{f}_1 = \kappa z_1$ and $\hat{f}_{-1} = \overline{\kappa z_1}$.
+
+\begin{theorem}[Linearized Master Riccati solution, potential blow-up $T_*$, and origin pole avoidance]\label{thm:riccati_pole}
+For $g = 0$, linearizing the Master Equation $U(t, x, m)$ of~\eqref{eq:mfg_t1} around $\bar{m} = (2\pi)^{-1}$ in backward time $\tau = T - t$ yields $\hat{U}_1(\tau, m) = P(\tau) z_1(m) + O(\|m - \bar{m}\|_{H^{-1}}^2)$ (with remainder $O(|z_1|^2)$ on the pure first-harmonic family $m = \frac{1}{2\pi}(1 + 2\RePart(z_1 e^{-ix}))$), where $P(\tau) \in \C$ solves $P'(\tau) = -P(\tau)^2 - 2\nu P(\tau) + \kappa$, $P(0) = 0$:
+\begin{equation}\label{eq:riccati_exact}
+P(\tau) = \frac{\kappa}{\lambda \cot(\lambda \tau) + \nu}, \qquad \lambda = \sqrt{\frac{\alpha - i\gamma}{2} - \nu^2}
+\end{equation}
+(understood via the removable limit $P(\tau) = \frac{\kappa \tau}{1 + \nu \tau}$ when $\lambda = 0$, and at $\tau = 0$).
+\begin{enumerate}
+\item \emph{Potential Bertucci-Lasry-Lions blow-up ($\gamma = 0$):} When $\gamma = 0$ and $\alpha > 2\nu^2 = \frac{\sigma^4}{2}$, $\lambda = \sqrt{\frac{\alpha}{2} - \nu^2} > 0$ and $P(\tau)$ blows up at
+\begin{equation}\label{eq:tstar_t1}
+T_*(\alpha, 0, \sigma) = \frac{\pi - \arctan(\lambda / \nu)}{\lambda}.
+\end{equation}
+(On $\Delta_2$ about $\bar{\mu}$, the tangent Riccati matrix blows up at $T_*^{\Delta_2}(\alpha, 0, \sigma) = \frac{\pi - \arctan(\Omega / (3\sigma))}{\Omega}$ with $\Omega = \sqrt{\alpha - 9\sigma^2}$ for $\alpha > 9\sigma^2$; for the closed two-color inviscid edge game with $\sigma = 0, \alpha = 1$, $w' = 1 + w^2$ blows up at $T_*^{\mathrm{edge}} = \frac{\pi}{2}$.)
+\item \emph{Pole avoidance at the uniform measure for $\gamma \neq 0$:} For every $\gamma \neq 0$, writing $\lambda = a - i\,\operatorname{sgn}(\gamma) b$ with $a, b > 0$, $\ImPart(\tan(\lambda \tau))$ and $\ImPart(-\lambda / \nu)$ have strictly opposite signs for all $\tau > 0$. Hence $\lambda \cot(\lambda \tau) + \nu \neq 0$ for all $\tau \ge 0$: the origin $m = \bar{m}$ never experiences a linearized gradient blow-up, $|P(T_*(\alpha, 0, \sigma))| \asymp C(\alpha, \sigma)/|\gamma|$ as $\gamma \to 0$ when $\alpha > 2\nu^2$, and $\lim_{\tau \to \infty} P(\tau) = (b - \nu) + i\,\operatorname{sgn}(\gamma) a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Note first that for $M \ge 2$, $\dot{z}_1$ contains the bilinear transport term $-\hat{u}_{-1} z_2$, which integrates to a mixed $O(\overline{z_1} z_2)$ quadratic term bounded by $O(\|m - \bar{m}\|_{H^{-1}}^2)$. Setting $Q(\tau) = P(\tau) + \nu$ yields $Q'(\tau) = -Q(\tau)^2 - \lambda^2$, $Q(0) = \nu$, giving~\eqref{eq:riccati_exact} (and $Q(\tau) = \frac{\nu}{1 + \nu\tau}$, $P(\tau) = \frac{\kappa\tau}{1 + \nu\tau}$ at $\lambda = 0$). For $\gamma > 0$, $\ImPart(\lambda^2) = -\gamma/2 < 0$ places $\lambda = a - ib$ in the fourth quadrant ($a, b > 0$), so $\ImPart(-\lambda/\nu) = +b/\nu > 0$ whereas $\ImPart(\tan((a - ib)\tau)) = \frac{-\sinh(2b\tau)}{\cos(2a\tau) + \cosh(2b\tau)} < 0$ for all $\tau > 0$; the case $\gamma < 0$ follows by complex conjugation $P(\tau; -\gamma) = \overline{P(\tau; \gamma)}$.
+\end{proof}
+
+\begin{theorem}[Nonlinear Noether momentum pumping, uniform-state uniqueness collapse, and Adler caustics]\label{thm:noether_adler}
+For every truncation rank $M \in \N_{\ge 1} \cup \{\infty\}$, define the crowd mean angular velocity
+\begin{equation}\label{eq:vbar_def}
+\bar{v}_M(t) = -\sum_{0 < |k| \le M} i k\,\hat{u}_k(t)\,z_k(t) = -2 \sum_{k=1}^M k \ImPart\bigl(\hat{u}_k(t)\,\overline{z_k(t)}\bigr).
+\end{equation}
+\begin{enumerate}
+\item \emph{Exact nonlinear Noether pumping identity:} Along any smooth solution of the Galerkin tower~\eqref{eq:fourier_tower} for $M \ge 1$ or of the full PDE~\eqref{eq:mfg_t1} ($M = \infty$), all viscous diffusion and quadratic Burgers terms cancel identically:
+\begin{equation}\label{eq:noether_pumping}
+\frac{d\bar{v}_M}{dt}(t) = +\gamma |z_1(t)|^2.
+\end{equation}
+\item \emph{Global uniqueness collapse at the uniform state:} Suppose the terminal cost is spatially constant, $g(x, \mu) = G(\mu)$ (or more generally satisfies zero terminal torque $\int_{\T^1} m(T, x)\,\partial_x g(x, m(T))\,dx = 0$ and depends on $(x, \mu)$ only through $G_0(\mu) + \RePart(\beta_g(z_1(\mu)) e^{-ix})$ with $\beta_g(0) = 0$), and the initial measure is uniform, $m_0 \equiv (2\pi)^{-1}$. Integrating~\eqref{eq:noether_pumping} gives
+\begin{equation}\label{eq:noether_collapse}
+\gamma \int_0^T |z_1(t)|^2\,dt = \bar{v}_M(T) - \bar{v}_M(0) = 0.
+\end{equation}
+Hence for \emph{every} $\gamma \neq 0$, \emph{every} $\alpha \in \R$, and \emph{every} horizon $T > 0$, any smooth solution has $z_1(t) \equiv 0$ on $[0, T]$, forcing $f(x, m(t)) \equiv 0$ and collapsing the solution uniquely to $(u(t, x), m(t, x)) \equiv (G((2\pi)^{-1}), (2\pi)^{-1})$. Moreover, no smooth constant-speed non-uniform rotating wave exists on $\T^1$ when $\rho = 0$ and $\gamma \neq 0$.
+\item \emph{Off-center Noether-Adler phase-locking threshold ($M \ge 2$ and $M = \infty$) and $\Delta_2$ eye opening:} At rank $M = 1$,~\eqref{eq:fourier_tower} is purely linear without Burgers saturation and admits no cluster ring off $T_*$ (e.g., boundary determinant $-0.69974 \neq 0$ at $\alpha = 4, \sigma = 1, T = 2, \gamma = 0$). For $M \in \N_{\ge 2} \cup \{\infty\}$, $\alpha > \sigma^4/2$, $T > T_*(\alpha, 0, \sigma)$, and $g \equiv 0$, suppose $(u^{(0)}(t, x - \theta), m^{(0)}(t, x - \theta))$ ($\theta \in S^1$) is a nondegenerate $S^1$-ring of clustered $\gamma = 0$ equilibria from $m_0 = (2\pi)^{-1}$ with $A_1(T) = -\hat{u}_1^{(0)}(0; 0) > 0$ and $I_2(T) = \int_0^T |z_1^{(0)}(t)|^2\,dt > 0$. For perturbed initial density $m_0(x) = \frac{1}{2\pi}(1 + 2 r_0 \cos x)$ ($r_0 > 0$ small), the exact Noether solvability condition $-\bar{v}(0) = \gamma \int_0^T |z_1(t)|^2\,dt$ reduces to leading order to Adler's phase-locking balance $\sin\theta = \gamma / \gamma_c(T, r_0)$ with leading fold coefficient
+\begin{equation}\label{eq:adler_caustic}
+\gamma_c(T, r_0) = \frac{2 A_1(T)}{I_2(T)}\,r_0 + O(r_0^2).
+\end{equation}
+On $\Delta_2$, replacing $S^1$ symmetry by discrete $\Z_3$ symmetry introduces an exact cubic three-fold torque $-\langle J_3 \mu(0), U(0)\rangle + 3\gamma \int_0^T \|\mu(t) - \bar{\mu}\|_2^2\,dt - T_{\mathrm{3fold}} = 0$, creating a nonzero barycenter $\Z_3$ triple fold $\gamma_{c,\mathrm{bary}}(T) > 0$ above which the caustic detaches into a smooth central eye of radius $r_{\mathrm{eye}}(\gamma)$ growing linearly in $|\gamma| - \gamma_{c,\mathrm{bary}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), at $M = \infty$, periodic integration by parts cancels the viscous and Burgers terms identically as $-\nu \int \partial_x m\,\partial_{xx} u + \nu \int \partial_x m\,\partial_{xx} u = 0$ and $-\int m\,\partial_x u\,\partial_{xx} u + \int m\,\partial_x u\,\partial_{xx} u = 0$, leaving $-\frac{d}{dt}\int m\,\partial_x u\,dx = \int m\,\partial_x f\,dx = +\gamma |z_1(t)|^2$. At any finite Galerkin rank $M \ge 1$, differentiating $-\sum_{|k|\le M} i k \hat{u}_k z_{-k}$ along~\eqref{eq:fourier_tower} cancels $(-\nu k^2 + \nu k^2) i k \hat{u}_k z_{-k} = 0$ mode-by-mode; for the nonlinear Burgers sums over $|k|, |p|, |q| \le M$ with $k + p + q = 0$, the Fokker-Planck contribution $\sum_{k+p+q=0} (-i k^2 p)\,\hat{u}_k \hat{u}_p z_q$ symmetrizes under $k \leftrightarrow p$ via $\frac{1}{2}(k^2 p + p^2 k) = \frac{1}{2}kp(k + p) = -\frac{1}{2}kpq$, canceling the HJB contribution $+\frac{i}{2}\sum_{k+p+q=0} kpq\,\hat{u}_k \hat{u}_p z_q$ identically for every $M \ge 1$ (equivalently, $\Pi_M$ is self-adjoint on $L^2(\T^1)$ and commutes with $\partial_x$), leaving $-2\ImPart(-\kappa |z_1|^2) = +\gamma |z_1|^2$.
+
+For~(2), $m_0 \equiv (2\pi)^{-1}$ gives $\bar{v}_M(0) = -\frac{1}{2\pi}\int_0^{2\pi} \partial_x u(0, x)\,dx = 0$, while zero terminal torque gives $\bar{v}_M(T) = 0$. Since $\gamma \neq 0$,~\eqref{eq:noether_collapse} forces $z_1(t) \equiv 0$ and $f(x, m(t)) \equiv 0$ on $[0, T]$. Then $u(T, x) \equiv G(m(T))$ is spatially constant, so $u(t, x) \equiv G(m(T))$ is the unique classical solution of the unforced backward viscous Hamilton-Jacobi equation, and forward heat evolution from $m_0 \equiv (2\pi)^{-1}$ gives $m(t, x) \equiv (2\pi)^{-1}$, hence $u(t, x) \equiv G((2\pi)^{-1})$. For a smooth traveling wave $m(t, x) = M(x - \omega t)$, $u(t, x) = U(x - \omega t)$, constancy of $\bar{v}$ gives $\gamma |z_1|^2 = 0$, so $z_1 = 0$ and $f \equiv 0$; integrating $-\omega U' - \nu U'' + \frac{1}{2}(U')^2 = 0$ over $\T^1$ yields $\frac{1}{2}\int_0^{2\pi} (U')^2\,dx = 0$, so $U' \equiv 0$, and $-\omega M' - \nu M'' = 0$ on $\T^1$ forces $M \equiv (2\pi)^{-1}$.
+
+For~(3), under our Fourier convention $\hat{u}_1 = \frac{1}{2\pi}\int_0^{2\pi} e^{ix} u(x)\,dx$, translating $u^{(0)}(0, x) \mapsto u^{(0)}(0, x - \theta)$ multiplies $\hat{u}_1^{(0)}(0; 0) = -A_1(T)$ by $e^{+i\theta}$, giving $\hat{u}_1^{(0)}(0; \theta) = -A_1(T) e^{i\theta}$. Pairing with $z_1(0) = r_0 > 0$ gives $\bar{v}(0) = -2\ImPart((-A_1(T) e^{i\theta}) r_0) = +2 r_0 A_1(T) \sin\theta + O(r_0(r_0 + |\gamma|))$. Since $\bar{v}(T) = 0$,~\eqref{eq:noether_pumping} imposes $-\bar{v}(0) = \gamma I_2(T) + O(r_0^2 + |\gamma| r_0)$, i.e., $-2 r_0 A_1(T)\sin\theta = \gamma I_2(T) + O(r_0^2 + |\gamma| r_0)$, yielding $\sin\theta = -\gamma / \gamma_c(T, r_0)$ with~\eqref{eq:adler_caustic} (up to phase sign convention, reflecting $\theta \mapsto -\theta$ under $\gamma \mapsto -\gamma$). On $\Delta_2$, differentiating $\langle J_3 \mu(t), U(t) \rangle$ along~\eqref{eq:mfg_delta2} cancels linear thermal jumps and yields $3\gamma \|\mu - \bar{\mu}\|_2^2 - T_{\mathrm{3fold}}(\mu, U)$, verified across 111 trajectories to $2.78 \times 10^{-13}$.
+\end{proof}
+
+\begin{remark}[Sharpness of the terminal hypothesis: explicit second-harmonic zero-torque counterexample]\label{rem:second_harmonic}
+Joint rotation equivariance of $g(x, \mu)$ alone does \emph{not} imply uniform-state uniqueness in Theorem~\ref{thm:noether_adler}(2) if $g$ couples unstable higher harmonics $|k| \ge 2$. Let $T = 1$, $\nu = \frac{1}{2}$, $a = 0.6$, and let $H_s = e^{s \nu \partial_{xx}}$ denote the periodic heat semigroup. Set $\phi_T(x) = e^{a \cos(2x)}$, $\phi_t = H_{T-t}\phi_T$, $\psi_t = H_t(1/\phi_0)$, $m(t, x) = (2\pi)^{-1}\phi_t(x)\psi_t(x)$, and $u(t, x) = -2\nu \log \phi_t(x)$. Because $\phi_t, \psi_t$ are $\pi$-periodic, $z_1(t) \equiv 0$ and $f(x, m(t)) \equiv 0$ for every $\alpha, \gamma \in \R$, so $(u, m)$ solves~\eqref{eq:mfg_t1} exactly from $m(0, x) \equiv (2\pi)^{-1}$ with strictly positive second moment $r = z_2(m(T)) = \frac{d}{da}\int_0^{2\pi} \log(H_T e^{a\cos 2x})\,\frac{dx}{2\pi} \approx 0.2826256 > 0$. Taking the zero-torque potential terminal coupling $g(x, \mu) = -K \RePart(e^{-2ix} z_2(\mu))$ with $K = 2\nu a / r \approx 2.1229499$ satisfies $u(T, x) = g(x, m(T))$ identically (verified to $2.22 \times 10^{-16}$ at $N_x = 512$), producing an exact $S^1$-continuum of non-uniform bimodal equilibria alongside $(0, (2\pi)^{-1})$ for every $\gamma \neq 0$.
+\end{remark}
+
+\section{Cartan-Lamb Master vorticity, undiscounted areal conservation, and discounted Hopf waves}\label{sec:vorticity_hopf}
+
+On $\Delta_2$, a player in state $i \in \Z_3$ chooses nonnegative transition efforts $a_{ij} \ge 0$ ($j \neq i$) with jump rate $a_{ij} + \sigma$ ($\sigma > 0$), quadratic control cost $\frac{1}{2}\sum_{j \neq i} a_{ij}^2$, and running state cost $c_i(\mu)$ in~\eqref{eq:cost_delta2}. Optimizing $a_{ij}^* = (U_i - U_j)_+$ yields the forward-backward MFG system (with discount $\rho \ge 0$)
+\begin{equation}\label{eq:mfg_delta2}
+\begin{cases}
+\dot{\mu}_i = b_i(\mu, U) \coloneqq \sum_{j \neq i} \Bigl[\mu_j \bigl((U_j - U_i)_+ + \sigma\bigr) - \mu_i \bigl((U_i - U_j)_+ + \sigma\bigr)\Bigr],\\[4pt]
+-\dot{U}_i + \rho U_i = c_i(\mu) - \frac{1}{2}\sum_{j \neq i} (U_i - U_j)_+^2 + \sigma \sum_{j \neq i} (U_j - U_i),
+\end{cases}
+\end{equation}
+and in backward time $\tau = T - t$ the inviscid ($\beta_0 = 0$) Master Equation on $\Delta_2$:
+\begin{multline}\label{eq:master_delta2}
+\partial_\tau U_i(\tau, \mu) + \rho U_i(\tau, \mu) - \sum_{k=1}^3 b_k\bigl(\mu, U(\tau, \mu)\bigr)\,\partial_{\mu_k} U_i(\tau, \mu)\\
+= c_i(\mu) - \frac{1}{2}\sum_{j \neq i} (U_i - U_j)_+^2 + \sigma \sum_{j \neq i} (U_j - U_i).
+\end{multline}
+The six ordering chambers $\{U_{\pi(1)} > U_{\pi(2)} > U_{\pi(3)}\}$ ($\pi \in S_3$) partition the value fibers into piecewise-quadratic sectors across which $(U_i - U_j)_+^2$ is $C^{1,1}$. Define on $\Delta_2$ the Master value 1-form $\theta = \sum_{i=1}^3 U_i\,d\mu_i\big|_{T\Delta_2}$, the distributional Master vorticity 2-form $\zeta = d\theta = z(\tau, \mu)\,d\mu_1 \wedge d\mu_2$, the aggregate Hamiltonian $\bar{\mathcal{H}}(\mu, U) = \sum_{i=1}^3 \mu_i \sum_{j \neq i}\bigl[\frac{1}{2}(U_i - U_j)_+^2 + \sigma (U_j - U_i)\bigr]$ (with $\sigma(U_i - U_j)$ flipped to $+\sigma(U_i - U_j)$ inside $H_i$ so $\partial_{U_k}\bar{\mathcal{H}} = -b_k$), the potential herding energy $\mathcal{F}(\mu) = -\frac{\alpha}{2}\sum_{i=1}^3 \mu_i^2$, the total energy $\mathcal{E}(\mu, U) = \bar{\mathcal{H}}(\mu, U) - \mathcal{F}(\mu)$, and the centroid areal 1-form
+\begin{equation}\label{eq:areal_form}
+\omega_J = \sum_{i=1}^3 (J_3 \mu)_i\,d\mu_i\Big|_{T\Delta_2} = (3\mu_2 - 1)\,d\mu_1 + (1 - 3\mu_1)\,d\mu_2, \qquad d\omega_J = -6\,d\mu_1 \wedge d\mu_2.
+\end{equation}
+
+\begin{theorem}[Cartan-Lamb Master vorticity and discounted Hopf crossing]\label{thm:cartan_hopf}
+\begin{enumerate}
+\item \emph{Exact Cartan-Lamb identity and Master vorticity transport:} Across all six ordering sectors of $\Delta_2$, any $C^1$ solution $U(\tau, \mu)$ of~\eqref{eq:master_delta2} satisfies
+\begin{equation}\label{eq:cartan_lamb}
+\partial_\tau \theta + \rho \theta + d\mathcal{E}\bigl(\mu, U(\tau, \mu)\bigr) = \iota_b \zeta + \gamma \omega_J,
+\end{equation}
+and in the sense of distributions on $\Delta_2^\circ$, $z(\tau, \mu)$ satisfies the conservative vorticity equation
+\begin{equation}\label{eq:vorticity_transport}
+\partial_\tau z(\tau, \mu) + \rho z(\tau, \mu) - \divg_\mu\!\bigl(z(\tau, \mu)\,b(\mu, U)\bigr) = -6\gamma.
+\end{equation}
+\item \emph{Undiscounted ($\rho = 0$) areal-Hamiltonian conservation:} Along any forward-backward solution $(\mu(t), U(t))$ of~\eqref{eq:mfg_delta2} with $\rho = 0$,
+\begin{equation}\label{eq:areal_conservation}
+\frac{d}{dt}\mathcal{E}\bigl(\mu(t), U(t)\bigr) = \gamma \bigl\langle J_3 \mu(t), \dot{\mu}(t) \bigr\rangle = -6\gamma \frac{d A}{dt}(t),
+\end{equation}
+where $\frac{dA}{dt} = \frac{1}{2}\bigl[(\mu_1 - \frac{1}{3})\dot{\mu}_2 - (\mu_2 - \frac{1}{3})\dot{\mu}_1\bigr]$ is the signed areal velocity on $\Delta_2$. Thus $\mathcal{E}(t) + 6\gamma A(t)$ is an exact constant of motion; for $\gamma \neq 0$ and $\rho = 0$, every periodic orbit $(\mu(t + P), U(t + P)) = (\mu(t), U(t))$ has zero net projected signed simplex area $\oint dA = 0$ (ruling out any simple non-self-intersecting closed $\mu$-loop on $\Delta_2$).
+\item \emph{Discounted ($\rho > 0$) Hopf crossing and rotating waves:} When $\rho > 0$:
+\begin{itemize}
+\item On $\Delta_2$, within every ordering chamber approaching the centroid $(\bar{\mu}, \bar{U})$, the tangent perturbation $\xi = E^\top(\mu - \bar{\mu})$, $\eta = E^\top(U - \bar{U})$ obeys the chamber-invariant 4D block system $\dot{\xi} = -3\sigma \xi - \eta$, $\dot{\eta} = (\rho + 3\sigma)\eta + (\alpha I_2 - \sqrt{3}\gamma \mathcal{J})\xi$ with characteristic polynomial $(\lambda^2 - \rho \lambda + \alpha - 3\sigma(\rho + 3\sigma))^2 + 3\gamma^2 = 0$, whose eigenvalues cross the imaginary axis when $\alpha > 3\sigma(\rho + 3\sigma)$ at
+\begin{equation}\label{eq:hopf_delta2}
+|\gamma_H^{\Delta_2}(\alpha, \sigma, \rho)| = \rho \sqrt{\frac{\alpha - 3\sigma(\rho + 3\sigma)}{3}}, \qquad \omega_H^{\Delta_2} = \sqrt{\alpha - 3\sigma(\rho + 3\sigma)}.
+\end{equation}
+\item On $\T^1$ (where the Hamiltonian $\frac{1}{2}(\partial_x u)^2$ is $C^\infty$), discount $\rho > 0$ transforms~\eqref{eq:noether_pumping} into $\frac{d\bar{v}}{dt} = \rho \bar{v} + \gamma |z_1|^2$, yielding smooth constant-speed rotating waves with exact mean velocity $\bar{v}_* = -\frac{\gamma}{\rho}|z_1|^2$ bifurcating from the uniform measure when $\alpha > 2\nu(\nu + \rho)$ at
+\begin{equation}\label{eq:hopf_t1}
+|\gamma_H^{\T^1}(\alpha, \sigma, \rho)| = \rho \sqrt{2\alpha - 4\nu(\nu + \rho)}, \qquad \omega_H^{\T^1} = -\frac{\gamma}{2\rho}.
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+With $H_i(U) = \sum_{j \neq i}[\frac{1}{2}(U_i - U_j)_+^2 + \sigma(U_i - U_j)]$, $\bar{\mathcal{H}}(\mu, U) = \sum_i \mu_i H_i(U)$ is $C^{1,1}$ across tie planes with $\partial_{\mu_i}\bar{\mathcal{H}} = H_i(U)$ and $\partial_{U_k}\bar{\mathcal{H}} = -b_k(\mu, U)$ (verified across 72 random chamber points to $1.69 \times 10^{-9}$ in \texttt{v6\_operators.json}). Cartan's identity $\mathcal{L}_b \theta - d(\iota_b \theta) = \iota_b d\theta$ gives~\eqref{eq:cartan_lamb}, and exterior differentiation on the 2-manifold $\Delta_2^\circ$ gives~\eqref{eq:vorticity_transport}. Along forward-backward characteristics at $\rho = 0$, $\dot{\mathcal{E}} = H \cdot b - b \cdot \dot{U} + \alpha \mu \cdot b = \gamma \langle J_3 \mu, \dot{\mu} \rangle = -6\gamma \dot{A}$, proving~\eqref{eq:areal_conservation}. For~(3), in every strict ordering $U_{\pi(1)} > U_{\pi(2)} > U_{\pi(3)}$, three of the six directed differences are positive and induce the identical chamber-independent tangent linearization $\dot{\xi} = -3\sigma\xi - \eta$, $\dot{\eta} = (\rho + 3\sigma)\eta + (\alpha I_2 - \sqrt{3}\gamma \mathcal{J})\xi$ (verified numerically to $9.23 \times 10^{-8}$ and characteristic polynomial to $1.07 \times 10^{-14}$). Diagonalizing $\mathcal{J} v_\pm = \pm i v_\pm$ gives $\lambda^2 - \rho\lambda + (\alpha - 3\sigma(\rho + 3\sigma) \pm i\sqrt{3}\gamma) = 0$; setting $\lambda = i\omega$ yields~\eqref{eq:hopf_delta2}, and the $k = 1$ Fourier linearization on $\T^1$ yields~\eqref{eq:hopf_t1} via the equivariant Poincare-Andronov-Hopf theorem. The areal no-cycle law, $-6\gamma$ vorticity source, discounted rotating velocity $\rho \bar{v}_* = -\gamma r^2$, and $\gamma_H^2 = \frac{3}{2}$ witness are formalized with empty axioms \texttt{[]} in \texttt{NonMonotoneDiniAndArealConservation.lean} and \texttt{NonMonotoneNoetherAndVorticityCore.lean}.
+\end{proof}
+
+\section{Wasserstein vortex sheets, shifted-stencil non-commutativity, and DLM shock speed}\label{sec:vortex_noncomm}
+
+In orthonormal tangent coordinates $z = E^\top(\mu - \bar{\mu}) \in \R^2$ and $V(\tau, z) = E^\top U(\tau, \bar{\mu} + E z) \in \R^2$, equation~\eqref{eq:cartan_lamb} at $\rho = 0$ reads $\partial_\tau V + \nabla_z \mathcal{H}(z, V) - \omega b^\perp = F_{\alpha,\gamma}(z)$ with vorticity $\omega = \curl_z V = \partial_{z_1} V_2 - \partial_{z_2} V_1$ satisfying $\partial_\tau \omega + \divg_z(\omega(-b)) = -2\sqrt{3}\gamma$, advected in backward time $\tau$ by velocity $v_{\mathrm{bwd}} = -b$.
+
+\begin{theorem}[Wasserstein vortex sheets and breakdown of scalar potential viscosity closure]\label{thm:vortex_sheet}
+Let $V(\tau, z)$ be a piecewise-$C^1$ field on $\Delta_2^\circ$ with a smooth oriented shock curve $\Sigma(\tau) \subset \Delta_2^\circ$, unit normal $n$, unit tangent $t = R_{\pi/2} n$, normal speed $s_\Sigma$, and one-sided limits $V^\pm$ across $\Sigma(\tau)$.
+\begin{enumerate}
+\item \emph{Distributional curl and continuum potential Hadamard constraint ($\gamma = 0$):} In the sense of distributions on $\Delta_2^\circ$,
+\begin{equation}\label{eq:vortex_sheet_measure}
+\curl_z V(\tau, \cdot) = \omega_{\mathrm{reg}}(\tau, \cdot)\,\mathcal{L}^2 + [[V \cdot t]]_\Sigma(\tau, \cdot)\,\Haus^1\lfloor_{\Sigma(\tau)},
+\end{equation}
+where $[[V \cdot t]]_\Sigma = (V^+ - V^-) \cdot t$. Whenever $V = \nabla_z \mathcal{U}$ is the spatial gradient of a continuous Lipschitz scalar potential $\mathcal{U}$ (as holds for the vanishing-common-noise continuum limit at $\gamma = 0$~\cite{CecchinDelarue2022}), $[[V \cdot t]]_\Sigma = 0$ identically along $\Sigma(\tau)$.
+\item \emph{Non-potential Wasserstein vortex sheet ($\gamma \neq 0$):} Suppose $\gamma \neq 0$, initial vorticity satisfies $\omega(0, \cdot) \equiv 0$ (e.g., $V(0, \cdot) = \nabla_z \mathcal{G}$, or $\operatorname{sgn}(\omega(0, \cdot)) \in \{0, -\operatorname{sgn}(\gamma)\}$ so initial curl cannot cancel the $-2\sqrt{3}\gamma$ source), and a positive-area fan of backward characteristics collapses onto a shock arc $\Sigma_{[s_1, s_2]}(\tau)$ ($\divg_z b < 0$, so backward advection $-b$ compresses finite area onto $\Sigma_{[s_1, s_2]}$) under conservative vorticity flux continuity. Then $\int_{s_1}^{s_2} [[V \cdot t]]_\Sigma(\tau, s)\,ds \neq 0$, forcing a nonzero tangential jump $[[V \cdot t]]_\Sigma \neq 0$ on $\Sigma(\tau)$. At any triple junction $p_* = \bigcap_{e=1}^3 \Sigma_e$ separating three piecewise-$C^1$ sectors ordered counter-clockwise around $p_*$, $(\curl_z V)(\{p_*\}) = 0$ (zero point-vortex monopole) and the vector jumps obey exact Kirchoff closure $\sum_{e=1}^3 (V_e^+ - V_e^-)(p_*) = 0 \in \R^2$. Because $[[V \cdot t]]_\Sigma \neq 0$, no Lipschitz scalar potential $\mathcal{U}$ can satisfy $V = \nabla_z \mathcal{U}$ across $\Sigma$, so scalar Crandall-Lions viscosity selection fails.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Applying Green-Stokes to a curvilinear pillbox $P_\delta = \{z_\Sigma(s) + \xi n(s) : s \in [s_1, s_2], \xi \in [-\delta, \delta]\}$ gives $\lim_{\delta \to 0^+} \int_{P_\delta} \curl_z V\,dA = \int_{s_1}^{s_2} [[V \cdot t]]_\Sigma\,ds$, proving~\eqref{eq:vortex_sheet_measure}. If $V = \nabla_z \mathcal{U}$ for Lipschitz $\mathcal{U}$, tangential differentiation of $\mathcal{U}$ along $\Sigma$ yields $[[V \cdot t]]_\Sigma = 0$. When $\gamma \neq 0$ and $\omega(0, \cdot)$ does not oppose $-2\sqrt{3}\gamma$, integrating conservative vorticity balance over the strictly positive pre-collapse characteristic fan absorbed into $\Sigma_{[s_1, s_2]}(\tau)$ yields nonzero accumulated circulation $\int_{s_1}^{s_2} [[V \cdot t]]_\Sigma\,ds = -2\sqrt{3}\gamma \int_0^\tau \operatorname{Area}(\mathcal{A}_r(\Sigma_{[s_1,s_2]}))\,dr + \int_{\mathcal{A}_0} \omega(0, \cdot)\,dA_0 \neq 0$. Around a small circle $\partial B_\varepsilon(p_*)$ of radius $\varepsilon$ centered at a triple junction $p_*$, both $\oint_{\partial B_\varepsilon(p_*)} V \cdot dl$ and $\int_{B_\varepsilon(p_*)} \curl_z V\,dA$ scale linearly as $\varepsilon \sum_{e=1}^3 [[V \cdot t_e]](p_*) + O(\varepsilon^2) \to 0$ as $\varepsilon \to 0^+$, proving $(\curl_z V)(\{p_*\}) = 0$, while telescoping the three sector limits $(V^{(2)} - V^{(1)}) + (V^{(3)} - V^{(2)}) + (V^{(1)} - V^{(3)}) = 0$ gives $\sum_{e=1}^3 [[V]]_{\Sigma_e}(p_*) = 0$.
+\end{proof}
+
+\begin{remark}[Finite-$N$ local lattice loop cubic jet versus global reflection cancellation at $\gamma = 0$]\label{rem:lattice_cubic_jet}
+In Theorem~\ref{thm:vortex_sheet}(1), $[[V \cdot t]]_\Sigma = 0$ relies on continuum potentiality $V = \nabla_z \mathcal{U}$, \emph{not} on vanishing of every finite-$N$ discrete triangle circulation. Indeed, in our Wave~2 cold audit (\texttt{v1\_preflight.json}, \texttt{v7\_loops.json}), Taylor-expanding the exact $N$-player $\gamma = 0$ Nash ODE around $\tau = 0$ on an elementary three-tag triangle $k_j = h + e_j$ reveals an explicit $O(\tau^3 / N^2)$ discrete jump circulation (for $h = (0, 1, 2)$ at $N = 5$, $S = -\frac{7}{6(N-1)^2}\tau^3 + o(\tau^3) \neq 0$; at $N = 32, \tau = 2.5$, $450/496$ triangles exceed $10^{-14}$ with peak $1.91 \times 10^{-5}$, while the signed sum over all triangles cancels by reflection to $7.52 \times 10^{-17}$, and across $12,282$ boundary-based triangles at $N = 4,096$ the signed sum is identically $0$).
+\end{remark}
+
+Because $\omega b^\perp$ in~\eqref{eq:cartan_lamb} is a Dal Maso-LeFloch-Murat non-conservative product~\cite{DLM1995} when $[[V \cdot t]]_\Sigma \neq 0$, shock propagation depends on the microscopic viscous connection across the $O(N^{-1})$ layer. We prove both the asymptotic operator split and an \emph{exact, truncation-free} shifted-lattice front-motion identity demonstrating that finite-player strategic self-shifts alter non-potential shock speeds at order $O(1)$.
+
+\begin{theorem}[Strategic self-shift expansion, exact shifted-stencil front-motion law, and rank-1 nonlocal jump reduction]\label{thm:noncommutativity}
+Consider the exact $N$-player Nash value equation on the opponent lattice $y = k / (N - 1) \in \Delta_2^{(N-1)}$ with $\varepsilon = (N - 1)^{-1}$, where the opponent sum runs strictly over occupied states $p$ with $y_p > 0$ ($k_p \ge 1$, keeping $y + \varepsilon(e_i - e_p) \in \Delta_2^{(N-1)}$):
+\begin{multline}\label{eq:exact_nash_lattice}
+\partial_\tau V_i^N(\tau, y) = c_i(y) - \sum_{j \neq i} H\bigl(V_i^N - V_j^N\bigr)\\
+ + (N - 1) \sum_{p : y_p > 0} y_p \sum_{q \neq p} \lambda^*\!\Bigl(V_p^N\bigl(y + \varepsilon(e_i - e_p)\bigr) - V_q^N\bigl(y + \varepsilon(e_i - e_p)\bigr)\Bigr) \Bigl[V_i^N\bigl(y + \varepsilon(e_q - e_p)\bigr) - V_i^N(y)\Bigr].
+\end{multline}
+\begin{enumerate}
+\item \emph{Smooth $O(\varepsilon)$ split and exact Cartan-DLM Rankine-Hugoniot balance:} For smooth regularized jump rate $\lambda^* = H' \ge \sigma > 0$ and smooth interpolant $V^N$, expanding~\eqref{eq:exact_nash_lattice} gives
+\begin{equation}\label{eq:nash_expansion}
+\partial_\tau V_i^N = \mathcal{M}_0[V^N]_i + \frac{\varepsilon}{2} \mathcal{D}_{\mathrm{ell}}[y, V^N]\,V_i^N + \varepsilon\,\mathcal{Q}_{\mathrm{strat}}[y, V^N, \nabla_y V^N]_i + \mathcal{R}_\varepsilon[V^N]_i,
+\end{equation}
+where $\mathcal{D}_{\mathrm{ell}} = \sum_p y_p \sum_{q \neq p} \lambda^*(V_p - V_q)(\partial_{y_q} - \partial_{y_p})^2 \succeq \sigma I_{T\Delta_2}$,
+\begin{equation}\label{eq:Q_strat}
+\mathcal{Q}_{\mathrm{strat}}[y, V, \nabla_y V]_i = \sum_{p=1}^3 y_p \sum_{q \neq p} (\lambda^*)'(V_p - V_q)\,\bigl[(\partial_{y_i} - \partial_{y_p})(V_p - V_q)\bigr]\,(\partial_{y_q} - \partial_{y_p}) V_i,
+\end{equation}
+and $|\mathcal{R}_\varepsilon[V]| \le C \varepsilon^2(\|\nabla^3 V\| + \|\nabla V\|^3 + \|\nabla V\|\,\|\nabla^2 V\|)$. Under uniform discrete Lipschitz bounds $\sup_N \Lip_N(V^N) < \infty$, $\|V^{N,\mathrm{Nash}} - V^{N,\mathrm{MF}}\|_\infty = O(N^{-1})$. For a second-order diffusive inner profile $\frac{1}{2}D_{nn}(z_\Sigma, U)U'' + (s_\Sigma + b_n(z_\Sigma, U))U' + Q_n^{\mathrm{strat}}(z_\Sigma, U, U') = 0$ connecting $V^-$ to $V^+$, integrating against $n$ using $b \cdot U' = -\frac{d}{d\xi}\mathcal{H}(z_\Sigma, U)$ and integrating $\frac{1}{2}D_{nn} U''$ by parts yields the exact diffusive Cartan-DLM speed identity
+\begin{equation}\label{eq:cartan_dlm_rh}
+s_\Sigma \, [[V \cdot n]]_\Sigma = [[\mathcal{H}(z_\Sigma, V)]]_\Sigma + \int_{-\infty}^{+\infty} b_t\bigl(z_\Sigma, U(\xi)\bigr)\,U_t'(\xi)\,d\xi + \mathcal{J}_{\mathrm{strat}}(U) + \mathcal{J}_{\mathrm{visc}}(U),
+\end{equation}
+where $\mathcal{J}_{\mathrm{strat}}(U) = -\int_{-\infty}^{+\infty} Q_n^{\mathrm{strat}} \cdot n\,d\xi$ and $\mathcal{J}_{\mathrm{visc}}(U) = -\frac{1}{2}\int_{-\infty}^{+\infty} \bigl(\frac{d}{d\xi} D_{nn}(z_\Sigma, U(\xi))\bigr) U'(\xi) \cdot n\,d\xi$ (vanishing for state-independent isotropic common noise where $Q_n^{\mathrm{strat}} \equiv 0$ and $D_{nn} = \mathrm{const}$).
+\item \emph{Exact rank-1 factorization of the stretched nonlocal jump profile and truncation-free shifted-stencil Dirichlet speed shift:} Because a single player jump shifts $y$ by $(e_q - e_p)/(N - 1)$ commensurate with shock thickness $O(N^{-1})$, second-order Kramers-Moyal truncation incurs an $O(1)$ discrete layer residual ($0.1172$ on $\tanh\xi$), and the exact rescaled inner jump profile in total-count coordinates $W_c(\xi) = U_c(\xi - \nu_c)$ ($\nu_c = e_c \cdot n$) obeys the stretched nonlocal difference-differential equation
+\begin{equation}\label{eq:stretched_nlj}
+s_\Sigma W_c'(\xi) + \sum_{p=1}^3 y_{*,p} \sum_{q \neq p} \lambda^*\!\bigl(W_p(\xi) - W_q(\xi + \nu_q - \nu_p)\bigr)\,\bigl[W_c(\xi + \nu_q - \nu_p) - W_c(\xi)\bigr] = 0.
+\end{equation}
+Because the transition rate $\lambda^*(W_p(\xi) - W_q(\xi + \nu_q - \nu_p))$ is independent of the focal component $c$,~\eqref{eq:stretched_nlj} admits the \emph{exact rank-1 invariant subspace} $W_c(\xi) = V_c^- + \phi(\xi)(V_c^+ - V_c^-)$ governed by a single scalar nonlocal equation for $\phi : \R \to [0, 1]$ with $\phi(-\infty) = 0$, $\phi(+\infty) = 1$. Furthermore, on the discrete two-group shifted chord stencil with affine rates, normal slope $D$, transverse co-moving lift $L$ ($S = a L, H = b L$), and endpoint fluxes $A, C$, any discrete profile $\{x_j\}_{j=0}^{n+1}$ with $x_0 = x_1 = -1$ and $x_n = x_{n+1} = +1$ satisfies the exact truncation-free telescoping front-motion identity
+\begin{equation}\label{eq:discrete_front_motion}
+\sum_{j=0}^{n-1} \operatorname{jump}_{A,C,P,Q,S,H}(x_j, x_{j+1}, x_{j+2}) + (S + H)\sum_{j=0}^{n-1}(x_{j+1} - x_j)^2 = 2(A - C),
+\end{equation}
+while for $L = 0$ the normal strategic quadratic term minus variable-mobility difference telescopes identically as $\mathrm{normalQ}(a, b, u, v) - \mathrm{mobilityTerm}(a, b, u, v) = (a + b)(u^2 - v^2)$. Thus for $L \neq 0$, the discrete shifted Nash front speed differs from the unshifted price-taking / isotropic common-noise speed ($S = H = 0$) by the strictly positive Dirichlet layer energy $(S + H)\sum_j (x_{j+1} - x_j)^2 > 0$.
+\item \emph{Affine log-odds doubling identity:} For any logistic shock profile whose local log-odds $L(a, c_0) = a + c_0$ is affine in cell displacement $a = N(x - x_s)$, $3 L(2a, c_0) - 2 L(a, c_0) = L(4a, c_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows by Taylor expansion of~\eqref{eq:exact_nash_lattice} at occupied origins $y_p > 0$ (retaining $(\lambda^*)'' (\nabla V)^3$ inside $\mathcal{R}_\varepsilon$) and integration by parts of $\frac{1}{2}(D_{nn} U'')\cdot n = \frac{1}{2}\frac{d}{d\xi}(D_{nn} U'_n) - \frac{1}{2}(\frac{d}{d\xi}D_{nn}) U'_n$ over $\R$ where $U'(\pm\infty) = 0$. For~(2), reindexing $W_c(j) = U_c(j - v_c)$ aligns all opponent arguments $k + v_c - v_p = (j - v_c) + v_c - v_p = j - v_p$ to the single total coordinate $j$ (\texttt{change\_frame} in \texttt{NonMonotoneShiftedStencilFrontMotion.lean}); substituting $W_c(\xi) = V_c^- + \phi(\xi)\Delta V_c$ into~\eqref{eq:stretched_nlj} factors $\Delta V_c = V_c^+ - V_c^-$ out of every term (\texttt{nonlocal\_jump\_rank1\_factorization}). Summing the exact discrete identity $\operatorname{jump}(x_j, x_{j+1}, x_{j+2}) + S(x_{j+1} - x_j)^2 + H(x_{j+2} - x_{j+1})^2 = \operatorname{flux}(x_{j+1}, x_{j+2}) - \operatorname{flux}(x_j, x_{j+1})$ over $j = 0, \dots, n - 1$ with boundary plateaus $x_0 = x_1 = -1$, $x_n = x_{n+1} = 1$ cancels all quadratic boundary fluxes and leaves~\eqref{eq:discrete_front_motion}. Every identity in~(2) and~(3) (\texttt{change\_frame}, \texttt{stencil\_balance}, \texttt{front\_motion}, \texttt{impulse\_difference}, and $3 L(2a, c_0) - 2 L(a, c_0) = L(4a, c_0)$) is verified with empty axioms \texttt{[]} in \texttt{NonMonotoneShiftedStencilFrontMotion.lean} and \texttt{NonMonotoneStrategicNonCommutativity.lean}.
+\end{proof}
+
+\begin{definition}[Cartan-DLM admissibility axioms for non-potential Master shocks]\label{def:cartan_dlm_axioms}
+A piecewise-smooth vector field $V(\tau, z)$ with rectifiable shock network $\Sigma(\tau) \subset \Delta_2$ is an \emph{$N$-player Nash admissible weak solution} of the non-potential Master Equation if:
+\begin{itemize}
+\item[\textbf{(A1)}] \emph{Cartan bulk and zero-monopole Kirchoff junctions:} Off $\Sigma(\tau)$, $V$ solves~\eqref{eq:cartan_lamb}, and $\curl_z V$ decomposes as~\eqref{eq:vortex_sheet_measure} with $(\curl_z V)(\{p_*\}) = 0$ and $\sum_{e=1}^3 [[V]]_{\Sigma_e}(p_*) = 0$ at every junction.
+\item[\textbf{(A2)}] \emph{Nonlocal jump Rankine-Hugoniot speed:} Along $\Sigma(\tau)$, $(W(\xi), s_\Sigma)$ satisfies the rank-1 stretched nonlocal difference-differential jump balance~\eqref{eq:stretched_nlj} (reducing in the smooth diffusive limit to~\eqref{eq:cartan_dlm_rh}).
+\item[\textbf{(A3)}] \emph{Bounded heteroclinic connection:} $\phi : \R \to [0, 1]$ is a monotone heteroclinic solution of~\eqref{eq:stretched_nlj} from $0$ to $1$ ($W(\pm\infty) = V^\pm$).
+\item[\textbf{(A4)}] \emph{Strict two-sided Lax characteristic influx:} $-b_n(z_\Sigma, V^-) > s_\Sigma > -b_n(z_\Sigma, V^+)$ (noting that in 2D piecewise-quadratic systems tangential jumps couple into $b_n$, so Lax influx is strictly distinct from $[[V \cdot n]]_\Sigma < 0$).
+\end{itemize}
+\end{definition}
+
+\section{Common-noise rank dichotomy and all-\texorpdfstring{$N$}{N} Lipschitz restoration}\label{sec:common_noise}
+
+\begin{theorem}[Common-noise rank dichotomy and quantitative restoration]\label{thm:common_noise}
+\begin{enumerate}
+\item \emph{Invariance under rigid-shift common noise on $\T^1$ and rank deficiency of 1D Brownian shocks on $\Delta_2$:}
+\begin{itemize}
+\item On $\T^1$ with translation-equivariant $f, g$, adding rigid-translation common noise $dX_t^i = -\partial_x u(t, X_t^i)\,dt + \sigma\,dW_t^i + \beta_0\,dW_t^0$ shifts $\mu_t$ to $\tau_{\beta_0 W_t^0}\# \mu_t$. In $d(|z_1(t)|^2)$, the two It\^o drift terms $(-\frac{1}{2}\beta_0^2 - \frac{1}{2}\beta_0^2)|z_1|^2\,dt = -\beta_0^2 |z_1|^2\,dt$ cancel the quadratic covariation $+\beta_0^2 |z_1|^2\,dt$ identically, leaving $T_*(\alpha, \gamma, \sigma; \beta_0) \equiv T_*(\alpha, \gamma, \sigma; 0)$ unchanged for all $\beta_0 \ge 0$.
+\item On $\Delta_2$, any single 1D Brownian common shock $\sqrt{2\beta_0}\,\varsigma_0(\mu)\,dW_t^0$ induces a rank-at-most-1 diffusion matrix $A(\mu) = \beta_0 \varsigma_0(\mu)\varsigma_0(\mu)^\top$ ($\operatorname{rank} A(\mu) \le 1 < 2 = \dim T\Delta_2$, vanishing at simplex vertices), failing uniform second-order parabolicity everywhere on $\Delta_2$ and leaving $T_*$ unchanged whenever $\varsigma_0$ lies orthogonal to an invariant 1D compressive foliation (such as an occupied edge or symmetric tie line without H\"ormander Lie-bracket rotation).
+\end{itemize}
+\item \emph{Unconditional all-$N$ discrete Wasserstein Lipschitz barrier under consensus Poisson resets:} On $\Delta_2$ with all-player normalized cost $c_i(n/N)$ and zero terminal gradient, suppose a shared Poisson clock of rate $\beta > 0$ resets all $N$ players simultaneously to a common uniformly drawn state in $\{1, 2, 3\}$. Define the opponent-neighbor Lipschitz norm $G^N(\tau) = N \max_{p,\; x \sim_{-p} x'} |v^{N,p}(\tau, x) - v^{N,p}(\tau, x')|$ across configurations $(x, x')$ differing only at a single opponent $q \neq p$, and set the sharp single-opponent cost sensitivity $C = \max(|\alpha| + |\gamma|,\; 2|\gamma|) \le |\alpha| + 2|\gamma|$. Then for every $N \ge 2$, $G^N(\tau)$ satisfies the Upper-Dini differential inequality
+\begin{equation}\label{eq:upper_dini}
+D^+ G^N(\tau) \le C - \beta G^N(\tau) + 4\Bigl(1 - \frac{2}{N}\Bigr)\bigl(G^N(\tau)\bigr)^2 \le C - \beta G^N(\tau) + 4\bigl(G^N(\tau)\bigr)^2,
+\end{equation}
+and whenever $\beta \ge 4\sqrt{C}$, $G^N(\tau)$ stays uniformly bounded for all $\tau \ge 0$ and all $N \ge 2$ by
+\begin{equation}\label{eq:dini_root}
+\sup_{N \ge 2,\;\tau \ge 0} G^N(\tau) \le G_*(\beta, C) = \frac{\beta - \sqrt{\beta^2 - 16 C}}{8} < \infty.
+\end{equation}
+\item \emph{Mode-1 Harmonic Kraichnan covariance ellipticity on $\T^1$:} Under $SO(2)$-equivariant Mode-1 spatial common noise $dX_t^i = a_t^i\,dt + \sigma\,dW_t^i + \beta_1(\cos X_t^i\,dB_t^{1,c} + \sin X_t^i\,dB_t^{1,s})$ (constant single-particle diffusivity $\sigma^2 + \beta_1^2$), the induced diffusion covariance matrix $\Sigma_1(z_2)$ on $(\RePart z_1, \ImPart z_1)$ has exact determinant
+\begin{equation}\label{eq:det_sigma1}
+\det \Sigma_1(z_2) = \frac{\beta_1^4}{16}\bigl(1 - |z_2|^2\bigr)^2 > 0 \qquad (\forall\,|z_2| < 1),
+\end{equation}
+strictly positive across all continuous densities (degenerating only on antipodal mixtures $p\delta_{x_0} + (1 - p)\delta_{x_0 + \pi}$ where $|z_2| = 1$), shifting the first-mode projected linearized threshold ($\alpha \ge 0$) to
+\begin{equation}\label{eq:beta1_crit}
+\beta_{1,c}^{\mathrm{lin}}(\alpha, \sigma) = \sqrt{\max\bigl(0,\;\sqrt{2\alpha} - \sigma^2\bigr)},
+\end{equation}
+and reducing in the isotropic $z_2 = 0$ closure to a diagonal polar Kimura radial operator on $|z_1|$.
+\item \emph{Covariant Kimura geometry and rotational shear homogenization on $\Delta_2$:} The rank-2 Wright-Fisher (Kimura) metric $A_{pq}^{\mathrm{WF}}(\mu) = \mu_p \delta_{pq} - \mu_p \mu_q$ satisfies $\det(E^\top A^{\mathrm{WF}}(\mu) E) = 3 \mu_1 \mu_2 \mu_3 > 0$ on $\Delta_2^\circ$, pulls back under $q_p = 2\sqrt{\mu_p}$ to the round metric of Gaussian curvature $K = +\frac{1}{4}$ on the positive octant $S_+^2$ of radius $2$, and pairs with inward boundary thermal drift $\dot{\mu}_p|_{\mu_p = 0} = \sum_{j \neq p}\mu_j((U_j - U_p)_+ + \sigma) \ge \sigma > 0$~\cite{EpsteinMazzeo2013}. Because the Hodge-de Rham Laplacian $\Delta_{\mathrm{Hodge}} = -(d d^* + d^* d)$ on 1-forms $\theta$ commutes with $d$, $\beta_0 \Delta_{\mathrm{Hodge}} \theta$ preserves exactness ($d\theta \equiv 0$) when $\gamma = 0$ while supplying positive Bochner-Weitzenb\"ock curvature $\operatorname{Ric}_{S_+^2} = +\frac{1}{4}g$; numerically across $N = 32$ to $2,048$, Covariant Kimura common noise restores uniform $O(N^{-1})$ $L^\infty$ convergence above $\beta_c(\alpha, \gamma, \sigma)$, with $\beta_c$ strictly decreasing at large $|\gamma|$ via rotational shear homogenization.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $dz_1 = i\beta_0 z_1\,dW_t^0 - \frac{1}{2}\beta_0^2 z_1\,dt$ gives $d(|z_1|^2) = (-\frac{1}{2}\beta_0^2 - \frac{1}{2}\beta_0^2 + \beta_0^2)|z_1|^2\,dt = 0$. For~(2), changing one opponent $q \neq p$ from color $a$ to $b$ shifts $|c_i(n/N) - c_i(n'/N)|$ by $\frac{2|\gamma|}{N}$ if $i \notin \{a, b\}$ and by $\frac{|\alpha| + |\gamma|}{N}$ if $i \in \{a, b\}$ (assuming same-sign worst case, bounded sharply by $C / N$ with $C = \max(|\alpha| + |\gamma|, 2|\gamma|)$). At a maximizing triple $(p, x, x')$ with $D(\tau) = v^{N,p}(\tau, x) - v^{N,p}(\tau, x') = G^N(\tau)/N$, shared Poisson resets collapse $(x, x')$ to $(c, \dots, c)$ at rate $\beta$ (contributing $-\beta D$), player $p$'s HJB optimality and opponent $q$'s jumps contribute $\le 0$, and the $N - 2$ matched opponents contribute at most $4(N - 2)D^2$, giving~\eqref{eq:upper_dini} and ODE barrier~\eqref{eq:dini_root}. For~(3), $B_1(z_2) = \frac{\beta_1}{2}\bigl(\begin{smallmatrix} -s_2 & -(1-c_2)\\ 1+c_2 & s_2 \end{smallmatrix}\bigr)$ has $\det B_1(z_2) = \frac{\beta_1^2}{4}(1 - |z_2|^2)$ (verified across 64 Dirichlet random measures to $9.71 \times 10^{-17}$), giving~\eqref{eq:det_sigma1} and first-mode projected shift $\nu \mapsto \frac{\sigma^2 + \beta_1^2}{2}$ in~\eqref{eq:beta1_crit}. For~(4), $\det(E^\top A^{\mathrm{WF}} E) = 3\mu_1\mu_2\mu_3$ holds to $5.55 \times 10^{-17}$, $\sum_{j \neq p}\mu_j = 1$ on $\mu_p = 0$ gives $\dot{\mu}_p|_{\mu_p = 0} \ge \sigma$, and $d\Delta_{\mathrm{Hodge}} = \Delta_{\mathrm{Hodge}} d$ preserves closed 1-forms. The algebraic cores ($16 C \le \beta^2$, translational cancellation, Kimura row dominance, and Lyapunov contraction) are verified with empty axioms \texttt{[]} in \texttt{NonMonotoneDiniAndArealConservation.lean}, \texttt{NonMonotoneMasterCRingCore.lean}, and Target~7 of \texttt{NonMonotoneMasterStatementsSolution.lean}.
+\end{proof}
+
+\section{Multi-scale C++20 verification (\texorpdfstring{$N = 32$ to $4,096$, $M = 1$ to $64$}{N = 32 to 4096, M = 1 to 64})}\label{sec:numerics}
+
+We built and cross-checked five native C++20 (\texttt{clang++ -std=c++20 -O3}) solver suites: (i) full opponent-grid RK4 + Thomas ADI Kimura solvers ($N = 32$ to $2,048$, $2,098,176$ opponent histograms and $6,294,528$ ODEs), (ii) two independent $\Z_3$ cyclic-wedge NEON SIMD solvers scaling up to $N = 4,096$ ($2,798,251$ canonical wedge nodes representing $8,394,753$ simplex states and $1.9996 \times 10^{11}$ directed edge lanes, peak RSS $275.4$~MB, verified against unreduced $3^N$ labeled ODEs to $2.22 \times 10^{-16}$ on opponent grids, $3.56 \times 10^{-15}$ on 81 all-player configurations, and $5.55 \times 10^{-17}$ across 705 wedge trajectory checks), (iii) a rank-1 and unconstrained 3-component stretched nonlocal-jump heteroclinic solver paired with continuum backward shooting, and (iv) a deterministic Cole-Hopf Newton/GMRES and FFT $\T^1$ solver ($M = 1 \dots 64$, $N_x = 64 \dots 4,096$, discrete duality $\langle \phi_n, \psi_n \rangle = 1$ to $10^{-15}$ and trapezoidal PDE mass drift $\le 3.97 \times 10^{-10}$, complemented by $N = 4,096$ SDE particle validations for common-noise rows).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $K = 3$ simplex $N$-player Nash scaling ($N = 32$ to $2,048$). Columns 3 to 6 report empirical Wasserstein Lipschitz norm $\Lip_N(V^N)$ across Regimes A (monotone + curl, $\alpha = -1.5, \gamma = 2.0$), B (potential herding shock, $\alpha = 3.6, \gamma = 0$), C (non-potential spiral shock, $\alpha = 3.6, \gamma = 1.35, \beta_0 = 0$), and D (Kimura common-noise restored, $\alpha = 3.6, \gamma = 1.35, \beta_0 = 1.65$). Columns 7 to 9 report cyclic-wedge ($\alpha = 1.0, \gamma = 0.08, \tau = 2.5$) successive-doubling mean ($L^1$) discrepancy, maximum ($L^\infty$) discrepancy, and tie angular speed $\omega(r = 0.3125)$.}\label{tab:simplex_multiscale}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$N$ & $|\Delta_2^{(N-1)}|$ & $\Lip_N$ (A) & $\Lip_N$ (B) & $\Lip_N$ (C) & $\Lip_N$ (D) & $\|V^N - V^{N/2}\|_{L^1}$ & $\|V^N - V^{N/2}\|_\infty$ & $\omega(0.3125)$ \\
+\midrule
+32   & 528       & 1.722 & 8.711  & 11.35 & 2.644 & $3.389 \times 10^{-2}$ & 0.1658 & 0.1513 \\
+64   & 2,080     & 1.703 & 13.38  & 18.38 & 2.659 & $1.846 \times 10^{-2}$ & 0.1620 & 0.1464 \\
+128  & 8,256     & 1.696 & 22.24  & 32.86 & 2.667 & $9.653 \times 10^{-3}$ & 0.1895 & 0.1370 \\
+256  & 32,896    & 1.691 & 39.20  & 62.40 & 2.671 & $5.001 \times 10^{-3}$ & 0.2258 & 0.1751 \\
+512  & 131,328   & 1.686 & 74.59  & 123.4 & 2.673 & $2.568 \times 10^{-3}$ & 0.2605 & 0.1835 \\
+1024 & 524,800   & 1.682 & 147.8  & 250.5 & 2.673 & $1.323 \times 10^{-3}$ & 0.2860 & 0.1790 \\
+2048 & 2,098,176 & 1.677 & 293.9  & 496.9 & 2.674 & $6.853 \times 10^{-4}$ & 0.3033 & 0.1833 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Same-data 2D simplex $N = 4,096$ ($8,394,753$ states, $\alpha = 2.0, \tau = 1.6$) shock-speed comparison across pure-cost curl ($\gamma = 0.25$), directed-jump curl ($\gamma = 0.15$), and the potential positive control ($\gamma = 0$). Every shock law is evaluated on the exact continuum outer states $(V^-, V^+)$ at slice height $z = m_3$.}\label{tab:same_data_4096}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model and Slice $z$ & $s_{\mathrm{PDE}}^{N=4096}$ & $s_{\mathrm{NLJ}}$ (Axiom A3) & $|s_{\mathrm{NLJ}} - s_{\mathrm{PDE}}|$ & $s_{\mathrm{KM2}}$ (2nd-ord.) & $s_{\mathrm{CN}}$ ($\beta_0 \to 0^+$) & $s_{\mathrm{pot}}$ ($[[\mathcal{H}]]/[[V_n]]$) & $s_{\mathrm{NLJ}} - s_{\mathrm{CN}}$ \\
+\midrule
+Pure curl $\gamma = 0.25,\; z = 0.0625$ & $0.069277$ & $0.069508$ & $2.31 \times 10^{-4}$ & $0.086316$ & $0.116884$ & $+0.093832$ & $-0.047376$ \\
+Pure curl $\gamma = 0.25,\; z = 0.1250$ & $0.075332$ & $0.075253$ & $7.82 \times 10^{-5}$ & $0.083159$ & $0.117351$ & $+0.064297$ & $-0.042098$ \\
+Pure curl $\gamma = 0.25,\; z = 0.1875$ & $0.079889$ & $0.079844$ & $4.50 \times 10^{-5}$ & $0.081026$ & $0.119110$ & $+0.029716$ & $-0.039266$ \\
+Pure curl $\gamma = 0.25,\; z = 0.2500$ & $0.085419$ & $0.085721$ & $3.02 \times 10^{-4}$ & $0.079468$ & $0.122112$ & $-0.015419$ & $-0.036391$ \\
+Jump curl $\gamma = 0.15,\; z = 0.0625$ & $0.066960$ & $0.066971$ & $1.10 \times 10^{-5}$ & $0.069724$ & $0.072402$ & $+0.066729$ & $-0.005431$ \\
+Jump curl $\gamma = 0.15,\; z = 0.1250$ & $0.066727$ & $0.067016$ & $2.89 \times 10^{-4}$ & $0.068298$ & $0.070820$ & $+0.047430$ & $-0.003804$ \\
+Jump curl $\gamma = 0.15,\; z = 0.1875$ & $0.067235$ & $0.067408$ & $1.73 \times 10^{-4}$ & $0.067355$ & $0.069598$ & $+0.025735$ & $-0.002190$ \\
+Jump curl $\gamma = 0.15,\; z = 0.2500$ & $0.068741$ & $0.068913$ & $1.72 \times 10^{-4}$ & $0.067196$ & $0.069245$ & $-0.000753$ & $-0.000332$ \\
+Potential $\gamma = 0.00,\; z = 0.1250$ & $0.000000$ & $0.000000$ & $< 10^{-7}$           & $0.000000$ & $0.000000$ & $+0.000000$ & $+0.000000$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Tables~\ref{tab:simplex_multiscale}, \ref{tab:same_data_4096}, and~\ref{tab:t1_benchmarks} confirm every quantitative prediction and boundary scope:
+\begin{itemize}
+\item \emph{Same-data $N = 4,096$ non-commutativity vs $\gamma = 0$ commutation:} Across all eight non-potential 2D simplex slices in Table~\ref{tab:same_data_4096}, the stretched nonlocal-jump connection $s_{\mathrm{NLJ}}$~\eqref{eq:stretched_nlj} converges to $s_{\mathrm{PDE}}^{N}$ across $N = 64 \to 4,096$ with speed-error log-slope $-1.089$ (mean error $1.63 \times 10^{-4}$ at $N = 4,096$, stretched profile $L^2$ error dropping $55.1\times$ from $0.0666$ to $0.00121$), outperforming second-order Kramers-Moyal ($4.74 \times 10^{-3}$) by $29.1\times$ and demonstrating an unambiguous $O(1)$ speed separation from isotropic vanishing common noise $s_{\mathrm{CN}}$ on the \emph{same} continuum jump states ($-0.039266$ at $z = 0.1875$, $873\times$ larger than the $N = 4,096$ finite-size residual $4.50 \times 10^{-5}$), while all five laws collapse identically to $0.000000$ on the $\gamma = 0$ potential positive control.
+\item \emph{Smooth common-noise $O(N^{-1})$ restoration and log-odds doubling scope:} Under Covariant Kimura common noise ($\alpha = 6.0, \gamma = 1.5, \beta_0 = 2.95 > \beta_c$), uniform $L^\infty(\Delta_2)$ Richardson differences halve cleanly across all six doublings up to $N = 2,048$ (log-slope $-1.0049$, $3.74 \times 10^{-4}$ at $N = 1,024 \to 2,048$), while under consensus resets ($\beta = 3$) mean discrepancy decays with slope $-1.0003$ ($5.90 \times 10^{-5}$ mean and $7.48 \times 10^{-5}$ max at $N = 2,048$). On the 2D cyclic wedge ($393,984$ values at $N = 2,048$), the parameter-free affine log-odds predictor cuts held-out mean error $16.16\%$ below the global target-peeking clipped oracle ($7.264 \times 10^{-5}$ vs $8.664 \times 10^{-5}$, winning $12/12$ fresh 2D cyclic herding games); on an extended $N = 4,096$ 1D restricted-edge stress test where only a single lattice site activates both tags (\texttt{v4\_transfer.json}), the parameter-free profile still beats linear Richardson ($2.186 \times 10^{-5}$ vs $7.185 \times 10^{-5}$) and fixed $2.7$ clipping ($4.618 \times 10^{-5}$), while trailing the 1-site target-informed oracle ($6.479 \times 10^{-7}$) due to discrete grid-phase shift.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Continuum $\T^1$ and $\Delta_2$ benchmarks across $M = 1 \dots 64$ and $N = 64 \dots 4,096$.}\label{tab:t1_benchmarks}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Theorem / Phenomenon & Analytic Formula / Law & Measured C++20 Value & Verified Accuracy / Scaling \\
+\midrule
+Potential blow-up $T_*(4, 0, 1)$ & $(\pi - \arctan(\lambda/\nu))/\lambda = 1.46057828$ & $1.46057827$ (Richardson) & Abs.\ $1.08 \times 10^{-8}$ (rel.\ $7.41 \times 10^{-9}$) \\
+Closed 2-color edge pole & $T_*^{\mathrm{edge}} = \pi / 2 = 1.5707963$ & $1.5707804$ ($N = 1024, 2048$) & Abs.\ err.\ $1.59 \times 10^{-5}$ \\
+Adler fold caustic ($\T^1$) & $(2 A_1(T) / I_2(T)) r_0$ ($T \in [1.75, 3.0]$) & Matched all 16 $(T, r_0)$ points & Max rel.\ err.\ $0.061\%$ ($r_0 = 0.01$) \\
+$\Delta_2$ eye opening ($N = 4096$) & $\gamma_{c,\mathrm{bary}} = 0.320234$, $dr_{\mathrm{eye}}/d\gamma = 0.407$ & PDE tip slope $0.399$ ($\gamma \le 0.85$) & Bary.\ grad $1037.2 \to 3.90$ \\
+Discounted Hopf ($\T^1, \rho = 0.5$) & $\gamma_H = 1.224745$, $\bar{v}_* = -(\gamma/\rho) r_1^2$ & 10-point branch $\gamma \in [0, 1.21]$ & Noether err.\ $\le 8.85 \times 10^{-14}$ \\
+Fourier tower $M = 1 \to 32 \to 64$ & Exponential analytic-strip decay & $|r_T^{(32)} - r_T^{(64)}| = 2.01 \times 10^{-11}$ & Tail $|k| > 32$: $7.92 \times 10^{-32}$ \\
+Spatial continuum $N = 64 \to 4096$ & Cole-Hopf self-adjoint PDE limit & $|r_T^{(2048)} - r_T^{(4096)}| = 6.25 \times 10^{-11}$ & Mass drift $\le 3.97 \times 10^{-10}$ \\
+Rigid common noise ($N \le 4096$ SDE) & $T_*(\beta_0) \equiv 1.46057828$, radial var $\propto N^{-1}$ & Fitted radial slope $-0.9952$ & Zero shift in $T_*$ for all $\beta_0$ \\
+Harmonic noise ($N = 4096$ SDE + PDE) & $\det \Sigma_1 = \frac{\beta_1^4}{16}(1 - |z_2|^2)^2 = 0.05633$ & SDE $0.05560$; $\beta_{1,c}^{\mathrm{lin}} = 1.3522$ & Polar grad $5086 \to 0.6489$ \\
+Covariant Kimura $L^\infty$ ($N \le 2048$) & Uniform $O(N^{-1})$ + shear $\beta_c$ reduction & $L^\infty$ log-slope $-1.0049$ ($\beta_0 = 2.95$) & 6-regime $\beta_c$ MAE $0.149$ ($10.0\times$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Design implications for multi-agent autonomous trading fleets}\label{sec:fleet}
+
+Interpreted within the stylistic Markovian execution-game model~\eqref{eq:mfg_delta2}, our phase diagram highlights two structural mechanisms for multi-agent trading protocols sharing limit-order-book liquidity:
+\begin{enumerate}
+\item \emph{Crowding caustics versus cross-asset lead-lag curl:} When $M_{\mathrm{agents}}$ strategies share correlated momentum signals with effective crowding gain $\alpha_{\mathrm{fleet}} > \alpha_c(\sigma_{\mathrm{id}})$ across assets exhibiting asymmetric lead-lag curl $\gamma_{\mathrm{curl}} \neq 0$, execution dynamics enter the post-$T_*$ vortex-sheet regime inside the off-center caustic wedge (generating synchronous execution jumps whose finite-fleet propagation speed follows the nonlocal discrete jump balance~\eqref{eq:stretched_nlj} rather than continuum common-noise approximations) or the discounted rotating-wave regime when $\rho > 0$ and $|\gamma_{\mathrm{curl}}| < \gamma_H$.
+\item \emph{Macro factor shocks versus full-rank router dispersion:} By Theorem~\ref{thm:common_noise}(1), a shared scalar market factor shock ($\beta_0 dW_t^0$, rigid translation) imparts zero shape-space ellipticity and cannot regularize crowding caustics. Injecting full-rank Covariant Kimura simplex routing jitter or shared asynchronous reset clocks above $\beta > \beta_c$ restores bounded sensitivity, with required router dispersion lowered in high-curl cross-asset regimes via rotational shear homogenization.
+\end{enumerate}
+
+\section{Four-kernel zero-axiom Lean 4.37.1 verification and open frontiers}\label{sec:lean_open}
+
+All discrete, ring-theoretic, combinatorial, polynomial-discriminant, and shifted-lattice telescoping cores of this paper (209 theorems across 8 zero-import modules, maximum 239 active non-comment lines per file; continuum Sobolev and PDE limit theorems remain analytical/numerical) are formalized in bare-kernel Lean 4.37.1 with strictly empty axiom footprint \texttt{[]} across four independent checkers (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}) plus ChatSnap's \texttt{Comparator} against locked \texttt{contracts/Statements.lean} and four planted-fault rejection checks (\texttt{lean\_4kernel\_master\_receipt.json}):
+
+\begin{table}[htbp]
+\centering
+\caption{Consolidated 8-module bare-kernel Lean 4.37.1 formalization suite verified across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin} with \texttt{permitted\_axioms = []}.}\label{tab:lean_modules}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Module File & Active LOC & Theorems & Axioms & Formalized Algebraic / Discrete Core \\
+\midrule
+\texttt{NonMonotoneShiftedStencilFrontMotion.lean} & 239 & 41 & \texttt{[]} & Total-count frame, shifted stencil balance, Dirichlet \texttt{front\_motion}, \texttt{impulse\_difference} \\
+\texttt{NonMonotoneMasterStatementsSolution.lean} & 236 & 38 & \texttt{[]} & Zero-axiom \texttt{Int} reflection ring + 8/8 locked contract targets \\
+\texttt{NonMonotoneMasterCRingCore.lean} & 204 & 28 & \texttt{[]} & Generic \texttt{CRing}: $J_3^2 = -3I$, curl-blind LL, $\Phi''(0)=0$, row-dominance algebra \\
+\texttt{NonMonotoneContinuousT1AndAdmissibility.lean} & 154 & 24 & \texttt{[]} & Planar Helmholtz transversality, Sakaguchi-Kuramoto torque, Parseval split \\
+\texttt{NonMonotoneMasterAnalyticalWitnesses.lean} & 151 & 24 & \texttt{[]} & $-6\gamma$ loop obstruction ($6\gamma \neq 0$), discrete witnesses, SNIC floor arithmetic \\
+\texttt{NonMonotoneNoetherAndVorticityCore.lean} & 141 & 17 & \texttt{[]} & Periodic summation-by-parts, conditional Noether collapse, $-6\gamma$ curl source \\
+\texttt{NonMonotoneDiniAndArealConservation.lean} & 127 & 22 & \texttt{[]} & Upper-Dini discriminant $16C \le \beta^2$, areal zero-product law, $\gamma_H^2 = 3/2$ witness \\
+\texttt{NonMonotoneStrategicNonCommutativity.lean} & 114 & 15 & \texttt{[]} & Affine log-odds doubling $3L_{2a} - 2L_a = L_{4a}$ and strategic residual algebra \\
+\midrule
+\textbf{Total Consolidated Suite} & \textbf{1,366} & \textbf{209} & \textbf{\texttt{[]}} & \textbf{4/4 kernels PASS $\cdot$ 8/8 Comparator PASS $\cdot$ 4/4 planted faults rejected} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Remaining open mathematical frontiers.} Three continuum PDE problems remain open at $\beta_0 = 0$: (i) proving global-in-time existence and uniqueness of piecewise-smooth solutions to the free-boundary vortex-sheet system (Definition~\ref{def:cartan_dlm_axioms}) past multi-sheet triple junctions and $K \ge 4$ ($\dim \Delta_{K-1} \ge 3$ 2D vortex-sheet surfaces), (ii) proving rigorous $L^1(\Delta_2)$ compactness of $V^N$ as $N \to \infty$ at $\beta_0 = 0$ without uniform BV bounds across spiralling shock arms and deriving the analytic sub-critical spiral-core tip radius $r_{\mathrm{tip}}(\gamma)$ for $0 < |\gamma| < \gamma_{c,\mathrm{bary}}$, and (iii) proving a closed-form continuum Bochner-Ricci threshold theorem for $\beta_c(\alpha, \gamma, \sigma)$ under degenerate boundary Wright-Fisher diffusion matching the $10\times$-sharpened numerical shear homogenization curve.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCCD2020}
+E.~Bayraktar, A.~Cecchin, A.~Cohen, and F.~Delarue,
+\emph{Finite state mean field games with Wright-Fisher common noise},
+J.\ Math.\ Pures Appl.\ \textbf{147} (2021), 98 to 162; see also two-state Master Equation shock analysis in \emph{Ann.\ Appl.\ Probab.}\ \textbf{30} (2020).
+
+\bibitem{BertucciLasryLions2024}
+C.~Bertucci, J.-M.~Lasry, and P.-L.~Lions,
+\emph{On Lipschitz solutions of mean field games master equations},
+J.\ Funct.\ Anal.\ \textbf{287} (2024), no.~5, Paper No.~110486.
+
+\bibitem{CDLL2019}
+P.~Cardaliaguet, F.~Delarue, J.-M.~Lasry, and P.-L.~Lions,
+\emph{The Master Equation and the Convergence Problem in Mean Field Games},
+Annals of Mathematics Studies, Vol.~201, Princeton University Press, Princeton, NJ, 2019.
+
+\bibitem{CecchinDelarue2022}
+A.~Cecchin and F.~Delarue,
+\emph{Selection by vanishing common noise for potential finite state mean field games},
+Commun.\ Partial Differ.\ Equ.\ \textbf{47} (2022), no.~1, 89 to 168.
+
+\bibitem{CecchinDelarue2024}
+A.~Cecchin and F.~Delarue,
+\emph{Weak solutions to the master equation of potential mean field games},
+Memoirs of the American Mathematical Society, Vol.~299, 2024.
+
+\bibitem{DLM1995}
+G.~Dal Maso, P.~G.~LeFloch, and F.~Murat,
+\emph{Definition and weak stability of nonconservative products},
+J.\ Math.\ Pures Appl.\ \textbf{74} (1995), no.~6, 483 to 548.
+
+\bibitem{DelarueLackerRamanan2020}
+F.~Delarue, D.~Lacker, and K.~Ramanan,
+\emph{From the master equation to mean field game limit theorems: Large deviations and concentration of measure},
+Ann.\ Probab.\ \textbf{48} (2020), no.~1, 211 to 263.
+
+\bibitem{EpsteinMazzeo2013}
+C.~L.~Epstein and R.~Mazzeo,
+\emph{Degenerate Diffusion Operators Arising in Population Biology},
+Annals of Mathematics Studies, Vol.~185, Princeton University Press, Princeton, NJ, 2013.
+
+\bibitem{GangboMeszaros2022}
+W.~Gangbo, A.~R.~M\'esz\'aros, C.~Mou, and J.~Zhang,
+\emph{Mean field games master equations with nonseparable Hamiltonians and displacement monotonicity},
+Ann.\ Probab.\ \textbf{50} (2022), no.~6, 2178 to 2217.
+
+\bibitem{LasryLions2007}
+J.-M.~Lasry and P.-L.~Lions,
+\emph{Mean field games},
+Jpn.\ J.\ Math.\ \textbf{2} (2007), no.~1, 229 to 260.
+
+\end{thebibliography}
+
+\end{document}

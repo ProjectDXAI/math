@@ -1,0 +1,369 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,
+  pdftitle={Higher-Dimensional Non-Potential Mean-Field Game Master Equations: Symplectic Pfaffian Parity, Master Helicity, Global L1 Reciprocal-Response Selection, and Directed-Network Dini Locality},
+  pdfauthor={T.J. Barton}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Prob}{\mathcal{P}}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\RePart}{Re}
+
+\title{\textbf{Higher-Dimensional Non-Potential Mean-Field Game Master Equations: Symplectic Pfaffian Parity, Master Helicity, Global $L^1$ Reciprocal-Response Selection, and Directed-Network Dini Locality}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}\\[4pt]
+\small License: Creative Commons Attribution 4.0 International (CC BY 4.0)\\
+\small MSC2020: 35Q89, 49N80, 35L65, 91A16, 91A43}
+
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a companion work (\texttt{hexagon:2612.12493}), we analyzed Pierre-Louis Lions' Mean-Field Game (MFG) Master Equation past the Bertucci, Lasry, and Lions (2024) Lipschitz blow-up time $T_* < \infty$ when both Lasry-Lions monotonicity and potential integrability fail, working on the minimal three-state simplex $\Delta_2$ ($K = 3$) and the first-harmonic circle $\T^1$. Four questions remained open beyond those low-dimensional coordinates: how non-potential circulation behaves in higher state dimensions $K \ge 4$ where Master vorticity is a tensor 2-form rather than a scalar; whether any non-monotone, non-potential $N$-player Nash family converges globally in $C([0, T], L^1)$ past caustic formation and shock collisions at zero common noise ($\beta_0 = 0$) in arbitrary dimension; how all-horizon sensitivity bounds extend from exchangeable mean-field populations to arbitrary directed interaction graphs; and whether uniform-state Noether uniqueness survives broken Hamiltonian symmetry on general closed Riemannian manifolds. We resolve all four questions:
+
+(1) \emph{Universal Pontryagin-Cartan lifting, 3D Master Helicity, and Even-vs-Odd Symplectic Pfaffian Parity (Section~\ref{sec:parity}):} For arbitrary $K \ge 2$, arbitrary transition graphs, and arbitrary strictly convex single-agent transition legends, $\bar{\mathcal{H}}(\mu, U) = \sum_{i=1}^K \mu_i H_i(U)$ satisfies $\partial_\mu \bar{\mathcal{H}} = H$ and $\partial_U \bar{\mathcal{H}} = -b$, lifting the vector Master Equation to $\partial_\tau \theta - \iota_b \Omega + d\bar{\mathcal{H}} = \gamma_{\mathrm{cost}}$ and $\partial_\tau \Omega + \mathcal{L}_{-b}\Omega = d\gamma_{\mathrm{cost}}$ ($\Omega = d\theta$), with 3D Arnold-Moffatt Master Helicity density $\theta \wedge \Omega$ on $\Delta_3$ ($K = 4$) obeying $(\partial_\tau + \mathcal{L}_{-b})(\theta \wedge \Omega) = -d(\mathcal{L}_{\mathrm{Lag}}\Omega) + \gamma_{\mathrm{cost}} \wedge \Omega + \theta \wedge d\gamma_{\mathrm{cost}}$ (verified pointwise to $2.25 \times 10^{-9}$ for non-quadratic $p = 2.5$). Because $\dim T\Delta_{K-1} = K - 1$, skew-symmetric circulation obeys an exact state-dimension parity dichotomy: for every even $K = 2m$, $\det(P_{T\Delta}\Gamma|_{T\Delta}) = 0$ leaves an unrotated axial subspace along which centroid Riccati blow-up $T_*(\alpha, \Gamma, \sigma) = T_*(\alpha, 0, \sigma) < \infty$ persists for arbitrarily large curl (and under $C_{2m}$ bipartite symmetry forms an exact all-$N$ nonlinear $K = 2$ shock submanifold), whereas for every odd $K = 2m + 1$, $\det(P_{T\Delta}\Gamma|_{T\Delta}) = \Pf(P_{T\Delta}\Gamma|_{T\Delta})^2$ eliminates real-axis centroid Riccati poles whenever $\Pf \neq 0$. Multi-scale C++20 solves across $1,431,040$ states on $\Delta_3$ ($K = 4, N \le 128$) and $1,249,500$ states on $\Delta_4$ ($K = 5, N \le 48$, including a surgical $\Pf = 0$ skew control) confirm axial $O(N)$ blow-up on $K = 4$ (slope $+0.917$ at $\gamma = 10$) versus downward centroid gradient convergence on $K = 5$ (slope $-0.361$ to $4.28$, $6.37\times$ below $\gamma = 0$).
+
+(2) \emph{Arbitrary-dimension ($K = a + d$) global zero-noise $L^1$ reciprocal-response selection and Frobenius rank-1 boundary (Section~\ref{sec:reciprocal}):} For multi-type active-exit games ($a \ge 2$ active weights $b_1 \neq b_2$, $d \ge 1$ destinations, violating both monotonicity and potentiality), the reciprocal-response primitive $z = h(x) = \int^x dv / r(v)$ converts the exact $N$-player shifted-lattice Nash ODE without approximation into a discrete monotone Kruzkov balance law, proving whole-sequence $C([0, T], L^1(\Delta_d))$ convergence at $\beta_0 = 0$ past shock collisions with harmonic-mean shock speed ($704.1\times$ sharper than value-conservative closure at $L = 8,192$ for $p = 3$ and $45.4\times$ across $525,825$ nodes in $d = 2$), up to the sharp rank-1 Frobenius heterogeneous routing boundary ($\operatorname{rank} A(y) = 1$, fiber residual $5.51 \times 10^{-16}$ across $156,849$ nodes).
+
+(3) \emph{Directed-network quadratic Dini locality and closed-manifold broken-symmetry Noether uniqueness (Section~\ref{sec:network_manifold}):} On arbitrary $n$-player directed graphs under idiosyncratic refreshes $\beta_j > 0$, pairwise value oscillations satisfy $G \le (C + P(G \Lambda G))D^{-1}$, yielding finite-depth DAG termination, Lieb-Robinson exponential locality, and universal $m$-leaf star critical rate $(256/27)^{1/4} \approx 1.754765$ ($18.2\times$ below row-sum bounds at $m = 65,536$). On closed Riemannian manifolds $(M, g, \mu)$ with $D_Y H \neq 0$, backward heat observability $\kappa Q_T < c$ enforces global uniform-state uniqueness. Four zero-import \texttt{prelude} Lean 4.37.1 leaves ($21$ target theorems, max $229$ active lines) pass four checkers with empty axiom list \texttt{[]}.
+\end{abstract}
+
+\section{Introduction, motivation, and main results}\label{sec:intro}
+
+Pierre-Louis Lions' Mean-Field Game (MFG) Master Equation~\cite{LasryLions2007,CDLL2019} governs the feedback value field $U(t, x, \mu)$ of strategic agents interacting through an evolving population law $\mu \in \Prob_2(\mathcal{X})$. Global classical solvability and $O(N^{-1})$ propagation of chaos from the $N$-player Markovian Nash system hold globally when the game satisfies Lasry-Lions monotonicity~\cite{CDLL2019} or displacement monotonicity~\cite{GangboMeszaros2022}. When monotonicity fails under herding or coordination incentives, characteristics cross at a finite caustic time $T_* < \infty$, and Bertucci, Lasry, and Lions~\cite{BertucciLasryLions2024} established general Lipschitz existence and uniqueness only locally on $[T - T_*, T]$. Beyond $T_*$, global weak and vanishing-common-noise selection theory was previously restricted to potential games ($f = \delta \mathcal{F} / \delta \mu$), where the vector Master system integrates to a scalar Hamilton-Jacobi equation on measure space~\cite{CecchinDaiPraFischerPelino2019,BCCD2021,CecchinDelarue2022,CecchinDelarue2025}.
+
+In our companion paper~\cite{Barton2026PaperLI} (\texttt{hexagon:2612.12493}), we initiated the post-blow-up structural analysis of Master Equations that are simultaneously non-monotone and non-potential ($d\langle f(\cdot, \mu), d\mu \rangle \neq 0$) on the minimal two-dimensional simplex $\Delta_2$ ($K = 3$) and the first-harmonic circle $\T^1$. That study was motivated both by the open PDE selection problem posed by Lions' program and by decentralized multi-agent execution and liquidity-routing systems where herding pressure ($\alpha > \alpha_c(\sigma)$) coexists with non-integrable cross-channel lead-lag circulation ($\gamma \neq 0$). However, four structural limitations prevented~\cite{Barton2026PaperLI} from providing a dimension-general theory:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Dimension $K = 3$ scalar-curl degeneracy:} On $\Delta_2$, $\dim T\Delta_2 = 2$ is even and every 2-form $\Omega = d\theta$ is a scalar multiple of the area form. For $K \ge 4$ ($\dim T\Delta_{K-1} \ge 3$), $\Omega$ is a matrix-valued exterior 2-form admitting topological Chern-Simons / Arnold-Moffatt helicity invariants~\cite{ArnoldKhesin1998} and a linear-algebraic parity split between odd and even tangent dimensions.
+\item \textbf{Open global $L^1$ convergence at $\beta_0 = 0$:} While~\cite{Barton2026PaperLI} derived the stretched nonlocal-jump inner shock profile and matched $N = 4,096$ shock speeds on $\Delta_2$ to $1.63 \times 10^{-4}$, proving whole-sequence $C([0, T], L^1)$ compactness and uniqueness of the $N \to \infty$ Nash limit past caustic formation and shock-shock collisions at zero common noise remained open.
+\item \textbf{Exchangeable mean-field symmetry:} Standard Master Equations assume all-to-all permutation symmetry, whereas heterogeneous multi-agent protocols interact over directed, non-symmetric graphs (stars, hubs, and sparse networks) where global common-noise resets are absent and only idiosyncratic agent refreshes act.
+\item \textbf{Exact rotational invariance in Noether collapse:} Uniform-state uniqueness collapse on $\T^1$ in~\cite{Barton2026PaperLI} relied on spatially homogeneous quadratic Hamiltonians $H(p) = \frac{1}{2}|p|^2$ and zero terminal mode attraction, leaving open inhomogeneous nonseparable Hamiltonians $H(t, x, p)$ on closed manifolds $(M, g, \mu)$ with attractive zero-torque terminal couplings.
+\end{enumerate}
+
+In this paper we resolve each of these four limitations in turn, establishing coordinate-free differential-form and Pfaffian parity laws for general $K \ge 3$ (Section~\ref{sec:parity}), an unconditional global zero-noise $C([0, T], L^1(\Delta_d))$ reciprocal-response Kruzkov selection theorem across multi-dimensional shock collisions up to the sharp rank-1 Frobenius routing boundary (Section~\ref{sec:reciprocal}), all-horizon quadratic Dini influence matrices with Lieb-Robinson locality on arbitrary directed graphs alongside broken-symmetry manifold Noether uniqueness (Section~\ref{sec:network_manifold}), and four bare-kernel \texttt{prelude} Lean~4.37.1 formalization leaves verified with empty axiom list \texttt{[]} across four checkers (Section~\ref{sec:lean}).
+
+\section{Pontryagin-Cartan lifting, Symplectic Pfaffian Parity, and 3D Master Helicity}\label{sec:parity}
+
+Consider a continuous-time $K$-state Mean-Field Game ($K \ge 2$) on the simplex $\Delta_{K-1} = \{\mu \in \R_{\ge 0}^K : \sum_{i=1}^K \mu_i = 1\}$ with tangent space $T\Delta_{K-1} = \{\eta \in \R^K : \sum_{i=1}^K \eta_i = 0\}$ and centroid $\bar{\mu} = (\frac{1}{K}, \dots, \frac{1}{K})$. In state $i \in \{1, \dots, K\}$, a representative agent selects transition intensities $a_{ij} \ge 0$ ($j \neq i$) above baseline ergodic jump rates $\sigma_{ij} \ge 0$ under smooth strictly convex effort costs $\ell_{ij}(a_{ij})$ with Legendre transforms $\ell_{ij}^*(u) = \sup_{q \ge 0}[q u - \ell_{ij}(q)]$ ($\ell_{ij}^*(u) = 0$ for $u \le 0$ when $\ell'_{ij}(0) \ge 0$, e.g.\ $\ell_{ij}^*(u) = \frac{1}{p}(u_+)^p$ for $p > 1$). Minimizing expected cost over $[t, T]$ in backward time $\tau = T - t$ yields single-agent Hamiltonians
+\begin{equation}\label{eq:general_Hi}
+H_i(U) = \sum_{j \neq i} \Bigl[\ell_{ij}^*\bigl((U_i - U_j)_+\bigr) + \sigma_{ij}(U_i - U_j)\Bigr], \qquad a_{ij}^*(U) = (\ell_{ij}^*)'\bigl((U_i - U_j)_+\bigr) + \sigma_{ij},
+\end{equation}
+forward population drift $b_k(\mu, U) = \sum_{i \neq k} \mu_i a_{ik}^*(U) - \mu_k \sum_{j \neq k} a_{kj}^*(U)$ on $T\Delta_{K-1}$ (where agent $i$ switches $i \to j$ down cost gradients $U_i > U_j$), and the zero-common-noise Master Equation
+\begin{equation}\label{eq:master_K}
+\partial_\tau U_i(\tau, \mu) + H_i(U(\tau, \mu)) - \sum_{k=1}^K b_k(\mu, U(\tau, \mu))\,\partial_{\mu_k} U_i(\tau, \mu) = c_i(\mu), \qquad U_i(0, \mu) = g_i(\mu).
+\end{equation}
+Note that in backward time $\tau = T - t$, Master characteristics move with velocity $-b(\mu, U)$, so characteristic compression corresponds in smooth regions to $\divg_\mu b(\mu, U) > 0$.
+
+\begin{theorem}[Universal Pontryagin-Cartan Master lifting and 3D Master Helicity]\label{thm:cartan_helicity}
+Let $K \ge 2$ and let $\bar{\mathcal{H}}(\mu, U) = \sum_{i=1}^K \mu_i H_i(U)$ denote the collective mean-field Hamiltonian associated with~\eqref{eq:general_Hi}. Let $\theta = \sum_{i=1}^K U_i\,d\mu_i\big|_{T\Delta_{K-1}}$ be the Master value 1-form, $\Omega = d_\mu \theta$ the Master vorticity 2-form on $\Delta_{K-1}^\circ$, and $\gamma_{\mathrm{cost}} = \sum_{i=1}^K c_i(\mu)\,d\mu_i\big|_{T\Delta_{K-1}}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Coordinate-free Pontryagin-Cartan equations:} At every $(\mu, U) \in \Delta_{K-1} \times \R^K$, $\partial_{\mu_i}\bar{\mathcal{H}}(\mu, U) = H_i(U)$ and $\partial_{U_k}\bar{\mathcal{H}}(\mu, U) = -b_k(\mu, U)$. Every classical solution $U(\tau, \mu)$ of~\eqref{eq:master_K} satisfies
+\begin{equation}\label{eq:cartan_K}
+\partial_\tau \theta - \iota_b \Omega + d_\mu \bar{\mathcal{H}}\bigl(\mu, U(\tau, \mu)\bigr) = \gamma_{\mathrm{cost}}, \qquad \partial_\tau \Omega + \mathcal{L}_{-b} \Omega = d_\mu \gamma_{\mathrm{cost}},
+\end{equation}
+and with collective Lagrangian $\mathcal{L}_{\mathrm{Lag}}(\tau, \mu) = \bar{\mathcal{H}}(\mu, U) + \langle b(\mu, U), U \rangle$, the material Lie derivative obeys $(\partial_\tau + \mathcal{L}_{-b})\theta = \gamma_{\mathrm{cost}} - d_\mu \mathcal{L}_{\mathrm{Lag}}$.
+\item \emph{3D Master Helicity law on $\Delta_3$ ($K = 4$) and higher odd-dimensional simplices:} On $\Delta_3^\circ$ ($K = 4$, $\dim \Delta_3 = 3$), the Master helicity 3-form $h_{\mathrm{Master}} = \theta \wedge \Omega = \theta \wedge d_\mu \theta$ satisfies
+\begin{equation}\label{eq:helicity_3d}
+(\partial_\tau + \mathcal{L}_{-b})(\theta \wedge \Omega) = -d_\mu\bigl(\mathcal{L}_{\mathrm{Lag}}\,\Omega\bigr) + \gamma_{\mathrm{cost}} \wedge \Omega + \theta \wedge d_\mu \gamma_{\mathrm{cost}}.
+\end{equation}
+In particular, if the running cost is potential ($d_\mu \gamma_{\mathrm{cost}} = 0$, $\gamma_{\mathrm{cost}} = d_\mu \mathcal{F}$) while terminal data $g(\mu)$ carry knotted non-potential vorticity ($d_\mu \gamma_g \neq 0$), then $(\partial_\tau + \mathcal{L}_{-b})(\theta \wedge \Omega) = d_\mu((\mathcal{F} - \mathcal{L}_{\mathrm{Lag}})\Omega)$, so total Master Helicity $\int_{D_\tau} \theta \wedge d_\mu \theta$ is topologically conserved on every characteristic-transported 3D domain $D_\tau \subset \Delta_3^\circ$ with $\Omega|_{\partial D_\tau} = 0$ up to $T_*$. More generally, on $\Delta_{2m-1}^\circ$ ($K = 2m$), $\theta \wedge \Omega^{m-1}$ satisfies $(\partial_\tau + \mathcal{L}_{-b})(\theta \wedge \Omega^{m-1}) = d_\mu((\mathcal{F} - \mathcal{L}_{\mathrm{Lag}})\Omega^{m-1})$ whenever $\gamma_{\mathrm{cost}} = d_\mu \mathcal{F}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $\bar{\mathcal{H}}(\mu, U) = \sum_{i=1}^K \mu_i H_i(U)$ with respect to $U_k$ gives $\partial_{U_k} H_k(U) = \sum_{j \neq k} a_{kj}^*(U)$ and $\partial_{U_k} H_i(U) = -a_{ik}^*(U)$ for $i \neq k$, so $\sum_{i=1}^K \mu_i \partial_{U_k} H_i(U) = \mu_k \sum_{j \neq k} a_{kj}^*(U) - \sum_{i \neq k} \mu_i a_{ik}^*(U) = -b_k(\mu, U)$. Along $U = U(\tau, \mu)$, chain differentiation yields $d_\mu[\bar{\mathcal{H}}(\mu, U(\tau, \mu))] = \sum_i H_i(U)\,d\mu_i - \sum_k b_k\,d_\mu U_k$. Contracting~\eqref{eq:master_K} with $d\mu_i$ and substituting $\sum_i H_i\,d\mu_i = d_\mu \bar{\mathcal{H}} + \sum_k b_k\,d_\mu U_k$ leaves
+\[
+\partial_\tau \theta + d_\mu \bar{\mathcal{H}} - \sum_{i,k} b_k (\partial_{\mu_k} U_i - \partial_{\mu_i} U_k)\,d\mu_i = \partial_\tau \theta + d_\mu \bar{\mathcal{H}} - \iota_b(d_\mu \theta) = \gamma_{\mathrm{cost}}.
+\]
+Cartan's magic formula $\mathcal{L}_{-b}\theta = -\iota_b d_\mu \theta - d_\mu(\iota_b \theta)$ gives $(\partial_\tau + \mathcal{L}_{-b})\theta = \gamma_{\mathrm{cost}} - d_\mu(\bar{\mathcal{H}} + \iota_b \theta) = \gamma_{\mathrm{cost}} - d_\mu \mathcal{L}_{\mathrm{Lag}}$, and exterior differentiation ($d_\mu^2 = 0$, $d_\mu \mathcal{L}_{-b} = \mathcal{L}_{-b} d_\mu$) yields $\partial_\tau \Omega + \mathcal{L}_{-b}\Omega = d_\mu \gamma_{\mathrm{cost}}$. Finally, Leibniz derivation of $\theta \wedge \Omega$ under $\partial_\tau + \mathcal{L}_{-b}$ gives $(\gamma_{\mathrm{cost}} - d_\mu \mathcal{L}_{\mathrm{Lag}}) \wedge \Omega + \theta \wedge d_\mu \gamma_{\mathrm{cost}} = -d_\mu(\mathcal{L}_{\mathrm{Lag}}\Omega) + \gamma_{\mathrm{cost}} \wedge \Omega + \theta \wedge d_\mu \gamma_{\mathrm{cost}}$ since $d_\mu \Omega = d_\mu^2 \theta = 0$ (and identically for $\theta \wedge \Omega^{m-1}$).
+\end{proof}
+
+We now specialize to isotropic baseline switching $\sigma_{ij} = \sigma > 0$, quadratic effort $\ell_{ij}^*(u) = \frac{1}{2}(u_+)^2$, and affine non-monotone, non-potential costs $c(\mu) = -\alpha \mu + \Gamma \mu$ with herding gain $\alpha > 0$ and skew-symmetric lead-lag matrix $\Gamma = -\Gamma^\top \in \R^{K \times K}$. Let $E \in \R^{K \times (K-1)}$ be any orthonormal basis of $T\Delta_{K-1}$ ($E^\top E = I_{K-1}$, $E^\top \mathbf{1} = 0$) and define the projected $(K-1) \times (K-1)$ skew-symmetric operator $B_\Gamma = E^\top \Gamma E = -B_\Gamma^\top$.
+
+\begin{theorem}[Even-vs-Odd State-Dimension Symplectic Pfaffian Caustic Parity Theorem]\label{thm:pfaffian_parity}
+Consider~\eqref{eq:master_K} on $\Delta_{K-1}$ ($K \ge 3$) with $c(\mu) = -\alpha \mu + \Gamma \mu$ ($\Gamma = -\Gamma^\top$) and isotropic all-to-all rates around the centroid $\bar{\mu} = \frac{1}{K}\mathbf{1}$ (where strict tie-free chambers or quadratic smoothings have isotropic tangent stiffness and damping $\nu_K > 0$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Even state count $K = 2m$ ($K = 4, 6, \dots$, odd tangent dimension $2m - 1$):} Over any commutative ring, every $(2m - 1) \times (2m - 1)$ skew-symmetric matrix $B_\Gamma$ satisfies $\det(B_\Gamma) = 0$ (for $K = 4$, $B_3 v_{\mathrm{ax}} = 0$ explicitly for $v_{\mathrm{ax}} = (b_{23}, -b_{13}, b_{12})^\top$, which is nonzero whenever $B_3 \neq 0$). Consequently, $\dim \ker(B_\Gamma) \ge 1$ for \emph{every} skew-symmetric coupling $\Gamma$: along $\ker(B_\Gamma)$, the centroid tangent Riccati equation decouples an unrotated real scalar Riccati mode identical to $\Gamma = 0$, which blows up at finite horizon $T_*(\alpha, \Gamma, \sigma) = T_*(\alpha, 0, \sigma) < \infty$ whenever $\alpha > \alpha_c(\sigma)$, independently of $\|\Gamma\|$. Furthermore, for $K = 4$ with $C_4$ cyclic curl $(\Gamma \mu)_i = \gamma(\mu_{i+1} - \mu_{i-1})$ ($i \in \Z_4$), the 1D bipartite spine $\mathcal{S}_{\mathrm{bip}} = \{\mu \in \Delta_3 : \mu_1 = \mu_3,\; \mu_2 = \mu_4\}$ satisfies $\Gamma|_{\mathcal{S}_{\mathrm{bip}}} \equiv 0$ and is an exact global nonlinear invariant submanifold of both~\eqref{eq:master_K} and the $N$-player Nash ODE system for every $N \ge 2$ and $\gamma \in \R$.
+\item \emph{Odd state count $K = 2m + 1$ ($K = 3, 5, \dots$, even tangent dimension $2m$):} Over any commutative ring, $\det(B_\Gamma) = \Pf(B_\Gamma)^2$ (for $K = 5$, $\det(B_4) = (b_{12}b_{34} - b_{13}b_{24} + b_{14}b_{23})^2$). Whenever $\Pf(B_\Gamma) \neq 0$, $B_\Gamma$ is invertible on $T\Delta_{2m}$ and decomposes orthogonally into $m$ two-dimensional symplectic planes with strictly positive rotation frequencies $\omega_1, \dots, \omega_m > 0$. In each eigenplane, the complexified centroid Riccati mode $w_r'(\tau) = w_r^2 - 2\nu_K w_r + (\alpha_K + i\omega_r)$ avoids all real-time blow-up poles on $(0, \infty)$ for every $\omega_r \neq 0$ (and under nonlinear finite-$N$ coupling suppresses centroid caustics once $\min_r \omega_r$ exceeds the off-center fold threshold). Conversely, if $\Gamma \neq 0$ on $K = 5$ is chosen degenerately with $\Pf(B_4) = 0$, $\dim \ker(B_4) \ge 2$ restores real-axis centroid blow-up at $T_*(\alpha, 0, \sigma)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Skew-symmetry $B_\Gamma^\top = -B_\Gamma$ implies $\det(B_\Gamma) = (-1)^{K-1}\det(B_\Gamma)$, forcing $\det(B_\Gamma) = 0$ over $\R$ (and by direct polynomial expansion over any commutative ring for $K = 4$, verified with \texttt{[]} axioms in \texttt{HigherDimSymplecticParity.lean}) whenever $K = 2m$ is even, while Cayley's theorem yields $\det(B_\Gamma) = \Pf(B_\Gamma)^2$ whenever $K = 2m + 1$ is odd. Because the centroid linearization of the all-to-all HJB drift and Hamiltonian on $T\Delta_{K-1}$ commutes with the orthogonal group $\mathrm{O}(T\Delta_{K-1})$, transforming to the real Schur normal basis of $B_\Gamma$ block-diagonalizes the $(K-1) \times (K-1)$ tangent Jacobian Riccati ODE $X'(\tau) = X^2 - 2\nu_K X + (\alpha_K I_{K-1} + B_\Gamma)$ into $\dim \ker(B_\Gamma)$ purely real scalar Riccati equations $x'(\tau) = x^2 - 2\nu_K x + \alpha_K$ (which blow up at $T_* = (\pi - \arctan(\lambda/\nu_K))/\lambda$ for $\lambda = \sqrt{\alpha_K - \nu_K^2} > 0$) and $\frac{1}{2}\rk(B_\Gamma)$ complex scalar Riccati equations $w_r'(\tau) = w_r^2 - 2\nu_K w_r + (\alpha_K + i\omega_r)$ ($\omega_r > 0$), whose complex discriminant $\Delta_r = \nu_K^2 - \alpha_K - i\omega_r \notin \R_{\le 0}$ prevents $\cot(\sqrt{-\Delta_r}\,\tau)$ from hitting its poles on $\tau \in (0, \infty)$. On $K = 4$, the involution $\pi = (1\,3)(2\,4)$ commutes with both all-to-all transitions and $C_4$ differences $(\mu_2 - \mu_4, \mu_3 - \mu_1, \mu_4 - \mu_2, \mu_1 - \mu_3)$ (which vanish identically when $\mu_1 = \mu_3$ and $\mu_2 = \mu_4$), so Picard-Lindel\"of uniqueness preserves $V_1^N = V_3^N$, $V_2^N = V_4^N$ on $\mathcal{S}_{\mathrm{bip}}$ for every $N \ge 2$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-scale C++20 $N$-player Nash PDE verification of the $K = 4$ ($\Delta_3$, up to $1,431,040$ states) versus $K = 5$ ($\Delta_4$, up to $1,249,500$ states) Symplectic Pfaffian Parity Dichotomy ($\alpha = 10, \kappa_{\mathrm{id}} = 1, T = 1$; exact unreduced Python cross-check residual $2.22 \times 10^{-16}$).}\label{tab:parity_crucible}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regime & $K$ & $\det(B_\Gamma) = \Pf^2$ & Riccati $T_*$ & Axial / Mode-2 Grad Ladder & Centroid / Ortho Ladder & Slope \\
+\midrule
+Potential ($\gamma = 0$) & $4$ & $0$ & $0.6308$ & $9.42 \to 17.38 \to 33.58 \to 66.20$ & $9.96 \to 18.38 \to 35.64 \to 70.47$ & $+0.939$ \\
+$C_4$ Curl ($\gamma = 5$) & $4$ & $0$ & $0.6308$ & $8.97 \to 15.10 \to 28.24 \to \mathbf{55.70}$ & $3.70 \to 3.45 \to 3.50 \to \mathbf{3.66}$ & $\mathbf{+0.881}$ \\
+$C_4$ Curl ($\gamma = 10$) & $4$ & $0$ & $0.6308$ & $8.59 \to 15.47 \to 29.45 \to \mathbf{57.68}$ & $3.99 \to 4.01 \to 4.05 \to \mathbf{4.08}$ & $\mathbf{+0.917}$ \\
+Generic Skew ($\gamma = 5$) & $4$ & $0$ & $0.6308$ & $7.13 \to 11.81 \to 22.05 \to \mathbf{39.58}$ & $3.18 \to 2.91 \to 2.73 \to 5.52$ & $\mathbf{+0.832}$ \\
+\midrule
+Potential ($\gamma = 0$) & $5$ & $0$ & $0.6308$ & $7.05 \to 13.32 \to 20.37 \to 25.47$ & $7.66 \to 14.16 \to 20.37 \to \mathbf{27.29}$ & $+0.910$ \\
+Zero-Pfaffian ($\gamma = 5$) & $5$ & $0$ & $0.6308$ & $5.30 \to 6.40 \to 9.29 \to \mathbf{11.15}$ & $6.10 \to 6.56 \to 7.00 \to 9.00$ & $\mathbf{+0.545}$ \\
+$C_5$ Full Pf ($\gamma = 5$) & $5$ & $3125.0$ & None & $5.25 \to 4.36 \to 3.70 \to \mathbf{3.31}$ & $6.88 \to 5.12 \to 4.32 \to \mathbf{4.28}$ & $\mathbf{-0.361}$ \\
+Equalized Pf ($\gamma = 5$) & $5$ & $4353.8$ & None & $4.58 \to 3.54 \to 3.34 \to \mathbf{3.18}$ & $5.87 \to 4.65 \to 4.06 \to \mathbf{4.07}$ & $\mathbf{-0.281}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:parity_crucible} reports 16-thread native C++20 solves of the exact permutation-reduced $N$-player Nash ODEs on $\Delta_3$ ($N \in \{16, 32, 64, 128\}$, up to $357,760$ nodes and $1,431,040$ tagged states) and $\Delta_4$ ($N \in \{12, 24, 36, 48\}$, up to $249,900$ nodes and $1,249,500$ tagged states). Every row confirms Theorem~\ref{thm:pfaffian_parity}, including the surgical $K = 5$ zero-Pfaffian control where $\|\Gamma\| > 0$ yet $\Pf(B_4) = 0$ restores linear axial gradient blow-up.
+
+\section{Global zero-noise \texorpdfstring{$L^1$}{L1} selection via the reciprocal-response primitive}\label{sec:reciprocal}
+
+We next construct a broad arbitrary-dimension family of non-monotone, non-potential $N$-player Markov games admitting an unconditional proof of whole-sequence $C([0, T], L^1)$ convergence at zero common noise ($\beta_0 = 0$) through caustic formation and multi-shock collisions, while exhibiting an explicit $O(1)$ shock-speed gap between finite-player Nash selection and value-conservative closure.
+
+Fix $a \ge 1$ active types and $d \ge 1$ absorbing destination states ($K = a + d$, $L = N - 1$, passive opponent empirical vector $y = n / L \in D = \{y \in \R_{\ge 0}^d : \sum_{j=1}^d y_j \le 1\}$). Passive states incur zero future cost. Active types migrate among themselves via a continuous generator $Q(\tau)$ with positive weight solution $b'(\tau) = Q(\tau)b(\tau)$ ($b_i(0) > 0$, e.g.\ $Q = 0$ and unequal constant weights $b_1 \neq b_2$). Type $i \in \{1, \dots, a\}$ has running state cost $b_i(\tau) C(\tau, y)$, terminal cost $b_i(0) g(y)$, and chooses exit intensities $a_{i,j}(\tau, y) q_{ij} \ge 0$ to destination $j \in \{1, \dots, d\}$ under convex effort cost $b_i(\tau) a_{i,j}(\tau, y) R^*(q_{ij})$, where $R \in C^2(I)$ is convex with $r(x) = R'(x) \in [r_{\min}, r_{\max}] \subset (0, \infty)$ on a barrier-invariant compact interval $I = [x_{\min}, x_{\max}]$ (for instance $R(x) = \frac{1}{p+1}(x_+)^{p+1}$, $r(x) = x^p$ on $[x_{\min}, x_{\max}] \subset (0, \infty)$).
+
+When $a \ge 2$ with $b_1 \neq b_2$ and $g(y)$ decreases with active mass $1 - \sum_j y_j$, this game violates \emph{both} Lasry-Lions monotonicity and potentiality: transferring mass around a closed passive-to-active-to-active rectangle yields nonzero closed-loop work $(b_1 - b_2)\Delta g \neq 0$ (explicitly $\oint \langle c, d\mu \rangle = -4.251 \times 10^{-3} \neq 0$ and Lasry-Lions pairing $-2.480 \times 10^{-3} < 0$ in our $a = 2, b = (0.7, 1.9)$ multi-shock benchmark), and every shock in $y$ carries a nonzero tangential value jump $(b_1 - b_2)[[x]]_\Sigma \neq 0$ along active-composition fibers.
+
+\begin{theorem}[Arbitrary-dimension global zero-noise $L^1$ reciprocal-response selection and Frobenius boundary]\label{thm:reciprocal_l1}
+Assume common destination routing $a_{i,j}(\tau, y) = a_j(\tau, y) \in C^2$ (or more generally rank-1 proportional heterogeneous routing $a_{i,j}(\tau, y) = \rho_i a_j(\tau, y)$ with $\rho_i > 0$, $Q = 0$, $C = 0$, and matched homogeneous-response scaling $b_i / b_1 = \rho_i^{1/p}$ when $r(x) = x^p$). Set $A = \sum_{j=1}^d a_j$, $B_j(\tau, y) = (1 - \sum_{m=1}^d y_m) a_j(\tau, y)$, and $F(\tau, y, x) = C(\tau, y) - A(\tau, y) R(x)$ (under $\rho_i = 1$). Define the \emph{reciprocal-response primitive}
+\begin{equation}\label{eq:recip_primitive}
+h(x) = \int_{x_*}^x \frac{dv}{r(v)}, \qquad X = h^{-1}, \qquad S(\tau, y, z) = \frac{F(\tau, y, X(z))}{r(X(z))}.
+\end{equation}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact shifted-lattice collapse and unconditional $C([0, T], L^1(D))$ convergence:} Substituting $V_i^N(\tau, k) = b_i(\tau) x_n(\tau)$ (where $n \in \N_0^d$ counts passive opponents, $\sum_j n_j \le L$) reduces the full $N \cdot K^N$ labeled Markovian Nash ODE system without approximation to
+\begin{equation}\label{eq:exact_x_lattice}
+\dot{x}_n = F_n(x_n) + L\,r(x_n)\sum_{j=1}^d B_{j,n}(x_{n + e_j} - x_n),
+\end{equation}
+and setting $z_n = h(x_n)$ cancels the prefactor $r(x_n)$ identically (\texttt{normalize} and \texttt{reciprocal\_\allowbreak multiplier\_\allowbreak cancel}), yielding the discrete monotone conservation-form balance
+\begin{equation}\label{eq:exact_z_lattice}
+\dot{z}_n = S_n(z_n) + L\sum_{j=1}^d B_{j,n}\bigl(X(z_{n + e_j}) - X(z_n)\bigr).
+\end{equation}
+For any bounded measurable initial data $g : D \to I$ and grid samples $g_L \to g$ in $L^1(D)$ with $g_L \in I$, the entire sequence of tagged $N$-player Nash values converges in $C([0, T], L^1(D))$ as $N \to \infty$ (including across caustic formation and multi-shock collisions) to $b_i(\tau) X(z(\tau, y))$ for active tags and $0$ for passive tags, where $z$ is the unique Kruzkov scalar entropy solution of
+\begin{equation}\label{eq:kruzkov_pde}
+\partial_\tau z + \divg_y\bigl(-B(\tau, y) X(z)\bigr) = S(\tau, y, z) - \bigl(\divg_y B(\tau, y)\bigr) X(z), \qquad z(0, y) = h(g(y)).
+\end{equation}
+\item \emph{Harmonic-vs-arithmetic shock-speed non-commutativity:} Across any compressive jump hypersurface $\Sigma \subset D$ with unit normal $\nu$ from $-$ to $+$, the finite-player Nash limit selects the harmonic-mean response speed
+\begin{equation}\label{eq:harmonic_speed}
+s_{\mathrm{Nash}} = -(B \cdot \nu)\frac{x^+ - x^-}{h(x^+) - h(x^-)},
+\end{equation}
+whereas conservative regularization in the raw value $x$ ($\partial_\tau x - B \cdot \nabla_y R(x) = F$) selects the arithmetic-mean speed $s_{\mathrm{val}} = -(B \cdot \nu)\frac{R(x^+) - R(x^-)}{x^+ - x^-}$. Whenever $r$ is strictly increasing and $x^+ \neq x^-$, Cauchy-Schwarz implies $|s_{\mathrm{Nash}}| < |s_{\mathrm{val}}|$ strictly (for $r(x) = x^2$, factors $u v$ versus $\frac{u^2 + uv + v^2}{3}$ with exact gap $\frac{(u - v)^2}{3} > 0$; for $r(x) = x^3$, gap proportional to $(u - v)^2[(u + v)^2 + 2 u v] > 0$). Any $C^1$ reparameterization $H(x)$ rendering $r(u) H'(u)(v - u)$ a conservative difference $P(v) - P(u)$ has $r(u) H'(u) \equiv \mathrm{const}$, singling out $h$ uniquely up to affine rescaling.
+\item \emph{Rank-1 Frobenius boundary for heterogeneous multi-active routing:} For $a \ge 2$ active types with type-dependent routing matrix $A(\tau, y) = (a_{i,j}(\tau, y)) \in \R_{\ge 0}^{a \times d}$, active-composition fiber invariance $V_i^N(\tau, k) = b_i x_n(\tau)$ holds globally across all occupied active mixtures if and only if $\rk A(\tau, y) \le 1$ ($a_{i,j} = \rho_i a_j$) with matched initial and response scaling ($b_i / b_1 = \rho_i^{1/p}$ for $r(x) = x^p$). When $\rk A(\tau, y) \ge 2$, opponent active composition ceases to drop out and single shocks split into multi-wave hyperbolic fronts.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Active-to-active opponent jumps preserve passive counts $n$, passive opponents never jump, and active opponents in state $m$ exiting to destination $j$ see the \emph{identical} passive count $n$ when focal player $1$ is active; substituting $V_i^N = b_i x_n$ (or under $a_{i,j} = \rho_i a_j$, $r(x) = x^p$, and $b_m^p \rho_m^{-1} = \mathrm{const}$, noting $\rho_m r(V_m / b_m) = \rho_m (b_m / b_1)^p x_n^p = \rho_1 x_n^p$, formalized in \texttt{ReciprocalKruzkovSelection.lean}) cancels $b'_i x_n$ against $(Q V)_i$ and yields~\eqref{eq:exact_x_lattice}, whose differentiation under $z_n = h(x_n)$ yields~\eqref{eq:exact_z_lattice}. Conversely, if $\rk A(y) \ge 2$, differentiating the fiber-invariance condition with respect to active opponent fractions forces collinearity of rows $a_{1,\cdot}(y)$ and $a_{2,\cdot}(y)$, a contradiction.
+
+For BV initial data $g_L$, setting $w_n = z_{n+e_\ell} - z_n$ and $X(z_{n+e_\ell}) - X(z_n) = c_n w_n$ ($0 < c_n \le r_{\max}$), multiplying the forward difference of~\eqref{eq:exact_z_lattice} on $\sum_j n_j \le L - 1$ by $\mathrm{sgn}(w_n)$, summing over $n$, and reindexing (where missing predecessors at $n_j = 0$ omit only positive incoming terms and $B_{j,n}$ vanishes linearly at $\sum_j y_j = 1$) gives $D^+ V_{\mathrm{BV}}(\tau) \le C_T(1 + V_{\mathrm{BV}}(\tau))$ and $L^1$ time equicontinuity. Helly/BV compactness yields convergent subsequences in $C([0, T], L^1(D))$. Monotonicity of $X$ implies $\eta'(u)(X(v) - X(u)) \le q(v) - q(u)$ for every smooth convex entropy $\eta$ with $q' = \eta' X'$ (discrete contraction formalized in \texttt{ReciprocalKruzkovSelection.lean}), passing in the limit to the Kruzkov entropy inequalities for~\eqref{eq:kruzkov_pde}. Since $-B \cdot \nu \le 0$ on $y_j = 0$ and $B = 0$ on $\sum_j y_j = 1$, no boundary trace is needed; Kruzkov doubling proves uniqueness of $z$, hence convergence of the entire sequence, and discrete $L^1$ contraction removes the initial BV hypothesis by density of Lipschitz functions in $L^1(D; I)$. Strict harmonic-vs-arithmetic speed separation for $p = 2, 3$ is formalized over arbitrary ordered rings in \texttt{HarmonicShockSpeedGap.lean}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{C++20 multi-shock collision convergence ($\beta_0 = 0$, two non-potential post-caustic shocks colliding and merging into one front, $a = 2$, $b = (0.7, 1.9)$, $\oint \langle c, d\mu \rangle = -4.251 \times 10^{-3} \neq 0$) and Frobenius rank-1 routing boundary ($L = 96$, $156,849$ full 4-state simplex nodes).}\label{tab:multishock}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Benchmark & Largest Grid ($L$, Nodes) & Post-Merge $L^1$ Err ($h(x)$) & Value $x$-Flux Err & Log-Flux Err & Gain vs $x$-Flux & Log-Slope ($h$ / $x$) \\
+\midrule
+$d = 1, p = 2$ ($K = 3$) & $8,192$ ($8,193$) & $\mathbf{8.09 \times 10^{-5}}$ & $2.69 \times 10^{-2}$ & $1.25 \times 10^{-2}$ & $\mathbf{332.2\times}$ & $\mathbf{-0.918}$ / $+0.001$ \\
+$d = 1, p = 3$ ($K = 3$) & $8,192$ ($8,193$) & $\mathbf{3.62 \times 10^{-5}}$ & $2.55 \times 10^{-2}$ & $1.55 \times 10^{-2}$ & $\mathbf{704.1\times}$ & $\mathbf{-1.145}$ / $-0.003$ \\
+$d = 2, p = 2$ ($K = 4$) & $1,024$ ($525,825$) & $\mathbf{8.12 \times 10^{-4}}$ & $3.69 \times 10^{-2}$ & $1.75 \times 10^{-2}$ & $\mathbf{45.4\times}$ & $\mathbf{-1.015}$ / $-0.039$ \\
+$d = 3, p = 2$ ($K = 5$) & $128$ ($366,145$) & $\mathbf{7.28 \times 10^{-3}}$ & $4.54 \times 10^{-2}$ & $2.40 \times 10^{-2}$ & $\mathbf{6.24\times}$ & $\mathbf{-0.926}$ / $-0.241$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Frobenius Rank-1 vs Rank-2 Heterogeneous Routing ($a = 2, d = 2, L = 96, 156,849$ nodes, $\rho = 2.25$):}} \\
+\multicolumn{7}{@{}l}{Rank-1 ($\eta = 0, \det A = 0$, matched $b_2/b_1 = 1.5$): max fiber residual $\mathbf{5.51 \times 10^{-16}}$, front split $\mathbf{0.0}$, $L^1$ slope $\mathbf{-0.808}$.} \\
+\multicolumn{7}{@{}l}{Rank-2 ($\eta = 0.5, \det A = -0.5625 \neq 0$): fiber spread $\mathbf{0.4025}$, $2 \times 2$ hyperbolic front split $\Delta s = \mathbf{2.21 \times 10^{-3}}$.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Directed-network Dini locality and manifold Noether uniqueness}\label{sec:network_manifold}
+
+We now drop permutation exchangeability entirely and consider $n$ heterogeneous players with arbitrary finite state sets $\mathcal{X}_1, \dots, \mathcal{X}_n$ interacting over an arbitrary directed cost graph. Player $i$ controls its own jump rates $q_i^*(x_i, p)$ (satisfying $\sum_{y \neq x_i} |q_{i,x_i y}^*(p) - q_{i,x_i y}^*(p')| \le \frac{\ell_i}{2}\|p - p'\|_\infty$ in own value differences $p$), incurs bounded continuous running cost $f_i(\tau, x)$ plus action cost with discount $\rho \ge 0$ and zero terminal cost, and coordinate $j$ refreshes independently (or simultaneously) to a fixed reference law at rate $\beta_j > 0$. Notice that purely \emph{idiosyncratic} Poisson refreshes suffice.
+
+\begin{theorem}[All-horizon quadratic Dini influence matrix, Lieb-Robinson locality, and $(256/27)^{1/4}$ star limit]\label{thm:network_dini}
+Define $C_{ij} = \sup_{\tau \ge 0} \osc_j f_i(\tau, \cdot)$ for $i \neq j$ ($C_{ii} = 0$), $G_{ij}(\tau) = \osc_j V_i(\tau, \cdot)$ ($G_{ii} = 0$), diagonal-erasing projector $P(M)_{ij} = \mathbf{1}_{i \neq j} M_{ij}$, $\Lambda = \diag(\ell_1, \dots, \ell_n)$, and $D = \diag(\rho + \beta_1, \dots, \rho + \beta_n)$. Set
+\begin{equation}\label{eq:dini_operator}
+\mathcal{T}(W) = \bigl(C + P(W \Lambda W)\bigr) D^{-1}.
+\end{equation}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{All-horizon supersolution barrier and DAG nilpotency:} At every horizon $\tau \ge 0$, $D^+ G_{ij} \le C_{ij} - (\rho + \beta_j) G_{ij} + \sum_{k \notin \{i, j\}} G_{ik}\ell_k G_{kj}$. Every finite nonnegative supersolution $W \ge \mathcal{T}(W)$ bounds $G(\tau) \le W$ for all $\tau \ge 0$ (monotone depth induction \texttt{treeBound} formalized with \texttt{[]} axioms), and the least such bound $W^* = \lim_{r \to \infty} \mathcal{T}^r(0)$ exists whenever the iterates are bounded. If the cost graph $C$ is a directed acyclic graph (DAG), $\mathcal{T}^r(0)$ stabilizes in at most $n - 1$ iterations for \emph{every} $\beta_j > 0$.
+\item \emph{Lieb-Robinson spatial locality and infinite-graph thermodynamic limits:} Between two games on the same graph differing in running costs by at most $d_k = \|f_k - \tilde{f}_k\|_\infty$ supported at graph distance $\dist(i, k) \ge R$, if $W$ bounds $\widetilde{G}$ and $M_\lambda = \max_m \sum_k e^{\lambda \dist(m, k)} W_{mk}\ell_k < \infty$, then
+\begin{equation}\label{eq:lieb_robinson}
+\bigl\|V_i(\tau) - \widetilde{V}_i(\tau)\bigr\|_\infty \le \|d\|_\infty e^{-\lambda R} \int_0^\tau e^{(M_\lambda - \rho)s}\,ds,
+\end{equation}
+yielding clamp-independent finite-horizon limits on locally finite infinite graphs (uniform in $\tau \in [0, \infty)$ whenever $\rho > M_\lambda$).
+\item \emph{Exact $(256/27)^{1/4}$ star-network critical rate:} On a bidirectional $m$-leaf star ($m \ge 2$, $n = m + 1$, $\ell_k = 1$, $\rho = 0$, hub-leaf cost $C_{0j} = C_{j0} = m^{-1/2}$, uniform $\beta$), the exact solvability threshold of $W \ge \mathcal{T}(W)$ is
+\begin{equation}\label{eq:star_threshold}
+\begin{aligned}
+\beta_*(m) &= \left(\frac{(m - 1)/m}{\max_{0 < t < 1} t(1 - c_m t)(1 - t)^2}\right)^{\!1/4}, \qquad c_m = \frac{m - 2}{m - 1}, \\
+\lim_{m \to \infty} \beta_*(m) &= \left(\frac{256}{27}\right)^{\!1/4} \approx 1.75476535,
+\end{aligned}
+\end{equation}
+strictly below unprojected spectral comparison ($\beta = 2$) and diverging naive row-sum bounds ($2 m^{1/4} = 32$ at $m = 65,536$, an $18.2\times$ sharpening).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At a maximizing $j$-neighbor configuration pair $(x, x')$ for $V_i(\tau, x) - V_i(\tau, x')$, player $i$'s HJB optimality and player $j$'s transitions within the $j$-oscillation fiber contribute $\le 0$, coordinate $j$'s refresh collapses $(x, x')$ at rate $\beta_j$, and each $k \notin \{i, j\}$ changes prospective own value gaps by at most $2 G_{kj}$ (shifting $k$'s transition rates in $\ell^1$ by at most $\ell_k G_{kj}$ across jumps of size $\le G_{ik}$), giving the upper Dini system and cooperative comparison $G(\tau) \le W$. On a DAG, $P(\cdot)$ deletes closed loops at every binary tree node so paths exceed length $n - 1$ vacuously. Applying signed-maximum comparison to $E_i(\tau) = \|V_i(\tau) - \widetilde{V}_i(\tau)\|_\infty$ gives $D^+ E \le d + (W \Lambda - \rho I) E$, whose exponential path weighting yields~\eqref{eq:lieb_robinson}. On the $m$-leaf star, symmetry reduces $W = \mathcal{T}(W)$ to $\beta u = m^{-1/2} + (m - 1) u w$ and $\beta w = u^2 + (m - 2) w^2$; setting $t = (m - 1)w / \beta \in (0, 1)$ gives $\beta^4 t(1 - c_m t)(1 - t)^2 = (m - 1)/m$, maximized at $t_* \to \frac{1}{4}$ ($c_m \to 1$) where $\frac{1}{4} \cdot \frac{3}{4} \cdot (\frac{3}{4})^2 = \frac{27}{256}$. Across 7 exact $3^n$-state heterogeneous directed network solves ($n \in \{3, 4, 5, 6\}$, up to $729$ configurations, including stars at $\beta = 1.85 < 2$), $\max_{i \neq j} G_{ij}/W_{ij} = 0.8559 \le 1$ with Dini excess $\le 1.67 \times 10^{-16}$.
+\end{proof}
+
+Finally, we generalize the 1D circle Noether collapse of~\cite{Barton2026PaperLI} to general closed Riemannian manifolds with broken Hamiltonian symmetry and attractive zero-torque terminal couplings.
+
+\begin{theorem}[Closed-manifold broken-symmetry weighted Noether-semigroup uniqueness]\label{thm:manifold_noether}
+Let $(M, g)$ be a connected closed Riemannian manifold with smooth positive invariant probability measure $\mu$ for a smooth uniformly elliptic (not necessarily self-adjoint) Markov generator $L$, and let $Y$ be a smooth $\mu$-preserving vector field commuting with $L$. Consider classical solutions $(u, m)$ ($m \ge 0$) on $[0, T] \times M$ of
+\[
+-\partial_t u - L u + H(t, x, du) = f_t(x, m), \quad \partial_t m = L^* m + \divg_\mu\bigl(m H_p(t, x, du)\bigr), \quad m_0 \equiv 1,\; u_T = g(x, m_T),
+\]
+where $H$ is smooth and convex in $p$ with $H(t, x, 0) = 0$, $H_p(t, x, 0) = 0$, and $f_t(\cdot, 1), g(\cdot, 1)$ are spatially constant. Define the cotangent symmetry defect $D_Y H(t, x, p) = Y[H(t, x, du)] - d(Y u)(H_p)$ (in which second derivatives of $u$ cancel) and tilted pairing $J_Y(q, m) = \int_M (m - 1)q\,d\mu + \int_M m (Y q)\,d\mu$. Assume $J_Y(f_t, m) \ge 0$, $p(H_p) - H - D_Y H \ge c |H_p|^2$ ($c > 0$), and $J_Y(g, m) \ge -\kappa |\int_M \Psi (m - 1)\,d\mu|^2$ for smooth test vector $\Psi$ ($\kappa \ge 0$). Let $P_s = e^{s L}$ and $Q_T = \sup_{|a| = 1} \int_0^T \|d P_s(a \cdot \Psi)\|_\infty^2\,ds$. If $\kappa Q_T < c$, then $(u, m) = (g(1) + \int_t^T f_s(1)\,ds,\; 1)$ is the unique classical solution on $[0, T]$ (and for all $T > 0$ when $\kappa Q_\infty < c$).
+\end{theorem}
+
+\begin{proof}
+Differentiating $E(t) + P(t) = \int_M (m - 1)u\,d\mu + \int_M m(Y u)\,d\mu$ and using $\langle L u, m \rangle_\mu = \langle u, L^* m \rangle_\mu$, $L 1 = 0$, $[L, Y] = 0$, and $\divg_\mu Y = 0$ cancels all generator terms, leaving
+\[
+\frac{d}{dt}(E + P) = -J_Y(f_t, m) - \int_M H\,d\mu - \int_M m\bigl[du(H_p) - H - D_Y H\bigr]\,d\mu.
+\]
+Since $E(0) + P(0) = 0$ at $m_0 \equiv 1$ and $|\int_M (a \cdot \Psi)(m_T - 1)\,d\mu|^2 = |\int_0^T \int_M m \langle d P_{T-t}(a \cdot \Psi), H_p \rangle\,d\mu\,dt|^2 \le Q_T \int_0^T \int_M m |H_p|^2\,d\mu\,dt$ by Cauchy-Schwarz, integrating over $[0, T]$ yields $(c - \kappa Q_T)\int_0^T \int_M m |H_p|^2\,d\mu\,dt + \int_0^T (J_Y(f_t, m) + \int_M H\,d\mu)\,dt \le 0$. Ordered-cone cancellation (\texttt{terminalBudget} in \texttt{DirectedNetworkDiniAndManifoldNoether.lean}; verified numerically across 36 random positive states on $\T^2$ up to $128^2$ spectral grids with inhomogeneous $H = (1 + 0.12\sin x_1)[\frac{1}{2}|p|^2 + 0.15(1 - \cos p_1)]$ and attractive second-harmonic terminal coupling to $1.25 \times 10^{-16}$) forces $m |H_p|^2 = 0$, hence $m \equiv 1$ by forward parabolic uniqueness and spatially constant $u$ by backward uniqueness.
+\end{proof}
+
+\section{Four-kernel \texorpdfstring{\texttt{prelude}}{prelude} Lean 4.37.1 verification and open frontiers}\label{sec:lean}
+
+All algebraic, Pfaffian-parity, discrete Kruzkov contraction, harmonic-vs-arithmetic speed-gap, directed-network Dini recursion, and ordered-cone Noether observability cores of this paper are formalized in four standalone \texttt{prelude} Lean~4.37.1 leaves (importing zero external files, omitting even Lean's standard \texttt{Init} prelude, maximum $229 \le 250$ active non-comment lines per leaf, $21$ target theorems / $194$ kernel-checked declarations) and verified with literal empty axiom list \texttt{[]} across \texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche -{}-verified}, and \texttt{nanoda\_bin}:
+
+\begin{table}[htbp]
+\centering
+\caption{Four-kernel \texttt{prelude} zero-import Lean 4.37.1 verification summary (\texttt{permitted\_axioms = []}).}\label{tab:lean}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+Module (\texttt{prelude}, zero imports) & Active LOC & Targets (Decls) & Axioms & Formalized Mathematical Content \\
+\midrule
+\texttt{ReciprocalKruzkovSelection.lean} & $229$ & $5$ ($65$) & \texttt{[]} & Reciprocal multiplier, rank-1 scaling, discrete Kruzkov contraction \\
+\texttt{HigherDimSymplecticParity.lean} & $217$ & $7$ ($56$) & \texttt{[]} & Generic \texttt{CRing} $3 \times 3$ skew $\det = 0$ + kernel, $C_4$ spine, $4 \times 4$ $\det = \Pf^2$ \\
+\texttt{HarmonicShockSpeedGap.lean} & $199$ & $5$ ($57$) & \texttt{[]} & Exact polynomial and strict positive shock-speed gaps ($p = 2, 3$) \\
+\texttt{DirectedNetworkDiniAndManifoldNoether.lean} & $101$ & $4$ ($16$) & \texttt{[]} & Directed-graph $\mathcal{T}^r$ tree bound, ordered-cone Noether budget \\
+\midrule
+\textbf{Total Consolidated Suite} & $\mathbf{746}$ & $\mathbf{21}$ ($\mathbf{194}$) & \textbf{\texttt{[]}} & \textbf{4/4 checkers PASS $\cdot$ planted-fault negative controls rejected} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two continuum PDE frontiers remain open: (i) characterizing Riemann invariants and multi-wave shock admissibility for heterogeneous active-exit games when $\rk A(\tau, y) \ge 2$ ($\det A \neq 0$ in Table~\ref{tab:multishock}), and (ii) proving topological helicity dissipation bounds across codimension-1 vortex-sheet reconnection surfaces on $\Delta_3$ ($K = 4$) and $\Delta_4$ ($K = 5$) away from the smooth full-Pfaffian centroid eye.
+
+\begin{thebibliography}{99}
+
+\bibitem{ArnoldKhesin1998}
+V.~I.~Arnold and B.~A.~Khesin,
+\emph{Topological Methods in Hydrodynamics},
+Applied Mathematical Sciences, Vol.~125, Springer, New York, 1998.
+
+\bibitem{Barton2026PaperLI}
+T.~J.~Barton,
+\emph{Non-potential mean-field game master equations past finite-time blow-up: Vortex-sheet selection, Noether-Adler caustics, and common-noise restoration},
+Hexagon preprint \texttt{hexagon:2612.12493v1} (2026), 18~pp.
+
+\bibitem{BCCD2021}
+E.~Bayraktar, A.~Cecchin, A.~Cohen, and F.~Delarue,
+\emph{Finite state mean field games with Wright-Fisher common noise},
+J.\ Math.\ Pures Appl.\ \textbf{147} (2021), 98 to 162.
+
+\bibitem{Bertucci2021Jump}
+C.~Bertucci,
+\emph{Monotone solutions for mean field games master equations: Continuous state space and common noise},
+arXiv:2107.09531 (2021).
+
+\bibitem{BertucciLasryLions2024}
+C.~Bertucci, J.-M.~Lasry, and P.-L.~Lions,
+\emph{On Lipschitz solutions of mean field games master equations},
+J.\ Funct.\ Anal.\ \textbf{287} (2024), no.~5, Paper No.~110486.
+
+\bibitem{CDLL2019}
+P.~Cardaliaguet, F.~Delarue, J.-M.~Lasry, and P.-L.~Lions,
+\emph{The Master Equation and the Convergence Problem in Mean Field Games},
+Annals of Mathematics Studies, Vol.~201, Princeton University Press, Princeton, NJ, 2019.
+
+\bibitem{CecchinDaiPraFischerPelino2019}
+A.~Cecchin, P.~Dai~Pra, M.~Fischer, and G.~Pelino,
+\emph{On the convergence problem in mean field games: A two state model},
+SIAM J.\ Control Optim.\ \textbf{57} (2019), no.~4, 2443 to 2466.
+
+\bibitem{CecchinDelarue2022}
+A.~Cecchin and F.~Delarue,
+\emph{Selection by vanishing common noise for potential finite state mean field games},
+Commun.\ Partial Differ.\ Equ.\ \textbf{47} (2022), no.~1, 89 to 168.
+
+\bibitem{CecchinDelarue2025}
+A.~Cecchin and F.~Delarue,
+\emph{Weak solutions to the master equation of potential mean field games},
+Memoirs of the American Mathematical Society, Vol.~315, November 2025.
+
+\bibitem{ColomboMercierRosini2009}
+R.~M.~Colombo, M.~Mercier, and M.~D.~Rosini,
+\emph{Stability and total variation estimates on general scalar balance laws},
+Commun.\ Math.\ Sci.\ \textbf{7} (2009), no.~1, 37 to 65.
+
+\bibitem{GangboMeszaros2022}
+W.~Gangbo, A.~R.~M\'esz\'aros, C.~Mou, and J.~Zhang,
+\emph{Mean field games master equations with nonseparable Hamiltonians and displacement monotonicity},
+Ann.\ Probab.\ \textbf{50} (2022), no.~6, 2178 to 2217.
+
+\bibitem{GraberMeszaros2023}
+P.~J.~Graber and A.~R.~M\'esz\'aros,
+\emph{On mean field games and master equations through the lens of conservation laws},
+arXiv:2208.10360 (2023).
+
+\bibitem{Kozlov2023}
+V.~Kozlov,
+\emph{Conservation laws for mean-field game systems via variational symmetries},
+arXiv:2305.06871 (2023).
+
+\bibitem{LasryLions2007}
+J.-M.~Lasry and P.-L.~Lions,
+\emph{Mean field games},
+Jpn.\ J.\ Math.\ \textbf{2} (2007), no.~1, 229 to 260.
+
+\end{thebibliography}
+
+\end{document}
