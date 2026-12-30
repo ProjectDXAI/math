@@ -1,6 +1,7 @@
 # Paper LIV: Information Structures, Multidimensional Feedback Nash Systems, and Post-Caustic Major-Minor Mean-Field Games: Three-Way Selection Splits, Transverse Predatory Striation, and Coupled Dini Barriers
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.12687`](https://hexagonmath.org/abs/2612.12687) (`2612.12687v1`)
 - **Companion to:** Paper LI ([`hexagon:2612.12493`](https://hexagonmath.org/abs/2612.12493)) and Paper LII ([`hexagon:2612.12602`](https://hexagonmath.org/abs/2612.12602))
 - **Files:** `main.tex`, `main.pdf` (11 pages)
 - **Pure-Stdlib Offline Verifier:** `../../verifiers/verify_information_bressan_majorminor_nash.py` (`1,995` checks, `-O`-safe)
