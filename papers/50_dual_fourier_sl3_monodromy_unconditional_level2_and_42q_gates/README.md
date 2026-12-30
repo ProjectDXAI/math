@@ -1,6 +1,7 @@
 # Paper L: Dual-Fourier $\mathrm{SL}_3$-Monodromy Closure of Level-2 Cancellation and Unconditional-Reduction 42.38-Quadrillion Threshold Gates on `secp256k1`
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.12421`](https://hexagonmath.org/abs/2612.12421)
 - **Files:** `main.tex`, `main.pdf`, `references.bib`, `main.bbl`
 - **Pure-Stdlib 90-Digit Verifier:** `../../verifiers/verify_dual_fourier_sl3_level2.py` (receipt: `../../verifiers/dual_fourier_sl3_level2_receipt.json`)
 - **4-Checker Lean 4.37.1 Bundle (3 Independent Kernel Implementations):** `../../lean_bundle/dual_fourier_sl3_level2_closure/` (3 standalone zero-import leaves, 28 exported theorems, 421 active LOC, max leaf 184, literal `[]` axioms across `lean 4.37.1` and `leanchecker-paranoid` on Lean's reference kernel, `con-leche --verified`, and `nanoda_bin`; verifier: `../../verifiers/verify_dual_fourier_sl3_level2_4kernel.py`, receipt: `../../verifiers/dual_fourier_sl3_level2_4kernel_receipt.json`)
