@@ -1,6 +1,7 @@
 # Paper XLIX: Principal-Partition Edmonds--Parseval, Characteristic-p Big-and-Nef Rational-Surface Ramanujam Vanishing, Narayana Catalan Closure, and Unconditional-Reduction 36.18Q Threshold Gates on `secp256k1`
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.12344`](https://hexagonmath.org/abs/2612.12344)
 - **Files:** `main.tex`, `main.pdf`, `references.bib`, `main.bbl`
 - **Pure-Stdlib 90-Digit Verifier:** `../../verifiers/verify_unconditional_multilimb_p1_closure.py` (receipt: `../../verifiers/unconditional_multilimb_p1_closure_receipt.json`)
 - **4-Kernel Lean 4.37.1 Bundle:** `../../lean_bundle/unconditional_multilimb_p1_closure/` (5 standalone zero-import leaves, 60 exported theorems, 1,025 active LOC, max leaf 238, literal `[]` axioms across `lean 4.37.1`, `leanchecker-paranoid`, `con-leche --verified`, and `nanoda_bin`; verifier: `../../verifiers/verify_unconditional_multilimb_p1_4kernel.py`, receipt: `../../verifiers/unconditional_multilimb_p1_4kernel_receipt.json`)
