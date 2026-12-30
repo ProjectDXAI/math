@@ -33,7 +33,11 @@
     "inductive_blocks": 29638,
     "opaques": 229,
     "quotients": 4,
-    "axioms": ["propext", "Quot.sound", "Classical.choice"]
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
   },
   "standalone_rh_cone": {
     "root_declaration": "GaussianFoundations.Main.riemann",
@@ -48,11 +52,16 @@
     "exported_declarations": 109505,
     "exported_expr_records": 22927371,
     "exported_app_records": 20032869,
-    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
     "con_ron_verified_4jobs_sec": 70.71,
     "con_ron_peak_rss_bytes": 1374027776,
     "con_leche_verified_4jobs_sec": 90.34,
-    "con_leche_peak_rss_bytes": 1275478016
+    "con_leche_peak_rss_bytes": 1275478016,
+    "exported_compressed_zst_sha256": "d32161ec0aa7e4d6b500f515a3621d4ffd93ef752bb74da95a4e4446cb006ed0"
   },
   "coarsening_capacity_bound": {
     "pinned_con_ron_commit": "45af676e734c2abdf6d3178f86bdf945b701b963",

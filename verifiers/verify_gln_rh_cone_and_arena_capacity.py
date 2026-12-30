@@ -104,10 +104,13 @@ def verify_census_and_capacity(cert: dict, c: list[int]) -> None:
     check(decl_sum == totals["declarations"] == 2314919, "Declaration kind sum mismatch", c)
     check(totals["axioms"] == ["propext", "Quot.sound", "Classical.choice"], "Permitted axioms mismatch", c)
 
-    # Check 649-module Mathlib RH spine manifest
+    # Check 649-module Mathlib RH spine manifest (.txt in repo, .tsv in Hexagon anc/ bundle)
+    rh_manifest = CENSUS_DIR / "rh_spine_649_modules.txt"
+    if not rh_manifest.is_file():
+        rh_manifest = CENSUS_DIR / "rh_spine_649_modules.tsv"
     rh_lines = [
         ln.strip()
-        for ln in (CENSUS_DIR / "rh_spine_649_modules.txt").read_text(encoding="utf-8").splitlines()
+        for ln in rh_manifest.read_text(encoding="utf-8").splitlines()
         if ln.strip() and not ln.startswith("#")
     ]
     check(len(rh_lines) == 649, f"Expected 649 RH spine modules, got {len(rh_lines)}", c)
