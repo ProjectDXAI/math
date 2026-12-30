@@ -39,14 +39,24 @@ Leonardo de~Moura and Sebastian Ullrich.
 \bibitem{HundleyLiu2013G2}
 Joseph Hundley and Baiying Liu.
 \newblock On automorphic descent from {$\mathrm{GL}_7$} to {$G_2$}.
-\newblock {\em Journal of the European Mathematical Society}, 24(4):1313--1372,
-  2022.
+\newblock {\em Journal of the European Mathematical Society},
+  25(11):4395--4458, 2023.
 
 \bibitem{HundleySayag2011GSpin}
 Joseph Hundley and Eitan Sayag.
 \newblock Descent construction for {$\mathrm{GSpin}$} groups.
 \newblock Memoirs of the American Mathematical Society, Vol.~243, No.~1148
-  (\texttt{arXiv:1110.6788}), 2015.
+  (\texttt{arXiv:1110.6788}), 2016.
+
+\bibitem{Larsen1994Acceptable}
+Michael Larsen.
+\newblock On the conjugacy of element-conjugate homomorphisms.
+\newblock {\em Israel Journal of Mathematics}, 88:253--277, 1994.
+
+\bibitem{Larsen1996Acceptable}
+Michael Larsen.
+\newblock On the conjugacy of element-conjugate homomorphisms. {II}.
+\newblock {\em Quarterly Journal of Mathematics}, 47(1):73--85, 1996.
 
 \bibitem{Liu2026LanglandsV2}
 Jihao Liu.
@@ -80,5 +90,13 @@ Andrew~V. Sutherland.
 \newblock The {L}ean mathematical library.
 \newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
   on Certified Programs and Proofs (CPP 2020)}, pages 367--381, 2020.
+
+\bibitem{Yu2021Acceptable}
+Jun Yu.
+\newblock Acceptable compact {L}ie groups.
+\newblock {\em Peking Mathematical Journal}, 4:181--222, 2021.
+\newblock \texttt{arXiv:1806.06316}; records Matthew Weidner's
+  $(\mathbb{Z}/4\mathbb{Z})^2 \to \mathrm{SO}_6$ non-acceptability
+  counterexample.
 
 \end{thebibliography}

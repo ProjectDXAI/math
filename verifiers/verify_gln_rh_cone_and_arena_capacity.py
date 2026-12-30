@@ -32,8 +32,10 @@ from pathlib import Path
 
 VERIFIER_DIR = Path(__file__).resolve().parent
 REPO_ROOT = VERIFIER_DIR.parent
-CERT_PATH = REPO_ROOT / "certificates" / "gln_99gb_export_census_and_rh_cone.json"
-CENSUS_DIR = REPO_ROOT / "certificates" / "gln_export_census"
+_LOCAL_CERT = VERIFIER_DIR / "gln_99gb_export_census_and_rh_cone.json"
+_LOCAL_CENSUS = VERIFIER_DIR / "gln_export_census"
+CERT_PATH = _LOCAL_CERT if _LOCAL_CERT.is_file() else (REPO_ROOT / "certificates" / "gln_99gb_export_census_and_rh_cone.json")
+CENSUS_DIR = _LOCAL_CENSUS if _LOCAL_CENSUS.is_dir() else (REPO_ROOT / "certificates" / "gln_export_census")
 
 
 class VerificationError(RuntimeError):
