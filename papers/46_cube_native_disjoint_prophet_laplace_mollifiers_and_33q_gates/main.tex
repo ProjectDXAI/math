@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Cube-Native Disjoint-Polarity Prophet Inequalities, Anderson-Khintchine Variance Majorization, Variationally Optimal Laplace-Tail Cube Mollifiers, and Conditional 33-Quadrillion Depth-2 Threshold Lower Bounds on secp256k1},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\MAJ}{\mathsf{MAJ}}
+\newcommand{\THR}{\mathsf{THR}}
+\newcommand{\TC}{\mathsf{TC}^0}
+
+\title{\Large\textbf{Cube-Native Disjoint-Polarity Prophet Inequalities, Anderson--Khintchine}\\
+\Large\textbf{Variance Majorization, Variationally Optimal Laplace-Tail Cube Mollifiers,}\\
+\Large\textbf{and Conditional 33-Quadrillion Depth-2 Threshold Lower Bounds on \texttt{secp256k1}}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conditional on the $2r$-th Schatten moment reduction of Paper~XVI~\cite{barton2026paper16}, concrete depth-$2$ threshold circuit ($\MAJ \circ \THR$) lower bounds on the multi-limb \texttt{secp256k1} quadratic-character predicate $\phi_0(x) = \chi_2(x^3 + 7)$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$ reduce to sharp upper bounds $2^{K[s]} \ge N_s(r, M)/L^{s+1}$ on normalized affine-rank-$s$ tuple counts controlled by weighted primitive sublattice sums in $A_{r-1}$ and $A_{r-1}^*$. Published Paper~XXX~\cite{barton2026paper30} introduced continuous-radius Robin--Bessel splines, nonnegative cosine bandlimited cylinders, and Gaussian-smoothed Steiner--Busemann--Grinberg ($L^{r-1}$) lifts, certifying outward-floored conditional bounds of $32.2441\text{Q}$ at $r = 15$, $27.1252\text{Q}$ Classical ($25.4168\text{Q}$ Elementary) on the byte-aligned rung $r = 16$ ($256^{16} = 2^{128}$), $15.8316\text{Q}$ at $r = 17$, and $9.7404\text{Q}$ at $r = 18$, while documenting an $\alpha$-smoothing bottleneck on high-dimensional cube slices ($r = 37$) and a $\Theta(\sqrt{r})$ primal--dual spherical-Laplacian asymmetry. We introduce five cube-native convex-geometric, unimodal-probabilistic, and variational-analytic mechanisms built directly on top of Paper~XXX:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Voronoi Quotient Pushforward Measures, Popoviciu Theta Compression, Blichfeldt Parabolic Packing, and Exact $1\text{D}$ AP Sums (Section~\ref{sec:voronoi_pop}):} Exact partition-of-unity tiling of quotient lattices $L_q = \pi_U(\Lambda_0)$ by the pushforward measure $\mu_q = (\pi_U)_* \mathrm{Unif}(V_0)$ with $S_r$-isotropic second moment $\frac{d_q}{r-1} I_2(V_0)$ and symmetric-band parabola cross-term cancellation; the cube-native $1$-integrated span-tent identity; odd/even Popoviciu compression $\|y\|_2 \le \sqrt{\lfloor r/2\rfloor \lceil r/2\rceil / r}\,\operatorname{span}(y)$ paired with a $5$-line Jacobi-reflection proof of strict global Karamata convexity of $\ln\theta_3(e^u)$ on all of $\R$; Blichfeldt parabolic ball multiplicity-$1$ packing with exact marginal variance $R^2/(a + 4)$; exact $1\text{D}$ arithmetic-progression lattice sums; and the inscribed-ball inclusion $\frac{1}{\sqrt{2}} B_2^{r-1} \subset K_{\mathrm{span}}$.
+\item \textbf{Disjoint-Polarity Two-Threshold Prophet, Anderson--Khintchine $\mathrm{KP}_2$ at Exact Variance $1/12$, Disjoint-Cell Subtraction, and Continuum $c_{\max}$ Coupling (Section~\ref{sec:prophet_kp2}):} Closure of symmetric $2$-convex ordering $\mathrm{Beta}(k+1, k+1) \le_{\mathrm{sym-2-cx}} N(0, 1/(2k+3))$ under symmetric unimodal convolution via Anderson's rearrangement theorem~\cite{anderson1955integral}, combined with Khintchine's representation~\cite{khintchine1938unimodal} and the exact cubic sum-of-squares identity $4y^3 - 27(y - 1)^2 = (y - 3)^2(4y - 3) \ge 0$ ($y \ge 1$, sharp at $y = 3$), yielding $\E[(X - u)_+] \le \mathrm{KP}_2(u) := \inf_{0 \le t < u} \frac{2\psi_2(t)}{9(u - t)}$ at exact Babai variance $1/12$ (eliminating the $+17.81\%$ variance inflation of $N(0, \pi/32)$ over $1/12$, a $15.12\%$ reduction, and satisfying $\mathrm{KP}_2(u) < \min(\frac{1}{9u}, \mathrm{KP}_3(u))$ for all $u > \sqrt{2\pi}/4$). Fused with disjoint-polarity two-threshold Prophet splitting $(1 + 2a + S_0 + S_M)^d/(1 - S_0)$, multi-tier disjoint-cell subtraction on normalized span-tent sums $\mathcal{W}_0, \mathcal{W}_1$, anisotropic $2$-block Babai shrinkage, and a continuum rank-free Cauchy--Schwarz $\times$ Ball $c_{\max}$ bound (paired with an explicit $3\text{D}$ orthonormal subspace $V_\star \subset \R^{13}$ witnessing the $c_{\max}^* = \frac{1}{2} + \frac{1}{r}$ cusp).
+\item \textbf{Zero-Split $2\text{D}$ Cylinder-Parabolas and Variationally Optimal Laplace-Tail Cube Mollifier (Section~\ref{sec:cylinders_laplace}):} Shifted-cone / $q = 2$ annulus Voronoi and radial-tangential Gaussian $2\text{D}$ cylinder-parabola dynamic programs eliminating tensor frequency-split losses, together with the variationally optimal Laplace-tail cube mollifier $S_{\mathrm{exp}}(V; \alpha) = \int_V \exp(-\frac{2}{\alpha}\sum_j (|x_j| - \frac{1}{2})_+)\, dx$ ($1\text{D}$ Fisher functional $4/\alpha$ vs.\ Gaussian $2\pi/\alpha$, giving per-coordinate Laplacian coefficient $1/\alpha$ vs.\ $\pi/(2\alpha)$) and its exact span-coarea polynomial $C_{\Phi,\mathrm{exp}}(d, \alpha)$. Via Brunn--Minkowski on hyperplane slices we prove exact dual and universal primal spherical-Laplacian ceilings $L_{\mathrm{lap,exp}}^{\mathrm{dual}}(r, d, \alpha) = \frac{r}{\alpha} + (d - 1) + \alpha(d - 1)d$ ($1.5265\times$ below Gaussian at $r = 16, d = 8, \alpha = 0.025$) and $L_{\mathrm{lap,exp}}^{\mathrm{primal}}(r, d, \alpha) = (r - d)(\frac{r}{\alpha} + (2d - 3) + \alpha(d - 1)d)$, backed by an explicit closed-form block-symmetric primal counterexample exceeding $L_{\mathrm{lap,exp}}^{\mathrm{dual}}$ by $3.4572\times$ ($r = 16$), $4.3510\times$ ($r = 17$), and $4.1035\times$ ($r = 18$).
+\item \textbf{Unsmoothed $\alpha = 0$ Joint Ball-Entropy $\times$ Prophet $1\text{D}$-Beta Jensen, Singularity-Cancelling Laplacians, and $r = 37$ Closure (Section~\ref{sec:joint_beta}):} Coupling Ball's leverage-score entropy with fixed-$s$ convex $\mathrm{KP}_2$ via exact imbalanced Lagrange duality and zero-sum secant-subtracted $1\text{D}$-Beta Jensen integration (evaluated with piecewise-analytic kink-split quadrature), with exact adapted-basis multi-step spherical Laplacians $L_{\mathrm{pr}} = 2(r - 1)\osc(f') + 2(r - 2)$ and $L_{\mathrm{du}} = 2(r - 1)\osc(f') + 2$ ($17.3\times$ below $\alpha$-smoothed Gaussian ceilings with primal Ball entropy, and $365.6\times$ lower on the dual-Ball Prophet-only branch), fused with $2$-window monotone Abel summation and closing the $r = 37, M = 11$ $\alpha$-smoothing stall of Paper~XXX.
+\item \textbf{Conditional $33$-Quadrillion \texttt{secp256k1} Gates and $4$-Kernel Formal Scaffolding (Sections~\ref{sec:gates}--\ref{sec:verification}):} Conditional on the Paper~XVI Schatten-$2r$ moment reduction (including its two open obligations recorded in Section~\ref{sec:intro}) and on $162$ freshly regenerated sound scalar inputs $K[s]$ archived in \texttt{anc/\allowbreak secp256k1\_\allowbreak k\_\allowbreak certificates\_\allowbreak p46.json}, rigorous $90$-digit directed interval arithmetic (\texttt{python3 -O}, pure $+,-,\times,/,\sqrt{\cdot}$) certifies strict outward-floored advances over Paper~XXX across all eight classical and elementary branches for $r = 15, \dots, 18$, reaching $33.9165\text{Q}$ Classical ($29.5748\text{Q}$ Elementary, Catalan gap $\le 0.09775$ bits) on byte-aligned $r = 16$, $21.4983\text{Q}$ ($18.0009\text{Q}$) at $r = 17$, and $15.6903\text{Q}$ ($13.8490\text{Q}$) at $r = 18$. Eight standalone zero-explicit-import Lean~4.37.1 leaves~\cite{demoura2021lean4} verify $57$ discrete algebraic, polynomial, summation-by-parts, and integer-packing lemmas ($888$ active lines, max leaf $158 \le 250$, literal \texttt{[]} axioms across four independent kernels).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Computational Complexity (\texttt{cs.CC}); Metric Geometry (\texttt{math.MG}); Classical Analysis and ODEs (\texttt{math.CA}); Number Theory (\texttt{math.NT}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction, Deduplication with Paper~XXX, and Conditional Scope}
+\label{sec:intro}
+
+We advance the concrete depth-$2$ threshold circuit ($\MAJ \circ \THR$) lower-bound program for the $2r$-limb affine encoding $x(\mathbf{a}, \mathbf{b}) \equiv x_0 + \mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \pmod{p_{\mathrm{secp}}}$ of the \texttt{secp256k1} quadratic-character predicate $\phi_0(x) = \chi_2(x^3 + 7)$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$~\cite{sec2_2010}, initiated in Paper~XIII~\cite{barton2026paper13} and Paper~XVI~\cite{barton2026paper16} and sharpened in Paper~XXX~\cite{barton2026paper30}. Recall from~\cite{goldmann1992majority,forster2002linear,sherstov2008halfspace,barton2026paper16} that for $\mathbf{a}, \mathbf{b} \in [0, M)^r$ with $L = M^r \le 2^{128} < (M + 1)^r$ and $K[\mathbf{a}, \mathbf{b}] = \phi_0(x(\mathbf{a}, \mathbf{b}))$, the signed-staircase Schatten-$p$ discriminator ($p = 2r/(2r - 1)$) gives
+\begin{equation}
+\label{eq:disc_multi}
+G(\phi_0) \;\ge\; \frac{L}{C_p(L)\, S_{2r}(K)^{1/(2r)}}, \qquad S_{2r}(K) \;:=\; \Tr\bigl((K^\top K)^r\bigr).
+\end{equation}
+Under the multi-limb moment expansion of~\cite[Section~3]{barton2026paper16} and Weil's character-sum bounds~\cite{weil1948exponential}, bounding $\E[S_{2r}(K)]$ above its diagonal Catalan main term $\mathrm{Cat}_r L^{r+1}$ reduces to tight upper bounds $2^{K[s]} \ge N_s(r, M)/L^{s+1}$ ($1 \le s \le r - 2$) on normalized affine-rank-$s$ tuple counts controlled by weighted primitive sublattice sums in $A_{r-1} = \{z \in \Z^r : \sum_i z_i = 0\}$ and its dual $A_{r-1}^* = \pi_{\mathbf{1}^\perp}(\Z^r)$.
+
+\paragraph{Deduplication Boundary with Published Paper~XXX.}
+Paper~XXX~\cite{barton2026paper30} already established and formally scaffolded: (i)~partition coalescence, weighted Pipage covering, continuation-invariant $S_K \times S_L$ HKZ symmetry, and $3\text{D}$ Hermite bounds; (ii)~nonnegative cosine bandlimited cylinders $K_{\cos}(t; \delta_1)$, Littmann convex $1\text{D}$ trapezoids, two-sided Graham--Vaaler exponential fibers, and Rankin--Markov $\alpha$-tilts; (iii)~bilinear Dirichlet--Bessel parabolas and continuous-radius self-adjoint Robin--Bessel Lommel splines $H_k(r^2; \theta)$; and (iv)~Gaussian-smoothed Steiner--Busemann--Grinberg $L^{r-1}$ cube-slice lifts $S(V; \alpha)$, their exact primal--dual spherical-Laplacian asymmetry, and $90$-digit outward-floored conditional bounds of $32.2441\text{Q}$ Classical ($32.1091\text{Q}$ Elementary) at $r = 15$, $27.1252\text{Q}$ ($25.4168\text{Q}$) at $r = 16$, $15.8316\text{Q}$ ($14.7633\text{Q}$) at $r = 17$, and $9.7404\text{Q}$ ($9.1254\text{Q}$) at $r = 18$. We take all of Paper~XXX as established black-box infrastructure and do not re-prove it here.
+
+Four distinct analytic bottlenecks persisted after Paper~XXX:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Gaussian $\alpha$-smoothing overhead at high dimension ($r = 37$ stall):} As documented in~\cite[Section~5]{barton2026paper30}, smoothing the unit cube $Q_r = [-1/2, 1/2]^r$ by a Gaussian tail $\psi_\alpha(y) = \frac{\pi}{\alpha^2}((|y| - 1/2)_+)^2$ incurs $O(1)$ slice inflation per coordinate unless $\alpha = O(1/r)$, which drives the spherical-Laplacian ceiling $L_{\mathrm{dual}} \asymp \frac{\pi r}{2\alpha}$ to $\Omega(r^2)$ and stalls high-dimensional lifting without genuinely unsmoothed ($\alpha = 0$) cube-native geometry.
+\item \emph{Convex-order variance inflation and single-threshold Prophet slack:} Replacing a uniform Babai box coordinate $U \sim \mathrm{Unif}[-1/2, 1/2]$ (variance $1/12$) by a dominating Gaussian in standard convex order inflates variance from $1/12$ to $\pi/32$ ($+17.81\%$), while a single Prophet threshold at $0$ leaves both the upper boundary $M$ and large-span cells unseparated.
+\item \emph{Tensor frequency-split tax in bandlimited cylinders:} Tensorized $1\text{D} \times d_\perp\text{D}$ Fourier cylinders split the dual bandlimit $\delta_1^2 + \delta_\perp^2 \le \lambda_1(\Lambda^*)^2$, losing radial resolution relative to zero-split physical-space $2\text{D}$ Voronoi and radial-tangential Gaussian cylinder-parabola dynamic programs.
+\item \emph{Suboptimal Gaussian tail Fisher information:} Among all $1\text{D}$ cube mollifiers vanishing on $[-1/2, 1/2]$ with fixed tail integral $\alpha$, the Gaussian tail has Fisher functional $\int_\R \psi'^2 e^{-\psi} = 2\pi/\alpha$ (giving per-coordinate Laplacian coefficient $\frac{1}{4}\int_\R \psi'^2 e^{-\psi} = \pi/(2\alpha)$), which is $\pi/2 \approx 1.5708\times$ larger than the variationally optimal exponential (Laplace) tail functional $4/\alpha$ (per-coordinate coefficient $1/\alpha$).
+\end{enumerate}
+
+Sections~\ref{sec:voronoi_pop}--\ref{sec:joint_beta} resolve all four bottlenecks cleanly, Section~\ref{sec:gates} certifies the resulting $90$-digit directed-interval conditional gate bounds on live $256$-bit \texttt{secp256k1} from $162$ freshly regenerated sound $K[s]$ inputs, and Section~\ref{sec:verification} details the $8$-leaf $4$-kernel Lean~4.37.1 discrete scaffolding and pure-stdlib offline verification suite.
+
+\paragraph{Conditional Assumptions and Cryptographic Scope.}
+As in Paper~XXX~\cite[Section~1]{barton2026paper30}, all gate lower bounds in Section~\ref{sec:gates} are defensive $\MAJ \circ \THR$ circuit bounds on $2r$-limb affine encodings of \texttt{secp256k1} and are explicitly conditional on two external hypotheses:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{Inherited Paper~XVI Schatten-$2r$ moment reduction:} The map from normalized affine-rank bounds $K[s]$ to~\eqref{eq:disc_multi} relies on~\cite[Section~3]{barton2026paper16}, where two reduction obligations remain open and outside the scope of this paper: (a)~justifying the $2r - d$ disjoint-basis Parseval pairing on rank-deficient repeated-row strata, and (b)~handling linear dependence of evaluation forms on low-rank doubled Catalan trees.
+\item \emph{External scalar $K[s]$ inputs:} The $162$ numerical scalars $K[s]$ archived in \texttt{anc/\allowbreak secp256k1\_\allowbreak k\_\allowbreak certificates\_\allowbreak p46.json} are produced by an external C++20 lattice-counting engine implementing the corrected theorems of Sections~\ref{sec:voronoi_pop}--\ref{sec:joint_beta} (including both primal and dual spherical-Laplacian ceilings, continuum $c_{\max}$ enclosures, non-evicting Gaussian/Laplace Pass-$1$ buckets, and piecewise-analytic kink-split Beta quadrature) rather than an embedded step-by-step execution trace inside the Python verifier; our standalone verifier locks the file SHA-256 and proves the entire $K[s]$-to-Table~\ref{tab:secp_gates} mapping in $90$-digit directed interval arithmetic.
+\end{enumerate}
+Nothing in this paper affects elliptic-curve discrete logarithm complexity: full $256$-bit \texttt{secp256k1} ECDLP remains $\Theta(2^{128})$.
+
+\section{Voronoi Quotient Pushforward Measures, Popoviciu Theta Compression, Blichfeldt Packing, and Exact 1D AP Sums}
+\label{sec:voronoi_pop}
+
+Let $\Lambda_0 \in \{A_{r-1}, A_{r-1}^*\}$ lie in $\mathbf{1}^\perp \subset \R^r$ with Voronoi cell $V_0 = \{x \in \mathbf{1}^\perp : \|x\|_2 \le \|x - y\|_2\;\forall y \in \Lambda_0\}$ and normalized second moment $I_2(V_0) := \frac{1}{\vol_{r-1}(V_0)}\int_{V_0} \|v\|_2^2\, dv$. Let $U \subset \mathbf{1}^\perp$ be a $d_q$-dimensional subspace such that $\Lambda_{\ker} := \Lambda_0 \cap U^\perp$ has full rank $r - 1 - d_q$ in $U^\perp$, so that the orthogonal projection $L_q := \pi_U(\Lambda_0)$ is a discrete lattice of rank $d_q$ in $U$ with $\det(L_q) = \det(\Lambda_0)/\det(\Lambda_{\ker})$.
+
+\begin{theorem}[Voronoi Quotient Pushforward Measure and Symmetric-Band Parabola Cancellation]
+\label{thm:voronoi_pushforward}
+Define the pushforward probability measure $\mu_q := (\pi_U)_* \mathrm{Unif}(V_0)$ on $U$ (note that while the set projection $\pi_U(V_0)$ generally overlaps with multiplicity $> 1$, $\mu_q$ is a probability measure supported inside $\overline{B_{d_q}(0, R_{\mathrm{cov}}(V_0))}$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact partition-of-unity tiling and $S_r$-isotropic second moment:} For every $f \in L^1(U)$,
+\begin{equation}
+\label{eq:voronoi_pou}
+\sum_{y \in L_q} \int_U f(y + z)\, d\mu_q(z) \;=\; \frac{1}{\det(L_q)}\int_U f(u)\, du.
+\end{equation}
+Because $V_0$ is invariant under the irreducible $S_r$-representation on $\mathbf{1}^\perp$, Schur's lemma implies $\E_{v \sim \mathrm{Unif}(V_0)}[v v^\top] = \frac{I_2(V_0)}{r - 1} P_{\mathbf{1}^\perp}$, hence $\mu_q$ is even with exact second moment $\sigma_U^2 := \int_U \|z\|_2^2\, d\mu_q(z) = \frac{d_q}{r - 1} I_2(V_0)$. In particular, Conway and Sloane~\cite{conway1999sphere} give exact $I_2(A_{r-1}) = \frac{(r - 1)(r + 2)}{12 r}$, while the permutohedron $V_0(A_{r-1}^*)$ obeys the conservative closed-form upper bound
+\begin{equation}
+\label{eq:permutohedron_ub}
+I_2(A_{r-1}^*) \;\le\; \frac{r + 3}{12} - \frac{r + 1}{6r} H_r, \qquad H_r := \sum_{k=1}^r \frac{1}{k},
+\end{equation}
+which is exact at $r = 2, 3$ ($1/24$, $5/54$) and strictly conservative at $r \ge 4$ (e.g.\ $0.149306 \ge 19/128 = 0.1484375$ at $r = 4$).
+\item \emph{Symmetric-band parabola cross-term cancellation and sphere-surface coarea spikes:} For any $R_{\mathrm{out}} > 0$ and any $x \in U$, averaging the shifted quadratic parabola $P_{R_{\mathrm{out}}}(w) := (R_{\mathrm{out}}^2 - \|w\|_2^2)_+$ against the even measure $\mu_q$ obeys
+\begin{equation}
+\label{eq:symband_parab}
+\int_U P_{R_{\mathrm{out}}}(x + z)\, d\mu_q(z) \;\ge\; \bigl(R_{\mathrm{out}}^2 - \|x\|_2^2 - \sigma_U^2\bigr)_+,
+\end{equation}
+because the linear cross-term $2\langle x, z\rangle$ integrates to $0$ identically by evenness of $\mu_q$ (Lean Leaf~1, \texttt{parabola\_even\_cross\_term\_cancel}). Moreover, on any radial-plus-angular coarea step over $S^{d_q - 1}$ with inner/outer radii $r_{\mathrm{lo}} < r_{\mathrm{hi}}$, the outer and inner boundary-shell coarea weights $\gamma_{\mathrm{hi}}, \gamma_{\mathrm{lo}} > 0$ arising from the jump discontinuity of the radial indicator on $[r_{\mathrm{lo}}, r_{\mathrm{hi}}]$ depend solely on the radial exponent balance and cannot be absorbed into the curvature ceiling $p_0 L_{\mathrm{lap}}$ (omitting the boundary-shell spike violates discrete counts; Lean Leaf~1, \texttt{nc\_dropping\_surface\_spike\_fails}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The short exact sequence $0 \to \Lambda_{\ker} \to \Lambda_0 \to L_q \to 0$ decomposes $\mathbf{1}^\perp$ into disjoint Voronoi translates $\bigsqcup_{w \in \Lambda_0} (w + V_0) = \bigsqcup_{y \in L_q} \bigsqcup_{k \in \Lambda_{\ker}} (\tilde{y} + k + V_0)$ up to measure zero (where $\tilde{y} \in \Lambda_0$ lifts $y \in L_q$). For any $f \in L^1(U)$ and any fundamental domain $F_{\ker} \subset U^\perp$ of $\Lambda_{\ker}$ ($\vol(F_{\ker}) = \det(\Lambda_{\ker})$ and $\det(\Lambda_0) = \det(L_q)\vol(F_{\ker})$), the partition of unity $\sum_{k \in \Lambda_{\ker}} \mathbf{1}_{F_{\ker}}(\pi_{U^\perp}(\tilde{y} + v) + k) = 1$ a.e.\ collapses the $\Lambda_{\ker}$-sum over $V_0$, so Fubini's theorem gives
+\begin{align*}
+\frac{1}{\det(L_q)}\int_U f(u)\, du
+&= \frac{\vol(F_{\ker})}{\det(\Lambda_0)}\int_U f(u)\, du
+ = \frac{1}{\det(\Lambda_0)}\int_{U \times F_{\ker}} f(u)\, du\, dv' \\
+&= \frac{1}{\vol(V_0)}\sum_{y \in L_q}\int_{V_0} f(y + \pi_U(v))\, dv
+ = \sum_{y \in L_q}\int_U f(y + z)\, d\mu_q(z),
+\end{align*}
+proving~\eqref{eq:voronoi_pou}. Since $S_r$ acts orthogonally and irreducibly on $\mathbf{1}^\perp$ preserving $V_0$, Schur's lemma forces the covariance matrix of $\mathrm{Unif}(V_0)$ to be a scalar multiple of $P_{\mathbf{1}^\perp}$; taking traces gives scalar $I_2(V_0)/(r - 1)$, so $\E[\|\pi_U(v)\|_2^2] = \frac{d_q}{r - 1} I_2(V_0)$. For $A_{r-1}^*$, cutting the circle $\R/\Z$ at the largest cyclic gap $G_{\max}$ of $r$ i.i.d.\ uniform points $x \in [0, 1)^r$ defines a coset representative (fundamental domain) of $\mathbf{1}^\perp / A_{r-1}^*$ whose exact centered second moment $\frac{r+1}{12}\E[(1 - G_{\max})^2 + \sum_{k=1}^{r-1} G_{(k)}^2] = \frac{r+3}{12} - \frac{r+1}{6r} H_r$ upper-bounds the minimum-second-moment Voronoi cell $I_2(A_{r-1}^*)$, proving~\eqref{eq:permutohedron_ub}.
+(2) By Jensen's inequality on $t \mapsto t_+$ and symmetry $\int_U z\, d\mu_q(z) = 0$, $\int_U (R_{\mathrm{out}}^2 - \|x + z\|_2^2)_+\, d\mu_q(z) \ge (R_{\mathrm{out}}^2 - \int_U (\|x\|_2^2 + 2\langle x, z\rangle + \|z\|_2^2)\, d\mu_q(z))_+ = (R_{\mathrm{out}}^2 - \|x\|_2^2 - \sigma_U^2)_+$.
+\end{proof}
+
+Next we collect the unsmoothed ($\alpha = 0$) cube-native counting primitives operating directly in the span norm $\operatorname{span}(y) := \max_i y_i - \min_i y_i$ on $\mathbf{1}^\perp$.
+
+\begin{theorem}[$1$-Integrated Span-Tent Identity, Odd/Even Popoviciu Theta Compression, Blichfeldt Parabolic Packing, Exact $1\text{D}$ AP Sum, and $K_{\mathrm{span}}$ Inscribed Ball]
+\label{thm:cube_native_primitives}
+Let $r \ge 3$, $M > 0$, and let $\Lambda_\perp \subset \mathbf{1}^\perp$ be a lattice of rank $m = d - 1$ ($\Lambda = \Lambda_\perp + \Z \cdot \frac{\mathbf{1}}{r}$ or $\pi_{\mathbf{1}^\perp}$-projection of a $\mathbf{1}$-containing lattice).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$1$-integrated span-tent identity:} For every $y \in \mathbf{1}^\perp$, the Lebesgue measure of $\{t \in \R : y + t\mathbf{1} \in [0, M)^r\}$ equals $(M - \operatorname{span}(y))_+$. Summing over $y \in \Lambda_\perp$ yields the exact $\alpha = 0$ integrated count
+\begin{equation}
+\label{eq:span_tent}
+\mathcal{W}(\Lambda_\perp; M) \;:=\; \sum_{y \in \Lambda_\perp} (M - \operatorname{span}(y))_+ \;=\; \int_{\R} \#\bigl\{y \in \Lambda_\perp : y + t\mathbf{1} \in [0, M)^r\bigr\}\, dt.
+\end{equation}
+\item \emph{Exact odd/even Popoviciu compression and global Karamata convexity of $\ln\theta_3(e^u)$:} Every $y \in \mathbf{1}^\perp$ satisfies the exact tight bound
+\begin{equation}
+\label{eq:popoviciu}
+\|y\|_2 \;\le\; c_{\mathrm{pop}}(r)\, \operatorname{span}(y), \qquad c_{\mathrm{pop}}(r) \;:=\; \sqrt{\frac{\lfloor r/2\rfloor \lceil r/2\rceil}{r}},
+\end{equation}
+attained with equality on binary $\pm$-vectors (e.g.\ $4\cdot 18\cdot 19 + 1 = 37^2$ at $r = 37$; Lean Leaf~2). Moreover, the Jacobi theta function $\theta_3(x) := \sum_{k \in \Z} e^{-x k^2}$ obeys $\frac{d^2}{du^2}\ln\theta_3(e^u) > 0$ strictly for \emph{every} $u \in \R$ (with symmetric maximum $0.473658$ at $e^u = \pi$). Consequently, for any orthogonal Gram--Schmidt basis with lengths $b_1, \dots, b_m$ and any $\alpha > 0$, Karamata's majorization inequality maximizes $\sum_{j=1}^m \ln\theta_3(\alpha b_j^2)$ at extreme length profiles, and separating the $y = 0$ origin term gives the tightened bound $\mathcal{W}(\Lambda_\perp; M) \le M + M e^{\alpha c_{\mathrm{pop}}(r)^2 M^2}(\prod_{j=1}^m \theta_3(\alpha b_j^2) - 1)$ (\emph{separated Popoviciu--theta}, \texttt{PopSep}).
+\item \emph{Blichfeldt parabolic ball packing:} Let $\Lambda \subset \R^a$ be a lattice with first minimum $\lambda_1(\Lambda) \ge T > 0$. The parabolic weight $w(z) := (1 - 2\|z\|_2^2 / T^2)_+$ (supported on $B_a(0, R)$ with $R = T/\sqrt{2}$) satisfies $\sum_{x \in \Lambda} w(z - x) \le 1$ for every $z \in \R^a$ (Lean Leaf~3, \texttt{blichfeldt\_kpoint\_multiplicity\_one}). Normalizing $w$ to a probability measure on $B_a(0, R)$ yields $1\text{D}$ marginal density proportional to $(1 - t^2/R^2)^{(a+1)/2}$ on $[-R, R]$ with exact variance
+\begin{equation}
+\label{eq:blichfeldt_var}
+\Var(Z_1) \;=\; \frac{R^2}{a + 4} \;<\; \frac{R^2}{a + 2},
+\end{equation}
+strictly improving the uniform-ball variance $R^2/(a + 2)$.
+\item \emph{Exact $1\text{D}$ arithmetic-progression sum and $K_{\mathrm{span}}$ inscribed ball:} On any $1$-dimensional lattice $\Z b \subset \mathbf{1}^\perp$ with $\ell := \operatorname{span}(b) > 0$, setting $k := \lfloor M / \ell \rfloor$ gives the exact closed form
+\begin{equation}
+\label{eq:ap_1d}
+\sum_{n \in \Z} (M - |n|\ell)_+ \;=\; M + 2\sum_{j=1}^k (M - j\ell) \;=\; M + 2kM - k(k + 1)\ell,
+\end{equation}
+which is strictly non-increasing in $\ell$ (Lean Leaf~5). Finally, every $u \in \mathbf{1}^\perp$ satisfies $\operatorname{span}(u)^2 = (u_{\max} - u_{\min})^2 \le 2(u_{\max}^2 + u_{\min}^2) \le 2\|u\|_2^2$, proving the exact inscribed-ball inclusion $\frac{1}{\sqrt{2}} B_2^{r-1} \subset K_{\mathrm{span}} := \{u \in \mathbf{1}^\perp : \operatorname{span}(u) \le 1\}$ (Lean Leaf~2, \texttt{span\_sq\_le\_two\_l2\_sq}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The condition $y_i + t \in [0, M)$ for all $i$ holds iff $-\min_i y_i \le t < M - \max_i y_i$, an interval of length $(M - (\max_i y_i - \min_i y_i))_+ = (M - \operatorname{span}(y))_+$; integrating over $t \in \R$ and summing over $y \in \Lambda_\perp$ gives~\eqref{eq:span_tent}.
+
+(2) For $y \in \mathbf{1}^\perp$ with $a := \min_i y_i$ and $b := \max_i y_i$, every coordinate lies in $[a, b]$ with $\sum_i y_i = 0$. Because $y \mapsto \|y\|_2^2$ is convex, its maximum over $\{y \in [a, b]^r : \sum_i y_i = 0\}$ is attained at an extreme point with at most one interior coordinate; shifting by $\frac{a+b}{2}$ and checking parity of $r$ yields Popoviciu's exact constant~\cite{popoviciu1935equations} $c_{\mathrm{pop}}(r)^2 = \lfloor r/2\rfloor \lceil r/2\rceil / r$. For global convexity of $g(u) := \ln\theta_3(e^u)$, Jacobi's theta inversion identity $\theta_3(e^u) = \sqrt{\pi} e^{-u/2} \theta_3(\pi^2 e^{-u})$ gives
+\[
+g(u) \;=\; \frac{1}{2}\ln\pi - \frac{1}{2}u + g(2\ln\pi - u) \implies g''(u) \;=\; g''(2\ln\pi - u),
+\]
+so it suffices to prove $g''(u) > 0$ for $y := e^u \ge \pi$. Let $a_0 := 1$, $a_k := 2 e^{-y k^2}$ ($k \ge 1$), and $Z := \sum_{k \ge 0} a_k$. Differentiating twice wrt $u$ yields $g''(u) = \Var_y(y K^2) - \E_y[y K^2]$, whose numerator $Z^2 g''(u)$ expands identically as
+\[
+\sum_{k \ge 1} a_k y k^2\Bigl(y k^2 - 1 - \sum_{j \ge 1} a_j\Bigr) + \frac{1}{2}\sum_{j, k \ge 1} a_j a_k y^2 (k^2 - j^2)^2.
+\]
+For every $y \ge \pi$ and $k \ge 1$, $\sum_{j \ge 1} a_j \le \frac{2 e^{-\pi}}{1 - e^{-3\pi}} < 0.0865 < \pi - 1 \le y k^2 - 1$, so every summand is strictly positive and $g''(u) > 0$ on all of $\R$.
+
+(3) Suppose $k$ distinct lattice points $x_1, \dots, x_k \in \Lambda$ satisfy $2\|z - x_i\|_2^2 < T^2$. Using $\|x_i - x_j\|_2^2 \ge T^2$ for $i \neq j$ gives $\binom{k}{2} T^2 \le \sum_{1 \le i < j \le k} \|x_i - x_j\|_2^2 = k\sum_{i=1}^k \|z - x_i\|_2^2 - \|\sum_{i=1}^k (z - x_i)\|_2^2 \le k\sum_{i=1}^k \|z - x_i\|_2^2$, whence dividing by $k T^2 / 2$ yields $\sum_{i=1}^k (1 - 2\|z - x_i\|_2^2/T^2) \le 1$ (Blichfeldt~\cite{blichfeldt1914new}). Integrating $(1 - t^2/R^2 - \|u\|_2^2/R^2)_+$ over $u \in \R^{a-1}$ gives marginal density $\propto (1 - t^2/R^2)^{(a+1)/2}$, whose Beta integral gives $\Var(Z_1) = R^2 B(3/2, (a+3)/2)/B(1/2, (a+3)/2) = R^2/(a + 4)$.
+
+(4) Expanding $2\sum_{j=1}^k j = k(k+1)$ proves~\eqref{eq:ap_1d} (and dropping $T^2$ monotonicity or inflating $R$ from $T/\sqrt{2}$ to $0.85 T$ fails in Verifier Suite~A, NC-1 and NC-2). For $u \in \mathbf{1}^\perp$, $(u_{\max} - u_{\min})^2 \le 2(u_{\max}^2 + u_{\min}^2) \le 2\|u\|_2^2$ directly.
+\end{proof}
+
+\section{Disjoint-Polarity Two-Threshold Prophet, Anderson--Khintchine \texorpdfstring{$\mathrm{KP}_2$}{KP2} at Exact Variance \texorpdfstring{$1/12$}{1/12}, and Continuum \texorpdfstring{$c_{\max}$}{cmax} Coupling}
+\label{sec:prophet_kp2}
+
+To convert the $\alpha = 0$ integrated span-tent sum $\mathcal{W}(\Lambda_\perp; M)$ of~\eqref{eq:span_tent} into sharp bounds coupling Ball's cube-slice volume~\cite{ball1989volumes} with Babai-box rounding noise $Z = \sum_{j=1}^m \alpha_j U_j$ (where $U_j$ are independent uniform or Blichfeldt-parabolic marginals with exact variance $\sigma_j^2$), we establish a sharp unimodal tail inequality operating at the \emph{exact} variance $1/12$ rather than the inflated Gaussian convex-order variance $\pi/32$.
+
+\begin{theorem}[Anderson--Khintchine $\mathrm{KP}_2$ Tail Majorization at Exact Variance $1/12$]
+\label{thm:anderson_khintchine_kp2}
+Define the symmetric $2$-convex test cone $\mathcal{F}_{\mathrm{sym-2-cx}} := \{\phi \in C^1(\R) : \phi \text{ even, } \phi' \text{ convex on } [0, \infty)\}$, generated positively by the quadratic hinges $\phi_t(x) := (|x| - t)_+^2$ ($t \ge 0$), and write $X \le_{\mathrm{sym-2-cx}} Y$ if $\E[\phi(X)] \le \E[\phi(Y)]$ for all $\phi \in \mathcal{F}_{\mathrm{sym-2-cx}}$. Let $\psi_2(t) := \E_{Z \sim N(0, 1)}[(Z - t)_+^2]$ and define
+\begin{equation}
+\label{eq:kp2_def}
+\mathrm{KP}_2(u) \;:=\; \inf_{0 \le t < u} \frac{2\,\psi_2(t)}{9\,(u - t)} \qquad (u > 0).
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Beta-to-Gaussian symmetric $2$-convex dominance and Anderson convolution closure:} For every $k \ge 0$, the symmetric $\mathrm{Beta}(k + 1, k + 1)$ variable scaled to unit variance (density $\propto (1 - (x/B)^2)_+^k$, $B = \sqrt{2k + 3}$, including $\mathrm{Unif}[-\sqrt{3}, \sqrt{3}]$ at $k = 0$ and all Blichfeldt parabolic marginals at $k = (a + 1)/2$) satisfies $X_k \le_{\mathrm{sym-2-cx}} N(0, 1)$. Moreover, $\le_{\mathrm{sym-2-cx}}$ is closed under convolution of independent symmetric unimodal random variables: if $X_1, \dots, X_m$ are independent symmetric unimodal with $X_j \le_{\mathrm{sym-2-cx}} N(0, \sigma_j^2)$, then $S := \sum_{j=1}^m X_j$ is symmetric unimodal and satisfies $S \le_{\mathrm{sym-2-cx}} N(0, \sum_{j=1}^m \sigma_j^2)$.
+\item \emph{Exact cubic Khintchine majorization:} For every symmetric unimodal random variable $S$ obeying $S \le_{\mathrm{sym-2-cx}} N(0, \sigma^2)$ (in particular any linear combination of independent uniform or Blichfeldt parabolic marginals with exact total variance $\sigma^2$), every $u > 0$ satisfies
+\begin{equation}
+\label{eq:kp2_bound}
+\E\bigl[(S - u)_+\bigr] \;\le\; \sigma\,\mathrm{KP}_2\!\left(\frac{u}{\sigma}\right),
+\end{equation}
+and $u \mapsto u\,\mathrm{KP}_2(u)$ is strictly non-increasing on $(0, \infty)$ with $\lim_{u \to 0^+} u\,\mathrm{KP}_2(u) = 1/9$ (strictly beating Pinelis's cubic-moment bound $\mathrm{KP}_3(u) = \inf_{0 \le t < u} \frac{\psi_3(t)}{8(u - t)^2}$~\cite{pinelis1998optimal} for every $u > 0$ and obeying $\mathrm{KP}_2(u) < \min(\frac{1}{9u}, \mathrm{KP}_3(u))$ for all $u > \sqrt{2\pi}/4$, while eliminating the $+17.81\%$ variance inflation of the spherical convex-order surrogate $\mathrm{Unif}[-1/2, 1/2] \le_{\mathrm{cx}} N(0, \pi/32)$ over $1/12$, a $15.12\%$ reduction).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $p_k(x) = c_k (1 - x^2/B^2)_+^k$ and $\varphi(x) = (2\pi)^{-1/2} e^{-x^2/2}$ both have total mass $1$ and variance $1$. On $(0, B)$, $\frac{d}{dx}\ln(p_k(x)/\varphi(x)) = x(1 - \frac{2k}{B^2 - x^2})$ has at most one zero $x_0 \in (0, B)$ (none when $k = 0$), so $p_k - \varphi$ has at most two sign changes on $(0, \infty)$ and is negative on $(B, \infty)$. Since $\int_0^\infty (p_k - \varphi) = \int_0^\infty x^2(p_k - \varphi) = 0$, $p_k - \varphi$ changes sign at most twice on $(0, \infty)$ with sign pattern $(-, +, -)$ (or $(+, -)$ when $k = 0$); by Karlin's variation-diminishing property, the double tail integral $H(t) := \int_t^\infty (x - t)^2 (\varphi(x) - p_k(x))\, dx = \frac{1}{2}(\E[\phi_t(Z)] - \E[\phi_t(X_k)])$ satisfies $H(0) = 0$, $H(t) > 0$ for all $t \ge B$, and $H''(t) = 2\int_t^\infty (\varphi - p_k)$ has at most one sign change on $(0, \infty)$ from $-$ to $+$, forcing $H(t) \ge 0$ for all $t \ge 0$ (verified to $4.44 \times 10^{-16}$ in Suite~B).
+
+For convolution closure, let $X, Y$ be independent symmetric unimodal with $X \le_{\mathrm{sym-2-cx}} X'$. By Wintner's theorem, $X + Y$ is symmetric unimodal. For any $t \ge 0$, define $g(y) := \E[\phi_t(X + y)]$; then $g$ is even and $g''(y) = 2\mathbb{P}(|X + y| > t) = 2(1 - \mathbb{P}(X \in [-t - y, t - y]))$. By Anderson's theorem~\cite{anderson1955integral}, $y \mapsto \mathbb{P}(X \in [-t - y, t - y])$ is non-increasing on $[0, \infty)$, so $g''(y) \ge 0$ is non-decreasing on $[0, \infty)$ and $g \in \mathcal{F}_{\mathrm{sym-2-cx}}$. Iterating pairwise replaces each $X_j$ by $N(0, \sigma_j^2)$.
+
+(2) By scaling, take $\sigma = 1$. Since $S$ is symmetric unimodal, Khintchine's theorem~\cite{khintchine1938unimodal} writes $S = U \cdot R$ with $U \sim \mathrm{Unif}[-1, 1]$ independent of $R \ge 0$. Fix any $0 \le t < u$. We claim that for every $r \ge 0$,
+\begin{equation}
+\label{eq:khintchine_kernel_sos}
+\E_U\bigl[(r U - u)_+\bigr] \;\le\; \frac{1}{9(u - t)}\,\E_U\bigl[(|r U| - t)_+^2\bigr].
+\end{equation}
+Indeed,~\eqref{eq:khintchine_kernel_sos} is trivial for $r \le u$. For $r > u$, direct integration gives $\E[(r U - u)_+] = \frac{(r - u)^2}{4 r}$ and $\E[(|r U| - t)_+^2] = \frac{(r - t)^3}{3 r}$. Setting $y := \frac{r - t}{u - t} > 1$,~\eqref{eq:khintchine_kernel_sos} rearranges identically to
+\[
+4 y^3 - 27 (y - 1)^2 \;=\; (y - 3)^2 (4 y - 3) \;\ge\; 0 \qquad (\forall y \ge 1),
+\]
+attained with exact equality at $y = 3$ (cleared-denominator polynomial SOS certified in Lean Leaf~4, \texttt{cubic\_khintchine\_sos\_core} and \texttt{cubic\_khintchine\_sharp\_at\_y3}; tightening $27$ to $28$ fails at $y = 3$, Verifier Suite~B NC-4). Taking expectation over $R$ and invoking $S \le_{\mathrm{sym-2-cx}} N(0, 1)$ gives $\E[(S - u)_+] \le \frac{1}{9(u - t)}\E[(|S| - t)_+^2] \le \frac{2\psi_2(t)}{9(u - t)}$; taking the infimum over $t \in [0, u)$ proves~\eqref{eq:kp2_bound}. Dropping unimodality (Rademacher $\pm 1$, NC-3) or heavy tails (Laplace, NC-5) violates~\eqref{eq:kp2_bound}.
+\end{proof}
+
+We now combine Theorem~\ref{thm:anderson_khintchine_kp2} with two-threshold disjoint-polarity Prophet splitting~\cite{krengel1977semiamarts}, disjoint-cell sublattice subtraction, anisotropic Babai shrinkage, and a repaired continuum Cauchy--Schwarz $\times$ Ball $c_{\max}$ coupling theorem.
+
+\begin{theorem}[Disjoint-Polarity Prophet, Disjoint-Cell Subtraction, Anisotropic Babai, and Continuum $c_{\max}$ Coupling]
+\label{thm:disjoint_prophet_and_cmax}
+Let $V \subset \R^r$ be a $d$-dimensional subspace containing $\mathbf{1}/\sqrt{r}$ with coordinate leverage scores $c_i := \|\pi_V(e_i)\|_2^2 \in [1/r, 1]$ ($\sum_{i=1}^r c_i = d$), and let $\Lambda_\perp \subset V_0 = V \cap \mathbf{1}^\perp$ be a lattice of rank $m = d - 1$ equipped with an even probability measure $\mu_B$ on $V_0$ whose lattice translates obey $\sum_{y \in \Lambda_\perp} \rho_B(w - y) \le 1/Z_B$ a.e.\ (with $Z_B = \det(\Lambda_\perp)$ for $\mu_B = \mathrm{Unif}(B)$ on any disjoint fundamental Babai cell $B$, or $Z_B = \int w(z)\, dz$ for a Blichfeldt parabolic kernel obeying $\sum_y w(w' - y) \le 1$) and whose draw $Z \sim \mu_B$ has coordinate variances $\sigma_i^2 \le \frac{\eta^2 \rho^2 M^2}{12}(c_i - \frac{1}{r})$ ($\sum_i \sigma_i^2 = \frac{\rho^2 M^2}{12}$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Disjoint-polarity two-threshold Prophet:} For any $a > 0$, define the lower- and upper-threshold coordinate overshoots $S_0(a) := \frac{1}{M}\sum_{i=1}^r \E[(Z_i - aM)_+]$ and $S_M(a) := \frac{1}{M}\sum_{i=1}^r \E[(Z_i - (a + 1)M)_+]$ (each bounded directly by Theorem~\ref{thm:anderson_khintchine_kp2}), and set the deterministic expanded tent width $D(a) := (1 + 2a + S_0(a) + S_M(a))M$. Whenever $S_0(a) < 1$, for every $y \in V_0$ with $\operatorname{span}(y) \le M$,
+\begin{equation}
+\label{eq:disjoint_prophet}
+\E\bigl[(D(a) - \operatorname{span}(y + Z))_+\bigr] \;\ge\; \bigl(1 - S_0(a)\bigr)(M - \operatorname{span}(y))_+.
+\end{equation}
+Combining~\eqref{eq:disjoint_prophet} with the exact $V_0$-volume identity $\int_{V_0} (D(a) - \operatorname{span}(w))_+\, dw = \frac{D(a)^d}{\sqrt{r}}\,\vol_d(V \cap Q_r)$ and the packing bound $\sum_{y \in \Lambda_\perp} \rho_B(w - y) \le 1/Z_B$ yields (for $Z_B = \det(\Lambda_\perp)$)
+\begin{equation}
+\label{eq:disjoint_prophet_vol}
+\frac{\sqrt{r}\,\det(\Lambda_\perp)}{M^d}\,\mathcal{W}(\Lambda_\perp; M) \;\le\; \frac{\bigl(1 + 2a + S_0(a) + S_M(a)\bigr)^d}{1 - S_0(a)}\,\vol_d(V \cap Q_r).
+\end{equation}
+\item \emph{Multi-tier disjoint-cell sublattice subtraction:} For $0 < s_{\min} < 1$, split the normalized span-tent sum $\frac{1}{M}\mathcal{W}(\Lambda_\perp; M) = \mathcal{W}_0 + \mathcal{W}_1$ into core and shell contributions
+\[
+\mathcal{W}_0 := \frac{1}{M}\sum_{\operatorname{span}(y) < s_{\min} M} (M - \operatorname{span}(y))_+, \qquad
+\mathcal{W}_1 := \frac{1}{M}\sum_{s_{\min} M \le \operatorname{span}(y) < M} (M - \operatorname{span}(y))_+.
+\]
+Define $S_{s_{\min}}(a) := \frac{1}{M}\sum_{i=1}^r \E[(Z_i - (a + s_{\min})M)_+]$, $c_0 := 1 - S_0(a)$, and $c_{s_{\min}} := 1 - \frac{S_{s_{\min}}(a)}{1 - s_{\min}}$, and assume $c_{s_{\min}} > 0$ (and $c_0 > 0$). Setting $W := \frac{1}{M}\sum_{y \in \Lambda_\perp} \E[(D(a) - \operatorname{span}(y + Z))_+] \le \frac{M^{d-1}}{\sqrt{r}\det(\Lambda_\perp)}(1 + 2a + S_0(a) + S_M(a))^d\,\vol_d(V \cap Q_r)$ gives
+\begin{equation}
+\label{eq:disjoint_cell_sub}
+\frac{1}{M}\mathcal{W}(\Lambda_\perp; M) = \mathcal{W}_0 + \mathcal{W}_1 \;\le\; \frac{c_{s_{\min}} - c_0}{c_{s_{\min}}}\,\mathcal{W}_0 + \frac{W}{c_{s_{\min}}} \;\le\; \frac{(c_{s_{\min}} - c_0)_+}{c_{s_{\min}}}\,\mathcal{W}_{0,\mathrm{ub}} + \frac{W}{c_{s_{\min}}}
+\end{equation}
+for any certified upper bound $\mathcal{W}_0 \le \mathcal{W}_{0,\mathrm{ub}}$ (such as the unweighted core count $\mathcal{W}_0 \le N_0 := \#\{y \in \Lambda_\perp : \operatorname{span}(y) < s_{\min} M\}$; when $c_0 > c_{s_{\min}}$, one instead subtracts $\frac{(c_0 - c_{s_{\min}})_+}{c_{s_{\min}}}\mathcal{W}_{0,\mathrm{lb}}$ for any certified lower bound $\mathcal{W}_{0,\mathrm{lb}} \le \mathcal{W}_0$). Whenever $c_{s_{\min}} \ge c_0 > 0$,~\eqref{eq:disjoint_cell_sub} strictly dominates the naive union $\mathcal{W}_{0,\mathrm{ub}} + W/c_{s_{\min}}$ (Lean Leaf~3, \texttt{disjoint\_\allowbreak cell\_\allowbreak beats\_\allowbreak naive\_\allowbreak union}), and nests across multiple tiers (e.g.\ $s_{\min} \in \{0.12, 0.195\}$).
+\item \emph{Anisotropic $2$-block Babai shrinkage:} Splitting the Gram--Schmidt coordinates of $B$ into two blocks of sizes $(k_1, k_2)$ with shrink factors $0 < \theta_1, \theta_2 \le 1$ preserves disjointness of $B_{\theta_1, \theta_2}$ while rescaling volume by $\theta_1^{k_1} \theta_2^{k_2}$ and total noise variance to $\theta_1^2 Q_1 + \theta_2^2 Q_2$ (Lean Leaf~5).
+\item \emph{Continuum rank-free Cauchy--Schwarz $\times$ Ball $c_{\max}$ coupling:} Define the expected rounding span $\Delta(V) := \E_{Z \sim \mu_B}[\operatorname{span}(Z)]$, and set $h_b(c) := \min(-\frac{1}{2} c\ln c,\, \frac{1}{2}(1 - c)\ln 2)$ and $c_{\max} := \max_i c_i$. Projecting onto $\mathbf{1}^\perp$ subtracts $1/r$ from each leverage score so $\|\pi_V(e_i - e_j)\|_2 \le \min(\sqrt{2}, 2\sqrt{c_{\max} - 1/r})$, giving $\frac{\sqrt{r}\det(\Lambda_\perp)}{M^d}\mathcal{W}(\Lambda_\perp; M) \le (1 + \Delta(V)/M)^d \vol_d(V \cap Q_r)$ and universally
+\begin{equation}
+\label{eq:cmax_continuum}
+\begin{split}
+&\ln\vol_d(V \cap Q_r) + d\ln\!\left(1 + \frac{\Delta(V)}{M}\right) \\
+&\quad \le\; \sup_{c \in [d/r,\, \min(1, d - (r-1)/r)]} \biggl[h_b(c) + (r - 1) h_b\!\left(\frac{d - c}{r - 1}\right) \\
+&\hspace{4.8cm} + d\ln\!\left(1 + \frac{\rho}{\sqrt{12}}\min\!\left(\sqrt{2}, 2\sqrt{c - \tfrac{1}{r}}\right)\right)\biggr].
+\end{split}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix $y \in V_0$ with $s := \operatorname{span}(y) \in [0, M]$, and shift $y$ by $(-\min_k y_k)\mathbf{1}$ to $\tilde{y} \in [0, s]^r$ (leaving $\operatorname{span}(y + Z) = \operatorname{span}(\tilde{y} + Z)$ invariant). For every $Z \in \R^r$,
+\[
+\max_i (\tilde{y}_i + Z_i) \le s + aM + \sum_{i=1}^r (\tilde{y}_i + Z_i - s - aM)_+, \qquad
+-\min_j (\tilde{y}_j + Z_j) \le aM + \sum_{i=1}^r (-\tilde{y}_i - Z_i - aM)_+.
+\]
+Taking expectations using $-Z_i \stackrel{d}{=} Z_i$ and convexity of $u \mapsto g_i(u) := \E[(Z_i - u)_+]$ on $[aM, aM + s]$ gives $g_i(aM + s - \tilde{y}_i) + g_i(aM + \tilde{y}_i) \le g_i(aM) + g_i(aM + s)$ for every $i$, hence $\E[\operatorname{span}(y + Z)] \le s + 2aM + (S_0(a) + S_{s/M}(a))M$, where $S_\tau(a) := \frac{1}{M}\sum_{i=1}^r g_i((a + \tau)M)$. Since $\tau \mapsto S_\tau(a)$ is convex on $[0, 1]$, we have $S_{s/M}(a) \le (1 - s/M)S_0(a) + (s/M)S_M(a)$. Applying Jensen's inequality to the convex map $x \mapsto x_+$ yields
+\begin{align*}
+\E\bigl[(D(a) - \operatorname{span}(y + Z))_+\bigr]
+&\ge \bigl(D(a) - \E[\operatorname{span}(y + Z)]\bigr)_+ \\
+&\ge \bigl(1 - S_0(a) + S_M(a)\bigr)(M - s)_+ \;\ge\; \bigl(1 - S_0(a)\bigr)(M - s)_+,
+\end{align*}
+proving~\eqref{eq:disjoint_prophet}. Parameterizing $V = \R\frac{\mathbf{1}}{\sqrt{r}} \oplus V_0$ via $x = u_0 \frac{\mathbf{1}}{\sqrt{r}} + w$ ($dx = du_0\, dw$) gives $x \in D(a) Q_r$ iff $w_i + u_0/\sqrt{r} \in [-D(a)/2, D(a)/2]$ for all $i$, an $u_0$-interval of length $\sqrt{r}(D(a) - \operatorname{span}(w))_+$, so $\int_{V_0} (D(a) - \operatorname{span}(w))_+\, dw = \frac{D(a)^d}{\sqrt{r}}\vol_d(V \cap Q_r)$. Summing~\eqref{eq:disjoint_prophet} over $y \in \Lambda_\perp$ and applying $\sum_{y \in \Lambda_\perp} \rho_B(w - y) \le 1/\det(\Lambda_\perp)$ proves~\eqref{eq:disjoint_prophet_vol}.
+
+(2) For shell points $s = \operatorname{span}(y) \in [s_{\min} M, M]$, convexity of $\tau \mapsto S_\tau(a)$ on $[s_{\min}, 1]$ gives $S_{s/M}(a) \le \frac{1 - s/M}{1 - s_{\min}} S_{s_{\min}}(a) + \frac{s/M - s_{\min}}{1 - s_{\min}} S_M(a)$, so the same Jensen step yields
+\[
+\E\bigl[(D(a) - \operatorname{span}(y + Z))_+\bigr] \;\ge\; \left(1 - \frac{S_{s_{\min}}(a) - S_M(a)}{1 - s_{\min}}\right)(M - s) \;\ge\; c_{s_{\min}}(M - s).
+\]
+Together with~\eqref{eq:disjoint_prophet} on core points $s < s_{\min} M$, summing over $y \in \Lambda_\perp$ and dividing by $M$ gives $c_0 \mathcal{W}_0 + c_{s_{\min}} \mathcal{W}_1 \le W$. Adding $(c_{s_{\min}} - c_0)\mathcal{W}_0$ to both sides and dividing by $c_{s_{\min}} > 0$ proves~\eqref{eq:disjoint_cell_sub}.
+
+(3) Shrinking each orthogonal block inside $B$ preserves $B_{\theta_1, \theta_2} \subset B$, hence disjointness of lattice translates.
+
+(4) Applying Jensen's inequality with $a = 0$ gives $\E[(M + \Delta(V) - \operatorname{span}(y + Z))_+] \ge (M + \Delta(V) - \operatorname{span}(y) - \E[\operatorname{span}(Z)])_+ = (M - \operatorname{span}(y))_+$, whence the volume identity of~(1) yields $\frac{\sqrt{r}\det(\Lambda_\perp)}{M^d}\mathcal{W}(\Lambda_\perp; M) \le (1 + \Delta(V)/M)^d \vol_d(V \cap Q_r)$. Since $\mathbf{1}/\sqrt{r} \in V$, setting $v_i := \pi_{V_0}(e_i)$ gives $\|v_i\|_2^2 = c_i - 1/r \le c_{\max} - 1/r$ and $\|v_i - v_j\|_2 \le \min(\|e_i - e_j\|_2, \|v_i\|_2 + \|v_j\|_2) \le \min(\sqrt{2}, 2\sqrt{c_{\max} - 1/r})$. Pointwise Cauchy--Schwarz in $V_0$ plus $\E[\|Z\|_2] \le \sqrt{\E[\|Z\|_2^2]} = \frac{\rho M}{\sqrt{12}}$ then gives $\Delta(V) = \E[\max_{i,j}\langle Z, v_i - v_j\rangle] \le \E[\|Z\|_2]\max_{i,j}\|v_i - v_j\|_2 \le \frac{\rho M}{\sqrt{12}}\min(\sqrt{2}, 2\sqrt{c_{\max} - 1/r})$. Combining this with Ball's primal/dual entropy bound $\ln\vol_d(V \cap Q_r) \le \sum_{i=1}^r h_b(c_i)$~\cite{ball1989volumes,barthe1998reverse} and concavity of $h_b$ across the remaining $r - 1$ coordinates yields~\eqref{eq:cmax_continuum}.
+\end{proof}
+
+\begin{remark}[The $c_{\max}^* = \frac{1}{2} + \frac{1}{r}$ Cusp, Subspace Witness $V_\star \subset \R^{13}$, and Continuum Grid Closure]
+\label{rem:vstar_cusp}
+In~\eqref{eq:cmax_continuum}, for $\rho \ge 1.5$ the global maximum occurs at the first-order derivative cusp $c_{\max}^* = \frac{1}{2} + \frac{1}{r}$ where $2\sqrt{c - 1/r} = \sqrt{2}$, \emph{not} at $c = 1/2$. Evaluating~\eqref{eq:cmax_continuum} on a naive $64$-interval uniform grid containing $1/2$ (but omitting $\frac{1}{2} + \frac{1}{r}$) and adding a $+2 \times 10^{-4}$ nat pad still underestimates the continuum supremum by $2.9106 \times 10^{-3}$ nats ($14.55\times$ larger than the $+2 \times 10^{-4}$ nat pad). Explicitly, at $r = 13, d = 3, \rho = 2.8$, let $\cos\phi_1 = \cos\phi_2 = \cos\phi_3 = \frac{-1 + \sqrt{11}}{6}$, $\cos\phi_4 = \cos\phi_5 = \cos\phi_6 = \frac{-1 - \sqrt{11}}{6}$, and $(\psi_2, \dots, \psi_{13}) = (\phi_1, -\phi_1, \dots, \phi_6, -\phi_6)$; then
+\[
+v_0 = \frac{1}{\sqrt{13}}\mathbf{1}, \qquad w_1 = \left(\frac{1}{\sqrt{2}}, \frac{\cos\psi_2}{\sqrt{8}}, \dots, \frac{\cos\psi_{13}}{\sqrt{8}}\right), \qquad w_2 = \left(0, \frac{\sin\psi_2}{\sqrt{8}}, \dots, \frac{\sin\psi_{13}}{\sqrt{8}}\right)
+\]
+form an exact orthonormal basis of a $3\text{D}$ subspace $V_\star \subset \R^{13}$ containing $\mathbf{1}$ with exact leverage scores $c_1(V_\star) = \frac{15}{26} = \frac{1}{2} + \frac{1}{13}$ and $c_2 = \dots = c_{13} = \frac{21}{104}$, where the right-hand side of~\eqref{eq:cmax_continuum} equals $4.37168290$ nats versus $4.36877230$ nats on the padded $64$-interval grid (unpadded maximum $4.36857230$ nats; Verifier Suite~B, NC-6). In our sound certificate engine and Verifier Suite~B, we therefore (i)~include exact knots $\frac{1}{2} + \frac{1}{r}$ and $\frac{1}{2}$ on a $256$-interval quadratically clustered grid $c_i = \frac{1}{r} + (1 - \frac{1}{r})(i/256)^2$ (whose worst-case $18$-coordinate sum concave chord sag on $\sum_{j=1}^{18}(-\frac{1}{2} c_j\ln c_j)$ at $r = 18$ is $6.15 \times 10^{-5}$ nats, $3.25\times$ inside the $+2 \times 10^{-4}$ nat pad), and (ii)~bound~\eqref{eq:cmax_continuum} strictly over every continuum bin $[a_k, b_k]$ via monotone endpoints plus exact concave sag $(b_k - a_k)^2/(16 a_k)$ (certifying $4.37309146 \ge 4.37168290$ on $V_\star$).
+\end{remark}
+
+\section{Zero-Split 2D Cylinder-Parabolas and Variationally Optimal Laplace-Tail Cube Mollifier}
+\label{sec:cylinders_laplace}
+
+\begin{theorem}[Zero-Split $2\text{D}$ Voronoi and Radial-Tangential Gaussian Cylinder-Parabola DPs]
+\label{thm:cylinders_2d}
+Let $\Lambda \subset \R^{d}$ ($d = 1 + d_\perp$) be a sublattice peeled along an axial direction $e_z$ with $|z| \le R_q/2$ and orthogonal radius $\|y_\perp\|_2 \in [v_{\mathrm{cone}}(|z|), S_{\mathrm{child}}]$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$q = 2$ shifted-ball annulus Voronoi cylinder-parabola:} Convolving the radial-axial annulus indicator $\mathbf{1}[|z| \le R_q/2,\, v(|z|) \le \|y_\perp\|_2 \le S_{\mathrm{child}}]$ with the compactly supported pushforward measure $\mu_q$ of Theorem~\ref{thm:voronoi_pushforward} ($\supp(\mu_q) \subset \overline{B_d(0, R_{\mathrm{cov}})}$) encloses every point in the expanded annulus of outer radius $S_{\mathrm{child}} + R_{\mathrm{cov}}$ and inner radius $(v(|z|) - R_{\mathrm{cov}})_+$, bounding the discrete count uniformly over all lattice shifts without splitting any Fourier bandlimit between axial and radial coordinates (dropping $+R_{\mathrm{cov}}$ fails at $S_{\mathrm{child}} = v$; Verifier Suite~C, NC-7).
+\item \emph{Radial-tangential Gaussian cylinder-parabola DP:} Replacing $\mu_q$ by an isotropic Gaussian kernel $N(0, s_0^2 I_d)$ with axial smoothing variance $\Var_{\mathrm{rad}}$ yields an exact orthogonal second moment $s^2 = \Var_{\mathrm{rad}} + (d_\perp - 1) s_0^2$ by coordinate independence (Lean Leaf~6, \texttt{radtang\_second\_moment\_cap}) and pairs with exact spherical-Green quadrature of $\psi_m(\theta) = \int_0^\theta (\sin^{2-m} t \int_0^t \sin^{m-2} s\, ds)\, dt$ (free of $(\cos\theta)^{2-m}$ singularities) for zero-split $2\text{D}$ recurrence peeling.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By the triangle inequality, if $(z, y_\perp)$ lies in the annulus and $(\Delta z, \Delta y_\perp) \in \overline{B_d(0, R_{\mathrm{cov}})}$, then $|z + \Delta z| \le R_q/2 + R_{\mathrm{cov}}$ and $(v(|z|) - R_{\mathrm{cov}})_+ \le \|y_\perp + \Delta y_\perp\|_2 \le S_{\mathrm{child}} + R_{\mathrm{cov}}$. Integrating against~\eqref{eq:voronoi_pou} bounds the discrete annulus sum by $1/\det(\Lambda)$ times the expanded annulus volume (verified across $15$ shifted $\Z^4$ orientations in Verifier Suite~C).
+(2) Under an orthogonal decomposition along the radial line and its $(d_\perp - 1)$-dimensional tangent complement, independent zero-mean Gaussian components add variances directly to $s^2 = \Var_{\mathrm{rad}} + (d_\perp - 1) s_0^2$, while substituting $t = \theta s$ into $\psi_m(\theta)$ removes all endpoint singularities.
+\end{proof}
+
+We now replace the Gaussian cube mollifier $S(V; \alpha)$ of Paper~XXX~\cite[Section~5]{barton2026paper30} with the variationally optimal exponential (Laplace-tail) cube mollifier, proving both its exact span-coarea constant and its universal dual and primal spherical-Laplacian ceilings—along with a closed-form counterexample proving that the dual ceiling fails by $\Theta(r)$ on primal peeling.
+
+\begin{theorem}[Variationally Optimal Laplace-Tail Cube Mollifier and Primal--Dual Laplacian Asymmetry]
+\label{thm:laplace_mollifier}
+For any $d$-dimensional subspace $V \subset \R^r$ containing $\mathbf{1}/\sqrt{r}$ ($m := d - 1 \ge 1$, $c := r - d \ge 1$) and any tail mass $\alpha > 0$, define the Laplace-tail cube mollifier
+\begin{equation}
+\label{eq:S_exp_def}
+S_{\mathrm{exp}}(V; \alpha) \;:=\; \int_V \exp\!\left(-\frac{2}{\alpha}\sum_{j=1}^r \bigl(|x_j| - \tfrac{1}{2}\bigr)_+\right) dx.
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Variational optimality and exact span-coarea factor:} Among all even convex $C^1$ potentials $\psi$ vanishing on $[-1/2, 1/2]$ with tail integral $\int_{|y| > 1/2} e^{-\psi(y)}\, dy = \alpha$, the linear tail $\psi_{\mathrm{exp}}(y) = \frac{2}{\alpha}(|y| - \frac{1}{2})_+$ uniquely minimizes the $1\text{D}$ Fisher functional $\int_\R \psi'(y)^2 e^{-\psi(y)}\, dy$ with value $\frac{4}{\alpha}$ (versus $\frac{2\pi}{\alpha}$ for Gaussian $\psi_\alpha$, a factor $\pi/2 \approx 1.5708\times$ reduction; dividing by $4$ gives the normalized per-coordinate Laplacian coefficient $1/\alpha$ vs.\ $\pi/(2\alpha)$). Furthermore, $m$-homogeneous radial integration over $V_0 \cap K_{\mathrm{span}}$ yields the universal slice-inflation bound
+\begin{equation}
+\label{eq:c_phi_exp}
+\begin{split}
+S_{\mathrm{exp}}(V; \alpha) &\;\le\; C_{\Phi,\mathrm{exp}}(d, \alpha)\,\vol_d(V \cap Q_r), \\
+C_{\Phi,\mathrm{exp}}(d, \alpha) &\;:=\; 1 + (m + 1)\alpha + m(m + 1)\sum_{k=0}^{m-1} \binom{m - 1}{k}(k + 3)\, k!\left(\frac{\alpha}{2}\right)^{k+2}.
+\end{split}
+\end{equation}
+\item \emph{Exact dual and universal primal spherical-Laplacian ceilings:} For every $V \ni \mathbf{1}/\sqrt{r}$,
+\begin{align}
+-\Delta_{S^{d_q - 1}}^{\mathrm{dual}} \ln S_{\mathrm{exp}}(V; \alpha) &\;\le\; L_{\mathrm{lap,exp}}^{\mathrm{dual}}(r, d, \alpha) \;:=\; \frac{r}{\alpha} + (d - 1) + \alpha(d - 1)d,\label{eq:lap_exp_dual}\\
+-\Delta_{S^{d_q - 1}}^{\mathrm{primal}} \ln S_{\mathrm{exp}}(V; \alpha) &\;\le\; L_{\mathrm{lap,exp}}^{\mathrm{primal}}(r, d, \alpha) \;:=\; (r - d)\!\left(\frac{r}{\alpha} + (2d - 3) + \alpha(d - 1)d\right).\label{eq:lap_exp_primal}
+\end{align}
+At $r = 16, d = 8, \alpha = 0.025$, $L_{\mathrm{lap,exp}}^{\mathrm{dual}} = 648.40$ versus Gaussian $L_{\mathrm{dual}} = 989.79$ ($1.5265\times$ lower).
+\item \emph{Closed-form $\Theta(r)$ primal separation counterexample:} Partition $\{1, \dots, r\}$ into two disjoint blocks $A, B$ of equal size $a$ and $d - 2$ singletons ($2a + d - 2 = r$, $c = r - d = 2(a - 1)$), and let $V = \operatorname{span}(\frac{\mathbf{1}_A + \mathbf{1}_B}{\sqrt{2a}}, \frac{\mathbf{1}_A - \mathbf{1}_B}{\sqrt{2a}}, \{e_k\}_{k \notin A \cup B})$. Then the first-variation variance vanishes identically along every $w \in W = V^\perp$ and the exact primal spherical Laplacian at $v_1 = \frac{\mathbf{1}_A - \mathbf{1}_B}{\sqrt{2a}}$ equals
+\begin{equation}
+\label{eq:lap_exp_primal_ce}
+-\Delta_{S^c}^{\mathrm{primal}} \ln S_{\mathrm{exp}}(V; \alpha) \;=\; c\!\left[\frac{2a}{\alpha(1 + \alpha/a)}\!\left(\frac{1}{4} + \E[v^2]\right) - 1\right],
+\end{equation}
+where $\E[v^2] = (\frac{1}{12} + \frac{\lambda}{4} + \frac{\lambda^2}{2} + \frac{\lambda^3}{2})/(1 + \lambda)$ with $\lambda = \alpha/a$. At $\alpha = 0.025$,~\eqref{eq:lap_exp_primal_ce} violates~\eqref{eq:lap_exp_dual} by $3.4572\times$ at $(r, d) = (16, 4)$ ($2224.0428 > 643.30$; bounded by $L_{\mathrm{lap,exp}}^{\mathrm{primal}} = 7743.60$), $4.3510\times$ at $(17, 3)$ ($2968.0437 > 682.15$; bounded by $9564.10$), and $4.1035\times$ at $(18, 4)$ ($2968.0437 > 723.30$; bounded by $10154.20$; Verifier Suite~C, NC-8).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Setting $u(y) := e^{-\psi(y)/2}$ on $y \ge 1/2$ with $u(1/2) = 1$, $u(\infty) = 0$, and $\int_{1/2}^\infty u(y)^2\, dy = \alpha/2$, Cauchy--Schwarz yields $\int_{1/2}^\infty u'(y)^2\, dy \cdot \int_{1/2}^\infty u(y)^2\, dy \ge (\int_{1/2}^\infty |u'(y)| u(y)\, dy)^2 = 1/4$, with unique equality for $u(y) = e^{-(y - 1/2)/\alpha}$, giving $\int_{|y| > 1/2} \psi'^2 e^{-\psi} = 8\int_{1/2}^\infty u'^2 = 4/\alpha$. For~\eqref{eq:c_phi_exp}, writing $e^{-\frac{2}{\alpha}\sum_j (|x_j| - 1/2)_+} = \int_0^\infty e^{-s} \mathbf{1}[\sum_j (|x_j| - 1/2)_+ \le \frac{\alpha}{2} s]\, ds$, using $\max_j (|x_j| - 1/2)_+ \le \sum_j (|x_j| - 1/2)_+ \le \frac{\alpha}{2} s$ to enclose each sublevel set inside $(1 + \alpha s) Q_r$ (with $m$-homogeneous radial scaling on $V_0 \cap K_{\mathrm{span}}$ along the span coordinate), and integrating $\int_0^\infty e^{-s}(1 + \frac{\alpha s}{2})^m(1 + (m + 2)\frac{\alpha s}{2})\, ds$ term-by-term via $\int_0^\infty s^j e^{-s}\, ds = j!$ yields~\eqref{eq:c_phi_exp} (verified at $d = 2$ against exact $(1 + \alpha/2)^2$ in Suite~C).
+
+(2) Let $d\mu_V(x) = S_{\mathrm{exp}}(V; \alpha)^{-1} e^{-\Psi(x)}\, dx$, where $\Psi(x) := \frac{2}{\alpha}\sum_{j=1}^r (|x_j| - 1/2)_+$ has distributional second derivative $\psi_{\mathrm{exp}}''(y) = \frac{2}{\alpha}(\delta(y - 1/2) + \delta(y + 1/2))$. Differentiating $\ln S_{\mathrm{exp}}(V(t); \alpha)$ twice along an orthogonal rotation $v_\ell(t) = \cos t\, v_\ell + \sin t\, w$ ($v_\ell \in V_0$, $w \in W$) and discarding $\Var_{\mu_V} \ge 0$ yields, after $1\text{D}$ integration by parts along $v_\ell$,
+\begin{equation}
+\label{eq:lap_exp_2ndvar}
+-\frac{d^2}{dt^2}\Big|_{t=0} \ln S_{\mathrm{exp}}(V(t); \alpha) \;\le\; \frac{2}{\alpha}\sum_{j=1}^r w_j^2 \bigl(p_j(\tfrac{1}{2})\,\E_j^+[\langle x, v_\ell\rangle^2] + p_j(-\tfrac{1}{2})\,\E_j^-[\langle x, v_\ell\rangle^2]\bigr) - 1,
+\end{equation}
+where $p_j(y)$ is the $1\text{D}$ marginal density of $x_j$ under $\mu_V$ and $\E_j^\pm$ denotes expectation on the $(d - 1)$-dimensional hyperplane slice $V_j(\pm 1/2) := \{x \in V : x_j = \pm 1/2\}$ under the induced measure $\propto e^{-\Psi(x)}$. By Pr\'ekopa--Leindler~\cite{prekopa1973logarithmic,leindler1972certain}, $p_j$ is even and log-concave, so $p_j(y) \ge p_j(1/2)$ on $[-1/2, 1/2]$ and hence $p_j(1/2) + p_j(-1/2) = 2 p_j(1/2) \le 2$.
+
+To bound $\E_j^\pm[\|x\|_2^2]$ rigorously on $V_j(1/2)$ (dimension $m = d - 1$), let $D_k := (|x_k| - 1/2)_+$ and note that $\|x\|_2^2 = \sum_k x_k^2 \le \frac{r}{4} + \sum_k (D_k + D_k^2) \le \frac{r}{4} + \frac{\alpha}{2}\Psi + \frac{\alpha^2}{4}\Psi^2$ since $\sum_k D_k^2 \le (\sum_k D_k)^2 = (\frac{\alpha}{2}\Psi)^2$. On the slice $V_j(1/2)$, the point $\frac{1}{2}\mathbf{1} \in V_j(1/2)$ satisfies $\Psi(\frac{1}{2}\mathbf{1}) = 0$, so the sublevel sets $K_s := \{x \in V_j(1/2) : \Psi(x) \le s\}$ ($s \ge 0$) are nonempty convex bodies with $0 \in K_0 - \frac{1}{2}\mathbf{1}$ and $K_0 \subset K_s$. Setting $v(s) := \vol_m(K_s)$, the Brunn--Minkowski inequality implies that $s \mapsto v(s)^{1/m}$ is concave and non-decreasing on $[0, \infty)$ with $v(0) \ge 0$, whence $s v'(s) \le m\, v(s)$ for a.e.\ $s > 0$. Including the $s = 0$ slice atom $v(0) = \vol_m(K_0)$ in the Stieltjes normalizing integral $v(0) + \int_0^\infty e^{-s} v'(s)\, ds = \int_0^\infty e^{-s} v(s)\, ds$ and integrating by parts gives
+\begin{align*}
+\E_j^+[\Psi] &= \frac{\int_0^\infty s e^{-s} v'(s)\, ds}{v(0) + \int_0^\infty e^{-s} v'(s)\, ds} \;=\; \frac{\int_0^\infty s e^{-s} v'(s)\, ds}{\int_0^\infty e^{-s} v(s)\, ds} \;\le\; m = d - 1,\\
+\E_j^+[\Psi^2] &= \frac{\int_0^\infty s^2 e^{-s} v'(s)\, ds}{\int_0^\infty e^{-s} v(s)\, ds} \;\le\; \frac{m \int_0^\infty s e^{-s} v(s)\, ds}{\int_0^\infty e^{-s} v(s)\, ds} \;=\; m\bigl(1 + \E_j^+[\Psi]\bigr) \;\le\; m(m + 1) = (d - 1)d.
+\end{align*}
+Therefore $\E_j^\pm[\|x\|_2^2] \le \frac{r}{4} + \frac{\alpha}{2}(d - 1) + \frac{\alpha^2}{4}(d - 1)d$ on every slice $V_j(\pm 1/2)$.
+
+\emph{Dual branch:} Fixing $w = u \in W$ ($\sum_j u_j^2 = 1$) and summing~\eqref{eq:lap_exp_2ndvar} over an orthonormal basis $v_1, \dots, v_{d-1}$ of $V_0$ uses $\sum_{\ell=1}^{d-1} \langle x, v_\ell\rangle^2 \le \|x\|_2^2$, $2 p_j(1/2) \le 2$, and drift $-(d - 1)$ to yield
+\[
+-\Delta^{\mathrm{dual}} \ln S_{\mathrm{exp}}(V; \alpha) \;\le\; \frac{4}{\alpha}\!\left(\frac{r}{4} + \frac{\alpha}{2}(d - 1) + \frac{\alpha^2}{4}(d - 1)d\right) - (d - 1) \;=\; \frac{r}{\alpha} + (d - 1) + \alpha(d - 1)d,
+\]
+proving~\eqref{eq:lap_exp_dual}.
+
+\emph{Primal branch:} Fixing $v \in V_0$ and summing~\eqref{eq:lap_exp_2ndvar} over an orthonormal basis $w_1, \dots, w_c$ of $W$ gives $\sum_{b=1}^c w_{b, j}^2 = \|P_W e_j\|_2^2$ with $\sum_{j=1}^r \|P_W e_j\|_2^2 = c = r - d$ and drift $-c$, yielding
+\begin{align*}
+-\Delta^{\mathrm{primal}} \ln S_{\mathrm{exp}}(V; \alpha)
+&\;\le\; c\!\left[\frac{4}{\alpha}\!\left(\frac{r}{4} + \frac{\alpha}{2}(d - 1) + \frac{\alpha^2}{4}(d - 1)d\right) - 1\right] \\
+&\;=\; (r - d)\!\left(\frac{r}{\alpha} + (2d - 3) + \alpha(d - 1)d\right),
+\end{align*}
+proving~\eqref{eq:lap_exp_primal}.
+
+(3) On the block-symmetric subspace $V$, $S_{\mathrm{exp}}(V; \alpha)$ factors across $A$, $B$, and singletons with i.i.d.\ coordinates $u, v$ having density $\propto e^{-\frac{2a}{\alpha}(|u| - 1/2)_+}$, and every $w \in W$ sums to $0$ on $A$ and on $B$ and vanishes on singletons, killing $\Var_{\mu_V}$ identically. Since $p_A(1/2) = (1 + \alpha/a)^{-1}$, $\langle x, v_1\rangle^2 = \frac{a}{2}(u - v)^2$, and $\sum_{j \in A \cup B} \|P_W e_j\|_2^2 = 2(a - 1) = c$, direct evaluation yields~\eqref{eq:lap_exp_primal_ce}.
+\end{proof}
+
+\section{Unsmoothed \texorpdfstring{$\alpha = 0$}{alpha = 0} Joint Ball-Entropy \texorpdfstring{$\times$}{x} Prophet 1D-Beta Jensen, Multi-Step Laplacians, and \texorpdfstring{$r = 37$}{r = 37} Resolution}
+\label{sec:joint_beta}
+
+Even without $\alpha$-smoothing, worst-case $M_1$ bounds maximize Ball's leverage entropy and Prophet noise separately over leverage vectors $(c_1, \dots, c_r)$. Writing $c_i = \frac{1}{r} + p_i$ where $p_i = \|\pi_{V_0}(e_i)\|_2^2 \in [0, 1 - 1/r]$ ($\sum_{i=1}^r p_i = m = d - 1$), every coordinate $p_i$ under Haar-random $V_0 \in \mathrm{Gr}(m, \mathbf{1}^\perp)$ has exact marginal distribution $p_i \sim \frac{r - 1}{r}\mathrm{Beta}(m/2, q/2)$ ($q = r - 1 - m = r - d$), enabling an $\alpha = 0$ joint orientation average with $O(r)$ singularity-cancelling spherical Laplacians.
+
+\begin{theorem}[$\alpha = 0$ Joint Ball-Entropy $\times$ Prophet $1\text{D}$-Beta Jensen and Singularity-Cancelling Laplacians]
+\label{thm:joint_beta_jensen}
+Let $V = \R\mathbf{1} \oplus V_0$ ($\dim V_0 = m \ge 1$, $q := r - 1 - m \ge 1$), let $p_i := \|\pi_{V_0}(e_i)\|_2^2 \in [0, \rho_r]$ ($\rho_r := 1 - 1/r$), and let $f : [0, \rho_r] \to \R$ be any $C^1$ scalar majorant of the coupled Ball-entropy plus Lagrange-dual Prophet objective $h_b(p + 1/r) + \gamma p \max(0, \text{slope}(p) - \mu)$ with secant-subtracted form $\tilde{f}(p) := f(p) - \lambda_{\mathrm{sec}}(p - m/r)$ (preserving $\sum_{i=1}^r \tilde{f}(p_i) = \sum_{i=1}^r f(p_i)$ identically since $\sum_i (p_i - m/r) = 0$; Lean Leaf~7, \texttt{zero\_sum\_secant\_invariance}). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact imbalanced Lagrange dual and $1\text{D}$-Beta Haar average:} For every $\mu_0, \mu_M \ge 0$, writing $\Phi_{\mathrm{joint}}(V_0) := \sum_{i=1}^r \tilde{f}(p_i(V_0))$ yields a pointwise upper bound on $\ln\vol_d(V \cap Q_r) + \text{Prophet excess}$ (finite-list Lagrange dual certified in Lean Leaf~7, \texttt{lagrange\_dual\_imbalanced\_list}), whose Haar average over $V_0 \in \mathrm{Gr}(m, \mathbf{1}^\perp)$ equals the $1\text{D}$ Beta integral
+\begin{equation}
+\label{eq:beta_jensen_1d}
+\E_{V_0}\bigl[\Phi_{\mathrm{joint}}(V_0)\bigr] \;=\; r\,\E_{B \sim \mathrm{Beta}(m/2, q/2)}\bigl[\tilde{f}(\rho_r B)\bigr],
+\end{equation}
+evaluated analytically without kink error by splitting $[0, \pi/2]$ ($B = \sin^2\theta$) at the unique kink root $p_\star$ whenever $\mu_0 > 0$ or $\mu_M > 0$ (max quadrature error $0.00 \times 10^0$ against $128$-point reference in Verifier Suite~D).
+\item \emph{Exact singularity-cancelling multi-step primal and dual spherical Laplacians:} Let $g(p) := -\frac{1}{2}(p + \frac{1}{r})\ln(p + \frac{1}{r})$ denote the Ball primal entropy term ($g''(p) = -\frac{1}{2(p + 1/r)}$), let $f_{\mathrm{res}} : [0, \rho_r] \to \R$ be any \emph{convex} piecewise-$C^2$ residual (in particular the fixed-$s$ Prophet kernel $w \mapsto w\,\psi_2(s/\sqrt{w})$ obeys $\frac{d^2}{dw^2}[w\,\psi_2(s/\sqrt{w})] = \frac{s}{2w^{3/2}}\varphi(s/\sqrt{w}) \ge 0$, so $(h_{a,s}(Cp) - \mu Cp)_+$ is convex and piecewise-$C^2$ on $[0, \rho_r]$ with distributional second derivative $f_{\mathrm{res}}'' \ge 0$), and set $f := g + f_{\mathrm{res}}$ with total derivative oscillation $\osc(f') := \sup f' - \inf f'$ (bounded by $\max(\frac{1}{2}\ln r, \osc(f_{\mathrm{res}}'))$ via opposite-slope cancellation whenever $f_{\mathrm{res}}'$ is non-decreasing; Lean Leaf~7, \texttt{monotone\_opposite\_slope\_cancellation}). Because the geodesic second variation of $p_i(t)$ along a rotation $v(t) = \cos t\, v + \sin t\, w$ ($v \in V_0$, $w \in W$) obeys $p_i''(0) = 2(\langle e_i, w\rangle^2 - \langle e_i, v\rangle^2)$ and $(p_i'(0))^2 = 4\langle e_i, v\rangle^2 \langle e_i, w\rangle^2 \le 4 p_i \langle e_i, w\rangle^2$, the $p_i$ factor in $(p_i'(0))^2$ cancels the $1/(p_i + 1/r)$ denominator of $g''(p_i)$ identically (Lean Leaf~7, \texttt{primal\_ball\_lap\_singularity\_cancel} and \texttt{dual\_ball\_lap\_singularity\_cancel}), yielding universally across all $V_0 \in \mathrm{Gr}(m, \mathbf{1}^\perp)$:
+\begin{align}
+-\Delta_{S^{d_q - 1}}^{\mathrm{primal}} \Phi_{\mathrm{joint}}(V_0) &\;\le\; L_{\mathrm{pr}} \;:=\; 2(r - 1)\osc(f') + 2(r - 2),\label{eq:joint_beta_lpr}\\
+-\Delta_{S^{d_q - 1}}^{\mathrm{dual}} \Phi_{\mathrm{joint}}(V_0) &\;\le\; L_{\mathrm{du}} \;:=\; 2(r - 1)\osc(f') + 2,\label{eq:joint_beta_ldu}
+\end{align}
+and when primal Ball entropy is replaced by the constant dual-Ball ceiling $2^{(r - d)/2}$ ($g \equiv 0$, $f = f_{\mathrm{res}}$), the $+2(r - 2)$ and $+2$ terms vanish identically, leaving $L_{\mathrm{pr}} = L_{\mathrm{du}} = 2(r - 1)\osc(f_{\mathrm{res}}')$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Linearity of expectation on $\sum_{i=1}^r \tilde{f}(p_i)$ and $S_r$-symmetry of Haar measure on $\mathrm{Gr}(m, \mathbf{1}^\perp)$ equate $\E[\sum_i \tilde{f}(p_i)]$ to $r\,\E[\tilde{f}(p_1)]$, where $p_1 = \|\pi_{V_0}(\pi_{\mathbf{1}^\perp}(e_1))\|_2^2 = \rho_r \|\pi_{V_0}(\hat{e}_1)\|_2^2 \sim \rho_r\,\mathrm{Beta}(m/2, q/2)$. Splitting $\theta \in [0, \pi/2]$ at $\theta_\star = \arcsin\sqrt{p_\star/\rho_r}$ makes the integrand $C^\infty$ on both subintervals.
+
+(2) Under $v(t) = \cos t\, v + \sin t\, w$ ($v \in V_0$, $w \in W$, unit orthogonal), $p_i(t) = p_i(0) + (\cos^2 t - 1)\langle e_i, v\rangle^2 + \sin^2 t\,\langle e_i, w\rangle^2 + 2\sin t\cos t\,\langle e_i, v\rangle\langle e_i, w\rangle$, so $p_i'(0) = 2\langle e_i, v\rangle\langle e_i, w\rangle$ and $p_i''(0) = 2(\langle e_i, w\rangle^2 - \langle e_i, v\rangle^2)$.
+For $f = g + f_{\mathrm{res}}$ with convex piecewise-$C^2$ residual $f_{\mathrm{res}}$, distributional convexity gives $-f_{\mathrm{res}}''(p_i)(p_i'(0))^2 \le 0$, so $-(f(p_i(t)))''|_{t=0} \le -f'(p_i) p_i''(0) - g''(p_i)(p_i'(0))^2$. For the second-order Ball term, $-g''(p_i)(p_i'(0))^2 = \frac{2\langle e_i, v\rangle^2 \langle e_i, w\rangle^2}{p_i + 1/r} \le 2\langle e_i, w\rangle^2$ on primal peeling (since $\langle e_i, v\rangle^2 \le p_i < p_i + 1/r$), and summing over an orthonormal basis $w_1, \dots, w_q$ of $W$ gives $\sum_{b=1}^q 2\langle e_i, w_b\rangle^2 = 2\|P_W e_i\|_2^2$, whose sum over $i = 1, \dots, r$ equals $2q \le 2(r - 2)$. On dual peeling (fixing $w \in W$ and summing over an orthonormal basis $v_1, \dots, v_m$ of $V_0$), $\sum_{\ell=1}^m \langle e_i, v_\ell\rangle^2 = p_i < p_i + 1/r$, so $\sum_{\ell=1}^m \frac{2\langle e_i, v_\ell\rangle^2 w_i^2}{p_i + 1/r} \le 2 w_i^2$, summing over $i$ to $2\|w\|_2^2 = 2$ (and both second-order terms vanish when $g \equiv 0$). For the first-order term, summing $p_i''(0)$ over the $d_q$ orthonormal tangent directions ($d_q = q$ primal, $d_q = m$ dual) yields zero-sum weights $a_i$ ($\sum_i a_i = 0$) whose positive-part sum satisfies $\sum_i (a_i)_+ \le 2 d_q \le 2(r - 1)$, whence $-\sum_{i=1}^r f'(p_i) a_i \le \osc(f') \sum_{i=1}^r (a_i)_+ \le 2(r - 1)\osc(f')$. Combining both pieces yields~\eqref{eq:joint_beta_lpr}--\eqref{eq:joint_beta_ldu} (verified across $48$ random Grassmannian rotations and NC-9/NC-10 in Verifier Suite~D).
+\end{proof}
+
+\begin{proposition}[$2$-Window Monotone Abel Summation and $r = 37, M = 11$ Scale Closure]
+\label{prop:two_window_abel_r37}
+\hfill
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $2$-window monotone Abel summation:} Partitioning radial determinant bins into a prefix $[0, D_{\mathrm{sp}}]$, an interior joint-averaged window $(D_{\mathrm{sp}}, D_{\mathrm{end}}]$, and a tail $(D_{\mathrm{end}}, \infty)$ with non-increasing profile weights $g_0 \ge g_1 \ge \dots \ge g_K \ge 0$ and monotone cumulative bounds $M_0 \le M_1 \le \dots \le M_K$ satisfies the exact identity
+\begin{equation}
+\label{eq:abel_window}
+\sum_{j=0}^{K-1} (M_{j+1} - M_j) g_j + M_0 g_0 \;=\; M_K g_{K-1} + \sum_{j=1}^{K-1} M_j (g_{j-1} - g_j),
+\end{equation}
+so dropping the nonnegative left-boundary term $M_0 g_0$ and evaluating cumulative bounds via ceiling-quotient table lookups produces a strictly sound, non-regressing fusion over pure radial summation (Lean Leaf~8, \texttt{abel\_window\_identity} and \texttt{cutoff\_fusion\_nonregressing}; verified across $200$ random profiles in $50$-digit \texttt{Decimal} arithmetic in Suite~D).
+\item \emph{Resolution of the Paper~XXX $r = 37, M = 11$ $\alpha$-smoothing stall:} On the $128$-bit packing rung $r = 37, M = 11$ ($11^{37} \le 2^{128} < 12^{37}$, Lean Leaf~6, \texttt{exact\_128bit\_packing\_r13\_to\_r18\_and\_r37}), Verifier Suite~D directly evaluates and certifies four concrete $\alpha = 0$ benchmarks bypassing the $\alpha$-smoothing bottleneck of~\cite[Section~5]{barton2026paper30}: (i)~separated Popoviciu--theta (\texttt{PopSep}) at $d = 36$ with uniform orthogonal lengths $R_j = 19.2354$ reduces excess from $53.4937$ to $42.9592$ bits/column, saving $389.78$ bits across $r = 37$ columns over the $\alpha$-smoothed Gaussian--Babai ceiling; (ii)~anisotropic $2$-block Babai shrinkage ($\theta_{\mathrm{big}} = 0.26$) paired with disjoint-polarity Prophet $\mathrm{KP}_2$ on the imbalanced $d = 22$ spectrum ($k_{\mathrm{big}} = 2$ vectors of length $15.0$, $19$ vectors of length $1.0$) drops excess from $14.0785$ to $9.1079$ bits/factor, saving $183.91$ bits across $r = 37$ columns over isotropic $\mathrm{KP}_2$; (iii)~$\alpha = 0$ joint Ball-entropy $\times$ Prophet $1\text{D}$-Beta Jensen ($p_0 = 36$, primal-Ball branch) at $d = 18, R_j = 12.0$ ($\rho = 4.4979, \eta = 1/\sqrt{17}$) lowers per-factor excess from $28.9300$ to $26.1757$ bits, saving $99.16$ bits over $p_0 = 36$ powers while cutting $L_{\mathrm{du}}$ from Gaussian $2287.08$ ($\alpha = 0.025$) to $131.99$ ($17.3\times$); and (iv)~on the high-dimension dual-Ball Prophet-only branch ($2d > r$, $g \equiv 0$) at $d = 30, R_j = 2.0$ ($\rho = 0.9791, \eta = 1/\sqrt{29}, p_0 = 36$), $\alpha = 0$ $1\text{D}$-Beta Jensen cuts $L_{\mathrm{du}}$ from Gaussian $2299.08$ ($\alpha = 0.025$) down to $6.29$ ($365.6\times$ reduction, with $+12.24$ bits saved over $36$ powers).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Induction on the list length $K$ proves~\eqref{eq:abel_window} identically (Lean Leaf~8); nonnegativity of $M_0 g_0$ justifies dropping the left boundary, and monotonicity of $M_j$ ensures ceiling lookups only inflate the upper bound.
+(2) All four concrete $r = 37, M = 11$ benchmarks follow by direct evaluation of~\eqref{eq:popoviciu}, \eqref{eq:kp2_bound}, \eqref{eq:disjoint_prophet_vol}, and~\eqref{eq:beta_jensen_1d}--\eqref{eq:joint_beta_ldu} and are deterministically evaluated, checked, and logged in Verifier Suite~D (\texttt{r37\_M11\_benchmarks}).
+\end{proof}
+
+\section{Conditional Concrete Multi-Quadrillion \texttt{secp256k1} Gate Bounds}
+\label{sec:gates}
+
+Integrating the primitives of Sections~\ref{sec:voronoi_pop}--\ref{sec:joint_beta} into the sound external C++20 lattice-counting engine (strictly enforcing both primal and dual spherical-Laplacian ceilings~\eqref{eq:lap_exp_dual}--\eqref{eq:lap_exp_primal} and Paper~XXX's Gaussian primal/dual ceilings, the $256$-interval quadratically clustered $c$-grid with exact $\frac{1}{2} + \frac{1}{r}$ cusp and continuum per-bin $c_{\max}$ bounds, non-evicting Gaussian and Laplace Pass-$1$ candidate buckets, and piecewise-analytic kink-split Beta quadrature) regenerates all $162$ scalar affine-rank upper bounds $K[s]$ ($2^{K[s]} \ge N_s(r, M)/L^{s+1}$) across rungs $r = 13, \dots, 18$ and both Hermite branches (\emph{classical} via Cohn--Elkies~\cite{cohn2003new} and \emph{elementary} via explicit Hermite ceilings~\cite{barton2026paper16}), archived in \texttt{anc/\allowbreak secp256k1\_\allowbreak k\_\allowbreak certificates\_\allowbreak p46.json} (SHA-256 \texttt{79e66e3e\allowbreak 5044ac87\allowbreak a16a54af\allowbreak d10988d6\allowbreak 85652e53\allowbreak 5c441a74\allowbreak d32822d6\allowbreak e96657d9}).
+
+Conditional on these $162$ archived scalars and on the Paper~XVI Schatten-$2r$ moment reduction (Section~\ref{sec:intro}), our pure-stdlib Python verifier (\texttt{anc/\allowbreak verify\_\allowbreak cube\_\allowbreak native\_\allowbreak prophet\_\allowbreak laplace\_\allowbreak 33q.py}, executed under \texttt{python3 -O}) evaluates the complete moment-to-gate map in rigorous $90$-digit directed interval arithmetic (\texttt{IV}, built exclusively from directed $+, -, \times, /, \sqrt{\cdot}$ with series enclosures for $\pi, \ln, \exp$ and direct interval Catalan gaps). It certifies exact $128$-bit packing $M^r \le 2^{128} < (M + 1)^r$ (catching $139^{18} > 2^{128}$ in NC-11), strict outward-floored gains over published Paper~XXX~\cite{barton2026paper30} on all eight classical and elementary branches across $r = 15, \dots, 18$, and complete invariance of all $60$ outward-rounded cells of Table~\ref{tab:secp_gates} under $+10^{-6}$ upward padding of every $K[s]$ scalar.
+
+\begin{table}[t]
+\centering
+\caption{Conditional $90$-digit directed-interval $\MAJ \circ \THR$ gate lower bounds on live $256$-bit \texttt{secp256k1} ($E_0: Y^2 = X^3 + 7$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$) mapped from the $162$ freshly regenerated sound $K[s]$ scalar inputs in \texttt{anc/\allowbreak secp256k1\_\allowbreak k\_\allowbreak certificates\_\allowbreak p46.json} (conditional on~\cite[Section~3]{barton2026paper16} and the archived $K[s]$ scalars; all gate and $\log_2$ columns strictly outward-floored, all gaps strictly outward-ceiled; Paper~XXX~\cite{barton2026paper30} column shows exact published outward-floored baselines; $1\text{Q} = 10^{15}$ gates).}
+\label{tab:secp_gates}
+\smallskip
+\footnotesize
+\begin{tabular}{@{}rrlrrrrrr@{}}
+\toprule
+$r$ & $M$ & Branch & Paper~XXX & $G_{\mathrm{exist}}$ (Q) & $\log_2 G_{\mathrm{exist}}$ & $G_{99}$ (Q) & $G_\xi$ (Q) & Gap (bits) \\
+\midrule
+13 & 920 & Classical  & 24.4202Q & 24.4202Q & 54.43892 & 20.4562Q & 17.7295Q & 0.00001 \\
+13 & 920 & Elementary & 24.4202Q & 24.4202Q & 54.43892 & 20.4562Q & 17.7295Q & 0.00001 \\
+14 & 565 & Classical  & 28.5059Q & 28.5059Q & 54.66211 & 24.1827Q & 20.7979Q & 0.00001 \\
+14 & 565 & Elementary & 28.5059Q & 28.5059Q & 54.66211 & 24.1827Q & 20.7979Q & 0.00001 \\
+15 & 370 & Classical  & 32.2441Q & 32.2472Q & 54.84002 & 27.6583Q & 21.6215Q & 0.00002 \\
+15 & 370 & Elementary & 32.1091Q & 32.2254Q & 54.83905 & 27.6396Q & 18.9921Q & 0.00100 \\
+16 & 256 & Classical  & 27.1252Q & 33.9165Q & 54.91284 & 29.3705Q & 17.6835Q & 0.09775 \\
+16 & 256 & Elementary & 25.4168Q & 29.5748Q & 54.71522 & 25.6107Q & 15.3654Q & 0.29537 \\
+17 & 184 & Classical  & 15.8316Q & 21.4983Q & 54.25507 & 18.7750Q & 11.2104Q & 0.84142 \\
+17 & 184 & Elementary & 14.7633Q & 18.0009Q & 53.99892 & 15.7207Q &  9.3868Q & 1.09757 \\
+18 & 138 & Classical  &  9.7404Q & 15.6903Q & 53.80072 & 13.8062Q &  8.2056Q & 1.43348 \\
+18 & 138 & Elementary &  9.1254Q & 13.8490Q & 53.62063 & 12.1860Q &  7.2426Q & 1.61358 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.37.1 Discrete Scaffolding and Offline Verification Scope}
+\label{sec:verification}
+
+Following the strict scope discipline of Paper~XXX~\cite[Section~7]{barton2026paper30}, we separate discrete algebraic and integer-packing obligations cleanly from continuous real-analytic arguments and external scalar inputs across three layers:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Standalone zero-explicit-import Lean~4.37.1 leaves (Table~\ref{tab:lean_leaves}):} Eight independent leaves ($888$ total active non-comment lines, $30$--$158$ lines per leaf, zero external or sibling imports, implicit \texttt{Init} only) formally verify $57$ discrete algebraic, polynomial SOS, finite-list Lagrange dual, summation-by-parts, and exact $128$-bit integer-packing scaffolding theorems with zero warnings, zero \texttt{sorry}, and literal empty axiom footprint \texttt{[]} verified across all four independent checkers (\texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, and \texttt{nanoda\_bin}, plus $5/5$ planted-fault rejection checks in \texttt{anc/\allowbreak verify\_\allowbreak cube\_\allowbreak native\_\allowbreak prophet\_\allowbreak laplace\_\allowbreak 4kernel.py}). Note explicitly that continuous real-analytic, measure-theoretic, and transcendental inequalities (such as Schur's lemma, Anderson's rearrangement theorem, Khintchine's representation, Brunn--Minkowski, Pr\'ekopa--Leindler, and Grassmannian geodesics) are proved in prose in Sections~\ref{sec:voronoi_pop}--\ref{sec:joint_beta} rather than in Lean; in particular, the two \texttt{decide} lemmas \texttt{true\_var\_beats\_spherical\_convex\_order} and \texttt{laplace\_fisher\_beats\_gaussian} certify finite rational inequalities ($32\cdot 100 < 12\cdot 314$ and $2\cdot 100 < 314$) as rational witnesses given $314/100 < \pi$, not formal proofs of transcendental constants.
+\item \emph{Offline pure-stdlib Python verifier} (\texttt{anc/\allowbreak verify\_\allowbreak cube\_\allowbreak native\_\allowbreak prophet\_\allowbreak laplace\_\allowbreak 33q.py}): Executes cleanly under \texttt{python3 -O} (zero \texttt{assert} statements; explicit \texttt{RuntimeError} checks) across five suites (A--E) and $11$ negative controls (NC-1 through NC-11): Voronoi second moments and isotropic pushforward variance, exact Jacobi-reflection analytical convexity of $\ln\theta_3(e^u)$, $510$ Popoviciu checks, $40$ exact $1\text{D}$ AP checks, $500$ Blichfeldt multiplicity checks and exact $\sin\theta$-transformed marginal variances (NC-1, NC-2); exact $\sin\theta$-transformed $\mathrm{Beta}(k+1, k+1) \le_{\mathrm{sym-2-cx}} N(0, 1)$ checks (max excess $4.44 \times 10^{-16}$), $\mathrm{KP}_2$ dominance over $\mathrm{KP}_3$, $44$ lattice checks of disjoint-polarity Prophet and anisotropic Babai, and explicit $V_\star \subset \R^{13}$ cusp audit (NC-3--NC-6); $15$ shifted $\Z^4$ $q = 2$ annulus checks, $C_{\Phi,\mathrm{exp}}$ checks, dual Fisher gain ($1.5265\times$ at $\alpha = 0.025$), and closed-form block-symmetric primal Laplace counterexamples at $r = 16, 17, 18$ (NC-7, NC-8); exact kink-split $1\text{D}$-Beta quadrature ($0.00$ error vs.\ $128$-pt reference), $48$ Grassmannian rotation checks of~\eqref{eq:joint_beta_lpr}--\eqref{eq:joint_beta_ldu}, $200$ $50$-digit \texttt{Decimal} $2$-window Abel checks, and the four $r = 37, M = 11$ scale benchmarks (NC-9, NC-10); and $90$-digit directed-interval certification of all $162$ archived $K[s]$ inputs with SHA-256 lock, strict Paper~XXX non-regression, $+10^{-6}$ padding invariance, and $139^{18} > 2^{128}$ (NC-11).
+\item \emph{Honest scope boundary:} Continuous analysis is proved in Sections~\ref{sec:voronoi_pop}--\ref{sec:joint_beta} and numerically audited in Suites~A--D, while the Table~\ref{tab:secp_gates} circuit lower bounds remain explicitly conditional on the inherited Paper~XVI Schatten-$2r$ reduction obligations (Section~\ref{sec:intro}) and on the $162$ externally computed scalar inputs $K[s]$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Standalone zero-explicit-import Lean~4.37.1 leaves formalizing the discrete algebraic, polynomial SOS, summation-by-parts, and integer-packing scaffolding (all $57$ exported theorems verified with literal \texttt{[]} axioms across four independent kernels and $5/5$ planted faults; analytic premises appear as explicit hypotheses where applicable).}
+\label{tab:lean_leaves}
+\smallskip
+\footnotesize
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+Lean leaf (\texttt{CubeNativeProphetLaplace/}) & LOC & Thms & Formalized discrete scaffolding \\
+\midrule
+\texttt{VoronoiSymBandParabola.lean} & 133 & 8 & Coarea balance, $A_{r-1}$ ids., even parabola, NC spike \\
+\texttt{SpanTentAndPopoviciu.lean} & 136 & 8 & Span-tent mono., odd/even Popoviciu, $K_{\mathrm{span}}$ ball \\
+\texttt{BlichfeldtMultiplicityAndDisjointCell.lean} & 122 & 8 & $k$-pt Blichfeldt mult.-$1$, disjoint-cell subtraction \\
+\texttt{AndersonKhintchineCubicSOS.lean} & 158 & 7 & $27a^2 b \le 4(a+b)^3$ ($y=3$), quartic, Prophet mono. \\
+\texttt{Exact1DAPAndAnisoBabai.lean} & 101 & 7 & Exact $1\text{D}$ AP ind., $2$-block Babai, list-max bound \\
+\texttt{LaplaceMollifierAndRadTangCylinder.lean} & 30 & 6 & Rational witnesses, step inequality, $128$-bit packing \\
+\texttt{JointBallProphetLagrangeAndLaplacian.lean} & 99 & 7 & List Lagrange dual, secant inv., Ball Lapl.\ cancel \\
+\texttt{TwoWindowAbelSummation.lean} & 109 & 6 & List Abel ind., left-drop, $3$-piece, ceil lookup \\
+\midrule
+\textbf{Total (8 leaves, 0 imports, \texttt{[]} axioms)} & \textbf{888} & \textbf{57} & \textbf{4-kernel verified + 5/5 planted faults rejected} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+}
+\end{document}

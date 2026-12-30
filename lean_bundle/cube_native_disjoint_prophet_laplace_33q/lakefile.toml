@@ -1,0 +1,5 @@
+name = "CubeNativeProphetLaplace"
+defaultTargets = ["CubeNativeProphetLaplace"]
+
+[[lean_lib]]
+name = "CubeNativeProphetLaplace"

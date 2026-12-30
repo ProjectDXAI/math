@@ -1,0 +1,149 @@
+{
+  "milestone": "paper46_cube_native_disjoint_prophet_laplace_33q",
+  "status": "PASS",
+  "lean_file": "lean_bundle/cube_native_disjoint_prophet_laplace_33q/CubeNativeProphetLaplace.lean",
+  "lines": 1148,
+  "total_active_loc": 888,
+  "max_leaf_active_loc": 158,
+  "leaf_modules_count": 8,
+  "modular_files": [
+    {
+      "file": "AndersonKhintchineCubicSOS.lean",
+      "total_lines": 196,
+      "active_loc": 158
+    },
+    {
+      "file": "BlichfeldtMultiplicityAndDisjointCell.lean",
+      "total_lines": 151,
+      "active_loc": 122
+    },
+    {
+      "file": "Exact1DAPAndAnisoBabai.lean",
+      "total_lines": 134,
+      "active_loc": 101
+    },
+    {
+      "file": "JointBallProphetLagrangeAndLaplacian.lean",
+      "total_lines": 136,
+      "active_loc": 99
+    },
+    {
+      "file": "LaplaceMollifierAndRadTangCylinder.lean",
+      "total_lines": 55,
+      "active_loc": 30
+    },
+    {
+      "file": "SpanTentAndPopoviciu.lean",
+      "total_lines": 172,
+      "active_loc": 136
+    },
+    {
+      "file": "TwoWindowAbelSummation.lean",
+      "total_lines": 141,
+      "active_loc": 109
+    },
+    {
+      "file": "VoronoiSymBandParabola.lean",
+      "total_lines": 163,
+      "active_loc": 133
+    }
+  ],
+  "exported_theorems_count": 57,
+  "exported_theorems": [
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.cubic_khintchine_sos_core",
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.cubic_khintchine_sharp_at_y3",
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.quartic_kp3_core",
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.true_var_beats_spherical_convex_order",
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.two_threshold_hinge_mono",
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.disjoint_polarity_margin_le",
+    "CubeNativeProphetLaplace.AndersonKhintchineCubicSOS.disjoint_polarity_volume_power_mono",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.blichfeldt_pair_weight_le_one",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.blichfeldt_kpoint_multiplicity_one",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.uniform_ball_disjoint",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.disjoint_cell_subtraction",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.disjoint_cell_beats_naive_union",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.disjoint_cell_ub_transfer",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.disjoint_cell_lower_bound_form",
+    "CubeNativeProphetLaplace.BlichfeldtMultiplicityAndDisjointCell.two_tier_threshold_nesting",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.exact_1d_ap_identity",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.ap_tail_vanishes",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.ap_step_lower_bound_mono",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.aniso_box_disjoint_containment",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.aniso_volume_scaling",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.aniso_q_reduction",
+    "CubeNativeProphetLaplace.Exact1DAPAndAnisoBabai.karamata_breakpoint_list_max",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.lagrange_dual_imbalanced_list",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.zero_sum_secant_invariance",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.monotone_opposite_slope_cancellation",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.primal_ball_lap_singularity_cancel",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.dual_ball_lap_singularity_cancel",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.half_dim_guard_r16",
+    "CubeNativeProphetLaplace.JointBallProphetLagrangeAndLaplacian.beta_mean_r16_m7_exact",
+    "CubeNativeProphetLaplace.LaplaceMollifierAndRadTangCylinder.laplace_fisher_beats_gaussian",
+    "CubeNativeProphetLaplace.LaplaceMollifierAndRadTangCylinder.laplace_fisher_beats_gaussian_scaled",
+    "CubeNativeProphetLaplace.LaplaceMollifierAndRadTangCylinder.laplace_span_coarea_coeff_strict",
+    "CubeNativeProphetLaplace.LaplaceMollifierAndRadTangCylinder.q2_annulus_power_mono",
+    "CubeNativeProphetLaplace.LaplaceMollifierAndRadTangCylinder.radtang_second_moment_cap",
+    "CubeNativeProphetLaplace.LaplaceMollifierAndRadTangCylinder.exact_128bit_packing_r13_to_r18_and_r37",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.shifted_span_tent_majorant",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.span_tent_sum_bound",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.knot_midpoint_convex",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.popoviciu_even_exact",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.popoviciu_odd_exact",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.popoviciu_partition_bound",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.popoviciu_r37_exact",
+    "CubeNativeProphetLaplace.SpanTentAndPopoviciu.span_sq_le_two_l2_sq",
+    "CubeNativeProphetLaplace.TwoWindowAbelSummation.abel_window_identity",
+    "CubeNativeProphetLaplace.TwoWindowAbelSummation.abel_drop_left_boundary_sound",
+    "CubeNativeProphetLaplace.TwoWindowAbelSummation.three_piece_partition_sound",
+    "CubeNativeProphetLaplace.TwoWindowAbelSummation.prefix_max_cap",
+    "CubeNativeProphetLaplace.TwoWindowAbelSummation.ceil_quot_lookup_sound",
+    "CubeNativeProphetLaplace.TwoWindowAbelSummation.cutoff_fusion_nonregressing",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.coarea_upper_exponent_domination",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.coarea_lower_chord_exponent_balance",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.conway_sloane_Ar1_numerator_identity",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.voronoi_quotient_det_tiling_identity",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.symband_outer_radius_bound",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.parabola_even_cross_term_cancel",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.parabola_shift_identity",
+    "CubeNativeProphetLaplace.VoronoiSymBandParabola.nc_dropping_surface_spike_fails"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 1484515,
+  "kernels": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 1.581
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 3.209
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 0.027
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 0.049
+    }
+  },
+  "planted_faults": {
+    "passed": 5,
+    "total": 5,
+    "seconds": 2.993,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche": true,
+      "fault5_false_cubic_sos_const28_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 9.261
+}
