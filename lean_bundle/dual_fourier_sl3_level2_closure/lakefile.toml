@@ -1,0 +1,5 @@
+name = "DualFourierSL3Level2Closure"
+defaultTargets = ["DualFourierSL3Level2Closure"]
+
+[[lean_lib]]
+name = "DualFourierSL3Level2Closure"

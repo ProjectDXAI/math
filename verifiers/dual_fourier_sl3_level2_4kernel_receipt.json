@@ -1,0 +1,136 @@
+{
+  "milestone": "dual_fourier_sl3_level2_closure_42q",
+  "status": "PASS",
+  "toolchain": "leanprover--lean4---v4.37.1",
+  "root_lean": "DualFourierSL3Level2Closure.lean",
+  "total_lines": 566,
+  "total_active_loc": 421,
+  "max_leaf_active_loc": 184,
+  "leaf_modules_count": 3,
+  "modular_files": [
+    {
+      "file": "DualParallelClassCeiling.lean",
+      "active_loc": 146,
+      "total_lines": 200,
+      "exported_theorems_count": 10,
+      "private_helper_lemmas": 0,
+      "exported_axioms": [],
+      "ndjson_bytes": 798760,
+      "times_sec": {
+        "lean": 0.19,
+        "leanchecker_paranoid": 5.886,
+        "con_leche_verified": 0.03,
+        "nanoda_bin": 0.025
+      }
+    },
+    {
+      "file": "FourierExponentAndBadHyperplaneBalance.lean",
+      "active_loc": 184,
+      "total_lines": 234,
+      "exported_theorems_count": 9,
+      "private_helper_lemmas": 5,
+      "exported_axioms": [],
+      "ndjson_bytes": 696256,
+      "times_sec": {
+        "lean": 0.367,
+        "leanchecker_paranoid": 1.068,
+        "con_leche_verified": 0.015,
+        "nanoda_bin": 0.02
+      }
+    },
+    {
+      "file": "Secp256k1Unconditional42QBrackets.lean",
+      "active_loc": 91,
+      "total_lines": 132,
+      "exported_theorems_count": 9,
+      "private_helper_lemmas": 5,
+      "exported_axioms": [],
+      "ndjson_bytes": 553699,
+      "times_sec": {
+        "lean": 0.327,
+        "leanchecker_paranoid": 1.86,
+        "con_leche_verified": 0.012,
+        "nanoda_bin": 0.015
+      }
+    }
+  ],
+  "exported_theorems_count": 28,
+  "exported_theorems": [
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.edmonds_two_bases_parallel_class_le_four",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.dual_matroid_remainder_eq_two",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.series_pair_hyperplane_codim_one",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.sl3_det_invariants_vanish_all_unbalanced_le_four",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.det_square_invariant_at_six",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.nc_size_six_det_square_not_killed",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.twist_split_preserves_imbalance",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.parallel_class_det_reflection_has_no_companion_cancel",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.bipartite_ceven_ge2_forces_d_ge5_and_k_ge4",
+    "DualFourierSL3Level2Closure.DualParallelClassCeiling.blichfeldt_nonfinite_prime_threshold",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.dual_partition_count_balance",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.good_x_fourier_exponent_three_halves",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.bad_hyperplane_fourier_exponent_two",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.generalized_q_variable_master_exponent",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.generalized_q_codim_c_bad_locus_exponent",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.gos_betti_ceiling_on_line",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.level2_explicit_constant_consolidation",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.secp256k1_level2_sl3_beats_9_over_p_r18_and_r37",
+    "DualFourierSL3Level2Closure.FourierExponentAndBadHyperplaneBalance.contraction_exit_dominates_level2",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.gate_exist_bracket_transfer",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.gate_xi_bracket_transfer",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.secp256k1_level2_r13_to_r15_exact_brackets",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.secp256k1_level2_r16_saturated_36_2941Q",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.secp256k1_level2_r17_saturated_38_5208Q",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.secp256k1_level2_r18_saturated_42_3791Q",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.gate_exist_upper_ceiling_transfer",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.nc_r18_cannot_exceed_catalan_ceiling_42_3792Q",
+    "DualFourierSL3Level2Closure.Secp256k1Unconditional42QBrackets.nc_r16_cannot_exceed_catalan_ceiling_36_2942Q"
+  ],
+  "imports": [],
+  "warnings": 0,
+  "sorry_count": 0,
+  "print_axioms_empty": true,
+  "exported_axioms": [],
+  "permitted_axioms": [],
+  "ndjson_bytes": 1098142,
+  "con_leche_decls": 373,
+  "nanoda_decls": 452,
+  "checkers_count": 4,
+  "independent_kernel_implementations_count": 3,
+  "kernel_independence_note": "4 checker executions across 3 independent kernel implementations: Lean 4.37.1 reference kernel (lean lake build + leanchecker-paranoid), con-leche --verified, and nanoda_bin",
+  "checkers": {
+    "lean_4_37_1_lake_build": {
+      "pass": true,
+      "seconds": 0.587,
+      "kernel_impl": "lean_reference"
+    },
+    "leanchecker_paranoid": {
+      "pass": true,
+      "seconds": 3.011,
+      "kernel_impl": "lean_reference"
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "seconds": 0.023,
+      "kernel_impl": "con_leche"
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "seconds": 0.028,
+      "kernel_impl": "nanoda_bin"
+    }
+  },
+  "planted_faults": {
+    "passed": 6,
+    "total": 6,
+    "seconds": 53.907,
+    "details": {
+      "fault1_false_prop_rejected_by_lean": true,
+      "fault2_unpermitted_axiom_rejected_by_nanoda": true,
+      "fault3_sorryAx_rejected_by_nanoda": true,
+      "fault4_corrupted_ndjson_rejected_by_conleche_and_nanoda": true,
+      "fault5_false_size6_det_square_kill_rejected_by_lean": true,
+      "fault6_false_42_3792Q_overclaim_rejected_by_lean": true
+    }
+  },
+  "total_seconds": 77.222
+}

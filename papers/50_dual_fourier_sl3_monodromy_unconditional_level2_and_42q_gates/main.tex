@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Dual-Fourier SL3-Monodromy Closure of Level-2 Cancellation and Unconditional-Reduction 42.38-Quadrillion Threshold Gates on secp256k1},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Gm}{{\mathbb{G}_m}}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Fpbar}{\overline{\mathbb{F}}_p}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Swan}{\operatorname{Swan}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\parcl}{\operatorname{par}}
+\newcommand{\MAJ}{\mathsf{MAJ}}
+\newcommand{\THR}{\mathsf{THR}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+
+\title{\Large\textbf{Dual-Fourier $\mathrm{SL}_3$-Monodromy Closure of Level-2 Cancellation}\\
+\Large\textbf{and Unconditional-Reduction 42.38-Quadrillion Threshold Gates on \texttt{secp256k1}}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paper~XLIX (\texttt{hexagon:2612.12344}) unconditionally closed the $d \le r$ Weil barrier and the $d \ge r$ Edmonds--Parseval and Narayana obligations in the multi-limb Schatten-$2r$ depth-$2$ threshold circuit ($\MAJ \circ \THR$) lower-bound program for the \texttt{secp256k1} quadratic-character predicate $\phi_0(x) = \chi_2(x^3 + 7)$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$, pushing byte-aligned $r = 16$ ($256^{16} = 2^{128}$) to $36.1849\text{Q}$ ($> 2^{55}$), while leaving a single open character-sum frontier: proving a uniform $O_r(p^{-3/2})$ bound, including arbitrary additive twists, for closed $2r$-walks at evaluation rank $d = r + 1$ with even-pairing collapse codimension $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \ge 2$. We resolve this Level-$2$ frontier unconditionally in pure characteristic~$p$, with zero complex topology, zero ``free-edge'' hypotheses, and zero parity restrictions, by passing to the dual Fourier space $\ker(\cE_{\mathrm{odd}}^\top)$ and establishing four main results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact $\SL_3$-Monodromy of the Cubic Elliptic Fourier Sheaf (Theorem~\ref{thm:sl3_monodromy} and Lemma~\ref{lem:gkr_centralizer}):} For every prime $p \ge 13$ with $p \equiv 1 \pmod 3$ and $x^3 + 7$ irreducible over $\F_p$, the lisse rank-$3$ sheaf $\cK := \mathcal{H}^{-1}(\mathrm{FT}_\psi(\cL_{\chi_2(x^3 + 7)}[1]))|_{\Gm}$ has tame pseudoreflection $T_0 \sim \operatorname{diag}(-1, 1, 1)$ at $0$, wild slopes $\{\alpha_0, \alpha_1, \alpha_2\}$ with $\Swan_\infty(\cK) = 3$ at $\infty$, global determinant $\det(\cK) \cong_{\mathrm{geom}} \cL_{\chi_2(t)}$ of order~$2$, and geometric monodromy group $G_{\mathrm{geom}}(\cK)^0 = \SL_3$ ($G_{\mathrm{geom}}(\cK) = \{g \in \GL_3(\Qlbar) : \det(g) = \pm 1\}$). A three-line centralizer lift ($Z_{\PGL_3}(\PSL_3) = \{1\}$) establishes full product monodromy $\SL_3^q$ for arbitrary distinct affine pullbacks $[c_j t + \beta_j]^*\cK$ classified solely by $(-\beta_j/c_j, \{\pm c_j^3\})$.
+\item \textbf{Dual-Series-Pair Duality and Edmonds Size-$4$ Ceiling (Lemma~\ref{lem:coloop_free} and Theorem~\ref{thm:dual_series_duality}):} Every closed bipartite walk has coloop-free odd matrix $\cE_{\mathrm{odd}}$ via Eulerian even cycles. At $d_{\mathrm{odd}} = k + 1$ with $\max_B(|B| - 2\rk_M(B)) = 0$, Edmonds' two-disjoint-bases theorem caps every parallel class of the dual matroid $M^*$ at size $\le 4$, and exact orthogonality $\ker(\cE_{\mathrm{odd}}^\top)^\perp = \im(\cE_{\mathrm{odd}})$ shows that full $(1, 1)$ $\mu_3$-conjugate pairing of every parallel class constructs an explicit codimension-$1$ collapse hyperplane ($c_{\mathrm{even}} = 1$). Hence $c_{\mathrm{even}} \ge 2$ forces an unpaired parallel class of size $\le 4$, strictly below the size-$6$ $\det(\cK)^2 = \mathbf{1}$ obstruction.
+\item \textbf{Unconditional Level-$2$ Cancellation for Untwisted and Twisted Walks (Theorem~\ref{thm:level2_sl3}):} Summing a single dual basis coordinate $t = h_{i_\star}$ via Goursat--Kolchin--Ribet, local reflection $I_{t_\star(\mathbf{x})} = -1$ on $(3, 0)$ classes, Grothendieck--Ogg--Shafarevich ($\dim H_c^1 \le m_t 3^{m_t}$), and $1\text{D}$ Parseval $L^1$ summation over the remaining $k - 2$ coordinates proves unconditionally for every $d = r + 1$, $c_{\mathrm{even}} \ge 2$ walk and every additive twist $\Lambda \in (\F_p^{2r + 1})^\vee$ (covering both $S_{2r}(K)$ and all $2^{2r}$ exponential twists of $S_{2r}(R_\xi)$, including arbitrary repeated even-multiplicity edges):
+\[
+|S_\Lambda(\cE_{\mathrm{odd}})| \;\le\; (r + 2)\, 3^{r + 2}\, p^{-3/2} \;+\; 4(r + 2)\, 3^{r + 2}\, p^{-2},
+\]
+improving on Paper~XLIX's $9/p$ by $> 95.14$ bits at $r = 18$ and $> 64.07$ bits even at $r = 37$.
+\item \textbf{Complete $r = 13, \dots, 18$ Saturation to $42.3791\text{Q}$ on \texttt{secp256k1} and $q$-Variable Codimension Threshold (Theorems~\ref{thm:secp_42q} and~\ref{thm:q_variable_law}):} Evaluated on the archived Paper~XLVI scalar inputs $K[s]$ (zero new lattice counting) in rigorously enclosed $90$-digit directed interval arithmetic, Theorem~\ref{thm:level2_sl3} combined with Paper~XLIX Theorems~A--C and~6.3 saturates \emph{all twelve} Classical and Elementary branches across $r = 13, \dots, 18$ to within $0.00001$ bits of their exact Catalan ceilings: byte-aligned $r = 16$ reaches $36.2941\text{Q} > 2^{55.01058}$ ($G_\xi = 26.6929\text{Q}$), $r = 17$ reaches $38.5208\text{Q} > 2^{55.09648}$ ($G_\xi = 28.4240\text{Q}$), and $r = 18$ jumps by $+25.3872\text{Q}$ ($+149.4\%$) Classical and $+27.3882\text{Q}$ ($+182.7\%$) Elementary to $42.3791\text{Q} > 2^{55.23420}$ ($G_{99} = 37.2903\text{Q}$, $G_\xi = 31.3612\text{Q}$). Three standalone zero-import Lean~4.37.1 leaves ($421$ active lines, max leaf $184 \le 250$, $28$ exported theorems, literal \texttt{[]} axioms across four checkers spanning three independent kernel implementations, $6/6$ planted faults rejected) verify the discrete combinatorial, exponent, full $+4p^{-2}$ margin, exact reversed Catalan upper-ceiling, and $42.3791\text{Q}$ bracket inequalities. Theorem~\ref{thm:q_variable_law} gives the exact $q$-variable exponent law with codimension threshold $c_W \ge \lceil q/2 \rceil$ (explaining why trivial codimension-$1$ bad-locus bounds close at $q \le 2$ and fail at $q = 3$, demonstrated via an explicit $16$-edge closed walk) and charts the higher-rung obstructions toward $67.44\text{Q}$ ($r = 37$).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Subjects:} Number Theory (\texttt{math.NT}); Algebraic Geometry (\texttt{math.AG}); Combinatorics (\texttt{math.CO}); Computational Complexity (\texttt{cs.CC}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction, Dependency Boundary, and Overview}
+\label{sec:intro}
+
+In the multi-limb Schatten-$2r$ threshold-circuit lower-bound program for the \texttt{secp256k1} quadratic-character predicate $\phi_0(x) = \chi_2(x^3 + 7)$ over $p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$~\cite{sec2_2010,barton2026paper13,barton2026paper16,barton2026paper30,barton2026paper46}, one bounds the $2r$-th Schatten moment $S_{2r}(K) = \Tr((K^\top K)^r)$ of the $L \times L$ sign matrix $K[\mathbf{a}, \mathbf{b}] = \phi_0(x_0 + \mathbf{a}\cdot\mathbf{V} + \mathbf{b}\cdot\mathbf{W} \bmod p)$ ($L = M^r \le 2^{128} < (M + 1)^r$) and its fixed-frequency real sign-compatible witness $R_\xi[\mathbf{a}, \mathbf{b}] = \phi_0(\ell(\mathbf{a}, \mathbf{b}))\cos(2\pi\xi \ell(\mathbf{a}, \mathbf{b})/p)$ ($\xi \in \F_p^\times$) to obtain concrete $\MAJ \circ \THR$ circuit size lower bounds~\cite{goldmann1992majority,forster2002linear,sherstov2008halfspace,barton2026paper16}:
+\begin{equation}
+\label{eq:disc_multi}
+G(\phi_0) \;\ge\; \frac{L}{C_p(L)\, S_{2r}(K)^{1/(2r)}}, \qquad p = \frac{2r}{2r - 1},
+\end{equation}
+and analogously $G(f_\xi) \ge 0.55\, L / (C_p(L)\,(6\,\E[S_{2r}(R_\xi)])^{1/(2r)})$~\cite[Proposition~3.1(2)]{barton2026paper16}.
+
+Paper~XLIX~\cite{barton2026paper49} resolved all three prior character-sum bottlenecks unconditionally: (i)~Principal-Partition Edmonds--Parseval (Paper~XLIX Theorem~A) proved $|\E[\prod_{j=1}^{2r} \phi_0(\ell_j) e_p(\epsilon_j \xi \ell_j)]| \le 3^{2(d - r)} p^{r - d}$ for every rank $d \in [r, 2r]$; (ii)~Pure Characteristic-$p$ Big-and-Nef Rational-Surface Ramanujam Vanishing (Paper~XLIX Theorem~B) cut all non-even-paired $2 \le d \le r$ strata from $O(r p^{-1/2})$ to explicit $C_2(r)/p$ and $C_{2,\mathrm{tw}}(r)/p$; and (iii)~Narayana Catalan Closure (Paper~XLIX Theorem~C) closed rank-deficient doubled Catalan trees. Moreover, Paper~XLIX Section~6 stratified walks by their \emph{even-pairing collapse codimension} $c_{\mathrm{even}}(\cE_{\mathrm{odd}})$ (the minimum codimension of a linear subspace $H \subseteq \F_p^{d_{\mathrm{odd}}}$ on which the $2k$ odd-multiplicity rows $\{\ell_j|_H\}$ partition into equal pairs up to $\mu_3(\F_p)$-scaling) and proved unconditionally (Paper~XLIX Theorem~6.3) that \emph{every} $c_{\mathrm{even}} = 1$ walk at $d = r + 1$ sits strictly below the Catalan main term across $r = 13, \dots, 18$ (by $-27.09$ to $-60.37$ bits for $\phi_0$ and $-9.09$ to $-47.37$ bits for $G_\xi$).
+
+That work shifted the \emph{sole} remaining active bottleneck across $r = 16, 17, 18$ to a single well-posed problem: bounding the complementary $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \ge 2$ walks at $d = r + 1$ (which Paper~XLIX could bound only by Theorem~A's $9/p$) by an explicit $O_r(p^{-3/2})$ estimate valid for both untwisted $\phi_0$ and all additive twists $R_\xi$.
+
+\paragraph{Why primal $3$-fold cohomology stalls and why dual Fourier space closes it cleanly.}
+A direct primal attack on $d = r + 1$ would seek $\Gr_4^W H_c^4(U_3, \cL_{\chi_2(P)}) = 0$ on an affine $3$-fold slice $U_3 \subset \PP^3$, requiring characteristic-$p$ embedded resolution of $3$-fold singularities, parity-sensitive big-and-nef cone bounds, and separate handling of additive twists. Passing instead to the \emph{dual Fourier representation} over $\ker(\cE_{\mathrm{odd}}^\top)$ transforms the entire problem into a $1$-dimensional character sum over a single dual coordinate $t = h_{i_\star}$ of a tensor product of affine pullbacks $[c_e t + \beta_e(\mathbf{x})]^*\cK$ of the \emph{single} rank-$3$ lisse sheaf $\cK = \mathrm{FT}_\psi(\cL_{\chi_2(x^3 + 7)})$ on $\Gm$. Because Edmonds' base-packing theorem on $M^*$ caps every parallel class at size $\le 4$ while $\det(\cK)^2 = \mathbf{1}$ only creates invariants starting at size~$6$, every unbalanced parallel class of size $\le 4$ is annihilated in one line by $G_{\mathrm{geom}}(\cK) = \{g \in \GL_3 : \det(g) = \pm 1\}$, handling untwisted $\phi_0$ and arbitrary additive twists $\Lambda$ simultaneously with zero extra hypotheses.
+
+\paragraph{Transparent dependency boundary.}
+Theorems~\ref{thm:sl3_monodromy}, \ref{thm:dual_series_duality}, \ref{thm:level2_sl3}, and~\ref{thm:q_variable_law} are \emph{completely unconditional} pure characteristic-$p$ theorems holding over every prime $p \ge 13$ with $p \equiv 1 \pmod 3$ and $x^3 + 7$ irreducible over $\F_p$. In Section~\ref{sec:gates} (Theorem~\ref{thm:secp_42q}), to isolate the exact gain of our character-sum closure cleanly, we evaluate the concrete \texttt{secp256k1} gate bounds on the \emph{already-published} $162$ scalar lattice-counting inputs $K[s]$ archived in Paper~XLVI~\cite{barton2026paper46} (\texttt{verifiers/\allowbreak secp256k1\_k\_certificates\_p46.json}, SHA-256 \texttt{79e66e3e...96657d9}), performing zero new lattice counting and proving invariance to $+10^{-6}$ upward padding of every $K[s]$ input.
+
+\section{Exact \texorpdfstring{$\mathrm{SL}_3$}{SL3}-Monodromy of the Cubic Elliptic Fourier Sheaf}
+\label{sec:sl3_monodromy}
+
+Fix a prime $p \ge 13$ with $p \equiv 1 \pmod 3$ such that $x^3 + 7$ is irreducible over $\F_p$ (equivalently $(-7)^{(p - 1)/3} \not\equiv 1 \pmod p$; for $p = p_{\mathrm{secp}}$, $p \equiv 1 \pmod 3$, $7 \nmid p$, and $(-7)^{(p-1)/3} \not\equiv 1 \pmod p$). Fix a prime $\ell \neq p$ and a nontrivial additive character $\psi : \F_p \to \Qlbar^\times$ defined by $\psi(u) := e_p(-u) = \exp(-2\pi i u / p)$, so that the discrete Fourier transform of $\phi_0(x) = \chi_2(x^3 + 7)$ is
+\begin{equation}
+\label{eq:hat_phi0}
+\widehat{\phi_0}(h) \;:=\; \sum_{x \in \F_p} \phi_0(x)\, e_p(-h x) \;=\; \sum_{x \in \F_p} \chi_2(x^3 + 7)\,\psi(h x), \qquad h \in \F_p.
+\end{equation}
+Note two elementary symmetries that follow directly from~\eqref{eq:hat_phi0}: for $\omega \in \F_p^\times$ of order~$3$, substituting $x \mapsto \omega^{-\nu} x$ preserves $x^3 + 7$, yielding exact $\mu_3$-invariance $\widehat{\phi_0}(\omega^\nu h) = \widehat{\phi_0}(h)$; and since $\phi_0$ is real-valued, $\widehat{\phi_0}(-h) = \overline{\widehat{\phi_0}(h)}$. At $h = 0$, $\widehat{\phi_0}(0) = -a_p(E_0)$ obeys Hasse's bound $|\widehat{\phi_0}(0)| \le 2\sqrt{p} < 3\sqrt{p}$.
+
+Let $\cF := \cL_{\chi_2(x^3 + 7)}[1]$ on $\A^1_{\F_p}$. Since $x^3 + 7$ is separable of degree~$3$, $\cF$ is a geometrically irreducible perverse $\Qlbar$-sheaf of weight~$1$, non-isomorphic to any Artin--Schreier sheaf $\cL_{\psi(ax)}[1]$, with tame quadratic monodromy at the three distinct roots $\alpha_0, \alpha_1, \alpha_2 \in \F_{p^3}$ of $x^3 + 7 = 0$ and tame quadratic monodromy $\cL_{\chi_2(x)}$ at $x = \infty$ (since $\deg(x^3 + 7) = 3$ is odd). By Deligne--Laumon~\cite{laumon1987transformation,katz1988gauss,katz1990esde}, its $\ell$-adic Fourier transform $\mathrm{FT}_\psi(\cF)$ is geometrically irreducible, perverse, and pure of weight~$2$. Let
+\[
+\cK \;:=\; \mathcal{H}^{-1}\bigl(\mathrm{FT}_\psi(\cF)\bigr)\big|_{\Gm}
+\]
+denote the restriction to $\Gm = \A^1 \setminus \{0\}$.
+
+\begin{theorem}[Exact $\SL_3$-Monodromy of $\cK$]
+\label{thm:sl3_monodromy}
+Let $p \ge 13$ be prime with $p \equiv 1 \pmod 3$ and $x^3 + 7$ irreducible over $\F_p$. Then $\cK$ is a geometrically irreducible lisse $\Qlbar$-sheaf on $\Gm$ of rank~$3$, pure of weight~$1$, with trace function $\Tr(\Frob_{p, t} \mid \cK) = -\widehat{\phi_0}(t)$ (hence $|\widehat{\phi_0}(t)| \le 3\sqrt{p}$ for all $t \in \F_p$), satisfying:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Local monodromy at $0$ and $\infty$:} As an $I_0$-representation, $\cK(0) \cong \cL_{\chi_2(t)} \oplus \mathbf{1}^{\oplus 2}$, so a tame inertia generator $T_0 \in I_0$ acts as the pseudoreflection $\operatorname{diag}(-1, +1, +1)$. As an $I_\infty$-representation,
+\begin{equation}
+\label{eq:K_infty}
+\cK(\infty) \;\cong\; \bigoplus_{\nu = 0}^{2} \bigl(\cL_{\psi(\alpha_\nu t)} \otimes \cL_{\chi_2(t)}\bigr),
+\end{equation}
+with all three slopes equal to~$1$ and $\Swan_\infty(\cK) = 3$.
+\item \emph{Global determinant:} $\det(\cK) \cong_{\mathrm{geom}} \cL_{\chi_2(t)}$ on $\Gm$, of exact order~$2$.
+\item \emph{Geometric monodromy group:} The connected geometric monodromy group is $G_{\mathrm{geom}}(\cK)^0 = \SL_3(\Qlbar)$, and the full geometric monodromy group is
+\begin{equation}
+\label{eq:G_geom_K}
+G_{\mathrm{geom}}(\cK) \;=\; \bigl\{g \in \GL_3(\Qlbar) : \det(g) = \pm 1\bigr\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Grothendieck--Lefschetz and the definition of $\mathrm{FT}_\psi$ with $\psi(u) = e_p(-u)$, $\Tr(\Frob_{p, t} \mid \cK) = -\sum_{x \in \F_p} \chi_2(x^3 + 7)\psi(tx) = -\widehat{\phi_0}(t)$ for all $t \in \F_p^\times$. Deligne's Weil~II~\cite{deligne1980weil2} gives purity of weight~$1$, hence $|\widehat{\phi_0}(t)| \le \rk(\cK)\sqrt{p}$ once $\rk(\cK) = 3$ is verified (and $|\widehat{\phi_0}(0)| \le 2\sqrt{p} < 3\sqrt{p}$ by Hasse).
+
+\emph{Part~1 (Laumon stationary phase).} By Laumon's local Fourier transform~\cite[Theorem~2.4.3]{laumon1987transformation} (see also~\cite[Theorem~7.4.4]{katz1990esde}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item At $t = \infty$, each finite singularity $x = \alpha_\nu$ of $\cF$ (where $\cF(\alpha_\nu) \cong \cL_{\chi_2(x - \alpha_\nu)}$ is tame quadratic) contributes a rank-$1$ slope-$1$ summand $\mathrm{FT}_{\mathrm{loc}}(\alpha_\nu, \infty)(\cL_{\chi_2(x - \alpha_\nu)}) \cong \cL_{\psi(\alpha_\nu t)} \otimes \cL_{\chi_2(t)}$. Since $\cF(\infty) \cong \cL_{\chi_2(x)}$ has slope $0 < 1$, it contributes nothing at $t = \infty$, proving~\eqref{eq:K_infty}, $\rk(\cK) = 3$, and $\Swan_\infty(\cK) = 3$.
+\item At $t = 0$, the unique slope-$< 1$ singularity of $\cF$ at $\infty$ contributes $\mathrm{FT}_{\mathrm{loc}}(\infty, 0)(\cL_{\chi_2(x)}) \cong \cL_{\chi_2(t)}$ of rank~$1$, while the unramified quotient has rank $\dim H_c^1(\A^1_{\Fpbar}, \cL_{\chi_2(x^3 + 7)}) = \dim H^1(E_0) = 2$ (matching $\rk(\cK) = 1 + 2 = 3$). Because $\dim \cK(0)^{I_0} = 2$ and the remaining quotient has eigenvalue $-1 \neq +1$, the $I_0$-action is semisimple: $\cK(0) \cong \cL_{\chi_2(t)} \oplus \mathbf{1}^{\oplus 2}$ and $T_0 \sim \operatorname{diag}(-1, +1, +1)$.
+\end{itemize}
+
+\emph{Part~2 (Global determinant).} Taking $\det$ of~\eqref{eq:K_infty} yields
+\[
+\det(\cK(\infty)) \;\cong\; \cL_{\psi((\alpha_0 + \alpha_1 + \alpha_2)t)} \otimes \cL_{\chi_2(t)}^{\otimes 3} \;\cong\; \cL_{\chi_2(t)},
+\]
+since $\alpha_0 + \alpha_1 + \alpha_2 = 0$ (zero $x^2$-coefficient in $x^3 + 7$) and $\chi_2^3 = \chi_2$. At $t = 0$, $\det(\cK(0)) \cong \cL_{\chi_2(t)}$ via $\det(\operatorname{diag}(-1, 1, 1)) = -1$. Thus the rank-$1$ lisse sheaf $\det(\cK) \otimes \cL_{\chi_2(t)}$ on $\Gm$ is unramified at both $0$ and $\infty$, hence extends to a rank-$1$ lisse sheaf on $\PP^1_{\Fpbar}$. Because $\pi_1(\PP^1_{\Fpbar}) = \{1\}$, $\det(\cK) \otimes \cL_{\chi_2(t)}$ is geometrically trivial, proving $\det(\cK) \cong_{\mathrm{geom}} \cL_{\chi_2(t)}$.
+
+\emph{Part~3 (Identification of $G := G_{\mathrm{geom}}(\cK)$).} By Part~2, $G \subseteq \{g \in \GL_3(\Qlbar) : \det(g) = \pm 1\}$ and $G^0 \subseteq \SL_3(\Qlbar)$. Because $\mathrm{FT}_\psi(\cF)$ is geometrically irreducible, $G$ acts irreducibly on $V_3 := \cK_{\bar\eta}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \emph{Primitivity:} Suppose $V_3$ were induced from a $1$-dimensional representation of an index-$3$ subgroup $H \le \pi_1(\Gm_{\Fpbar})$, corresponding to a connected degree-$3$ finite \'etale cover $\pi : C \to \Gm_{\Fpbar}$. The Galois closure $\widetilde{C} \to \Gm_{\Fpbar}$ has Galois group embedding into $S_3$, hence of order dividing~$6$. Because $p \ge 13 > 3$, $\gcd(6, p) = 1$, so every wild inertia subgroup maps trivially into $\Gal(\widetilde{C}/\Gm_{\Fpbar})$ and $\pi$ is tamely ramified at both $0$ and $\infty$. Since $\pi_1^{\mathrm{tame}}(\Gm_{\Fpbar}) \cong \widehat{\Z}^{(p')}$ is cyclic, it has no $S_3$-quotient and a \emph{unique} connected degree-$3$ cover, namely the Kummer cover $[3] : u \mapsto u^3$. For any rank-$1$ sheaf $\cL$ on $\Gm$ (necessarily tame at~$0$ because $[3]_*\cL \cong \cK$ is tame at~$0$), $([3]_*\cL)(0)$ has $T_0$ conjugate to a cyclic shift matrix $\left(\begin{smallmatrix} 0 & 0 & \lambda \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{smallmatrix}\right)$ with three \emph{pairwise distinct} eigenvalues $\{\lambda^{1/3}, \omega \lambda^{1/3}, \omega^2 \lambda^{1/3}\}$, contradicting $T_0 \sim \operatorname{diag}(-1, +1, +1)$ having repeated eigenvalue $+1$. Hence $G$ is primitive.
+\item \emph{Non-finiteness ($G^0 \neq \{1\}$):} By~\eqref{eq:K_infty}, the wild inertia group $P_\infty$ acts diagonally via the three characters $\psi(\alpha_\nu t)$ ($\nu = 0, 1, 2$). Because $p \ge 13 > 7$, the discriminant $-27 \cdot 49$ of $x^3 + 7$ is nonzero mod~$p$, so $\alpha_0, \alpha_1, \alpha_2$ are pairwise distinct and the projective image $\overline{G} \subset \PGL_3(\Qlbar)$ contains an element of prime order $p \ge 13$. By Blichfeldt's classification of finite primitive subgroups of $\PGL_3$~\cite{blichfeldt1917finite,mitchell1911determination,katz1990esde} (whose orders divide $60, 168, 216, 360$, with prime factors exclusively in $\{2, 3, 5, 7\}$), no finite primitive subgroup of $\PGL_3(\Qlbar)$ contains an element of prime order $p \ge 13$. Thus $G$ is infinite and $\dim G^0 \ge 1$.
+\item \emph{Irreducibility of $G^0$ and elimination of $\SO_3$:} Because $G^0 \triangleleft G$ is normal and $G$ is primitive on $V_3$, Clifford theory forces $G^0$ to act irreducibly on $V_3$ (it cannot permute three $1$-dimensional isotypic lines by primitivity, and it cannot act by scalars since $G^0 \subseteq \SL_3$ has finite center $\mu_3$ whereas $\dim G^0 \ge 1$). The only connected semisimple subgroups of $\SL_3(\Qlbar)$ acting irreducibly on $\Qlbar^3$ are $\SO_3$ and $\SL_3$. If $G^0 = \SO_3$, then $G \subseteq N_{\GL_3}(\SO_3) = \Gm \cdot \mathrm{O}_3$, so $G$ preserves the symmetric bilinear form up to a scalar character $\chi$, giving a geometric isomorphism $\cK \cong_{\mathrm{geom}} \cK^\vee \otimes \cL_\chi$ on $\Gm$. Comparing wild slopes at $\infty$ via~\eqref{eq:K_infty} yields a scalar $\gamma \in \Fpbar$ such that
+\[
+\{\alpha_0, \alpha_1, \alpha_2\} \;=\; \{-\alpha_0 + \gamma,\, -\alpha_1 + \gamma,\, -\alpha_2 + \gamma\}.
+\]
+Summing both sides gives $0 = 3\gamma \implies \gamma = 0$ (since $p \ge 13 > 3$). Cubing any element then gives $-7 = \alpha_0^3 = (-\alpha_\nu)^3 = +7$, i.e.\ $14 \equiv 0 \pmod p$, contradicting $p \ge 13$.
+\end{enumerate}
+Therefore $G^0 = \SL_3(\Qlbar)$, and since $\det(T_0) = -1$, $G = \{g \in \GL_3(\Qlbar) : \det(g) = \pm 1\}$.
+\end{proof}
+
+We now classify all affine pullbacks $[c_j t + \beta_j]^*\cK$ on a punctured line $U = \A^1_{\Fpbar} \setminus S$ and establish full product monodromy $\SL_3^q$ via a self-contained three-line centralizer lift.
+
+\begin{lemma}[Linear-Twist Classification and Centralizer Goursat--Kolchin--Ribet]
+\label{lem:gkr_centralizer}
+Let $p \ge 13$ be prime with $p \equiv 1 \pmod 3$ and $x^3 + 7$ irreducible over $\F_p$. Let $L_j(t) = c_j t + \beta_j$ ($j \in J$, $c_j \in \F_p^\times$, $\beta_j \in \F_p$) be affine-linear forms on $\A^1$ with finite singular locus $S = \{t_j := -\beta_j/c_j : j \in J\}$ and open complement $U = \A^1_{\Fpbar} \setminus S$. Partition $J$ into equivalence classes $J = \bigsqcup_{i = 1}^{q} C_i$ under
+\begin{equation}
+\label{eq:equiv_class}
+j \sim j' \quad\Longleftrightarrow\quad \bigl(t_j = t_{j'}\bigr) \;\wedge\; \bigl(c_j^3 = \pm c_{j'}^3 \pmod p\bigr).
+\end{equation}
+Choosing one representative $j_i \in C_i$ and setting $\cF_i := L_{j_i}^*\cK|_U$, we have:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For every $j \in C_i$, $L_j^*\cK|_U \cong_{\mathrm{geom}} \cF_i$ if $c_j^3 = +c_{j_i}^3$ (so $L_j = \omega^\nu L_{j_i}$) and $L_j^*\cK|_U \cong_{\mathrm{geom}} \cF_i^\vee$ if $c_j^3 = -c_{j_i}^3$ (so $L_j = -\omega^\nu L_{j_i}$).
+\item For every $i \neq i'$, there exists no rank-$1$ lisse sheaf $\cL$ on $U$ such that $\cF_{i'} \cong_{\mathrm{geom}} \cF_i \otimes \cL$ or $\cF_{i'} \cong_{\mathrm{geom}} \cF_i^\vee \otimes \cL$.
+\item The connected geometric monodromy group of the direct sum $\bigoplus_{i = 1}^{q} \cF_i$ on $U$ is the full product:
+\begin{equation}
+\label{eq:full_sl3_product}
+G_{\mathrm{geom}}\!\left(\bigoplus_{i = 1}^{q} \cF_i\right)^0 \;=\; \prod_{i = 1}^{q} \SL_3(\Qlbar).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~1 follows directly from the exact $\mu_3$-invariance $[\omega^\nu]^*\cK \cong_{\mathrm{geom}} \cK$ and duality $[-1]^*\cK \cong_{\mathrm{geom}} \cK^\vee$ (verified on trace functions via $\widehat{\phi_0}(\omega^\nu h) = \widehat{\phi_0}(h)$ and $\widehat{\phi_0}(-h) = \overline{\widehat{\phi_0}(h)}$ and geometric irreducibility of $\cK$).
+
+For Part~2, suppose $\cF_{i'} \cong_{\mathrm{geom}} \cF_i^{\pm 1} \otimes \cL$ for some rank-$1$ lisse sheaf $\cL$ on $U$. If $t_{j_i} \neq t_{j_{i'}}$, then $I_{t_{j_i}}$ acts on $\cF_i^{\pm 1} \otimes \cL$ as $\chi(I_{t_{j_i}})\operatorname{diag}(-1, 1, 1)$ (which has two distinct eigenvalues regardless of the scalar $\chi$), whereas $I_{t_{j_i}}$ acts trivially (one eigenvalue) on $\cF_{i'}$, contradiction. If instead $t_{j_i} = t_{j_{i'}}$ and $c_{j_i}^3 \neq \pm c_{j_{i'}}^3$, comparing wild slopes at $\infty$ gives $\{c_{j_{i'}}\alpha_\nu\} = \{\pm c_{j_i}\alpha_\nu + \gamma\}$ for a single scalar shift $\gamma \in \Fpbar$. Summing both sides gives $0 = 3\gamma \implies \gamma = 0$ ($p > 3$); cubing both sides yields $-7 c_{j_{i'}}^3 = \mp 7 c_{j_i}^3$, hence $c_{j_{i'}}^3 = \pm c_{j_i}^3$ ($p \ge 13 > 7$), contradiction.
+
+For Part~3, let $N := \bigcap_{i = 1}^{q} \ker(\det \cF_i) \triangleleft \pi_1(U)$ be the finite abelian \'etale Galois cover trivializing all determinants. Because $\SL_3$ has no index-$2$ subgroup, each $\cF_i|_N$ has connected monodromy $\SL_3$, and its projectivization $\rho_i : \pi_1(U) \to \PGL_3(\Qlbar)$ satisfies $\overline{\rho_i(N)} = \PSL_3$. By Goursat's lemma for the simple algebraic group $\PSL_3$ (Katz~\cite[Proposition~1.8.2]{katz1990esde}), the Zariski closure of $\prod_{i=1}^q \cF_i(N)$ fails to be $\prod_{i=1}^q \SL_3$ only if there exist $i \neq i'$ and an algebraic group automorphism $\alpha \in \Aut(\PSL_3) = \PGL_3 \rtimes \{1, \delta\}$ ($\delta(g) = (g^\top)^{-1}$) such that $\rho_{i'}|_N = \alpha \circ \rho_i|_N$. Extending $\alpha$ uniquely to $\widetilde{\alpha} \in \Aut(\PGL_3)$, for every $x \in \pi_1(U)$ and every $h \in N$ we have $x h x^{-1} \in N$, hence
+\[
+\rho_{i'}(x)\,\alpha(\rho_i(h))\,\rho_{i'}(x)^{-1} \;=\; \rho_{i'}(x h x^{-1}) \;=\; \alpha(\rho_i(x h x^{-1})) \;=\; \widetilde{\alpha}(\rho_i(x))\,\alpha(\rho_i(h))\,\widetilde{\alpha}(\rho_i(x))^{-1}.
+\]
+Because $\alpha(\rho_i(N))$ is Zariski-dense in $\PSL_3$ and the centralizer $Z_{\PGL_3}(\PSL_3) = \{1\}$ is trivial, this forces $\rho_{i'}(x) = \widetilde{\alpha}(\rho_i(x))$ for \emph{all} $x \in \pi_1(U)$. Lifting back to $\GL_3$ gives $\cF_{i'} \cong_{\mathrm{geom}} \cF_i^{\pm 1} \otimes \cL$ on $U$ for a rank-$1$ lisse sheaf $\cL$, contradicting Part~2. Hence~\eqref{eq:full_sl3_product} holds.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Live-prime verification of Theorem~\ref{thm:sl3_monodromy} (Suite~A of \texttt{verify\_dual\_fourier\_sl3\_level2.py}): Sato--Tate moments $M_{2k} = (p - 1)^{-1}\sum_{h \neq 0} (|\widehat{\phi_0}(h)|/\sqrt{p})^{2k}$ (pooled $p \ge 100$: $M_2 = 0.9959$, $M_4 = 1.9674 \to 2$, $M_6 = 5.5749 \to 6$), non-self-duality ($|\sum \widehat{\phi_0}^2|/p^{3/2} = O(1)$), order-$2$ determinant ($|\sum \widehat{\phi_0}^3|/p^2 = O(1)$), and sharp negative control NC-1 ($|\sum \widehat{\phi_0}^6|/p^{7/2} \asymp \sqrt{p}$ from $\det(\cK)^2 = \mathbf{1}$).}
+\label{tab:suite_a_sl3}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$p$ & $\max|\widehat{\phi_0}|/\sqrt{p}$ & $M_2$ & $M_4$ & $M_6$ & $|\sum \widehat{\phi_0}^2|/p^{3/2}$ & $|\sum \widehat{\phi_0}^3|/p^2$ & $|\sum \widehat{\phi_0}^6|/p^{7/2}$ (NC-1) \\
+\midrule
+$31$  & $1.4846$ & $0.9032$ & $1.4352$ & $2.7348$ & $2.7115$ & $1.2237$ & $7.9071$ \\
+$61$  & $1.7837$ & $1.0164$ & $2.0954$ & $5.3005$ & $1.6624$ & $1.7544$ & $23.2118$ \\
+$109$ & $1.7072$ & $0.9786$ & $1.6100$ & $3.5320$ & $0.2214$ & $4.5511$ & $32.5105$ \\
+$193$ & $1.7289$ & $0.9883$ & $1.5957$ & $3.2757$ & $0.1611$ & $0.5386$ & $33.2132$ \\
+$307$ & $1.9358$ & $0.9994$ & $1.7863$ & $4.1541$ & $3.0920$ & $1.7112$ & $53.4221$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual-Series-Pair Duality and the Edmonds Size-4 Ceiling}
+\label{sec:duality}
+
+Let $W = (\mathbf{a}_1, \mathbf{b}_1, \dots, \mathbf{a}_r, \mathbf{b}_r)$ be a closed bipartite $2r$-walk, let $G_{\mathrm{odd}}$ be the simple bipartite graph of edges occurring with odd multiplicity in $W$, let $E = E(G_{\mathrm{odd}})$ ($|E| = 2k$), and let $\cE_{\mathrm{odd}} \in \F_p^{2k \times d_{\mathrm{odd}}}$ be its row-evaluation matrix over $\F_p$ (after restricting to a basis of its column space so $\rk_{\F_p}(\cE_{\mathrm{odd}}) = d_{\mathrm{odd}}$). Write $M = M(\cE_{\mathrm{odd}})$ for the linear matroid on $E$ of rank $d_{\mathrm{odd}}$, and $M^*$ for the dual matroid on $E$ of rank $k' := 2k - d_{\mathrm{odd}}$, represented by the columns $\{h_e\}_{e \in E} \subset (\ker(\cE_{\mathrm{odd}}^\top))^\vee$ of any $k' \times 2k$ basis matrix of $\ker(\cE_{\mathrm{odd}}^\top)$. Recall that two non-loop elements $e, e' \in E$ lie in the same \emph{parallel class} $\parcl(e)$ of $M^*$ iff $h_e$ and $h_{e'}$ are nonzero scalar multiples of each other on $\ker(\cE_{\mathrm{odd}}^\top)$.
+
+\begin{lemma}[Automatic Coloop-Freeness of Closed Bipartite Walks]
+\label{lem:coloop_free}
+For every closed bipartite $2r$-walk $W$ over any field $\F_p$, the odd-multiplicity matroid $M(\cE_{\mathrm{odd}})$ is coloop-free (equivalently, the dual matroid $M^*$ is loop-free, i.e.\ $h_e \not\equiv 0$ on $\ker(\cE_{\mathrm{odd}}^\top)$ for every $e \in E$).
+\end{lemma}
+
+\begin{proof}
+Every vertex of $G_{\mathrm{odd}}$ has even degree, so $G_{\mathrm{odd}}$ is a union of edge-disjoint cycles and contains no bridges. Therefore every edge $e \in E(G_{\mathrm{odd}})$ belongs to a simple even cycle $e = e_1, e_2, \dots, e_{2\ell}$ in $G_{\mathrm{odd}}$ ($\ell \ge 2$). Because consecutive edges alternate sharing a left vertex $\mathbf{a}_u$ and a right vertex $\mathbf{b}_w$, the alternating sum of their rows satisfies
+\[
+\sum_{j = 1}^{2\ell} (-1)^j \ell_{e_j} \;=\; \sum_{j = 1}^{2\ell} (-1)^j (1, \mathbf{a}_{u_j}, \mathbf{b}_{w_j}) \;=\; \mathbf{0}
+\]
+in $\F_p^{2r + 1}$, placing $e$ in a nontrivial linear dependence (a circuit of $M$). Hence $e$ is not a coloop of $M$.
+\end{proof}
+
+\begin{theorem}[Dual-Series-Pair Duality and Edmonds Size-$4$ Parallel-Class Ceiling]
+\label{thm:dual_series_duality}
+Let $p \equiv 1 \pmod 3$ with $\omega \in \F_p^\times$ of order~$3$, and let $\cE_{\mathrm{odd}} \in \F_p^{2k \times (k + 1)}$ ($k \ge 2$) have rank $d_{\mathrm{odd}} = k + 1$, no coloops, and principal-contraction optimum $\max_{B \subseteq E}(|B| - 2\rk_M(B)) = 0$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Edmonds size-$4$ parallel-class ceiling:} The dual matroid $M^*$ (rank $k - 1$ on $2k$ elements) admits two disjoint bases $I_1, I_2 \subset E$ ($|I_1| = |I_2| = k - 1$, leaving $|R| = 2$ outside elements). Every parallel class $C \subseteq E$ of $M^*$ intersects each basis in at most $1$ element and $R$ in at most $2$ elements, hence
+\begin{equation}
+\label{eq:par_le_4}
+|C| \;\le\; 1 + 1 + 2 \;=\; 4.
+\end{equation}
+\item \emph{Sufficiency for $c_{\mathrm{even}} = 1$:} Suppose every parallel class $C$ of $M^*$ partitions into $(1, 1)$ $\mu_3$-conjugate pairs $\{e_t, e'_t\}$ ($t = 1, \dots, k$), meaning $h_{e_t} + \omega^{\nu_t} h_{e'_t} \equiv 0$ on $\ker(\cE_{\mathrm{odd}}^\top)$ for some $\nu_t \in \{0, 1, 2\}$. Then the $k$ vectors $\mathbf{u}_t := \mathbf{e}_{e_t} + \omega^{\nu_t} \mathbf{e}_{e'_t} \in \F_p^{2k}$ lie in $\im(\cE_{\mathrm{odd}})$, the unique solutions $\mathbf{v}_t \in \F_p^{k + 1}$ to $\cE_{\mathrm{odd}} \mathbf{v}_t = \mathbf{u}_t$ are linearly independent, and $H := \operatorname{span}(\mathbf{v}_1, \dots, \mathbf{v}_k) \subset \F_p^{k + 1}$ is a codimension-$1$ collapse hyperplane on which $\ell_{e'_t}|_H = \omega^{\nu_t} \ell_{e_t}|_H$ for all $t = 1, \dots, k$. Since $\rk(\cE_{\mathrm{odd}}) = k + 1 > k$ forbids $c_{\mathrm{even}} = 0$, this forces $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) = 1$.
+\item \emph{Contrapositive guarantee for $c_{\mathrm{even}} \ge 2$:} Whenever $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \ge 2$, there exists an element $e_\star \in E$ whose parallel class $C_\star := \parcl(e_\star)$ in $M^*$ satisfies $|C_\star| \le 4$ and fails to partition into $(1, 1)$ $\mu_3$-conjugate pairs. Explicitly, normalizing $h_e = \lambda_e h_\star$ ($e \in C_\star$, $\lambda_e \in \F_p^\times$), there exists a nonzero cubic coset $c_0^3 \in \F_p^\times / \mu_3$ for which the counts $a := |\{e \in C_\star : \lambda_e^3 = +c_0^3\}|$ and $b := |\{e \in C_\star : \lambda_e^3 = -c_0^3\}|$ satisfy $a \neq b$ and $a + b \le |C_\star| \le 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1.} For every subset $S \subseteq E$, set $B := E \setminus S$. By the dual-rank identity $\rk_{M^*}(S) = |S| - \rk_M(E) + \rk_M(B)$ and $\rk_{M^*}(E) = |E| - \rk_M(E)$, the quantity $|E| - \rk_M(E)$ cancels identically, giving
+\[
+2\bigl(\rk_{M^*}(E) - \rk_{M^*}(S)\bigr) \;=\; 2\bigl(|B| - \rk_M(B)\bigr) \;\le\; |B| \;=\; |E \setminus S|
+\]
+precisely because $|B| - 2\rk_M(B) \le 0$ for all $B \subseteq E$. By Edmonds' base-packing theorem~\cite{edmonds1965lehman,oxley2011matroid}, $M^*$ contains two disjoint bases $I_1, I_2$ of size $k - 1$, leaving $|R| = 2k - 2(k - 1) = 2$ elements. Since any two elements of a parallel class $C$ form a $2$-circuit of $M^*$, $|C \cap I_1| \le 1$ and $|C \cap I_2| \le 1$, giving $|C| \le 1 + 1 + |R| = 4$ (formalized in \texttt{edmonds\_two\_bases\_\allowbreak parallel\_class\_le\_four}).
+
+\emph{Part~2.} For each pair $\{e_t, e'_t\}$, the relation $h_{e_t} + \omega^{\nu_t} h_{e'_t} = 0$ on $\ker(\cE_{\mathrm{odd}}^\top)$ states literally that $\mathbf{u}_t = \mathbf{e}_{e_t} + \omega^{\nu_t}\mathbf{e}_{e'_t}$ is orthogonal to $\ker(\cE_{\mathrm{odd}}^\top)$. Because $(\ker(\cE_{\mathrm{odd}}^\top))^\perp = \im(\cE_{\mathrm{odd}})$, there exists $\mathbf{v}_t \in \F_p^{k + 1}$ with $\cE_{\mathrm{odd}} \mathbf{v}_t = \mathbf{u}_t$. The $k$ vectors $\mathbf{u}_1, \dots, \mathbf{u}_k$ have pairwise disjoint supports of size~$2$, so they are linearly independent; since $\cE_{\mathrm{odd}}$ has full column rank $k + 1$, $\mathbf{v}_1, \dots, \mathbf{v}_k$ are linearly independent and span a hyperplane $H \subset \F_p^{k + 1}$ of exact codimension $(k + 1) - k = 1$. For every $s, t \in \{1, \dots, k\}$:
+\[
+\ell_{e_t}(\mathbf{v}_s) \;=\; (\mathbf{u}_s)_{e_t} \;=\; \delta_{s, t}, \qquad \ell_{e'_t}(\mathbf{v}_s) \;=\; (\mathbf{u}_s)_{e'_t} \;=\; \omega^{\nu_t}\delta_{s, t} \;=\; \omega^{\nu_t}\ell_{e_t}(\mathbf{v}_s),
+\]
+so $\ell_{e'_t}|_H = \omega^{\nu_t}\ell_{e_t}|_H$ on all of $H$. Because $\rk(\cE_{\mathrm{odd}}) = k + 1 > k$, the $2k$ rows cannot pair into $k$ scaled pairs on all of $\F_p^{k + 1}$, so $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \ge 1$ and therefore $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) = 1$.
+
+\emph{Part~3.} Part~3 is the exact contrapositive of Part~2: two elements $e, e' \in C_\star$ satisfy $h_e + \omega^\nu h_{e'} = 0$ for some $\nu \in \{0, 1, 2\}$ iff $\lambda_e / \lambda_{e'} \in -\mu_3$, i.e.\ $\lambda_e^3 = -\lambda_{e'}^3$. Thus $C_\star$ partitions into $(1, 1)$ $\mu_3$-conjugate pairs iff $a = b$ for every $\pm c_0^3$-pair of buckets. When $c_{\mathrm{even}} \ge 2$, some class $C_\star$ must have an unbalanced bucket pair $a \neq b$ with $a + b \le |C_\star| \le 4$.
+\end{proof}
+
+\begin{remark}[Diagnostic power on subtle walk fixtures and exact $R_1$ verification]
+Theorem~\ref{thm:dual_series_duality} immediately detects hidden codimension-$1$ collapses that evade visual inspection. For example, the $8$-edge walk \texttt{Wedge2C4} with $U = \{(0,0),(1,0),(0,1)\}$ and parallelogram $W = \{(0,0),(1,0),(0,1),(1,1)\}$ ($s_U = s_W = 2$, $d = 5$) has $c_{\mathrm{even}} = 1$ (Suite~B constructs its exact collapse hyperplane automatically and observes untwisted $|S|p = 1.0379$ at $p = 61$, negative control NC-2). By contrast, \texttt{CycleA2} ($8$-cycle on a parallelogram with \emph{zero} free edges, \texttt{free = []}) has $4$ unpaired classes and \texttt{CycleC} (generic $8$-cycle) has $8$ unpaired classes. Table~\ref{tab:suite_b_fixtures} reports exact untwisted sums, single general additive twists (dual shift $\mathbf{h}_0 = (1, 2, 0, \dots, 0)$ solving $\cE_{\mathrm{odd}}^\top \mathbf{h}_0 = -\Lambda$), and exact full $2^8$-averaged $R_{\xi = 1}$ cosine-product expectations $\E[\prod_{j=1}^8 \phi_0(\ell_j)\cos(2\pi\ell_j/p)]$; every $c_{\mathrm{even}} \ge 2$ entry satisfies $|S|p^{3/2} < 1.8992$ (the untwisted \texttt{CycleA2} entry at $p = 31$ is $315{,}007/31^{7/2} = 1.899128\dots$, rounded to $1.8991$ in Table~\ref{tab:suite_b_fixtures}).
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-Series-Pair Duality fixtures and exact live-prime untwisted ($\phi_0$), single general additive twist (dual shift $\mathbf{h}_0 = (1, 2, 0, \dots, 0)$, $\Lambda = -\cE_{\mathrm{odd}}^\top \mathbf{h}_0$), and full $2^8$-averaged $R_{\xi = 1}$ cosine-product sums at $p = 31, 43$ (plus $p = 61$ untwisted $|S|p$; Suite~B of \texttt{verify\_dual\_fourier\_sl3\_level2.py}, alongside a complex-valued direct $13^5$ primal-vs.-dual sign check on \texttt{CycleA2} at $p = 13$ and $200$ random matrices over $\F_{31}$).}
+\label{tab:suite_b_fixtures}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Walk fixture & $(m, d)$ & $\max|C|$ & Unp. & $H_1$ & \multicolumn{3}{c}{$p = 31$ $|S|p^{3/2}$} & \multicolumn{2}{c}{$p = 43$ $|S|p^{3/2}$} & $p = 61$ \\
+\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+ & & & cls. & built & untw. & add.\ tw. & $R_1$ ($2^8$) & untw. & $R_1$ ($2^8$) & $|S|p$ untw. \\
+\midrule
+\texttt{K22} & $(4, 3)$ & $4$ & $0$ & Yes & --- & --- & --- & --- & --- & --- \\
+\texttt{K24} & $(8, 5)$ & $2$ & $0$ & Yes & --- & --- & --- & --- & --- & --- \\
+\texttt{Wedge2C4} (NC-2) & $(8, 5)$ & $2$ & $0$ & Yes & $6.1033$ & $0.0272$ & $0.3791$ & $7.1687$ & $0.4245$ & $\mathbf{1.0379}$ \\
+\texttt{CycleA2} (\texttt{free=[]}) & $(8, 5)$ & $2$ & $4$ & No & $\mathbf{1.8991}$ & $\mathbf{0.0271}$ & $\mathbf{0.1591}$ & $\mathbf{0.9229}$ & $\mathbf{0.0553}$ & $0.1452$ \\
+\texttt{CycleC} & $(8, 5)$ & $1$ & $8$ & No & $\mathbf{0.4441}$ & $\mathbf{0.0212}$ & $\mathbf{0.0234}$ & $\mathbf{0.3640}$ & $\mathbf{0.0178}$ & $0.0275$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unconditional Level-2 \texorpdfstring{$O_r(p^{-3/2})$}{O\_r(p\textasciicircum(-3/2))} Cancellation (Untwisted and Twisted)}
+\label{sec:level2_theorem}
+
+We now assemble Theorem~\ref{thm:sl3_monodromy}, Lemma~\ref{lem:gkr_centralizer}, Lemma~\ref{lem:coloop_free}, and Theorem~\ref{thm:dual_series_duality} into our main unconditional Level-$2$ cancellation theorem.
+
+\begin{theorem}[Unconditional Level-$2$ $O_r(p^{-3/2})$ Bound at $d = r + 1$]
+\label{thm:level2_sl3}
+Let $p \ge 13$ be prime with $p \equiv 1 \pmod 3$ and $x^3 + 7$ irreducible over $\F_p$. Let $W$ be any closed bipartite $2r$-walk whose evaluation matrix $\cE \in \F_p^{2r \times (2r + 1)}$ satisfies $\rk_{\F_p}(\cE) = r + 1$ and $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \ge 2$. Then for every additive twist $\Lambda \in (\F_p^{2r + 1})^\vee$ (and hence simultaneously for $\E[\prod_{j=1}^{2r} \phi_0(\ell_j)]$ and $\E[\prod_{j=1}^{2r} R_\xi(\ell_j)]$, with arbitrary repeated even-multiplicity edges):
+\begin{equation}
+\label{eq:level2_bound}
+\left|\E_{\mathbf{V}, \mathbf{W}, x_0}\!\left[e_p(\Lambda \cdot (x_0, \mathbf{V}, \mathbf{W})) \prod_{j = 1}^{2r} \phi_0(\ell_j)\right]\right| \;\le\; (r + 2)\, 3^{r + 2}\, p^{-3/2} \;+\; 4(r + 2)\, 3^{r + 2}\, p^{-2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $E = E(G_{\mathrm{odd}})$ ($|E| = 2k$, $2 \le k \le r$) and $d_{\mathrm{odd}} := \rk_{\F_p}(\cE_{\mathrm{odd}})$. Because $x^3 + 7$ is irreducible over $\F_p$, we have $\phi_0(\ell) \in \{\pm 1\}$ everywhere and hence $\phi_0(\ell)^{2s} = 1$ for every even-multiplicity edge, so the expectation in~\eqref{eq:level2_bound} depends only on $\cE_{\mathrm{odd}}$ and $\Lambda$. Writing $R_\xi(\ell) = \phi_0(\ell)\cdot \frac{1}{2}(e_p(\xi \ell) + e_p(-\xi \ell))$ expresses $\prod_{j=1}^{2r} R_\xi(\ell_j)$ as the average of $2^{2r}$ twisted products $e_p(\Lambda_\epsilon \cdot (x_0, \mathbf{V}, \mathbf{W})) \prod_{j = 1}^{2r} \phi_0(\ell_j)$ (with all even-multiplicity cosine frequencies folded into $\Lambda_\epsilon$), so proving~\eqref{eq:level2_bound} uniformly over all $\Lambda$ immediately implies the identical bound for $\E[\prod_{j=1}^{2r} R_\xi(\ell_j)]$.
+
+\emph{Step~1 (Reduction to $d_{\mathrm{odd}} = k + 1$ and $\max_B(|B| - 2\rk_M(B)) = 0$).}
+If $\Lambda$ does not vanish on $\ker(\cE_{\mathrm{odd}})$, averaging $e_p(\Lambda \cdot \mathbf{v})$ over $\ker(\cE_{\mathrm{odd}})$ yields~$0$ identically. Otherwise $\Lambda$ factors through $\im(\cE_{\mathrm{odd}}^\top)$ and the expectation reduces to $S_\Lambda(\cE_{\mathrm{odd}})$ on $\F_p^{d_{\mathrm{odd}}}$. Because the $2(r - k)$ non-odd steps form at most $r - k$ distinct even-multiplicity edges, deleting them lowers the matrix rank by at most $r - k$:
+\[
+d_{\mathrm{odd}} \;\ge\; d - (r - k) \;=\; (r + 1) - (r - k) \;=\; k + 1.
+\]
+Note that Paper~XLIX Theorem~A's Edmonds--Parseval proof relies solely on the translation-invariant norms $\|\widehat{\phi_0}\|_2$ and $\|\widehat{\phi_0}\|_\infty$ along any coset $\mathbf{h}_0 + \ker(\cE_{\mathrm{odd}}^\top)$, and therefore applies identically to arbitrary $\Lambda \in \im(\cE_{\mathrm{odd}}^\top)$. Thus, if $d_{\mathrm{odd}} \ge k + 2$, Paper~XLIX Theorem~A applied to $\cE_{\mathrm{odd}}$ yields $|S_\Lambda(\cE_{\mathrm{odd}})| \le 3^{2(d_{\mathrm{odd}} - k)} p^{-(d_{\mathrm{odd}} - k)} \le 81 p^{-2} \le (r + 2)3^{r + 2} p^{-3/2}$ (since $p \ge 13$ and $r \ge 2$). Similarly, if $d_{\mathrm{odd}} = k + 1$ and $\max_{B \subseteq E}(|B| - 2\rk_M(B)) = g \ge 1$, contracting the principal maximizer $B$ gives $2 d' - |E'| = 2(k + 1) - 2k + g = 2 + g \ge 3$, so Paper~XLIX Theorem~A yields $|S_\Lambda(\cE_{\mathrm{odd}})| \le 27 p^{-3/2} \le (r + 2)3^{r + 2} p^{-3/2}$ (formalized in \texttt{contraction\_exit\_\allowbreak dominates\_level2}).
+
+\emph{Step~2 (Dual-Fourier parameterization and twist-splitting isolation).}
+We may therefore assume $d_{\mathrm{odd}} = k + 1$ and $\max_B(|B| - 2\rk_M(B)) = 0$. By Lemma~\ref{lem:coloop_free}, $M(\cE_{\mathrm{odd}})$ is coloop-free. Moreover, $c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \ge 2$ forces $d_{\mathrm{odd}} \ge 5$ and hence $k \ge 4$: indeed, every connected component of the Eulerian bipartite graph $G_{\mathrm{odd}}$ has at least $4$ edges, so if $k \in \{2, 3\}$ then $|E(G_{\mathrm{odd}})| = 2k < 8$ forces $G_{\mathrm{odd}}$ to be connected, whence Paper~XLIX Proposition~6.2 applies directly to $G_{\mathrm{odd}}$ itself to give $2 \le c_{\mathrm{even}}(\cE_{\mathrm{odd}}) \le \min(s_U^{\mathrm{odd}}, s_W^{\mathrm{odd}})$ and $d_{\mathrm{odd}} = 1 + s_U^{\mathrm{odd}} + s_W^{\mathrm{odd}} \ge 5$, contradicting $d_{\mathrm{odd}} = k + 1 \le 4$ (formalized in \texttt{bipartite\_ceven\_ge2\_forces\_d\_ge5\_and\_k\_ge4}).
+
+Discrete Fourier inversion $\phi_0(x) = p^{-1}\sum_{h \in \F_p} \widehat{\phi_0}(h) e_p(h x)$ on $\F_p$ averages $e_p((\Lambda + \cE_{\mathrm{odd}}^\top \mathbf{h})\cdot \mathbf{v})$ over $\mathbf{v} \in \F_p^{d_{\mathrm{odd}}}$, selecting $\cE_{\mathrm{odd}}^\top \mathbf{h} = -\Lambda$ and yielding
+\begin{equation}
+\label{eq:dual_fourier_sum}
+S_\Lambda(\cE_{\mathrm{odd}}) \;=\; \frac{1}{p^{2k}} \sum_{\substack{\mathbf{h} \in \F_p^{2k} \\ \cE_{\mathrm{odd}}^\top \mathbf{h} = -\Lambda}} \prod_{e \in E} \widehat{\phi_0}(h_e) \;=\; \frac{1}{p^{2k}} \sum_{\mathbf{y} \in \ker(\cE_{\mathrm{odd}}^\top)} \prod_{e \in E} \widehat{\phi_0}\bigl(h_{0, e} + y_e\bigr),
+\end{equation}
+where $\mathbf{h}_0 \in \F_p^{2k}$ is any particular solution to $\cE_{\mathrm{odd}}^\top \mathbf{h}_0 = -\Lambda$. By Theorem~\ref{thm:dual_series_duality}, $M^*$ admits two disjoint bases $I_1, I_2$ of size $k - 1$ and an unpaired parallel class $C_\star = \parcl(e_\star)$ of size $|C_\star| \le 4$ containing an unbalanced $\pm c_0^3$-bucket pair ($a_{\mathrm{tot}} \neq b_{\mathrm{tot}}$). Since $h_{e_\star} \not\equiv 0$ on $\ker(\cE_{\mathrm{odd}}^\top)$, some basis coordinate $i_\star \in I_1$ appears with nonzero coefficient in $h_{e_\star}$. Parameterize $\ker(\cE_{\mathrm{odd}}^\top)$ by $t := y_{i_\star} \in \F_p$ and $\mathbf{x} := (y_i)_{i \in I_1 \setminus \{i_\star\}} \in \F_p^{k - 2}$, so every coordinate takes the affine form
+\[
+h_e(t, \mathbf{x}) \;=\; c_e t + \beta_e(\mathbf{x}), \qquad \beta_e(\mathbf{x}) \;=\; \beta_e^{\mathrm{lin}}(\mathbf{x}) + h_{0, e}.
+\]
+Partition $E = (I_1 \setminus \{i_\star\}) \sqcup J_x \sqcup J_t$, where $J_x := \{e \in E \setminus (I_1 \setminus \{i_\star\}) : c_e = 0\}$ ($|J_x| = m_x$) and $J_t := \{e \in E : c_e \neq 0\}$ ($|J_t| = m_t \ge 1$; note $C_\star \subseteq J_t$ and $i_\star \in J_t$). Counting gives $(k - 2) + m_x + m_t = 2k$, hence $m_x + m_t = k + 2$ (\texttt{dual\_partition\_count\_balance}).
+
+For every $e \in J_t$, let $t_e(\mathbf{x}) := -\beta_e(\mathbf{x}) / c_e$ be the unique zero of $h_e(\cdot, \mathbf{x})$. All elements $e \in C_\star$ share the \emph{exact same} linear part $\beta_e^{\mathrm{lin}}(\mathbf{x}) / c_e$ (since $e \parallel e_\star$ in $M^*$), so $t_e(\mathbf{x}) - t_{e'}(\mathbf{x}) = h_{0, e'}/c_{e'} - h_{0, e}/c_e$ is a constant independent of $\mathbf{x}$. Thus the additive twist $\mathbf{h}_0$ partitions $C_\star$ into constant-offset sub-pieces $C_\star = \bigsqcup_\alpha P_\alpha$ whose reflection points $t_{P_\alpha}(\mathbf{x})$ are permanently pairwise distinct for \emph{all} $\mathbf{x} \in \F_p^{k - 2}$. Because $\sum_\alpha a_\alpha = a_{\mathrm{tot}} \neq b_{\mathrm{tot}} = \sum_\alpha b_\alpha$, at least one sub-piece $P_\star \subseteq C_\star$ satisfies $a_\star \neq b_\star$ (\texttt{twist\_split\_preserves\_imbalance}), with $|P_\star| \le |C_\star| \le 4$.
+
+For every $e' \in J_t \setminus C_\star$, $e'$ is not parallel to $e_\star$ in $M^*$, so the linear part of $t_{P_\star}(\mathbf{x}) - t_{e'}(\mathbf{x})$ is a nonzero linear functional on $\F_p^{k - 2}$, vanishing along a single affine hyperplane $H_{e'} \subset \F_p^{k - 2}$. Define the bad hyperplane union
+\[
+\cB \;:=\; \bigcup_{e' \in J_t \setminus C_\star} H_{e'} \;\subset\; \F_p^{k - 2},
+\]
+which consists of at most $|J_t \setminus C_\star| \le m_t - 1$ affine hyperplanes.
+
+\emph{Step~3 ($H_c^2 = 0$ and GOS cancellation on every good $\mathbf{x} \in \F_p^{k - 2} \setminus \cB$).}
+Fix any good $\mathbf{x} \in \F_p^{k - 2} \setminus \cB$. Let $S(\mathbf{x}) := \{t_e(\mathbf{x}) : e \in J_t\}$ ($1 \le |S(\mathbf{x})| \le m_t$) and $U_{\mathbf{x}} := \A^1_{\Fpbar} \setminus S(\mathbf{x})$. On $U_{\mathbf{x}}$, the tensor product
+\[
+\cT_{\mathbf{x}} \;:=\; \bigotimes_{e \in J_t} \bigl[c_e t + \beta_e(\mathbf{x})\bigr]^*\cK\big|_{U_{\mathbf{x}}}
+\]
+is lisse of rank $3^{m_t}$, pure of weight $m_t$, tame at every finite point $s \in S(\mathbf{x})$, and has all $\infty$-slopes $\le 1$ (since tensoring sheaves with slopes $\le 1$ preserves $\text{slope} \le 1$), whence $\Swan_\infty(\cT_{\mathbf{x}}) \le \rk(\cT_{\mathbf{x}}) = 3^{m_t}$.
+
+By definition of $\cB$ and the permanent separation of $P_\star$ from $C_\star \setminus P_\star$, the elements of $J_t$ whose finite singularity equals $t_\star := t_{P_\star}(\mathbf{x})$ are \emph{precisely} the elements of $P_\star$ (total size $\le 4$). Partitioning $J_t$ into equivalence classes $\cF_1, \dots, \cF_q$ as in Lemma~\ref{lem:gkr_centralizer}, we have $\cT_{\mathbf{x}} \cong \bigotimes_{i = 1}^{q} (\cF_i^{\otimes a_i} \otimes (\cF_i^\vee)^{\otimes b_i})$ and $G_{\mathrm{geom}}(\bigoplus_i \cF_i)^0 = \prod_{i=1}^q \SL_3$. By construction of $P_\star$, some class $i_0$ at $t_\star$ has $a_{i_0} \neq b_{i_0}$ with $\sum_{i \text{ at } t_\star} (a_i + b_i) = |P_\star| \le 4$. We verify $H_c^2(U_{\mathbf{x}}, \cT_{\mathbf{x}}) = (\cT_{\mathbf{x}})_{\pi_1(U_{\mathbf{x}})}(-1) = 0$ by checking $(\cT_{\mathbf{x}})^G = 0$ across all pairs $(a_{i_0}, b_{i_0})$ with $a_{i_0} + b_{i_0} \le 4$ and $a_{i_0} \neq b_{i_0}$ (exhaustively certified on the size-$\le 4$ predicate \texttt{killedByGGeomLeFour} by \texttt{sl3\_det\_invariants\_\allowbreak vanish\_all\_unbalanced\_le\_four}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Case~A ($a_{i_0} \not\equiv b_{i_0} \pmod 3$):} The center $\mu_3 \subset \SL_3$ of the $i_0$-th factor of $G^0 = \prod_{i=1}^q \SL_3$ acts by the nontrivial scalar $\zeta_3^{a_{i_0} - b_{i_0}} \neq 1$, so $(\cT_{\mathbf{x}})^{G^0} = 0$, hence $(\cT_{\mathbf{x}})^G = 0$.
+\item \emph{Case~B ($a_{i_0} \equiv b_{i_0} \pmod 3$):} Since $a_{i_0} \neq b_{i_0}$ and $a_{i_0} + b_{i_0} \le 4$, the sole possibilities are $(a_{i_0}, b_{i_0}) \in \{(3, 0), (0, 3)\}$, consuming $3$ of the $\le 4$ elements of $P_\star$ (\texttt{parallel\_class\_\allowbreak det\_reflection\_\allowbreak has\_no\_\allowbreak companion\_cancel}). If $P_\star$ contains a fourth element in another class $i_1$ at $t_\star$, then $a_{i_1} + b_{i_1} = 1$, returning to Case~A via class $i_1$. Otherwise $i_0$ is the \emph{unique} factor ramified at $t_\star$. Inside $V_3^{\otimes 3}$ (or $(V_3^\vee)^{\otimes 3}$), the unique $\SL_3$-invariant line is $\det(V_3)^{\pm 1}$, giving the $1$-dimensional $G^0$-invariant subsheaf $\det(\cF_{i_0})^{\pm 1} = \cL_{\chi_2(t - t_\star)}$; every other factor $\cF_j$ ($j \neq i_0$) is smooth at $t_\star$. Therefore local inertia $I_{t_\star}$ acts trivially on all $j \neq i_0$ and as multiplication by $-1$ on $\det(\cF_{i_0})^{\pm 1}$, hence as $-1$ on the entire $G^0$-invariant subspace $(\cT_{\mathbf{x}})^{G^0}$. Thus $(\cT_{\mathbf{x}})^G = ((\cT_{\mathbf{x}})^{G^0})^{I_{t_\star}} = 0$.
+\end{itemize}
+Therefore $H_c^2(U_{\mathbf{x}}, \cT_{\mathbf{x}}) = 0$. By Grothendieck--Ogg--Shafarevich on $U_{\mathbf{x}} = \A^1 \setminus S(\mathbf{x})$ (\texttt{gos\_betti\_\allowbreak ceiling\_on\_line}):
+\[
+\dim H_c^1(U_{\mathbf{x}}, \cT_{\mathbf{x}}) \;=\; -\chi_c(U_{\mathbf{x}}, \cT_{\mathbf{x}}) \;=\; (|S(\mathbf{x})| - 1)\cdot 3^{m_t} + \Swan_\infty(\cT_{\mathbf{x}}) \;\le\; |S(\mathbf{x})|\cdot 3^{m_t} \;\le\; m_t 3^{m_t}.
+\]
+By Deligne's Weil~II~\cite{deligne1980weil2} and the pointwise bound $|\widehat{\phi_0}(h)| \le 3\sqrt{p}$ on the at most $|S(\mathbf{x})| \le m_t$ excised points $t \in S(\mathbf{x})$:
+\begin{equation}
+\label{eq:1d_t_sum}
+\left|\sum_{t \in \F_p} \prod_{e \in J_t} \widehat{\phi_0}\bigl(c_e t + \beta_e(\mathbf{x})\bigr)\right| \;\le\; m_t 3^{m_t} p^{(m_t + 1)/2} + m_t 3^{m_t} p^{m_t / 2}.
+\end{equation}
+
+\emph{Step~4 ($1\text{D}$ Parseval $L^1$ summation over good $\mathbf{x}$ and bad hyperplanes $\cB$).}
+By $1\text{D}$ Parseval and Cauchy--Schwarz, $\sum_{u \in \F_p} |\widehat{\phi_0}(u)| \le \sqrt{p \sum_u |\widehat{\phi_0}(u)|^2} = \sqrt{p \cdot p^2} = p^{3/2}$. Bounding $\prod_{e \in J_x} |\widehat{\phi_0}(\beta_e(\mathbf{x}))| \le 3^{m_x} p^{m_x/2}$ pointwise and summing~\eqref{eq:1d_t_sum} over all $\mathbf{x} \in \F_p^{k - 2}$ (with the exact exponent identity $3(k - 2) + 1 + (m_x + m_t) + 3 = 4k$, \texttt{good\_x\_fourier\_exponent\_three\_halves}):
+\begin{align*}
+\text{Good-}\mathbf{x}\text{ contribution} &\;\le\; \frac{1}{p^{2k}} \cdot p^{3(k - 2)/2} \cdot 3^{m_x} p^{m_x/2} \cdot m_t 3^{m_t}\bigl(p^{(m_t + 1)/2} + p^{m_t/2}\bigr) \\
+&\;=\; m_t 3^{k + 2} p^{-3/2} + m_t 3^{k + 2} p^{-2}.
+\end{align*}
+On each bad affine hyperplane $H_{e'} \subset \F_p^{k - 2}$ (recall $k \ge 4$, so $k - 2 \ge 2$), express one coordinate $x_{i_0}$ as an affine function of the remaining $k - 3$ coordinates $\mathbf{x}' \in \F_p^{k - 3}$, bound $|\widehat{\phi_0}(h_{0, i_0} + x_{i_0})| \le 3\sqrt{p}$ pointwise, sum the $k - 3$ free coordinates via $L^1$ Parseval ($\le p^{3(k - 3)/2}$), bound $J_x$ pointwise ($\le 3^{m_x} p^{m_x/2}$), and bound the $t$-sum trivially ($\le p \cdot 3^{m_t} p^{m_t/2}$). Using $3(k - 3) + 1 + (m_x + m_t) + 2 + 4 = 4k$ (\texttt{bad\_hyperplane\_fourier\_\allowbreak exponent\_two}), each hyperplane contributes at most $3^{k + 3} p^{-2}$, so all $\le m_t - 1$ hyperplanes contribute at most $3(m_t - 1) 3^{k + 2} p^{-2}$. Consolidating $m_t \le k + 2 \le r + 2$ and $m_t + 3(m_t - 1) \le 4(r + 2)$ (\texttt{level2\_explicit\_constant\_consolidation}) yields~\eqref{eq:level2_bound}.
+\end{proof}
+
+\begin{remark}[Exactness of the size-$4$ vs.\ size-$6$ threshold]
+Because $\det(g)^2 = 1$ for every $g \in G_{\mathrm{geom}}(\cK) = \{g \in \GL_3 : \det(g) = \pm 1\}$ (verified algebraically in \texttt{det\_square\_invariant\_at\_six} and empirically by NC-1 in Table~\ref{tab:suite_a_sl3}, while \texttt{nc\_size\_six\_det\_square\_not\_killed} confirms our size-$\le 4$ predicate \texttt{killedByGGeomLeFour} returns \texttt{false} at $(6, 0)$), a $(6, 0)$ parallel class produces the trivial determinant-square subsheaf $(\det\cK)^{\otimes 2} \cong_{\mathrm{geom}} \mathbf{1}$. Edmonds' two-disjoint-bases ceiling $|C_\star| \le 4$ sits two full units strictly below this threshold, which is why the proof closes cleanly without any parity or free-edge hypotheses.
+\end{remark}
+
+\section{Complete \texorpdfstring{$r = 13, \dots, 18$}{r = 13..18} Saturation to \texorpdfstring{$42.38\text{Q}$}{42.38Q} on \texttt{secp256k1}}
+\label{sec:gates}
+
+On $p = p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$, Theorem~\ref{thm:level2_sl3}'s full bound $(r + 2)3^{r + 2} (p^{-3/2} + 4 p^{-2})$ beats Paper~XLIX Theorem~A's $9/p$ by $> 95.14$ bits at $r = 18$ and $> 64.07$ bits at $r = 37$ in $90$-digit Suite~C (and the exact integer full-bound inequalities including $+4p^{-2}$ are certified in Lean for $> 95$ bits at $r = 18$ and $> 64$ bits at $r = 37$ by \texttt{secp256k1\_level2\_sl3\_\allowbreak beats\_9\_over\_p\_r18\_and\_r37}). Combining Theorem~\ref{thm:level2_sl3} (all $c_{\mathrm{even}} \ge 2$ walks at $d = r + 1$, with $\rk_{\F_p}(\cE) = \rk_\Q(\cE) = r + 1$ locked by Paper~XLIX Lemma~2.1 across $r = 13, \dots, 18$) with Paper~XLIX Theorem~6.3 (unconditional elimination of all $c_{\mathrm{even}} = 1$ walks at $d = r + 1$ by $-27.09$ to $-60.37$ bits for $\phi_0$ and $-9.09$ to $-47.37$ bits for $G_\xi$), Paper~XLIX Theorem~B ($d \le r$), Paper~XLIX Theorem~A ($d \ge r + 2$), and Paper~XLIX Theorem~C (Narayana Catalan trees) closes the $d = r + 1$ frontier across every archived Paper~XLVI rung $r = 13, \dots, 18$.
+
+\begin{theorem}[Complete $r = 13, \dots, 18$ Catalan Saturation to $42.3791\text{Q}$ on Archived Paper~XLVI {$K[s]$}]
+\label{thm:secp_42q}
+Evaluating~\eqref{eq:disc_multi} with Theorem~\ref{thm:level2_sl3} and Paper~XLIX Theorems~A--C and~6.3 on the $162$ archived Paper~XLVI scalar inputs $K[s]$ (\texttt{secp256k1\_k\_\allowbreak certificates\_p46.json}, SHA-256 \texttt{79e66e3e5044ac87\allowbreak a16a54afd10988d6\allowbreak 85652e535c441a74\allowbreak d32822d6e96657d9}) in rigorously enclosed $90$-digit outward-rounded interval arithmetic certifies Table~\ref{tab:secp_42q}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{All twelve Classical and Elementary branches across $r = 13, \dots, 18$ saturate their exact Catalan ceilings} to within $\le 0.00001$ bits, with maximum sensitivity $2.237 \times 10^{-20}$ bits under $+10^{-6}$ upward padding of every $K[s]$ input.
+\item \emph{Byte-aligned $r = 16$ ($256^{16} = 2^{128}$):} Both Classical and Elementary branches achieve $G_{\mathrm{exist}} > 36.2941\text{Q} > 2^{55.01058}$, $G_{99} > 31.4294\text{Q}$, and $G_\xi > 26.6929\text{Q}$ (gaining $+2.9553\text{Q}$ on Elementary $G_{\mathrm{exist}}$ and $+6.4175\text{Q}$ / $+9.3180\text{Q}$ on $G_\xi$ over Paper~XLIX). The summed $c_{\mathrm{even}} \ge 2$ Level-$2$ terms at $d = 17$ sit $\le -101.77$ bits (Classical) and $\le -94.64$ bits (Elementary) below $C_{16} L^{17}$, and the entire $d = 17$ stratum including $c_{\mathrm{even}} = 1$ sits $\le -40.63$ bits below $C_{16} L^{17}$.
+\item \emph{Rungs $r = 17$ and $r = 18$:} At $r = 17$ ($184^{17}$), both branches jump to $G_{\mathrm{exist}} > 38.5208\text{Q} > 2^{55.09648}$ and $G_\xi > 28.4240\text{Q}$ (summed $c_{\mathrm{even}} \ge 2$ margin $\le -78.27$ / $-70.72$ bits; total $d = 18$ stratum $\le -33.98$ bits). At $r = 18$ ($138^{18}$), Classical jumps by $+25.3872\text{Q}$ ($+149.4\%$) and Elementary jumps by $+27.3882\text{Q}$ ($+182.7\%$) to
+\[
+G_{\mathrm{exist}} \;>\; 42.3791\text{Q} \;>\; 2^{55.23420}, \qquad G_{99} \;>\; 37.2903\text{Q}, \qquad G_\xi \;>\; 31.3612\text{Q},
+\]
+with the summed $c_{\mathrm{even}} \ge 2$ terms at $d = 19$ suppressed to $\le -47.68$ bits (Classical) and $\le -41.17$ bits (Elementary), and the total $d = 19$ stratum including $c_{\mathrm{even}} = 1$ suppressed to $\le -27.09$ bits below $C_{18} L^{19}$. Every published $4$-decimal $G_{\mathrm{exist}}$ and $G_\xi$ lower bound across $r = 13, \dots, 18$ is independently certified via exact integer brackets in Lean~4.37.1 (\texttt{Secp256k1Unconditional42QBrackets.lean}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Unconditional-reduction $90$-digit outward-rounded \texttt{secp256k1} $\MAJ \circ \THR$ lower bounds (in quadrillions, $1\text{Q} = 10^{15}$) on archived Paper~XLVI $K[s]$ inputs (Suite~D of \texttt{verify\_dual\_\allowbreak fourier\_sl3\_level2.py}): progression from Paper~XLVI (P46) and Paper~XLIX (P49, Level~1) to Paper~L (\textbf{P50}, Level~2 via Theorem~\ref{thm:level2_sl3}). All $G$ values are outward-floored; Gap, summed $c_{\mathrm{even}} \ge 2$ Level-$2$ margins ($\mathrm{L2}_{\Sigma}$), and total $d = r + 1$ stratum margins including $c_{\mathrm{even}} = 1$ ($\mathrm{Tot}$) are outward-ceiled relative to $C_r L^{r + 1}$.}
+\label{tab:secp_42q}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrlrrrrrrrrrr@{}}
+\toprule
+$r$ & $M$ & Branch & Ideal & P46 & P49 & \textbf{P50} & $\log_2 G_{\mathrm{ex}}$ & $G_{99}$ & $G_\xi$ & Gap (b) & $\mathrm{L2}_{\Sigma}$ (b) & $\mathrm{Tot}$ (b) \\
+\midrule
+$13$ & $920$ & Class. & $24.4202$ & $24.4202$ & $24.4202$ & $\mathbf{24.4202}$ & $54.43892$ & $20.4562$ & $17.7295$ & $\le .00001$ & $-154.40$ & $-60.37$ \\
+$13$ & $920$ & Elem.  & $24.4202$ & $24.4202$ & $24.4202$ & $\mathbf{24.4202}$ & $54.43892$ & $20.4562$ & $17.7295$ & $\le .00001$ & $-152.30$ & $-60.37$ \\
+$14$ & $565$ & Class. & $28.5059$ & $28.5059$ & $28.5059$ & $\mathbf{28.5059}$ & $54.66211$ & $24.1827$ & $20.7979$ & $\le .00001$ & $-138.77$ & $-53.89$ \\
+$14$ & $565$ & Elem.  & $28.5059$ & $28.5059$ & $28.5059$ & $\mathbf{28.5059}$ & $54.66211$ & $24.1827$ & $20.7979$ & $\le .00001$ & $-134.27$ & $-53.89$ \\
+$15$ & $370$ & Class. & $32.2477$ & $32.2472$ & $32.2477$ & $\mathbf{32.2477}$ & $54.84004$ & $27.6587$ & $23.6286$ & $\le .00001$ & $-121.73$ & $-47.33$ \\
+$15$ & $370$ & Elem.  & $32.2477$ & $32.2254$ & $32.2476$ & $\mathbf{32.2477}$ & $54.84004$ & $27.6587$ & $23.6286$ & $\le .00001$ & $-117.10$ & $-47.33$ \\
+\midrule
+$16$ & $256$ & Class. & $36.2941$ & $33.9165$ & $36.1849$ & $\mathbf{36.2941}$ & $\mathbf{55.01058}$ & $\mathbf{31.4294}$ & $\mathbf{26.6929}$ & $\le \mathbf{.00001}$ & $-101.77$ & $-40.63$ \\
+$16$ & $256$ & Elem.  & $36.2941$ & $29.5748$ & $33.3388$ & $\mathbf{36.2941}$ & $\mathbf{55.01058}$ & $\mathbf{31.4294}$ & $\mathbf{26.6929}$ & $\le \mathbf{.00001}$ & $-94.64$  & $-40.63$ \\
+\midrule
+$17$ & $184$ & Class. & $38.5208$ & $21.4983$ & $26.4022$ & $\mathbf{38.5208}$ & $\mathbf{55.09648}$ & $\mathbf{33.6412}$ & $\mathbf{28.4240}$ & $\le \mathbf{.00001}$ & $-78.27$  & $-33.98$ \\
+$17$ & $184$ & Elem.  & $38.5208$ & $18.0009$ & $22.6320$ & $\mathbf{38.5208}$ & $\mathbf{55.09648}$ & $\mathbf{33.6412}$ & $\mathbf{28.4240}$ & $\le \mathbf{.00001}$ & $-70.72$  & $-33.98$ \\
+\midrule
+$18$ & $138$ & Class. & $42.3791$ & $15.6903$ & $16.9919$ & $\mathbf{42.3791}$ & $\mathbf{55.23420}$ & $\mathbf{37.2903}$ & $\mathbf{31.3612}$ & $\le \mathbf{.00001}$ & $-47.68$  & $-27.09$ \\
+$18$ & $138$ & Elem.  & $42.3791$ & $13.8490$ & $14.9909$ & $\mathbf{42.3791}$ & $\mathbf{55.23420}$ & $\mathbf{37.2903}$ & $\mathbf{31.3612}$ & $\le \mathbf{.00001}$ & $-41.17$  & $-27.09$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Generalized \texorpdfstring{$q$}{q}-Variable Dual-Fourier Law and Higher-Rung Anatomy}
+\label{sec:higher_rungs}
+
+The dual-Fourier argument of Theorem~\ref{thm:level2_sl3} generalizes cleanly to $q$-variable dual fiber sums, with an exact codimension threshold separating $q \in \{1, 2\}$ from $q \ge 3$:
+
+\begin{theorem}[Generalized $q$-Variable Dual-Fourier Law with Bad-Locus Codimension Threshold]
+\label{thm:q_variable_law}
+Let $\cE_{\mathrm{odd}} \in \F_p^{m \times d_{\mathrm{odd}}}$ have rank $d_{\mathrm{odd}}$ with $m \le 2 d_{\mathrm{odd}}$, $k' := m - d_{\mathrm{odd}}$, and let $1 \le q \le k'$. Fix $k' - q$ dual basis coordinates $\mathbf{x} \in \F_p^{k' - q}$ (summed via $1\text{D}$ Parseval $L^1$ norm $\le p^{3(k' - q)/2}$) and let $J_{\mathbf{t}}$ ($|J_{\mathbf{t}}| = m_{\mathbf{t}}$) denote the coordinates depending on the remaining $q$ dual variables $\mathbf{t} \in \F_p^q$. Suppose there exists a finite union $\cB = \bigcup_{j = 1}^{N_{\cB}} W_j \subset \F_p^{k' - q}$ of $N_{\cB} = O_m(1)$ affine subspaces $W_j$ of codimension $c_j \ge 1$ ($c_j \le k' - q$) such that:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For every good $\mathbf{x} \in \F_p^{k' - q} \setminus \cB$, $\bigl|\sum_{\mathbf{t} \in \F_p^q} \prod_{e \in J_{\mathbf{t}}} \widehat{\phi_0}(h_e(\mathbf{t}, \mathbf{x}))\bigr| \ll_m p^{(m_{\mathbf{t}} + q)/2}$; and
+\item On every exceptional subspace $W_j$ ($j = 1, \dots, N_{\cB}$), either (a)~$c_j \ge \lceil q/2 \rceil$ (using only the trivial $q$-variable bound $O_m(p^{m_{\mathbf{t}}/2 + q})$), or (b)~the fiber sum on $W_j$ obeys the residual cancellation bound $O_m(p^{(m_{\mathbf{t}} + q)/2 + c_j})$.
+\end{enumerate}
+In particular, condition~(2a) holds automatically for arbitrary codimension-$1$ bad hyperplanes ($c_j = 1$) whenever $q \in \{1, 2\}$. Under (1)--(2),
+\begin{equation}
+\label{eq:q_master}
+|S_\Lambda(\cE_{\mathrm{odd}})| \;\ll_m\; p^{-(2 d_{\mathrm{odd}} - m + q)/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On good $\mathbf{x} \in \F_p^{k' - q} \setminus \cB$, combining $p^{3(k' - q)/2}$ from $L^1$ Parseval, $O_m(p^{(m - (k' - q) - m_{\mathbf{t}})/2})$ pointwise on $J_{\mathbf{x}}$, and $O_m(p^{(m_{\mathbf{t}} + q)/2})$ on $J_{\mathbf{t}}$ gives exponent
+\[
+\frac{3(k' - q) + q + (m - (k' - q))}{2} - m \;=\; -\frac{2 d_{\mathrm{odd}} - m + q}{2}
+\]
+(formalized in \texttt{generalized\_q\_variable\_master\_exponent}). On a codimension-$c_j$ affine subspace $W_j \subset \F_p^{k' - q}$, eliminating $c_j$ coordinates pointwise (at cost $p^{c_j/2}$ instead of $p^{3 c_j/2}$) saves $c_j$ full powers of $p$ relative to the $L^1$ Parseval sum. With the trivial fiber bound $O_m(p^{m_{\mathbf{t}}/2 + q})$ (losing $q/2$ powers relative to good fibers), the net exponent is
+\[
+\frac{3(k' - q - c_j) + c_j + (m - (k' - q)) + 2q}{2} - m \;=\; -\frac{2 d_{\mathrm{odd}} - m + 2 c_j}{2}
+\]
+(formalized in \texttt{generalized\_q\_codim\_c\_bad\_locus\_exponent}), which is $\le -(2 d_{\mathrm{odd}} - m + q)/2$ precisely when $2 c_j \ge q$, i.e.\ $c_j \ge \lceil q/2 \rceil$ (hence $c_j = 1$ suffices iff $q \in \{1, 2\}$). Under condition~(2b), losing at most $c_j$ powers on $J_{\mathbf{t}}$ cancels the $c_j$ powers gained on $W_j$, preserving~\eqref{eq:q_master}.
+\end{proof}
+
+\begin{remark}[Sharpness of the $q \le 2$ codimension-$1$ threshold]
+Theorem~\ref{thm:q_variable_law} is sharp: for $q = 3$, codimension-$1$ bad hyperplanes with trivial fiber bounds stall at $O_m(p^{-(2 d_{\mathrm{odd}} - m + 2)/2})$ and cannot reach $O_m(p^{-(2 d_{\mathrm{odd}} - m + 3)/2})$. An explicit closed bipartite walk witnessing this failure concatenates four $4$-cycles $0 \to w_i \to e_i \to v_i \to 0$ ($i = 1, \dots, 4$) with $w = (0, f_1, f_1 + f_2, f_2)$ and $v_i = f_{i + 2}$ ($m = 16$, $d_{\mathrm{odd}} = 11$, $k' = 5$), where the dual coordinates satisfy $(h_{i, 1}, h_{i, 2}, h_{i, 3}, h_{i, 4}) = (\sigma_i s - t_i, t_i, -t_i, t_i)$ ($\sigma = (1, -1, 1, -1)$). Setting $q = 3$ (fixing $s - t_1, t_1$), $F(s) := \sum_t \widehat{\phi_0}(s - t)\widehat{\phi_0}(t)^2 \widehat{\phi_0}(-t)$ obeys $O(p^{5/2})$ for every $s \neq 0$ (giving $O(p^{15/2})$ outside the single hyperplane $s = 0$), yet Parseval and Cauchy--Schwarz give $F(0) = \sum_t |\widehat{\phi_0}(t)|^4 \ge p^3$ and $S_0 = p^{-16}\sum_s |F(s)|^4 \ge p^{-4} \gg p^{-9/2}$ (verified in Suite~C as negative control NC-4, with $S_0 p^4 = 18.0734$ at $p = 61$).
+\end{remark}
+
+\begin{corollary}[Free $q = 1$ Upgrade at $d \ge r + 2$]
+\label{cor:q1_upgrade}
+Whenever $m = 2k$, $d_{\mathrm{odd}} = k + \Delta$ ($\Delta \ge 1$), $M(\cE_{\mathrm{odd}})$ is coloop-free with $\max_B(|B| - 2\rk_M(B)) = 0$, and $M^*$ has an unpaired parallel class of size $\le 4$, setting $q = 1$ in Theorem~\ref{thm:q_variable_law} upgrades Paper~XLIX Theorem~A's $p^{-\Delta}$ bound by an extra half power of $p$ to $O_r(p^{-\Delta - 1/2})$ by the exact same $1\text{D}$ $\SL_3$-monodromy proof.
+\end{corollary}
+
+\paragraph{Higher-rung frontier anatomy ($r = 19, \dots, 37$).}
+With all $r = 13, \dots, 18$ rungs completely saturated ($42.3791\text{Q}$ at $r = 18$), Table~\ref{tab:higher_rungs} charts both the ideal Catalan ceilings up to $r = 37$ ($67.4429\text{Q}$) and the two $K[s]$-independent counting obstructions in the current reduction (computed across $r = 16, \dots, 24, 28, 32, 37$ in Suite~E):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Rungs $r = 19, 20, 21$ ($43.52\text{Q}$ to $48.51\text{Q}$ ideal):} Throughout $r \le 21$, Theorem~\ref{thm:level2_sl3} beats $9/p$ by $> 90$ bits, the Stirling subleading ratio stays $\le 10^{-4}$, and Paper~XLIX Theorem~6.3's $c_{\mathrm{even}} = 1$ bound remains below the Catalan main term ($\le -20.30$ bits at $r = 19$, $\le -13.31$ bits at $r = 20$, and $\le -6.27$ bits at $r = 21$). At $r = 19$, the combined $K[s]$-independent cap preserves the full $4$-decimal ideal ceiling $43.5162\text{Q}$. At $r = 20$, however, the normalized $c_{\mathrm{even}} = 1$ bound ($0.000098301\dots$) already caps the current formula at $46.321359\dots\text{Q} < 46.3214\text{Q}$ even if all other errors vanish, so sound $K[s]$ counts alone can certify at most $46.3213\text{Q}$ ($48.4923\text{Q}$ vs.\ $48.5071\text{Q}$ at $r = 21$), while attaining the full $4$-decimal ceiling $46.3214\text{Q}$ requires reducing the $c_{\mathrm{even}} = 1$ allowance by $> 35.99\%$.
+\item \emph{Rungs $r = 22, \dots, 37$ ($49.37\text{Q}$ to $67.44\text{Q}$):} Although Theorem~\ref{thm:level2_sl3} continues to beat $9/p$ by $+88.54$ bits at $r = 22$, $+72.19$ bits at $r = 32$, and $+64.07$ bits at $r = 37$, reaching $49.37\text{Q}$--$67.44\text{Q}$ requires \emph{three} distinct advances beyond higher-rung $K[s]$ inputs: (a)~replacing Paper~XLIX Theorem~6.3's $K[s]$-free $c_{\mathrm{even}} = 1$ walk count, whose crossover occurs at $r = 22$ ($\le +0.77$ bits, normalized ratio $\approx 1.696 > 1$, capping the current formula at $48.2739\text{Q}$), rising through $+7.93$ bits ($r = 23$) and $+15.13$ bits ($r = 24$) to $+74.83$ bits ($r = 32$) and $+112.91$ bits ($r = 37$); (b)~sharpening the crude Stirling even-pairing subleading overcount $E_{\mathrm{sub}}$ at $r = 37$ (where $E_{\mathrm{sub}}/(C_{37}L^{38}) \le 3.9629$, capping the unrefined Stirling formula at $65.9986\text{Q}$ even with all other errors set to zero); and (c)~producing sound higher-rung $K[s]$ lattice counts (paired with $q = 2$ in Theorem~\ref{thm:q_variable_law} whenever $c_{\mathrm{even}} \ge 3$ walks at $d = r + 1$ re-enter the budget).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Higher-rung $90$-digit ideal Catalan ceilings on \texttt{secp256k1} ($M^r \le 2^{128} < (M + 1)^r$), Theorem~\ref{thm:level2_sl3}'s $\SL_3$ gain over $9/p$, and the two $K[s]$-independent obstructions: Stirling-only cap $G_{\mathrm{Stirl}}$, Paper~XLIX Theorem~6.3's $c_{\mathrm{even}} = 1$ bound vs.\ $C_r L^{r+1}$ (crossing $0$ bits at $r = 22$; Suite~E also logs $r = 23, 28$), and the combined $K[s]$-independent cap (outward-floored; $46.321359\dots\text{Q} < 46.3214\text{Q}$ at $r = 20$; Suites~C and~E).}
+\label{tab:higher_rungs}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Rung $r$ & $16$ & $17$ & $18$ & $19$ & $20$ & $21$ & $22$ & $24$ & $32$ & $37$ \\
+$M = \lfloor 2^{128/r}\rfloor$ & $256$ & $184$ & $138$ & $106$ & $84$ & $68$ & $56$ & $40$ & $16$ & $11$ \\
+\midrule
+Ideal $G_{\mathrm{exist}}$ ($\text{Q}$) & $36.2941$ & $38.5208$ & $42.3791$ & $43.5162$ & $46.3214$ & $48.5071$ & $49.3744$ & $52.2486$ & $\mathbf{65.7075}$ & $\mathbf{67.4429}$ \\
+$\log_2 G_{\mathrm{ideal}}$ & $55.01058$ & $55.09648$ & $55.23420$ & $55.27240$ & $55.36253$ & $55.42904$ & $55.45461$ & $55.53624$ & $55.86690$ & $55.90451$ \\
+$\SL_3$ vs.\ $9/p$ (b) & $+98.47$ & $+96.80$ & $+95.14$ & $+93.49$ & $+91.84$ & $+90.19$ & $+88.54$ & $+85.26$ & $+72.19$ & $+64.07$ \\
+Stirling cap ($\text{Q}$) & $36.2941$ & $38.5208$ & $42.3791$ & $43.5162$ & $46.3214$ & $48.5071$ & $49.3744$ & $52.2486$ & $65.7075$ & $65.9986$ \\
+P49 $c_{\mathrm{even}}{=}1$ (b) & $-40.63$ & $-33.98$ & $-27.09$ & $-20.30$ & $-13.31$ & $-6.27$ & $\mathbf{+0.77}$ & $+15.13$ & $+74.83$ & $+112.91$ \\
+Comb.\ cap ($\text{Q}$) & $36.2941$ & $38.5208$ & $42.3791$ & $43.5162$ & $46.3213$ & $48.4923$ & $48.2739$ & $41.9970$ & $29.2201$ & $23.4238$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility, 4-Checker Lean 4.37.1 Formalization, and Negative Controls}
+\label{sec:verification}
+
+Every computational and discrete algebraic claim in this paper is backed by two self-contained, zero-external-dependency artifacts archived in \texttt{ProjectDXAI/math}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{4-Checker Zero-Import Lean~4.37.1 Formalization~\cite{demoura2021lean4} (\texttt{lean\_bundle/\allowbreak dual\_fourier\_\allowbreak sl3\_level2\_closure/}):} Three standalone zero-explicit-import leaves ($421$ active lines, max leaf $184 \le 250$, $28$ exported theorems, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}), verified end-to-end by \texttt{verifiers/\allowbreak verify\_dual\_\allowbreak fourier\_sl3\_\allowbreak level2\_4kernel.py} (\texttt{dual\_fourier\_\allowbreak sl3\_level2\_\allowbreak 4kernel\_receipt.json}) with literal \texttt{[]} axioms across four checker executions spanning three independent kernel implementations (\texttt{lean~4.37.1} and \texttt{leanchecker-paranoid} sharing Lean's reference kernel, \texttt{con-leche --verified} on $373$ declarations, and \texttt{nanoda\_bin} on $452$ declarations with \texttt{permitted\_axioms = []}), per-leaf standalone $4$-checker passes, and $6/6$ planted-fault rejections (false proposition, custom axiom, \texttt{sorryAx}, corrupted NDJSON proof term, false size-$6$ \texttt{killedByGGeomLeFour 6 0 = true} claim, and false $\ge 42.3792\text{Q}$ Catalan-ceiling violation checked against the lower enclosure $C_p(L) \ge 20.928290$ and exact $C_{18} = 477{,}638{,}700$). In \texttt{Secp256k1\allowbreak Unconditional42QBrackets.lean}, \texttt{gate\_exist\_\allowbreak upper\_ceiling\_\allowbreak transfer} and the two Catalan negative-control theorems certify the reversed strict upper-ceiling inequalities directly from lower enclosures $C_p(L) \ge 18.453270$ ($r = 16$) and $C_p(L) \ge 20.928290$ ($r = 18$) with exact $C_{16} = 35{,}357{,}670$ and $C_{18} = 477{,}638{,}700$.
+\item \textbf{Pure-Stdlib $90$-Digit Verifier (\texttt{verifiers/\allowbreak verify\_dual\_\allowbreak fourier\_sl3\_\allowbreak level2.py}):} Executes cleanly under \texttt{python3 -O} (zero \texttt{assert}, zero floating-point arithmetic in any certified bound, with \texttt{IV.sqrt()} stepped outward and verified in exact $190$-digit rational arithmetic so $\mathrm{lo}^2 \le x \le \mathrm{hi}^2$ is explicitly enforced on $p_{\mathrm{secp}}$; receipt \texttt{dual\_fourier\_\allowbreak sl3\_level2\_\allowbreak receipt.json}), verifying Suites~A--E, $12/12$ exact $1{:}1$ Lean integer bracket matches across $r = 13, \dots, 18$, and six explicit negative controls: NC-1 ($|\sum \widehat{\phi_0}^6|/p^{7/2} = 53.4221$ at $p = 307$), NC-2 (parallelogram-$W$ \texttt{Wedge2C4} caught as $c_{\mathrm{even}} = 1$ with $|S|p = 1.0379$ at $p = 61$), NC-3a/b/c ($139^{18} > 2^{128}$, and outward upper interval endpoints $G_{\mathrm{exist}}^{\mathrm{hi}} < 36.2942\text{Q}$ at $r = 16$ and $G_{\mathrm{exist}}^{\mathrm{hi}} < 42.3792\text{Q}$ at $r = 18$), and NC-4 ($q = 3$ codimension-$1$ sharpness witness with $S_0 p^4 = 18.0734$ at $p = 61$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Standalone zero-import Lean~4.37.1 formalization leaves in \texttt{DualFourierSL3Level2Closure} ($421$ active LOC total, max leaf $184 \le 250$, $28$ exported theorems, literal \texttt{[]} axioms across $4$ checkers spanning $3$ independent kernel implementations).}
+\label{tab:lean_leaves}
+\scriptsize
+\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Leaf module & LOC & Thms & Axioms & Certified scope \\
+\midrule
+\texttt{DualParallelClassCeiling.lean} & $146$ & $10$ & \texttt{[]} & Edmonds $|C| \le 4$, $\SL_3/\det$ kill ($\le 4$), twist split, $\det^2 = 1$ at $6$ \& NC-1 \\
+\texttt{FourierExponentAndBadHyperplaneBalance.lean} & $184$ & $9$ & \texttt{[]} & Good/bad exponents, $q$-law \& codim-$c$ threshold, GOS ceiling, full $+4p^{-2}$ $r{=}18, 37$ beats \\
+\texttt{Secp256k1Unconditional42QBrackets.lean} & $91$ & $9$ & \texttt{[]} & Monotone lower/upper transfers, all $r{=}13..18$ brackets ($42.3791\text{Q}$), reversed Catalan NCs \\
+\midrule
+\textbf{Total (3 leaves + root barrel)} & \textbf{421} & \textbf{28} & \texttt{[]} & \textbf{4-checker (3 kernels) PASS, $6/6$ planted faults rejected} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
