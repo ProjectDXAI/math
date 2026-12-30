@@ -2,7 +2,7 @@
   "paper": "Paper XLVI: Cube-Native Disjoint-Polarity Prophet Inequalities, Anderson-Khintchine KP2 Majorization, Laplace-Tail Cube Mollifiers, Joint Alpha=0 Beta-Jensen Averaging, and Conditional Multi-Quadrillion Depth-2 Threshold Lower Bounds on secp256k1",
   "status": "PASS",
   "failures": 0,
-  "elapsed_sec": 22.674,
+  "elapsed_sec": 19.58,
   "suite_a_voronoi_popoviciu_blichfeldt_ap": {
     "pass": true,
     "voronoi_second_moments": {
@@ -38,11 +38,11 @@
     "kp2_vs_kp3_samples": {
       "0.8": {
         "kp2_over_N": 1.10681,
-        "kp2_over_kp3": 0.95793
+        "kp2_over_kp3": 0.85376
       },
       "1.0": {
         "kp2_over_N": 1.11609,
-        "kp2_over_kp3": 0.93206
+        "kp2_over_kp3": 0.93234
       },
       "1.5": {
         "kp2_over_N": 1.13555,
@@ -58,11 +58,11 @@
       },
       "5.0": {
         "kp2_over_N": 1.1896,
-        "kp2_over_kp3": 0.88523
+        "kp2_over_kp3": 0.88524
       },
       "10.0": {
         "kp2_over_N": 1.20253,
-        "kp2_over_kp3": 0.87571
+        "kp2_over_kp3": 0.87603
       }
     },
     "integer_lattices_checked": 44,

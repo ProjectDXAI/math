@@ -668,12 +668,37 @@ def audit_suite_b_prophet_kp2_and_vstar() -> dict:
                 max_beta_excess = diff
     check(max_beta_excess < 1e-13, f"Beta sym-2-cx dominance failed: {max_beta_excess}")
 
-    # 2. Cubic SOS 4y^3 - 27(y-1)^2 = (y-3)^2*(4y-3) >= 0 and KP2 strictly beats KP3 for u > sqrt(2*pi)/4
+    # 2. Cubic SOS 4y^3 - 27(y-1)^2 = (y-3)^2*(4y-3) >= 0 and exact continuous KP2 < KP3 verification
+    def kp3_exact(u: float) -> float:
+        def f3(t: float) -> float:
+            return psi3(t) / (8.0 * ((u - t) ** 2))
+        best3 = f3(0.0)
+        lo, hi = 0.0, u * (1.0 - 1e-12)
+        phi_gs = 0.6180339887498949
+        x1 = hi - phi_gs * (hi - lo)
+        x2 = lo + phi_gs * (hi - lo)
+        f1, f2 = f3(x1), f3(x2)
+        best3 = min(best3, f1, f2)
+        for _ in range(70):
+            if f1 < f2:
+                hi, x2, f2 = x2, x1, f1
+                x1 = hi - phi_gs * (hi - lo)
+                f1 = f3(x1)
+                if f1 < best3:
+                    best3 = f1
+            else:
+                lo, x1, f1 = x1, x2, f2
+                x2 = lo + phi_gs * (hi - lo)
+                f2 = f3(x2)
+                if f2 < best3:
+                    best3 = f2
+        return best3
+
     kp2_ratios = {}
     for u in (0.8, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0):
         kp2_v, _ = kp2_exact(u)
-        kp3_v = min(1.0 / (9.0 * u), min(psi3(u * (j / 400.0)) / (8.0 * ((u - u * (j / 400.0)) ** 2)) for j in range(1, 399)))
-        check(kp2_v < kp3_v, f"KP2 did not strictly beat KP3 at u={u}: {kp2_v} >= {kp3_v}")
+        kp3_v = kp3_exact(u)
+        check(kp2_v < min(1.0 / (9.0 * u), kp3_v), f"KP2 did not strictly beat min(1/(9u), KP3) at u={u}: {kp2_v} >= {kp3_v}")
         kp2_ratios[str(u)] = {"kp2_over_N": round(kp2_v / psi1(u), 5), "kp2_over_kp3": round(kp2_v / kp3_v, 5)}
 
     # Global monotonicity of u * KP2(u)
@@ -871,8 +896,10 @@ def audit_suite_c_cylinders_and_laplace_mollifier() -> dict:
     d_perp = 3
     R_cov = 1.0
     S_child, R_q, A = 3.6, 3.2, 2.2
-    B_lim = int(math.ceil(math.sqrt(S_child * S_child + (0.5 * R_q) ** 2))) + 1
-    r2_lim = S_child * S_child + (0.5 * R_q) ** 2 + 1e-9
+    # Include max shift norm sqrt(d * 0.5^2) = 1.0 so zero shifted lattice points inside the annulus are dropped
+    r_enum = math.sqrt(S_child * S_child + (0.5 * R_q) ** 2) + 0.5 * math.sqrt(d) + 1e-6
+    B_lim = int(math.ceil(r_enum))
+    r2_lim = r_enum * r_enum + 1e-9
     pts = []
     for a0 in range(-B_lim, B_lim + 1):
         s0 = a0 * a0

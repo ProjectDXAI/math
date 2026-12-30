@@ -44,7 +44,8 @@ private theorem t13b_1_ok : polyLe (normExpr t13b_x1.1) (normExpr t13b_x1.2) = t
     (a) Upgrades Closure 5A (P1_Ab >= 0) to ALL gam <= 6*XZ whenever hF >= 2*XZ, s >= 2*hF.
     (b) Proves complete 5*XZ Closure 5A (P1_Ab >= 0 for hF >= XZ, s >= 2*hF) and Closure 6A (P2_b >= 0 for hF <= XZ, s >= 2*XZ).
     (c) Proves exact sharpness witness at gam = 6*XZ, hF = XZ (XZ = 100, gam = 600, dB = 1850, r = 16634)
-        where P1_Ab = -11600 < 0, P2_b = -21600 < 0, and 2*P1_B(0) = -4093400 < 0 simultaneously. -/
+        where P1_Ab = -11600 < 0, P2_b = -21600 < 0, 2*P1_B(0) = -4093400 < 0,
+        and 2*P1_Ac(0) = -1156600 < 0 simultaneously. -/
 theorem sharp_6XZ_closure5A_hF_ge_2XZ_and_5XZ_closures_with_sharpness_witness
     (r s x hF XZ gam B dB dstar Sex Wdiff dU wG dtot hZ D2 b : Nat)
     (hhZ : hZ = XZ + gam) (hB : B = gam + dB) (hdt : dtot = dstar + dB)
@@ -66,7 +67,8 @@ theorem sharp_6XZ_closure5A_hF_ge_2XZ_and_5XZ_closures_with_sharpness_witness
      3 * dBw + 3 * hZw + Ww = rw ∧
      hFw * (2 * bw) + 11600 = hFw * (hFw + rw) + D2w ∧
      XZw * bw + hFw * bw + 21600 = XZw * (2 * XZw) + D2w + hFw * rw ∧
-     hFw * (3 * rw) + 4093400 = 2 * rw * hFw + 2 * D2w + hFw * (2 * sw)) := by
+     hFw * (3 * rw) + 4093400 = 2 * rw * hFw + 2 * D2w + hFw * (2 * sw) ∧
+     hFw * (2 * bw + rw) + 1156600 = hFw * (2 * sw + 2 * hFw) + 2 * D2w) := by
   let M := hF + hZ + dU + wG
   have hxM : x <= M := le_of_add_le_add_right_p (c := s) (by
     have hM : M + s = r := by
@@ -77,7 +79,7 @@ theorem sharp_6XZ_closure5A_hF_ge_2XZ_and_5XZ_closures_with_sharpness_witness
   have hbud_W : 3 * dtot + 3 * hZ + Wdiff <= r + x := Nat.le_trans (by
     let e0 : Nat -> Nat | 0 => 3 * dtot + 3 * hZ | 1 => Sex | _ => Wdiff
     exact pexpr_le_of_norm e0 (pv 0 + pv 2) (pv 0 + pv 1 + pv 2) rfl) hbud
-  refine ⟨?_, ?_, ?_, ⟨nat_le_of_ble_true rfl, rfl, rfl, rfl, rfl⟩⟩
+  refine ⟨?_, ?_, ?_, ⟨nat_le_of_ble_true rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
   · intro hg6 h2X h2hF
     cases exists_add_of_le_p h2X with
     | intro dh hdh =>

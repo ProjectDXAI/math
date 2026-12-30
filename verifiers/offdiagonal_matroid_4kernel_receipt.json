@@ -2,9 +2,9 @@
   "milestone": "paper40_offdiagonal_quotient_matroid_filtrations",
   "status": "PASS",
   "lean_file": "/Users/punkyrest/Documents/antigravity/math/lean_bundle/offdiagonal_quotient_matroid_filtrations/OffDiagonalMatroidFiltration/OffDiagonalFiltrationCore.lean",
-  "lines": 3793,
-  "total_active_loc": 3371,
-  "max_leaf_active_loc": 223,
+  "lines": 3795,
+  "total_active_loc": 3372,
+  "max_leaf_active_loc": 224,
   "leaf_modules_count": 24,
   "modular_files": [
     {
@@ -104,8 +104,8 @@
     },
     {
       "file": "Sharp6XZClosures.lean",
-      "total_lines": 241,
-      "active_loc": 223
+      "total_lines": 243,
+      "active_loc": 224
     },
     {
       "file": "Sharp6XZHelpers.lean",
@@ -155,29 +155,29 @@
   "print_axioms_empty": true,
   "exported_axioms": [],
   "permitted_axioms": [],
-  "ndjson_bytes": 4575021,
+  "ndjson_bytes": 4576532,
   "kernels": {
     "lean_4_37_1_lake_build": {
       "pass": true,
-      "seconds": 17.566
+      "seconds": 13.886
     },
     "leanchecker_paranoid": {
       "pass": true,
-      "seconds": 0.894
+      "seconds": 0.903
     },
     "con_leche_verified": {
       "pass": true,
-      "seconds": 0.998
+      "seconds": 0.746
     },
     "nanoda_bin": {
       "pass": true,
-      "seconds": 3.609
+      "seconds": 2.736
     }
   },
   "planted_faults": {
     "passed": 5,
     "total": 5,
-    "seconds": 1.766,
+    "seconds": 5.784,
     "details": {
       "fault1_false_prop_rejected_by_lean": true,
       "fault2_unpermitted_axiom_rejected_by_nanoda": true,
@@ -186,5 +186,5 @@
       "fault5_refuted_shell_free_P4_rejected_by_lean": true
     }
   },
-  "total_seconds": 26.069
+  "total_seconds": 25.175
 }
