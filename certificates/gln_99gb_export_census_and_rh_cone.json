@@ -1,0 +1,140 @@
+{
+  "schema": "1.0",
+  "title": "Exact 99.74 GB MIT Results-solution.ndjson Census, 649-Module Mathlib RiemannHypothesis Cone, and 31-Bit con-ron Arena Capacity Certificate",
+  "upstream_credit": {
+    "repository": "https://github.com/constantterm/gln",
+    "repository_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "mit_verification_record": "https://math.mit.edu/~drew/gln/",
+    "mit_verifier_author": "Andrew V. Sutherland",
+    "function_field_companion": "https://jihaoliu.org/abs/2612.0205v2/",
+    "function_field_author": "Jihao Liu",
+    "abc_challenge_precedent": "https://math.mit.edu/~drew/abc-lean/ (Luke Sernau and Andrew V. Sutherland)"
+  },
+  "mit_solution_export_totals": {
+    "compressed_bytes": 12186304173,
+    "uncompressed_bytes": 99741333546,
+    "ndjson_lines": 1714615667,
+    "expr_records": 1691763039,
+    "app_records": 1558188331,
+    "lam_records": 80141359,
+    "forall_records": 47054367,
+    "let_records": 3123732,
+    "const_records": 3054583,
+    "proj_records": 176862,
+    "nat_literal_records": 21731,
+    "sort_records": 864,
+    "bvar_records": 691,
+    "str_literal_records": 519,
+    "explicit_names": 20514150,
+    "explicit_levels": 23558,
+    "declarations": 2314919,
+    "theorems": 1895468,
+    "definitions": 389577,
+    "inductive_blocks": 29638,
+    "opaques": 229,
+    "quotients": 4,
+    "axioms": ["propext", "Quot.sound", "Classical.choice"]
+  },
+  "standalone_rh_cone": {
+    "root_declaration": "GaussianFoundations.Main.riemann",
+    "root_type": "_root_.RiemannHypothesis (Mathlib v4.34.1)",
+    "source_modules": 649,
+    "source_lines": 89110,
+    "repo_modules_total": 129496,
+    "challenge_custom_definitions_used": 0,
+    "exported_ndjson_lines": 23794773,
+    "exported_uncompressed_bytes": 1297708267,
+    "exported_compressed_zst_bytes": 215017749,
+    "exported_declarations": 109505,
+    "exported_expr_records": 22927371,
+    "exported_app_records": 20032869,
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "con_ron_verified_4jobs_sec": 70.71,
+    "con_ron_peak_rss_bytes": 1374027776,
+    "con_leche_verified_4jobs_sec": 90.34,
+    "con_leche_peak_rss_bytes": 1275478016
+  },
+  "coarsening_capacity_bound": {
+    "pinned_con_ron_commit": "45af676e734c2abdf6d3178f86bdf945b701b963",
+    "pinned_persistent_app_cap": 1073741824,
+    "pinned_persistent_other_cap": 67108864,
+    "coarsening_35bit_distinct_app_buckets": 1506512598,
+    "max_filewide_app_interning_collapse": 51675733,
+    "primary_cones_total": 29,
+    "primary_cones_exceeding_pinned_app_cap": 23,
+    "primary_cones_within_pinned_app_cap": 6,
+    "smallest_excluded_cone": {
+      "name": "Results.cusp_forms_are_covers",
+      "raw_app": 1133981669,
+      "certified_lower_app": 1082305936,
+      "exceeds_cap_by_at_least": 8564112
+    },
+    "largest_excluded_cone": {
+      "name": "Results.section_conjecture_theorem",
+      "raw_app": 1490445993,
+      "certified_lower_app": 1438770260,
+      "exceeds_cap_by_at_least": 365028436,
+      "raw_lam": 76424918
+    },
+    "feasible_partial_union_3835": {
+      "primary_roots": [
+        "Results.periodRings",
+        "Results.arthurForm",
+        "Results.genericTempered",
+        "Results.p_curvature_theorem",
+        "Results.points_are_zeros_definition",
+        "Results.shtukas_definition"
+      ],
+      "auxiliary_roots_count": 3829,
+      "named_obligations_covered": 3835,
+      "declarations": 381452,
+      "expr_records": 166581566,
+      "app_records": 151584776,
+      "lam_records": 8717592
+    },
+    "proposed_31bit_reallocation": {
+      "unit_slots": 16777216,
+      "small_7_constructors_cap_each": 16777216,
+      "reserved_unit_index": 7,
+      "lam_cap": 134217728,
+      "pi_cap": 67108864,
+      "app_cap": 1811939328,
+      "app_spare_before_interning": 253750997,
+      "lam_spare_before_interning": 54076369,
+      "persistent_plus_scratch_total": 3808428032,
+      "existing_store_walk_fuel_bound": 4000000000
+    }
+  },
+  "unexposed_zero_axiom_theorems": [
+    {
+      "theorem": "PadicSections.GrothendieckTeichmullerTheory.Final.all",
+      "file": "AnabelianGeometry/GrothendieckTeichmuller/Assembly/GrothendieckTeichmuller/Main.lean",
+      "cone_modules": 669,
+      "mathematical_statement": "Drinfeld profinite Grothendieck-Teichmuller conjecture: Gal(Qbar/Q) -> GT_hat is a continuous group isomorphism"
+    },
+    {
+      "theorem": "AbelianUniformBounds.coleman / mumfordTate / galois",
+      "file": "AbelianVarieties/UniformBounds/Main.lean",
+      "cone_modules": 128,
+      "mathematical_statement": "Coleman endomorphism-algebra finiteness conjecture and uniform Mumford-Tate finiteness in fixed dimension and field degree"
+    },
+    {
+      "theorem": "Hironaka.strongResolutionOfSingularitiesCharZeroRelDim_holds",
+      "file": "AlgebraicGeometry/Resolution/MainTheorem.lean",
+      "cone_modules": 498,
+      "mathematical_statement": "Hironaka strong and weak resolution of singularities with SNC boundary in characteristic zero via Kollar principalization"
+    },
+    {
+      "theorem": "ProPGrothendieck.proPHomConjectureForCurves_holds2",
+      "file": "AnabelianGeometry/ProPGrothendieckConjecture/Main.lean",
+      "cone_modules": 724,
+      "mathematical_statement": "Grothendieck pro-p anabelian Hom conjecture for hyperbolic curves (p != 2)"
+    },
+    {
+      "theorem": "SiegelEffective.effective + Weights.weightTheoremWithTraces_holds",
+      "file": "ZilberPink/SiegelEffective/EffectiveBound.lean + Motives/AbelianVarieties/Weights/Main.lean",
+      "cone_modules": 612,
+      "mathematical_statement": "Unconditional effective Siegel Zilber-Pink tower bound and number-field motivic l-independence with square-root trace cancellation"
+    }
+  ]
+}

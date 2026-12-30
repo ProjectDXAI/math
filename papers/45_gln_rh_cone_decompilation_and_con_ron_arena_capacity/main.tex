@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Decompiling the 649-Module Mathlib Riemann Hypothesis Cone, Unexposed Theorems, Exceptional Descents, and Exact 32-Bit con-ron Arena Capacity in constantterm/gln},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\AAring}{\mathbb{A}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GSpin}{\mathrm{GSpin}}
+\newcommand{\GT}{\widehat{\mathrm{GT}}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\sloppy
+
+\title{\textbf{Decompiling the 649-Module Mathlib \texttt{RiemannHypothesis} Cone,}\\
+\textbf{Unexposed Zero-Axiom Theorems, Exceptional $G_2$ and $\GSpin$ Descents,}\\
+\textbf{and Exact 32-Bit \texttt{con-ron} Arena Capacity in \texttt{constantterm/gln}}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Following our specification audit of the $37,779$-line file \texttt{Challenge.lean}~\cite{Barton2026Paper42} in \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN} ($129,497$ Lean~4.34.1 files, $18,164,373$ lines) and our dependency reduction of Jihao~Liu's 396-page function-field Langlands monograph \texttt{liuxiv:2612.0205v2}~\cite{Liu2026LanglandsV2,Barton2026Paper39}, we analyze the full $129,497$-module import graph and stream Andrew~V.\ Sutherland's complete $99.74$~GB MIT kernel export \texttt{Results-solution.ndjson.zst}~\cite{Sutherland2026GLN} ($1,714,615,667$ lines, $1,691,763,039$ expression records, $2,314,919$ declarations). We establish five results and formalize their algebraic, geometric, and arena-packing cores in five zero-explicit-import, empty-axiom (\texttt{[]}) Lean~4.37.1 modules:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Isolation and live \texttt{con-ron --verified} acceptance of the 649-module stock-Mathlib \texttt{RiemannHypothesis} cone (Section~\ref{sec:rhcone}):} Whereas \texttt{Challenge.lean} interposes $37,613$ lines of custom definitions across $3,858$ obligations, \texttt{GaussianModel/Foundations/RiemannHypothesisAndCodes.lean} (\texttt{theorem riemann : \_root\_.RiemannHypothesis}) depends transitively on only $649$ modules ($89,110$ lines, $0.49\%$ of the repository) importing stock \texttt{Mathlib} (\texttt{v4.34.1}) and zero definitions from \texttt{Challenge.lean}. Extracting its closed $109,505$-declaration dependency cone from MIT's export (\texttt{RH-solution.ndjson.zst}, $215$~MB compressed, $22,927,371$ expressions) and unfolding the exported kernel type confirms Mathlib's \texttt{RiemannHypothesis} under only $\{\texttt{propext},\texttt{Quot.sound},\texttt{Classical.choice}\}$; \texttt{con-ron --verified} accepts all $109,505$ declarations in $70.71$~s ($1.37$~GB peak RSS) and \texttt{con-leche --verified} in $90.34$~s ($1.28$~GB peak RSS).
+\item \textbf{First human mathematical decompilation of the proof engine (Section~\ref{sec:decompile}):} Although the $18.16$~M lines contain zero explanatory prose, exported proof reachability shows that $26$ of the $29$ primary \texttt{Results.*} theorems trace to a finite 4-wire circuit and tensor crossing lower bound (\texttt{PlanarCrossing/Defs.lean}, \texttt{Seed.claim}, $31,755$ declarations). Ultralimits over hypercube permutation algebras convert that crossing obstruction into a von~Neumann continuous-rank modular lattice \texttt{World L} over an uncountable exchangeable site $\texttt{Site} = \RR$. Moving countable site supports onto a disjoint copy inside $\RR$ gives multiplicative tensor rank $r(X \otimes Y) = r(X)r(Y)$, bypassing $\ZZ \otimes_{\ZZ} \ZZ = \ZZ$. On 1D limit-code curves, \texttt{Orbits/Bezout.lean} intersects two shifted bumps and balances geometric losses $h$ and $1/(hX)$ at $h = X^{-1/2}$ to prove the one-sided Weil prime bound and RH; only \emph{downstream} of RH does \texttt{Integers/Main.lean} pass zeta zeros into $\Theta.\texttt{field}$ (``The Field of Integers'') to build a Galois-commuting real shift flow for $\GL_n$ reciprocity ($24/29$ roots).
+\item \textbf{Unexposed zero-axiom theorems inside \texttt{Results/All.lean} outside \texttt{Challenge.lean} (Section~\ref{sec:unexposed}):} \texttt{Results/All.lean} imports all $129,496$ library modules ($29,469$ proved \texttt{Prop} theorems), of which \texttt{Challenge.lean} exposes $839$ ($1.16\%$). Subtracting theorems already verified in \texttt{lsernau/abc-lean}~\cite{Sutherland2026AbcLean} and \texttt{full-bsd}, we verify closed zero-\texttt{sorry}, zero-custom-axiom proofs in source for Drinfeld's Grothendieck--Teichm\"uller Conjecture ($\Gal(\overline{\QQ}/\QQ) \xrightarrow{\sim} \GT$, $669$ modules), Coleman's Conjecture and uniform Mumford--Tate finiteness ($128$ modules), Hironaka's characteristic-$0$ strong resolution of singularities ($498$ modules), Grothendieck's pro-$p$ anabelian \texttt{Hom} conjecture for curves ($p \neq 2$, $724$ modules) plus motivic $\ell$-independence, and unconditional effective Siegel Zilber--Pink plus a 10-line \texttt{abcBound $\to$ AbcPoly} modular Zilber--Pink bridge.
+\item \textbf{Exact $99.74$~GB capacity census, singleton coarsening lower bounds on $23/29$ roots, and a verified 31-bit \texttt{con-ron} handle layout (Section~\ref{sec:arena}):} A deterministic 35-bit structural-coarsening pass across all $1,558,188,331$ \texttt{app} records hits $1,506,512,598$ distinct buckets (maximum file-wide interning collapse $51,675,733$), proving that $23$ of the $29$ primary \texttt{Results.*} cones individually require $1,082,305,936$ to $1,438,770,260$ persistent \texttt{app} handles---exceeding \texttt{con-ron}'s hardcoded $2^{30} = 1,073,741,824$ cap even at $K = 3,858$ single-target shards (correcting the sharding projection in~\cite{Barton2026Paper42}), while $6$ primary cones plus $3,829$ auxiliaries ($3,835/3,858$ obligations) fit unmodified \texttt{con-ron}. Reallocating \texttt{con-ron}'s existing 31-bit persistent space in $2^{24}$-slot blocks ($1.812 \times 10^9$ \texttt{app}, $1.342 \times 10^8$ \texttt{lam}, $6.711 \times 10^7$ \texttt{pi}) fits the entire raw export in 32-bit handles with $253.75$~M spare \texttt{app} slots and $< 4.0 \times 10^9$ total store handles.
+\item \textbf{Exceptional $G_2$ and odd $\GSpin_{2n+1}$ number-field descents and the $(\ZZ/4\ZZ)^2 \to \SO_6$ conjugacy barrier (Section~\ref{sec:beyond}):} Combining \texttt{constantterm/gln}'s weight-zero $\GL_7 / \GL_{35}$ exterior-cube pole and weight-monodromy non-cancellation with Hundley--Liu~\cite{HundleyLiu2013G2} (and Hundley--Sayag~\cite{HundleySayag2011GSpin}) yields unconditional globally generic cuspidal weak reciprocity for split $G_2$ and odd $\GSpin_{2n+1}$ over arbitrary number fields, while a bare-kernel $(\ZZ/4\ZZ)^2 \to \SO_6(\CC)$ counterexample proves why individual $\GL_N$ trace transfers cannot recover global $G$-conjugacy without coherent $G$-codes.
+\end{enumerate}
+\end{abstract}
+
+\section{Open Community Context and Attribution}
+\label{sec:intro}
+
+The final week of December 2026 has demonstrated a remarkably open, collaborative mode of mathematical verification. Within days of the release of \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN} ($129,497$ Lean~4.34.1 files built on Mathlib~\cite{deMoura2021Lean4,Mathlib2020}) and Jihao~Liu's 396-page Version~2 function-field Langlands manuscript \texttt{liuxiv:2612.0205v2}~\cite{Liu2026LanglandsV2} (incorporating community feedback including Tony~Feng's structural comments on its introduction), Andrew~V.\ Sutherland deployed a public two-machine verification record at MIT (\texttt{https://math.mit.edu/\~{}drew/gln/})~\cite{Sutherland2026GLN}, extending the zero-trust challenge architecture developed with Luke~Sernau for \texttt{lsernau/abc-lean}~\cite{Sutherland2026AbcLean} and exercising independent external Lean kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{nanoda}, and \texttt{comparator}).
+
+Full credit for the upstream Lean proofs belongs to the \texttt{constantterm/gln} authors; full credit for the MIT two-machine verification run and $99.74$~GB export belongs to Andrew~V.\ Sutherland; full credit for \texttt{liuxiv:2612.0205v2} belongs to Jihao~Liu; and full credit for the external verification kernels belongs to their respective authors in the Lean community. Our goal in this work is constructive and open: to isolate zero-custom-specification entry points that anyone can verify on a laptop today, to translate the uncommented $18.16$~M-line proof architecture into human mathematics, to surface major unadvertised theorems proved inside the repository, and to resolve the exact arena engineering bottleneck behind MIT's two \texttt{con-ron} capacity exits.
+
+\section{The 649-Module Stock-Mathlib \texttt{RiemannHypothesis} Cone}
+\label{sec:rhcone}
+
+In \texttt{Challenge.lean} ($37,779$ lines), \texttt{\_root\_.RiemannHypothesis} appears inside \texttt{Results.riemann\_hypothesis\_standard\_and\_pairs}, bundled with pair-correlation and automorphic clauses whose proof cone pulls in $1,763,643$ declarations and $1,143,976,608$ raw applications. Parsing the full $129,497$-file import graph reveals a dramatically smaller internal entry point:
+\begin{proposition}[Self-contained 649-module Mathlib RH island]
+\label{prop:rh649}
+The module \texttt{GaussianModel/Foundations/RiemannHypothesisAndCodes.lean} declares \texttt{theorem riemann : \_root\_.RiemannHypothesis} (together with \texttt{theorem hecke} for all number fields) inside a transitive import cone of exactly $649$ modules ($89,110$ lines, $0.49\%$ of \texttt{constantterm/gln}, listed in \texttt{certificates/gln\_export\_census/rh\_spine\_649\_modules.txt}) importing only stock \texttt{Mathlib} (\texttt{v4.34.1}, commit \texttt{d13f23b7}) and zero declarations from \texttt{Challenge.lean}, with zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\_decide}, zero \texttt{@[extern]}, and zero \texttt{unsafe} tokens.
+\end{proposition}
+
+Streaming MIT's $99,741,333,546$-byte \texttt{Results-solution.ndjson} up to declaration row $830,166,363$ and running our unmodified C++20 dependency-cone extractor (\texttt{verifiers/con\_ron\_ndjson\_sharder.cpp}) yields the exact standalone proof environment \texttt{RH-solution.ndjson.zst} (Table~\ref{tab:rhcone}). Unfolding declaration ID $749,474$ (\texttt{RiemannHypothesis}) inside the compact export verifies literally:
+\[
+\forall s \in \CC,\quad \zeta(s) = 0 \;\longrightarrow\; \bigl(\neg\exists n \in \mathbb{N},\; s = -2(n+1)\bigr) \;\longrightarrow\; s \neq 1 \;\longrightarrow\; \Re(s) = \tfrac{1}{2},
+\]
+matching \texttt{Mathlib/NumberTheory/LSeries/RiemannZeta.lean} (lines $162$--$166$ in \texttt{v4.34.1}) with transitive axiom footprint $\{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}$. Both verified external Rust kernels in Lean~4.37.1 (pinning the identical \texttt{con-ron} commit \texttt{45af676} as \texttt{v4.37.0-rc2}) accept all $109,505$ declarations on an Apple M4~Max laptop in under $91$~seconds. Pairing \texttt{RH-solution.ndjson.zst} against a two-line stock-Mathlib challenge (\texttt{import Mathlib}, \texttt{theorem riemann : \_root\_.RiemannHypothesis := sorry}) reduces human specification audit for RH from $37,779$ lines to zero custom lines.
+
+\begin{table}[htbp]
+\centering
+\caption{Measured metrics of the extracted standalone \texttt{GaussianFoundations.Main.riemann} cone.}
+\label{tab:rhcone}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Metric & Value & Verification Evidence \\
+\midrule
+Transitive Lean~4.34.1 source modules & $649$ ($89,110$ lines) & \texttt{rh\_spine\_649\_modules.txt} \\
+Custom \texttt{Challenge.lean} definitions used & $0$ & Stock \texttt{Mathlib.NumberTheory.LSeries.RiemannZeta} \\
+Compact NDJSON lines / raw bytes & $23,794,773$ / $1,297,708,267$~B & \texttt{RH-solution.ndjson.zst} ($215,017,749$~B \texttt{.zst}) \\
+Exported declarations / \texttt{Expr} nodes & $109,505$ / $22,927,371$ & $20,032,869$ \texttt{app}, $1,571,744$ \texttt{lam}, $991,099$ \texttt{forall} \\
+Transitive axioms in closure & $3$ & \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice} \\
+\texttt{con-ron --verified --jobs=4} & \textbf{PASS} ($70.71$~s) & $109,505$ accepted, $1.37$~GB peak RSS \\
+\texttt{con-leche --verified --jobs=4} & \textbf{PASS} ($90.34$~s) & $109,505$ accepted, $1.28$~GB peak RSS \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Mathematical Decompilation: From 4-Wire Planar Crossings to Weil Positivity}
+\label{sec:decompile}
+
+Because \texttt{constantterm/gln} contains zero mathematical commentary across $129,496$ library modules, we combined direct source reading across three independent frontier models with exact term-reachability tracking across MIT's $2,314,919$-declaration export (\texttt{certificates/gln\_export\_census/dependency.tsv}). Two structural corrections immediately emerge: (a)~the public wrappers \texttt{Join.theoremA} and \texttt{Join.theoremB} in \texttt{Statement/Curves.lean} already bundle \texttt{Weil} inside \texttt{GoodBump}, whereas the actual proof of the exponent $1/2$ resides in \texttt{CodesAndCurves/Main.lean} $\to$ \texttt{Orbits/Bezout.lean} $\to$ \texttt{Orbits/WeilInequality.lean}; and (b)~\texttt{Integers/Main.lean} (lines $32$--$42$) passes \texttt{(Join.weilBound $\QQ$).zeta} \emph{into} the curve-theory instance assembling $\Theta.\texttt{field}$, so ``The Field of Integers'' is \emph{downstream} of RH (\texttt{Main.riemann} reaches \texttt{Seed.claim} but reaches neither \texttt{fieldOfIntegers} nor \texttt{Theta.field}).
+
+The reconstructed proof spine comprises five layers:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Layer 0: Finite 4-wire crossing tensor obstruction (\texttt{PlanarCrossing/Defs.lean}, lines $11$--$39$; $26/29$ roots).}
+On four indices in $\{0,1\}^k$, let $T_{\mathrm{cross}}(x_0,x_1,x_2,x_3) = \mathbf{1}[x_0 = x_2,\, x_1 = x_3]$ be the non-planar wire-swap tensor. A \emph{thin tensor} contracts four Boolean arrays around a square with opposite bond widths $\le 2^{(\theta+\delta)k}$ and $\le 2^{(1-\theta+\delta)k}$ ($0 \le \theta \le 1$) and diagonal bond widths $\le 2^{\delta k}$. \texttt{Seed.claim} ($31,755$ exported declarations) proves that no $\RR$-span of $\le 2^{\delta k}$ thin tensors approximates any nonzero rational combination of integer crossing tensors within $\ell_\infty$ error $2^{-Ck}$ for all large~$k$. \texttt{CostComplexityMeasures} converts that wire-crossing lower bound into subadditive complexity tariffs.
+
+\item \textbf{Layer 1: Hypercube charged bits and continuous-rank lattices over $\texttt{Site} = \RR$ (\texttt{Cube}, \texttt{ChargedBits}, \texttt{Defs/TensorSubobjectAxioms.lean}).}
+Over Boolean hypercube permutation group algebras $\mathrm{MonoidAlgebra}\;A\;(\mathrm{Perm}(s \to \mathrm{Bool}))$, \texttt{ChargedBits} builds Euclidean-covariance fourth-moment Gaussian charges ($(q\,\xi).\mathrm{pair}(q\,\eta) = \sum_b \xi_b \eta_b$) and takes an ultralimit over finite site sets $\times$ finite place sets (\texttt{Cube/InfinitelyManySites/Main.lean}, lines $181$--$191$). The limit inhabits a von~Neumann continuous-rank modular lattice \texttt{World L} with normalized real rank $r : \mathrm{Sub}(X) \to \RR$, metric $d(X,Y) = r(X \vee Y) - r(X \wedge Y)$, Arakelov degree $\deg_D = \mathrm{vol}_D - \mathrm{ht}$, and an action of $\mathrm{Perm}(\RR)$ ($\texttt{Site} := \RR$). Here $\texttt{On}\;S\;X$ requires that fixing some \emph{countable} subset of $S \subseteq \RR$ pointwise fixes~$X$. Over $\QQ$, $\ZZ \otimes_{\ZZ} \ZZ = \ZZ$ collapses to 1D: for any fractional rank $0 < r(X) < 1$, overlapping self-intersection $X \wedge X = X$ violates $r(X)^2 = r(X)$ (formalized in \texttt{DisjointSupportContinuousLatticeAndCollapse.lean}). Because $\RR$ is uncountable while supports are countable, a site permutation always shifts a second factor onto a disjoint support $S^{\mathrm{c}}$, where \texttt{TensorSubobjectAxioms.lean} enforces multiplicative rank and Leibniz degree:
+\[
+r(X \otimes Y) = r(X)\,r(Y), \qquad \deg_{D \boxplus E}(X \otimes Y) = r(Y)\deg_D X + r(X)\deg_E Y.
+\]
+
+\item \textbf{Layer 2: Limit codes and 1D Riemann--Roch section spaces (\texttt{Defs/Code.lean}, \texttt{Theta/Main.lean}, \texttt{RiemannRoch/Main.lean}).}
+On an id\`ele-class real flow $Z$ with scale $E(z) = \exp(\mathrm{pos}(z))$, a Lipschitz \texttt{Code} is a bounded-subobject trajectory $A(z)$ of height $\le C E(z)$ obeying $d_{h E(z)\mathrm{pos}(p)D_p}(A(z p^j), A(z)) \le C h$ at cofinite prime shifts. Using qualitative Hecke equidistribution (with zero square-root error rate assumed) and level-$N$ id\`ele quotients $U(K,N)$, \texttt{Theta/Main.lean} constructs faithful Lipschitz codes and \texttt{RiemannRoch/Main.lean} takes rescaled ultralimits to produce 1D limit curves with section spaces, moving divisors, and bounded graphs.
+
+\item \textbf{Layer 3: Geometric origin of the exponent $1/2$ (\texttt{Orbits/Bezout.lean}, \texttt{Integrals.lean}, \texttt{WeilInequality.lean}).}
+Let $\psi \ge 0$ be a compactly supported balanced bump with $\mu = \int \psi = \int E\psi > 0$ and autocorrelation $f(u) = \int E(\sigma)\psi(\sigma)\psi(\sigma u)\,d\sigma$. At large scale $X = E(z)$, shift one copy to $\phi(\sigma) = h\psi(\sigma z^{-1})$ and permute its countable site support to a disjoint subset of~$\RR$. \texttt{Orbits/Bezout.lean} (lines $37$--$80$) bounds primitive-period-weighted orbit incidences of the two graphs above by $(1+h)\mu^2 + D + hX((1+h)\mu^2 + Dh)$, while \texttt{Orbits/Integrals.lean} bounds each orbit integral below by $h f(\pi z^{-1}) - O(h^2 + E(\pi)^{-1})f(1)$. Setting $h = X^{-1/2}$ balances the competing error scales $h$ and $1/(hX)$ (formalized in \texttt{OrbitBudgetAndBezoutScaleBalance.lean}), dividing by $h$ to yield $\mu^2 X + 2(\mu^2 + D)\sqrt{X} + \mu^2$. Covering $\mathrm{supp}(f)$ by finitely many translates where $f > f(1)/2$ (\texttt{Orbits/WeilInequality.lean}, lines $110$--$207$) caps total participating orbit weights at $O(X)$ so summed losses remain $O(\sqrt{X})$, yielding the one-sided prime bound
+\[
+\sum_{p} \mathrm{pos}(p)\, f(p z^{-1}) \;\le\; \mu^2 X + O_\psi(\sqrt{X}).
+\]
+Taking the Laplace transform of the nonnegative slack (\texttt{Hecke/WeilInequality.lean} and \texttt{Hecke/RealZeros.lean}) excludes off-line zeros and proves Mathlib's \texttt{RiemannHypothesis} (\texttt{Main.riemann}) and number-field Hecke RH (\texttt{Main.hecke}).
+
+\item \textbf{Layer 4: Downstream assembly of $\Theta.\texttt{field}$ and $\GL_n$ reciprocity (\texttt{Integers/Main.lean}, \texttt{Pascal/Field.lean}, \texttt{Signature.lean}).}
+Equipped with \texttt{(Join.weilBound $\QQ$).zeta}, \texttt{Integers.fieldOfIntegers} ($24/29$ roots, export row $861,201,092$) endows the permutation-stable subfield $\Theta.\texttt{field}$ with a real shift flow $A(t) \mapsto A(t+s)$ commuting with Krull Galois groups $\Gal(\Omega/\Theta.\texttt{field})$, an opposite operator coordinate ring \texttt{Mirror (Op Kbar.lin)} (\texttt{Pascal/Field.lean}), local Weil signature maps from $\texttt{WeilReal}$ and $\texttt{WeilGroup}\;p \times S_3$, and \texttt{FormsAsCovers} realizing $\GL_n$ cusp forms as unitary covers to prove $\GL_n$ reciprocity, Strong Artin, Fontaine--Mazur, Sato--Tate, Hasse--Weil, Grothendieck--Katz $p$-curvature, and the Section Conjecture.
+\end{enumerate}
+
+\section{Unexposed Zero-Axiom Theorems Inside \texttt{Results/All.lean}}
+\label{sec:unexposed}
+
+Scanning all $129,496$ library modules imported by \texttt{Results/All.lean} identifies $72,250$ \texttt{Prop} definitions and $29,469$ closed proving theorems, whereas \texttt{Challenge.lean} exposes only $839$ propositions ($1.16\%$). Filtering out statement-only skeletons whose premise bundles are never instantiated in \texttt{gln} (\texttt{ZilberPink/EllipticPowers} with its uninstantiated $62$-field \texttt{Leaves} record, conditional \texttt{ShimuraEffective.effective\_of}, and \texttt{DegreeFreeVojta.VojtaLinear}) and subtracting results already verified at MIT in \texttt{lsernau/abc-lean}~\cite{Sutherland2026AbcLean} (ABC, curve Vojta, Mordell, Szpiro, pure/mixed Shimura Zilber--Pink, and Serre uniformity at $2^{2^{145}}d^4$, improved in \texttt{gln} to $b \ge 141$, $p > 2^{2^{141}}d^4$), Table~\ref{tab:unexposed} lists five major closed zero-\texttt{sorry}, zero-custom-axiom theorems proved inside \texttt{constantterm/gln} that are completely absent from \texttt{README.md}, \texttt{Challenge.lean}, and \texttt{abc-lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Major unexposed zero-\texttt{sorry}, zero-custom-axiom theorems verified in \texttt{constantterm/gln} source.}
+\label{tab:unexposed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Theorem \& Mathematical Result & Cone & Primary Lean~4.34.1 File & Verification \& Novelty Notes \\
+\midrule
+\textbf{Grothendieck--Teichm\"uller Conjecture} ($\Gal(\overline{\QQ}/\QQ) \xrightarrow{\sim} \GT$) & $669$ files & \texttt{AnabelianGeometry/\allowbreak GrothendieckTeichmuller/\allowbreak Assembly/\allowbreak GrothendieckTeichmuller/\allowbreak Main.lean} & \texttt{Final.all : Main $\wedge$ MarkingUniqueness.Main' $\wedge$ Iso}; Drinfeld 2/3-cycle hexagon + Ihara 5-cycle pentagon continuous isomorphism. \\
+\addlinespace[2pt]
+\textbf{Coleman's Conjecture \& Uniform Mumford--Tate Finiteness} & $128$ files & \texttt{AbelianVarieties/\allowbreak UniformBounds/\allowbreak Main.lean} (lines $113$--$115$) & \texttt{coleman}, \texttt{mumfordTate}, \texttt{galois}; uniform endomorphism-order finiteness in fixed $(g,d)$; marked \texttt{ABSENT} in \texttt{abc-lean}. \\
+\addlinespace[2pt]
+\textbf{Hironaka Char-0 Strong Resolution of Singularities} & $498$ files & \texttt{AlgebraicGeometry/\allowbreak Resolution/\allowbreak MainTheorem.lean} (lines $68$--$85$) & \texttt{strongResolutionOfSingularities\allowbreak CharZeroRelDim\_holds} over Mathlib \texttt{Scheme.\{u\}} via Koll\'ar principalization with SNC boundary. \\
+\addlinespace[2pt]
+\textbf{Pro-$p$ Anabelian \texttt{Hom} Conjecture \& Motivic $\ell$-Independence} & $724$ files & \texttt{AnabelianGeometry/\allowbreak ProPGrothendieckConjecture/\allowbreak Main.lean}; \texttt{Motives/.../Weights/Main.lean} & \texttt{proPHomConjectureForCurves\_holds$_2$} ($p \neq 2$, stronger than \texttt{Isom}); \texttt{IndependenceOfEllNumberField $\ell$ $\ell'$} and \texttt{cancels} (in export row $1.276\text{B}$). \\
+\addlinespace[2pt]
+\textbf{Effective Siegel Zilber--Pink \& \texttt{abcBound $\to$ OPTn} Bridge} & $612$ files & \texttt{ZilberPink/\allowbreak SiegelEffective/\allowbreak EffectiveBound.lean}; \texttt{ModularEffective/\allowbreak Assembly/Main.lean} & Closes \texttt{SiegelEffective.effective} (\texttt{rest} in export row $1.578\text{B}$); \texttt{SerreUniformity.abcBound} ($A = 2^{2^{133}}$) discharges \texttt{AbcPoly A 1} for \texttt{OPTn\_holds}. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In particular, \texttt{Published.SerreUniformityQuestion.abcBound} (exported at row $1,240,493,091$) proves $h(x) \le 3R + A\sqrt{d}$ for $x \neq 0,1$ over $[F:\QQ] = d \ge 1$ with $A = 2^{2^{133}}$ and $R = \mathrm{rad}_{\log}(x) + \frac{1}{d}\log|\Delta_F|$. Because $3 \le A d$ and $\sqrt{d} \le d$, one immediately obtains $h(x) \le A d (1 + R)$ (mechanized in \texttt{G2WeightZeroDescentAndAbcPolyBridge.lean}), discharging \texttt{IsogenyEstimate.AbcPoly A 1} and rendering \texttt{ModularEffective.Final.OPTn\_holds} and \texttt{cyclicIsogenyBoundOfAbcPoly\_holds} unconditional.
+
+\section{Exact 99.74 GB Export Census and 31-Bit \texttt{con-ron} Arena Reallocation}
+\label{sec:arena}
+
+Across MIT's complete $99,741,333,546$-byte \texttt{Results-solution.ndjson} ($12,186,304,173$ bytes compressed), streaming blockwise census and reverse-closure passes record $1,714,615,667$ lines, $1,691,763,039$ expression records ($1,558,188,331$ \texttt{app}, $80,141,359$ \texttt{lam}, $47,054,367$ \texttt{forall}, $3,123,732$ \texttt{let}, $3,054,583$ \texttt{const}, $176,862$ \texttt{proj}, $21,731$ \texttt{natVal}, $864$ \texttt{sort}, $691$ \texttt{bvar}, $519$ \texttt{strVal}), $20,514,150$ explicit names, $23,558$ levels, and $2,314,919$ declarations ($1,895,468$ theorems, $389,577$ definitions, $29,638$ inductives, $229$ opaques, $4$ quotients, and the $3$ permitted axioms).
+
+\begin{theorem}[Deterministic coarsening refutation of target sharding on unmodified \texttt{con-ron}]
+\label{thm:coarsening}
+In \texttt{con-ron} commit \texttt{45af676} (pinned by Lean \texttt{v4.37.0-rc2} and \texttt{v4.37.1}), \texttt{arena/handle.rs} allocates $2^{30} = 1,073,741,824$ persistent \texttt{app} handles and $2^{26} = 67,108,864$ persistent handles to each other expression constructor. Under a deterministic 35-bit topological coarsening hash that erases universe levels, binder names, projection indices, and string payloads while preserving declaration IDs and the verified-distinct $691$ \texttt{bvar} and $21,731$ \texttt{natVal} leaves, the $A = 1,558,188,331$ raw applications occupy $B = 1,506,512,598$ distinct buckets. Consequently, any sub-cone containing $a$ raw applications requires at least $\max(0, B - (A - a)) = \max(0, a - 51,675,733)$ persistent \texttt{app} handles. Exactly $23$ of the $29$ primary \texttt{Results.*} cones satisfy $a - 51,675,733 > 2^{30}$ (ranging from $1,082,305,936$ on \texttt{Results.cusp\_forms\_are\_covers} to $1,438,770,260$ on \texttt{Results.section\_conjecture\_theorem}), so no target-partition count $K \le 3,858$ can verify those $23$ unchanged cones on unmodified \texttt{con-ron}. Conversely, the remaining $6$ primary cones (\texttt{periodRings}, \texttt{arthurForm}, \texttt{genericTempered}, \texttt{p\_curvature\_theorem}, \texttt{points\_are\_zeros\_definition}, \texttt{shtukas\_definition}) together with all $3,829$ auxiliary obligations ($3,835 / 3,858$ named targets) span $381,452$ declarations, $151,584,776$ applications, and $8,717,592$ lambdas, fitting well inside unmodified \texttt{con-ron}.
+\end{theorem}
+
+\begin{remark}[Correction to Paper~XLII resource and sharding projection]
+Theorem~\ref{thm:coarsening} corrects two projections made prior to streaming the $99.74$~GB export in Paper~XLII~\cite{Barton2026Paper42}: (1)~while our C++20 sharder cleanly extracts self-contained sub-cones below $2^{30}$ (such as \texttt{Main.riemann} at $20.0$~M applications and the $3,835$-obligation partial union at $151.6$~M applications), $K$-way sharding alone cannot fit the $23$ giant \texttt{Results.*} cones on unmodified \texttt{con-ron}; and (2)~on the full $1.692 \times 10^9$-\texttt{Expr} graph, our sharder's `13`-byte expression arrays plus `1`-byte mask and `4`-byte remap vector require a $30.45$~GB memory floor ($36.38$~GB at $2^{31}$ vector capacity), so full-file preprocessing should budget $64$--$96$~GiB RAM rather than $<20$~GB.
+\end{remark}
+
+Crucially, \texttt{con-ron}'s 31-bit persistent handle word ($2^{31} = 2,147,483,648$ slots) is \emph{already} large enough for the entire raw $99.74$~GB export without widening handles to 64~bits; capacity failed only because $7 \times 2^{26}$ slots were reserved for small constructors (where \texttt{let}, the largest, uses $3,123,732$) while \texttt{lam} ($80.14$~M $> 2^{26}$) and \texttt{app} ($1,558.19$~M $> 2^{30}$) overflowed. In \texttt{ConRonPersistent31BitArenaLayout.lean}, we prove with empty axiom footprint \texttt{[]} that partitioning $[0, 2^{31})$ into $128$ blocks of $2^{24} = 16,777,216$ slots (Table~\ref{tab:layout}) is range-safe, injective, roundtrip-exact, accommodates every raw constructor count in MIT's export before any interning savings, and keeps combined persistent plus scratch capacity ($3,808,428,032$) below \texttt{con-ron}'s existing $4,000,000,000$ store-walk fuel bound.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified 31-bit persistent handle-interval reallocation (\texttt{ConRonPersistent31BitArenaLayout.lean}).}
+\label{tab:layout}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Persistent Constructor Class & $2^{24}$-Unit Interval & Proposed Capacity & Raw MIT Export Rows & Spare Before Interning \\
+\midrule
+7 small constructors (each) & $[0,7)$ ($1$ unit each) & $16,777,216$ & $\le 3,123,732$ (\texttt{let}) & $\ge 13,653,484$ \\
+Reserved sentinel block & $[7,8)$ ($1$ unit) & $16,777,216$ & $0$ & $16,777,216$ \\
+\texttt{lam} (lambda) & $[8,16)$ ($8$ units) & $134,217,728$ & $80,141,359$ & $54,076,369$ \\
+\texttt{pi} (\texttt{forallE}) & $[16,20)$ ($4$ units) & $67,108,864$ & $47,054,367$ & $20,054,497$ \\
+\texttt{app} (application) & $[20,128)$ ($108$ units) & $1,811,939,328$ & $1,558,188,331$ & $253,750,997$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{\texorpdfstring{Non-$\GL_n$ Number-Field Descents and the $(\ZZ/4\ZZ)^2 \to \SO_6$ Barrier}{Non-GLn Number-Field Descents and the (Z/4Z)2 to SO6 Barrier}}
+\label{sec:beyond}
+
+In \texttt{Challenge.lean}, \texttt{functoriality\_all\_representations} operates on \texttt{ComplexDualGroup} products of $\GL_n$, while \texttt{ArthurRamanujanSplitReductive} and \texttt{GenericIwahoriTemperedness} prove temperedness for \emph{given} spherical or Iwahori-generic representations rather than constructing packets on non-$\GL_n$ groups. Nevertheless, pairing \texttt{constantterm/gln}'s unconditional $\GL_N$ clauses with published automorphic descent theorems unlocks immediate non-$\GL_N$ reciprocity corollaries on paper:
+
+\begin{proposition}[Unconditional generic weak reciprocity for split $G_2$ and odd $\GSpin_{2n+1}$]
+\label{prop:g2descent}
+Under the standard mathematical dictionary identifying \texttt{Challenge.lean}'s $\GL_N$, Weil--Deligne, and weight-monodromy predicates with classical automorphic $L$-functions, let $F$ be any number field and $\rho : \Gamma_F \to G_2(\overline{\QQ}_\ell)$ a continuous geometric representation such that $V = r_7 \circ \rho$ is absolutely irreducible (with no totally real hypothesis on $F$ and no regular Hodge--Tate restriction):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Preserving a nondegenerate quadratic form with $\det V = 1$ forces purity weight $w = 0$ ($q^{7w} = 1$ at unramified places), so \texttt{PureRepresentations} and \texttt{IsGaloisSide.cuspidal} yield a weight-zero cuspidal $\GL_7(\AAring_F)$ representation~$\Pi$.
+\item Applying the same weight-zero clause to $U = \bigwedge^3 V$ ($\dim = 35$, which contains an invariant line from the alternating $G_2$ $3$-form) gives Tate multiplicity $m \ge 1$ and an order-$m$ pole of the complete Euler product at $s = 1$. By \texttt{WeightMonodromy$_2$.IsPure} at weight zero ($N^2$ is injective on the weight-$2$ subspace, precluding a $q$-eigenvector in $(\ker N)^I$), omitting finitely many ramified local factors cannot cancel the pole at $s = 1$.
+\item Applying Hundley--Liu~\cite[Theorem~1.0.2]{HundleyLiu2013G2} yields a globally generic cuspidal automorphic representation of split $G_2 / F$ whose unramified Satake parameters recover the exact $G_2(\CC)$-conjugacy classes of $\rho(\mathrm{Frob}_v)$ at almost all places (by $|W(G_2)| = 12$ zero-sum signed-permutation rigidity of $(1, x^{\pm 1}, y^{\pm 1}, z^{\pm 1})$ with $xyz = 1$, verified across regular and degenerate tori in \texttt{G2WeightZeroDescentAndAbcPolyBridge.lean}).
+\end{enumerate}
+The identical weight-zero pole argument on $\bigwedge^2 V \otimes \omega^{-1}$ yields generic weak descent to split $\GSpin_{2n+1}/F$ via Hundley--Sayag~\cite{HundleySayag2011GSpin}, while Arthur~\cite{Arthur2013Endoscopic} and Mok~\cite{Mok2015Unitary} transfer self-dual and conjugate-self-dual parameters to quasi-split classical and unitary groups.
+\end{proposition}
+
+\begin{theorem}[Bare-kernel $(\ZZ/4\ZZ)^2 \to \SO_6(\CC)$ obstruction to $\GL_N$-character reconstruction]
+\label{thm:so6}
+Define $\rho_1, \rho_2 : (\ZZ/4\ZZ)^2 \to \SO_6(\CC)$ on three hyperbolic planes by phase exponents $(a, -a, b, -b, a+b, -(a+b)) \bmod 4$ and $(-a, a, b, -b, a+b, -(a+b)) \bmod 4$ (conjugated by the $\det = -1$ reflection swapping wires $0 \leftrightarrow 1$). As verified exhaustively in \texttt{SO6PointwiseVsGlobalConjugacyObstruction.lean}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For every $(a,b) \in (\ZZ/4\ZZ)^2$, at least one of $a, b, a+b$ lies in $\{0,2\} \bmod 4$, yielding an even permutation in $A_6 \subset \SO_6(\CC)$ ($\det = +1$) conjugating $\rho_1(a,b)$ to $\rho_2(a,b)$. Hence $R \circ \rho_1 \simeq R \circ \rho_2$ (with identical traces) for \emph{every} algebraic representation $R : \SO_6 \to \GL_N$.
+\item All six characters of $(\ZZ/4\ZZ)^2$ in $\rho_1$ are pairwise distinct, forcing any global orthogonal intertwiner to use the unique wire transposition $(0\;1)$ of determinant $-1$ times a reciprocal plane-scaling matrix of determinant $+1$; thus $\rho_1$ and $\rho_2$ are \emph{not} $\SO_6(\CC)$-conjugate.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:so6} pinpoints why \texttt{constantterm/gln}'s $\GL_N$ trace transfers plus Jihao~Liu's function-field monograph~\cite{Liu2026LanglandsV2} do not yet close arbitrary reductive groups $G$ over number fields: whereas Liu's regularized Eisenstein specialization (\texttt{liuxiv:2612.0205v2}, Proposition~3.7) reduces boundary parameters to cuspidal Levi data, his simple-group occurrence step (Theorem~12.9 and Section~25) relies on ULA sheaves and V.~Lafforgue excursion operators on the geometric stack $\mathrm{Bun}_G$ over $\FF_q$. Over number fields, bypassing Theorem~\ref{thm:so6} and constructing nonvanishing packets for general $G$ (including $F_4, E_6, E_7, E_8$) requires upgrading $\GL_N$ covers of $\Theta.\texttt{field}$ to coherent $\widehat{G}$-valued \texttt{IsCover} ($G$-codes) paired with an arithmetic occurrence theorem.
+
+\section{Five-Checker Bare-Kernel Lean 4.37.1 Formalization Summary}
+\label{sec:lean}
+
+Table~\ref{tab:lean} summarizes our five zero-explicit-import Lean~4.37.1 modules in \texttt{lean\_bundle/gln\_rh\_cone\_and\_arena\_capacity/} ($526$ active non-comment lines, maximum $202 \le 250$ per leaf, $17$ exported theorems, literal empty axiom footprint \texttt{[]} certified across \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}, paired with our $25,089$-assertion stdlib verifier \texttt{verifiers/verify\_gln\_rh\_cone\_and\_arena\_capacity.py}).
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-explicit-import, empty-axiom (\texttt{[]}) Lean~4.37.1 modules for Paper~XLV.}
+\label{tab:lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+Module (\texttt{lean\_bundle/gln\_rh\_cone\_and\_arena\_capacity/}) & Active LOC & Thms & Mechanized Core (\texttt{[]} Axiom Footprint) \\
+\midrule
+\texttt{ConRonPersistent31BitArenaLayout.lean} & $202$ & $4$ & $2^{24}$-block 31-bit handle packing $< 2^{31}$, roundtrip, injectivity, $23/29$ coarsening bound $> 2^{30}$, and $< 4\times 10^9$ store fit. \\
+\texttt{OrbitBudgetAndBezoutScaleBalance.lean} & $130$ & $4$ & Restricted-support orbit loss absorption and exact $h = X^{-1/2}$ B\'ezout two-scale square-completion and factorization. \\
+\texttt{DisjointSupportContinuousLatticeAndCollapse.lean} & $59$ & $4$ & Fractional-rank $r^2 < r u$ self-intersection collapse impossibility, shifted site disjointness, and Leibniz Arakelov slope additivity. \\
+\texttt{SO6PointwiseVsGlobalConjugacyObstruction.lean} & $68$ & $3$ & Exhaustive $(\ZZ/4\ZZ)^2 \to \SO_6$ pointwise $A_6$-conjugacy across all $16$ elements vs.\ unique odd ($\det = -1$) global wire map. \\
+\texttt{G2WeightZeroDescentAndAbcPolyBridge.lean} & $67$ & $2$ & $|W(G_2)| = 12$ zero-sum signed-permutation rigidity across regular/degenerate tori and \texttt{abcBound $\to$ AbcPoly} inequality bridge. \\
+\midrule
+\textbf{Total (5 standalone leaves, 5 checkers PASS)} & $\mathbf{526}$ & $\mathbf{17}$ & \textbf{100\% literal \texttt{[]} empty axiom footprint} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

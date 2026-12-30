@@ -16,11 +16,11 @@
     "corrupted_proof_rejected_by_nanoda": true,
     "con_leche_sorry_exit": 2
   },
-  "modules_verified": 248,
-  "strict_empty_axiom_modules": 241,
-  "total_exported_theorems": 7179,
-  "total_ndjson_mb": 268.229,
-  "total_wall_sec": 662.69,
+  "modules_verified": 253,
+  "strict_empty_axiom_modules": 246,
+  "total_exported_theorems": 7196,
+  "total_ndjson_mb": 270.318,
+  "total_wall_sec": 681.46,
   "modules": [
     {
       "module": "lean_bundle/CurveSections.lean",
@@ -4751,6 +4751,101 @@
         "con_leche": 0.017,
         "con_ron": 0.035,
         "nanoda_bin": 0.013
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/gln_rh_cone_and_arena_capacity/ConRonPersistent31BitArenaLayout.lean",
+      "exported_theorems": 4,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 594660,
+      "con_leche_decls": 193,
+      "con_ron_decls": 193,
+      "nanoda_decls": 251,
+      "times_sec": {
+        "lean": 0.31,
+        "leanchecker_paranoid": 0.648,
+        "leanexport": 0.314,
+        "con_leche": 0.022,
+        "con_ron": 0.041,
+        "nanoda_bin": 0.02
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/gln_rh_cone_and_arena_capacity/DisjointSupportContinuousLatticeAndCollapse.lean",
+      "exported_theorems": 4,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 355150,
+      "con_leche_decls": 148,
+      "con_ron_decls": 148,
+      "nanoda_decls": 188,
+      "times_sec": {
+        "lean": 0.214,
+        "leanchecker_paranoid": 0.523,
+        "leanexport": 0.311,
+        "con_leche": 0.016,
+        "con_ron": 0.037,
+        "nanoda_bin": 0.019
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/gln_rh_cone_and_arena_capacity/G2WeightZeroDescentAndAbcPolyBridge.lean",
+      "exported_theorems": 2,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 605502,
+      "con_leche_decls": 282,
+      "con_ron_decls": 282,
+      "nanoda_decls": 348,
+      "times_sec": {
+        "lean": 4.318,
+        "leanchecker_paranoid": 4.054,
+        "leanexport": 0.308,
+        "con_leche": 2.37,
+        "con_ron": 1.445,
+        "nanoda_bin": 1.172
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/gln_rh_cone_and_arena_capacity/OrbitBudgetAndBezoutScaleBalance.lean",
+      "exported_theorems": 4,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 199254,
+      "con_leche_decls": 53,
+      "con_ron_decls": 53,
+      "nanoda_decls": 68,
+      "times_sec": {
+        "lean": 0.257,
+        "leanchecker_paranoid": 0.541,
+        "leanexport": 0.307,
+        "con_leche": 0.017,
+        "con_ron": 0.035,
+        "nanoda_bin": 0.013
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "lean_bundle/gln_rh_cone_and_arena_capacity/SO6PointwiseVsGlobalConjugacyObstruction.lean",
+      "exported_theorems": 3,
+      "exported_axioms": [],
+      "strict_empty_axioms": true,
+      "ndjson_bytes": 436267,
+      "con_leche_decls": 208,
+      "con_ron_decls": 208,
+      "nanoda_decls": 260,
+      "times_sec": {
+        "lean": 0.307,
+        "leanchecker_paranoid": 0.658,
+        "leanexport": 0.309,
+        "con_leche": 0.03,
+        "con_ron": 0.047,
+        "nanoda_bin": 0.036
       },
       "status": "PASS"
     }
