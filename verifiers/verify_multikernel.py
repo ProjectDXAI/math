@@ -72,6 +72,8 @@ LEAN_PATTERNS = [
     "lean_bundle/gauss_manin_lcm_witt_carries_monodromy/*.lean",
     "lean_bundle/constantterm_gln_challenge_spec_audit/*.lean",
     "lean_bundle/gln_rh_cone_and_arena_capacity/*.lean",
+    "lean_bundle/con_ron_31bit_tannakian_and_exceptional_langlands/*.lean",
+    "lean_bundle/cross_repo_d13f23b7_c4_hodge_and_permanent_abp/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references

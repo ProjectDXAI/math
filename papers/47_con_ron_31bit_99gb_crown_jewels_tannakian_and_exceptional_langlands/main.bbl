@@ -1,0 +1,127 @@
+\begin{thebibliography}{10}
+
+\bibitem{Barton2026Paper45}
+T.J. Barton.
+\newblock Decompiling the 649-module {M}athlib \texttt{RiemannHypothesis} cone,
+  unexposed zero-axiom theorems, exceptional {$G_2$} and {$\mathrm{GSpin}$}
+  descents, and exact 32-bit \texttt{con-ron} arena capacity in
+  \texttt{constantterm/gln}.
+\newblock \url{https://hexagonmath.org/abs/2612.11949}, 2026.
+\newblock Paper XLV in \texttt{ProjectDXAI/math}.
+
+\bibitem{Barton2026Paper42}
+T.J. Barton.
+\newblock Specification, non-vacuity, definition-body, and sharded-kernel audit
+  of the 37,779-line \texttt{constantterm/gln} {L}anglands challenge with
+  bare-kernel {L}ean~4 cores.
+\newblock \url{https://hexagonmath.org/abs/2612.11274}, 2026.
+\newblock Paper XLII in \texttt{ProjectDXAI/math}.
+
+\bibitem{ConstantTerm2026GLN}
+{constantterm}.
+\newblock \texttt{constantterm/gln}: Global {L}anglands reciprocity for
+  {$\mathrm{GL}_n$} over number fields in {L}ean~4.
+\newblock \url{https://github.com/constantterm/gln}, 2026.
+\newblock Commit \texttt{2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}, 129,497
+  Lean files, 18,164,373 lines.
+
+\bibitem{Deligne1982Hodge}
+Pierre Deligne.
+\newblock Hodge cycles on abelian varieties (notes by {J.S.\ Milne}).
+\newblock In {\em Hodge Cycles, Motives, and Shimura Varieties}, volume 900 of
+  {\em Lecture Notes in Mathematics}, pages 9--100. Springer, 1982.
+
+\bibitem{DeligneMilne1982}
+Pierre Deligne and James~S. Milne.
+\newblock Tannakian categories.
+\newblock In {\em Hodge Cycles, Motives, and Shimura Varieties}, volume 900 of
+  {\em Lecture Notes in Mathematics}, pages 101--228. Springer, 1982.
+
+\bibitem{Espinosa2026Dyadic}
+Malors Espinosa.
+\newblock Local densities of quadratic orders and dyadic {K}loosterman sums for
+  {B}eyond {E}ndoscopy.
+\newblock {\em Annales Math{\'e}matiques du Qu{\'e}bec}, 50(1):201--229, 2026.
+\newblock \texttt{arXiv:2402.08013}, Proposition~9.
+
+\bibitem{Ginzburg2015F4}
+David Ginzburg.
+\newblock Towards a classification of global integral constructions and
+  functorial liftings using the small representations.
+\newblock \texttt{arXiv:1503.06409}, 2015.
+
+\bibitem{HoProtzenko2022Aeneas}
+Son Ho and Jonathan Protzenko.
+\newblock Aeneas: {R}ust verification by functional translation.
+\newblock In {\em Proceedings of the ACM on Programming Languages (ICFP)},
+  volume~6, pages 711--741, 2022.
+
+\bibitem{HundleyLiu2023G2}
+Joseph Hundley and Baiying Liu.
+\newblock On automorphic descent from {$\mathrm{GL}_7$} to {$G_2$}.
+\newblock {\em Journal of the European Mathematical Society},
+  25(11):4395--4458, 2023.
+
+\bibitem{HundleySayag2016GSpin}
+Joseph Hundley and Eitan Sayag.
+\newblock Descent construction for {$\mathrm{GSpin}$} groups.
+\newblock {\em Memoirs of the American Mathematical Society}, 243(1148), 2016.
+\newblock \texttt{arXiv:1110.6788}.
+
+\bibitem{Larsen1994Acceptable}
+Michael Larsen.
+\newblock On the conjugacy of element-conjugate homomorphisms.
+\newblock {\em Israel Journal of Mathematics}, 88:253--277, 1994.
+
+\bibitem{Larsen1996Acceptable}
+Michael Larsen.
+\newblock On the conjugacy of element-conjugate homomorphisms. {II}.
+\newblock {\em Quarterly Journal of Mathematics}, 47(1):73--85, 1996.
+
+\bibitem{Liu2026LanglandsV2}
+Jihao Liu.
+\newblock Global {L}anglands functoriality over function fields (version~2).
+\newblock \url{https://jihaoliu.org/abs/2612.0205v2/}, 2026.
+\newblock \texttt{liuxiv:2612.0205v2}, 396 pages, 29 December 2026.
+
+\bibitem{PollackShah2018PGSp6}
+Aaron Pollack and Shrenik Shah.
+\newblock The spin {$L$}-function on {$\mathrm{GSp}_6$} via a non-unique model.
+\newblock {\em American Journal of Mathematics}, 140(3):753--788, 2018.
+
+\bibitem{Sutherland2026AbcLean}
+Luke Sernau and Andrew~V. Sutherland.
+\newblock Independent two-machine verification of \texttt{lsernau/abc-lean}
+  ({ABC}, {V}ojta, {M}ordell, {S}erre uniformity, and {Z}ilber--{P}ink).
+\newblock \url{https://math.mit.edu/~drew/abc-lean/}, 2026.
+\newblock December 2026.
+
+\bibitem{Sutherland2026GLN}
+Andrew~V. Sutherland.
+\newblock Verification files for {L}ean proofs of {L}anglands reciprocity for
+  {$\mathrm{GL}_n$} over number fields.
+\newblock \url{https://math.mit.edu/~drew/gln/}, 2026.
+\newblock MIT two-machine verification record, 29 December 2026.
+
+\bibitem{Tanaka2026Dyadic}
+Toru Tanaka.
+\newblock Ramified dyadic {K}loosterman generating series and overorder
+  multiplicities in {B}eyond {E}ndoscopy.
+\newblock \url{https://hexagonmath.org/abs/2612.11175}, 2026.
+\newblock \texttt{hexagon:2612.11175v1}, 29 December 2026 (listed with Toru
+  Tanaka as sponsor/contributor).
+
+\bibitem{Weidner2020Pseudo}
+Matthew Weidner.
+\newblock Pseudocharacters of classical groups.
+\newblock
+  \url{https://mattweidner.com/assets/pdf/pseudocharacters_revised_2_public.pdf},
+  2020.
+
+\bibitem{Yu2022Acceptable}
+Jun Yu.
+\newblock Acceptable compact {L}ie groups.
+\newblock {\em Peking Mathematical Journal}, 5:427--446, 2022.
+\newblock Accepted 2021; \texttt{arXiv:1806.06316}.
+
+\end{thebibliography}

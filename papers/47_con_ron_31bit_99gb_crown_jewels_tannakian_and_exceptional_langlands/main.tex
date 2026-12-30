@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Verified 31-Bit con-ron Acceptance of the Full 99.74 GB constantterm/gln Export, Standalone Crown-Jewel Cones, the Tannakian Conjugacy Defect Census, and Exceptional and Dyadic Beyond-Endoscopy Reciprocity},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\PGSp}{\mathrm{PGSp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\GSpin}{\mathrm{GSpin}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GT}{\widehat{\mathrm{GT}}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\Pf}{\mathrm{Pf}}
+\sloppy
+
+\title{\textbf{Verified 31-Bit \texttt{con-ron} Acceptance of the Full $99.74$~GB \texttt{constantterm/gln} Export,}\\
+\textbf{Standalone Crown-Jewel Cones, the Tannakian $\widehat{G}$-Conjugacy Census,}\\
+\textbf{and Exceptional and Dyadic Beyond-Endoscopy Reciprocity}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Andrew~V.\ Sutherland's two-machine MIT verification of \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN,Sutherland2026GLN} ($129,497$ Lean~4.34.1 files, $99.74$~GB kernel export \texttt{Results-solution.ndjson}), \texttt{con-leche} and \texttt{nanoda} accepted the full $2,314,919$-declaration export while the formally verified-in-Lean kernel \texttt{con-ron} halted at constructor capacity. Building on our 29-cone coarsening lower bound and 649-module \texttt{RiemannHypothesis} cone isolation~\cite{Barton2026Paper42,Barton2026Paper45}, we close that verification gap end to end, extract standalone multi-kernel cones for five unexposed theorems inside \texttt{Results/All.lean}, determine the exact Weyl toral conjugacy defect census across classical and exceptional dual groups, and formalize exceptional and ramified dyadic Beyond-Endoscopy reductions across $17$ zero-explicit-import, empty-axiom (\texttt{[]}) Lean~4.37.1 modules ($219$ exported theorems, each $\le 250$ active lines, verified across five independent checkers):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Full $99.74$~GB \texttt{con-ron -{}-verified -{}-compare} acceptance, $2^{32}$ FFI audit, and $5,945$-job \texttt{NoNative} refinement build (Section~\ref{sec:conron}):} Stock \texttt{con-ron} (\texttt{45af676}) overflows \emph{two} persistent tables simultaneously on \texttt{Results-solution.ndjson} ($1,558,188,331 > 2^{30}$ \texttt{app} and $80,141,046 > 2^{26}$ \texttt{lam}, with $1,692,846,065 > 1,677,721,600$ joint-store expressions), exiting with code~$2$ at $1,040.91$~s. A 17-file 31-bit $128 \times 2^{24}$-cell page patch (\texttt{con-ron-31bit.patch}) preserves 4-byte \texttt{EIdx} handles, passes an exhaustive $4,294,967,296$-word FFI round-trip and reserved-page rejection audit in $55.52$~s, and verifies the full $99.74$~GB export against both MIT's official $114,378$-declaration \texttt{Challenge.ndjson} ($516$ holes including $29/29$ \texttt{Results.*}, exit~$0$ in $1,695.68$~s, $56.40$~GiB peak RSS) and an explicit $3,858$-hole \texttt{AllTargets.ndjson} justifying every named obligation ($2,601.52$~s, $56.38$~GiB RSS). A companion patch (\texttt{kernel-pins.patch}) replaces Aeneas's \texttt{native\_decide} pin-length axiom with a balanced kernel-elaborated string tree, completing all $5,945$ \texttt{ConRon} Lake refinement jobs under $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ alone.
+\item \textbf{Zero-local-constant stock-Mathlib queries and five 3-kernel crown-jewel cones (Section~\ref{sec:cones}):} A 92-byte two-line stock-Mathlib query for \texttt{\_root\_.RiemannHypothesis} passes \texttt{con-ron -{}-compare}, \texttt{con-leche -{}-compare}, \texttt{nanoda\_bin}, and file-input \texttt{Comparator.verifyMatch} (after $38,432$-byte \texttt{Init} primitive completion, rejecting \texttt{False}). We extract and 3-kernel verify standalone \texttt{.ndjson.zst} cones for Grothendieck--Teichm\"uller (\texttt{Final.all}, $97,138$ declarations, also \texttt{Comparator.verifyMatch}-verified after restoring \texttt{MarkingsDifferByInner} elaboration context), Coleman/Mumford--Tate ($187,016$), strong characteristic-$0$ Hironaka ($68,147$, also \texttt{Comparator.verifyMatch}-verified), effective Siegel Zilber--Pink ($181,508$), and Serre uniformity ($124,182$, $a \ge 133$, $b \ge 141$), and audit exact quantifier scopes across the 649-module \texttt{GaussianModel} RH spine.
+\item \textbf{Tannakian $\widehat{G}$-code hypotheses, polarized-Pfaffian separation, and the 35-row Weyl toral census (Section~\ref{sec:tannakian}):} Stating complete Deligne--Milne~\cite{DeligneMilne1982} and Deligne~\cite{Deligne1982Hodge} hypotheses (including semisimplicity for character conjugacy and $L$-group outer twists), we prove word-trace collapse, formalize polarized-Pfaffian separation of Weidner's $(\ZZ/4\ZZ)^2 \to \SO_6$ pair ($-16$ vs.\ $+16$, defect $276 - 268 = 8$), and execute an exact Schreier-orbit Weyl toral census across $35$ group-level pairs. Whereas $G_2$ has zero 2-generator toral defect across $N = 2,\dots,40$ (while admitting a 3-generator non-toral octonion grading $(\ZZ/2\ZZ)^3$ of order $8 > 4$), \emph{all four higher exceptional root types admit explicit 2-generated toral Larsen pairs}: $F_4$ at level~$4$ ($219$ global vs.\ $213$ pointwise classes, defect~$6$), $E_6$ simply connected and outer-extended at level~$3$ (defects~$8$ and~$10$), $E_7$ simply connected at levels~$3,4$ (defects~$10$ and~$145$), and $E_8$ at levels~$3,4$ (defects~$5$ and~$105$), alongside $\Spin_8 \rtimes C_3$ at level~$5$ (defect~$329$).
+\item \textbf{Conditional exceptional descents, bad-place $N^2$-injectivity, Levi jet extraction, and mod-$64$ ramified dyadic Kloosterman dichotomy (Section~\ref{sec:exceptional}):} We delimit exact hypotheses for Hundley--Liu $G_2$~\cite{HundleyLiu2023G2}, Hundley--Sayag $\GSpin$~\cite{HundleySayag2016GSpin}, and Pollack--Shah $\PGSp_6/\QQ$~\cite{PollackShah2018PGSp6} descents, formalize bad-place weight-monodromy pole exclusion under $N^2$-injectivity and Jihao~Liu's Proposition~3.7 Levi jet extraction~\cite{Liu2026LanglandsV2}, and verify in $\ZZ[\sqrt{2}]/(64)$ ($\mm_v^{12} \supset \mm_v^{2r+5}$ for $r \le 2$) the Espinosa--Tanaka mod-$4\OO_{K_v}$ vs.\ mod-$\pi_v^2$ ramified dyadic Kloosterman dichotomy~\cite{Espinosa2026Dyadic,Tanaka2026Dyadic}.
+\end{enumerate}
+\end{abstract}
+
+\section{Open Community Context and Attribution}
+\label{sec:intro}
+
+Recent open verification efforts have combined public proof repositories, independent external kernels, and rapid cross-checking by multiple contributors. Full credit for the $129,497$-module Lean~4.34.1 number-field $\GL_n$ repository belongs to \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN}; full credit for the MIT two-machine verification campaign and $99.74$~GB export belongs to Andrew~V.\ Sutherland~\cite{Sutherland2026GLN}, building on the zero-trust \texttt{Challenge.lean} architecture developed with Luke~Sernau for \texttt{lsernau/abc-lean}~\cite{Sutherland2026AbcLean}; full credit for the 396-page Version~2 function-field Langlands monograph \texttt{liuxiv:2612.0205v2} belongs to Jihao~Liu~\cite{Liu2026LanglandsV2} (with structural introduction feedback from Tony~Feng); full credit for the external verification tools belongs to Kim~Morrison (\texttt{Comparator}), Mario~Carneiro (\texttt{nanoda\_bin}), Son~Ho and collaborators (Charon and Aeneas~\cite{HoProtzenko2022Aeneas}), and the \texttt{con-leche} and \texttt{con-ron} authors; and full credit for the dyadic Beyond-Endoscopy overorder correction belongs to Malors~Espinosa~\cite{Espinosa2026Dyadic} and \texttt{hexagon:2612.11175v1}~\cite{Tanaka2026Dyadic} (sponsored and contributed by Toru~Tanaka). All patches, standalone \texttt{.ndjson.zst} cones, bare-kernel Lean~4.37.1 modules, and deterministic Python verifiers reported here are publicly available in \texttt{ProjectDXAI/math}.
+
+\section{Full \texorpdfstring{$99.74$~GB \texttt{con-ron -{}-verified -{}-compare}}{99.74 GB con-ron --verified --compare} Acceptance and \texorpdfstring{\texttt{NoNative}}{NoNative} Refinement}
+\label{sec:conron}
+
+In MIT's verification log~\cite{Sutherland2026GLN}, \texttt{con-leche -{}-verified} and \texttt{nanoda\_bin} accepted \texttt{Results-solution.ndjson} ($99,741,333,546$~bytes, $1,714,615,667$ lines, $2,314,919$ declarations, $1,691,763,039$ expression rows), whereas stock \texttt{con-ron} (commit \texttt{45af676e734c2abdf6d3178f86bdf945b701b963}) exited with \texttt{expr constructor at capacity}. Our Paper~XLV census~\cite{Barton2026Paper45} proved via 35-bit coarsening that $23$ of the $29$ primary \texttt{Results.*} cones individually require at least $1,082,305,936$ to $1,438,770,260$ persistent \texttt{app} handles, exceeding $2^{30}$ even on single-root shards. Moreover, on the full export stock \texttt{con-ron} overflows \emph{two} constructor caps simultaneously:
+\[
+N_{\mathrm{app}} = 1{,}558{,}188{,}331 > 2^{30} = 1{,}073{,}741{,}824,
+\qquad
+N_{\mathrm{lam}} = 80{,}141{,}046 > 2^{26} = 67{,}108{,}864,
+\]
+and its joint challenge-plus-solution store reaches $1,692,846,065$ persistent expressions, exceeding stock \texttt{con-ron}'s total persistent expression table capacity of $25 \times 2^{26} = 1,677,721,600$.
+
+\begin{table}[htbp]
+\centering
+\caption{31-bit $128 \times 2^{24}$-cell persistent handle layout (\texttt{patches/con-ron-31bit.patch}) vs.\ stock \texttt{con-ron} (\texttt{45af676}) and measured \texttt{Results-solution.ndjson} demand.}
+\label{tab:layout}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Constructor(s) & Pages ($2^{24}$ rows each) & Stock 24-Bit Cap & Patched 31-Bit Cap & Full $99.74$~GB Raw Rows \\
+\midrule
+\texttt{bvar}, \texttt{fvar}, \texttt{sort}, \texttt{const}, \texttt{letE}, \texttt{lit}, \texttt{proj} & $0,\dots,6$ ($1$ page each) & $67,108,864$ each & $16,777,216$ each & $\le 14,155,705$ (\texttt{const}) \\
+Reserved / invalid sentinel & $7$ ($0$ valid rows) & n/a & $0$ (rejected) & $0$ \\
+\texttt{lam} & $8,\dots,15$ ($8$ pages) & $67,108,864$ & $134,217,728$ & $80,141,046$ \\
+\texttt{forallE} & $16,\dots,19$ ($4$ pages) & $67,108,864$ & $67,108,864$ & $30,764,538$ \\
+\texttt{app} & $20,\dots,127$ ($108$ pages) & $1,073,741,824$ & $1,811,939,328$ & $1,558,188,331$ \\
+\midrule
+Total usable persistent rows & $127$ active pages & $1,677,721,600$ & $2,130,706,432$ & $1,692,846,065$ (joint store) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Verified 31-bit \texttt{con-ron} full-export comparison and \texttt{NoNative} refinement]
+\label{thm:conron}
+Applying \texttt{patches/con-ron-31bit.patch} ($17$ files: $3$ Rust, $2$ Aeneas-generated, $12$ Lean proof files) and \texttt{patches/kernel-pins.patch} ($5$ files) to upstream \texttt{con-ron} (\texttt{45af676}) preserves $\mathrm{sizeof}(\texttt{EIdx}) = 4$~bytes (high bit selecting persistent vs.\ scratch tier; persistent bits $30..24$ indexing $128$ pages of $2^{24}$ rows; note the $4\times$ capacity trade-off on the seven small constructors in Table~\ref{tab:layout}) and satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exhaustive $2^{32}$ FFI and fault audit:} \texttt{scripts/codec.rs} (\texttt{receipts/codec-all.json}) traverses all $4,294,967,296$ 32-bit words in $55.52$~s ($10.8$~MiB RSS, exit~$0$), verifying round-trip bijection on every valid word and live store rejection on every reserved word. The binary passes all $788$ upstream fixtures, rejects $12/12$ seeded invalid theorem bodies across $1,024$ to $524,288$ declarations at the exact fold position, and exhibits a $1.792\times$ codec microbenchmark factor on $67,108,864$ mixed handles ($2.092$~s vs.\ $1.168$~s; scale log-slopes $1.00156$ and $1.02990$).
+\item \textbf{Full $99.74$~GB official and all-target comparisons:} On a 64-vCPU host with \texttt{-{}-verified -{}-jobs=16 -{}-compare} (Table~\ref{tab:fullcompare}), unmodified stock \texttt{con-ron} exits with code~$2$ at $1,040.91$~s ($42.66$~GiB RSS), whereas patched 31-bit \texttt{con-ron} exits with code~$0$ on MIT's official $114,378$-declaration \texttt{Challenge.ndjson} in $1,695.68$~s ($56.40$~GiB peak RSS, justifying all $516$ official holes including $29/29$ \texttt{Results.*}; byte-identical $1,081,293,505$-byte challenge reproduced from a clean 8-pin Mathlib build) and exits with code~$0$ on \texttt{AllTargets.ndjson} ($105,873$ declarations, rewriting all $3,858$ named targets to typed holes) in $2,601.52$~s ($56.38$~GiB peak RSS, printing every one of the $3,858$ justifications). An independent type walker (\texttt{verify\_statements.py}) matches all $3,858$ root types across $632,456$ node pairs up to binder names and annotations (without re-auditing referenced constant bodies, which are audited in~\cite{Barton2026Paper42}).
+\item \textbf{$5,945$-job \texttt{NoNative} Charon/Aeneas/Lean refinement proof:} Regenerating the Aeneas model from the patched Rust source and replacing upstream \texttt{con-ron}'s \texttt{native\_decide} length axiom (\texttt{PINS\_TEXT.\_native.decide.ax\_1} on the $574,516$-byte pin literal) with a kernel-elaborated balanced string tree (\texttt{kernel-pins.patch}, rejecting wrong-length and equal-length mutations) builds all $5,945$ Lake jobs (\texttt{pin-full-v2.json}, $1,490.50$~s) and the \texttt{ObservedArgs} specialization under \emph{only} $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Trusted computing base (TCB) disclosure.} The $5,945$-job Lean~4.36.0 refinement theorem certifies \texttt{driver::cli::run\_args} against \texttt{Model.snapshotIo fs} and upstream \texttt{CanGive}. Outside the proved Lean theorem, the operational TCB retains the thin entry wrapper \texttt{bin/con-ron.rs}, OS file I/O (\texttt{StdIo}), Rayon worker dispatch (\texttt{pool::parallel\_all}), five modeled \texttt{Arc}/\texttt{Str} primitives in \texttt{FunsExternal.lean}, the Charon/Aeneas translation toolchain, \texttt{rustc}, and Lean~4.36.0. Alongside the full proof tree, two standalone zero-import \texttt{[]}-axiom Lean~4.37.1 leaves (\texttt{PersistentRanges.lean}, \texttt{StoreRefinement.lean}) independently certify 31-bit page disjointness, round-trip packing, and store hash-consing invariants across all five external checkers.
+
+\begin{table}[htbp]
+\centering
+\caption{Full $99.74$~GB \texttt{Results-solution.ndjson} (\texttt{-{}-verified -{}-jobs=16 -{}-compare}) comparison runs.}
+\label{tab:fullcompare}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Kernel Build & Challenge Export & Exit & Wall (s) & Peak RSS (KiB) & Joint Store \texttt{Expr}s & Named Justifications \\
+\midrule
+Stock \texttt{con-ron} (\texttt{45af676}) & Official \texttt{Challenge.ndjson} & $2$ & $1,040.91$ & $44,729,988$ & capacity abort & $0$ (halted in solution) \\
+31-bit \texttt{con-ron} (\texttt{v1}) & Official \texttt{Challenge.ndjson} & $\mathbf{0}$ & $1,695.68$ & $59,142,900$ & $1,692,846,065$ & $\mathbf{516}$ ($29/29$ \texttt{Results.*}) \\
+31-bit \texttt{con-ron} (\texttt{v1}) & \texttt{AllTargets.ndjson} ($3,858$ holes) & $\mathbf{0}$ & $2,601.52$ & $59,119,228$ & $1,692,826,456$ & $\mathbf{3,858 / 3,858}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Zero-Custom-Spec Queries, Five Crown-Jewel Cones, and RH Quantifier Scope}
+\label{sec:cones}
+
+To eliminate custom challenge definitions wherever possible, we compiled four pure stock-Mathlib (\texttt{v4.34.1}, \texttt{d13f23b7}) query files introducing zero local specification constants in their target types: \texttt{RHChallenge} ($1$ direct constant \texttt{RiemannHypothesis}, $0$ local, $92$~bytes source), \texttt{GTQuery} ($225$ Mathlib constants, $0$ local), \texttt{ColemanQuery} ($198$, $0$), and \texttt{HironakaQuery} ($67$, $0$). Against \texttt{RH-solution.ndjson} ($109,505$ declarations), both \texttt{con-ron -{}-verified -{}-compare} and \texttt{con-leche -{}-verified -{}-compare} accept \texttt{RHChallenge} (matching all $118$ expression nodes of \texttt{RiemannHypothesis}) and reject \texttt{False}; \texttt{nanoda\_bin} checks $112,923$ declarations under $\{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}$; and appending $38,432$~bytes from pinned \texttt{Init} (\texttt{Nat.lor}, \texttt{String.mk}, \texttt{String.mk.\_proof\_1}) allows file-input \texttt{Comparator.verifyMatch} and the official Lean~4.34.1 kernel to certify the unmodified prefix while rejecting \texttt{False}.
+
+From the $99.74$~GB export we extracted five closed dependency cones (\texttt{DagRestriction.lean}, \texttt{BranchCoverage.lean}) and verified all five under \texttt{con-ron -{}-verified}, \texttt{con-leche -{}-verified}, and \texttt{nanoda\_bin} (Table~\ref{tab:cones}); \texttt{GrothendieckTeichmuller} and \texttt{Hironaka} were additionally checked against source challenges via \texttt{Comparator.verifyMatch} (restoring the preceding \texttt{MarkingsDifferByInner} declaration in \texttt{GT} resolved three auxiliary \texttt{\_proof\_*} name rebindings across its $277$-node type without altering the export). Exact source-level target scopes are as follows:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Grothendieck--Teichm\"uller (\texttt{Final.all}):} For every embedding $j : \overline{\QQ} \to \CC$, asserts existence of a continuous marking homomorphism $\pi$ and, for \emph{every} marked $\pi$, existence of a continuous bijection $s$ onto the $\mathrm{GT}$ subset satisfying induction, action composition, and cyclotomic compatibility (bundled homomorphisms are $\pi$ and \texttt{act}, rather than a single \texttt{ContinuousMonoidHom} into the ordinary direct product). Its proof DAG ($3,031,666$ edges, max path $316$, $67,043$ proof-only vs.\ $30,091$ type-shared blocks) has largest exclusive branch \texttt{GaloisActionOnCovers.gal\_join} ($10,482$ blocks).
+\item \textbf{Coleman / uniform Mumford--Tate (\texttt{AbelianUniformBounds.leaves}):} Instantiates all $20$ fields of \texttt{LatticeTheorem.Leaves} (including \texttt{EndomorphismOrderBound}, an implication from \texttt{Big R}, $\mathrm{card} \le R$, \texttt{Pol}, and \texttt{Full} to \texttt{Ord} at \texttt{pw 16 R X}); the finite-set \texttt{ColemanConjecture} in \texttt{Statement.lean} is exported separately via the stock-Mathlib \texttt{ColemanQuery}.
+\item \textbf{Hironaka (\texttt{strongResolutionOfSingularitiesCharZeroRelDim\_holds}):} Quantifies a single resolution rule over reduced quasi-compact locally finite-type schemes in characteristic~$0$ with fixed-relative-dimension smooth pullback and field-change compatibility ($1,920,214$ DAG edges, max path $312$, top exclusive branch \texttt{isStrongResolution\_kollarAffineRule} with $1,544$ blocks).
+\item \textbf{Effective Siegel Zilber--Pink (\texttt{SiegelEffective.rest}):} Supplies \texttt{J.Rest}, so \texttt{cnt rest} yields unconditional \texttt{PointCountBound}; \texttt{effective\_complexity\_bound} retains explicit \texttt{G7}/\texttt{G9} inputs, and the proposition \texttt{Effective} is derived via \texttt{J.effective\_of rest}.
+\item \textbf{Serre uniformity (\texttt{abcBound}, \texttt{largeImageAbove}, \texttt{statement}):} Establishes real $abc$ constant $2^{2^a}$ for $a \ge 133$ and natural large-image constant $2^{2^b}$ for $b \ge 141$ (for non-CM elliptic curves over~$F$ and prime $p > c[F:\QQ]^4$, yielding $\SL_2(\FF_p)$-containment and full $\GL_2(\FF_p)$ image when $p \nmid \Delta$), plus the combined threshold $2^{2^{2^{20}}}$ ($2^{2^{161}}$ over~$\QQ$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Five standalone crown-jewel cones extracted from \texttt{Results-solution.ndjson.zst} and verified across \texttt{con-ron -{}-verified}, \texttt{con-leche -{}-verified}, and \texttt{nanoda\_bin} (\texttt{permitted\_axioms = [propext, Quot.sound, Classical.choice]}).}
+\label{tab:cones}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Cone Archive (\texttt{.ndjson.zst}) & Declarations & \texttt{Expr} Nodes & Raw Bytes & \texttt{.zst} Bytes & Compressed \texttt{.zst} SHA-256 Prefix \\
+\midrule
+\texttt{GrothendieckTeichmuller-cone} & $97,138$ & $21,526,613$ & $1,209,168,314$ & $201,990,254$ & \texttt{462ac8b2477e9fd9...} \\
+\texttt{ColemanMumfordTate-cone} & $187,016$ & $63,522,031$ & $3,556,147,977$ & $590,637,041$ & \texttt{5f9fc9fd6de0c9bc...} \\
+\texttt{Hironaka-cone} & $68,147$ & $14,090,164$ & $781,180,782$ & $130,868,347$ & \texttt{f5f23e148aeb32aa...} \\
+\texttt{SiegelEffective-cone} & $181,508$ & $60,233,083$ & $3,373,355,231$ & $559,980,121$ & \texttt{1c50a66629e8ee42...} \\
+\texttt{SerreUniformityAbcBound-cone} & $124,182$ & $25,176,628$ & $1,423,932,166$ & $239,030,482$ & \texttt{201f5e80ada8884f...} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\noindent\textbf{Exact quantifier audit of the 649-module \texttt{GaussianModel} RH spine.} Cross-checking our Paper~XLV decompilation~\cite{Barton2026Paper45} against source files tightens four formal details, whose discrete cores we verify in four \texttt{[]}-axiom Lean~4.37.1 leaves (\texttt{PlanarCrossingFourWireObstruction.lean}, \texttt{CrossingRectangles.lean}, \texttt{SqrtBalance.lean}, \texttt{WeilPrimePowerAndTranslateBudget.lean}): (i)~in \texttt{PlanarCrossing/Defs.lean}, \texttt{CrossingBuilt} quantifies over $\forall \delta > 0$, $\forall C \in \RR$, eventually in~$k$, first collecting \emph{all integer tensors} within $\ell_\infty$ distance $2^{-Ck}$ of the $\RR$-span of $\le 2^{\delta k}$ thin tensors (where one thin square of side $k > 0$ has rectangle cover budget $\le 2^{(1+4\delta)k} < 2^{2k}$ for $\delta < 1/4$, and on a fixed flattening cut with positive rational error denominator our integral null-vector lemma gives $\mathrm{denom} \le N^2 \cdot \mathrm{err}$, attained by $I - J/N^2$) and then testing exact crossing membership in their $\QQ$-span; (ii)~in \texttt{Defs/Code.lean}, independence equates powers $p^k = q^l$ with $k \ge 1$, the Lipschitz law fixes a single~$C$ before quantifying $\forall h > 0$, cofinitely many~$p$, $\forall z$, $\forall j \ge 1$ (so orbit existence is cofinite in~$p$), and faithfulness requires that a kernel translation fixing $A(z)$ for \emph{every}~$z$ is trivial; (iii)~in \texttt{Hecke/Defs.lean}, \texttt{WeilBound} sums over \texttt{DegOne K} for $\varepsilon > 0$ and continuous, compactly supported, nonnegative $f \neq 0$ obeying two strict support inequalities (with real-residue exclusion supplied as an explicit premise to \texttt{residue\_eq\_zero}); and (iv)~both the $j \ge 2$ prime-power period cutoff $\lfloor L/2 \rfloor$ and the compact-support translate cover require duplicate-free orbit lists (\texttt{Nodup s} preserved under \texttt{filterBool} in \texttt{WeilPrimePowerAndTranslateBudget.lean}), since unbounded list repetition would defeat any fixed finite translate budget.
+
+\section{Tannakian \texorpdfstring{$\widehat{G}$}{G-Hat}-Codes, Polarized Pfaffians, and the 35-Row Weyl Census}
+\label{sec:tannakian}
+
+For a connected reductive group $G$ over a global field $F$ with complex dual group $\widehat{G}$ and $L$-group ${}^L G = \widehat{G} \rtimes \Gamma_F$, $\GL_n$ Langlands reciprocity transfers individual finite-dimensional representations $r : {}^L G \to \GL(V_r)$, whereas functoriality for~$G$ requires reconstructing a single $\widehat{G}$-conjugacy class of $L$-homomorphisms $\varphi : W_F \to {}^L G$ (or Arthur/Langlands parameters). Let $\Gamma$ be a group and $\mathbf{H}$ a reductive algebraic group over an algebraically closed field~$K$ of characteristic~$0$. Precise reconstruction requires the following hypotheses:
+\begin{proposition}[Tannakian, invariant-theoretic, and character levels of $\mathbf{H}$-reconstruction]
+\label{prop:tannakian}
+Let $\varphi_1, \varphi_2 : \Gamma \to \mathbf{H}(K)$ be group homomorphisms.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Symmetric monoidal equivalence:} By Deligne--Milne~\cite[Prop.~2.8]{DeligneMilne1982}, $\varphi_1$ and $\varphi_2$ are globally $\mathbf{H}(K)$-conjugate if and only if their pullback tensor functors $\omega_{\varphi_1}, \omega_{\varphi_2} : \Rep_K(\mathbf{H}) \to \Rep_K(\Gamma)$ are isomorphic as $\otimes$-functors compatible with the standard fiber functor. When $\mathbf{H} \subset \GL(V)$ is cut out as the pointwise stabilizer of a family of tensors $\{t_\alpha \in V^{\otimes m_\alpha} \otimes (V^\vee)^{\otimes n_\alpha}\}$~\cite[Prop.~3.1(c)]{Deligne1982Hodge} (finite by Noetherianity), a single invertible intertwiner $g \in \GL(V)$ intertwining $\varphi_1(\gamma)$ and $\varphi_2(\gamma)$ for all $\gamma \in \Gamma$ and fixing every $t_\alpha$ lies in $\mathbf{H}(K)$ and conjugates $\varphi_1$ to $\varphi_2$.
+\item \textbf{Simultaneous closed-orbit invariants:} If $\Gamma$ is generated by $\gamma_1,\dots,\gamma_m$ (including inverses for monoid word generation) and \emph{both} tuples $(\varphi_1(\gamma_1),\dots,\varphi_1(\gamma_m))$ and $(\varphi_2(\gamma_1),\dots,\varphi_2(\gamma_m))$ have closed $\mathbf{H}$-orbits in $\mathbf{H}^m$ (automatic in characteristic~$0$ when the Zariski closures of $\varphi_1(\Gamma)$ and $\varphi_2(\Gamma)$ are reductive), then $\varphi_1$ and $\varphi_2$ are $\mathbf{H}(K)$-conjugate if and only if they agree on the simultaneous invariant ring $K[\mathbf{H}^m]^{\mathbf{H}}$. For $\mathbf{H} = \SO_{2n}$ ($n \ge 3$), Aslaksen--Tan--Zhu (see Weidner~\cite[\S 2.3]{Weidner2020Pseudo}) show that word traces $\mathrm{Tr}(w(A_1,\dots,A_m))$ together with polarized Pfaffians $\Pf\bigl(\sum_j t_j (w_j(A) - w_j(A)^{\mathsf{T}})\bigr)$ separate closed simultaneous $\SO_{2n}$-orbits.
+\item \textbf{Semisimplicity and $L$-group outer twists:} Agreement of all representation traces $\mathrm{Tr}(r(\varphi_1(\gamma))) = \mathrm{Tr}(r(\varphi_2(\gamma)))$ for a single $\gamma \in \Gamma$ implies elementwise $\mathbf{H}(K)$-conjugacy \emph{only when $\varphi_1(\gamma)$ and $\varphi_2(\gamma)$ are semisimple} (on $\Gamma = \ZZ$, $\varphi_1(1) = I_2$ and $\varphi_2(1) = \bigl(\begin{smallmatrix}1 & 1\\ 0 & 1\end{smallmatrix}\bigr) \in \SL_2(K)$ have identical characters in every algebraic representation of $\SL_2$ without being conjugate). Even for finite abelian (hence semisimple) subgroups, elementwise conjugacy across all words $w \in \Gamma$ (`\texttt{word\_trace\_collapse}' in \texttt{WordReduction.lean}) is strictly weaker than global $\mathbf{H}(K)$-conjugacy whenever $\mathbf{H}$ is non-acceptable~\cite{Larsen1994Acceptable,Larsen1996Acceptable,Yu2022Acceptable}. For a disconnected semidirect product ${}^L G = \widehat{G} \rtimes Q$ with prescribed projection $\Gamma \to Q$, a $\Rep({}^L G)$ tensor isomorphism yields conjugacy in ${}^L G$; recovering conjugacy by $\widehat{G}$ alone requires triviality on $\Rep(Q)$ or explicit tracking of the outer $Q$-twist (\texttt{WordReduction.lean}, \texttt{D3TwistModel.lean}).
+\end{enumerate}
+\end{proposition}
+
+We formalize five aspects of Proposition~\ref{prop:tannakian} in zero-import \texttt{[]}-axiom Lean~4.37.1 (\texttt{LarsenPairD3.lean}, \texttt{CoveringAndTwoSubgroups.lean}, \texttt{D3TwistModel.lean}, \texttt{OrbitSplitting.lean}, \texttt{WordReduction.lean}): On Weidner's pair $\rho_1, \rho_2 : (\ZZ/4\ZZ)^2 \to \SO_6(\CC)$ flipping the first $2 \times 2$ rotation block, every element of $(\ZZ/4\ZZ)^2$ is pointwise $\SO_6$-conjugate (all $64$ triples satisfy the self-inverse coordinate criterion in the $24$-element even Weyl group $W(D_3)$), the six-dimensional linear intertwiner space consists of an odd reflection times diagonal matrices (whose invertible locus is a determinant-$-1$ torus coset outside $\SO_6$), and the $t_1 t_2 t_3$ coefficient of $\Pf\bigl(\sum_{j=1}^3 t_j(A_j - A_j^{\mathsf{T}})\bigr)$ flips from $-16$ to $+16$ on $((0,1),(0,1),(1,0))$ ($768$ nonzero triples out of $4,096$ toral triples). Isogeny class matters even at fixed Dynkin type $D_3 = A_3$: $\SL_4$ has defect~$0$ at level~$4$, whereas $\SO_6 = \SL_4/\{\pm I\}$ has $276$ global vs.\ $268$ pointwise $(\ZZ/4\ZZ)^2$ toral classes (defect~$8$).
+
+Crucially, executing an exact Schreier-generator orbit census across $35$ toral models $\mathrm{Hom}((\ZZ/N\ZZ)^2, T)$ under $W$ and $W \rtimes \mathrm{Out}$ (\texttt{torus\_census.json}, verified by direct graph traversal independently of stabilizer formulas) overturns any assumption that exceptional dual groups avoid 2-generator Larsen pairs:
+
+\begin{theorem}[2-generator toral Weyl conjugacy defect census across classical and exceptional groups]
+\label{thm:census}
+For ordered homomorphisms $(\ZZ/N\ZZ)^2 \to T$ into a maximal torus~$T$, let $C_{\mathrm{glob}}$ be the number of diagonal Weyl (or extended Weyl) orbits and $C_{\mathrm{pt}}$ be the number of distinct $N^2$-tuples of single-element Weyl orbits, with defect $\Delta_2 = C_{\mathrm{glob}} - C_{\mathrm{pt}}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Simply connected $G_2$ ($2$ vs.\ $3$ generators):} In $G_2$, every pair of commuting semisimple elements lies in a maximal torus by connectedness of a semisimple centralizer, and $\Delta_2(G_2, N) = 0$ across all tested levels $N = 2,\dots,40$ ($C_{\mathrm{glob}} = C_{\mathrm{pt}} = 13, 31, 65, 129, 225, 375$ at $N = 3,\dots,8$). By contrast, three commuting involutions need not be toral: the eight octonion $\FF_2^3$-grading automorphisms $e_u \mapsto (-1)^{a \cdot u} e_u$ ($a, u \in \FF_2^3$) form an elementary abelian $(\ZZ/2\ZZ)^3 \subset G_2$ of order~$8$, whereas a rank-$2$ torus has only $4$ two-torsion points.
+\item \textbf{Positive 2-generator toral defects in $F_4, E_6, E_7, E_8$, and $\Spin_8 \rtimes C_3$:} Every exceptional root system above $G_2$ exhibits $\Delta_2 > 0$ already on two toral generators (Table~\ref{tab:census}). In $F_4$ coroot coordinates modulo~$4$, $y_1 = (0,0,0,1)$ paired with $y_2 = (0,1,3,0)$ vs.\ $y_2' = (0,1,3,1)$ yields $16$ pointwise $W(F_4)$-conjugate images while the diagonal $W(F_4)$-orbit of $(y_1, y_2)$ has size~$288$ (out of $|W(F_4)| = 1,152$) and excludes $(y_1, y_2')$. In $E_8$ modulo~$4$ ($4^{16} = 4,294,967,296$ maps), $y_1 = (0,0,0,0,0,0,0,2)$ with $y_2 = (0,0,0,0,1,0,2,0)$ vs.\ $y_2' = (0,0,0,1,0,2,0,0)$ has diagonal $W(E_8)$-orbit of size $483,840$ excluding $(y_1, y_2')$ ($\Delta_2 = 952 - 847 = 105$). By Larsen's torus lemma~\cite{Larsen1994Acceptable}, ordinary Weyl witnesses lift directly to non-conjugate elementwise-conjugate homomorphisms $(\ZZ/N\ZZ)^2 \to \mathbf{H}(\CC)$ (while outer-extended rows require matching prescribed Galois twist projections).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected rows of the exact 35-row $(\ZZ/N\ZZ)^2 \to T$ Weyl conjugacy census (\texttt{torus\_census.json}). Raw-hit conventions follow the respective search weightings (all~$y_2$ vs.\ one~$y_2$ per $\mathrm{Stab}(y_1)$-orbit), while $C_{\mathrm{glob}}$, $C_{\mathrm{pt}}$, and $\Delta_2 = C_{\mathrm{glob}} - C_{\mathrm{pt}}$ are intrinsic orbit counts.}
+\label{tab:census}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Group / Torus Action & Level $N$ & Total Maps $N^{2r}$ & Global $C_{\mathrm{glob}}$ & Pointwise $C_{\mathrm{pt}}$ & Defect $\Delta_2$ & Explicit Witness / Status \\
+\midrule
+$G_2$ ($|W| = 12$) & $3,\dots,8$ & $81 \dots 4,096$ & $13 \dots 375$ & $13 \dots 375$ & $\mathbf{0}$ & Zero 2-gen defect through $N = 40$ \\
+$\SL_4$ / $\SO_7$ / $\Sp_6$ & $4$ & $4,096$ & $252 / 220 / 220$ & $252 / 220 / 220$ & $\mathbf{0}$ & Acceptable classical forms \\
+$\SO_6$ ($D_3$, $|W| = 24$) & $4$ / $8$ & $4,096$ / $262,144$ & $276$ / $12,100$ & $268$ / $12,092$ & $\mathbf{8}$ / $\mathbf{8}$ & Separated by polarized Pfaffian ($\pm 16$) \\
+$\SO_8$ ($D_4$, $|W| = 192$) & $3$ / $4$ & $6,561$ / $65,536$ & $105$ / $841$ & $104$ / $805$ & $\mathbf{1}$ / $\mathbf{36}$ & Direct $D_4$ toral pairs \\
+$\Spin_8$ (s.c., $W$ only) & $4$ / $5$ & $65,536$ / $390,625$ & $781$ / $3,185$ & $763$ / $3,185$ & $\mathbf{18}$ / $\mathbf{0}$ & Simply connected $D_4$ at $N=4$ \\
+$\Spin_8 \rtimes C_3$ (triality) & $2,3,4,5$ & $256 \dots 390,625$ & $13, 45, 281, 1105$ & $12, 40, 213, 776$ & $\mathbf{1, 5, 68, 329}$ & Cyclic ${}^3 D_4$ triality model \\
+$F_4$ ($|W| = 1,152$) & $2, 3$ / $4$ & $256, 6561$ / $65,536$ & $12, 40$ / $219$ & $12, 40$ / $213$ & $\mathbf{0, 0}$ / $\mathbf{6}$ & $y_1{=}0001$, $y_2{=}0130$ vs.\ $0131$ (orb $288$) \\
+$E_6$ s.c.\ / $E_6 \rtimes C_2$ & $3$ & $531,441$ & $208$ / $124$ & $200$ / $114$ & $\mathbf{8}$ / $\mathbf{10}$ & $26,208$ / $29,808$ raw hits \\
+$E_7$ simply connected & $2$ / $3$ / $4$ & $2^{14}$ / $3^{14}$ / $2^{28}$ & $24$ / $160$ / $1,984$ & $24$ / $150$ / $1,839$ & $\mathbf{0}$ / $\mathbf{10}$ / $\mathbf{145}$ & Stabilizer-orbit exact enumeration \\
+$E_8$ ($|W| = 696,729,600$) & $2$ / $3$ / $4$ & $2^{16}$ / $3^{16}$ / $2^{32}$ & $15$ / $95$ / $952$ & $15$ / $90$ / $847$ & $\mathbf{0}$ / $\mathbf{5}$ / $\mathbf{105}$ & $y_1{=}0^7 2$, $y_2{=}0^4 1020$ vs.\ $0^3 10200$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Exceptional Descents, Weight-Monodromy, Levi Jets, and Ramified Dyadic Kloosterman Sums}
+\label{sec:exceptional}
+
+Finally, we formalize four algebraic and $2$-adic ingredients governing non-$\GL_n$ Langlands functoriality and Beyond-Endoscopy trace formulas (\texttt{ExceptionalSatakeConjugacy.lean}, \texttt{WeightMonodromyPolePreservation.lean}, \texttt{RegularizedEisensteinReduction.lean}, \texttt{DyadicOverorderDichotomy.lean}), stating each theorem's analytic and representation-theoretic boundary explicitly:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact hypotheses of $G_2$, $\GSpin$, and $\PGSp_6$ descents and Zariski-density caveat:}
+(a)~Hundley--Liu~\cite[Thm.~1.0.2]{HundleyLiu2023G2} proves generic cuspidal weak descent from a unitary cuspidal $\Pi$ on $\GL_7(\mathbb{A}_F)$ to split $G_2$ when $L^S(s, \Pi, \Lambda^3)$ has a pole at $s = 1$ \emph{and} the unramified Satake parameters of $\Pi$ lie in $G_2(\CC) \subset \GL_7(\CC)$ up to conjugacy almost everywhere. For general semisimple $G_2$ Satake spectra $\{1, x, x^{-1}, y, y^{-1}, z, z^{-1}\}$ with $xyz = 1$, sign flips preserve $xyz = 1$ only when the flipped subset has product $\pm 1$ (either one self-inverse coordinate or two inversions equivalent to simultaneous inversion via the third), which lie in $W(G_2)$ of order~$12$.
+(b)~Hundley--Sayag~\cite{HundleySayag2016GSpin} requires unitary cuspidal (pairwise inequivalent in the isobaric case) constituents of prescribed twisted orthogonal/symplectic type under unitary normalization; the even $\GSpin_{2n}$ theorem assumes $n \ge 2$ and nonsquare central character $\omega$ (square $\omega$ lies outside that theorem, with the discriminant character selecting the quasi-split form).
+(c)~Pollack--Shah~\cite[Thm.~1.3]{PollackShah2018PGSp6} applies to cuspidal representations of $\PGSp_6$ \emph{over~$\QQ$ supporting a rank-two Fourier coefficient}, where a partial Spin $L$-pole at $s = 1$ characterizes $G_2$ lifts; Ginzburg~\cite{Ginzburg2015F4} constructs specific small-representation liftings rather than a general $F_4$ cuspidal criterion; and ${}^3 D_4$ uses cyclic $C_3 \subset S_3$ diagram outer action (as opposed to full $S_3$ for ${}^6 D_4$, both lying inside $N_{F_4}(D_4)$).
+(d)~Exterior-algebra invariant dimensions ($\Lambda^3 V_7^{G_2} = 1$, $\Lambda^2 V_{26} = 52 \oplus 273$ with $\dim(\Lambda^2 V_{26})^{F_4} = 0$) equal global $L$-function pole orders at $s = 1$ only for \emph{Zariski-dense} parameters under Tate-multiplicity, purity, and local-factor hypotheses (for the trivial $F_4$ parameter, all $325$ dimensions of $\Lambda^2 V_{26}$ are fixed while $(\Lambda^2 V_{26})^{F_4} = 0$).
+
+\item \textbf{Bad-place weight-monodromy exclusion and Liu's Levi jet extraction:}
+In \texttt{WeightMonodromyPolePreservation.lean}, if any $q_v$-eigenvector in $\ker(N)$ lies in monodromy weight~$2$ and $N^2 : \mathrm{Gr}_2 \to \mathrm{Gr}_{-2}$ is injective, then $1 - q_v^{-1}$ cannot divide $\det(1 - q_v^{-s} \mathrm{Frob}_v \mid V^{I_v}_{N=0})$ at $s = 1$ (since an inertia-retained block of size~$b$ with phase~$\xi$ and weight modulus $q_v^{-(b-1)/2}$ contributes $1 - \xi q_v^{-(b+1)/2}$, nonvanishing at $s = 1$ whenever $b \ge 2$ or $\xi \neq q_v^{1/2}$; this finite linear-algebra exclusion is distinct from \texttt{Challenge.lean}'s generalized-eigenspace \texttt{WeightMonodromy} schema). In \texttt{RegularizedEisensteinReduction.lean}, formalizing the finite coefficient-extraction step of Liu~\cite[Prop.~3.7]{Liu2026LanglandsV2} for $M = Z_H(S_M)$ proves simultaneous leading-term vanishing from a given nonzero minimal scalar factor together with the first subleading tail term (requiring a holomorphic scalar not identically zero along the curve, and separating algebraic jet bookkeeping from analytic continuation).
+
+\item \textbf{Mod-$64$ ramified dyadic mod-$4\OO_{K_v}$ Kloosterman dichotomy:}
+For Beyond Endoscopy on $\GL_2$ over a number field~$K$, \texttt{hexagon:2612.11175v1}~\cite[Thm.~1.1(1)--(4), Thm.~3.3]{Tanaka2026Dyadic} (sponsor/contributor Toru~Tanaka) applies Espinosa's monogenic overorder criterion~\cite[Prop.~9]{Espinosa2026Dyadic} ($\beta \equiv s^2 \pmod{4\OO_{K_v}}$ rather than $\bmod\,\pi_v^2$) to ramified dyadic places. In \texttt{DyadicOverorderDichotomy.lean}, we prove Tanaka's Hensel lift (\texttt{hensel\_dyadic\_square\_lift}) and $\mathrm{sq}(4\OO_v)$ shift-and-unit-square invariance over any \texttt{CommRingOps}, and implement an exact evaluator over $\OO_v/(64) = \ZZ[\sqrt{2}]/(64)$ ($\mm_v^{12}$, retaining $\Delta = \mu^2 - 4c$ modulo $\mm_v^{12} \supset \mm_v^{2r+5}$ before dividing by $\pi_v^{2r}$ for all $r \in \{0,1,2\}$, with $(1+\sqrt{2})^{-2} \equiv (3,62)$ and $(1+\sqrt{2})^{-4} \equiv (17,52) \pmod{64}$, guarding $r \le 2$ and summing over $\mm_v^{\max(5, 3+2r)}$). Bare-kernel \texttt{rfl} theorems certify four phenomena:
+(i)~at $c = 3, r = 1, \nu = 0$, $\Delta/\pi_1^2 = -5$ at $\mu = \sqrt{2}$ passes $\bmod\,\pi_1^2$ yet fails $\bmod\,4$, doubling $S_v(1,0;3)$ from $16$ to $32$;
+(ii)~at $c = 3, r = 1, \nu = 1, \mu = \sqrt{2}$, the weakened $\bmod\,\pi_v^2$ summand flips from $+1$ ($\pi_1 = \sqrt{2}$) to $-1$ ($\pi_2 = (1+\sqrt{2})\sqrt{2}$) while Espinosa's $\bmod\,4$ summand is uniformizer-invariant (note that at $c = 3, \nu \in \{1,3,5\}$, the complete weakened sums happen to vanish for all four tested uniformizers, so uniformizer dependence at $\nu = 1$ is pointwise);
+(iii)~at $c = 3, r = 2, \nu = 1, \mu = 0$, retaining $\bmod\,64$ precision yields $\Delta/4 = -3 \equiv 5 \pmod 8$ with restricted Hilbert symbol $-1$ and complete 512-class sum $S_v(2,1;3) = 0$ under both $\pi_1$ and $\pi_2$ (catching naive $\bmod\,16$ pre-division truncation, which falsely gives $+1$ and $+32$); and
+(iv)~multiplying $c = 1$ by the nonsquare unit $u = 1 + \sqrt{2}$ shifts $(S_v(1,2), S_v(2,0))$ from $(0,32)$ to $(64,0)$, yet $2 \cdot 0 + 4 \cdot 32 = 128 = 2 \cdot 64 + 4 \cdot 0$ preserves the diagonal Euler sequence $2^{4+m}\overline{C}_m(c) = (16, -16, 64, -64, 256)$ across $m = 0,\dots,4$ (continuing to $-256, 1024, -1024, 4096$ through $m = 8$).
+\end{enumerate}
+
+\section{Reproducibility and Five-Kernel Verification Summary}
+\label{sec:repro}
+
+All $17$ standalone zero-import Lean~4.37.1 modules in \nolinkurl{lean_bundle/con_ron_31bit_tannakian_and_exceptional_langlands/} ($219$ public theorems, $67$ to $250$ active lines each, zero \texttt{sorry}, zero custom axioms, literal \texttt{[]} axiom footprint) pass \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin} (\texttt{permitted\_axioms = []}), and \nolinkurl{verifiers/verify_con_ron_31bit_tannakian_and_exceptional_langlands.py} deterministically checks $330$ assertions against \nolinkurl{certificates/con_ron_31bit_99gb_crown_jewels_and_langlands.json} in under $0.5$~s.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

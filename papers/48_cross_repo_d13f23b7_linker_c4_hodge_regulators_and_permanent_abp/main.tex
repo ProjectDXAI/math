@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Cross-Repository Mathlib d13f23b7 Kernel-Cone Linking and Dominator ProofCuts, Codimension-2 Exceptional Hodge Pairings on C4, and Unconditional Cubic Permanent ABP and Formula Lower Bounds},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\perm}{\mathrm{perm}}
+\sloppy
+
+\title{\textbf{Cross-Repository \texttt{Mathlib d13f23b7} Kernel-Cone Linking and Dominator \texttt{ProofCut}s,}\\
+\textbf{Codimension-2 Exceptional Hodge Pairings and Higher Regulators on $C^4$,}\\
+\textbf{and Unconditional Cubic Permanent ABP and Formula Lower Bounds}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Because \texttt{openai/math}~\cite{OpenAIMath2026} (\texttt{full-bsd}, CM Hodge Family~\texttt{032}, Determinantal Permanent Family~\texttt{108}, MZV Family~\texttt{382}, BSD Family~\texttt{387}) and \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN,Sutherland2026GLN} both target Lean~\texttt{v4.34.1} at \texttt{Mathlib} commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}, their kernel exports share an identical foundational DAG while remaining isolated at the source repository level. We construct the first cross-repository \texttt{Mathlib d13f23b7} NDJSON kernel-cone linker and dominator \texttt{ProofCut} splitter, prove new algebraicity and regulator invariants for codimension-$2$ exceptional Hodge classes on fourfold curve products $C^4$, and complete the formalization and 3-kernel \texttt{-{}-compare} verification of unconditional cubic permanent lower bounds for exact, border, and layered algebraic branching programs (ABPs) and formulas, backed by $12$ zero-explicit-import, empty-axiom (\texttt{[]}) Lean~4.37.1 modules ($155$ exported theorems, each $\le 250$ active lines, verified across five independent checkers):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Cross-repository \texttt{Mathlib d13f23b7} NDJSON linking and dominator \texttt{ProofCut} splitting (Section~\ref{sec:linker}):} Prefix-isolating non-base declarations outside \texttt{Init + Mathlib d13f23b7} joins exported proof cones from \texttt{constantterm/gln}, \texttt{openai/math 032}, and \texttt{full-bsd} without re-elaborating the $129,497$-file \texttt{gln} tree. Unmodified stock 24-bit \texttt{con-ron -{}-verified -{}-compare} and \texttt{con-leche -{}-verified -{}-compare} accept four joint motivic and arithmetic targets under $\{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}$: \texttt{Motivic} ($423,595$ declarations, $30$ shared \texttt{GlnSpec} obligations plus $4$ new bridge theorems), \texttt{MotivePlus} ($423,596$ declarations, $30 + 2$), \texttt{Spectrum} ($423,675$ declarations, $30 + 1$), and \texttt{Arithmetic} ($587,636$ declarations, $1 + 2$ BSD determinant/Euler bridges), each taking explicit Betti-\'etale comparison and $s = 1$ germ hypotheses. On the 3-repository \texttt{Artin} synthesis ($1,248,093,872 > 2^{30}$ persistent \texttt{app}s, where stock 24-bit \texttt{con-ron} exits with code~$2$ and 31-bit \texttt{con-ron} passes~\cite{Barton2026Paper47}), cutting at dominator block \texttt{ArtinAllFields.EF.heads} (\texttt{block 1,555,376}) splits the cone into \texttt{Head} ($644,225,519$ \texttt{app}s) and \texttt{Rest} ($804,899,620$ \texttt{app}s), reducing peak \texttt{app} load by $443,194,252$ so \emph{both} sub-proofs pass unmodified stock 24-bit \texttt{con-ron -{}-verified -{}-compare} ($6/6$ interface checks, $15/15$ mutation rejections).
+\item \textbf{Codimension-2 exceptional Hodge three-pairings on $C^4$, $\Delta_{\mathrm{div}}$, and higher regulators (Section~\ref{sec:hodge}):} Building on \texttt{hexagon:2612.11607v1}~\cite{Santini2026C4} and \texttt{hexagon:2612.11633v1}~\cite{Requirebuzz2026Regulators}, we prove over $\ZZ$ that the graded geometric $S_4$ action on the $8$-dimensional Mumford-fourfold tensor space $T = (V^{\otimes 4})^H$ requires the $-1$ Koszul sign on the middle matching $(13)(24)$ (without which pure divisors trigger false positives of $-20,736$ and $+8,960$), factors through $S_4/V_4 \cong S_3$ with character $1 \oplus \mathrm{sgn} \oplus 3R$, has index-$4$ Smith factors $(1,1,2,2)$ on $\ZZ^8$ (surjective over~$\QQ$), and satisfies the exact $8 \times 8$ matrix identity $72(I-c)^{\mathsf{T}}G(I-c) - \sum_{i=1}^3 u_i u_i^{\mathsf{T}} = 36(\mu_1+\mu_2+\mu_3)$. A basis-free integer Gram residual $\Delta_{\mathrm{div}}(v)$ resolves the symmetric-quartic blind spot $N = (\Sym^4 V)^H$ ($\Delta(\nu) = 0$ vs.\ $\Delta_{\mathrm{div}}(\nu) = 186,624$), paired with general-genus $\det(M_g) = 16g^3(2g+1)^2(g-1)$, a 5-regime $(\dim T, \dim U)$ taxonomy, algebraic Standard Conjecture~$B$ star-positivity equivalence, Chen--Lewis rank $(1+rd)\binom{r+d}{r}$ ($R_{4,2} = 30$), Padovan Hoffman MZV dimensions, and $S_3$ Artin--Borel rank factorization ($m = 1$ unit rank~$2$ vs.\ $m \ge 2$ Borel rank~$3$).
+\item \textbf{Unconditional cubic permanent ABP, border-ABP, layered-ABP, and formula lower bounds in \texttt{Mathlib d13f23b7} and the $163$-row $\QQ$ SPD/Koszul dichotomy (Section~\ref{sec:permanent}):} Extending \texttt{OAI.Algebra.Determinantal.Main} (\texttt{openai/math} Family~\texttt{108}), we formalize Valiant's $|V|-1$ cofactor path-to-determinant identity~\cite{Valiant1979Completeness}, border coefficientwise transfer, and block-triangular \texttt{GABP} formula simulation ($\mathrm{size}(f)+1 \le 2\,\mathrm{leaves}(f)$) in \texttt{OAI.Algebra.Determinantal.PermanentABP}, closing all four Corollary~9.2 targets of \texttt{lean/docs/108.md} for $m \ge 1408$. Stock \texttt{con-ron -{}-verified -{}-compare}, \texttt{con-leche -{}-verified -{}-compare}, and \texttt{nanoda\_bin} certify all $75,317$ exported declarations against pure-Mathlib \texttt{PermanentABPChallenge.ndjson} ($15,468$ declarations, $5/5$ obligations justified). Exact rational $\QQ$-elimination across all $163$ block-decomposed shifted-partial-derivative ($96$ rows) and exterior Koszul-flattening ($67$ rows) matrices for $m = 2,\dots,6$ uncovers a strict sign reversal: $\mathrm{rank}(\mathrm{SPD}(\perm_m)) \ge \mathrm{rank}(\mathrm{SPD}(\det_m))$ on all $96$ rows ($25$ strict), whereas unpadded equal-size exterior Koszul flattenings obey $\mathrm{rank}(K(\perm_m)) \le \mathrm{rank}(K(\det_m))$ on all $67$ rows ($6$ strict reversals).
+\end{enumerate}
+\end{abstract}
+
+\section{Open Community Context and Attribution}
+\label{sec:intro}
+
+This paper builds directly on open formalizations and recent community preprints. Full credit for the upstream Lean~4.34.1 determinantal border-permanent proof (\texttt{OAI.Algebra.Determinantal.Main}, formalizing Landsberg--Ressayre~\cite{LandsbergRessayre2017Permanent}), CM abelian-variety Hodge proof (Family~\texttt{032}), and BSD / MZV specifications (Families~\texttt{382}, \texttt{387}) belongs to the \texttt{openai/math} authors~\cite{OpenAIMath2026}; full credit for \texttt{constantterm/gln} and its MIT kernel verification export belongs to \texttt{constantterm}~\cite{ConstantTerm2026GLN} and Andrew~V.\ Sutherland~\cite{Sutherland2026GLN}; full credit for the genus-$4$ Mumford-fourfold three-pairing Hodge framework belongs to J.~Vincent~Santini (\texttt{hexagon:2612.11607v1})~\cite{Santini2026C4}; and full credit for the higher-regulator obstructions on curve powers belongs to \texttt{requirebuzz} (\texttt{hexagon:2612.11633v1})~\cite{Requirebuzz2026Regulators}. Our contributions link these shared-\texttt{Mathlib} artifacts at the kernel DAG level, supply bare-kernel Lean~4.37.1 proofs of the underlying discrete and linear-algebraic mechanisms, and discharge the remaining Corollary~9.2 ABP and formula lower bounds in \texttt{Mathlib d13f23b7}.
+
+\section{Cross-Repository \texorpdfstring{\texttt{Mathlib d13f23b7}}{Mathlib d13f23b7} Linking and Dominator \texorpdfstring{\texttt{ProofCut}s}{ProofCuts}}
+\label{sec:linker}
+
+Let $E_1, E_2$ be well-formed, acyclic kernel environments sharing a closed base prefix $\mathrm{inB}$ (\texttt{Init} plus \texttt{Mathlib} commit \texttt{d13f23b7}). As formalized in \texttt{CrossRepoDagMergeSoundness.lean} (together with syntactic expression relabeling in \texttt{TermTransport.lean}, cone remapping in \texttt{ConeMap.lean}, motivic/Euler adapters in \texttt{MotivicTransport.lean} and \texttt{EulerTransport.lean}, and dominator splitting in \texttt{ProofCut.lean}), naive union without non-base namespace isolation fails whenever two repositories define a helper of the same name with distinct types (\texttt{merge\_collision\_type\_overwrite\_countermodel}). Applying injective \texttt{PrefixMap} encodings $\mathrm{pm}_1, \mathrm{pm}_2$ that fix $\mathrm{inB}$ pointwise and have disjoint images outside $\mathrm{inB}$ ensures that the deduplicated union $M = \mathrm{mergeEnv}(\mathrm{renameEnv}(\mathrm{pm}_1, E_1), \mathrm{renameEnv}(\mathrm{pm}_2, E_2))$ is well-formed, strictly acyclic, introduces zero axioms outside $\mathrm{axioms}(E_1) \cup \mathrm{axioms}(E_2)$, and transfers any renaming-equivariant monotone typing judgment end to end (\texttt{end\_to\_end\_prefixed\_typing\_transfer}).
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-repository \texttt{Lean v4.34.1} (\texttt{Mathlib d13f23b7}) linked kernel cones verified under stock 24-bit \texttt{con-ron -{}-verified -{}-compare} and \texttt{con-leche -{}-verified -{}-compare} (\texttt{axioms = [propext, Quot.sound, Classical.choice]}).}
+\label{tab:linker}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrlrr@{}}
+\toprule
+Linked Target & Declarations & \texttt{Expr} Nodes & Raw Bytes & Obligations (\texttt{GlnSpec} $+$ New Bridges) & \texttt{con-ron} (s / GiB) & \texttt{con-leche} (s / GiB) \\
+\midrule
+\texttt{Motivic} (\texttt{gln} $+$ \texttt{032}) & $423,595$ & $120,357,599$ & $6,814,058,516$ & $34 = 30 + 4$ (\texttt{tateRank}, \texttt{lefschetzInv.}, \texttt{roofComp.}, \texttt{algStar}) & $645.53$ / $5.48$ & $783.97$ / $5.95$ \\
+\texttt{MotivePlus} (\texttt{gln} $+$ \texttt{032}) & $423,596$ & $120,394,588$ & $6,816,154,677$ & $32 = 30 + 2$ (\texttt{cmMotiveInverse}, \texttt{finiteWindow}) & $646.05$ / $5.50$ & $810.84$ / $5.82$ \\
+\texttt{Spectrum} (\texttt{gln} $+$ \texttt{032}) & $423,675$ & $120,396,099$ & $6,816,283,966$ & $31 = 30 + 1$ (\texttt{cycleSpectrum}) & $817.84$ / $5.52$ & $1086.37$ / $5.89$ \\
+\texttt{Arithmetic} (\texttt{gln} $+$ \texttt{bsd}) & $587,636$ & $146,838,754$ & $8,472,063,549$ & $4$ (\texttt{GlnSpec} $+$ \texttt{relativeDet}, \texttt{equivariantEuler}) & $498.51$ / $5.59$ & $597.79$ / $6.61$ \\
+\texttt{Artin} (unsplit 3-repo) & $2,164,986$ & $1,355,358,147$ & $78.41 \times 10^9$ & $4 = 2 + 2$ (\texttt{periodRatio}, \texttt{strongArtinPeriod}) & \multicolumn{2}{c}{stock \texttt{con-ron} exit $2$ ($1.248\text{B} > 2^{30}$ \texttt{app}); 31-bit PASS} \\
+\texttt{Artin} \texttt{ProofCut}: \texttt{Head} & split piece 1 & $644,225,519$ \texttt{app} & $< 2^{30}$ cap & Dominator premise \texttt{ArtinAllFields.EF.heads} & \textbf{PASS} ($\le 28.27$ GiB) & $6/6$ interface checks \\
+\texttt{Artin} \texttt{ProofCut}: \texttt{Rest} & split piece 2 & $804,899,620$ \texttt{app} & $< 2^{30}$ cap & Premises $\to$ \texttt{periodRatio}, \texttt{strongArtinPeriod} & \textbf{PASS} ($\le 28.53$ GiB) & $15/15$ fault rejections \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Cross-repository \texttt{Mathlib d13f23b7} kernel-cone linking and dominator \texttt{ProofCut}]
+\label{thm:linker}
+Table~\ref{tab:linker} summarizes the verified cross-repository cones:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Obligation accounting and explicit hypothesis scope:} In \texttt{Motivic}, \texttt{MotivePlus}, and \texttt{Spectrum}, $30$ of the challenge obligations are shared \texttt{GlnSpec.lean} interface holes (\texttt{EtaleCohomologyTheory.*}, \texttt{ReciprocityAllWeights.*}) discharged by \texttt{constantterm/gln}'s exported cone, while the $4$, $2$, and $1$ new bridge theorems join \texttt{gln}'s Chow-roof and reciprocity clauses to \texttt{openai/math 032}'s \texttt{hodge\_conjecture\_for\_cm\_abelian\_varieties}. Similarly, \texttt{Arithmetic} joins \texttt{gln} to \texttt{full-bsd}'s \texttt{birchSwinnertonDyer} and \texttt{equivariant\_bsd\_rank}. All bridge theorems take Betti-to-\'etale comparison maps (\texttt{sp}, \texttt{cl}, \texttt{realize}, \texttt{spread}) and the $s = 1$ $L$-function germ relation ($=^{\mathrm{f}}[\mathrm{nhds}\;1]$ / \texttt{IsLocalLanglandsData}) as explicit hypotheses; no unconditional general Tate conjecture, Standard Conjecture~$B$, analytic Coleman integration, or Bloch--Kato formula is claimed.
+\item \textbf{Dominator \texttt{ProofCut} into unmodified 24-bit \texttt{con-ron}:} While the 3-repository \texttt{Artin} cone requires $1,248,093,872 > 2^{30}$ persistent \texttt{app} nodes (accepted as a single stream by our 31-bit \texttt{con-ron}~\cite{Barton2026Paper47} but refused with exit~$2$ by stock 24-bit \texttt{con-ron}), dominator analysis isolates block $1,555,376$ (\texttt{ArtinAllFields.EF.heads}, affecting $270$ downstream blocks and $0$ inductives). Emitting a \texttt{Head} challenge proving \texttt{EF.heads} ($644,225,519$ \texttt{app}s) and a \texttt{Rest} challenge assuming \texttt{EF.heads} as an implication premise ($804,899,620$ \texttt{app}s) cuts peak \texttt{app} demand by $443,194,252$, allowing \emph{unmodified} 24-bit \texttt{con-ron -{}-verified -{}-compare} to accept both pieces while an independent closed-type checker verifies all $6$ interface identities across $3,291,997$ node pairs and rejects $15/15$ boundary mutations.
+\item \textbf{Raw sharing vs.\ compressed wire coding:} Across paired transfer scales (\texttt{v7\_wire.json}), naive structural expression sharing saves $2,055,857,045$ raw bytes on the largest joint cone yet \emph{adds} $35,002,146$ plain \texttt{zstd} bytes due to renumbered index entropy; reversible relative-offset wire packing restores compression, saving $69.21\%$ of level-$1$ transfer bytes with exact byte-for-byte stream reconstruction (\texttt{cmp} recall $1.0$).
+\end{enumerate}
+\end{theorem}
+
+\section{Codimension-2 Exceptional Hodge Pairings on \texorpdfstring{$C^4$}{C4} and Higher Regulators}
+\label{sec:hodge}
+
+In \texttt{hexagon:2612.11607v1}~\cite{Santini2026C4}, Santini studies a conditional Hodge model for a genus-$4$ curve~$C$ whose Jacobian $J(C)$ has Mumford--Tate group~$H$ of Mumford $\SL_2^3$-type (without exhibiting a Shimura curve inside the open Torelli locus; cf.\ \cite[Thms.~4.1, 9.1, 10.1, Prop.~6.2]{Santini2026C4}). On $C^4$, the invariant tensor space $T = (V^{\otimes 4})^H$ has dimension~$8$, containing the $3$-dimensional diagonal divisor-product subspace $P = \mathrm{span}(b_1, b_2, b_3)$ and the $1$-dimensional symmetric-quartic line $N = (\Sym^4 V)^H = \mathrm{span}(\nu)$. We formalize the exact integer representation, pairing cycle, and Gram invariants in \texttt{C4ExceptionalPairings.lean}, \texttt{LefschetzStandardB.lean}, \texttt{ZagierHoffmanMZV.lean}, and \texttt{ArtinRegulatorFactorization.lean}:
+
+\begin{theorem}[Graded Koszul $S_4/V_4$ three-pairing identity, Smith index~$4$, and $\Delta_{\mathrm{div}}$ separation]
+\label{thm:c4}
+Equip $T \cong \ZZ^8$ (in the splitting-field tensor coordinates of~\cite{Santini2026C4}, where rational classes correspond to Galois-descended linear combinations) with the cup-product matrix $G = \sum_{k=0}^7 w_k v_k v_k^{\mathsf{T}}$ of weights $(1,3,3,9,3,9,9,27)$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Mandatory $-1$ middle-matching Koszul sign and $S_4/V_4 \cong S_3$ factorization:} Permuting odd-$H^1$ factors requires the graded Koszul sign $-1$ on the middle matching $b_3 \leftrightarrow (13)(24)$, under which the Klein four-group $V_4 = \{(12)(34),(13)(24),(14)(23)\}$ acts trivially as $I_8$, $S_4/V_4 \cong S_3$ has character $1 \oplus \mathrm{sgn} \oplus 3R$ ($\mathrm{Tr}(I_8) = 8$, $\mathrm{Tr}(\rho_{12}) = 0$, $\mathrm{Tr}(\rho_{123}) = -1$), and $b_1, b_2, b_3$ satisfy $\langle b_i, b_i\rangle = 64$, $\langle b_i, b_j\rangle = -8$ ($i \neq j$), and $\langle \nu, b_i\rangle = 0$ with $\langle \nu, \nu\rangle = 432$. Omitting the $-1$ Koszul sign yields the wrong Gram matrix $\bigl(\begin{smallmatrix}64 & -8 & 8\\ -8 & 64 & 8\\ 8 & 8 & 64\end{smallmatrix}\bigr)$, breaks $u_1 + u_2 + u_3 = 0$ ($|\sum u_i| = 144$), and produces false positives of $-20,736 \neq 0$ on $b_3$ and $+8,960 \neq 0$ on $b_2 + b_3$.
+\item \textbf{Index-$4$ integral image vs.\ $\QQ$-surjectivity:} Over any ordered commutative ring, the three factor-pairing maps $d_1, d_2, d_3 : T \to R^2$ obey $d_1 + d_2 + d_3 = 0$ (\texttt{three\_pairings\_sum\_zero}) and $2v \in \mathrm{span}(b_1, b_2, b_3, \nu)$ on $\ker(d_1, d_2)$ (\texttt{kernel\_coordinate\_constancy};note that vanishing of the unweighted square sum requires square-definiteness of~$R$). On $\ZZ^8$, $(d_1, d_2) : \ZZ^8 \to \ZZ^4$ is \emph{not} integrally surjective: its Smith normal form has invariant factors $(1,1,2,2)$ (index~$4$, parity-locked components), becoming surjective over~$\QQ$ (or whenever $2 \in R^\times$).
+\item \textbf{Santini matrix identity, $\Delta_{\mathrm{div}}$ resolution of $(\Sym^4 V)^H$, and general-genus Gram law:} With $c = \rho_{123}$ and $u_i = (I-c)^{\mathsf{T}}G b_i$, we have the exact $8 \times 8$ integer matrix identity
+\[
+72(I - c)^{\mathsf{T}} G (I - c) - \sum_{i=1}^3 u_i u_i^{\mathsf{T}} \;=\; 36(\mu_1 + \mu_2 + \mu_3)
+\quad (\text{rank } 4,\; \mu_p(v) = 72\langle f_{p,x},v\rangle^2 + 24\langle f_{p,y},v\rangle^2),
+\]
+where individual pairings $\mu_p$ have $6$-dimensional kernels (\texttt{zBlind1..3}) and $\Gamma = 4\mu_1\mu_2 - (\mu_3-\mu_1-\mu_2)^2 = 6912\det(d_1,d_2)^2$ detects rank-$2$ $E$-span (\texttt{zSpanning}: $\Delta = 17,280$, $\Gamma = 27,648$). Because all three factor pairings vanish on $N = (\Sym^4 V)^H$ ($\Delta(\nu) = 0$), $\Delta$ alone cannot separate $N$ from~$P$; the basis-free integer divisor residual
+\[
+\Delta_{\mathrm{div}}(v) \;:=\; 432\langle v,v\rangle - 6(m_1^2 + m_2^2 + m_3^2) - (m_1 + m_2 + m_3)^2
+\qquad (m_i = \langle v, b_i\rangle)
+\]
+equals $432(G - G P M_4^{-1} P^{\mathsf{T}} G)$ of rank~$5$, vanishes identically on~$P$, and takes $\Delta_{\mathrm{div}}(\nu) = 186,624 > 0$ ($186,624/25$ on the rational generator $\nu/5$). For arbitrary genus $g \ge 1$, the diagonal-matching Gram matrix $M_g$ ($\langle b_i, b_i\rangle = 4g^2$, $\langle b_i, b_j\rangle = -2g$) has eigenvalues $4g(g-1)$ and $2g(2g+1)$ (multiplicity~$2$) with $\det(M_g) = 16g^3(2g+1)^2(g-1)$ (dropping to rank~$2$ at $g = 1$). Across the five polarization regimes $(\Sp_8, \SL_2^3, \SL_2^4, U(1)^4, \text{Weil-CM } U(1)^3)$, $(\dim T, \dim U)$ evaluates to $(3,2), (8,4), (44,22), (168,40), (216,52)$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Higher regulators, formal/motivic MZV spanning, and $S_3$ Artin--Borel ranks.} Complementing Theorem~\ref{thm:c4}: (a)~\texttt{LefschetzStandardB.lean} proves $\mathfrak{sl}_2$ primitive orthogonality and the equivalence of Weil star-positivity on $\bigoplus_r P^{k-2r}$ with componentwise positivity (an algebraic equivalence that does not by itself construct an algebraic Lefschetz operator); (b)~\texttt{ArtinRegulatorFactorization.lean} proves constructively with \texttt{[]} axioms the Chen--Lewis rank formula $(1 + rd)\binom{r+d}{r}$ for products $E_1 \times \dots \times E_n$ of independently very general elliptic curves~\cite[Thm.~A]{Requirebuzz2026Regulators}, giving $R_{4,2} = 30$ out of $36$ on $E_1 \times E_2 \times E_3 \times E_4$ (missing the $6$-dimensional $W_4^{2,2}$ block; note that on a repeated power $C^4$ with $g(C) \ge 3$, \cite[Thm.~B]{Requirebuzz2026Regulators} maps into an Abel--Jacobi extension group with $S_4$-invariant cohomological factors rather than literally into~$P$); (c)~\texttt{ZagierHoffmanMZV.lean} proves the Padovan recurrence $d_w = d_{w-2} + d_{w-3}$ and power-series reciprocal $(1 - t^2 - t^3)^{-1}$ for $\{2,3\}$-words, while modular rank agreement across three primes for $w = 2,\dots,12$ verifies rational spanning of Hoffman words in the regularized formal shuffle/stuffle quotient~\cite{IharaKanekoZagier2006MZV} (matching Brown's motivic MZV basis theorem~\cite[Thm.~1.1]{Brown2012MZV}; linear independence of evaluated real periods remains open); and (d)~on the non-abelian $S_3$ Galois closure $K = \QQ(2^{1/3}, \omega)$ ($r_1 = 0, r_2 = 3$, $\mathrm{Reg} = \mathbf{1} \oplus \mathrm{sgn} \oplus 2\,\mathrm{std}_2$), \texttt{ArtinRegulatorFactorization.lean} separates weight $m = 1$ ($s = 0$, where $\zeta_{\QQ}(0) = -1/2 \neq 0$ and $L(0,\mathrm{sgn}) = 1/3 \neq 0$ give Dirichlet unit rank $1\cdot 0 + 1\cdot 0 + 2\cdot 1 = 2 = r_1 + r_2 - 1$) from all higher Borel weights $m = k + 2 \ge 2$, where $1\cdot \mathrm{ord}_{1-m}\zeta_{\QQ} + 1\cdot \mathrm{ord}_{1-m} L(\mathrm{sgn}) + 2\cdot \mathrm{ord}_{1-m} L(\mathrm{std}_2) = 3 = \mathrm{rk}\,K_{2m-1}(\OO_K)$.
+
+\section{Unconditional Cubic Permanent ABP and Formula Lower Bounds and the \texorpdfstring{$163$-Row $\QQ$}{163-Row Q} SPD/Koszul Dichotomy}
+\label{sec:permanent}
+
+In \texttt{openai/math} Family~\texttt{108}~\cite{OpenAIMath2026}, \texttt{OAI.Algebra.Determinantal.Main} formalized Landsberg--Ressayre's cubic border-determinant and exact-determinant permanent lower bounds (\texttt{permanent\_cubic\_lower\_bounds}, $m \ge 1408$)~\cite{LandsbergRessayre2017Permanent}, leaving the four Corollary~9.2 branching-program and formula bounds documented in \texttt{lean/docs/108.md} unformalized. We close all four in \texttt{Mathlib d13f23b7} (\texttt{OAI.Algebra.Determinantal.PermanentABP}) and verify their ring-theoretic cores in two zero-import \texttt{[]}-axiom Lean~4.37.1 leaves (\texttt{AbpDetTransfer.lean}, \texttt{LayeredAbpDeterminantSimulation.lean}):
+
+\begin{theorem}[3-kernel \texttt{-{}-compare}-certified cubic permanent ABP, border-ABP, layered-ABP, and formula bounds]
+\label{thm:permanent}
+Let $\perm_m \in \CC[x_{i,j}]_{1 \le i,j \le m}$ be the $m \times m$ permanent polynomial ($m \ge 1408$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Valiant cofactor transfer and block-triangular \texttt{GABP} formula simulation:} An acyclic ABP with $n + 2$ vertices ($n$ internal vertices plus distinct source~$0$ and sink~$n+1$) and strictly upper-triangular affine adjacency matrix $A$ computes $\bigl((I - A)^{-1}\bigr)_{0,n+1}$, which by Valiant's cofactor deletion of row $n+1$ and column~$0$~\cite{Valiant1979Completeness} (canceling $(-1)^{n+1}$ against $A - I$; cf.\ Mahajan--Vinay~\cite{MahajanVinay1997Determinant} for the reverse signed-clow simulation) equals the $(n+1) \times (n+1)$ affine determinant $\det\bigl((A - I)_{\widehat{n+1},\widehat{0}}\bigr)$. Coefficientwise border convergence transfers immediately from $\mathrm{ABP}(\sigma, n)$ to $\mathrm{HasBorderDeterminant}(n+1)$, layered ABPs specialize exact ABPs, and generalized block-triangular ABPs (\texttt{GABP}) simulate affine-leaf formulas $f$ with $\mathrm{size}(f) + 1 \le 2\,\mathrm{leaves}(f)$ internal vertices, yielding
+\[
+\frac{m^3}{5529600\,e} + 1 \le n + 2 \;\; (\text{exact/border/layered ABPs}),
+\qquad
+\frac{m^3}{5529600\,e} \le 2\,\mathrm{leaves}(f) \;\; (\text{formulas}).
+\]
+\item \textbf{Independent 3-kernel \texttt{-{}-compare} certification:} Compiling \texttt{OAI.Algebra.Determinantal.PermanentABP} ($8,975$ Lake jobs, zero \texttt{sorry}) and exporting targeted cones against pure-Mathlib \texttt{PermanentABPChallenge.lean} ($15,468$ challenge declarations, $68,054,200$ raw bytes; $75,317$ solution declarations, $686,953,545$ raw bytes, \texttt{PermanentABPSolution.ndjson.zst} SHA-256 \texttt{3f7bf00be4e3997f...}): both \texttt{con-ron -{}-verified -{}-compare} and \texttt{con-leche -{}-verified -{}-compare} ($8.45$~s check, $1.04$~GiB RSS) accept all $75,317$ declarations and justify all $5$ target obligations (\texttt{permanent\_cubic\_lower\_bounds} plus all four Corollary~9.2 bounds), and \texttt{nanoda\_bin} certifies $77,911$ declarations under $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$.
+\item \textbf{Exact rational $\QQ$-elimination across $163$ SPD and Koszul blocks ($m = 2,\dots,6$):} Decomposing by row/column multidegree orbits and running exact integer Gaussian elimination over~$\QQ$ across all $96$ shifted-partial-derivative ($\mathrm{SPD}_{k,d}$, max representative block domain $600$, full domain up to $22,680$) and $67$ exterior Koszul-flattening ($K_{k,d}$, max block domain $229$) matrices for $\perm_m$ and $\det_m$ ($m = 2,\dots,6$, \texttt{rational\_ranks.json}) reveals an exact sign reversal (Table~\ref{tab:ranks}):
+\[
+\mathrm{rank}_{\QQ}\bigl(\mathrm{SPD}_{k,d}(\perm_m)\bigr) \ge \mathrm{rank}_{\QQ}\bigl(\mathrm{SPD}_{k,d}(\det_m)\bigr)
+\;\; (96/96 \text{ rows; } 25 \text{ strict, } 0 \text{ reversals}),
+\]
+whereas on unpadded equal-size exterior Koszul flattenings,
+\[
+\mathrm{rank}_{\QQ}\bigl(K_{k,d}(\perm_m)\bigr) \le \mathrm{rank}_{\QQ}\bigl(K_{k,d}(\det_m)\bigr)
+\;\; (67/67 \text{ rows; } 6 \text{ strict reversals, } 0 \text{ excesses}).
+\]
+Exterior wedge differentiation $\sum \frac{\partial F}{\partial x_{i,j}} \wedge dx_{i,j}$ aligns with alternating determinantal signs, explaining why Landsberg--Ressayre's cubic border-determinant argument must project onto the structured affine padded locus rather than comparing generic unpadded Koszul flattening rank.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Representative exact $\QQ$-verified shifted-partial-derivative ($\mathrm{SPD}_{k,d}$) vs.\ unpadded equal-size exterior Koszul-flattening ($K_{k,d}$) ranks for $\perm_m$ and $\det_m$ (\texttt{rational\_ranks.json}, $163/163$ rows over~$\QQ$).}
+\label{tab:ranks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Operator Family & $(m, k, d)$ & Orbit Blocks & Max Block Dom. & Full Domain & $\mathrm{rank}_{\QQ}(\perm_m)$ & $\mathrm{rank}_{\QQ}(\det_m)$ & Gap ($\perm - \det$) \\
+\midrule
+$\mathrm{SPD}_{k,d}$ ($25/96$ strict $>0$) & $(3, 1, 1)$ & $3$ & $9$ & $81$ & $77$ & $65$ & $\mathbf{+12}$ \\
+$\mathrm{SPD}_{k,d}$ & $(3, 1, 4)$ & $21$ & $63$ & $4,455$ & $2,619$ & $2,219$ & $\mathbf{+400}$ \\
+$\mathrm{SPD}_{k,d}$ & $(4, 2, 2)$ & $9$ & $136$ & $4,896$ & $3,401$ & $2,438$ & $\mathbf{+963}$ \\
+$\mathrm{SPD}_{k,d}$ & $(5, 2, 2)$ & $9$ & $325$ & $32,500$ & $25,840$ & $18,415$ & $\mathbf{+7,425}$ \\
+\midrule
+Unpadded Koszul $K_{k,d}$ ($6/67$ $<0$) & $(3, 1, 4)$ & $10$ & $45$ & $1,134$ & $934$ & $950$ & $\mathbf{-16}$ \\
+Unpadded Koszul $K_{k,d}$ & $(4, 2, 2)$ & $9$ & $72$ & $4,320$ & $4,053$ & $4,065$ & $\mathbf{-12}$ \\
+Unpadded Koszul $K_{k,d}$ & $(4, 2, 4)$ & $24$ & $229$ & $65,520$ & $53,480$ & $54,180$ & $\mathbf{-700}$ \\
+Unpadded Koszul $K_{k,d}$ & $(5, 3, 2)$ & $9$ & $72$ & $30,000$ & $27,425$ & $27,525$ & $\mathbf{-100}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Reproducibility and Five-Kernel Verification Summary}
+\label{sec:repro}
+
+All $12$ standalone zero-import Lean~4.37.1 modules in \nolinkurl{lean_bundle/cross_repo_d13f23b7_c4_hodge_and_permanent_abp/} ($155$ public theorems, $81$ to $249$ active lines each, zero \texttt{sorry}, zero custom axioms, literal \texttt{[]} axiom footprint) pass \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin} (\texttt{permitted\_axioms = []}), and \nolinkurl{verifiers/verify_cross_repo_d13f23b7_c4_hodge_and_permanent_abp.py} deterministically checks $570$ assertions against \nolinkurl{certificates/cross_repo_d13f23b7_c4_hodge_and_permanent_abp.json} in under $0.5$~s.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,833 @@
+{
+  "paper": "Paper XLVII: Verified 31-Bit con-ron Acceptance of the Full 99.74 GB constantterm/gln Export, Standalone Crown-Jewel Cones, Tannakian G-Hat Conjugacy Census, and Exceptional & Dyadic Beyond-Endoscopy Reciprocity",
+  "upstream_con_ron_commit": "45af676e734c2abdf6d3178f86bdf945b701b963",
+  "patches": {
+    "con_ron_31bit_patch_bytes": 344753,
+    "con_ron_31bit_patch_sha256": "ed07bdc762f1f6d99edfa8deb5cd835bc0924de91cff58e739e4af2af68519f2",
+    "con_ron_31bit_files_touched": 17,
+    "kernel_pins_patch_bytes": 1823802,
+    "kernel_pins_patch_sha256": "ae655d037a70858bd7d4893d440ea7050296b100a0d3e589c4facca7a0d27622"
+  },
+  "persistent_31bit_layout": {
+    "page_unit": 16777216,
+    "num_pages": 128,
+    "small_constructors_pages_0_to_6": 16777216,
+    "reserved_page_7": [
+      117440512,
+      134217728
+    ],
+    "lam_pages_8_to_15": 134217728,
+    "forall_pages_16_to_19": 67108864,
+    "app_pages_20_to_127": 1811939328,
+    "usable_persistent_rows": 2130706432,
+    "stock_24bit_persistent_rows": 1677721600,
+    "stock_24bit_app_cap": 1073741824,
+    "stock_24bit_lam_cap": 67108864
+  },
+  "mit_99gb_export_totals": {
+    "raw_bytes": 99741333546,
+    "compressed_zst_bytes": 12186304173,
+    "compressed_zst_sha256": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594",
+    "ndjson_lines": 1714615667,
+    "declarations": 2314919,
+    "unpacked_expression_rows": 1691763039,
+    "raw_app_records": 1558188331,
+    "raw_lam_records": 80141046,
+    "raw_forall_records": 30764538
+  },
+  "full_compare_verifications": {
+    "stock_con_ron_baseline": {
+      "exit_code": 2,
+      "wall_s": 1040.905,
+      "peak_rss_kib": 44729988,
+      "reason": "expr constructor at capacity (exceeds both 2^30 app and 2^26 lam)"
+    },
+    "patched_31bit_official_challenge": {
+      "exit_code": 0,
+      "wall_s": 1695.679,
+      "peak_rss_kib": 59142900,
+      "solution_declarations": 2314919,
+      "challenge_declarations": 114378,
+      "shared_store_expressions": 1692846065,
+      "named_justifications": 516,
+      "primary_results_justified": 29
+    },
+    "patched_31bit_all_3858_targets": {
+      "exit_code": 0,
+      "wall_s": 2601.524,
+      "peak_rss_kib": 59119228,
+      "solution_declarations": 2314919,
+      "challenge_declarations": 105873,
+      "shared_store_expressions": 1692826456,
+      "named_justifications": 3858
+    },
+    "exhaustive_32bit_ffi_audit": {
+      "words_tested": 4294967296,
+      "rc": 0,
+      "wall_s": 55.516,
+      "maxrss_kib": 10844
+    },
+    "nonative_con_ron_refinement_build": {
+      "lake_jobs": 5945,
+      "rc": 0,
+      "wall_s": 1490.495,
+      "maxrss_kib": 4512712,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_decide_axioms": 0
+    }
+  },
+  "zero_spec_rh_certificate": {
+    "challenge_lean_bytes": 92,
+    "challenge_source": "import Mathlib\\ntheorem GaussianFoundations.Main.riemann : _root_.RiemannHypothesis := sorry\\n",
+    "solution_declarations": 109505,
+    "nanoda_checked_constants": 112923,
+    "init_completion_bytes": 38432,
+    "comparator_verifymatch_rc": 0,
+    "false_challenge_rejected": true
+  },
+  "crown_jewel_cones": [
+    {
+      "cone_id": "grothendieck_teichmuller",
+      "target_names": [
+        "PadicSections.GrothendieckTeichmullerTheory.Final.all",
+        "PadicSections.GrothendieckTeichmullerTheory.main"
+      ],
+      "ndjson_lines": 22303320,
+      "uncompressed_bytes": 1209168314,
+      "uncompressed_sha256": "122d6a515d954b04a0ef31df81af41b705ed8d9016e8aa8bf9fdc5ff3585a33d",
+      "compressed_zst_bytes": 201990254,
+      "compressed_zst_sha256": "462ac8b2477e9fd950189a95c3d4be17bd21164026f6118a66845257378221a4",
+      "name_count": 673995,
+      "level_count": 5573,
+      "declaration_counts": {
+        "total": 97138,
+        "thm": 77916,
+        "def": 17790,
+        "inductive": 1361,
+        "opaque": 64,
+        "quot": 4,
+        "axiom": 3
+      },
+      "expression_counts": {
+        "total": 21526613,
+        "app": 18984835,
+        "lam": 1369136,
+        "forallE": 851726,
+        "letE": 37122,
+        "const": 278634,
+        "bvar": 238,
+        "sort": 387,
+        "proj": 4303,
+        "natVal": 126,
+        "strVal": 106
+      },
+      "axioms_in_cone": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "cone_id": "coleman_mumford_tate",
+      "target_names": [
+        "AbelianUniformBounds.leaves",
+        "AbelianUniformBounds.order_property_holds",
+        "AbelianUniformBounds.discriminantBound_holds",
+        "AbelianUniformBounds.mumfordTateAlgebra_holds",
+        "AbelianUniformBounds.smallHodgeAlgebra_holds"
+      ],
+      "ndjson_lines": 65149591,
+      "uncompressed_bytes": 3556147977,
+      "uncompressed_sha256": "8f7fd7d10feeb9a25362d27be8a03d5fec87bafb8566748d4e0794c8d37f58df",
+      "compressed_zst_bytes": 590637041,
+      "compressed_zst_sha256": "5f9fc9fd6de0c9bcbd26c90616dcd144adcccf895c27a47adb95bd7e7e898daa",
+      "name_count": 1433016,
+      "level_count": 7527,
+      "declaration_counts": {
+        "total": 187016,
+        "thm": 153262,
+        "def": 31556,
+        "inductive": 2113,
+        "opaque": 78,
+        "quot": 4,
+        "axiom": 3
+      },
+      "expression_counts": {
+        "total": 63522031,
+        "app": 57554709,
+        "lam": 3405283,
+        "forallE": 2003505,
+        "letE": 120092,
+        "const": 419638,
+        "bvar": 229,
+        "sort": 409,
+        "proj": 8887,
+        "natVal": 9157,
+        "strVal": 122
+      },
+      "axioms_in_cone": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "cone_id": "hironaka_char_zero",
+      "target_names": [
+        "Hironaka.strongResolutionOfSingularitiesCharZeroRelDim_holds"
+      ],
+      "ndjson_lines": 14617968,
+      "uncompressed_bytes": 781180782,
+      "uncompressed_sha256": "36e8023adfcd56b3d4eeb1d88003e32c5129e5162a09ce006116a8d0524e0bb8",
+      "compressed_zst_bytes": 130868347,
+      "compressed_zst_sha256": "f5f23e148aeb32aa3f6745ca1f14b660ff0353d61518d92db344293ecb88deda",
+      "name_count": 453374,
+      "level_count": 6282,
+      "declaration_counts": {
+        "total": 68147,
+        "thm": 52796,
+        "def": 14128,
+        "inductive": 1206,
+        "opaque": 10,
+        "quot": 4,
+        "axiom": 3
+      },
+      "expression_counts": {
+        "total": 14090164,
+        "app": 12406750,
+        "lam": 869475,
+        "forallE": 569781,
+        "letE": 28229,
+        "const": 211168,
+        "bvar": 228,
+        "sort": 387,
+        "proj": 3989,
+        "natVal": 59,
+        "strVal": 98
+      },
+      "axioms_in_cone": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "cone_id": "siegel_effective_zilber_pink",
+      "target_names": [
+        "SiegelEffective.rest",
+        "SiegelEffective.EffectiveBoundCorollaries.pkg",
+        "SiegelEffective.thetaConstantsClass_holds",
+        "SiegelEffective.J.Rest.cnt",
+        "SiegelZilberPink.MumfordTateComplexityBound.effective_complexity_bound"
+      ],
+      "ndjson_lines": 61811490,
+      "uncompressed_bytes": 3373355231,
+      "uncompressed_sha256": "8ddd13b308b9aa0f473f06eb80517d0806507d098c634c926a3f5d0f00808b15",
+      "compressed_zst_bytes": 559980121,
+      "compressed_zst_sha256": "1c50a66629e8ee424cf6859d307be40ae50c247b54ab0dfced272aa4fed42d1f",
+      "name_count": 1389712,
+      "level_count": 7186,
+      "declaration_counts": {
+        "total": 181508,
+        "thm": 148674,
+        "def": 30661,
+        "inductive": 2088,
+        "opaque": 78,
+        "quot": 4,
+        "axiom": 3
+      },
+      "expression_counts": {
+        "total": 60233083,
+        "app": 54533949,
+        "lam": 3257641,
+        "forallE": 1901051,
+        "letE": 112254,
+        "const": 409546,
+        "bvar": 229,
+        "sort": 402,
+        "proj": 8728,
+        "natVal": 9161,
+        "strVal": 122
+      },
+      "axioms_in_cone": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "cone_id": "serre_uniformity_abc_bound",
+      "target_names": [
+        "Published.SerreUniformityQuestion.abcBound",
+        "Published.SerreUniformityQuestion.largeImageAbove",
+        "SerreUniformityQuestion.statement"
+      ],
+      "ndjson_lines": 26147984,
+      "uncompressed_bytes": 1423932166,
+      "uncompressed_sha256": "65b9ab3e59b3e25db3a076b21678cc7e19f160e0c5e519a8a96ff431da4f8a31",
+      "compressed_zst_bytes": 239030482,
+      "compressed_zst_sha256": "201f5e80ada8884f834d785a99f3daa1042894678dd4cce9fab7ceda247e2213",
+      "name_count": 841153,
+      "level_count": 6020,
+      "declaration_counts": {
+        "total": 124182,
+        "thm": 101160,
+        "def": 21324,
+        "inductive": 1626,
+        "opaque": 65,
+        "quot": 4,
+        "axiom": 3
+      },
+      "expression_counts": {
+        "total": 25176628,
+        "app": 22110663,
+        "lam": 1627283,
+        "forallE": 1032051,
+        "letE": 60154,
+        "const": 337514,
+        "bvar": 257,
+        "sort": 391,
+        "proj": 5773,
+        "natVal": 2409,
+        "strVal": 133
+      },
+      "axioms_in_cone": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  ],
+  "gt_and_hironaka_dag_anatomy": {
+    "gt_edges": 3031666,
+    "gt_max_path": 316,
+    "gt_proof_only_blocks": 67043,
+    "gt_shared_type_proof_blocks": 30091,
+    "gt_top_exclusive_branch": "GaloisActionOnCovers.gal_join",
+    "gt_top_exclusive_blocks": 10482,
+    "hironaka_edges": 1920214,
+    "hironaka_max_path": 312,
+    "hironaka_proof_only_blocks": 29215,
+    "hironaka_shared_type_proof_blocks": 38929,
+    "hironaka_top_exclusive_branch": "isStrongResolution_kollarAffineRule",
+    "hironaka_top_exclusive_blocks": 1544
+  },
+  "tannakian_torus_census": {
+    "reproduced": [
+      {
+        "group": "D3=SO_6",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 4096,
+        "global_classes": 276,
+        "pointwise_classes": 268,
+        "defect": 8,
+        "raw_hits": 64,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "A3=SL_4",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 4096,
+        "global_classes": 252,
+        "pointwise_classes": 252,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "B3=SO_7",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 4096,
+        "global_classes": 220,
+        "pointwise_classes": 220,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "C3=Sp_6",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 4096,
+        "global_classes": 220,
+        "pointwise_classes": 220,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "D4=SO_8",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 65536,
+        "global_classes": 841,
+        "pointwise_classes": 805,
+        "defect": 36,
+        "raw_hits": 1248,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "Spin8 (D4 sc)",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 65536,
+        "global_classes": 781,
+        "pointwise_classes": 763,
+        "defect": 18,
+        "raw_hits": 7008,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "Spin8 (D4 sc)",
+        "n": 4,
+        "witness": null,
+        "outer": true,
+        "maps": 65536,
+        "global_classes": 281,
+        "pointwise_classes": 213,
+        "defect": 68,
+        "raw_hits": 20790,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "G2",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 81,
+        "global_classes": 13,
+        "pointwise_classes": 13,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "G2",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 256,
+        "global_classes": 31,
+        "pointwise_classes": 31,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "G2",
+        "n": 5,
+        "witness": null,
+        "outer": false,
+        "maps": 625,
+        "global_classes": 65,
+        "pointwise_classes": 65,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "F4",
+        "n": 2,
+        "witness": null,
+        "outer": false,
+        "maps": 256,
+        "global_classes": 12,
+        "pointwise_classes": 12,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "F4",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 6561,
+        "global_classes": 40,
+        "pointwise_classes": 40,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "Spin8 (D4 sc)",
+        "n": 3,
+        "witness": null,
+        "outer": true,
+        "maps": 6561,
+        "global_classes": 45,
+        "pointwise_classes": 40,
+        "defect": 5,
+        "raw_hits": 378,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "G2",
+        "n": 6,
+        "witness": null,
+        "outer": false,
+        "maps": 1296,
+        "global_classes": 129,
+        "pointwise_classes": 129,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "G2",
+        "n": 7,
+        "witness": null,
+        "outer": false,
+        "maps": 2401,
+        "global_classes": 225,
+        "pointwise_classes": 225,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "G2",
+        "n": 8,
+        "witness": null,
+        "outer": false,
+        "maps": 4096,
+        "global_classes": 375,
+        "pointwise_classes": 375,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "F4",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 65536,
+        "global_classes": 219,
+        "pointwise_classes": 213,
+        "defect": 6,
+        "raw_hits": 1648,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "D4=SO_8",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 6561,
+        "global_classes": 105,
+        "pointwise_classes": 104,
+        "defect": 1,
+        "raw_hits": 72,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "D3=SO_6",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 729,
+        "global_classes": 55,
+        "pointwise_classes": 55,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "D3=SO_6",
+        "n": 5,
+        "witness": null,
+        "outer": false,
+        "maps": 15625,
+        "global_classes": 819,
+        "pointwise_classes": 819,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "D3=SO_6",
+        "n": 6,
+        "witness": null,
+        "outer": false,
+        "maps": 46656,
+        "global_classes": 2356,
+        "pointwise_classes": 2356,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "D3=SO_6",
+        "n": 8,
+        "witness": null,
+        "outer": false,
+        "maps": 262144,
+        "global_classes": 12100,
+        "pointwise_classes": 12092,
+        "defect": 8,
+        "raw_hits": 64,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "Spin8 (D4 sc)",
+        "n": 2,
+        "witness": null,
+        "outer": true,
+        "maps": 256,
+        "global_classes": 13,
+        "pointwise_classes": 12,
+        "defect": 1,
+        "raw_hits": 6,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "Spin8 (D4 sc)",
+        "n": 5,
+        "witness": null,
+        "outer": false,
+        "maps": 390625,
+        "global_classes": 3185,
+        "pointwise_classes": 3185,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "E6",
+        "n": 2,
+        "witness": null,
+        "outer": false,
+        "maps": 4096,
+        "global_classes": 15,
+        "pointwise_classes": 15,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "E6",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 531441,
+        "global_classes": 208,
+        "pointwise_classes": 200,
+        "defect": 8,
+        "raw_hits": 26208,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "E6",
+        "n": 2,
+        "witness": null,
+        "outer": true,
+        "maps": 4096,
+        "global_classes": 15,
+        "pointwise_classes": 15,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "E6",
+        "n": 3,
+        "witness": null,
+        "outer": true,
+        "maps": 531441,
+        "global_classes": 124,
+        "pointwise_classes": 114,
+        "defect": 10,
+        "raw_hits": 29808,
+        "raw_weighting": "all y"
+      },
+      {
+        "group": "E7",
+        "n": 2,
+        "witness": null,
+        "outer": false,
+        "maps": 16384,
+        "global_classes": 24,
+        "pointwise_classes": 24,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "one y per stabilizer orbit"
+      },
+      {
+        "group": "E7",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 4782969,
+        "global_classes": 160,
+        "pointwise_classes": 150,
+        "defect": 10,
+        "raw_hits": 2100,
+        "raw_weighting": "one y per stabilizer orbit"
+      },
+      {
+        "group": "E8",
+        "n": 2,
+        "witness": null,
+        "outer": false,
+        "maps": 65536,
+        "global_classes": 15,
+        "pointwise_classes": 15,
+        "defect": 0,
+        "raw_hits": 0,
+        "raw_weighting": "one y per stabilizer orbit"
+      },
+      {
+        "group": "E8",
+        "n": 3,
+        "witness": null,
+        "outer": false,
+        "maps": 43046721,
+        "global_classes": 95,
+        "pointwise_classes": 90,
+        "defect": 5,
+        "raw_hits": 3666,
+        "raw_weighting": "one y per stabilizer orbit"
+      },
+      {
+        "group": "E7",
+        "n": 4,
+        "witness": null,
+        "outer": false,
+        "maps": 268435456,
+        "global_classes": 1984,
+        "pointwise_classes": 1839,
+        "defect": 145,
+        "raw_hits": 52912,
+        "raw_weighting": "one y per stabilizer orbit"
+      }
+    ],
+    "additional": [
+      {
+        "group": "E8",
+        "n": 4,
+        "witness": {
+          "y1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "y2": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "y2_prime": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "outer": false,
+        "maps": 4294967296,
+        "global_classes": 952,
+        "pointwise_classes": 847,
+        "defect": 105,
+        "raw_hits": 191420,
+        "raw_weighting": "one y per stabilizer orbit"
+      },
+      {
+        "group": "Spin8 (D4 sc)",
+        "n": 5,
+        "witness": null,
+        "outer": true,
+        "maps": 390625,
+        "global_classes": 1105,
+        "pointwise_classes": 776,
+        "defect": 329,
+        "raw_hits": 45840,
+        "raw_weighting": "all y"
+      }
+    ]
+  },
+  "f4_level4_explicit_witness": {
+    "modulus": 4,
+    "y1": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "y2": [
+      0,
+      1,
+      3,
+      0
+    ],
+    "y2_prime": [
+      0,
+      1,
+      3,
+      1
+    ],
+    "weyl_order": 1152,
+    "diagonal_orbit_size": 288
+  },
+  "dyadic_z_sqrt2_kloosterman": {
+    "scaled_diagonal_m0_to_m6": [
+      16,
+      -16,
+      64,
+      -64,
+      256,
+      -256,
+      1024
+    ],
+    "tanaka_r1_nu0_c3_mod4_vs_modpi2": [
+      16,
+      32
+    ],
+    "pointwise_r1_nu1_c3_mu_sqrt2_modpi2_flip": [
+      1,
+      -1
+    ],
+    "r2_nu1_c3_mu0_mod64_symbol_and_sums": [
+      -1,
+      0,
+      0
+    ],
+    "unit_shift_m4_c1_vs_c_1_plus_sqrt2": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+\begin{thebibliography}{10}
+
+\bibitem{Barton2026Paper47}
+T.J. Barton.
+\newblock Verified 31-bit \texttt{con-ron} acceptance of the full 99.74~{GB}
+  \texttt{constantterm/gln} export, standalone crown-jewel cones, the
+  {T}annakian {$\widehat{G}$}-conjugacy census, and exceptional and dyadic
+  {B}eyond-{E}ndoscopy reciprocity.
+\newblock \url{https://github.com/ProjectDXAI/math}, 2026.
+\newblock Paper XLVII in \texttt{ProjectDXAI/math}.
+
+\bibitem{Brown2012MZV}
+Francis Brown.
+\newblock Mixed {T}ate motives over {$\mathbb{Z}$}.
+\newblock {\em Annals of Mathematics}, 175(2):949--976, 2012.
+
+\bibitem{ConstantTerm2026GLN}
+{constantterm}.
+\newblock \texttt{constantterm/gln}: Global {L}anglands reciprocity for
+  {$\mathrm{GL}_n$} over number fields in {L}ean~4.
+\newblock \url{https://github.com/constantterm/gln}, 2026.
+\newblock Commit \texttt{2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}, 129,497
+  Lean files, Mathlib commit \texttt{d13f23b7}.
+
+\bibitem{IharaKanekoZagier2006MZV}
+Kentaro Ihara, Masanobu Kaneko, and Don Zagier.
+\newblock Derivation and double shuffle relations for multiple zeta values.
+\newblock {\em Compositio Mathematica}, 142(2):307--338, 2006.
+
+\bibitem{LandsbergRessayre2017Permanent}
+J.~M. Landsberg and Nicolas Ressayre.
+\newblock Permanent v.\ determinant: An algebro-geometric approach.
+\newblock {\em Foundations of Computational Mathematics}, 17(3):735--759, 2017.
+
+\bibitem{MahajanVinay1997Determinant}
+Meena Mahajan and V.~Vinay.
+\newblock Determinant: Combinatorics, algorithms, and complexity.
+\newblock {\em Chicago Journal of Theoretical Computer Science},
+  1997:Article~5, 1997.
+
+\bibitem{OpenAIMath2026}
+{OpenAI}.
+\newblock \texttt{openai/math}: Formal proofs in {L}ean~4 ({F}amilies 032, 108,
+  382, and 387; \texttt{full-bsd} and \texttt{Determinantal}).
+\newblock \url{https://github.com/openai/math}, 2026.
+\newblock Toolchain \texttt{leanprover/lean4:v4.34.1}, Mathlib commit
+  \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}.
+
+\bibitem{Requirebuzz2026Regulators}
+{requirebuzz}.
+\newblock Higher regulator ranks and {A}bel--{J}acobi obstructions on products
+  and powers of algebraic curves.
+\newblock \url{https://hexagonmath.org/abs/2612.11633}, 2026.
+\newblock \texttt{hexagon:2612.11633v1}, 29 December 2026.
+
+\bibitem{Santini2026C4}
+J.~Vincent Santini.
+\newblock Exceptional codimension-2 {H}odge classes and three-factor pairings
+  on fourfold products of genus-4 {M}umford curves.
+\newblock \url{https://hexagonmath.org/abs/2612.11607}, 2026.
+\newblock \texttt{hexagon:2612.11607v1}, 29 December 2026.
+
+\bibitem{Sutherland2026GLN}
+Andrew~V. Sutherland.
+\newblock Verification files for {L}ean proofs of {L}anglands reciprocity for
+  {$\mathrm{GL}_n$} over number fields.
+\newblock \url{https://math.mit.edu/~drew/gln/}, 2026.
+\newblock MIT two-machine verification record, 29 December 2026.
+
+\bibitem{Valiant1979Completeness}
+Leslie~G. Valiant.
+\newblock Completeness classes in algebra.
+\newblock In {\em Proceedings of the 11th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 249--261, 1979.
+
+\end{thebibliography}
