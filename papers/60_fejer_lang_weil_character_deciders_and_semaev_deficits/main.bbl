@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper50}
+T.~J. Barton.
+\newblock Dual-{F}ourier {$\mathrm{SL}_3$}-monodromy closure of level-2
+  cancellation and unconditional-reduction $42.38$-quadrillion threshold gates
+  on \texttt{secp256k1}.
+\newblock HexagonMath preprint, \texttt{hexagon:2612.12421}, 2026.
+
+\bibitem{barton2026paper53}
+T.~J. Barton.
+\newblock Exact one-sided rigidity, {E}ulerian odd-edge potentials, 2-primary
+  tame inertia level-3 cancellation, and higher-rung threshold gates on
+  \texttt{secp256k1}.
+\newblock HexagonMath preprint, \texttt{hexagon:2612.12659}, 2026.
+
+\bibitem{barton2026paper59}
+T.~J. Barton.
+\newblock Order-1 elliptic {M}iller shift-cocycles, normalized order-4
+  invariant {L}aurent jets, multiplicative antidifferentiation, and exact
+  {W}ard--{S}tange {W}ronskian identities.
+\newblock Preprint, ProjectDXAI/math Paper~LIX, 2026.
+
+\bibitem{barton2026paper29}
+T.~J. Barton.
+\newblock Surpassing the $1/2$ single-conic small-root ceiling on rationalized
+  elliptic transitions: Twisted cubics ($9/14$), {M}\"obius cubes ($11/16$),
+  dual-{V}ieta staircases, {GLV} {P}ell-torus bijections, and {S}emaev $7/60$
+  phase transitions.
+\newblock HexagonMath preprint, \texttt{hexagon:2612.10390}, 2026.
+
+\bibitem{canetti2000diffie}
+Ran Canetti, John~B. Friedlander, Sergei Konyagin, Michael Larsen, Daniel
+  Lieman, and Igor~E. Shparlinski.
+\newblock On the statistical properties of {D}iffie--{H}ellman distributions.
+\newblock {\em Israel Journal of Mathematics}, 120:23--46, 2000.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{deligne1980weil2}
+Pierre Deligne.
+\newblock La conjecture de {W}eil.~{II}.
+\newblock {\em Publications Math\'ematiques de l'IH\'ES}, 52:137--252, 1980.
+
+\bibitem{jochemsz2006strategy}
+Ernst Jochemsz and Alexander May.
+\newblock A strategy for finding roots of multivariate polynomials with new
+  applications in attacking {RSA} variants.
+\newblock In {\em Advances in Cryptology -- ASIACRYPT 2006}, volume 4284 of
+  {\em Lecture Notes in Computer Science}, pages 267--282. Springer, 2006.
+
+\bibitem{katz1988gauss}
+Nicholas~M. Katz.
+\newblock {\em Gauss Sums, {K}loosterman Sums, and Monodromy Groups}, volume
+  116 of {\em Annals of Mathematics Studies}.
+\newblock Princeton University Press, 1988.
+
+\bibitem{katz1990esde}
+Nicholas~M. Katz.
+\newblock {\em Exponential Sums and Differential Equations}, volume 124 of {\em
+  Annals of Mathematics Studies}.
+\newblock Princeton University Press, 1990.
+
+\bibitem{kelley2017trinomials}
+Zander Kelley and Sean~W. Owen.
+\newblock Estimating the number of roots of trinomials over finite fields.
+\newblock {\em Journal of Symbolic Computation}, 79(1):108--118, 2017.
+
+\bibitem{laumon1987transformation}
+G\'erard Laumon.
+\newblock Transformation de {F}ourier, constantes d'\'equations fonctionnelles
+  et conjecture de {W}eil.
+\newblock {\em Publications Math\'ematiques de l'IH\'ES}, 65:131--210, 1987.
+
+\bibitem{may2010using}
+Alexander May.
+\newblock Using {LLL}-reduction for solving {RSA} and factorization problems.
+\newblock In Phong~Q. Nguyen and Brigitte Vall\'ee, editors, {\em The LLL
+  Algorithm: Survey and Applications}, Information Security and Cryptography,
+  pages 315--348. Springer, 2010.
+
+\bibitem{odonnell2014boolean}
+Ryan O'Donnell.
+\newblock {\em Analysis of Boolean Functions}.
+\newblock Cambridge University Press, 2014.
+
+\bibitem{semaev2004summation}
+Igor Semaev.
+\newblock Summation polynomials and the discrete logarithm problem on elliptic
+  curves.
+\newblock Cryptology ePrint Archive, Paper 2004/031, 2004.
+
+\end{thebibliography}

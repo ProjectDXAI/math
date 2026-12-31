@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Zero-log N Fejer-Smoothed Lang-Sheaf Weil-II Obstructions, Non-Symmetric Character-Decider Fourier Influence Lower Bounds, and Multi-Summand Semaev-Coppersmith Lattice Deficits},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Fpbar}{\overline{\mathbb{F}}_p}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Swan}{\operatorname{Swan}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\AND}{\mathsf{AND}}
+
+\title{\large\textbf{Zero-$\log N$ Fej\'er-Smoothed Lang-Sheaf Weil-II Obstructions,}\\
+\large\textbf{Non-Symmetric Character-Decider Fourier Influence Lower Bounds,}\\
+\large\textbf{and Multi-Summand Semaev--Coppersmith Lattice Deficits}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three unconditional algebraic-geometric and lattice-complexity obstructions governing low-degree cyclotomic covers, non-symmetric Boolean character deciders, and small-abscissa Semaev decompositions on prime-order cyclic elliptic curves $E(\F_p)$ of order $N$, with concrete $90$-digit evaluation on the $256$-bit curve \texttt{secp256k1} at interval length $L = 2^{139}$. Every discrete and combinatorial step is mechanized in standalone zero-import Lean~4.37.1:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-$\log N$ Fej\'er-Smoothed Lang-Sheaf Weil-II Obstruction (Theorems~\ref{thm:lang_weil}--\ref{thm:fejer_transfer}):} For every multiplicative character $\psi \neq 1$ of $\F_p^\times$ of order $h \mid (p - 1)$ with $\gcd(h, N) = 1$ and every non-degenerate $\phi \in \F_p(E)^\times$ ($\phi \neq c g^h$ over $\Fpbar$), Grothendieck--Ogg--Shafarevich and Deligne's Weil~II bound every Lang-twisted character sum uniformly by $|R_\phi|\sqrt{p} + |Z_{\mathrm{unram}}(\F_p)|$, explicitly accounting for unramified zeros and poles (including $2$-torsion points). Weighting an arc $A = \{[j]G : j \in [A_0, A_0 + L)\}$ by the nonnegative discrete Fej\'er triangle kernel $w_M = \mathbf{1}_{[0, M)} * \mathbf{1}_{[0, M)}$ ($M = \lfloor L/2 \rfloor$) cancels $N$ via Parseval with \emph{zero $\log N$ loss} ($36.958\times$ or $+5.2078$ bits sharper than P\'olya--Vinogradov on \texttt{secp256k1}), unconditionally ruling out every polynomial cyclotomic cover of degree $d \le 511$ and every rational cover of degree $d \le 255$ at $L = 2^{139}$. Exact full-group Bluestein FFTs over all $27{,}583$ Lang characters on $H = 8$ verify $16/16$ suites up to $99.90\%$ of the exact Weil ceiling.
+\item \textbf{Non-Symmetric Character-Decider Fourier Influence Bounds and Exact Backtracking Thresholds (Theorems~\ref{thm:decider_influence}--\ref{thm:backtracking}):} For any $t$ distinct shifts $c_1, \dots, c_t \in \F_p$ (including arbitrary arc-coupled shifts) and any complete Boolean decider $B : \{-1, +1\}^t \to \{0, 1\}$, we prove that the multilinear extension stays in $[0, 1]$ at zero coordinates and derive unconditional weighted Fourier $L_1$-influence bounds $I_{\mathrm{wt}}(B) := \sum_{S \neq \emptyset} |S|\,|\widehat{B}(S)|$ in both uniform-hypercube and curve-intrinsic false-positive models. This unconditionally excludes signed or unsigned $\AND_t$ for all $t \le 1023$ on \texttt{secp256k1} at $L = 2^{139}$. Analyzing the exact $2 \times 2$ branching matrix of backtracking binary search separates two-sided child testing (spectral radius $\max(1, 2\delta)$, sub-rho iff $\delta < 1/\sqrt{2} \approx 0.70711$, forcing $I_{\mathrm{wt}}(B) > 149.9613$ and $I_{\mathrm{wt}} \ge 256.0$ for polynomial time) from single-half asymmetric testing (branching factor $1 + \delta$, sub-rho iff $\delta < \sqrt{2} - 1 \approx 0.41421$, forcing $I_{\mathrm{wt}}(B) > 299.9226$).
+\item \textbf{Sparse Trinomial Exclusion and Exponential Multi-Summand Semaev--Coppersmith Deficits (Proposition~\ref{prop:trinomial} and Theorems~\ref{thm:s3_refinements}--\ref{thm:semaev_all_m}):} On \texttt{secp256k1}, the Kelley--Owen / CFKLLS trinomial root bound equals $\lfloor \frac{1}{2} + \sqrt{p_{\mathrm{secp}} - 1} \rfloor = 2^{128}$ exactly, falling exactly $11.0000$ bits short of $L = 2^{139}$. Extending Paper~XXIX's $S_3$ symmetric-conic $1/6$ bound (\texttt{hexagon:2612.10390}), we prove strict finite-$m$ suboptimality $\alpha_{\mathrm{box}}(m) = \frac{4m^2 - 1}{6(2m + 1)^2} < \frac{1}{6}$ in $(x_1, x_2)$, strict extra-shift degradation $\alpha(\tau) < \frac{1}{6}$ for every $\tau > 0$ on $S_3(e_1, e_2)$, direct $S_4$ Sylvester-resultant leading-monomial verification, and the exact all-$m$ hypercube Jochemsz--May deficit ratio $\Delta(m) = (m + 1) 2^{m - 2}$ relative to the $1/m$ existence floor ($3\times, 8\times, 20\times, 48\times, 112\times$ for $S_3, \dots, S_7$, obeying super-doubling $\Delta(m + 1) > 2\Delta(m)$).
+\end{enumerate}
+All discrete, combinatorial, and bracket-transfer theorems are mechanized in three standalone zero-import Lean~4.37.1 leaves ($544$ active LOC, max leaf $221 \le 250$, $15$ exported theorems, literal \texttt{[]} axioms across five independent checkers) paired with a pure-stdlib $90$-digit Python verifier (\texttt{11.89s}).
+\end{abstract}
+
+\noindent\textbf{Subjects:} Number Theory (\texttt{math.NT}); Algebraic Geometry (\texttt{math.AG}); Computational Complexity (\texttt{cs.CC}); Symbolic Computation (\texttt{cs.SC}); Logic in Computer Science (\texttt{cs.LO}).
+
+\section{Introduction, Attribution Boundaries, and Exact Scope}
+\label{sec:intro}
+
+In bounded-interval elliptic-curve problems (determining whether a target point $Q \in E(\F_p)$ lies in a contiguous subgroup arc $A = \{[j]G : j \in [A_0, A_0 + L)\}$ on a prime-order cyclic elliptic curve $E(\F_p)$ of order $N$), two natural families of low-complexity filters arise: (i)~multiplicative-character filters that evaluate a low-degree polynomial or rational function $\phi(x)$ (or a Boolean combination $B(\chi_2(x + c_1), \dots, \chi_2(x + c_t))$ of shifted quadratic characters) on the abscissa of $Q$, and (ii)~small-abscissa Semaev decompositions $Q = P_1 + \dots + P_m$ solved via Coppersmith--Jochemsz--May shift lattices~\cite{semaev2004summation,jochemsz2006strategy,may2010using}.
+
+\paragraph{Exact attribution and non-overlap with prior work.}
+This paper complements three prior works in this series with explicit boundaries:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Paper~XXIX}~\cite{barton2026paper29} established the asymptotic $1/6$ Coppersmith small-root ceiling on the symmetric conic $S_3(e_1, e_2)$ alongside higher-genus transition curves. Section~\ref{sec:semaev} extends that analysis with exact finite-$m$ closed-form box budgets, strict suboptimality of every positive extra shift $\tau > 0$ on $S_3(e_1, e_2)$, explicit $S_4$ Sylvester-resultant verification, and the closed-form exponential all-$m$ hypercube deficit law $(m + 1) 2^{m - 2}$.
+\item \emph{Papers~L and~LIII}~\cite{barton2026paper50,barton2026paper53} study multi-limb Schatten-$2r$ character sums for depth-$2$ threshold circuit lower bounds on \texttt{secp256k1}. The present paper instead bounds \emph{single-point} arc averages via Lang-isogeny sheaves, Fej\'er smoothing, and Boolean Fourier $L_1$-influence, ruling out non-symmetric character deciders and low-degree cyclotomic covers directly.
+\item \emph{Companion Paper~LIX}~\cite{barton2026paper59} analyzes the opposite, high-degree regime ($\deg R_A = L + 3 \gg \sqrt{p}$), where the low-degree Weil-II bounds proved here do not apply and multiplicative elliptic antidifferentiation governs the complexity.
+\end{itemize}
+
+\paragraph{Exact scope honesty.}
+Every negative result in this paper states the exact representation class excluded (low-degree polynomial/rational cyclotomic covers, bounded weighted-influence Boolean character deciders, sparse trinomials, and standard hypercube Jochemsz--May shift lattices on $S_{m+1}$) and makes no claim of unconditional impossibility for general arithmetic circuits, high-degree shift cocycles, or non-Coppersmith factor-base elimination.
+
+\section{Lang-Sheaf Tame Ramification and Zero-\texorpdfstring{$\log N$}{log N} Fej\'er--Parseval Transfer}
+\label{sec:fejer_weil}
+
+Let $E/\F_p$ be a smooth elliptic curve over a prime field $\F_p$ ($p \ge 5$) such that $E(\F_p) = \langle G \rangle$ is cyclic of prime order $N$. Let $\widehat{E(\F_p)} = \operatorname{Hom}(E(\F_p), \C^\times)$ denote the dual group of additive characters of $E(\F_p)$.
+
+\begin{theorem}[Uniform Lang-Sheaf Weil-II Bound with Unramified Zero/Pole Accounting]
+\label{thm:lang_weil}
+Let $\psi : \F_p^\times \to \C^\times$ be a nontrivial multiplicative character of order $h \mid (p - 1)$ with $\gcd(h, N) = 1$, extended by $\psi(0) := 0$. Let $\phi \in \F_p(E)^\times$ be a rational function that is not of the form $c \cdot g^h$ for any $c \in \Fpbar^\times$ and $g \in \Fpbar(E)^\times$, and set $\psi(\phi(P)) := 0$ whenever $P$ is a zero or pole of $\phi$. Define the ramification locus and unramified zero/pole locus
+\[
+R_\phi \;:=\; \{P \in E(\Fpbar) : h \nmid \ord_P(\phi)\}, \qquad Z_{\mathrm{unram}} \;:=\; \{P \in E(\Fpbar) : \ord_P(\phi) \neq 0 \text{ and } h \mid \ord_P(\phi)\}.
+\]
+Then for \emph{every} character $\theta \in \widehat{E(\F_p)}$ (trivial or nontrivial),
+\begin{equation}
+\label{eq:lang_weil}
+\left|\sum_{P \in E(\F_p)} \theta(P)\,\psi(\phi(P))\right| \;\le\; |R_\phi|\sqrt{p} \;+\; |Z_{\mathrm{unram}}(\F_p)|.
+\end{equation}
+In particular:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item If $\phi(x) = \prod_{r = 1}^d (x + c_r)$ is a squarefree degree-$d$ polynomial with no $2$-torsion roots, then $|R_\phi| = 2d$ and $|Z_{\mathrm{unram}}(\F_p)| = 1$ (from $\cO$) when $h \mid 2d$, whereas $|R_\phi| = 2d + 1$ and $|Z_{\mathrm{unram}}(\F_p)| = 0$ when $h \nmid 2d$; in both cases the right-hand side is at most $(2d + 1)\sqrt{p}$ (and at most $2d\sqrt{p} + 1$ whenever $h \mid 2d$).
+\item If $\phi(x) = A(x)/B(x)$ is any non-degenerate rational function of degree $d = \max(\deg A, \deg B)$, then $|R_\phi| + |Z_{\mathrm{unram}}| \le 4d + 1$, so the right-hand side is at most $(4d + 1)\sqrt{p}$ whenever $R_\phi \neq \emptyset$ (and conservatively at most $(4d + 1)\sqrt{p} + (4d + 1)$ always).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a prime $\ell \nmid p N h$ and an embedding $\overline{\Q}_\ell \hookrightarrow \C$. The Lang isogeny $F - 1 : E \to E$ is a finite \'etale Galois cover with group $E(\F_p)$, so each $\theta \in \widehat{E(\F_p)}$ defines an everywhere-unramified rank-$1$ lisse $\overline{\Q}_\ell$-sheaf $\cL_\theta$ on $E$ whose Frobenius trace at $P \in E(\F_p)$ is $\theta(P)$~\cite{katz1988gauss,laumon1987transformation}. Likewise, the Kummer cover $z^h = \phi$ defines a rank-$1$ lisse $\overline{\Q}_\ell$-sheaf $\phi^*\cL_\psi$ on the open curve $U := E \setminus R_\phi$, tamely ramified at every point of $R_\phi$ (since $\gcd(h, p) = 1$) and unramified at every point of $Z_{\mathrm{unram}}$ (since $h \mid \ord_P(\phi)$ allows absorbing a local uniformizer power into $z$).
+
+Let $\cF := \cL_\theta|_U \otimes \phi^*\cL_\psi$. We claim $\cF$ is geometrically nontrivial on $U_{\Fpbar}$. Indeed, $\cL_\theta^{\otimes N} \cong \overline{\Q}_\ell$ and $(\phi^*\cL_\psi)^{\otimes h} \cong \overline{\Q}_\ell$. If $\cF$ were geometrically trivial, then $(\phi^*\cL_\psi)^{\otimes N} \cong (\cL_\theta^{\otimes (-N)}) \cong \overline{\Q}_\ell$ geometrically; because $\gcd(h, N) = 1$, there exist $a, b \in \Z$ with $a h + b N = 1$, forcing $\phi^*\cL_\psi \cong (\phi^*\cL_\psi)^{\otimes (ah + bN)} \cong \overline{\Q}_\ell$ geometrically, i.e., $\phi = c \cdot g^h$ in $\Fpbar(E)^\times$, contradicting non-degeneracy.
+
+Since $\cF$ is rank-$1$, lisse, pure of weight $0$, and geometrically nontrivial on the smooth affine (or projective, if $R_\phi = \emptyset$) curve $U$, we have $H_c^0(U_{\Fpbar}, \cF) = H_c^2(U_{\Fpbar}, \cF) = 0$. Because $E$ has genus $1$ ($\chi(E) = 0$) and $\cF$ is tamely ramified everywhere ($\Swan_P(\cF) = 0$ for all $P \in R_\phi$), the Grothendieck--Ogg--Shafarevich Euler-characteristic formula~\cite{katz1988gauss,katz1990esde} gives
+\[
+\dim H_c^1(U_{\Fpbar}, \cF) \;=\; -\chi_c(U_{\Fpbar}, \cF) \;=\; \rk(\cF)\bigl(2g(E) - 2 + |R_\phi|\bigr) + \sum_{P \in R_\phi} \Swan_P(\cF) \;=\; |R_\phi|.
+\]
+By the Grothendieck--Lefschetz trace formula and Deligne's Weil~II theorem~\cite{deligne1980weil2} (every Frobenius eigenvalue on $H_c^1(U_{\Fpbar}, \cF)$ has weight $\le 1$, hence modulus $\le \sqrt{p}$),
+\[
+\left|\sum_{P \in U(\F_p)} \Tr(\Frob_P \mid \cF)\right| \;=\; \left|-\Tr\bigl(\Frob \mid H_c^1(U_{\Fpbar}, \cF)\bigr)\right| \;\le\; |R_\phi|\sqrt{p}.
+\]
+At every $P \in U(\F_p) \setminus Z_{\mathrm{unram}}(\F_p)$, $\Tr(\Frob_P \mid \cF) = \theta(P)\psi(\phi(P))$, while at each $P \in Z_{\mathrm{unram}}(\F_p)$ the trace has modulus $1$ whereas our convention sets $\psi(\phi(P)) = 0$ (and points in $R_\phi(\F_p)$ contribute $0$ to both sides). Subtracting the at most $|Z_{\mathrm{unram}}(\F_p)|$ unramified zero/pole points changes the sum by at most $|Z_{\mathrm{unram}}(\F_p)|$, establishing~\eqref{eq:lang_weil}. The two degree bounds follow immediately from counting affine zeros/poles ($2$ points per affine $x$-root, at most $1$ point at $\cO$) and noting $R_\phi \cap Z_{\mathrm{unram}} = \emptyset$.
+\end{proof}
+
+\begin{remark}[Sharpness on Unramified $2$-Torsion]
+Notice the necessity of the $+|Z_{\mathrm{unram}}(\F_p)|$ term when $R_\phi = \emptyset$. On $E_1 : y^2 = x^3 + 1$ over $\F_{101}$ ($|E_1(\F_{101})| = 102$), the function $\phi(x) = x + 1$ has $\divi(\phi) = 2(-1, 0) - 2(\cO)$. For $h = 2$, $\phi$ is unramified everywhere ($R_\phi = \emptyset$, $Z_{\mathrm{unram}}(\F_{101}) = \{(-1, 0), \cO\}$), yet $\phi$ is not a square in $\overline{\F}_{101}(E_1)$ because $(-1, 0) \neq \cO$ is a $2$-torsion point, so $\phi^*\cL_{\chi_2}$ is the nontrivial unramified $2$-isogeny sheaf. Theorem~\ref{thm:lang_weil} predicts $|\sum_{E_1(\F_{101})} \chi_2(x + 1)| \le 0\cdot\sqrt{101} + 2 = 2$; direct enumeration gives exact sum $0$.
+\end{remark}
+
+\begin{theorem}[Zero-$\log N$ Discrete Fej\'er--Parseval Arc Transfer]
+\label{thm:fejer_transfer}
+Let $A = \{[A_0 + k]G : 0 \le k < L\} \subset E(\F_p)$ with $1 \le L < N$, and set $M := \lfloor L/2 \rfloor \ge 1$. Define the discrete Fej\'er triangle weight
+\begin{equation}
+\label{eq:fejer_weight}
+w_M(k) \;:=\; (\mathbf{1}_{[0, M)} * \mathbf{1}_{[0, M)})(k) \;=\; \begin{cases} k + 1 & 0 \le k < M,\\ 2M - 1 - k & M \le k < 2M - 1,\\ 0 & \text{otherwise.} \end{cases}
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item $0 \le w_M(k) \le M$ for all $k$, $\supp(w_M) = [0, 2M - 2] \subset [0, L)$, and $\sum_{k=0}^{2M - 2} w_M(k) = M^2$.
+\item For any function $f : E(\F_p) \to \C$ obeying $\max_{\theta \in \widehat{E(\F_p)}} \bigl|\sum_{P \in E(\F_p)} \theta(P) f(P)\bigr| \le B$,
+\begin{equation}
+\label{eq:fejer_transfer}
+\left|\frac{1}{M^2}\sum_{k = 0}^{2M - 2} w_M(k)\, f([A_0 + k]G)\right| \;\le\; \frac{B}{M} \;\le\; \frac{2B}{L - 1} \qquad \Bigl(= \frac{2B}{L} \text{ for even } L\Bigr).
+\end{equation}
+\item \emph{Cyclotomic cover obstruction:} If $f(P) = \psi(\phi(P))$ equals $1$ on $A \setminus Z$ for a subset $Z \subset A$ of size $|Z| \le z_A$ (e.g., $\phi(A \setminus Z) \subseteq \mu_{(p - 1)/h}$), then necessarily $M \le B + z_A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is proved cleanly by splitting $[0, 2M - 2]$ into $[0, M)$ and $[M, 2M - 1)$ and summing triangular numbers $\frac{M(M+1)}{2} + \frac{(M-1)M}{2} = M^2$ (mechanized in Lean Leaf~1, \texttt{fejerWeight\_le\_M}, \texttt{fejerWeight\_support\_zero}, and \texttt{fejerWeight\_total\_mass}).
+
+For (2), let $S_M(\theta) := \sum_{u = 0}^{M - 1} \theta([u]G)$ for $\theta \in \widehat{E(\F_p)}$. By Fourier inversion on the cyclic group $E(\F_p)$ of order $N$,
+\[
+\sum_{k = 0}^{2M - 2} w_M(k)\, f([A_0 + k]G) \;=\; \frac{1}{N} \sum_{\theta \in \widehat{E(\F_p)}} \overline{\theta([A_0]G)}\, |S_M(\theta)|^2 \left(\sum_{P \in E(\F_p)} \theta(P) f(P)\right).
+\]
+Crucially, $|S_M(\theta)|^2 \ge 0$ for every $\theta$ (eliminating the absolute-value $\log N$ penalty of the Dirichlet kernel in P\'olya--Vinogradov). Taking absolute values and applying Parseval's identity $\sum_{\theta \in \widehat{E(\F_p)}} |S_M(\theta)|^2 = N M$ gives
+\[
+N \left|\sum_{k = 0}^{2M - 2} w_M(k)\, f([A_0 + k]G)\right| \;\le\; \left(\sum_{\theta \in \widehat{E(\F_p)}} |S_M(\theta)|^2\right) B \;=\; (N M) B.
+\]
+Cancelling $N > 0$ (\texttt{fejer\_parseval\_zero\_logN\_cancel}) and dividing by $M^2$ yields~\eqref{eq:fejer_transfer}.
+
+For (3), every point in $Z$ carries Fej\'er weight at most $M$, so
+\[
+M^2 - z_A M \;\le\; \sum_{k : [A_0 + k]G \notin Z} w_M(k) \;=\; \sum_{k = 0}^{2M - 2} w_M(k)\, \psi(\phi([A_0 + k]G)) \;\le\; M B.
+\]
+Rearranging yields $M^2 \le z_A M + M B$, and cancelling $M > 0$ gives $M \le B + z_A$ (mechanized as \texttt{fejer\_cover\_obstruction\_bound}).
+\end{proof}
+
+\begin{corollary}[Unconditional Cyclotomic Cover Exclusions on \texttt{secp256k1} at $L = 2^{139}$]
+\label{cor:p140_covers}
+On \texttt{secp256k1} ($p_{\mathrm{secp}} = 2^{256} - 2^{32} - 977$, $N_{\mathrm{secp}} \approx 2^{256}$, $L = 2^{139}$, $M = 2^{138}$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Relative to the classical P\'olya--Vinogradov factor $\frac{4}{\pi^2}\ln N_{\mathrm{secp}} + 2 = 73.9160$, Theorem~\ref{thm:fejer_transfer} sharpens the arc-cover threshold by exactly $36.9580\times$ ($+5.2078$ bits).
+\item For every divisor $h \mid (p_{\mathrm{secp}} - 1)$ ($h \ge 2$), no non-degenerate polynomial $\phi(x)$ of degree $d \le 511$ and no non-degenerate rational function $A(x)/B(x)$ of degree $d \le 255$ can map the non-singular locus of $A$ into the coset subgroup $\mu_{(p_{\mathrm{secp}} - 1)/h}$. Conversely, the bound crosses $M = 2^{138}$ sharply at $d = 512$ (polynomial) and $d = 256$ (rational).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $p_{\mathrm{secp}} < 2^{256}$, $\sqrt{p_{\mathrm{secp}}} < 2^{128}$. For a degree-$d$ polynomial $\phi(x)$ ($z_A \le 2d$), Theorem~\ref{thm:lang_weil} and Theorem~\ref{thm:fejer_transfer}(3) yield $B + z_A \le (2d + 1)\sqrt{p_{\mathrm{secp}}} + 2d < (2d + 1)2^{128} + 2d < 2^{138} = M$ for all $d \le 511$. For a degree-$d$ rational function $A(x)/B(x)$ ($z_A \le 4d$), $B + z_A \le (4d + 1)\sqrt{p_{\mathrm{secp}}} + 4d + 1 < 2^{138}$ for all $d \le 255$. Both inequalities are mechanized in Lean Leaf~2 (\texttt{p140\_unconditional\_fejer\_exclusions}) and certified to $90$-digit \texttt{Decimal} precision in the verifier (along with NC-2 confirming crossing at $d = 512$ and $d = 256$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Full-group Bluestein FFT verification of Theorem~\ref{thm:lang_weil} and Theorem~\ref{thm:fejer_transfer} across all $N = 27{,}583$ Lang characters on $E_7(\F_{27427})$ ($H = 8$, $M = 64$, from \texttt{fejer\_\allowbreak lang\_\allowbreak weil\_\allowbreak character\_\allowbreak deciders\_\allowbreak receipt.json}). All $16/16$ suites pass with $0$ violations, peaking at $99.90\%$ of the exact Weil ceiling. Negative control NC-1 tests the degenerate square $(x + 5)^2$ and saturates the group at $27{,}582$.}
+\label{tab:fft_H8}
+\begin{tabular}{llcccccc}
+\toprule
+Char & Shift Family & $\deg$ & $\max_{\theta} |\Sigma_\theta|$ & Weil Bound & Ratio & Fej\'er Avg & Fej\'er Bound \\
+\midrule
+$\chi_2$ & random & $1$ & $331.431$ & $332.222$ & $0.9976$ & $0.12305$ & $5.19097$ \\
+$\chi_2$ & random & $2$ & $625.498$ & $663.444$ & $0.9428$ & $0.02295$ & $10.36631$ \\
+$\chi_2$ & random & $3$ & $648.449$ & $994.666$ & $0.6519$ & $0.05615$ & $15.54166$ \\
+$\chi_2$ & random & $4$ & $768.629$ & $1325.888$ & $0.5797$ & $0.00732$ & $20.71700$ \\
+$\chi_2$ & random & $5$ & $629.741$ & $1657.110$ & $0.3800$ & $0.01904$ & $25.89234$ \\
+$\chi_2$ & arc-coupled & $1$ & $331.900$ & $332.222$ & $\mathbf{0.9990}$ & $0.01343$ & $5.19097$ \\
+$\chi_2$ & arc-coupled & $2$ & $584.692$ & $663.444$ & $0.8813$ & $0.06323$ & $10.36631$ \\
+$\chi_2$ & arc-coupled & $3$ & $706.716$ & $994.666$ & $0.7105$ & $0.08887$ & $15.54166$ \\
+$\chi_2$ & arc-coupled & $4$ & $715.409$ & $1325.888$ & $0.5396$ & $0.02490$ & $20.71700$ \\
+$\chi_2$ & arc-coupled & $5$ & $698.143$ & $1657.110$ & $0.4213$ & $0.05103$ & $25.89234$ \\
+$\chi_3$ & random ($\mathrm{ram}_{\cO}=1$) & $1$ & $461.581$ & $496.833$ & $0.9290$ & --- & --- \\
+$\chi_3$ & random ($\mathrm{ram}_{\cO}=1$) & $2$ & $521.452$ & $828.055$ & $0.6297$ & --- & --- \\
+$\chi_3$ & random ($\mathrm{ram}_{\cO}=0$) & $3$ & $539.688$ & $994.666$ & $0.5426$ & --- & --- \\
+$\chi_6$ & random ($\mathrm{ram}_{\cO}=1$) & $1$ & $461.363$ & $496.833$ & $0.9286$ & --- & --- \\
+$\chi_6$ & random ($\mathrm{ram}_{\cO}=1$) & $2$ & $482.514$ & $828.055$ & $0.5827$ & --- & --- \\
+$\chi_6$ & random ($\mathrm{ram}_{\cO}=0$) & $3$ & $572.236$ & $994.666$ & $0.5753$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Non-Symmetric Character-Decider Fourier Influence Lower Bounds and Backtracking Thresholds}
+\label{sec:deciders}
+
+Let $c_1, \dots, c_t \in \F_p$ be $t \ge 1$ pairwise distinct shifts (completely arbitrary, including arc-coupled shifts $c_r = -x([m_r]G)$), and suppose none of the $-c_r$ is the abscissa of a $2$-torsion point (automatically true whenever $N$ is odd). Consider any Boolean function $B : \{-1, +1\}^t \to \{0, 1\}$, not required to be symmetric, monotone, or linear-threshold. Write its unique multilinear Fourier expansion~\cite{odonnell2014boolean}
+\begin{equation}
+\label{eq:bool_fourier}
+\tilde{B}(z_1, \dots, z_t) \;=\; \sum_{S \subseteq [t]} \widehat{B}(S) \prod_{r \in S} z_r, \qquad I_{\mathrm{wt}}(B) \;:=\; \sum_{\emptyset \neq S \subseteq [t]} |S|\,|\widehat{B}(S)|,
+\end{equation}
+where $\widehat{B}(\emptyset) = \E_{z \sim \{-1, +1\}^t}[B(z)]$ is the uniform hypercube acceptance rate and $I_{\mathrm{wt}}(B)$ is the weighted Fourier $L_1$-influence. Set $z(P) := (\chi_2(x(P) + c_1), \dots, \chi_2(x(P) + c_t)) \in \{-1, 0, +1\}^t$ for $P \in E(\F_p) \setminus \{\cO\}$.
+
+\begin{theorem}[Unconditional Fourier Influence Bound for Non-Symmetric Character Deciders]
+\label{thm:decider_influence}
+Suppose $B(z(P)) = 1$ for every point $P \in A$ where $x(P) + c_r \neq 0$ for all $r \in [t]$. Define the curve-intrinsic acceptance rate $\delta_{\mathrm{curve}}(B) := \frac{1}{N - 1}\sum_{P \in E(\F_p)\setminus\{\cO\}} \tilde{B}(z(P))$ and the uniform acceptance rate $\delta_{\mathrm{unif}}(B) := \widehat{B}(\emptyset)$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Zero-coordinate convexity:} For every $z \in [-1, 1]^t$, $\tilde{B}(z) \in [0, 1]$. Consequently, letting $r_A := |\{P \in A : \exists r,\, x(P) + c_r = 0\}| \le 2t$, the Fej\'er arc expectation obeys $\E_{w_M}[\tilde{B}(z(P))] \ge 1 - r_A/M \ge 1 - 2t/M$.
+\item \emph{Uniform and curve-intrinsic $I_{\mathrm{wt}}(B)$ lower bounds:}
+\begin{align}
+(2\sqrt{p} + 1)\, I_{\mathrm{wt}}(B) &\;\ge\; M\bigl(1 - \delta_{\mathrm{unif}}(B)\bigr) - r_A, \label{eq:iwt_unif}\\
+(2\sqrt{p} + 1)\left(\frac{1}{M} + \frac{1}{N - 1}\right) I_{\mathrm{wt}}(B) &\;\ge\; 1 - \delta_{\mathrm{curve}}(B) - \frac{r_A}{M}. \label{eq:iwt_curve}
+\end{align}
+\item \emph{Exact conjunction exclusion:} For every signed or unsigned conjunction $\AND_t(z) = \prod_{r=1}^t \frac{1 + \epsilon_r z_r}{2}$ ($\epsilon_r \in \{-1, +1\}$), $I_{\mathrm{wt}}(\AND_t) = t/2$ and $(M - 1)(1 - 2^{-t}) \le t(\sqrt{p} + 2)$. On \texttt{secp256k1} at $L = 2^{139}$ ($M = 2^{138}$), no $\AND_t$ character decider covers $A$ for any $1 \le t \le 1023$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), $\tilde{B}$ is multilinear, so each coordinate $z_r \in [-1, 1]$ expresses $\tilde{B}(z)$ as a convex combination of its values at $z_r = \pm 1$; by induction over the $t$ coordinates, $\tilde{B}(z)$ is a convex combination of values of $B$ on $\{-1, +1\}^t \subset \{0, 1\}$, hence $\tilde{B}(z) \in [0, 1]$. On $A$, every point outside the at most $r_A \le 2t$ root points satisfies $\tilde{B}(z(P)) = B(z(P)) = 1$, while each root point has Fej\'er weight at most $M$ and $\tilde{B}(z(P)) \ge 0$, so $\E_{w_M}[\tilde{B}(z(P))] \ge (M^2 - r_A M)/M^2 = 1 - r_A/M$.
+
+For (2), for every nonempty $S \subseteq [t]$, the polynomial $\phi_S(x) = \prod_{r \in S} (x + c_r)$ is squarefree of degree $|S|$ with no $2$-torsion roots, so Theorem~\ref{thm:lang_weil}(1) (with $h = 2 \mid 2|S|$) gives $\max_{\theta} |\sum_{P \in E(\F_p)} \theta(P) \prod_{r \in S} \chi_2(x(P) + c_r)| \le 2|S|\sqrt{p} + 1 \le |S|(2\sqrt{p} + 1)$. Applying Theorem~\ref{thm:fejer_transfer}(2) term-by-term to~\eqref{eq:bool_fourier} yields
+\[
+1 - \frac{r_A}{M} - \delta_{\mathrm{unif}}(B) \;\le\; \E_{w_M}[\tilde{B}(z(P))] - \widehat{B}(\emptyset) \;\le\; \frac{1}{M}\sum_{S \neq \emptyset} |\widehat{B}(S)|\,|S|(2\sqrt{p} + 1) \;=\; \frac{2\sqrt{p} + 1}{M}\,I_{\mathrm{wt}}(B),
+\]
+proving~\eqref{eq:iwt_unif}. For~\eqref{eq:iwt_curve}, evaluate the same character sum at the trivial character $\theta = 1$ (noting $\tilde{B}(z(\cO))$ is excluded by summing over $E(\F_p) \setminus \{\cO\}$, where $\chi_2(\phi_S(\cO)) = 0$):
+\[
+|\delta_{\mathrm{curve}}(B) - \widehat{B}(\emptyset)| \;\le\; \frac{1}{N - 1}\sum_{S \neq \emptyset} |\widehat{B}(S)|\,|S|(2\sqrt{p} + 1) \;=\; \frac{2\sqrt{p} + 1}{N - 1}\, I_{\mathrm{wt}}(B).
+\]
+Adding this to~\eqref{eq:iwt_unif} divided by $M$ cancels $\widehat{B}(\emptyset)$ and yields~\eqref{eq:iwt_curve}.
+
+For (3), $|\widehat{\AND}_t(S)| = 2^{-t}$ for every $S \subseteq [t]$, so $\sum_{S \neq \emptyset} |S|\,|\widehat{\AND}_t(S)| = 2^{-t}\sum_{k=1}^t k \binom{t}{k} = 2^{-t}\cdot t\, 2^{t - 1} = t/2$ (mechanized in Lean Leaf~2, \texttt{sum\_k\_mul\_choose\_eq}). Retaining the exact $|R_{\phi_S}|\sqrt{p} + 1 = 2|S|\sqrt{p} + 1$ bound gives
+\[
+1 - \frac{2t}{M} - 2^{-t} \;\le\; \frac{1}{M}\sum_{k = 1}^t \binom{t}{k} 2^{-t}(2k\sqrt{p} + 1) \;=\; \frac{t\sqrt{p} + (1 - 2^{-t})}{M},
+\]
+so $(M - 1)(1 - 2^{-t}) \le t(\sqrt{p} + 2)$. For $1 \le t \le 10$ on \texttt{secp256k1}, $1 - 2^{-t} \ge 1/2$ gives $(M - 1)/2 > 511 \cdot 2^{128} > 10(2^{128} + 2)$; for $11 \le t \le 1023$, $2^{-t} M \le 2^{127}$ gives $(M - 1)(1 - 2^{-t}) > 2^{138} - 2^{127} - 1 = 1023.5 \cdot 2^{128} - 1 > 1023(2^{128} + 2)$ (mechanized in Lean Leaf~2, \texttt{p140\_unconditional\_fejer\_exclusions}).
+\end{proof}
+
+\paragraph{Exact backtracking binary-search regimes.}
+Suppose one uses a complete one-sided-error arc decider $B$ (false-negative rate $0$, false-positive rate $\delta \in (0, 1)$) inside a recursive binary search of depth $H$ over an interval of length $L = 2^H$. Two distinct branching protocols must be distinguished carefully:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Two-sided child test (standard):} At every active node at depth $d$, query $B$ on both left and right halves. The unique true node spawns $1$ true child and $\delta$ expected false children; each false node spawns $2\delta$ expected false children. Thus the expected number of active false nodes $u_d$ at depth $d$ obeys
+\[
+\begin{pmatrix} 1 \\ u_{d+1} \end{pmatrix} \;=\; \begin{pmatrix} 1 & 0 \\ \delta & 2\delta \end{pmatrix} \begin{pmatrix} 1 \\ u_d \end{pmatrix}, \qquad u_0 = 0.
+\]
+\item \emph{Single-half asymmetric test:} Query $B$ only on the left half; if it accepts, recurse on both halves (so a true right child triggers both halves with probability $\delta$, and a false node triggers both halves with probability $\delta$ and only the right half with probability $1 - \delta$), giving expected branching factor $1 + \delta$ per level.
+\end{itemize}
+
+\begin{theorem}[Exact Backtracking Binary-Search Thresholds and \texttt{secp256k1} Influence Floors]
+\label{thm:backtracking}
+Under the two-sided child test, $u_d$ satisfies the exact closed form
+\begin{equation}
+\label{eq:two_sided_closed}
+u_d \;=\; \begin{cases} \dfrac{\delta\bigl((2\delta)^d - 1\bigr)}{2\delta - 1} & (\delta \neq \tfrac{1}{2}), \\[10pt] \dfrac{d}{2} & (\delta = \tfrac{1}{2}). \end{cases}
+\end{equation}
+The spectral radius is $\max(1, 2\delta)$: expected oracle calls are $O(H)$ for $\delta < 1/2$, $O(H^2)$ at critical $\delta = 1/2$, and strictly sub-rho ($o(2^{H/2})$ as $H \to \infty$) if and only if $\delta < 1/\sqrt{2} \approx 0.70710678$. Under the single-half asymmetric test, total nodes grow as $\Theta((1 + \delta)^H)$, beating $2^{H/2}$ if and only if $\delta < \sqrt{2} - 1 \approx 0.41421356$.
+
+Combined with Theorem~\ref{thm:decider_influence} on \texttt{secp256k1} ($L = 2^{139}$, ignoring the $O(t/2^{138})$ root correction when $t \ll 2^{138}$), every complete non-symmetric Legendre character decider achieving these regimes obeys unconditionally:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Backtracking Protocol & Regime & Critical $\delta^\star$ & $I_{\mathrm{wt}}(B)$ Floor \\
+\midrule
+Two-sided child test & Polynomial time ($O(H^2)$) & $\delta \le 1/2 = 0.50000000$ & $I_{\mathrm{wt}}(B) \ge 256.0000$ \\
+Two-sided child test & Sub-rho ($o(2^{H/2})$) & $\delta < 1/\sqrt{2} \approx 0.70710678$ & $I_{\mathrm{wt}}(B) > 149.9613$ \\
+Single-half asymmetric test & Sub-rho ($o(2^{H/2})$) & $\delta < \sqrt{2} - 1 \approx 0.41421356$ & $I_{\mathrm{wt}}(B) > 299.9226$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Multiplying $u_d$ by $Q^d$ for rational $\delta = p/Q$, the integer recurrence $U_{d+1} = p Q^d + 2p U_d$ ($U_0 = 0$) satisfies $(2p - Q) U_H + p Q^H = p (2p)^H$ for $2p \ge Q$ and $U_{H+1} = (H+1) p (2p)^H$ at $Q = 2p$ (mechanized in Lean Leaf~2, \texttt{two\_sided\_backtrack\_closed\_form} and \texttt{two\_sided\_backtrack\_critical\_linear}). Total queries up to depth $H$ equal $\sum_{d=0}^{H-1} 2(1 + u_d)$, which grows as $\Theta(H)$ for $\delta < 1/2$, $\Theta(H^2)$ for $\delta = 1/2$, and $\Theta((2\delta)^H)$ for $\delta > 1/2$, giving $2\delta < \sqrt{2} \iff \delta < 1/\sqrt{2}$. Substituting $\delta^\star$ into~\eqref{eq:iwt_curve} (where the curve-intrinsic factor $1/[(2\sqrt{p_{\mathrm{secp}}} + 1)(1/M + 1/(N_{\mathrm{secp}} - 1))] = 512.000000000000$ to $12$ decimal places) yields the exact integer-squared brackets mechanized in \texttt{p140\_backtracking\_influence\_brackets} and certified to $90$ digits in the verifier. Negative control NC-3 confirms at $H = 40$ that $\delta = 0.55 > \sqrt{2} - 1$ executes only $4{,}508.52 \ll 2^{20}$ calls under two-sided testing (whereas at finite $H = 40$, $\delta = 0.70$ still carries the constant prefactor $\frac{2\delta}{(2\delta - 1)^2} \approx 8.75$ giving $6.125 \times 10^6$ calls before asymptotic sub-rho dominance sets in for larger $H$).
+\end{proof}
+
+\section{Sparse Trinomial Exclusion and Multi-Summand Semaev--Coppersmith Lattice Deficits}
+\label{sec:semaev}
+
+We conclude by establishing exact quantitative gaps for two complementary algebraic mechanisms: sparse trinomial zero covers and Coppersmith--Jochemsz--May small-abscissa Semaev decompositions.
+
+\begin{proposition}[Exact Trinomial Exclusion on \texttt{secp256k1}]
+\label{prop:trinomial}
+Let $f(X) = X^{e_1} + c_2 X^{e_2} + c_3 \in \F_p[X]$ ($c_2, c_3 \in \F_p^\times$, $e_1 > e_2 > 0$) be a trinomial with $\gcd(e_1, e_2, p - 1) = 1$. By the Kelley--Owen / CFKLLS sharp trinomial root bound~\cite{kelley2017trinomials,canetti2000diffie}, $f$ has at most $\lfloor \frac{1}{2} + \sqrt{p - 1} \rfloor$ roots in $\F_p^\times$. On \texttt{secp256k1},
+\[
+\left\lfloor \frac{1}{2} + \sqrt{p_{\mathrm{secp}} - 1} \right\rfloor \;=\; 2^{128} \quad \text{exactly},
+\]
+falling exactly $11.0000$ bits short of $L = 2^{139}$.
+\end{proposition}
+
+\begin{proof}
+Since $p_{\mathrm{secp}} - 1 = 2^{256} - (2^{32} + 978)$, we have
+\[
+\bigl(2^{128} - 1/2\bigr)^2 \;=\; 2^{256} - 2^{128} + \tfrac{1}{4} \;<\; p_{\mathrm{secp}} - 1 \;<\; 2^{256},
+\]
+so $2^{128} - \frac{1}{2} < \sqrt{p_{\mathrm{secp}} - 1} < 2^{128}$, giving $\lfloor \frac{1}{2} + \sqrt{p_{\mathrm{secp}} - 1} \rfloor = 2^{128}$ identically. Dividing $L = 2^{139}$ by $2^{128}$ yields $2^{11}$ (mechanized in Lean Leaf~2, \texttt{p140\_unconditional\_fejer\_exclusions}).
+\end{proof}
+
+Now consider Semaev's summation polynomials $S_{m+1}(x_Q, x_1, \dots, x_m) \in \F_p[x_1, \dots, x_m]$~\cite{semaev2004summation}, whose vanishing characterizes $Q = \pm P_1 \pm \dots \pm P_m$ with $x(P_i) = x_i$. For $m = 2$ on $E_b : y^2 = x^3 + b$,
+\[
+S_3(x_Q, x_1, x_2) \;=\; (x_1 - x_2)^2 x_Q^2 - 2\bigl((x_1 + x_2)x_1 x_2 + 2b\bigr)x_Q + (x_1 x_2)^2 - 4b(x_1 + x_2),
+\]
+which in elementary symmetric coordinates $e_1 = x_1 + x_2$, $e_2 = x_1 x_2$ is the quadratic conic
+\[
+S_3(e_1, e_2) \;=\; (e_1^2 - 4 e_2) x_Q^2 - 2(e_1 e_2 + 2b) x_Q + (e_2^2 - 4b e_1).
+\]
+Paper~XXIX~\cite{barton2026paper29} showed that the asymptotic Coppersmith small-root bound on $S_3(e_1, e_2)$ reaches $\alpha = 1/6$ ($0 \le x_1, x_2 < p^{1/6}$). We sharpen this in two directions: exact finite-$m$ analysis and strict suboptimality of every positive extra shift, followed by the exact all-$m$ hypercube deficit law.
+
+\begin{theorem}[Finite-$m$ $S_3$ Box Budget and Extra-Shift Strict Suboptimality]
+\label{thm:s3_refinements}
+For small-root search $0 \le x_1, x_2 < B = p^\alpha$ modulo $p$ via the Jochemsz--May shift strategy~\cite{jochemsz2006strategy}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $(x_1, x_2)$ box budget:} Using all monomials $x_1^i x_2^j$ ($0 \le i, j \le 2m$) with shift power $k(i, j) = \min(m, \lfloor i/2 \rfloor, \lfloor j/2 \rfloor)$ on $S_3(x_Q, x_1, x_2)$ (leading monomial $x_1^2 x_2^2$), the lattice dimension is $(2m + 1)^2$, the modulus budget satisfies $3\,P_{\mathrm{box}}(m) = 3\sum_{r=0}^{m-1}(2r + 1)^2 = m(4m^2 - 1)$, and the total $B$-exponent is $\Sigma_B(m) = 2m(2m + 1)^2$. Thus
+\begin{equation}
+\label{eq:s3_box}
+\alpha_{\mathrm{box}}(m) \;=\; \frac{P_{\mathrm{box}}(m)}{\Sigma_B(m)} \;=\; \frac{4m^2 - 1}{6(2m + 1)^2} \;<\; \frac{1}{6} \qquad (\forall m \ge 1).
+\end{equation}
+\item \emph{Strict suboptimality of extra shifts on $S_3(e_1, e_2)$:} In symmetric coordinates $(e_1, e_2)$ with $|e_1| \le 2B$ (weight $1$) and $|e_2| \le B^2$ (weight $2$), the unextended standard triangle $\{i + j \le 2m\}$ achieves $\alpha_{\mathrm{std}}(m) \nearrow 1/6$. Adding extra $e_1$-shifts ($i + j \le 2m + t$, $t = \tau m$) or extra $e_2$-shifts ($i + j \le 2m + t$ weighted by $e_2$) yields asymptotic exponents
+\begin{equation}
+\label{eq:s3_extra_tau}
+\alpha_{e_1}(\tau) \;=\; \frac{\tfrac{2}{3} + \tau}{4 + 6\tau + \tau^2} \;<\; \frac{1}{6}, \qquad \alpha_{e_2}(\tau) \;=\; \frac{\tfrac{2}{3} + \tau}{4 + 6\tau + 2\tau^2} \;<\; \frac{1}{6} \qquad (\forall \tau > 0).
+\end{equation}
+Hence $\tau = 0$ is the unique global optimum of the Jochemsz--May shift family on $S_3(e_1, e_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), each layer $k \in \{0, \dots, m - 1\}$ contributes $(2m + 1 - 2k)^2$ monomials whose maximum shift power is $\ge k + 1$, so summing $k$ over the $(2m+1)^2$ grid equals $\sum_{r=0}^{m-1} (2r + 1)^2$. The identity $3\sum_{r=0}^{m-1}(2r + 1)^2 + m = 4m^3$ and the strict inequality $6\sum_{r=0}^{m-1}(2r + 1)^2 < 2m(2m + 1)^2$ for all $m \ge 1$ are mechanized in Lean Leaf~3 (\texttt{sum\_odd\_squares\_closed\_form} and \texttt{s3\_xy\_box\_strict\_lt\_one\_sixth}).
+
+For (2), integrating the modulus weight $\min(1, y/2)$ and $B$-weight $x + 2y$ over the scaled shift polygon $\{(x, y) \in \R_{\ge 0}^2 : x + y \le 2 + \tau,\ y \le 2\}$ (extra $e_1$-shifts) yields $P$-budget $\frac{2}{3} + \tau$ and $B$-weight $4 + 6\tau + \tau^2$, while extending in $e_2$ ($x + y \le 2 + \tau$, $x \le 2$) yields $B$-weight $4 + 6\tau + 2\tau^2$. Cross-multiplying $\frac{2/3 + \tau}{4 + 6\tau + c\tau^2} < \frac{1}{6}$ for rational $\tau = a/q > 0$ reduces to $12 q^2 + 18 aq < 12 q^2 + 18 aq + 3 c a^2$ ($c \in \{1, 2\}$), mechanized in Lean Leaf~3 (\texttt{s3\_extra\_shifts\_strict\_suboptimal}).
+\end{proof}
+
+\begin{theorem}[Exponential All-$m$ Semaev--Coppersmith Deficit Law]
+\label{thm:semaev_all_m}
+For any integer $m \ge 2$, the $(m + 1)$-st Semaev polynomial $S_{m+1}(x_Q, x_1, \dots, x_m)$ has partial degree $D_m = 2^{m - 1}$ in each $x_j$ ($1 \le j \le m$) with monic leading box monomial $x_1^{D_m} \cdots x_m^{D_m}$~\cite{semaev2004summation}. Under the standard $m$-dimensional hypercube Jochemsz--May shift lattice ($0 \le i_j \le D_m k$ as $k \to \infty$), the asymptotic small-root exponent $\alpha$ satisfying $\det(L) < p^{k \dim L}$ is
+\begin{equation}
+\label{eq:semaev_jm}
+\alpha_{\mathrm{JM}}(m) \;=\; \frac{2}{m(m + 1)\, 2^{m - 1}}.
+\end{equation}
+By contrast, the heuristic existence threshold for a decomposition $Q = P_1 + \dots + P_m$ with $x(P_i) < p^\alpha$ is $\alpha_{\mathrm{exist}}(m) = 1/m$. Their exact deficit ratio is
+\begin{equation}
+\label{eq:semaev_deficit}
+\Delta(m) \;:=\; \frac{\alpha_{\mathrm{exist}}(m)}{\alpha_{\mathrm{JM}}(m)} \;=\; (m + 1)\, 2^{m - 2},
+\end{equation}
+which equals $3, 8, 20, 48, 112$ for $S_3, S_4, S_5, S_6, S_7$ and obeys strict super-doubling $\Delta(m + 1) > 2\,\Delta(m)$ for every $m \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Rescaling the $m$-dimensional shift cube $[0, D_m k]^m$ to $[0, 1]^m$ via $u_j = i_j/(D_m k)$, the normalized shift exponent of $S_{m+1}$ at $u \in [0, 1]^m$ is $\min(u_1, \dots, u_m)$ and the total $B$-exponent is $D_m k \sum_{j = 1}^m u_j$. Integrating over $[0, 1]^m$:
+\[
+\int_{[0, 1]^m} \min(u_1, \dots, u_m)\, du \;=\; \int_0^1 (1 - t)^m\, dt \;=\; \frac{1}{m + 1}, \qquad \int_{[0, 1]^m} \sum_{j=1}^m u_j\, du \;=\; \frac{m}{2}.
+\]
+Equating the normalized $B$-exponent $\alpha D_m \frac{m}{2}$ to the normalized modulus budget $\frac{1}{m + 1}$ gives $\alpha_{\mathrm{JM}}(m) = \frac{2}{m(m + 1) D_m}$ with $D_m = 2^{m - 1}$. Dividing $1/m$ by $\alpha_{\mathrm{JM}}(m)$ yields $\Delta(m) = (m + 1) 2^{m - 2}$, and $\Delta(m + 1) = (m + 2) 2^{m - 1} = 2(m + 2) 2^{m - 2} > 2(m + 1) 2^{m - 2} = 2\Delta(m)$. Both the exact table and super-doubling law are mechanized in Lean Leaf~3 (\texttt{semaev\_deficit\_exact\_and\_table} and \texttt{semaev\_deficit\_superdoubling}). As an independent concrete check of the leading monomial $x_1^{D_m} \cdots x_m^{D_m}$ at $m = 3$, our verifier directly computes the $4 \times 4$ Sylvester resultant $\operatorname{Res}_T(S_3(x_Q, x_1, T), S_3(T, x_2, x_3))$ along the specialization $(x_1, x_2, x_3) = (t, 3t, 5t)$ over $\F_{1000003}$ and verifies exact total degree $12$ and exact leading coefficient $(3 \cdot 5)^4 \pmod{1000003}$ (confirming coefficient $1$ on $x_1^4 x_2^4 x_3^4$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact Semaev--Coppersmith Jochemsz--May hypercube exponents and deficit ratios from \texttt{fejer\_\allowbreak lang\_\allowbreak weil\_\allowbreak character\_\allowbreak deciders\_\allowbreak receipt.json}. For $S_3$ at $m = 20$, $\alpha_{\mathrm{box}}(20) = 0.15854$, $\alpha_{\mathrm{std}}(20) = 0.16057$, and $\alpha_{\mathrm{wt}}(20) = 0.11927$; extra shifts at $\tau = 0.25$ drop $\alpha$ from $0.166667$ to $0.164794$ ($e_1$) and $0.162963$ ($e_2$).}
+\label{tab:semaev_deficits}
+\begin{tabular}{cccccc}
+\toprule
+Semaev Poly & Summands $m$ & Partial Deg $D_m$ & $\alpha_{\mathrm{JM}}(m)$ & Existence $1/m$ & Deficit $\Delta(m)$ \\
+\midrule
+$S_3$ & $2$ & $2$ & $1/6 \approx 0.166667$ & $0.500000$ & $3\times$ \\
+$S_4$ & $3$ & $4$ & $1/24 \approx 0.041667$ & $0.333333$ & $8\times$ \\
+$S_5$ & $4$ & $8$ & $1/80 = 0.012500$ & $0.250000$ & $20\times$ \\
+$S_6$ & $5$ & $16$ & $1/240 \approx 0.004167$ & $0.200000$ & $48\times$ \\
+$S_7$ & $6$ & $32$ & $1/672 \approx 0.001488$ & $0.166667$ & $112\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Zero-Import Lean 4 Formalization and Verification Scope}
+\label{sec:lean}
+
+Every discrete kernel identity, combinatorial binomial-influence law, backtracking recurrence, exact \texttt{secp256k1} bracket inequality, finite-$m$ $S_3$ box identity, extra-shift inequality, and all-$m$ Semaev deficit theorem is mechanized in three standalone zero-import Lean~4.37.1~\cite{demoura2021lean4} leaves in \texttt{lean\_bundle/fejer\_lang\_weil\_character\_deciders/}. Each leaf uses only Lean's implicit \texttt{Init} prelude with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and literal empty axiom footprint \texttt{[]}, verified across five independent checkers (\texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}) with planted-fault self-testing via \texttt{verifiers/verify\_multikernel.py}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Zero-import Lean~4.37.1 formalization summary for Paper~LX (\texttt{lean\_bundle/}\allowbreak\texttt{fejer\_lang\_weil\_character\_deciders/}). All $3/3$ leaves pass all $5$ checkers in $7.62\text{s}$ total with literal \texttt{[]} axioms and $1.88\text{ MiB}$ exported NDJSON.}
+\label{tab:lean_summary}
+\begin{tabular}{@{}lccc>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Leaf Module & LOC & Thms & Ax. & Key Exported Theorems \\
+\midrule
+\texttt{FejerKernelAndParseval.lean} & $189$ & $5$ & \texttt{[]} & \texttt{fejerWeight\_total\_mass}, \texttt{fejer\_parseval\_zero\_logN\_cancel}, \texttt{fejer\_cover\_obstruction\_bound} \\
+\texttt{CharacterDeciderAndBacktracking.lean} & $221$ & $5$ & \texttt{[]} & \texttt{sum\_k\_mul\_choose\_eq}, \texttt{two\_sided\_backtrack\_closed\_form}, \texttt{p140\_unconditional\_fejer\_exclusions} \\
+\texttt{SemaevCoppersmithDeficit.lean} & $134$ & $5$ & \texttt{[]} & \texttt{sum\_odd\_squares\_closed\_form}, \texttt{s3\_extra\_shifts\_strict\_suboptimal}, \texttt{semaev\_deficit\_exact\_and\_table} \\
+\midrule
+\textbf{Total} & $\mathbf{544}$ & $\mathbf{15}$ & \texttt{[]} & \textbf{5/5 checkers PASS + planted fault rejected} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest formalization boundary.}
+The Lean leaves mechanize all discrete Fej\'er-kernel properties, Parseval $N$-cancellation, cover-bound deduction, $\sum k\binom{t}{k} = t 2^{t-1}$, exact two-sided backtracking recurrences, exact \texttt{secp256k1} bracket inequalities, finite-$m$ $S_3$ odd-squares closed forms, extra-shift inequalities, and exponential Semaev deficit ratios. The \'etale-cohomology character-sum estimate (Theorem~\ref{thm:lang_weil}, relying on Grothendieck--Ogg--Shafarevich and Deligne's Weil~II~\cite{deligne1980weil2,katz1988gauss}) and the Kelley--Owen trinomial root theorem~\cite{kelley2017trinomials} are proved and cited in prose in Sections~\ref{sec:fejer_weil}--\ref{sec:semaev} and cross-checked computationally in the self-contained pure-stdlib $90$-digit verifier \texttt{verifiers/verify\_fejer\_lang\_weil\_character\_deciders.py} (safe under \texttt{python3 -O}, zero \texttt{assert} statements, zero external packages, completing in $11.89\text{s}$ and emitting \texttt{verifiers/fejer\_lang\_weil\_character\_deciders\_receipt.json}).
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

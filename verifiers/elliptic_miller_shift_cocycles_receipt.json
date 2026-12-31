@@ -1,0 +1,144 @@
+{
+  "paper": "LIX",
+  "verifier": "verify_elliptic_miller_shift_cocycles.py",
+  "status": "PASS",
+  "suite_a_order4_jets": {
+    "secp256k1_order4_points_verified": 50,
+    "two_torsion_uniformizer_verified": true,
+    "flex_3torsion_witness": {
+      "p": 41,
+      "Q": [
+        15,
+        26
+      ],
+      "a3": 39,
+      "a4": 4
+    },
+    "nc2_order3_truncates_flex_c1_while_order4_exact": true
+  },
+  "suite_b_cocycle_and_distinguisher": {
+    "exact_identities": {
+      "H=8": {
+        "p": 27427,
+        "n": 27583,
+        "L": 128,
+        "c_A": 13203,
+        "zeros_verified": "129/129",
+        "interior_lhopital_exact": "127/127",
+        "exterior_cocycle_exact": "27450/27450",
+        "exterior_logderiv_exact": "27450/27450",
+        "jet_muls_per_eval": 36,
+        "boundary_5pts_verified": true
+      },
+      "H=10": {
+        "p": 350443,
+        "n": 349381,
+        "L": 512,
+        "c_A": 332719,
+        "zeros_verified": "513/513",
+        "interior_lhopital_exact": "511/511",
+        "exterior_cocycle_exact": "2000/2000",
+        "exterior_logderiv_exact": "2000/2000",
+        "jet_muls_per_eval": 44,
+        "boundary_5pts_verified": true
+      }
+    },
+    "distinguisher_battery_all_interior": {
+      "H=8": {
+        "all_interior_points": 127,
+        "chi2_R_frac": 0.55906,
+        "chi2_R_z": 1.331,
+        "chi2_rho_frac": 0.48031,
+        "chi2_rho_z": -0.444,
+        "deg2_poly_rank": "13/13"
+      },
+      "H=10": {
+        "all_interior_points": 511,
+        "chi2_R_frac": 0.50294,
+        "chi2_R_z": 0.133,
+        "chi2_rho_frac": 0.51076,
+        "chi2_rho_z": 0.487,
+        "deg2_poly_rank": "13/13"
+      },
+      "H=12": {
+        "all_interior_points": 2047,
+        "chi2_R_frac": 0.48559,
+        "chi2_R_z": -1.304,
+        "chi2_rho_frac": 0.48266,
+        "chi2_rho_z": -1.569,
+        "deg2_poly_rank": "13/13"
+      },
+      "H=14": {
+        "all_interior_points": 8191,
+        "chi2_R_frac": 0.50433,
+        "chi2_R_z": 0.784,
+        "chi2_rho_frac": 0.48956,
+        "chi2_rho_z": -1.889,
+        "deg2_poly_rank": "13/13"
+      }
+    },
+    "random_non_cm_curve_y2_x3_13": {
+      "p": 27427,
+      "n": 27273,
+      "G": [
+        1,
+        15256
+      ],
+      "lhopital_exact": "127/127"
+    },
+    "live_secp256k1_p140": {
+      "L": "2^139",
+      "degree_of_RA": "2^139 + 3",
+      "jet_muls_per_eval": 564,
+      "Q140_chi2_RA": -1,
+      "Q140_chi2_rhoA": 1,
+      "boundary_5pts_verified": true,
+      "planted_arc_200": {
+        "chi2_R_frac": 0.525,
+        "chi2_rho_frac": 0.495
+      },
+      "exterior_200": {
+        "chi2_R_frac": 0.445,
+        "chi2_rho_frac": 0.53
+      }
+    },
+    "nc1_perturbed_q_extra_rejected": true
+  },
+  "suite_c_ward_stange_and_wronskian": {
+    "H=8": {
+      "ward_stange_exact": "36/36",
+      "chi2_a": -1,
+      "chi2_b": 1,
+      "wronskian_3pt_minus_one_exact": "30/30",
+      "nc3_minus_half_rejected": true
+    },
+    "H=10": {
+      "ward_stange_exact": "36/36",
+      "chi2_a": 1,
+      "chi2_b": 1,
+      "wronskian_3pt_minus_one_exact": "30/30",
+      "nc3_minus_half_rejected": true
+    },
+    "H=12": {
+      "ward_stange_exact": "36/36",
+      "chi2_a": 1,
+      "chi2_b": 1,
+      "wronskian_3pt_minus_one_exact": "30/30",
+      "nc3_minus_half_rejected": true
+    },
+    "H=14": {
+      "ward_stange_exact": "36/36",
+      "chi2_a": -1,
+      "chi2_b": 1,
+      "wronskian_3pt_minus_one_exact": "30/30",
+      "nc3_minus_half_rejected": true
+    },
+    "live_secp256k1": {
+      "ward_stange_exact": "10/10",
+      "chi2_a": -1,
+      "chi2_b": 1,
+      "wronskian_3pt_minus_one_exact": "10/10"
+    }
+  },
+  "elapsed_s": 16.66
+}

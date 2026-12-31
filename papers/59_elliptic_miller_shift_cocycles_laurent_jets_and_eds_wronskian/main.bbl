@@ -1,0 +1,82 @@
+\begin{thebibliography}{10}
+
+\bibitem{barton2026paper1}
+T.~J. Barton.
+\newblock Division-free resultants, all-density modular subset-sum, and
+  algebraic syzygies on elliptic curves.
+\newblock arXiv:\texttt{2612.29654} / HexagonMath preprint,
+  \texttt{hexagon:2612.08876}, 2026.
+
+\bibitem{barton2026paper28}
+T.~J. Barton.
+\newblock Elliptic {P}ollard--{S}trassen evaluation in {$\mathcal{L}((q +
+  1)\mathcal{O})$}: {R}iemann--{R}och {M}iller product-doubling, {S}tange
+  midpoint folding, {GCD}-free {T}aylor-shift straight-line programs, and exact
+  cut-and-jet conservation.
+\newblock HexagonMath preprint, \texttt{hexagon:2612.10325}, 2026.
+
+\bibitem{barton2026paper15}
+T.~J. Barton.
+\newblock Polynomial-time holonomic annihilators for multiplier-augmented power
+  sums, {P}aterson--{S}tockmeyer compositions, zero-root {W}ronskian {L}att\`es
+  linearization, and elliptic coordinate-ring pullbacks.
+\newblock HexagonMath preprint, \texttt{hexagon:2612.09742}, 2026.
+
+\bibitem{barton2026paper60}
+T.~J. Barton.
+\newblock Zero-{$\log N$} {F}ej\'er-smoothed {L}ang-sheaf {W}eil-{II}
+  obstructions, non-symmetric character-decider {F}ourier influence lower
+  bounds, and multi-summand {S}emaev--{C}oppersmith lattice deficits.
+\newblock Preprint, ProjectDXAI/math Paper~LX, 2026.
+
+\bibitem{sec2_2010}
+{Certicom Research}.
+\newblock {SEC 2}: Recommended elliptic curve domain parameters, version~2.0.
+\newblock Technical report, Standards for Efficient Cryptography Group (SECG),
+  2010.
+
+\bibitem{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{frobenius1877elliptischen}
+Ferdinand~Georg Frobenius and Ludwig Stickelberger.
+\newblock Zur {T}heorie der elliptischen {F}unctionen.
+\newblock {\em Journal f\"ur die reine und angewandte Mathematik}, 83:175--179,
+  1877.
+
+\bibitem{miller2004weil}
+Victor~S. Miller.
+\newblock The {W}eil pairing, and its efficient calculation.
+\newblock {\em Journal of Cryptology}, 17(4):235--261, 2004.
+
+\bibitem{shamir1979factoring}
+Adi Shamir.
+\newblock Factoring numbers in {$O(\log n)$} arithmetic steps.
+\newblock {\em Information Processing Letters}, 8(1):28--31, 1979.
+
+\bibitem{silverman2009aec}
+Joseph~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2nd edition, 2009.
+
+\bibitem{stange2007elliptic}
+Katherine~E. Stange.
+\newblock The {T}ate pairing via elliptic nets.
+\newblock In {\em Pairing-Based Cryptography -- Pairing 2007}, volume 4575 of
+  {\em Lecture Notes in Computer Science}, pages 329--348. Springer, 2007.
+
+\bibitem{stange2011elliptic}
+Katherine~E. Stange.
+\newblock Elliptic nets and elliptic curves.
+\newblock {\em Algebra \& Number Theory}, 5(2):197--229, 2011.
+
+\bibitem{ward1948eds}
+Morgan Ward.
+\newblock Memoir on elliptic divisibility sequences.
+\newblock {\em American Journal of Mathematics}, 70(1):31--74, 1948.
+
+\end{thebibliography}

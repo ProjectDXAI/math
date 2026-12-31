@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all fifty deterministic Python certificate verifiers and (unless --python-only
-is passed) all 336 standalone zero-import Lean 4.37.1 modules under bare `lean`.
+Replays all fifty-two deterministic Python certificate verifiers and (unless --python-only
+is passed) all 342 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the 5-checker audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) with
 planted-fault self-testing.
@@ -71,6 +71,8 @@ PYTHON_VERIFIERS = [
     "verify_superpolynomial_border_permanent_and_jets.py",
     "verify_strassen_border_vp_and_hierarchy.py",
     "verify_stock_mathlib_gln_unwrapping_and_quasisplit.py",
+    "verify_elliptic_miller_shift_cocycles.py",
+    "verify_fejer_lang_weil_character_deciders.py",
 ]
 
 LEAN_PATTERNS = [
@@ -122,6 +124,8 @@ LEAN_PATTERNS = [
     "lean_bundle/information_bressan_majorminor_nash/*.lean",
     "lean_bundle/split_reductive_langlands_dicyclic_and_residual/*.lean",
     "lean_bundle/superpolynomial_border_permanent_and_jets/*.lean",
+    "lean_bundle/elliptic_miller_shift_cocycles/*.lean",
+    "lean_bundle/fejer_lang_weil_character_deciders/*.lean",
 ]
 
 
@@ -140,8 +144,8 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 50 Python certificate scripts.")
-    parser.add_argument("--lean-only", action="store_true", help="Run only the 336 zero-import Lean 4 modules.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 52 Python certificate scripts.")
+    parser.add_argument("--lean-only", action="store_true", help="Run only the 342 zero-import Lean 4 modules.")
     parser.add_argument("--multikernel", action="store_true", help="Also run the 5-checker Lean audit.")
     args = parser.parse_args()
 
@@ -154,8 +158,8 @@ def main() -> int:
         lean_files: list[Path] = []
         for pat in LEAN_PATTERNS:
             lean_files.extend(sorted(REPO_ROOT.glob(pat)))
-        if len(lean_files) != 336:
-            raise RuntimeError(f"Expected 336 Lean modules, found {len(lean_files)}.")
+        if len(lean_files) != 342:
+            raise RuntimeError(f"Expected 342 Lean modules, found {len(lean_files)}.")
         print(f"=== Replaying {len(lean_files)} standalone zero-import Lean 4 modules ({lean_bin}) ===")
         for idx, lf in enumerate(lean_files, 1):
             rel = lf.relative_to(REPO_ROOT)

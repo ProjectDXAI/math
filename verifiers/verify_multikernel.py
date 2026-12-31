@@ -76,6 +76,8 @@ LEAN_PATTERNS = [
     "lean_bundle/cross_repo_d13f23b7_c4_hodge_and_permanent_abp/*.lean",
     "lean_bundle/split_reductive_langlands_dicyclic_and_residual/*.lean",
     "lean_bundle/superpolynomial_border_permanent_and_jets/*.lean",
+    "lean_bundle/elliptic_miller_shift_cocycles/*.lean",
+    "lean_bundle/fejer_lang_weil_character_deciders/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references

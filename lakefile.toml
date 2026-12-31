@@ -315,4 +315,10 @@ roots = [
   "superpolynomial_border_permanent_and_jets.WeightedCuts",
   "superpolynomial_border_permanent_and_jets.WidthGrid",
   "superpolynomial_border_permanent_and_jets.WireProjection",
+  "elliptic_miller_shift_cocycles.Order4InvariantJet",
+  "elliptic_miller_shift_cocycles.ShiftCocycleDivisorBalance",
+  "elliptic_miller_shift_cocycles.WardStangeWronskianParity",
+  "fejer_lang_weil_character_deciders.FejerKernelAndParseval",
+  "fejer_lang_weil_character_deciders.CharacterDeciderAndBacktracking",
+  "fejer_lang_weil_character_deciders.SemaevCoppersmithDeficit",
 ]
