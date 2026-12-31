@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all fifty-two deterministic Python certificate verifiers and (unless --python-only
+Replays all fifty-three deterministic Python certificate verifiers and (unless --python-only
 is passed) all 342 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the 5-checker audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) with
@@ -73,6 +73,7 @@ PYTHON_VERIFIERS = [
     "verify_stock_mathlib_gln_unwrapping_and_quasisplit.py",
     "verify_elliptic_miller_shift_cocycles.py",
     "verify_fejer_lang_weil_character_deciders.py",
+    "verify_liuxiv_2612_0205_v3_audit_and_spine.py",
 ]
 
 LEAN_PATTERNS = [

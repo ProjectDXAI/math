@@ -1,0 +1,237 @@
+{
+  "lake_build": {
+    "exit_code": 0,
+    "seconds": 28.142
+  },
+  "print_axioms": {
+    "exit_code": 0,
+    "seconds": 18.265,
+    "axioms_by_theorem": {
+      "LiuV3Spine.part1_global_reduction_and_lemma2_8_central_invariants": [
+        "propext"
+      ],
+      "LiuV3Spine.prop9_8_lomeli_free_unitary_and_hilbert90": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LiuV3Spine.prop25_4_p1_poincare_and_highest_root_fourier": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LiuV3Spine.prop14_14_nakayama_and_prop25_2_excursion_kernel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "leanexport_challenge": {
+    "exit_code": 0,
+    "seconds": 29.752,
+    "bytes": 54949508,
+    "sha256": "eebfe397bbbc0cea195e615368a3bf6efc231fa21acafc90f65842ddd3289456"
+  },
+  "leanexport_solution": {
+    "exit_code": 0,
+    "seconds": 42.037,
+    "bytes": 189701956,
+    "sha256": "93143ba08bf4cbf7079afeccc25b41952b152e4be7d6a103724fb7277d46a32c"
+  },
+  "lake_comparator": {
+    "exit_code": 0,
+    "seconds": 166.156,
+    "report": {
+      "version": "0.1.0",
+      "sandboxed": false,
+      "report": {
+        "resolve_dependencies": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "skipped"
+        },
+        "kernel_reports": {
+          "nanoda": {
+            "output": {
+              "proc": {
+                "stdout": "",
+                "stderr": ""
+              }
+            },
+            "judgement": "success"
+          },
+          "Lean default": {
+            "output": {
+              "proc": {
+                "stdout": "",
+                "stderr": ""
+              }
+            },
+            "judgement": "success"
+          }
+        },
+        "export_solution": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "skipped"
+        },
+        "export_challenge": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "skipped"
+        },
+        "config": {
+          "theorem_names": [
+            "LiuV3Spine.part1_global_reduction_and_lemma2_8_central_invariants",
+            "LiuV3Spine.prop9_8_lomeli_free_unitary_and_hilbert90",
+            "LiuV3Spine.prop25_4_p1_poincare_and_highest_root_fourier",
+            "LiuV3Spine.prop14_14_nakayama_and_prop25_2_excursion_kernel",
+            "LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch"
+          ],
+          "solution_module": "Solution",
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "enable_nanoda": true,
+          "definition_names": null,
+          "challenge_module": "Challenge"
+        },
+        "compare_statements": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "check_axioms": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "build_solution": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "skipped"
+        },
+        "build_challenge": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "skipped"
+        }
+      },
+      "judgement": "accepted"
+    }
+  },
+  "con_leche_verified_compare": {
+    "exit_code": 0,
+    "seconds": 7.94,
+    "stdout": "con-leche: accepted 11771 declarations, 5 axioms justified by the solution Solution.ndjson (31899 declarations accepted) (--verified)\ncon-leche: theorem LiuV3Spine.part1_global_reduction_and_lemma2_8_central_invariants justified by the solution\ncon-leche: theorem LiuV3Spine.prop9_8_lomeli_free_unitary_and_hilbert90 justified by the solution\ncon-leche: theorem LiuV3Spine.prop25_4_p1_poincare_and_highest_root_fourier justified by the solution\ncon-leche: theorem LiuV3Spine.prop14_14_nakayama_and_prop25_2_excursion_kernel justified by the solution\ncon-leche: theorem LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch justified by the solution"
+  },
+  "con_ron_verified_compare": {
+    "exit_code": 0,
+    "seconds": 7.925,
+    "stdout": "con-ron: accepted 11771 declarations, 5 axioms justified by the solution Solution.ndjson (31899 declarations accepted) (--verified)\ncon-ron: theorem LiuV3Spine.part1_global_reduction_and_lemma2_8_central_invariants justified by the solution\ncon-ron: theorem LiuV3Spine.prop9_8_lomeli_free_unitary_and_hilbert90 justified by the solution\ncon-ron: theorem LiuV3Spine.prop25_4_p1_poincare_and_highest_root_fourier justified by the solution\ncon-ron: theorem LiuV3Spine.prop14_14_nakayama_and_prop25_2_excursion_kernel justified by the solution\ncon-ron: theorem LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch justified by the solution"
+  },
+  "nanoda_standalone": {
+    "exit_code": 0,
+    "seconds": 53.399,
+    "stdout": ""
+  },
+  "negative_control_mutated_challenge": {
+    "mutation": "Nat.card Aut(D_4) = 6 -> 7 in thm25_7_quasisplit_simply_connected_dispatch",
+    "mutated_ndjson_bytes": 54949528,
+    "mutated_ndjson_sha256": "0f27d837a7df98f5892b36cc4e2c1fd392f15ac4d9d232d194d617c18c778945",
+    "con_leche_exit_code": 1,
+    "con_leche_seconds": 6.517,
+    "con_leche_diagnostic": "con-leche: stats: phases: parse 0.5s (index 0.0s), check 4.6s\ncon-leche: stats: check pool: 4.655s wall, 16 workers, 31899 records, busy 68.426s (91.8%); tail 0.466s after the last start, 16 busy then, 1.485s worker-time in it (19.9%)\ncon-leche: stats: phases: parse 5.5s (index 0.0s), check 0.9s\ncon-leche: stats: check pool: 0.937s wall, 16 workers, 11766 records, busy 14.087s (93.9%); tail 0.066s",
+    "con_ron_exit_code": 1,
+    "con_ron_seconds": 6.87,
+    "con_ron_diagnostic": "con-ron: rejected: axiom LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch is not justified by the solution: the solution's LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch has another type [at axiom LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch, fold position 11765] (--verified) t=6.853s",
+    "lake_comparator_exit_code": 1,
+    "lake_comparator_seconds": 32.015
+  },
+  "compressed_exports_zst": {
+    "Challenge.ndjson.zst": {
+      "bytes": 9487287,
+      "sha256": "b439b5cb744185620df08f43e42db677e37835e66a736ffc52d3c7f147cb4454",
+      "compress_seconds": 0.559
+    },
+    "Solution.ndjson.zst": {
+      "bytes": 32185725,
+      "sha256": "8395082cc0ef8902aef528f234c4975c13c4e1758d614313e9e14ee3baa26016",
+      "compress_seconds": 2.322
+    },
+    "MutatedChallenge.ndjson.zst": {
+      "bytes": 9486447,
+      "sha256": "996bb43ee7f643950614805820a2976de276115b8227e273e9b6ca872dac2de1",
+      "compress_seconds": 0.564
+    }
+  },
+  "lean_module_metrics": {
+    "Challenge.lean": {
+      "total_lines": 158,
+      "active_non_comment_lines": 147,
+      "sha256": "a6d7abdf64df3ab5a3505eca5570bcc279347e3dc80af5e4cdc97733aa9a2f01"
+    },
+    "Solution.lean": {
+      "total_lines": 168,
+      "active_non_comment_lines": 157,
+      "sha256": "83fc6cd2b9f7a39d81cb332703a0073d8fb4f5b96f554f1972f9122dd266180e"
+    },
+    "V3Spine/Part1ReductionAndLaf18Repair.lean": {
+      "total_lines": 99,
+      "active_non_comment_lines": 81,
+      "sha256": "5bb920c0ad8ae362db86b609c2a6e4ca83e338a6170984deb3b5f5e074246428"
+    },
+    "V3Spine/Prop25_4PoincareAndHighestRoot.lean": {
+      "total_lines": 234,
+      "active_non_comment_lines": 218,
+      "sha256": "eb8f7312202e66cc83cd3dd70dc5e94cfe9a70a02fb54aa051ca027b8a082f4a"
+    },
+    "V3Spine/Prop9_8UnitaryAndHilbert90.lean": {
+      "total_lines": 173,
+      "active_non_comment_lines": 156,
+      "sha256": "df1fd3c682cc1a5d371447ef40e6678a972f1ea80049da68f6e12c8fefa2a144"
+    },
+    "V3Spine/Sec15NakayamaAndProp25_2Trace.lean": {
+      "total_lines": 170,
+      "active_non_comment_lines": 146,
+      "sha256": "c1308570b97fa8a44f80652aa4996f8ea10122dc64fcacd531b124c0a5792d81"
+    },
+    "V3Spine/Thm25_7DynkinAndS3Dispatch.lean": {
+      "total_lines": 240,
+      "active_non_comment_lines": 220,
+      "sha256": "c86361549eeab7103c5b751b4d7470dd8ec0e017e16ccd172f93f562e579bb87"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "mathlib_rev": "v4.37.1 (58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf)",
+  "status": "ALL_VERIFIED"
+}

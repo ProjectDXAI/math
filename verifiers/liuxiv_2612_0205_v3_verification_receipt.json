@@ -1,0 +1,11 @@
+{
+  "target": "liuxiv:2612.0205v3 (531 pages, December 31, 2026)",
+  "pdf_sha256": "87cedf3c51e4ff7a4fd5b3f6b5bd4d86bf2c9b7deb8fc5a511b59c87b304570b",
+  "dag_declarations": 212,
+  "dag_edges": 776,
+  "dag_cycles": 0,
+  "dag_reachable_from_1_2_and_1_3": 209,
+  "root_systems_verified": 32,
+  "total_deterministic_assertions": 67959,
+  "status": "ALL_CHECKS_PASSED"
+}

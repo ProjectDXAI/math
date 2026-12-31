@@ -1,0 +1,23 @@
+name = "v3_spine_palomar_v4371"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "V3Spine"
+globs = ["V3Spine.*"]
+
+[[lean_lib]]
+name = "Solution"

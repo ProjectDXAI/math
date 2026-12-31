@@ -1,0 +1,4732 @@
+{
+  "version": "liuxiv:2612.0205v3",
+  "date": "2026-12-31",
+  "pages": 531,
+  "pdf_sha256": "87cedf3c51e4ff7a4fd5b3f6b5bd4d86bf2c9b7deb8fc5a511b59c87b304570b",
+  "total_declarations": 212,
+  "declarations_by_kind": {
+    "Claim": 14,
+    "Conjecture": 1,
+    "Construction": 13,
+    "Construction-Proposition": 1,
+    "Corollary": 3,
+    "Definition": 5,
+    "Definition-Lemma": 1,
+    "Definition-Proposition": 1,
+    "Example": 1,
+    "Lemma": 68,
+    "Proposition": 63,
+    "Remark": 1,
+    "Set-up": 29,
+    "Theorem": 11
+  },
+  "deferred_proof_declarations": 12,
+  "total_edges": 776,
+  "cycles": 0,
+  "reachable_from_1_2_and_1_3": 209,
+  "non_theorem_or_conjecture_nodes_not_in_reach": [
+    {
+      "id": "1.1",
+      "kind": "Conjecture",
+      "page": 2
+    },
+    {
+      "id": "18.3",
+      "kind": "Remark",
+      "page": 377
+    },
+    {
+      "id": "25.5",
+      "kind": "Example",
+      "page": 522
+    }
+  ],
+  "load_bearing_lom26_proof_calls": 0,
+  "load_bearing_ghs24_proof_calls": 0,
+  "declarations": [
+    {
+      "id": "1.1",
+      "kind": "Conjecture",
+      "section": 1,
+      "number": 1,
+      "start_line": 119,
+      "start_page": 2,
+      "proof_complete_line": 198,
+      "proof_complete_page": 3,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20",
+        "BFHKT24",
+        "BHKT19",
+        "Dri80",
+        "GLR26",
+        "GR25",
+        "Hu26a",
+        "Hu26b",
+        "Hu26c",
+        "Hu26d",
+        "LR26",
+        "Laf02",
+        "Laf18",
+        "Lan79"
+      ]
+    },
+    {
+      "id": "1.2",
+      "kind": "Theorem",
+      "section": 1,
+      "number": 2,
+      "start_line": 199,
+      "start_page": 3,
+      "proof_complete_line": 39510,
+      "proof_complete_page": 525,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "1.3",
+      "kind": "Theorem",
+      "section": 1,
+      "number": 3,
+      "start_line": 228,
+      "start_page": 4,
+      "proof_complete_line": 39474,
+      "proof_complete_page": 524,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "2.1",
+      "kind": "Set-up",
+      "section": 2,
+      "number": 1,
+      "start_line": 409,
+      "start_page": 6,
+      "deferred_invariance_lemmas": [
+        "2.8",
+        "2.9"
+      ],
+      "proof_complete_line": 695,
+      "proof_complete_page": 10,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor79",
+        "GL17",
+        "HR10",
+        "Har75",
+        "LH23",
+        "Laf18",
+        "MW95",
+        "Xue20c"
+      ]
+    },
+    {
+      "id": "2.2",
+      "kind": "Lemma",
+      "section": 2,
+      "number": 2,
+      "start_line": 696,
+      "start_page": 10,
+      "proof_complete_line": 770,
+      "proof_complete_page": 11,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Del80",
+        "Laf02"
+      ]
+    },
+    {
+      "id": "2.3",
+      "kind": "Lemma",
+      "section": 2,
+      "number": 3,
+      "start_line": 771,
+      "start_page": 11,
+      "proof_complete_line": 907,
+      "proof_complete_page": 13,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor79",
+        "HR10"
+      ]
+    },
+    {
+      "id": "2.4",
+      "kind": "Proposition",
+      "section": 2,
+      "number": 4,
+      "start_line": 908,
+      "start_page": 13,
+      "proof_complete_line": 1106,
+      "proof_complete_page": 15,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Lan79",
+        "MW95"
+      ]
+    },
+    {
+      "id": "2.5",
+      "kind": "Proposition",
+      "section": 2,
+      "number": 5,
+      "start_line": 1113,
+      "start_page": 15,
+      "proof_complete_line": 1205,
+      "proof_complete_page": 16,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "2.6",
+      "kind": "Proposition",
+      "section": 2,
+      "number": 6,
+      "start_line": 1206,
+      "start_page": 16,
+      "proof_complete_line": 1314,
+      "proof_complete_page": 18,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor79",
+        "Del80"
+      ]
+    },
+    {
+      "id": "2.7",
+      "kind": "Proposition",
+      "section": 2,
+      "number": 7,
+      "start_line": 1315,
+      "start_page": 18,
+      "proof_complete_line": 1398,
+      "proof_complete_page": 19,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor79"
+      ]
+    },
+    {
+      "id": "2.8",
+      "kind": "Lemma",
+      "section": 2,
+      "number": 8,
+      "start_line": 1403,
+      "start_page": 19,
+      "proof_complete_line": 1504,
+      "proof_complete_page": 20,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ARH21",
+        "BT84",
+        "Laf18"
+      ]
+    },
+    {
+      "id": "2.9",
+      "kind": "Lemma",
+      "section": 2,
+      "number": 9,
+      "start_line": 1505,
+      "start_page": 20,
+      "proof_complete_line": 1969,
+      "proof_complete_page": 27,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL95",
+        "DM82",
+        "Del90",
+        "HS23",
+        "Har75",
+        "Laf18",
+        "Xue20c",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "3.1",
+      "kind": "Lemma",
+      "section": 3,
+      "number": 1,
+      "start_line": 1974,
+      "start_page": 27,
+      "proof_complete_line": 2057,
+      "proof_complete_page": 28,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL24",
+        "MW95"
+      ]
+    },
+    {
+      "id": "3.2",
+      "kind": "Lemma",
+      "section": 3,
+      "number": 2,
+      "start_line": 2059,
+      "start_page": 28,
+      "proof_complete_line": 2127,
+      "proof_complete_page": 29,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf18"
+      ]
+    },
+    {
+      "id": "3.3",
+      "kind": "Proposition",
+      "section": 3,
+      "number": 3,
+      "start_line": 2128,
+      "start_page": 29,
+      "proof_complete_line": 2834,
+      "proof_complete_page": 38,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "3.4",
+        "3.5",
+        "3.6"
+      ],
+      "external_citations": [
+        "Bor79",
+        "Lan97",
+        "MW95"
+      ]
+    },
+    {
+      "id": "3.4",
+      "kind": "Claim",
+      "section": 3,
+      "number": 4,
+      "start_line": 2392,
+      "start_page": 32,
+      "proof_complete_line": 2450,
+      "proof_complete_page": 33,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor79"
+      ]
+    },
+    {
+      "id": "3.5",
+      "kind": "Claim",
+      "section": 3,
+      "number": 5,
+      "start_line": 2466,
+      "start_page": 33,
+      "proof_complete_line": 2512,
+      "proof_complete_page": 34,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "3.6",
+      "kind": "Claim",
+      "section": 3,
+      "number": 6,
+      "start_line": 2596,
+      "start_page": 35,
+      "proof_complete_line": 2630,
+      "proof_complete_page": 35,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "3.7",
+      "kind": "Proposition",
+      "section": 3,
+      "number": 7,
+      "start_line": 2835,
+      "start_page": 38,
+      "proof_complete_line": 2994,
+      "proof_complete_page": 40,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL24",
+        "MW95"
+      ]
+    },
+    {
+      "id": "3.8",
+      "kind": "Proposition",
+      "section": 3,
+      "number": 8,
+      "start_line": 2995,
+      "start_page": 40,
+      "proof_complete_line": 3073,
+      "proof_complete_page": 41,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "4.1",
+      "kind": "Lemma",
+      "section": 4,
+      "number": 1,
+      "start_line": 3126,
+      "start_page": 42,
+      "proof_complete_line": 3145,
+      "proof_complete_page": 42,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ati71"
+      ]
+    },
+    {
+      "id": "4.2",
+      "kind": "Set-up",
+      "section": 4,
+      "number": 2,
+      "start_line": 3146,
+      "start_page": 42,
+      "proof_complete_line": 3191,
+      "proof_complete_page": 43,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "4.3",
+      "kind": "Lemma",
+      "section": 4,
+      "number": 3,
+      "start_line": 3192,
+      "start_page": 43,
+      "proof_complete_line": 3351,
+      "proof_complete_page": 45,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "CS80"
+      ]
+    },
+    {
+      "id": "4.4",
+      "kind": "Lemma",
+      "section": 4,
+      "number": 4,
+      "start_line": 3353,
+      "start_page": 45,
+      "proof_complete_line": 3452,
+      "proof_complete_page": 46,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Mil80"
+      ]
+    },
+    {
+      "id": "4.5",
+      "kind": "Lemma",
+      "section": 4,
+      "number": 5,
+      "start_line": 3463,
+      "start_page": 46,
+      "proof_complete_line": 3601,
+      "proof_complete_page": 48,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "4.6",
+      "kind": "Lemma",
+      "section": 4,
+      "number": 6,
+      "start_line": 3604,
+      "start_page": 48,
+      "proof_complete_line": 3675,
+      "proof_complete_page": 49,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Lan79",
+        "MW95"
+      ]
+    },
+    {
+      "id": "4.7",
+      "kind": "Proposition",
+      "section": 4,
+      "number": 7,
+      "start_line": 3679,
+      "start_page": 49,
+      "proof_complete_line": 3943,
+      "proof_complete_page": 53,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BHKT19"
+      ]
+    },
+    {
+      "id": "5.1",
+      "kind": "Set-up",
+      "section": 5,
+      "number": 1,
+      "start_line": 3957,
+      "start_page": 53,
+      "proof_complete_line": 3965,
+      "proof_complete_page": 53,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "5.2",
+      "kind": "Lemma",
+      "section": 5,
+      "number": 2,
+      "start_line": 3966,
+      "start_page": 53,
+      "proof_complete_line": 4023,
+      "proof_complete_page": 54,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf02"
+      ]
+    },
+    {
+      "id": "5.3",
+      "kind": "Set-up",
+      "section": 5,
+      "number": 3,
+      "start_line": 4024,
+      "start_page": 54,
+      "proof_complete_line": 4048,
+      "proof_complete_page": 54,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf18"
+      ]
+    },
+    {
+      "id": "5.4",
+      "kind": "Lemma",
+      "section": 5,
+      "number": 4,
+      "start_line": 4049,
+      "start_page": 54,
+      "proof_complete_line": 4069,
+      "proof_complete_page": 54,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "5.5",
+      "kind": "Proposition",
+      "section": 5,
+      "number": 5,
+      "start_line": 4070,
+      "start_page": 54,
+      "proof_complete_line": 4110,
+      "proof_complete_page": 55,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "5.6",
+      "kind": "Construction",
+      "section": 5,
+      "number": 6,
+      "start_line": 4116,
+      "start_page": 55,
+      "proof_complete_line": 4161,
+      "proof_complete_page": 56,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "MW95"
+      ]
+    },
+    {
+      "id": "5.7",
+      "kind": "Proposition",
+      "section": 5,
+      "number": 7,
+      "start_line": 4162,
+      "start_page": 56,
+      "proof_complete_line": 4674,
+      "proof_complete_page": 62,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL24",
+        "Ber84",
+        "Hu26d",
+        "Laf02",
+        "MW95",
+        "Mor82",
+        "Ren26",
+        "Wal03"
+      ]
+    },
+    {
+      "id": "5.8",
+      "kind": "Construction",
+      "section": 5,
+      "number": 8,
+      "start_line": 4675,
+      "start_page": 63,
+      "proof_complete_line": 4704,
+      "proof_complete_page": 63,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "5.9",
+      "kind": "Lemma",
+      "section": 5,
+      "number": 9,
+      "start_line": 4705,
+      "start_page": 63,
+      "proof_complete_line": 4802,
+      "proof_complete_page": 64,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "5.10",
+      "kind": "Proposition",
+      "section": 5,
+      "number": 10,
+      "start_line": 4803,
+      "start_page": 64,
+      "proof_complete_line": 4879,
+      "proof_complete_page": 65,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "6.1",
+      "kind": "Set-up",
+      "section": 6,
+      "number": 1,
+      "start_line": 4889,
+      "start_page": 65,
+      "proof_complete_line": 4931,
+      "proof_complete_page": 66,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "6.2",
+      "kind": "Proposition",
+      "section": 6,
+      "number": 2,
+      "start_line": 4932,
+      "start_page": 66,
+      "proof_complete_line": 5238,
+      "proof_complete_page": 70,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "6.3"
+      ],
+      "external_citations": [
+        "BZ77"
+      ]
+    },
+    {
+      "id": "6.3",
+      "kind": "Claim",
+      "section": 6,
+      "number": 3,
+      "start_line": 5045,
+      "start_page": 67,
+      "proof_complete_line": 5172,
+      "proof_complete_page": 69,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "6.4",
+      "kind": "Theorem",
+      "section": 6,
+      "number": 4,
+      "start_line": 5239,
+      "start_page": 70,
+      "proof_complete_line": 5518,
+      "proof_complete_page": 74,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "6.5"
+      ],
+      "external_citations": [
+        "BHKT19",
+        "Hu26b",
+        "Hu26d",
+        "Laf18"
+      ]
+    },
+    {
+      "id": "6.5",
+      "kind": "Claim",
+      "section": 6,
+      "number": 5,
+      "start_line": 5294,
+      "start_page": 71,
+      "proof_complete_line": 5379,
+      "proof_complete_page": 72,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "6.6",
+      "kind": "Proposition",
+      "section": 6,
+      "number": 6,
+      "start_line": 5519,
+      "start_page": 74,
+      "proof_complete_line": 5866,
+      "proof_complete_page": 78,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "6.7"
+      ],
+      "external_citations": [
+        "Hu26b",
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "6.7",
+      "kind": "Claim",
+      "section": 6,
+      "number": 7,
+      "start_line": 5725,
+      "start_page": 76,
+      "proof_complete_line": 5785,
+      "proof_complete_page": 77,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26d"
+      ]
+    },
+    {
+      "id": "7.1",
+      "kind": "Set-up",
+      "section": 7,
+      "number": 1,
+      "start_line": 5871,
+      "start_page": 78,
+      "proof_complete_line": 5996,
+      "proof_complete_page": 80,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "7.2",
+      "kind": "Lemma",
+      "section": 7,
+      "number": 2,
+      "start_line": 5997,
+      "start_page": 80,
+      "proof_complete_line": 6052,
+      "proof_complete_page": 81,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "7.3",
+      "kind": "Lemma",
+      "section": 7,
+      "number": 3,
+      "start_line": 6053,
+      "start_page": 81,
+      "proof_complete_line": 6077,
+      "proof_complete_page": 81,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "7.4",
+      "kind": "Proposition",
+      "section": 7,
+      "number": 4,
+      "start_line": 6078,
+      "start_page": 81,
+      "proof_complete_line": 6212,
+      "proof_complete_page": 83,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BHKT19",
+        "Hu26d",
+        "Laf02"
+      ]
+    },
+    {
+      "id": "7.5",
+      "kind": "Lemma",
+      "section": 7,
+      "number": 5,
+      "start_line": 6213,
+      "start_page": 83,
+      "proof_complete_line": 6273,
+      "proof_complete_page": 84,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf02"
+      ]
+    },
+    {
+      "id": "7.6",
+      "kind": "Proposition",
+      "section": 7,
+      "number": 6,
+      "start_line": 6281,
+      "start_page": 84,
+      "proof_complete_line": 7132,
+      "proof_complete_page": 95,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL24",
+        "Ber84",
+        "Cas80",
+        "Hu26d",
+        "MW95",
+        "Mor82",
+        "Wal03"
+      ]
+    },
+    {
+      "id": "8.1",
+      "kind": "Lemma",
+      "section": 8,
+      "number": 1,
+      "start_line": 7161,
+      "start_page": 95,
+      "proof_complete_line": 7228,
+      "proof_complete_page": 96,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Wei64"
+      ]
+    },
+    {
+      "id": "8.2",
+      "kind": "Set-up",
+      "section": 8,
+      "number": 2,
+      "start_line": 7234,
+      "start_page": 96,
+      "proof_complete_line": 7511,
+      "proof_complete_page": 100,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 2,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "8.3",
+      "kind": "Construction-Proposition",
+      "section": 8,
+      "number": 3,
+      "start_line": 7407,
+      "start_page": 99,
+      "proof_complete_line": 7497,
+      "proof_complete_page": 100,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "8.4",
+      "kind": "Lemma",
+      "section": 8,
+      "number": 4,
+      "start_line": 7520,
+      "start_page": 100,
+      "proof_complete_line": 7562,
+      "proof_complete_page": 101,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "8.5",
+      "kind": "Proposition",
+      "section": 8,
+      "number": 5,
+      "start_line": 7565,
+      "start_page": 101,
+      "proof_complete_line": 7839,
+      "proof_complete_page": 104,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "8.6",
+      "kind": "Proposition",
+      "section": 8,
+      "number": 6,
+      "start_line": 7842,
+      "start_page": 105,
+      "proof_complete_line": 7923,
+      "proof_complete_page": 106,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "8.7",
+      "kind": "Set-up",
+      "section": 8,
+      "number": 7,
+      "start_line": 7930,
+      "start_page": 106,
+      "proof_complete_line": 8071,
+      "proof_complete_page": 108,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bla93",
+        "GRS11",
+        "JL70",
+        "Wei64"
+      ]
+    },
+    {
+      "id": "8.8",
+      "kind": "Proposition",
+      "section": 8,
+      "number": 8,
+      "start_line": 8072,
+      "start_page": 108,
+      "proof_complete_line": 8644,
+      "proof_complete_page": 115,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor91",
+        "Wei64"
+      ]
+    },
+    {
+      "id": "8.9",
+      "kind": "Proposition",
+      "section": 8,
+      "number": 9,
+      "start_line": 8648,
+      "start_page": 115,
+      "proof_complete_line": 9022,
+      "proof_complete_page": 120,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "9.1",
+      "kind": "Set-up",
+      "section": 9,
+      "number": 1,
+      "start_line": 9030,
+      "start_page": 120,
+      "proof_complete_line": 9061,
+      "proof_complete_page": 121,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BZ77",
+        "GRS11"
+      ]
+    },
+    {
+      "id": "9.2",
+      "kind": "Lemma",
+      "section": 9,
+      "number": 2,
+      "start_line": 9062,
+      "start_page": 121,
+      "proof_complete_line": 9221,
+      "proof_complete_page": 123,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BZ77"
+      ]
+    },
+    {
+      "id": "9.3",
+      "kind": "Construction",
+      "section": 9,
+      "number": 3,
+      "start_line": 9222,
+      "start_page": 123,
+      "proof_complete_line": 9251,
+      "proof_complete_page": 123,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "9.4",
+      "kind": "Proposition",
+      "section": 9,
+      "number": 4,
+      "start_line": 9252,
+      "start_page": 123,
+      "proof_complete_line": 9478,
+      "proof_complete_page": 126,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "9.5"
+      ],
+      "external_citations": [
+        "Zel80"
+      ]
+    },
+    {
+      "id": "9.5",
+      "kind": "Claim",
+      "section": 9,
+      "number": 5,
+      "start_line": 9401,
+      "start_page": 125,
+      "proof_complete_line": 9462,
+      "proof_complete_page": 126,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BZ77"
+      ]
+    },
+    {
+      "id": "9.6",
+      "kind": "Lemma",
+      "section": 9,
+      "number": 6,
+      "start_line": 9480,
+      "start_page": 126,
+      "proof_complete_line": 9493,
+      "proof_complete_page": 126,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Har75",
+        "MW95"
+      ]
+    },
+    {
+      "id": "9.7",
+      "kind": "Proposition",
+      "section": 9,
+      "number": 7,
+      "start_line": 9494,
+      "start_page": 126,
+      "proof_complete_line": 9592,
+      "proof_complete_page": 128,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BHKT19",
+        "MW95"
+      ]
+    },
+    {
+      "id": "9.8",
+      "kind": "Proposition",
+      "section": 9,
+      "number": 8,
+      "start_line": 9597,
+      "start_page": 128,
+      "proof_complete_line": 10057,
+      "proof_complete_page": 134,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Cas80",
+        "Laf02",
+        "MW95",
+        "Ren26",
+        "Wal03"
+      ]
+    },
+    {
+      "id": "9.9",
+      "kind": "Theorem",
+      "section": 9,
+      "number": 9,
+      "start_line": 10065,
+      "start_page": 134,
+      "proof_complete_line": 10143,
+      "proof_complete_page": 135,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BHKT19"
+      ]
+    },
+    {
+      "id": "10.1",
+      "kind": "Set-up",
+      "section": 10,
+      "number": 1,
+      "start_line": 10198,
+      "start_page": 136,
+      "proof_complete_line": 10275,
+      "proof_complete_page": 137,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HS23",
+        "Hu26c"
+      ]
+    },
+    {
+      "id": "10.2",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 2,
+      "start_line": 10276,
+      "start_page": 137,
+      "proof_complete_line": 10351,
+      "proof_complete_page": 138,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "10.3",
+      "kind": "Set-up",
+      "section": 10,
+      "number": 3,
+      "start_line": 10352,
+      "start_page": 138,
+      "proof_complete_line": 10370,
+      "proof_complete_page": 138,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "10.4",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 4,
+      "start_line": 10371,
+      "start_page": 138,
+      "proof_complete_line": 10499,
+      "proof_complete_page": 140,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL95",
+        "BS68",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "10.5",
+      "kind": "Corollary",
+      "section": 10,
+      "number": 5,
+      "start_line": 10500,
+      "start_page": 140,
+      "proof_complete_line": 10530,
+      "proof_complete_page": 140,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "10.6",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 6,
+      "start_line": 10532,
+      "start_page": 140,
+      "proof_complete_line": 10556,
+      "proof_complete_page": 141,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HR19"
+      ]
+    },
+    {
+      "id": "10.7",
+      "kind": "Set-up",
+      "section": 10,
+      "number": 7,
+      "start_line": 10558,
+      "start_page": 141,
+      "proof_complete_line": 10720,
+      "proof_complete_page": 143,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ric14",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "10.8",
+      "kind": "Set-up",
+      "section": 10,
+      "number": 8,
+      "start_line": 10721,
+      "start_page": 143,
+      "proof_complete_line": 10831,
+      "proof_complete_page": 144,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "RS20"
+      ]
+    },
+    {
+      "id": "10.9",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 9,
+      "start_line": 10832,
+      "start_page": 144,
+      "proof_complete_line": 10848,
+      "proof_complete_page": 144,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "10.10",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 10,
+      "start_line": 10851,
+      "start_page": 144,
+      "proof_complete_line": 11016,
+      "proof_complete_page": 147,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BD",
+        "BL95",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "10.11",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 11,
+      "start_line": 11026,
+      "start_page": 147,
+      "proof_complete_line": 11110,
+      "proof_complete_page": 148,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bor91"
+      ]
+    },
+    {
+      "id": "10.12",
+      "kind": "Lemma",
+      "section": 10,
+      "number": 12,
+      "start_line": 11112,
+      "start_page": 148,
+      "proof_complete_line": 11381,
+      "proof_complete_page": 151,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BBD82",
+        "Ric14",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "10.13",
+      "kind": "Theorem",
+      "section": 10,
+      "number": 13,
+      "start_line": 11382,
+      "start_page": 151,
+      "proof_complete_line": 11672,
+      "proof_complete_page": 155,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "10.14",
+      "kind": "Corollary",
+      "section": 10,
+      "number": 14,
+      "start_line": 11414,
+      "start_page": 152,
+      "proof_complete_line": 11672,
+      "proof_complete_page": 155,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "11.1",
+      "kind": "Lemma",
+      "section": 11,
+      "number": 1,
+      "start_line": 11681,
+      "start_page": 155,
+      "proof_complete_line": 11795,
+      "proof_complete_page": 157,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "11.2",
+      "kind": "Lemma",
+      "section": 11,
+      "number": 2,
+      "start_line": 11796,
+      "start_page": 157,
+      "proof_complete_line": 11982,
+      "proof_complete_page": 159,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Jan98",
+        "KW76"
+      ]
+    },
+    {
+      "id": "11.3",
+      "kind": "Lemma",
+      "section": 11,
+      "number": 3,
+      "start_line": 11983,
+      "start_page": 159,
+      "proof_complete_line": 12468,
+      "proof_complete_page": 166,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGV73",
+        "HS23",
+        "RS20",
+        "Rio14"
+      ]
+    },
+    {
+      "id": "12.1",
+      "kind": "Set-up",
+      "section": 12,
+      "number": 1,
+      "start_line": 12472,
+      "start_page": 166,
+      "proof_complete_line": 12548,
+      "proof_complete_page": 167,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "12.2",
+      "kind": "Proposition",
+      "section": 12,
+      "number": 2,
+      "start_line": 12549,
+      "start_page": 167,
+      "proof_complete_line": 13066,
+      "proof_complete_page": 174,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ALRR26",
+        "Con14"
+      ]
+    },
+    {
+      "id": "12.3",
+      "kind": "Definition-Proposition",
+      "section": 12,
+      "number": 3,
+      "start_line": 13073,
+      "start_page": 174,
+      "proof_complete_line": 13383,
+      "proof_complete_page": 178,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "12.4",
+      "kind": "Definition",
+      "section": 12,
+      "number": 4,
+      "start_line": 13384,
+      "start_page": 178,
+      "proof_complete_line": 13488,
+      "proof_complete_page": 179,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ric19"
+      ]
+    },
+    {
+      "id": "12.5",
+      "kind": "Lemma",
+      "section": 12,
+      "number": 5,
+      "start_line": 13489,
+      "start_page": 179,
+      "proof_complete_line": 13628,
+      "proof_complete_page": 181,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "12.6",
+      "kind": "Proposition",
+      "section": 12,
+      "number": 6,
+      "start_line": 13629,
+      "start_page": 181,
+      "proof_complete_line": 13889,
+      "proof_complete_page": 185,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AHR19",
+        "HS23"
+      ]
+    },
+    {
+      "id": "12.7",
+      "kind": "Lemma",
+      "section": 12,
+      "number": 7,
+      "start_line": 13890,
+      "start_page": 185,
+      "proof_complete_line": 14211,
+      "proof_complete_page": 189,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ALRR26"
+      ]
+    },
+    {
+      "id": "12.8",
+      "kind": "Proposition",
+      "section": 12,
+      "number": 8,
+      "start_line": 14212,
+      "start_page": 189,
+      "proof_complete_line": 14723,
+      "proof_complete_page": 196,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HS23",
+        "Ric19"
+      ]
+    },
+    {
+      "id": "12.9",
+      "kind": "Theorem",
+      "section": 12,
+      "number": 9,
+      "start_line": 14724,
+      "start_page": 196,
+      "proof_complete_line": 14834,
+      "proof_complete_page": 197,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "13.1",
+      "kind": "Set-up",
+      "section": 13,
+      "number": 1,
+      "start_line": 14877,
+      "start_page": 198,
+      "proof_complete_line": 15135,
+      "proof_complete_page": 201,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HR19",
+        "HTT08",
+        "Hei10",
+        "KS90",
+        "Kos63",
+        "MS22",
+        "MV07",
+        "Ric17",
+        "Ser56",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "13.2",
+      "kind": "Lemma",
+      "section": 13,
+      "number": 2,
+      "start_line": 15136,
+      "start_page": 201,
+      "proof_complete_line": 15501,
+      "proof_complete_page": 206,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BD",
+        "KS90",
+        "MS22",
+        "Ric17"
+      ]
+    },
+    {
+      "id": "13.3",
+      "kind": "Construction",
+      "section": 13,
+      "number": 3,
+      "start_line": 15502,
+      "start_page": 206,
+      "proof_complete_line": 15530,
+      "proof_complete_page": 206,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "13.4",
+      "kind": "Lemma",
+      "section": 13,
+      "number": 4,
+      "start_line": 15531,
+      "start_page": 207,
+      "proof_complete_line": 15905,
+      "proof_complete_page": 211,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BBD82",
+        "BD",
+        "BL95",
+        "HTT08",
+        "KS90",
+        "MV07",
+        "NY19",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "14.1",
+      "kind": "Definition",
+      "section": 14,
+      "number": 1,
+      "start_line": 15917,
+      "start_page": 212,
+      "proof_complete_line": 15980,
+      "proof_complete_page": 212,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ari16"
+      ]
+    },
+    {
+      "id": "14.2",
+      "kind": "Proposition",
+      "section": 14,
+      "number": 2,
+      "start_line": 15981,
+      "start_page": 212,
+      "proof_complete_line": 16198,
+      "proof_complete_page": 215,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ari16",
+        "Hei10",
+        "Nit05",
+        "Ste65",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "14.3",
+      "kind": "Proposition",
+      "section": 14,
+      "number": 3,
+      "start_line": 16204,
+      "start_page": 215,
+      "proof_complete_line": 16666,
+      "proof_complete_page": 222,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ric17"
+      ]
+    },
+    {
+      "id": "14.4",
+      "kind": "Lemma",
+      "section": 14,
+      "number": 4,
+      "start_line": 16675,
+      "start_page": 222,
+      "proof_complete_line": 16693,
+      "proof_complete_page": 222,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "LS97"
+      ]
+    },
+    {
+      "id": "14.5",
+      "kind": "Construction",
+      "section": 14,
+      "number": 5,
+      "start_line": 16694,
+      "start_page": 222,
+      "proof_complete_line": 16805,
+      "proof_complete_page": 223,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BD",
+        "BL95",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "14.6",
+      "kind": "Lemma",
+      "section": 14,
+      "number": 6,
+      "start_line": 16806,
+      "start_page": 223,
+      "proof_complete_line": 16996,
+      "proof_complete_page": 226,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "14.7",
+      "kind": "Lemma",
+      "section": 14,
+      "number": 7,
+      "start_line": 16997,
+      "start_page": 226,
+      "proof_complete_line": 17329,
+      "proof_complete_page": 230,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "FFT10"
+      ]
+    },
+    {
+      "id": "14.8",
+      "kind": "Theorem",
+      "section": 14,
+      "number": 8,
+      "start_line": 17339,
+      "start_page": 230,
+      "proof_complete_line": 17518,
+      "proof_complete_page": 233,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BD",
+        "FFT10",
+        "FG04",
+        "FG06",
+        "FG08",
+        "FG10",
+        "Fre05"
+      ]
+    },
+    {
+      "id": "14.9",
+      "kind": "Lemma",
+      "section": 14,
+      "number": 9,
+      "start_line": 17520,
+      "start_page": 233,
+      "proof_complete_line": 17598,
+      "proof_complete_page": 234,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "FG06",
+        "FG08",
+        "Fre05"
+      ]
+    },
+    {
+      "id": "14.10",
+      "kind": "Theorem",
+      "section": 14,
+      "number": 10,
+      "start_line": 17619,
+      "start_page": 234,
+      "proof_complete_line": 17623,
+      "proof_complete_page": 234,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "FG10"
+      ]
+    },
+    {
+      "id": "14.11",
+      "kind": "Set-up",
+      "section": 14,
+      "number": 11,
+      "start_line": 17624,
+      "start_page": 234,
+      "proof_complete_line": 17654,
+      "proof_complete_page": 235,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "14.12",
+      "kind": "Proposition",
+      "section": 14,
+      "number": 12,
+      "start_line": 17655,
+      "start_page": 235,
+      "proof_complete_line": 17923,
+      "proof_complete_page": 238,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "FFR10"
+      ]
+    },
+    {
+      "id": "14.13",
+      "kind": "Lemma",
+      "section": 14,
+      "number": 13,
+      "start_line": 17931,
+      "start_page": 238,
+      "proof_complete_line": 17996,
+      "proof_complete_page": 239,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ste65"
+      ]
+    },
+    {
+      "id": "14.14",
+      "kind": "Proposition",
+      "section": 14,
+      "number": 14,
+      "start_line": 18003,
+      "start_page": 239,
+      "proof_complete_line": 18211,
+      "proof_complete_page": 242,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HTT08",
+        "MS22"
+      ]
+    },
+    {
+      "id": "15.1",
+      "kind": "Construction",
+      "section": 15,
+      "number": 1,
+      "start_line": 18219,
+      "start_page": 242,
+      "proof_complete_line": 18520,
+      "proof_complete_page": 246,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BD",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "15.2",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 2,
+      "start_line": 18521,
+      "start_page": 246,
+      "proof_complete_line": 19380,
+      "proof_complete_page": 258,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ABC+24a",
+        "BD",
+        "DM82",
+        "Del90",
+        "FG04",
+        "FG06",
+        "FG08",
+        "FT06",
+        "Fre05"
+      ]
+    },
+    {
+      "id": "15.3",
+      "kind": "Proposition",
+      "section": 15,
+      "number": 3,
+      "start_line": 19381,
+      "start_page": 258,
+      "proof_complete_line": 20659,
+      "proof_complete_page": 275,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "BD"
+      ]
+    },
+    {
+      "id": "15.4",
+      "kind": "Set-up",
+      "section": 15,
+      "number": 4,
+      "start_line": 19444,
+      "start_page": 258,
+      "proof_complete_line": 19488,
+      "proof_complete_page": 259,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.5",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 5,
+      "start_line": 19489,
+      "start_page": 259,
+      "proof_complete_line": 19575,
+      "proof_complete_page": 260,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.6",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 6,
+      "start_line": 19576,
+      "start_page": 260,
+      "proof_complete_line": 19820,
+      "proof_complete_page": 263,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.7",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 7,
+      "start_line": 20661,
+      "start_page": 275,
+      "proof_complete_line": 21944,
+      "proof_complete_page": 292,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BBD82",
+        "BD",
+        "DM82",
+        "Del90",
+        "HTT08",
+        "MV07",
+        "SGA1",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "15.8",
+      "kind": "Proposition",
+      "section": 15,
+      "number": 8,
+      "start_line": 21945,
+      "start_page": 292,
+      "proof_complete_line": 22125,
+      "proof_complete_page": 294,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "MV07"
+      ]
+    },
+    {
+      "id": "15.9",
+      "kind": "Construction",
+      "section": 15,
+      "number": 9,
+      "start_line": 22152,
+      "start_page": 294,
+      "proof_complete_line": 22189,
+      "proof_complete_page": 295,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.10",
+      "kind": "Proposition",
+      "section": 15,
+      "number": 10,
+      "start_line": 22190,
+      "start_page": 295,
+      "proof_complete_line": 22407,
+      "proof_complete_page": 298,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf18",
+        "MV07",
+        "NY19",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "15.11",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 11,
+      "start_line": 22426,
+      "start_page": 298,
+      "proof_complete_line": 24005,
+      "proof_complete_page": 319,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AG15",
+        "BD",
+        "Ber21",
+        "GR17b",
+        "HTT08",
+        "KS90",
+        "Lur09",
+        "Sum74",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "15.12",
+      "kind": "Construction",
+      "section": 15,
+      "number": 12,
+      "start_line": 24006,
+      "start_page": 319,
+      "proof_complete_line": 24317,
+      "proof_complete_page": 323,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ABG04",
+        "AG15",
+        "BF08",
+        "CR23",
+        "DM82",
+        "Del90",
+        "HTT08"
+      ]
+    },
+    {
+      "id": "15.13",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 13,
+      "start_line": 24318,
+      "start_page": 323,
+      "proof_complete_line": 24395,
+      "proof_complete_page": 324,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.14",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 14,
+      "start_line": 24396,
+      "start_page": 324,
+      "proof_complete_line": 24550,
+      "proof_complete_page": 326,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.15",
+      "kind": "Lemma",
+      "section": 15,
+      "number": 15,
+      "start_line": 24551,
+      "start_page": 326,
+      "proof_complete_line": 24988,
+      "proof_complete_page": 332,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ABBGM05",
+        "DF24",
+        "FR25",
+        "GR17b",
+        "HTT08",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "15.16",
+      "kind": "Proposition",
+      "section": 15,
+      "number": 16,
+      "start_line": 24989,
+      "start_page": 332,
+      "proof_complete_line": 25010,
+      "proof_complete_page": 332,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "15.17",
+      "kind": "Proposition",
+      "section": 15,
+      "number": 17,
+      "start_line": 25011,
+      "start_page": 332,
+      "proof_complete_line": 25088,
+      "proof_complete_page": 333,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HTT08"
+      ]
+    },
+    {
+      "id": "16.1",
+      "kind": "Set-up",
+      "section": 16,
+      "number": 1,
+      "start_line": 25095,
+      "start_page": 333,
+      "proof_complete_line": 25128,
+      "proof_complete_page": 334,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "16.2",
+      "kind": "Lemma",
+      "section": 16,
+      "number": 2,
+      "start_line": 25129,
+      "start_page": 334,
+      "proof_complete_line": 25224,
+      "proof_complete_page": 335,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "16.3",
+      "kind": "Proposition",
+      "section": 16,
+      "number": 3,
+      "start_line": 25225,
+      "start_page": 335,
+      "proof_complete_line": 25592,
+      "proof_complete_page": 340,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "16.4"
+      ],
+      "external_citations": [
+        "FR25",
+        "KS90"
+      ]
+    },
+    {
+      "id": "16.4",
+      "kind": "Claim",
+      "section": 16,
+      "number": 4,
+      "start_line": 25408,
+      "start_page": 338,
+      "proof_complete_line": 25527,
+      "proof_complete_page": 339,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20",
+        "MV07"
+      ]
+    },
+    {
+      "id": "16.5",
+      "kind": "Lemma",
+      "section": 16,
+      "number": 5,
+      "start_line": 25596,
+      "start_page": 340,
+      "proof_complete_line": 25630,
+      "proof_complete_page": 340,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "16.6",
+      "kind": "Corollary",
+      "section": 16,
+      "number": 6,
+      "start_line": 25631,
+      "start_page": 340,
+      "proof_complete_line": 25699,
+      "proof_complete_page": 341,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "16.7",
+      "kind": "Proposition",
+      "section": 16,
+      "number": 7,
+      "start_line": 25701,
+      "start_page": 341,
+      "proof_complete_line": 26046,
+      "proof_complete_page": 346,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "16.8",
+        "16.9"
+      ],
+      "external_citations": [
+        "Laf18",
+        "MS22",
+        "OAI26"
+      ]
+    },
+    {
+      "id": "16.8",
+      "kind": "Claim",
+      "section": 16,
+      "number": 8,
+      "start_line": 25814,
+      "start_page": 343,
+      "proof_complete_line": 25891,
+      "proof_complete_page": 344,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf18",
+        "Ric88"
+      ]
+    },
+    {
+      "id": "16.9",
+      "kind": "Claim",
+      "section": 16,
+      "number": 9,
+      "start_line": 25914,
+      "start_page": 344,
+      "proof_complete_line": 25943,
+      "proof_complete_page": 345,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "17.1",
+      "kind": "Set-up",
+      "section": 17,
+      "number": 1,
+      "start_line": 26063,
+      "start_page": 346,
+      "proof_complete_line": 26115,
+      "proof_complete_page": 347,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HTT08"
+      ]
+    },
+    {
+      "id": "17.2",
+      "kind": "Lemma",
+      "section": 17,
+      "number": 2,
+      "start_line": 26116,
+      "start_page": 347,
+      "proof_complete_line": 26186,
+      "proof_complete_page": 348,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "17.3",
+      "kind": "Proposition",
+      "section": 17,
+      "number": 3,
+      "start_line": 26187,
+      "start_page": 348,
+      "proof_complete_line": 26374,
+      "proof_complete_page": 350,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Mum70",
+        "Nit05",
+        "Ser56"
+      ]
+    },
+    {
+      "id": "17.4",
+      "kind": "Construction",
+      "section": 17,
+      "number": 4,
+      "start_line": 26375,
+      "start_page": 350,
+      "proof_complete_line": 26424,
+      "proof_complete_page": 351,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "MV07"
+      ]
+    },
+    {
+      "id": "17.5",
+      "kind": "Proposition",
+      "section": 17,
+      "number": 5,
+      "start_line": 26425,
+      "start_page": 351,
+      "proof_complete_line": 26802,
+      "proof_complete_page": 356,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BD",
+        "Del02",
+        "HTT08",
+        "Mac95",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "17.6",
+      "kind": "Lemma",
+      "section": 17,
+      "number": 6,
+      "start_line": 26804,
+      "start_page": 356,
+      "proof_complete_line": 27015,
+      "proof_complete_page": 359,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "17.7",
+      "kind": "Lemma",
+      "section": 17,
+      "number": 7,
+      "start_line": 27016,
+      "start_page": 359,
+      "proof_complete_line": 27037,
+      "proof_complete_page": 359,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "17.8",
+      "kind": "Lemma",
+      "section": 17,
+      "number": 8,
+      "start_line": 27044,
+      "start_page": 359,
+      "proof_complete_line": 27225,
+      "proof_complete_page": 362,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HTT08"
+      ]
+    },
+    {
+      "id": "17.9",
+      "kind": "Lemma",
+      "section": 17,
+      "number": 9,
+      "start_line": 27226,
+      "start_page": 362,
+      "proof_complete_line": 27334,
+      "proof_complete_page": 363,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "17.10",
+      "kind": "Proposition",
+      "section": 17,
+      "number": 10,
+      "start_line": 27341,
+      "start_page": 363,
+      "proof_complete_line": 27756,
+      "proof_complete_page": 369,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Arz08",
+        "HTT08",
+        "Nit05"
+      ]
+    },
+    {
+      "id": "18.1",
+      "kind": "Proposition",
+      "section": 18,
+      "number": 1,
+      "start_line": 27772,
+      "start_page": 369,
+      "proof_complete_line": 28210,
+      "proof_complete_page": 375,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "18.2",
+      "kind": "Proposition",
+      "section": 18,
+      "number": 2,
+      "start_line": 28211,
+      "start_page": 375,
+      "proof_complete_line": 28350,
+      "proof_complete_page": 377,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "18.3",
+      "kind": "Remark",
+      "section": 18,
+      "number": 3,
+      "start_line": 28351,
+      "start_page": 377,
+      "proof_complete_line": 28397,
+      "proof_complete_page": 377,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.1",
+      "kind": "Set-up",
+      "section": 19,
+      "number": 1,
+      "start_line": 28398,
+      "start_page": 377,
+      "proof_complete_line": 28483,
+      "proof_complete_page": 378,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ric17"
+      ]
+    },
+    {
+      "id": "19.2",
+      "kind": "Lemma",
+      "section": 19,
+      "number": 2,
+      "start_line": 28484,
+      "start_page": 378,
+      "proof_complete_line": 28544,
+      "proof_complete_page": 379,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.3",
+      "kind": "Construction",
+      "section": 19,
+      "number": 3,
+      "start_line": 28545,
+      "start_page": 379,
+      "proof_complete_line": 28567,
+      "proof_complete_page": 379,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.4",
+      "kind": "Lemma",
+      "section": 19,
+      "number": 4,
+      "start_line": 28568,
+      "start_page": 379,
+      "proof_complete_line": 28615,
+      "proof_complete_page": 380,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.5",
+      "kind": "Construction",
+      "section": 19,
+      "number": 5,
+      "start_line": 28622,
+      "start_page": 380,
+      "proof_complete_line": 28640,
+      "proof_complete_page": 380,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "HR19"
+      ]
+    },
+    {
+      "id": "19.6",
+      "kind": "Lemma",
+      "section": 19,
+      "number": 6,
+      "start_line": 28641,
+      "start_page": 380,
+      "proof_complete_line": 28737,
+      "proof_complete_page": 382,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "CM93",
+        "Nit05"
+      ]
+    },
+    {
+      "id": "19.7",
+      "kind": "Construction",
+      "section": 19,
+      "number": 7,
+      "start_line": 28743,
+      "start_page": 382,
+      "proof_complete_line": 28793,
+      "proof_complete_page": 382,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.8",
+      "kind": "Lemma",
+      "section": 19,
+      "number": 8,
+      "start_line": 28794,
+      "start_page": 382,
+      "proof_complete_line": 28822,
+      "proof_complete_page": 383,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.9",
+      "kind": "Proposition",
+      "section": 19,
+      "number": 9,
+      "start_line": 28823,
+      "start_page": 383,
+      "proof_complete_line": 29065,
+      "proof_complete_page": 386,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.10",
+      "kind": "Construction",
+      "section": 19,
+      "number": 10,
+      "start_line": 29066,
+      "start_page": 386,
+      "proof_complete_line": 29113,
+      "proof_complete_page": 387,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Nit05"
+      ]
+    },
+    {
+      "id": "19.11",
+      "kind": "Proposition",
+      "section": 19,
+      "number": 11,
+      "start_line": 29114,
+      "start_page": 387,
+      "proof_complete_line": 29298,
+      "proof_complete_page": 389,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Bou05"
+      ]
+    },
+    {
+      "id": "19.12",
+      "kind": "Lemma",
+      "section": 19,
+      "number": 12,
+      "start_line": 29299,
+      "start_page": 389,
+      "proof_complete_line": 29415,
+      "proof_complete_page": 391,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.13",
+      "kind": "Proposition",
+      "section": 19,
+      "number": 13,
+      "start_line": 29416,
+      "start_page": 391,
+      "proof_complete_line": 29600,
+      "proof_complete_page": 393,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ste65"
+      ]
+    },
+    {
+      "id": "19.14",
+      "kind": "Proposition",
+      "section": 19,
+      "number": 14,
+      "start_line": 29601,
+      "start_page": 393,
+      "proof_complete_line": 29855,
+      "proof_complete_page": 397,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Mum70"
+      ]
+    },
+    {
+      "id": "19.15",
+      "kind": "Definition",
+      "section": 19,
+      "number": 15,
+      "start_line": 29869,
+      "start_page": 397,
+      "proof_complete_line": 29901,
+      "proof_complete_page": 397,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "19.16",
+      "kind": "Proposition",
+      "section": 19,
+      "number": 16,
+      "start_line": 29902,
+      "start_page": 397,
+      "proof_complete_line": 30097,
+      "proof_complete_page": 400,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "CTS79",
+        "DM82",
+        "GP26"
+      ]
+    },
+    {
+      "id": "20.1",
+      "kind": "Set-up",
+      "section": 20,
+      "number": 1,
+      "start_line": 30103,
+      "start_page": 400,
+      "proof_complete_line": 30181,
+      "proof_complete_page": 401,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20",
+        "BBD82",
+        "Bar24",
+        "Bei16",
+        "GR25",
+        "HR19"
+      ]
+    },
+    {
+      "id": "20.2",
+      "kind": "Proposition",
+      "section": 20,
+      "number": 2,
+      "start_line": 30182,
+      "start_page": 401,
+      "proof_complete_line": 30787,
+      "proof_complete_page": 409,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20",
+        "BBD82",
+        "Bar24",
+        "DK73",
+        "DM82",
+        "Del90",
+        "GR25",
+        "HS23",
+        "KS90",
+        "MS22",
+        "MV07",
+        "Rai25",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "20.3",
+      "kind": "Theorem",
+      "section": 20,
+      "number": 3,
+      "start_line": 30788,
+      "start_page": 409,
+      "proof_complete_line": 30876,
+      "proof_complete_page": 410,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ser56"
+      ]
+    },
+    {
+      "id": "21.1",
+      "kind": "Set-up",
+      "section": 21,
+      "number": 1,
+      "start_line": 30922,
+      "start_page": 411,
+      "proof_complete_line": 31036,
+      "proof_complete_page": 412,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "21.2",
+      "kind": "Lemma",
+      "section": 21,
+      "number": 2,
+      "start_line": 31037,
+      "start_page": 412,
+      "proof_complete_line": 31073,
+      "proof_complete_page": 413,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ste68"
+      ]
+    },
+    {
+      "id": "21.3",
+      "kind": "Proposition",
+      "section": 21,
+      "number": 3,
+      "start_line": 31083,
+      "start_page": 413,
+      "proof_complete_line": 31419,
+      "proof_complete_page": 417,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "21.4",
+        "21.5",
+        "21.6"
+      ],
+      "external_citations": []
+    },
+    {
+      "id": "21.4",
+      "kind": "Claim",
+      "section": 21,
+      "number": 4,
+      "start_line": 31228,
+      "start_page": 415,
+      "proof_complete_line": 31311,
+      "proof_complete_page": 416,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "CTS21"
+      ]
+    },
+    {
+      "id": "21.5",
+      "kind": "Claim",
+      "section": 21,
+      "number": 5,
+      "start_line": 31312,
+      "start_page": 416,
+      "proof_complete_line": 31355,
+      "proof_complete_page": 416,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "21.6",
+      "kind": "Claim",
+      "section": 21,
+      "number": 6,
+      "start_line": 31356,
+      "start_page": 416,
+      "proof_complete_line": 31377,
+      "proof_complete_page": 417,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "21.7",
+      "kind": "Set-up",
+      "section": 21,
+      "number": 7,
+      "start_line": 31420,
+      "start_page": 417,
+      "proof_complete_line": 31471,
+      "proof_complete_page": 418,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26c"
+      ]
+    },
+    {
+      "id": "21.8",
+      "kind": "Proposition",
+      "section": 21,
+      "number": 8,
+      "start_line": 31472,
+      "start_page": 418,
+      "proof_complete_line": 31626,
+      "proof_complete_page": 420,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ill05",
+        "Pri00",
+        "Sai04"
+      ]
+    },
+    {
+      "id": "21.9",
+      "kind": "Set-up",
+      "section": 21,
+      "number": 9,
+      "start_line": 31627,
+      "start_page": 420,
+      "proof_complete_line": 31670,
+      "proof_complete_page": 421,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26c"
+      ]
+    },
+    {
+      "id": "21.10",
+      "kind": "Lemma",
+      "section": 21,
+      "number": 10,
+      "start_line": 31671,
+      "start_page": 421,
+      "proof_complete_line": 31776,
+      "proof_complete_page": 422,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "21.11",
+      "kind": "Proposition",
+      "section": 21,
+      "number": 11,
+      "start_line": 31809,
+      "start_page": 422,
+      "proof_complete_line": 32162,
+      "proof_complete_page": 427,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AV02",
+        "DM69",
+        "Hu26c"
+      ]
+    },
+    {
+      "id": "21.12",
+      "kind": "Proposition",
+      "section": 21,
+      "number": 12,
+      "start_line": 32163,
+      "start_page": 427,
+      "proof_complete_line": 32369,
+      "proof_complete_page": 430,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "22.1",
+      "kind": "Lemma",
+      "section": 22,
+      "number": 1,
+      "start_line": 32383,
+      "start_page": 430,
+      "proof_complete_line": 32416,
+      "proof_complete_page": 430,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26c",
+        "Ser07"
+      ]
+    },
+    {
+      "id": "22.2",
+      "kind": "Set-up",
+      "section": 22,
+      "number": 2,
+      "start_line": 32417,
+      "start_page": 431,
+      "proof_complete_line": 32452,
+      "proof_complete_page": 431,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20"
+      ]
+    },
+    {
+      "id": "22.3",
+      "kind": "Lemma",
+      "section": 22,
+      "number": 3,
+      "start_line": 32453,
+      "start_page": 431,
+      "proof_complete_line": 32477,
+      "proof_complete_page": 431,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26c"
+      ]
+    },
+    {
+      "id": "22.4",
+      "kind": "Set-up",
+      "section": 22,
+      "number": 4,
+      "start_line": 32611,
+      "start_page": 433,
+      "proof_complete_line": 32644,
+      "proof_complete_page": 434,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "22.5",
+      "kind": "Proposition",
+      "section": 22,
+      "number": 5,
+      "start_line": 32645,
+      "start_page": 434,
+      "proof_complete_line": 33129,
+      "proof_complete_page": 440,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "BBD82",
+        "GR24a",
+        "GR25",
+        "KS90",
+        "MS22",
+        "Mas16",
+        "NT25"
+      ]
+    },
+    {
+      "id": "22.6",
+      "kind": "Definition-Lemma",
+      "section": 22,
+      "number": 6,
+      "start_line": 32678,
+      "start_page": 434,
+      "proof_complete_line": 32728,
+      "proof_complete_page": 435,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "22.7",
+      "kind": "Lemma",
+      "section": 22,
+      "number": 7,
+      "start_line": 32729,
+      "start_page": 435,
+      "proof_complete_line": 32792,
+      "proof_complete_page": 435,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "22.8",
+      "kind": "Set-up",
+      "section": 22,
+      "number": 8,
+      "start_line": 33131,
+      "start_page": 440,
+      "proof_complete_line": 33299,
+      "proof_complete_page": 442,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "DM82",
+        "GKRV22",
+        "HS23",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "22.9",
+      "kind": "Lemma",
+      "section": 22,
+      "number": 9,
+      "start_line": 33300,
+      "start_page": 442,
+      "proof_complete_line": 33876,
+      "proof_complete_page": 450,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20",
+        "BL95",
+        "Del90",
+        "GKRV22",
+        "HS23",
+        "Laf18",
+        "MV07",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "22.10",
+      "kind": "Proposition",
+      "section": 22,
+      "number": 10,
+      "start_line": 33879,
+      "start_page": 450,
+      "proof_complete_line": 34123,
+      "proof_complete_page": 453,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20",
+        "DF24",
+        "FR25",
+        "GKRV22",
+        "GR25"
+      ]
+    },
+    {
+      "id": "22.11",
+      "kind": "Lemma",
+      "section": 22,
+      "number": 11,
+      "start_line": 34126,
+      "start_page": 453,
+      "proof_complete_line": 34198,
+      "proof_complete_page": 454,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "AGK+20"
+      ]
+    },
+    {
+      "id": "22.12",
+      "kind": "Proposition",
+      "section": 22,
+      "number": 12,
+      "start_line": 34201,
+      "start_page": 454,
+      "proof_complete_line": 34313,
+      "proof_complete_page": 456,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "23.1",
+      "kind": "Set-up",
+      "section": 23,
+      "number": 1,
+      "start_line": 34327,
+      "start_page": 456,
+      "proof_complete_line": 34351,
+      "proof_complete_page": 456,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "23.2",
+      "kind": "Proposition",
+      "section": 23,
+      "number": 2,
+      "start_line": 34352,
+      "start_page": 456,
+      "proof_complete_line": 35097,
+      "proof_complete_page": 466,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "23.3",
+      "kind": "Proposition",
+      "section": 23,
+      "number": 3,
+      "start_line": 35098,
+      "start_page": 466,
+      "proof_complete_line": 35307,
+      "proof_complete_page": 469,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "KS90",
+        "MS22",
+        "NT25",
+        "Ric17"
+      ]
+    },
+    {
+      "id": "23.4",
+      "kind": "Proposition",
+      "section": 23,
+      "number": 4,
+      "start_line": 35308,
+      "start_page": 469,
+      "proof_complete_line": 35421,
+      "proof_complete_page": 470,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "24.1",
+      "kind": "Set-up",
+      "section": 24,
+      "number": 1,
+      "start_line": 35432,
+      "start_page": 471,
+      "proof_complete_line": 35550,
+      "proof_complete_page": 472,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Hu26c"
+      ]
+    },
+    {
+      "id": "24.2",
+      "kind": "Proposition",
+      "section": 24,
+      "number": 2,
+      "start_line": 35551,
+      "start_page": 472,
+      "proof_complete_line": 36138,
+      "proof_complete_page": 480,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "BL95",
+        "HS23",
+        "Hu26c",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "24.3",
+      "kind": "Proposition",
+      "section": 24,
+      "number": 3,
+      "start_line": 36145,
+      "start_page": 480,
+      "proof_complete_line": 36561,
+      "proof_complete_page": 485,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Ric19"
+      ]
+    },
+    {
+      "id": "24.4",
+      "kind": "Proposition",
+      "section": 24,
+      "number": 4,
+      "start_line": 36563,
+      "start_page": 486,
+      "proof_complete_line": 36624,
+      "proof_complete_page": 486,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "24.5",
+      "kind": "Definition",
+      "section": 24,
+      "number": 5,
+      "start_line": 36631,
+      "start_page": 486,
+      "proof_complete_line": 36746,
+      "proof_complete_page": 488,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Laf18"
+      ]
+    },
+    {
+      "id": "24.6",
+      "kind": "Proposition",
+      "section": 24,
+      "number": 6,
+      "start_line": 36747,
+      "start_page": 488,
+      "proof_complete_line": 37451,
+      "proof_complete_page": 497,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [
+        "24.7"
+      ],
+      "external_citations": [
+        "HS23",
+        "Laf18",
+        "MRR23",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "24.7",
+      "kind": "Claim",
+      "section": 24,
+      "number": 7,
+      "start_line": 36974,
+      "start_page": 491,
+      "proof_complete_line": 37240,
+      "proof_complete_page": 494,
+      "has_deferred_proof": true,
+      "deferred_proof_blocks": 1,
+      "nested_claims": [],
+      "external_citations": [
+        "DM82",
+        "Del90",
+        "HS23",
+        "Laf18",
+        "Zhu17a"
+      ]
+    },
+    {
+      "id": "25.1",
+      "kind": "Definition",
+      "section": 25,
+      "number": 1,
+      "start_line": 37461,
+      "start_page": 497,
+      "proof_complete_line": 37474,
+      "proof_complete_page": 498,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "25.2",
+      "kind": "Proposition",
+      "section": 25,
+      "number": 2,
+      "start_line": 37475,
+      "start_page": 498,
+      "proof_complete_line": 38766,
+      "proof_complete_page": 515,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "ARH21",
+        "Del80",
+        "GV25",
+        "Hu26c",
+        "LZ12",
+        "LZ22",
+        "Laf18",
+        "Var04",
+        "Xue20c"
+      ]
+    },
+    {
+      "id": "25.3",
+      "kind": "Lemma",
+      "section": 25,
+      "number": 3,
+      "start_line": 38774,
+      "start_page": 515,
+      "proof_complete_line": 39084,
+      "proof_complete_page": 519,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Del80",
+        "GL17",
+        "MW95",
+        "Xue20a",
+        "Xue20b"
+      ]
+    },
+    {
+      "id": "25.4",
+      "kind": "Proposition",
+      "section": 25,
+      "number": 4,
+      "start_line": 39085,
+      "start_page": 519,
+      "proof_complete_line": 39345,
+      "proof_complete_page": 522,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "DHKM24",
+        "Del80",
+        "GHSBP24",
+        "GL17",
+        "Heb23",
+        "Hum90",
+        "Kat81",
+        "Mor99"
+      ]
+    },
+    {
+      "id": "25.5",
+      "kind": "Example",
+      "section": 25,
+      "number": 5,
+      "start_line": 39348,
+      "start_page": 522,
+      "proof_complete_line": 39362,
+      "proof_complete_page": 523,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": [
+        "Cas80",
+        "Heb23",
+        "Kat81"
+      ]
+    },
+    {
+      "id": "25.6",
+      "kind": "Theorem",
+      "section": 25,
+      "number": 6,
+      "start_line": 39363,
+      "start_page": 523,
+      "proof_complete_line": 39402,
+      "proof_complete_page": 523,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    },
+    {
+      "id": "25.7",
+      "kind": "Theorem",
+      "section": 25,
+      "number": 7,
+      "start_line": 39403,
+      "start_page": 523,
+      "proof_complete_line": 39468,
+      "proof_complete_page": 524,
+      "has_deferred_proof": false,
+      "deferred_proof_blocks": 0,
+      "nested_claims": [],
+      "external_citations": []
+    }
+  ],
+  "edges": {
+    "1.1": [],
+    "1.2": [
+      "1.3",
+      "2.1",
+      "2.4",
+      "2.5",
+      "2.9"
+    ],
+    "1.3": [
+      "2.1",
+      "2.9",
+      "3.8",
+      "25.7"
+    ],
+    "2.1": [],
+    "2.2": [],
+    "2.3": [],
+    "2.4": [
+      "2.1",
+      "2.3"
+    ],
+    "2.5": [
+      "2.1"
+    ],
+    "2.6": [
+      "2.1",
+      "2.2"
+    ],
+    "2.7": [
+      "2.1"
+    ],
+    "2.8": [
+      "2.1"
+    ],
+    "2.9": [
+      "2.1",
+      "2.8"
+    ],
+    "3.1": [
+      "2.3"
+    ],
+    "3.2": [
+      "2.1",
+      "2.9"
+    ],
+    "3.3": [
+      "2.1",
+      "2.7",
+      "2.9",
+      "3.1",
+      "3.2",
+      "3.4",
+      "3.5",
+      "3.6"
+    ],
+    "3.4": [
+      "2.1",
+      "2.9"
+    ],
+    "3.5": [
+      "2.1",
+      "2.9",
+      "3.4"
+    ],
+    "3.6": [
+      "3.5"
+    ],
+    "3.7": [
+      "2.1",
+      "2.3",
+      "2.9",
+      "3.1"
+    ],
+    "3.8": [
+      "2.1",
+      "2.6",
+      "2.7",
+      "2.9",
+      "3.3",
+      "3.7"
+    ],
+    "4.1": [],
+    "4.2": [
+      "4.1"
+    ],
+    "4.3": [
+      "4.2"
+    ],
+    "4.4": [],
+    "4.5": [
+      "2.1",
+      "2.2",
+      "2.9",
+      "4.4"
+    ],
+    "4.6": [
+      "2.1",
+      "2.3",
+      "2.9"
+    ],
+    "4.7": [
+      "2.1",
+      "2.3",
+      "2.4",
+      "2.9",
+      "3.1",
+      "4.2",
+      "4.6"
+    ],
+    "5.1": [],
+    "5.2": [
+      "5.1"
+    ],
+    "5.3": [
+      "4.2",
+      "5.1",
+      "5.2"
+    ],
+    "5.4": [
+      "2.1",
+      "2.9",
+      "4.2",
+      "5.3"
+    ],
+    "5.5": [
+      "4.3",
+      "4.5",
+      "4.7",
+      "5.1",
+      "5.2",
+      "5.3",
+      "5.4"
+    ],
+    "5.6": [
+      "5.1",
+      "5.2"
+    ],
+    "5.7": [
+      "5.2",
+      "5.6"
+    ],
+    "5.8": [
+      "5.6"
+    ],
+    "5.9": [
+      "5.2",
+      "5.7",
+      "5.8"
+    ],
+    "5.10": [
+      "4.3",
+      "4.5",
+      "4.7",
+      "5.3",
+      "5.4",
+      "5.6",
+      "5.7",
+      "5.8",
+      "5.9"
+    ],
+    "6.1": [],
+    "6.2": [
+      "2.1",
+      "2.3",
+      "2.9",
+      "6.1",
+      "6.3"
+    ],
+    "6.3": [],
+    "6.4": [
+      "4.2",
+      "4.3",
+      "4.5",
+      "4.7",
+      "5.2",
+      "5.3",
+      "5.4",
+      "5.6",
+      "5.7",
+      "5.8",
+      "5.9",
+      "6.2",
+      "6.5"
+    ],
+    "6.5": [],
+    "6.6": [
+      "2.1",
+      "2.2",
+      "2.9",
+      "4.2",
+      "4.6",
+      "4.7",
+      "5.5",
+      "6.4",
+      "6.7"
+    ],
+    "6.7": [],
+    "7.1": [],
+    "7.2": [
+      "7.1"
+    ],
+    "7.3": [
+      "7.1"
+    ],
+    "7.4": [
+      "7.1",
+      "7.2",
+      "7.3"
+    ],
+    "7.5": [
+      "7.1",
+      "7.3",
+      "7.4"
+    ],
+    "7.6": [
+      "2.3",
+      "7.1"
+    ],
+    "8.1": [],
+    "8.2": [
+      "7.1",
+      "8.3"
+    ],
+    "8.3": [],
+    "8.4": [
+      "7.1"
+    ],
+    "8.5": [
+      "7.1",
+      "8.1",
+      "8.2",
+      "8.3",
+      "8.4"
+    ],
+    "8.6": [
+      "8.2",
+      "8.3",
+      "8.5"
+    ],
+    "8.7": [
+      "7.1",
+      "8.2"
+    ],
+    "8.8": [
+      "7.5",
+      "8.7"
+    ],
+    "8.9": [
+      "8.2",
+      "8.5",
+      "8.7",
+      "8.8"
+    ],
+    "9.1": [],
+    "9.2": [
+      "9.1"
+    ],
+    "9.3": [
+      "7.1",
+      "7.4",
+      "7.5",
+      "7.6",
+      "8.2",
+      "8.6",
+      "8.7",
+      "8.9"
+    ],
+    "9.4": [
+      "2.3",
+      "7.1",
+      "7.4",
+      "7.6",
+      "8.2",
+      "8.6",
+      "8.7",
+      "8.8",
+      "8.9",
+      "9.1",
+      "9.2",
+      "9.3",
+      "9.5"
+    ],
+    "9.5": [
+      "7.5",
+      "8.8"
+    ],
+    "9.6": [
+      "2.1",
+      "2.9",
+      "7.1"
+    ],
+    "9.7": [
+      "2.1",
+      "2.4",
+      "2.9",
+      "3.1",
+      "4.6",
+      "7.1",
+      "7.4",
+      "9.3",
+      "9.4",
+      "9.6"
+    ],
+    "9.8": [
+      "2.1",
+      "2.9",
+      "7.1",
+      "7.4",
+      "7.6"
+    ],
+    "9.9": [
+      "2.1",
+      "2.9",
+      "4.2",
+      "4.3",
+      "4.5",
+      "7.1",
+      "9.6",
+      "9.7",
+      "9.8"
+    ],
+    "10.1": [],
+    "10.2": [
+      "10.1"
+    ],
+    "10.3": [],
+    "10.4": [
+      "10.3"
+    ],
+    "10.5": [
+      "10.3",
+      "10.4"
+    ],
+    "10.6": [],
+    "10.7": [
+      "10.1",
+      "10.6"
+    ],
+    "10.8": [
+      "10.7"
+    ],
+    "10.9": [
+      "10.7",
+      "10.8"
+    ],
+    "10.10": [
+      "10.2",
+      "10.6",
+      "10.8"
+    ],
+    "10.11": [],
+    "10.12": [
+      "10.8",
+      "10.10",
+      "10.11"
+    ],
+    "10.13": [
+      "10.1",
+      "10.4",
+      "10.5",
+      "10.7",
+      "10.8",
+      "10.9",
+      "10.10",
+      "10.11",
+      "10.12",
+      "10.14"
+    ],
+    "10.14": [
+      "10.1",
+      "10.4",
+      "10.5",
+      "10.7",
+      "10.8",
+      "10.9",
+      "10.10",
+      "10.11",
+      "10.12"
+    ],
+    "11.1": [],
+    "11.2": [
+      "11.1"
+    ],
+    "11.3": [
+      "10.1",
+      "10.6",
+      "10.7",
+      "10.8",
+      "11.1",
+      "11.2"
+    ],
+    "12.1": [
+      "10.1",
+      "11.1"
+    ],
+    "12.2": [
+      "11.1",
+      "12.1"
+    ],
+    "12.3": [
+      "11.1",
+      "12.1",
+      "12.2"
+    ],
+    "12.4": [
+      "10.1",
+      "12.1"
+    ],
+    "12.5": [
+      "12.1",
+      "12.4"
+    ],
+    "12.6": [
+      "10.1",
+      "10.2",
+      "10.6",
+      "12.1",
+      "12.2",
+      "12.3"
+    ],
+    "12.7": [
+      "10.4",
+      "12.1",
+      "12.2",
+      "12.3",
+      "12.6"
+    ],
+    "12.8": [
+      "12.3",
+      "12.4",
+      "12.5",
+      "12.6",
+      "12.7"
+    ],
+    "12.9": [
+      "10.1",
+      "10.7",
+      "10.13",
+      "10.14",
+      "11.2",
+      "11.3",
+      "12.1",
+      "12.2",
+      "12.3",
+      "12.4",
+      "12.5",
+      "12.6",
+      "12.7",
+      "12.8"
+    ],
+    "13.1": [
+      "10.7"
+    ],
+    "13.2": [
+      "13.1"
+    ],
+    "13.3": [
+      "13.1"
+    ],
+    "13.4": [
+      "13.1",
+      "13.3",
+      "15.7"
+    ],
+    "14.1": [
+      "13.1"
+    ],
+    "14.2": [
+      "13.1",
+      "14.1"
+    ],
+    "14.3": [
+      "14.1"
+    ],
+    "14.4": [],
+    "14.5": [
+      "14.4"
+    ],
+    "14.6": [
+      "14.5"
+    ],
+    "14.7": [
+      "13.2",
+      "14.5",
+      "14.6"
+    ],
+    "14.8": [],
+    "14.9": [
+      "14.8"
+    ],
+    "14.10": [
+      "14.8"
+    ],
+    "14.11": [
+      "13.2",
+      "14.1",
+      "14.3",
+      "14.5",
+      "14.8"
+    ],
+    "14.12": [
+      "13.2",
+      "14.1",
+      "14.3",
+      "14.5",
+      "14.7",
+      "14.8",
+      "14.10",
+      "14.11"
+    ],
+    "14.13": [],
+    "14.14": [
+      "13.1",
+      "13.2",
+      "14.3",
+      "14.11",
+      "14.12",
+      "14.13"
+    ],
+    "15.1": [
+      "14.5",
+      "14.6"
+    ],
+    "15.2": [
+      "14.1",
+      "14.5",
+      "14.8",
+      "14.9",
+      "15.1"
+    ],
+    "15.3": [
+      "13.1",
+      "14.1",
+      "14.3",
+      "14.5",
+      "14.6",
+      "14.7",
+      "14.11",
+      "14.12",
+      "15.1",
+      "15.2",
+      "15.4",
+      "15.5",
+      "15.6"
+    ],
+    "15.4": [
+      "14.7"
+    ],
+    "15.5": [
+      "14.5",
+      "14.6",
+      "14.7",
+      "15.1",
+      "15.4"
+    ],
+    "15.6": [
+      "13.2",
+      "14.7",
+      "15.1",
+      "15.4",
+      "15.5"
+    ],
+    "15.7": [
+      "13.1",
+      "15.2"
+    ],
+    "15.8": [
+      "13.1",
+      "13.4",
+      "14.3",
+      "14.11",
+      "14.14",
+      "15.3",
+      "15.7"
+    ],
+    "15.9": [
+      "13.1",
+      "13.4"
+    ],
+    "15.10": [
+      "13.1",
+      "13.4",
+      "15.9"
+    ],
+    "15.11": [
+      "7.2",
+      "13.1",
+      "15.7"
+    ],
+    "15.12": [
+      "6.3",
+      "15.2",
+      "15.7",
+      "15.9",
+      "15.11"
+    ],
+    "15.13": [
+      "15.9",
+      "15.12"
+    ],
+    "15.14": [
+      "15.12",
+      "15.13"
+    ],
+    "15.15": [
+      "13.3",
+      "13.4",
+      "15.11",
+      "15.12"
+    ],
+    "15.16": [
+      "13.1",
+      "13.4",
+      "15.10",
+      "15.14",
+      "15.15"
+    ],
+    "15.17": [
+      "13.1",
+      "14.2",
+      "14.3",
+      "14.11",
+      "14.12",
+      "14.14",
+      "15.8",
+      "15.10",
+      "15.16"
+    ],
+    "16.1": [
+      "13.1",
+      "13.2"
+    ],
+    "16.2": [
+      "13.4",
+      "16.1"
+    ],
+    "16.3": [
+      "13.1",
+      "13.2",
+      "13.4",
+      "16.1",
+      "16.2",
+      "16.4"
+    ],
+    "16.4": [
+      "13.2",
+      "13.4"
+    ],
+    "16.5": [
+      "13.1",
+      "13.4",
+      "15.10",
+      "15.16"
+    ],
+    "16.6": [
+      "13.1",
+      "13.2",
+      "15.16",
+      "16.3",
+      "16.5"
+    ],
+    "16.7": [
+      "13.1",
+      "13.4",
+      "16.5",
+      "16.6",
+      "16.8",
+      "16.9"
+    ],
+    "16.8": [],
+    "16.9": [
+      "16.5"
+    ],
+    "17.1": [
+      "13.1",
+      "14.3",
+      "14.5"
+    ],
+    "17.2": [
+      "13.1"
+    ],
+    "17.3": [
+      "14.1",
+      "14.3",
+      "17.2"
+    ],
+    "17.4": [
+      "13.1",
+      "15.7"
+    ],
+    "17.5": [
+      "13.1",
+      "13.4",
+      "14.3",
+      "14.11",
+      "14.14",
+      "15.7",
+      "15.8",
+      "17.2",
+      "17.4"
+    ],
+    "17.6": [
+      "13.1",
+      "13.2",
+      "14.1",
+      "14.3",
+      "14.5",
+      "14.7",
+      "14.11",
+      "14.12",
+      "17.1"
+    ],
+    "17.7": [],
+    "17.8": [
+      "13.1",
+      "13.2",
+      "13.4",
+      "17.1",
+      "17.4",
+      "17.5"
+    ],
+    "17.9": [
+      "17.7",
+      "17.8"
+    ],
+    "17.10": [
+      "13.1",
+      "14.5",
+      "14.7",
+      "15.11",
+      "15.17",
+      "16.6",
+      "16.7",
+      "17.2",
+      "17.3",
+      "17.4",
+      "17.5",
+      "17.6",
+      "17.7",
+      "17.8",
+      "17.9"
+    ],
+    "18.1": [
+      "13.1",
+      "14.1",
+      "14.2",
+      "14.3",
+      "14.5",
+      "14.7",
+      "14.11",
+      "14.12",
+      "15.3",
+      "15.5",
+      "15.7",
+      "15.8",
+      "15.17",
+      "16.5",
+      "17.1",
+      "17.6",
+      "17.8"
+    ],
+    "18.2": [
+      "13.1",
+      "15.7",
+      "15.10",
+      "16.5",
+      "16.6",
+      "17.1",
+      "17.8",
+      "18.1"
+    ],
+    "18.3": [
+      "18.2"
+    ],
+    "19.1": [
+      "13.1",
+      "14.1"
+    ],
+    "19.2": [
+      "19.1"
+    ],
+    "19.3": [
+      "19.1"
+    ],
+    "19.4": [
+      "19.1",
+      "19.2",
+      "19.3"
+    ],
+    "19.5": [
+      "13.1",
+      "19.1"
+    ],
+    "19.6": [
+      "19.2",
+      "19.3",
+      "19.4",
+      "19.5"
+    ],
+    "19.7": [
+      "19.1",
+      "19.5"
+    ],
+    "19.8": [
+      "14.1",
+      "14.3",
+      "19.7"
+    ],
+    "19.9": [
+      "19.1",
+      "19.3",
+      "19.4",
+      "19.7"
+    ],
+    "19.10": [
+      "19.6",
+      "19.7",
+      "19.9"
+    ],
+    "19.11": [
+      "14.1",
+      "19.6",
+      "19.10"
+    ],
+    "19.12": [
+      "19.1"
+    ],
+    "19.13": [
+      "19.1",
+      "19.2",
+      "19.3",
+      "19.4",
+      "19.6",
+      "19.9",
+      "19.12"
+    ],
+    "19.14": [
+      "19.1",
+      "19.2",
+      "19.6",
+      "19.9",
+      "19.10",
+      "19.11",
+      "19.13"
+    ],
+    "19.15": [
+      "14.2",
+      "14.3",
+      "14.12",
+      "15.3",
+      "15.8",
+      "15.17",
+      "18.1",
+      "19.1"
+    ],
+    "19.16": [
+      "14.2",
+      "14.3",
+      "14.12",
+      "17.6",
+      "18.2",
+      "19.1",
+      "19.6",
+      "19.7",
+      "19.8",
+      "19.11",
+      "19.14",
+      "19.15"
+    ],
+    "20.1": [
+      "13.1",
+      "13.2"
+    ],
+    "20.2": [
+      "13.1",
+      "13.2",
+      "13.4",
+      "20.1"
+    ],
+    "20.3": [
+      "13.1",
+      "15.17",
+      "16.6",
+      "17.10",
+      "19.15",
+      "19.16",
+      "20.1",
+      "20.2"
+    ],
+    "21.1": [
+      "2.1",
+      "2.9",
+      "11.1",
+      "12.1",
+      "12.2",
+      "12.3",
+      "12.4",
+      "12.5"
+    ],
+    "21.2": [
+      "21.1"
+    ],
+    "21.3": [
+      "21.4",
+      "21.5",
+      "21.6"
+    ],
+    "21.4": [],
+    "21.5": [
+      "21.4"
+    ],
+    "21.6": [
+      "21.5"
+    ],
+    "21.7": [
+      "21.1"
+    ],
+    "21.8": [
+      "21.1",
+      "21.3"
+    ],
+    "21.9": [
+      "21.1",
+      "21.7",
+      "21.8"
+    ],
+    "21.10": [
+      "21.9"
+    ],
+    "21.11": [
+      "21.7",
+      "21.8",
+      "21.9",
+      "21.10"
+    ],
+    "21.12": [
+      "2.1",
+      "2.2",
+      "2.9",
+      "4.1",
+      "4.5",
+      "12.1",
+      "12.2",
+      "21.1",
+      "21.2",
+      "21.7",
+      "21.8",
+      "21.11"
+    ],
+    "22.1": [
+      "21.12"
+    ],
+    "22.2": [
+      "21.1",
+      "21.12",
+      "22.1"
+    ],
+    "22.3": [
+      "22.2"
+    ],
+    "22.4": [
+      "12.3",
+      "12.4",
+      "21.1"
+    ],
+    "22.5": [
+      "12.5",
+      "12.6",
+      "13.2",
+      "20.2",
+      "22.4",
+      "22.6",
+      "22.7",
+      "22.8",
+      "23.3"
+    ],
+    "22.6": [
+      "12.3",
+      "22.4"
+    ],
+    "22.7": [
+      "12.4",
+      "12.5"
+    ],
+    "22.8": [
+      "21.1"
+    ],
+    "22.9": [
+      "20.1",
+      "22.8"
+    ],
+    "22.10": [
+      "21.1",
+      "21.12",
+      "22.1",
+      "22.2",
+      "22.3",
+      "22.4",
+      "22.5",
+      "22.9"
+    ],
+    "22.11": [
+      "2.2",
+      "21.12",
+      "22.2",
+      "22.3",
+      "22.10"
+    ],
+    "22.12": [
+      "21.1",
+      "21.12",
+      "22.1",
+      "22.2",
+      "22.3",
+      "22.10",
+      "22.11"
+    ],
+    "23.1": [
+      "11.1",
+      "13.1",
+      "22.8"
+    ],
+    "23.2": [
+      "11.1",
+      "13.1",
+      "13.2",
+      "13.4",
+      "20.1",
+      "20.2",
+      "20.3",
+      "22.9",
+      "23.1"
+    ],
+    "23.3": [
+      "11.1",
+      "12.1",
+      "12.3",
+      "12.4",
+      "12.6",
+      "13.1",
+      "13.2",
+      "20.1",
+      "20.2",
+      "22.7",
+      "23.1"
+    ],
+    "23.4": [
+      "11.1",
+      "12.3",
+      "13.1",
+      "20.3",
+      "21.1",
+      "21.12",
+      "22.1",
+      "22.9",
+      "23.1",
+      "23.2",
+      "23.3"
+    ],
+    "24.1": [
+      "12.1",
+      "12.2",
+      "21.1",
+      "21.12",
+      "22.1",
+      "22.2",
+      "22.8",
+      "22.9"
+    ],
+    "24.2": [
+      "10.1",
+      "10.8",
+      "10.10",
+      "10.14",
+      "12.6",
+      "12.9",
+      "21.12",
+      "22.8",
+      "22.9",
+      "24.1"
+    ],
+    "24.3": [
+      "12.2",
+      "12.3",
+      "12.4",
+      "12.5",
+      "21.1",
+      "21.12",
+      "24.1"
+    ],
+    "24.4": [
+      "12.1",
+      "12.3",
+      "12.9",
+      "21.1",
+      "21.12",
+      "22.2",
+      "22.10",
+      "22.12",
+      "23.4",
+      "24.1",
+      "24.2",
+      "24.3"
+    ],
+    "24.5": [
+      "21.1",
+      "24.1"
+    ],
+    "24.6": [
+      "12.1",
+      "12.2",
+      "12.3",
+      "12.5",
+      "21.1",
+      "21.12",
+      "22.1",
+      "22.8",
+      "22.9",
+      "24.1",
+      "24.4",
+      "24.5",
+      "24.7"
+    ],
+    "24.7": [
+      "21.1",
+      "22.8",
+      "22.9",
+      "24.1"
+    ],
+    "25.1": [],
+    "25.2": [
+      "2.1",
+      "2.8",
+      "2.9",
+      "4.7",
+      "24.5",
+      "25.1"
+    ],
+    "25.3": [
+      "2.1",
+      "2.3",
+      "2.9"
+    ],
+    "25.4": [
+      "2.1",
+      "2.2",
+      "2.9",
+      "25.1",
+      "25.3"
+    ],
+    "25.5": [],
+    "25.6": [
+      "2.1",
+      "2.9",
+      "21.1",
+      "21.12",
+      "24.1",
+      "24.4",
+      "24.6",
+      "25.2",
+      "25.4"
+    ],
+    "25.7": [
+      "2.1",
+      "2.9",
+      "5.5",
+      "5.10",
+      "6.4",
+      "6.6",
+      "9.9",
+      "25.6"
+    ]
+  }
+}

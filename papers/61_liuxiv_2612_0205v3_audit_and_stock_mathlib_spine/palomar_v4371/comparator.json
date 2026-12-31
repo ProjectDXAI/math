@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LiuV3Spine.part1_global_reduction_and_lemma2_8_central_invariants",
+    "LiuV3Spine.prop9_8_lomeli_free_unitary_and_hilbert90",
+    "LiuV3Spine.prop25_4_p1_poincare_and_highest_root_fourier",
+    "LiuV3Spine.prop14_14_nakayama_and_prop25_2_excursion_kernel",
+    "LiuV3Spine.thm25_7_quasisplit_simply_connected_dispatch"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
