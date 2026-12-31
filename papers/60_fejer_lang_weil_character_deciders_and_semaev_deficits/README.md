@@ -1,6 +1,7 @@
 # Paper LX: Zero-log N Fejer-Smoothed Lang-Sheaf Weil-II Obstructions, Non-Symmetric Character-Decider Fourier Influence Lower Bounds, and Multi-Summand Semaev-Coppersmith Lattice Deficits
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.13576`](https://hexagonmath.org/abs/2612.13576)
 - **Files:** `main.tex`, `main.pdf`, `references.bib`, `main.bbl`
 - **Pure-Stdlib 90-Digit Python Verifier:** `../../verifiers/verify_fejer_lang_weil_character_deciders.py` (receipt: `../../verifiers/fejer_lang_weil_character_deciders_receipt.json`, `11.89s` under `python3 -O`)
 - **5-Checker Lean 4.37.1 Bundle:** `../../lean_bundle/fejer_lang_weil_character_deciders/` (3 standalone zero-import leaves, 15 exported theorems, 544 active lines, max leaf 221 lines, literal `[]` axioms across `lean 4.37.1`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, and `nanoda_bin`, plus planted-fault rejection via `../../verifiers/verify_multikernel.py --filter fejer_lang_weil_character_deciders`)

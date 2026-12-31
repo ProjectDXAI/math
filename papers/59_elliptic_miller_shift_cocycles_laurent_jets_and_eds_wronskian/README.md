@@ -1,6 +1,7 @@
 # Paper LIX: Order-1 Elliptic Miller Shift-Cocycles, Normalized Order-4 Invariant Laurent Jets, Multiplicative Antidifferentiation, and Exact Ward-Stange Wronskian Identities
 
 - **Author:** T.J. Barton (DX Research Group, DXRG Inc., ORCID `0009-0002-1182-9992`)
+- **HexagonMath:** [`hexagon:2612.13577`](https://hexagonmath.org/abs/2612.13577)
 - **Files:** `main.tex`, `main.pdf`, `references.bib`, `main.bbl`
 - **Pure-Stdlib Python Verifier:** `../../verifiers/verify_elliptic_miller_shift_cocycles.py` (receipt: `../../verifiers/elliptic_miller_shift_cocycles_receipt.json`, `16.66s` under `python3 -O`)
 - **5-Checker Lean 4.37.1 Bundle:** `../../lean_bundle/elliptic_miller_shift_cocycles/` (3 standalone zero-import leaves, 16 exported theorems, 544 active lines, max leaf 240 lines, literal `[]` axioms across `lean 4.37.1`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, and `nanoda_bin`, plus planted-fault rejection via `../../verifiers/verify_multikernel.py --filter elliptic_miller_shift_cocycles`)
