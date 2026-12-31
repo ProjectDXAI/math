@@ -1,0 +1,31 @@
+name: Palomar Mechanical Preflight
+
+on:
+  push:
+    branches:
+      - palomar
+      - "palomar-*"
+  workflow_dispatch:
+
+jobs:
+  preflight-border-vp:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: dxrgfront1vp
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"border_vp","comparator_config_path":"border_vp/comparator.json","formalization_metadata_path":"border_vp/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-stock-langlands:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: dxrgfront2ll
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"stock_langlands","comparator_config_path":"stock_langlands/comparator.json","formalization_metadata_path":"stock_langlands/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
