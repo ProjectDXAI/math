@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains the companion manuscript (`main.tex`, `main.pdf`), bibliography (`references.bib`), and stock-Mathlib `Lean v4.37.1` formalization (`palomar_v4371/`) for Paper LXI, auditing Jihao Liu's 531-page Version 3 manuscript *Global Langlands reciprocity and functoriality over function fields* (`liuxiv:2612.0205v3`, posted December 31, 2026; SHA-256 `87cedf3c51e4ff7a4fd5b3f6b5bd4d86bf2c9b7deb8fc5a511b59c87b304570b`).
+This directory contains the companion manuscript (`main.tex`, `main.pdf`; Hexagon identifier `hexagon:2612.13597`, https://hexagonmath.org/abs/2612.13597), bibliography (`references.bib`), stock-Mathlib `Lean v4.37.1` formalization (`palomar_v4371/`), and standalone `.ndjson.zst` multi-kernel export cones (https://github.com/ProjectDXAI/math/releases/tag/liuxiv-2612-0205v3-spine-20261231) for Paper LXI, auditing Jihao Liu's 531-page Version 3 manuscript *Global Langlands reciprocity and functoriality over function fields* (`liuxiv:2612.0205v3`, posted December 31, 2026; SHA-256 `87cedf3c51e4ff7a4fd5b3f6b5bd4d86bf2c9b7deb8fc5a511b59c87b304570b`).
 
 All mathematical credit for `Theorems 1.2 and 1.3` and the internal repairs audited here belongs to Jihao Liu and the authors of the foundational works cited in `liuxiv:2612.0205v3`.
 
