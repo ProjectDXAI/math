@@ -74,6 +74,8 @@ LEAN_PATTERNS = [
     "lean_bundle/gln_rh_cone_and_arena_capacity/*.lean",
     "lean_bundle/con_ron_31bit_tannakian_and_exceptional_langlands/*.lean",
     "lean_bundle/cross_repo_d13f23b7_c4_hodge_and_permanent_abp/*.lean",
+    "lean_bundle/split_reductive_langlands_dicyclic_and_residual/*.lean",
+    "lean_bundle/superpolynomial_border_permanent_and_jets/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references

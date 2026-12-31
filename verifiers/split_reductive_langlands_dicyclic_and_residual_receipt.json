@@ -1,0 +1,46 @@
+{
+  "paper_slug": "split_reductive_langlands_dicyclic_and_residual",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "gln_3kernel_cone": {
+    "status": "ALL_3_EXTERNAL_KERNELS_VERIFIED",
+    "artifact": "Front1GlnSolution.ndjson.zst",
+    "declarations_checked": 102871,
+    "ndjson_bytes": 1088022117,
+    "zst_bytes": 140882319,
+    "zst_sha256": "64476eb53e369b485659302d9b8487a12383dbe14e3dbd23824fe6d9a38636b7",
+    "theorems": [
+      "ArthurParameters.SplitReductiveGlobal.free_action_of_trivial_arch",
+      "ArthurParameters.SplitReductiveGlobal.placesProd_smul_eq",
+      "ArthurParameters.SplitReductiveGlobal.multiplace_rokhlin_slice",
+      "ArthurParameters.SplitReductiveGlobal.globalSmoothDiscrete_occurs",
+      "ArthurParameters.SplitReductiveGlobal.globalSmoothDiscrete_countable_thin",
+      "ArthurParameters.SplitReductiveGlobal.globalSmoothDiscrete_trivial_nonvacuous",
+      "ArthurParameters.SplitReductiveGlobal.globalSmoothDiscrete_prime_cyclic_base_change",
+      "ArthurParameters.SplitReductiveGlobal.split_multiplace_central_and_cover_transfer"
+    ]
+  },
+  "dual_compare_cone": {
+    "status": "ALL_3_KERNELS_AND_NEGATIVE_CONTROLS_PASSED",
+    "challenge_artifact": "SplitReductiveDualChallenge.ndjson.zst",
+    "solution_artifact": "SplitReductiveDualSolution.ndjson.zst",
+    "challenge_declarations": 9681,
+    "solution_declarations": 16124,
+    "challenge_zst_bytes": 5765575,
+    "solution_zst_bytes": 9998116,
+    "challenge_zst_sha256": "ba9d447b2816c6826b09533ec3ac5f66ed85325bb64bfb7a36357844979fc790",
+    "solution_zst_sha256": "60801fbd5b21b02c582b49ecdd9f73cc031ab604c9fc003226e7329e45a0f9f4",
+    "theorems": [
+      "SplitReductiveDual.cubic229_irreducible_and_prime_disc",
+      "SplitReductiveDual.dicyclic12_local_gl_transfer_and_global_obstruction",
+      "SplitReductiveDual.universal_marked_presentation_unimodular_equivalence",
+      "SplitReductiveDual.freudenthal_casimir_zero_weight_rigidity"
+    ],
+    "negative_control_exit_codes": {
+      "con_leche": 1,
+      "con_ron": 1
+    }
+  },
+  "zero_import_lean4371_modules": 22,
+  "exceptional_residual_patterns_certified": 126
+}

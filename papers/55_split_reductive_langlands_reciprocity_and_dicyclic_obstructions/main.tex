@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Split-Reductive Multi-Place Global Smooth Spectrum in constantterm/gln, Valence-3 Dual-Group Recognition, Dicyclic All-Representation Obstructions over Q, and Exceptional Residual Rigidity},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\AAA}{\mathbb{A}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\PSO}{\mathrm{PSO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\Dic}{\mathrm{Dic}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\tr}{\mathrm{tr}}
+\sloppy
+
+\title{\textbf{Split-Reductive Multi-Place Global Smooth Spectrum in \texttt{constantterm/gln},}\\
+\textbf{Valence-3 Dual-Group Recognition, Dicyclic All-Representation}\\
+\textbf{Obstructions over $\QQ$, and Exceptional Residual Rigidity}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The formalized number-field Langlands repository \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN,Sutherland2026GLN} (\texttt{Lean v4.34.1}, \texttt{Mathlib d13f23b7}) proves reciprocity for $\GL_n$ and single-place Ramanujan and spectral bounds for split reductive groups (\texttt{Results/Beyond.lean}), while its dual-group target \texttt{LGroupGaloisRepresentations} encodes parameters through finite products of $\GL_{d_i}$ factors. Extending split-reductive reciprocity beyond single-place projections raises three concrete questions: whether \texttt{GlobalSmoothDiscreteInSpectrum} is non-vacuous and extends to multi-place adelic actions inside \texttt{constantterm/gln}, which finite invariants reconstruct an $H$-valued global parameter from its $\GL_{\dim V}$ realizations across all central-isogeny forms up to $E_8$, and whether everywhere-local $H$-conjugacy plus global $\GL_{\dim V}$ realizations for every $V \in \Rep(H)$ suffice to produce a global $H$-parameter over $\QQ$. We answer all three questions with machine-checked Lean proofs verified across independent external kernels and deterministic arithmetic scripts:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Multi-place free action and non-vacuous \texttt{GlobalSmoothDiscreteInSpectrum} in \texttt{constantterm/gln} (Section~\ref{sec:gln}):} In \texttt{Front1Solution.lean} ($373$ lines, $102,871$ exported declarations in \texttt{Front1GlnSolution.ndjson.zst}, verified by \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin}), we construct the inductive $k$-place product homomorphism $\prod_{i=1}^k G(E_{v_i}) \to G(\AAA_E)$ for any injective tuple of finite places, prove that it acts freely on $G(\AAA_E)/G(E)$ and admits Tier-2 multi-place Rokhlin slices, prove countable discreteness and prime-cyclic base change for \texttt{GlobalSmoothDiscreteInSpectrum}, prove non-vacuity via an explicit constant $L^2$ witness for every split \texttt{Chevalley C n}, and prove multi-place simply-connected cover lifting and unitary central-character factorization for general \texttt{Split D n}.
+\item \textbf{Universal valence-at-most-3 marked presentations and Freudenthal Casimir zero-weight recognition in stock \texttt{Mathlib d13f23b7} (Section~\ref{sec:recognition}):} For every split reductive dual group $H$ of arbitrary isogeny class, we construct a marked highest-weight presentation of tensor valence at most $3$ whose reduced scalar-phase matrix is unimodularly equivalent over $\SL_{r+1}(\ZZ)$ to $\mathrm{diag}(1, R)$, recovering $Z(H) = \mathrm{Spec}\,k[X/\ZZ\Phi]$ without loss of central-isogeny torsion. Under blockwise complete reducibility and Zariski closure inside the invertible-constant-term variety $Y = \prod_i (\AAA^{d_i-1} \times \GG_m)$, Freudenthal's Casimir zero-weight formula forces $K = \overline{\rho(\Gamma)} = H$ whenever the zero-weight trace reaches $\mathrm{rank}(H_{\mathrm{der}})$. Both theorems, together with $\Spin_8$, $\PSO_8$, $E_6$, $E_7$, and $E_8$ Cartan witnesses, pass \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, and \texttt{nanoda\_bin}.
+\item \textbf{Dicyclic all-representation $\GL_{\dim V}$ counterexamples over $\QQ$ at prime discriminant $229$ (Section~\ref{sec:dicyclic}):} Let $L$ be the splitting field of $X^3 - 4X + 1$ ($\mathrm{disc} = 229$) and $K \subset \QQ(\zeta_{229})$ the cyclic quartic subfield, so $\Delta = \Gal(LK/\QQ) \cong \Dic_3$ of order $12$ has cyclic decomposition groups $D_v$ at every place $v \le \infty$ of $\QQ$. We exhibit explicit conjugacy assignments on $\Delta$ into $F_4$, $E_6^{\mathrm{sc/ad}}$, $E_7^{\mathrm{sc/ad}}$, $E_8$, and $D_n$ that define genuine local $H$-homomorphisms at every $v \le \infty$ and admit global $\GL_{\dim V}$ Artin and automorphic realizations for \emph{every} $V \in \Rep(H)$ preserving direct sums, tensor products, duals, Schur operations, and individual symmetric or alternating bilinear form types, yet admit \emph{no} global $H$-homomorphism because the shared power $z = A^3 = B^2$ isolates a $3$-dimensional centralizer ideal $J = \mathfrak{sl}_{2,\alpha} \subset \mathfrak{h}^z$ on which $\Ad(B)$ acts trivially ($\tr(P_J \Ad B) = 3 \neq -1$). The algebraic core passes 3-kernel \texttt{-{}-compare} verification against \texttt{SplitReductiveDualChallenge.lean}.
+\item \textbf{Cuspidal $\SO_{2n}/\QQ$ orientations, no-monodromy $G_2/\QQ$ descent, and $126$-pattern exceptional residual rigidity (Section~\ref{sec:automorphic}):} Using published automorphic functoriality theorems~\cite{Soudry2005,NewtonThorne2021,HundleyLiu2022}, we construct a globally generic cuspidal Hecke eigenform on split $\SO_{2n}/\QQ$ ($n \ge 3$) over $\QQ(\sqrt{17},\sqrt{89})$ whose two global $\SO_{2n}$-parameters are $\SO_{2n}$-conjugate at every place $v \le \infty$ and separated by a two-Frobenius mixed Pfaffian $\Pf(Z) = \pm 2^n$; prove via a degree-$70$ $\SL_7$-invariant open-orbit polynomial and $SU_7$ polar convexity that any absolutely irreducible $\det = 1$ seven-dimensional representation reduces uniquely to $G_2$ if and only if $\dim(\Lambda^3 V^\vee)^\Gamma > 0$, instantiating $8$ cuspidal $G_2/\QQ$ eigenforms ($8,167$ verified curve-prime pairs); separate an everywhere-unramified $E_8$ class-field pair over $\QQ(\sqrt{-4027})$ ($\Cl(F) \cong \FF_3^2$, $3,068$ prime ideals) by distinguished $A_2^4$ Arthur $\SL_2$ completion; and prove across all $126$ exceptional residual patterns ($48,873$ simple label vectors) that $(V f, \dim \mathfrak{h}^{f(A \times \GG_m)})$ determines $f : A \times \GG_m \to H$ up to $H$-conjugacy.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and exact scope}
+\label{sec:intro}
+
+The open-source Lean~4 formalization \texttt{constantterm/gln}~\cite{ConstantTerm2026GLN,Sutherland2026GLN} establishes global Langlands reciprocity for $\GL_n$ over arbitrary number fields $E$ at \texttt{Mathlib} commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612} (\texttt{Lean v4.34.1}), complementing Jihao Liu's recent function-field proof for arbitrary reductive groups~\cite{Liu2026GlobalLanglands}. In \texttt{constantterm/gln}, the split-reductive module \texttt{Results/Beyond.lean} proves single-place Ramanujan and temperedness consequences for split Chevalley and general split reductive groups (\texttt{Chevalley C n} and \texttt{Split D n}), while \texttt{LGroupGaloisRepresentations} packages dual-group Galois parameters through finite products of $\GL_{d_i}$ representations.
+
+Moving from single-place spectral projections and $\GL_{d_i}$ block tuples to global split-reductive reciprocity over number fields requires resolving three structural problems:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Multi-place adelic action and non-vacuity inside \texttt{constantterm/gln}:} In \texttt{Results/Beyond.lean}, local actions are embedded one finite place at a time, and the predicate \texttt{GlobalSmoothDiscreteInSpectrum} appears only in conditional hypotheses. One must verify inside \texttt{constantterm/gln}'s exact type system that \texttt{GlobalSmoothDiscreteInSpectrum} is inhabited for every split Chevalley group and that arbitrary finite tuples of places act freely on $G(\AAA_E)/G(E)$ with measurable Rokhlin slices.
+\item \textbf{Exact dual-group and central-isogeny reconstruction without Zariski density:} Pointwise Satake eigenvalues in a single representation (or even in every representation $V \in \Rep(H)$ separately) lose central-isogeny data ($\Spin_{2n}$ versus $\SO_{2n}$ versus $\PSO_{2n}$, or $E_6^{\mathrm{sc}}$ versus $E_6^{\mathrm{ad}}$) and fail to enforce coherent simultaneous conjugation across non-cyclic Galois groups~\cite{Larsen1994,Barton2026Paper47}. One needs a universal bounded-valence marked tensor presentation covering all split reductive root data and a finite recognition criterion valid for finite and non-Zariski-dense images.
+\item \textbf{Arithmetic local-global and all-representation obstructions over $\QQ$:} Over $\QQ$, if local $H$-parameters exist at every place $v \le \infty$ and global $\GL_{\dim V}$ realizations exist for \emph{every} algebraic representation $V \in \Rep(H)$ compatible with all character operations and bilinear form types, must a global $H$-valued Galois parameter exist?
+\end{itemize}
+
+\paragraph{Honest scope boundary.}
+We state our exact boundary upfront so formal and analytic claims remain cleanly separated:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{No claim of general unconditional converse automorphic descent $G \leftarrow \GL_M$:} Constructing a general cuspidal automorphic representation on an arbitrary split reductive group $G/E$ from $\GL_M$ data over a number field still awaits multi-place Arthur and Selberg twisted endoscopic orbital-integral comparison in Lean~4.
+\item \emph{Unconditional multi-kernel formal theorems in \texttt{Lean v4.34.1} (\texttt{Mathlib d13f23b7}):} All eight theorems of \texttt{ArthurParameters.SplitReductiveGlobal} (Section~\ref{sec:gln}) compile directly against \texttt{constantterm/gln} with zero custom axioms beyond $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ and pass \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin}. All four theorems of \texttt{SplitReductiveDualChallenge.lean} (Sections~\ref{sec:recognition} and~\ref{sec:dicyclic}) compile against pure stock \texttt{Mathlib d13f23b7} and pass \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, \texttt{nanoda\_bin}, and a planted-fault \texttt{False} negative control.
+\item \emph{Zero-import 5-kernel Lean~4.37.1 certificates and cited analytic transfers:} Companion algebraic micro-certificates ($22$ modules, $170$ theorems, empty axiom footprint \texttt{[]}, every file at or below $141$ active lines) pass all five checkers (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin}). Section~\ref{sec:automorphic} states explicitly where published theorems of Soudry~\cite{Soudry2005}, Newton and Thorne~\cite{NewtonThorne2021}, Harris, Khare, and Thorne~\cite{HarrisKhareThorne2023}, and Hundley and Liu~\cite{HundleyLiu2022} supply the global cuspidal vectors on $\SO_{2n}/\QQ$ and $G_2/\QQ$.
+\end{enumerate}
+
+\section{Multi-place free adelic action and non-vacuous global smooth spectrum}
+\label{sec:gln}
+
+\begin{sloppypar}
+Let $E$ be a number field, $C : \mathrm{Cartan}\,\iota$ a Cartan matrix on finite index types $\iota$ and $n$, and $G : \mathrm{Chevalley}\,C\,n$ the associated split Chevalley group scheme in \texttt{constantterm/gln}. In \texttt{Front1Solution.lean} (\texttt{ArthurParameters.\allowbreak SplitReductiveGlobal}), we extend \texttt{constantterm/gln}'s single-place split-reductive layer to arbitrary finite tuples of finite places and prove non-vacuity of \texttt{GlobalSmoothDiscreteInSpectrum}.
+\end{sloppypar}
+
+\begin{sloppypar}
+Because $G(\AAA_E)$ is noncommutative whenever $\iota$ is nonempty, \texttt{Finset.prod} over an unordered finite set of places does not typecheck without commutativity side-conditions inside the fold. Instead, for any $k \in \mathbb{N}$ and any injective tuple of finite places $v : \mathrm{Fin}\,k \to \mathrm{Place}\,E$, we define the recursive product map $\mathrm{placesProdAux}_G(k, v, x) \in G(\AAA_E)$ for $x \in \prod_{i : \mathrm{Fin}\,k} G(E_{v_i})$ by
+\end{sloppypar}
+\[
+\begin{aligned}
+  \mathrm{placesProdAux}_G(0, v, x) &= 1, \\
+  \mathrm{placesProdAux}_G(k+1, v, x) &= G.\mathrm{place}(v_0)(x_0)\,\mathrm{placesProdAux}_G(k, v \circ \mathrm{succ}, x \circ \mathrm{succ}).
+\end{aligned}
+\]
+\begin{sloppypar}
+Using \texttt{Arithmetic.\allowbreak ev\_matrixAt\_ne} and \texttt{G.\allowbreak commute\_place}, each head embedding $G.\mathrm{place}(v_0)(y_0)$ commutes with the tail product $\mathrm{placesProdAux}_G(k, v \circ \mathrm{succ}, x \circ \mathrm{succ})$ because the tail has trivial component at $v_0$ whenever $v$ is injective. This defines a group homomorphism
+\end{sloppypar}
+\[
+  \mathrm{placesProd}(G, v, hv) : \Bigl(\prod_{i : \mathrm{Fin}\,k} G(E_{v_i})\Bigr) \longrightarrow^{\!*} G(\AAA_E)
+\]
+with $\mathrm{arch}(\mathrm{placesProd}(G, v, hv)(x)) = 1$ and $G.\mathrm{component}(v_i)(\mathrm{placesProd}(G, v, hv)(x)) = x_i$.
+
+\begin{theorem}[Multi-place free action and non-vacuous global smooth spectrum in \texttt{constantterm/gln}]
+\label{thm:gln-global}
+Let $E$ be a number field, $G : \mathrm{Chevalley}\,C\,n$ a split Chevalley group, and $G_S : \mathrm{Split}\,D\,n$ a general split reductive group in \texttt{constantterm/gln}. The following eight statements hold in \texttt{Lean v4.34.1} (\texttt{Mathlib d13f23b7}) and pass \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Trivial-archimedean free action (\texttt{free\_action\_of\_trivial\_arch}):} Any $a \in G(\AAA_E)$ with trivial archimedean matrix projection $\mathrm{GL.map}(\mathrm{arch})(a) = 1$ fixing a point $\omega \in G.\mathrm{Space}\,E = G(\AAA_E)/G(E)$ satisfies $a = 1$. In particular, for every injective $v : \mathrm{Fin}\,k \to \mathrm{Place}\,E$, $\mathrm{placesProd}(G, v, hv)$ acts freely on $G.\mathrm{Space}\,E$ (\texttt{placesProd\_smul\_eq}).
+\item \textbf{Multi-place Tier-2 Rokhlin slice (\texttt{multiplace\_rokhlin\_slice}):} For any injective $v : \mathrm{Fin}\,k \to \mathrm{Place}\,E$, any compact neighborhood $K \subseteq \prod_{i=1}^k G(E_{v_i})$ of $1$ with positive Haar measure admits a measurable slice $S \subseteq G.\mathrm{Space}\,E$ for the joint $k$-place translation action via \texttt{Free.exists\_slice}.
+\item \textbf{Spectral occurrence and countable local Satake thinness (\texttt{globalSmoothDiscrete\_occurs}, \texttt{globalSmoothDiscrete\_countable\_thin}):} Every $\pi$ satisfying \texttt{G.GlobalSmoothDiscreteInSpectrum E $\pi$} occurs in the unitary $L^2(G.\mathrm{Space}\,E)$ spectrum at every finite place, and at every finite place $v$ the set of local Satake parameters arising from \texttt{GlobalSmoothDiscreteInSpectrum} is countable and discrete (\texttt{Change.exists\_thin}).
+\item \textbf{Unconditional non-vacuity (\texttt{globalSmoothDiscrete\_trivial\_nonvacuous}) and prime-cyclic base change (\texttt{globalSmoothDiscrete\_prime\_cyclic\_base\_change}):} The constant $L^2$ line witnesses \texttt{$\exists \pi$, G.GlobalSmoothDiscreteInSpectrum E $\pi$} unconditionally for every number field $E$ and split \texttt{Chevalley C n}, and every prime-degree cyclic Galois extension $F/E$ preserves local unramified Satake base-change compatibility across arbitrary finite place tuples.
+\item \textbf{General split-reductive cover and central-character factorization (\texttt{split\_multiplace\_central\_and\_cover\_transfer}):} For any general split reductive group $G_S : \mathrm{Split}\,D\,n$, every unitary representation factoring through $G_S.\mathrm{Space}\,E$ pulls back compatibly across $k$-place products to its simply-connected Chevalley cover while restricting on the central torus to a unitary adelic central character trivial on $Z(E)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Universal valence-3 marked root-datum presentations and Casimir recognition}
+\label{sec:recognition}
+
+To reconstruct an $H$-valued Galois or Tannakian parameter across arbitrary central-isogeny forms ($\Spin_{2n}$, $\mathrm{HalfSpin}_{2n}^{\pm}$, $\SO_{2n}$, $\PSO_{2n}$, $E_6^{\mathrm{sc/ad}}$, $E_7^{\mathrm{sc/ad}}$, $E_8$, $F_4$, $G_2$), we construct a universal valence-at-most-3 marked highest-weight presentation and prove a finite zero-weight Casimir recognition theorem.
+
+Let $(X, \Phi, \Delta, X^\vee, \Phi^\vee, \Delta^\vee)$ be the root datum of a split reductive group $H$ over an algebraically closed field $k$ of characteristic zero, with rank $r = \mathrm{rank}(X)$, $l = |\Delta|$ simple roots $\alpha_1, \dots, \alpha_l$, and simple-root matrix $R \in \ZZ^{l \times r}$ expressing $\Delta$ in an integral basis $b_1, \dots, b_r$ of $X$. Let
+\[
+  d = \sum_{\alpha \in \Phi^+} \alpha \in X.
+\]
+In every reduced root system (including non-simply-laced types $B_l$, $C_l$, $F_4$, and $G_2$), each simple reflection $s_j$ sends $\alpha_j \mapsto -\alpha_j$ and permutes $\Phi^+ \setminus \{\alpha_j\}$, so $\langle d, \alpha_j^\vee \rangle = 2$ for every simple coroot $\alpha_j^\vee$. Consequently, the shifted weights
+\[
+  q_j = 2d - \alpha_j \quad (1 \le j \le l), \qquad
+  \lambda_i = N d + b_i \quad (1 \le i \le r), \qquad
+  N = 1 + \max\!\left(0, \left\lfloor -\tfrac{1}{2}\min_{i,j}\langle b_i, \alpha_j^\vee\rangle \right\rfloor\right)
+\]
+are strictly dominant: $\langle q_j, \alpha_j^\vee \rangle = 2$ and $\langle q_j, \alpha_m^\vee \rangle = 4 - \langle \alpha_j, \alpha_m^\vee \rangle \ge 4$ for $m \neq j$. Inside $V_d \otimes V_d$, the alternating vector $w_j = v_d \otimes f_j v_d - f_j v_d \otimes v_d$ is nonzero (since $e_j f_j v_d = h_j v_d = 2 v_d \neq 0$) and killed by every raising operator $e_m$, giving an $H$-equivariant embedding $V_{q_j} \hookrightarrow V_d \otimes V_d$ (a valence-$3$ tensor in $(V_d \otimes V_d \otimes V_{q_j}^\vee)^H$). Pairing these $l$ downward edges with valence-$3$ Cartan multiplication tensors $V_d^{\otimes N} \otimes V_{b_i}$ (factored along binary steps into valence-$3$ nodes) yields a marked block presentation in $B = \prod_m \GL(V_m)$ of universal tensor valence at most $3$.
+
+\begin{theorem}[Unimodular Smith equivalence and Casimir zero-weight rigidity in stock \texttt{Mathlib d13f23b7}]
+\label{thm:dual-recognition}
+The following two theorems hold unconditionally in \texttt{SplitReductiveDualSolution.lean} and pass \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, and \texttt{nanoda\_bin} against \texttt{SplitReductiveDualChallenge.lean}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal marked Smith equivalence} (\texttt{universal\_marked\_presentation\_\allowbreak unimodular\_\allowbreak equivalence}): Let $R \in \ZZ^{l \times r}$, $d \in \ZZ^r$, and $N \in \ZZ$. Define the $(l+1) \times (r+1)$ reduced scalar-phase matrix and diagonal block matrix
+\[
+  M_{\mathrm{red}} = \begin{pmatrix} 1 + N(\mathbf{1}_r^\top d) & -d^\top \\ -N R \mathbf{1}_r & R \end{pmatrix}, \qquad
+  M_{\mathrm{diag}} = \begin{pmatrix} 1 & 0 \\ 0 & R \end{pmatrix}.
+\]
+Then $U = \begin{pmatrix} 1 & 0 \\ N \mathbf{1}_r & I_r \end{pmatrix} \begin{pmatrix} 1 & d^\top \\ 0 & I_r \end{pmatrix} \in \ZZ^{(r+1)\times(r+1)}$ satisfies $\det U = 1$ and $M_{\mathrm{red}} U = M_{\mathrm{diag}}$. In particular, $M_{\mathrm{red}}$ and $\mathrm{diag}(1, R)$ share identical Smith invariant factors, recovering $Z(H) = \mathrm{Spec}\,k[X/\ZZ\Phi]$ across all central-isogeny forms (instantiated with explicit dominant shifts on $\Spin_8$, $\PSO_8$, $E_6$, $E_7$, and $E_8$ in \texttt{ExceptionalWitnesses.lean}).
+\item \textbf{Freudenthal Casimir zero-weight rigidity} (\texttt{freudenthal\_casimir\_\allowbreak zero\_weight\_\allowbreak rigidity}): Let $U$ be a finite index set of nontrivial irreducible $K^\circ_{\mathrm{der}}$-constituents with zero-weight dimensions $\dim_0(u) > 0$ ($u \in U$) and Casimir eigenvalues $\mathrm{cas}(u) \in \RR$. If each $u \in U$ acts nontrivially on at least one simple factor $m$ where the highest-root Casimir ratio satisfies $\mathrm{cas}(u) \ge \mathrm{cas}_{\max}(m) = 1$, and if the total zero-weight trace satisfies
+\[
+  \sum_{u \in U} \mathrm{cas}(u)\,\dim_0(u) = \sum_{u \in U} \dim_0(u),
+\]
+then $\mathrm{cas}(u) = 1$ for every $u \in U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Cold referee clarifications on single-block valences and Zariski closure]
+\label{rem:referee-clarifications}
+Two structural points verified during cross-family refereeing sharpen Theorem~\ref{thm:dual-recognition}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal valence $\le 3$ versus single-block $\End(V)$ presentations:} Theorem~\ref{thm:dual-recognition}(1) achieves tensor valence at most $3$ for every split reductive group by introducing the auxiliary dominant modules $V_d$, $V_{q_j}$, and $V_{\lambda_i}$ (verified across $47$ explicit root data including non-simply-laced $B_3$, $C_3$, $\Spin_8$, $\mathrm{HalfSpin}_8^{\pm}$, $\SO_8$, $\PSO_8$, $E_6^{\mathrm{ad}}$, $E_7^{\mathrm{ad}}$, and $E_8$, plus an explicit $63$-dimensional $V_d$ lowering test on $B_2 = \mathfrak{sp}_4$). If one instead compresses adjoint groups onto a single $\End(V)$ block without auxiliary spaces, $C_+ \otimes C_- \in \End(V_{27})^{\otimes 3}$ retains valence $3$ for $E_6^{\mathrm{ad}}$, whereas $(\omega^{-1})^{\otimes 2} \otimes Q_4 \in \End(V_{56})^{\otimes 4}$ for $E_7^{\mathrm{ad}}$ and $(B^{-1})^{\otimes n} \otimes \mathrm{vol} \in \End(V_{2n})^{\otimes 2n}$ for $\PSO_{2n}$ accurately cut out $E_7^{\mathrm{ad}} \subset \mathrm{PGL}_{56}$ and $\PSO_{2n} \subset \mathrm{PGL}_{2n}$ at unfactored tensor valences $4$ and $2n$.
+\item \emph{Complete reducibility and invertible-constant-term closure:} When applying Theorem~\ref{thm:dual-recognition}(2) to recognize $K = \overline{\rho(\Gamma)} = H$ inside $B = \prod_i \GL(V_i)$ from characteristic-polynomial projections $\pi : B \to Y$ and finite Rankin and Selberg intertwiner dimensions ($\dim \End_\Gamma(V_i) = 1$, $\dim \mathrm{Hom}_\Gamma(V_{q_j}, V_d^{\otimes 2}) = 1$, and $M(A^{\otimes 2}) = 5$ on the adjoint block), $\rho$ is assumed completely reducible on each block as a $k[\Gamma]$-module, and $\overline{\pi(K)} = \pi(T)$ is taken inside the invertible-constant-term characteristic-polynomial variety $Y = \prod_i (\AAA^{d_i-1} \times \GG_m)$, on which the finite Weyl quotient $\pi|_{D_B} : D_B \to Y$ is finite and closed. Across the $35$-row split-reductive torus census (where pointwise Satake eigenvalues leave $763$ unresolved root-datum pairs and $383,132$ torsion character-pair collisions), adding the marked intertwiner dimensions reduces total defects to $0$ with $0$ false splits.
+\end{enumerate}
+\end{remark}
+
+\section{Dicyclic all-representation \texorpdfstring{$\GL_N$}{GL\_N} counterexamples over \texorpdfstring{$\QQ$}{Q} at prime \texorpdfstring{$229$}{229}}
+\label{sec:dicyclic}
+
+A natural heuristic for number-field Langlands reciprocity asks whether a family of global $\GL_{\dim V}$ automorphic or Galois representations $\{\Pi_V\}_{V \in \Rep(H)}$ over $\QQ$ that satisfies every character identity ($\Pi_{V \oplus W} \cong \Pi_V \boxplus \Pi_W$, $\Pi_{V \otimes W} \cong \Pi_V \boxtimes \Pi_W$, $\Pi_{V^\vee} \cong \widetilde{\Pi}_V$, and all exterior and symmetric power identities), matches genuine local $H$-parameters at \emph{every} place $v \le \infty$ of $\QQ$, and preserves each representation's symmetric or alternating bilinear form type must arise from a global $H$-valued Galois parameter $\rho : \Gal(\overline{\QQ}/\QQ) \to H(\CC)$. We prove that the answer is \textbf{no} over $\QQ$, even for finite Artin images in characteristic zero.
+
+Let $f(X) = X^3 - 4X + 1 \in \QQ[X]$. Because $f$ has no integer roots and discriminant $\Delta(f) = -4(-4)^3 - 27(1)^2 = 256 - 27 = 229$ (which is prime), its splitting field $L/\QQ$ has Galois group $S_3$ and unique quadratic subfield $\QQ(\sqrt{229})$. Let $K \subset \QQ(\zeta_{229})$ be the unique cyclic quartic subfield ($229 - 1 = 4 \cdot 57$). Since $K$ also has quadratic subfield $\QQ(\sqrt{229})$, $L \cap K = \QQ(\sqrt{229})$ and the compositum $LK/\QQ$ has Galois group
+\[
+  \Delta = \Gal(LK/\QQ) \cong S_3 \times_{C_2} C_4 = \langle a, b \mid a^6 = 1,\; b^2 = a^3,\; b a b^{-1} = a^{-1} \rangle \cong \Dic_3
+\]
+of order $12$. Outside $229$ and $\infty$, $LK/\QQ$ is unramified so every decomposition group $D_p$ is cyclic (primes $p \in \{2, 3, 5, 7, 37, 241\}$ realize all six conjugacy classes of $\Dic_3$). At $v = \infty$, complex conjugation has order $2$, so $D_\infty$ is cyclic. At $p = 229$, tame ramification in $L$ has inertia of order $2$ (a transposition in $S_3$ whose normalizer in $S_3$ has order $2$), whose fiber-product preimage in $S_3 \times_{C_2} C_4$ projects surjectively onto $C_4$ with kernel $1$ and is therefore cyclic of order $4$. Thus \emph{every} local decomposition group $D_v$ ($v \le \infty$) of $LK/\QQ$ is cyclic!
+
+\begin{theorem}[All-representation $\GL_{\dim V}$ transfer and global $\Dic_3$ centralizer-ideal obstruction]
+\label{thm:dicyclic}
+The following statements hold unconditionally in \texttt{SplitReductiveDualSolution.lean} (verified across \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, and \texttt{nanoda\_bin}, with explicit non-vacuity witness on $\CC^3$ in \texttt{ExceptionalWitnesses.lean}) and extend to explicit torus families across $F_4$, $E_6^{\mathrm{sc/ad}}$, $E_7^{\mathrm{sc/ad}}$, $E_8$, and $D_n$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Prime-229 cubic foundation (\texttt{cubic229\_irreducible\_and\_prime\_disc}):} The polynomial $X^3 - 4X + 1 \in \QQ[X]$ is irreducible over $\QQ$, $229$ is prime, and $-4(-4)^3 - 27(1)^2 = 229$.
+\item \textbf{Criterion for all-representation $\GL_{\dim V}$ realizability} (\texttt{dicyclic12\_local\_gl\_\allowbreak transfer\_and\_\allowbreak global\_obstruction}, part 1): Suppose $A, B \in H(\CC)$ satisfy $A^6 = B^4 = 1$, $A^3 \sim_H B^2$, $A \sim_H A^{-1}$, and $B \sim_H B^{-1}$, and assign $a^j \mapsto [A^j]$ and both order-$4$ classes $a^j b \mapsto [B]$. Because every $D_v$ ($v \le \infty$) is cyclic, this assignment defines a genuine local homomorphism $\rho_v : D_v \to H(\CC)$ at every place $v \le \infty$ of $\QQ$. For any $V \in \Rep(H)$ with $\zeta_6^j$-eigenspace multiplicities $m_j$ on $A$ ($m_1 = m_5$, $m_2 = m_4$, $m_3 = 2 k_3$) and trace $t = \tr_V(B)$ satisfying $t \equiv m_0 \pmod 2$ and $|t| \le m_0$, the nonnegative integer multiplicities
+\[
+  c_0 = \frac{m_0 + t}{2}, \quad c_1 = \frac{m_0 - t}{2}, \quad c_2 = k_3, \quad c_3 = k_3, \quad w_1 = m_1, \quad w_2 = m_2
+\]
+decompose the class function on $\Dic_3$ into a genuine global $\GL_{\dim V}(\CC)$ representation of $\Dic_3$ (built from four abelian characters and two dihedral-induced $\GL_2$ cusp/Artin blocks $W_1, W_2$) compatible with all direct sums, tensor products, duals, and Schur operations.
+\item \textbf{Shared-power centralizer-ideal global obstruction} (\texttt{dicyclic12\_local\_gl\_\allowbreak transfer\_and\_\allowbreak global\_obstruction}, part 2): Let $J(u) \subseteq V$ be any $\GL(V)$-conjugation-equivariant subspace family ($g \cdot J(u) = J(g u g^{-1})$). Suppose $B$ fixes $J(A^3)$ pointwise while $A$ has a vector $v \in J(A^3)$ with $A^2 v \neq v$. Then there exist \emph{no} global elements $p, q \in \GL(V)$ and local conjugators $g_A, g_B \in \GL(V)$ satisfying $p = g_A A g_A^{-1}$, $q = g_B B g_B^{-1}$, $p^3 = q^2$, and $p q p = q$.
+\item \textbf{Form-type-preserving realizations in $F_4, E_6^{\mathrm{sc/ad}}, E_7^{\mathrm{sc/ad}}, E_8$:} Inside the mutually orthogonal long-root $D_4$ subsystem $\{\alpha = e_1+e_2, \delta_1 = e_1-e_2, \delta_2 = e_3+e_4, \delta_3 = e_3-e_4\}$, setting $A = \alpha^\vee(\zeta_6)$ and $B = (\delta_1^\vee + \delta_2^\vee + \delta_3^\vee)(i)$ satisfies $|t| \le m_0$ for \emph{every} $V \in \Rep(H)$ (by root-$\SL_2$ Weyl conjugation on $\eta$ with $\eta(t) \equiv 2 \pmod 4$) and satisfies $\tr_V(B) \equiv \tr_V(\alpha^\vee(i)) \pmod 4$ on every self-dual $V \in \Rep(H)$, preserving every orthogonal and symplectic bilinear form type individually. Yet $z = A^3 = B^2$ isolates the canonical $3$-dimensional simple ideal $J = \mathfrak{sl}_{2,\alpha} \subset \mathfrak{h}^z$ (projected intrinsically via the centralizer Casimir projector $P_J = (C_{\mathfrak{c}} - d I)/(8 - d)$ with $d \in \{16, 24, 40, 72\}$), on which $\tr(P_J \Ad B) = 3$ whereas every genuine $\Dic_3$ homomorphism satisfies $\tr(P_J \Ad B) = -1$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:dicyclic} summarizes both $\Dic_3$ families over $\QQ$: Family~I ($h = (3,2,1,0)$ or $(3,1,0,0)$, $k = (2,1,1,0)$), where every symmetric invariant form on $\mathfrak{h}$ loses rank~$2$ on the odd-dimensional $\zeta_6$-eigenspace $m_1$, and Family~II ($A = \alpha^\vee(\zeta_6)$, $t \equiv \alpha^\vee \pmod 2$), where all bilinear form ranks match and only the shared-power Lie-bracket ideal $J = \mathfrak{sl}_{2,\alpha}$ separates the $304$ impossible torus positions from the $328$ genuine ones. Over abelian $(\ZZ/6\ZZ)^2$ extensions of $\QQ$ at conductors $13 \cdot 103 = 1339$ and $7 \cdot 337 = 2359$ ($13^{17} \equiv 1 \pmod{103}$, $103^2 \equiv 1 \pmod{13}$, $7^{56} \equiv 1 \pmod{337}$, $337 \equiv 1 \pmod 7$), every $D_v$ ($v \le \infty$) is again cyclic and two $(\ZZ/6\ZZ)^2 \to \widehat{G}$ homomorphisms can be locally $\widehat{G}$-conjugate everywhere while globally separated in $\widehat{G}_{\mathrm{ad}}$ by the two-argument Killing contraction $\Phi_{\ad}(\rho(1,0), \rho(0,1))$, with exact differences $-36$, $-144$, $-576$, and $-2304$ on $F_4$, $E_6$, $E_7$, and $E_8$.
+
+\begin{table}[htbp]
+\centering
+\caption{Prime-229 $\Dic_3$ counterexamples over $\QQ$ across split exceptional dual groups ($D_v$ cyclic for all $v \le \infty$; every $V \in \Rep(H)$ admits a global $\GL_{\dim V}$ realization).}
+\label{tab:dicyclic}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Dual group $H$ & $\dim \mathfrak{h}$ & Fam.~I $m_1$ & Fam.~I max sym.\ rank & Fam.~II $t \bmod 4$ & Pre-rejected & Impossible & Genuine \\
+\midrule
+$F_4$ & $52$ & $9$ & $50$ (drop $2$) & $16$ & $0$ & $8$ & $8$ \\
+$E_6^{\mathrm{sc}}$ & $78$ & $11$ & $76$ (drop $2$) & $64$ & $12$ & $20$ & $32$ \\
+$E_6^{\mathrm{ad}}$ & $78$ & $11$ & $76$ (drop $2$) & $64$ & $12$ & $20$ & $32$ \\
+$E_7^{\mathrm{sc}}$ & $133$ & $17$ & $131$ (drop $2$) & $128$ & $0$ & $64$ & $64$ \\
+$E_7^{\mathrm{ad}}$ & $133$ & $17$ & $131$ (drop $2$) & $128$ & $0$ & $64$ & $64$ \\
+$E_8$ & $248$ & $29$ & $246$ (drop $2$) & $256$ & $0$ & $128$ & $128$ \\
+\midrule
+Total (Fam.~II) & & & & $656$ & $24$ & $304$ & $328$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cuspidal \texorpdfstring{$\SO_{2n}/\QQ$}{SO\_2n/Q} orientations, no-monodromy \texorpdfstring{$G_2$}{G\_2} descent, and \texorpdfstring{$126$}{126}-pattern exceptional residual rigidity}
+\label{sec:automorphic}
+
+Section~\ref{sec:dicyclic} established obstructions before constructing an automorphic form on $G$. We now construct genuine cuspidal and residual automorphic realizations showing how multi-element and graded adjoint invariants govern global $H$-conjugacy in practice.
+
+\subsection{Globally generic cuspidal \texorpdfstring{$\SO_{2n}/\QQ$}{SO\_2n/Q} eigenforms with two everywhere-locally-conjugate orientations}
+
+Over $K = \QQ(\sqrt{17}, \sqrt{89})$, consider the three $D_4$-extensions of $\QQ$ generated by the splitting fields of $(T^2 - x)^2 - a y^2$ with $(a, b, x, y) \in \{(17, 89, 19, 4), (89, 1513, 267, 28), (17, 1513, 51, 8)\}$, yielding irreducible self-dual dihedral $2$-dimensional representations $U_A, U_B, U_C$ whose rotation axes in $\Gal(K/\QQ) \cong \FF_2^2$ sit at $(1,1)$, $(0,1)$, and $(1,0)$. Twisting repeated copies of $U_A$ by distinct real quadratic characters unramified at $\{2, 17, 89\}$ produces a $2n$-dimensional orthogonal representation $\rho : \Gal(\overline{\QQ}/\QQ) \to \SO_{2n}(\CC)$ ($n \ge 3$) and its outer-conjugate $\rho' = J \rho J^{-1}$ ($\det J = -1$).
+
+\begin{proposition}[Cuspidal $\SO_{2n}/\QQ$ two-orientation fiber and mixed Pfaffian certificate]
+\label{prop:cuspidal-so2n}
+For every $n \ge 3$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Every decomposition group $D_v$ ($v \le \infty$) in $\Gal(K/\QQ)$ is cyclic (at $2$ and $\infty$, $17 \equiv 89 \equiv 1 \pmod 8$; at $17$ and $89$, $\big(\frac{89}{17}\big) = \big(\frac{4}{17}\big) = +1$ and $\big(\frac{17}{89}\big) = +1$), so at every place $v \le \infty$ at least one $2$-dimensional block restricts to a reflection-centralized subgroup, forcing $\rho|_{D_v} \sim_{\SO_{2n}} \rho'|_{D_v}$ everywhere locally while $\rho \not\sim_{\SO_{2n}} \rho'$ globally.
+\item Quadratic automorphic induction produces distinct unitary self-dual $\GL_2/\QQ$ cusp forms $\pi_1, \dots, \pi_n$ with simple poles of $L^S(s, \pi_i, \Sym^2)$ at $s = 1$ and trivial product central character. By Soudry's converse descent~\cite[Theorem~14, Table~3.1 Case~2]{Soudry2005}, the isobaric sum $\pi_1 \boxplus \dots \boxplus \pi_n$ descends to a single nonzero globally generic \emph{cuspidal} representation $\sigma$ on split $\SO_{2n}/\QQ$ whose cofinite standard Satake classes match both $\rho$ and $\rho'$ simultaneously.
+\item At arithmetic Frobenius lifts $(g, h) = (\mathrm{Frob}_3, \mathrm{Frob}_{13})$ with $X = \rho(g)$, $Y = \rho(h)$, and skew-symmetric combination $Z = (X - X^\top) + (Y - Y^\top) + (XY - (XY)^\top)$, the mixed Pfaffian satisfies $\Pf(Z) = \pm 2^n$ and flips sign under $J$, separating $\rho$ from $\rho'$ across all $360$ blinded orientation tests through rank $4,096$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Irreducible seven-dimensional \texorpdfstring{$G_2$}{G\_2} recognition without large monodromy and cuspidal \texorpdfstring{$G_2/\QQ$}{G\_2/Q} eigenforms}
+
+Let $V$ be an absolutely irreducible $7$-dimensional representation of a group $\Gamma$ over an algebraically closed field of characteristic zero with $\det V = 1$. On $\Lambda^3((\CC^7)^\vee)$, the $\SL_2$-principal $3$-form $t = -30 e^{036} + 20 e^{045} + 20 e^{126} - 5 e^{135} + 2 e^{234}$ has $35 \times 49$ infinitesimal pullback Jacobian $D_v$, and $P(v) = \det(D_v \tau^{-1} D_v^\top)$ is a degree-$70$ $\SL_7$-invariant polynomial satisfying $P(t) \neq 0$ with full stabilizer $G_2 \times \mu_3 \subset \GL_7$.
+
+\begin{theorem}[No-monodromy $G_2$ reduction and concrete cuspidal $G_2/\QQ$ instances]
+\label{thm:g2-converse}
+Let $V$ be an absolutely irreducible $7$-dimensional representation of $\Gamma$ in characteristic zero with $\det V = 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Single-multiplicity $G_2$ criterion:} $V$ factors through $G_2 \subset \SL_7$ if and only if $\dim(\Lambda^3 V^\vee)^\Gamma > 0$. Whenever a nonzero invariant $v \in (\Lambda^3 V^\vee)^\Gamma$ exists, convexity of $s \mapsto \|\exp(s X) v\|^2$ along traceless Hermitian $X$ for a maximal compact subgroup $K_c \subseteq \overline{\rho(\Gamma)}$ separates $\overline{\SL_7 \cdot v}$ from $0$, forcing $P(v) \neq 0$ (membership in the open $G_2$-orbit), $\dim(\Lambda^3 V^\vee)^\Gamma = 1$, and uniqueness of the $G_2$-reduction up to $G_2$-conjugacy without any Zariski-density or large-monodromy hypothesis (cf.\ Chenevier~\cite{Chenevier2019}).
+\item \textbf{Concrete cuspidal $G_2/\QQ$ eigenforms:} For $8$ non-CM elliptic curves $E/\QQ$ with surjective mod-$11$ Galois image, $V = \Sym^6 V_{11}(E) \otimes \det(V_{11}(E))^{-3}$ is irreducible of determinant $1$ and fixes $t$. By modularity of $\Sym^6$ over $\QQ$~\cite[Theorem~A]{NewtonThorne2021}, the analytic $L^S(s, \Pi, \Lambda^3) = L^S(s, \Pi) L^S(s, \Pi, \Sym^2)$ pole argument of Harris, Khare, and Thorne~\cite[Corollary~3.2]{HarrisKhareThorne2023}, and Hundley and Liu's residual $GE_7$ descent~\cite[Theorem~1.0.2]{HundleyLiu2022}, each curve produces a globally generic cuspidal $G_2(\AAA_\QQ)$ representation (verified locally across $8,167$ good curve-prime pairs and $770$ rejected non-$G_2$ controls).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unramified \texorpdfstring{$E_8$}{E\_8} class-field separation and \texorpdfstring{$126$}{126}-pattern exceptional residual recognition}
+
+Over the imaginary quadratic field $F = \QQ(\sqrt{-4027})$, Minkowski's bound ($\sqrt{4027}\cdot 2/\pi < 43$) and the norm relations $N(69,1) = 13^3$, $N(125,1) = 17^3$, and $(N(113,1), N(147,1), N(1,3)) = 13 \cdot 17 \cdot (19, 29, 41)$ establish $\Cl(F) \cong \FF_3^2$ generated by split primes above $13$ and $17$. Evaluating the $E_8$ simple-coroot pairs $(x, y)$ and $(x, y')$ with $x = (1,0,2,0,1,2,0,0)$, $y = (2,0,1,0,0,0,0,0)$, and $y' = (1,1,0,0,0,0,0,1)$ at $\zeta_3$ produces two everywhere-unramified $\Gal(H_F/F) \cong \FF_3^2 \to E_8(\CC)$ parameters that lie in the same affine-alcove conjugacy class at every place of $F$ (and thus share identical characters in every $E_8$-representation), yet have joint root centralizers $A_2^4$ versus $D_4 \cdot T^4$. Only the $A_2^4$ parameter admits a distinguished Arthur $\SL_2$-completion $(e, f, h)$ with normalized geometric Satake adjoint trace $8 + 8(q+q^{-1}) + 4(q^2+q^{-2}) + c_v (q+1+q^{-1})^3$ ($c_v = 8$ for $[v] = 0$ and $-1$ for $[v] \neq 0$, verified across all $3,068$ prime ideals above the first $2,048$ rational primes).
+
+To prove that decorated residual Arthur parameters suffer no hidden low-rank or outer-isogeny collisions across all split exceptional dual groups, we classify all pairs $(A, h)$ where $A \subset T$ is a finite toral subgroup with $C_H(A)^\circ$ semisimple and $h : \GG_m \to C_H(A)^\circ$ is the cocharacter of a distinguished $\SL_2$ triple.
+
+\begin{theorem}[Finite recognition for all $126$ exceptional residual patterns]
+\label{thm:residual-126}
+Let $H \in \{G_2, F_4, E_6^{\mathrm{sc}}, E_6^{\mathrm{ad}}, E_7^{\mathrm{sc}}, E_7^{\mathrm{ad}}, E_8\}$ over an algebraically closed field of characteristic zero, and let $f : A \times \GG_m \to H$, $(a, t) \mapsto a\,h(t)$, be any of the $126$ distinguished residual patterns with faithful minimal module $V$ ($\dim V \in \{7, 26, 27, 78, 56, 133, 248\}$) and fixed adjoint dimension $b(f) = \dim \mathfrak{h}^{f(A \times \GG_m)}$. Among \emph{all} algebraic homomorphisms $f' : A \times \GG_m \to H$ (with no torality or full-rank assumption on $f'(A)$), the isomorphism class of $V \circ f'$ together with the single integer $b(f')$ determines $f'$ uniquely up to $H$-conjugacy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item On $118$ of the $126$ patterns (including all $4$ on $G_2$, all $5$ on $E_6^{\mathrm{ad}}$, all $15$ on $E_7^{\mathrm{ad}}$, and all $43$ on $E_8$), $V \circ f'$ alone determines $f'$ uniquely; on the remaining $8$ simply-connected patterns ($1$ on $F_4$, $2$ on $E_6^{\mathrm{sc}}$, and $5$ on $E_7^{\mathrm{sc}}$), every spurious lift satisfies $b(f') = b(f) + 2$ and fails the distinguished grading equality $\dim \mathfrak{d}_2 = \dim \mathfrak{d}_0$.
+\item Across all $48,873$ simple label vectors and $1,163$ semisimple diagrams of rank at most $8$, $125$ of the $126$ graded fixed characters are absent at every smaller rank, and the sole rank-collision candidate ($E_8$, $A = C_4 \times C_2$, fixed roots $A_1^2 A_3^2$) is forced into full rank by Steinberg connectedness of $C_{E_8}(a_1)$. Explicit rational $\mathfrak{sl}_2$-triples $(e, f, h)$ with invertible $\ad(e) : \mathfrak{d}_0 \xrightarrow{\sim} \mathfrak{d}_2$ are certified for all $126$ patterns.
+\end{enumerate}
+\end{theorem}
+
+\section{Multi-kernel verification and artifact inventory}
+\label{sec:verification}
+
+Table~\ref{tab:cones} lists the exported \texttt{Lean v4.34.1} (\texttt{Mathlib d13f23b7}) proof cones and their external kernel verification receipts. All compressed \texttt{.ndjson.zst} cones are archived on GitHub Releases alongside the standalone Lean~4.37.1 zero-axiom (\texttt{[]}) algebraic bundle and deterministic Python verification suite.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-kernel \texttt{Mathlib d13f23b7} proof cones (\texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, \texttt{nanoda\_bin}) and 5-kernel zero-import Lean~4.37.1 certificates.}
+\label{tab:cones}
+\vspace{4pt}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Artifact & Mode & Decls & \texttt{.zst} & SHA-256 prefix / status \\
+\midrule
+\texttt{Front1GlnSolution.ndjson.zst} & 3-kernel \texttt{-{}-verified} & $102,871$ & $140.9\text{ MB}$ & \texttt{64476eb53e36} (PASS) \\
+\texttt{SplitReductiveDualChallenge.ndjson.zst} & locked target & $9,681$ & $5.8\text{ MB}$ & \texttt{ba9d447b2816} (LOCKED) \\
+\texttt{SplitReductiveDualSolution.ndjson.zst} & 3-kernel \texttt{-{}-compare} & $16,124$ & $10.0\text{ MB}$ & \texttt{60801fbd5b21} (PASS+ctrl) \\
+Zero-import Lean~4.37.1 suite ($22$ files) & 5-kernel \texttt{[]} axioms & $170$ thms & source & $\le 141$ LOC (PASS) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

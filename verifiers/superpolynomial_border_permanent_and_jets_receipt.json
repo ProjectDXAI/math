@@ -1,0 +1,26 @@
+{
+  "paper_slug": "superpolynomial_border_permanent_and_jets",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "border_permanent_compare_cone": {
+    "status": "ALL_3_KERNELS_AND_NEGATIVE_CONTROLS_PASSED",
+    "challenge_artifact": "BorderPermanentSuperpolyChallenge.ndjson.zst",
+    "solution_artifact": "BorderPermanentSuperpolySolution.ndjson.zst",
+    "challenge_declarations": 15546,
+    "solution_declarations": 294535,
+    "challenge_zst_sha256": "1428a0efe4e990c582b4df9b424a16b03e7bc21eaca90ebce7cca5c66ebce77e",
+    "solution_zst_sha256": "f76d3cd8ac0d1b645e46c4049f76b5e4be3765c7460d7e57736eac6e50a52b9f",
+    "theorems": [
+      "OAI.PermanentBorder.permanent_border_determinant_superquartic",
+      "OAI.PermanentBorder.permanent_border_determinant_superpolynomial",
+      "OAI.PermanentBorder.fixed_degree_principal_permanent_arbitrary_exponent",
+      "OAI.PermanentBorder.permanent_border_abp_and_formula_superpolynomial"
+    ],
+    "negative_control_exit_codes": {
+      "con_leche": 1,
+      "con_ron": 1
+    }
+  },
+  "zero_import_lean4371_modules": 16,
+  "explicit_superquartic_threshold_log2_m": 10000
+}

@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Super-Quartic and Superpolynomial Border Determinantal, Border ABP, and Formula Lower Bounds for the Permanent and Fixed-Degree Principal Permanents in Lean 4},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\perm}{\mathrm{perm}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\VP}{\mathsf{VP}}
+\newcommand{\VNP}{\mathsf{VNP}}
+\newcommand{\VBP}{\mathsf{VBP}}
+\newcommand{\VF}{\mathsf{VF}}
+\newcommand{\FtwoChallengeSha}{1428a0efe4...}
+\newcommand{\FtwoSolutionSha}{f76d3cd8ac...}
+\newcommand{\FtwoSolutionDecls}{$294{,}535$}
+\newcommand{\FtwoSolutionSize}{$1.36\,\mathrm{GiB}$}
+\sloppy
+
+\title{\textbf{Super-Quartic and Superpolynomial Border Determinantal,}\\
+\textbf{Border ABP, and Formula Lower Bounds for the Permanent}\\
+\textbf{and Fixed-Degree Principal Permanents in Lean~4}}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \texttt{openai/math}~\cite{OpenAIMath2026} (\texttt{Lean v4.34.1}, \texttt{Mathlib d13f23b7}), Family~108 (\texttt{ComparatorChallenges/PermanentCubic.lean}~\cite{OpenAIPermanentCubic2026}) formalized the cubic lower bound $m^3 / (5529600\,e) \le n$ for unbounded-degree complex border determinantal representations \texttt{HasBorderDeterminant n (permanentPolynomial m)} ($\perm_m \in \overline{\VP_{ws}}$), while Family~379~\cite{OpenAIEuclideanSpectrum2026} constructed Euclidean tensor spectrum prices (\texttt{OAI.Hierarchy.PrimeFlats}, \texttt{FixedCutFamilyForcing}) to separate polynomially degree-bounded classes $\VF \subsetneq \VBP \subsetneq \VP \subsetneq \VNP$. Unlike degree-bounded branching programs, an $n \times n$ affine determinant $\det(A_0 + \sum_v X_v A_v)$ has total degree up to $n$ (which may grow superpolynomially in $m$) and normally generates $\binom{n}{k}$ minors across a $k$-step factor cut rather than a polynomial-rank layer cut. We close this gap directly inside \texttt{Lean v4.34.1} (\texttt{Mathlib d13f23b7}), proving super-quartic and superpolynomial border determinantal, border ABP, and formula lower bounds for both $\perm_m$ and constant-degree principal permanent truncations, verified across three external proof checkers (\texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, and \texttt{nanoda\_bin}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Fifth-root grid-arc alternation and single-open-cycle seam decomposition (Section~\ref{sec:gridjet}):} On a fixed $d \times d$ square grid $G = (V, E)$ of maximum degree $4$ with $5 |V|$ marked arc variables $t_a$ ($a \in A = V \times \mathrm{Fin}\,5$) and row budget $5 |V| q^4 \le m$, extracting the single squarefree multilinear coefficient $[\prod_{a \in A} t_a]$ at $I_m + \sum_{a \in A} t_a B_a(x)$ creates an asymmetry between $\perm_m$ and $\det_n$. On $\perm_m$, physical row injectivity $\iota : A \hookrightarrow [m]$ couples with fifth-root-of-unity flag rotation to cancel every vertex label mismatch to zero and evaluate to a nonzero multiple of the grid equality wire tensor $\prod_{e \in E} \mathbf{1}[x_{e,0} = x_{e,1}]$. On any nonsingular $n \times n$ pencil $\det(H + \sum_{a \in A} t_a E_a(x))$, sign alternation forces every non-injective map $\iota : A \to [n]$ to vanish identically as an $|A| \times |A|$ determinant with two equal columns. Removing injectivity turns the coefficient into a sum of $(5|V|)!$ disjoint-cycle-trace terms, each stopping at $\lfloor |V|/2 \rfloor$ visited vertices with at most one open cycle (seam size at most $2$ and matrix flattening rank at most $n^2$ across a balanced grid cut of boundary width at least $d/3$).
+\item \textbf{Unbounded-degree superpolynomial border determinant, principal permanent, ABP, and formula theorems in stock \texttt{Mathlib d13f23b7} (Section~\ref{sec:theorems}):} Perturbing singular $H$ by $z I_n$ ($z \to 0$), passing to the coefficientwise border limit, and applying OpenAI's formalized Euclidean tensor price forcing (\texttt{PrimeFlats}, \texttt{FixedCutFamilyForcing}) proves all four target theorems of \texttt{BorderPermanentSuperpolyChallenge.lean} with zero custom axioms beyond $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$: super-quartic $m^{1025} \le n^{256}$, superpolynomial $\forall C \in \mathbb{N},\; \forall^\infty m,\; \forall n \le m^C,\; \neg\texttt{HasBorderDeterminant}\;n\;(\texttt{permanentPolynomial}\;m)$ ($\perm_m \notin \overline{\VP_{ws}}$ without any degree restriction on $n$), arbitrary-exponent lower bounds $n > m^C$ on constant-degree weighted principal permanent sums $\sum_{j=0}^D c_j P_j(X)$ whenever $c_D \neq 0$, and superpolynomial bounds for \texttt{HasBorderABP} ($n + 2$ determinant conversion) and affine-leaf \texttt{Formula} (exact $L \times L$ unit-determinant Cramer pencil conversion).
+\item \textbf{Explicit finite-threshold $n^{16} \ge m^{65}$ ($m \ge 2^{10,000}$) via corank-1 implicit Artinian jet height (Section~\ref{sec:quantitative}):} Complementing the asymptotic grid proof, we analyze the corank-1 implicit Artinian jet height $T_f(\alpha) = [\prod_{i=1}^d t_i] z$ at a smooth zero of $f$, backed by $16$ zero-import Lean~4.37.1 empty-axiom (\texttt{[]}) modules ($98$ theorems, verified across five checkers) and cold cross-family referee verification. Using $d = 110$ rank-1 simplex-difference port marks (requiring zero numerical layout search), we obtain the explicit finite threshold $n^{16} \ge m^{65}$ for all $m \ge 2^{10,000}$ and degree-sensitive exponent $b_d = \sqrt{d^3/2}/(d-1)$ ($b_{30} > 1025/256 > 4$ at degree $902$), alongside $\log_2 n = \Omega((\log m)^{3/2}/(\log\log m)^{1/4})$ at growing mark order.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and relation to prior formalizations}
+\label{sec:intro}
+
+Valiant's 1979 determinantal formulation of algebraic complexity~\cite{Valiant1979} asks for the smallest dimension $n$ for which the $m \times m$ permanent $\perm_m(X) = \sum_{\tau \in S_m} \prod_{i=1}^m X_{i, \tau(i)}$ equals the determinant $\det(A_0 + \sum_{i,j=1}^m X_{i,j} A_{i,j})$ of an $n \times n$ affine matrix pencil (\texttt{HasExactDeterminant}), or lies in the coefficientwise topological closure of $n \times n$ affine determinants (\texttt{HasBorderDeterminant}, writing $\perm_m \in \overline{\VP_{ws}}$). Classical Hessian rank methods of Mignon and Ressayre~\cite{MignonRessayre2004} and Landsberg and Ressayre~\cite{LandsbergRessayre2017} gave quadratic $\Omega(m^2)$ lower bounds for exact and border determinantal complexity.
+
+In \texttt{openai/math}~\cite{OpenAIMath2026} (pinned to \texttt{Lean v4.34.1} and \texttt{Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612}), two landmark developments addressed permanent lower bounds under distinct complexity models:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Family~108 (\texttt{ComparatorChallenges/PermanentCubic.lean}, September 2026~\cite{OpenAIPermanentCubic2026}):} Proved the cubic lower bound $m^3 / (5529600\,e) \le n$ for $m \ge 1408$ on \texttt{HasBorderDeterminant n (permanentPolynomial m)} (with no upper cap on the determinant degree $n$), which Paper~XLVIII~\cite{Barton2026Paper48} recently transferred in 3-kernel \texttt{-{}-compare} mode to \texttt{HasBorderABP} and \texttt{Formula}.
+\item \textbf{Family~379 (\texttt{OAI.Hierarchy} and \texttt{ComparatorChallenges/VPVNP.lean}, November 2026~\cite{OpenAIEuclideanSpectrum2026}):} Formalized Euclidean tensor prices in Strassen's asymptotic spectrum~\cite{Strassen1988} (\texttt{PrimeFlats}, \texttt{FixedCutFamilyForcing}) and proved strict separations $\VF(F) \subsetneq \VBP(F) \subsetneq \VP(F) \subsetneq \VNP(F)$ for polynomially degree-bounded families (\texttt{PFamily}, where both variable count and total degree are polynomially bounded in the family index).
+\end{itemize}
+
+A natural formal and mathematical question remained open across Families~108 and~379: \emph{does \texttt{HasBorderDeterminant n (permanentPolynomial m)} in the exact unbounded-degree sense of \texttt{PermanentCubic.lean} (where an $n \times n$ border determinant can use arbitrarily high intermediate degree $n \gg m^C$ before taking coefficientwise limits) admit a superpolynomial lower bound $n > m^C$ for every $C \in \mathbb{N}$ in stock \texttt{Mathlib d13f23b7}, and does the same super-exponent phenomenon already hold for \emph{constant-degree} principal permanent sums $\sum_{j=0}^D c_j P_j(X)$ ($c_D \neq 0$) around $I_m$?}
+
+At first glance, transferring Euclidean cut-price bounds from branching programs~\cite{Nisan1991} to unbounded-degree $n \times n$ determinants hits a severe rank barrier: cutting an $n \times n$ matrix product across a midpoint layer yields rank $n$, whereas Laplace expansion of an $n \times n$ determinant across $k$ rows produces $\binom{n}{k}$ minors (exponential in $n$). Similarly, passing to univariate Taylor jets of $\det(I_n + u M)$ along a single parameter $u$ up to degree $k$ produces at most a $(k+1)n \times (k+1)n$ block-Toeplitz system, which cannot separate polynomial exponents once $k$ is fixed.
+
+We overcome both obstacles with a short, elementary algebraic projection (\texttt{OAI.PermanentBorder.GridJet}, $18$ concise modules in \texttt{Lean v4.34.1}) that extracts a single squarefree multilinear coefficient $[\prod_{a \in A} t_a]$ in $D = 5 |V|$ commuting variables $t_a$ for a fixed grid $G = (V, E)$, turning $\det_n$'s alternating sign from an obstacle into a rank-collapse engine while using fifth-root-of-unity phases to preserve physical row exclusion on $\perm_m$.
+
+\section{Fifth-root grid-arc alternation and single-open-cycle seam cuts}
+\label{sec:gridjet}
+
+Let $G = (V, E)$ be an undirected finite incidence graph of maximum vertex degree at most $4$ with nonempty edge set $E$, and let $q \ge 1$ be an integer alphabet size. Define the five-element flag type $\mathrm{Flag} = \mathrm{Fin}\,5$, the marked arc set $A = \mathrm{Arc}(V) = V \times \mathrm{Flag}$ ($|A| = 5 |V|$), the local port-label set $\mathrm{Label}(q) = \mathrm{Fin}\,4 \to \mathrm{Fin}\,q$ ($|\mathrm{Label}(q)| = q^4$), and the physical row-site set
+\[
+  \mathrm{Site}(V, \mathrm{Label}(q)) = V \times \mathrm{Label}(q) \times \mathrm{Flag}, \qquad
+  |\mathrm{Site}(V, \mathrm{Label}(q))| = 5 |V| q^4.
+\]
+Whenever $5 |V| q^4 \le m$, fix an injective row layout $\iota : \mathrm{Site}(V, \mathrm{Label}(q)) \hookrightarrow \mathrm{Fin}\,m$ (\texttt{Layout.lean}). Because every vertex $v \in V$ has degree at most $4$, there exists an injective port assignment $\mathrm{index} : E \times \mathrm{Bool} \hookrightarrow \mathrm{Arc}(V)$ sending each half-edge $p = (e, \beta)$ owned by $v = \mathrm{portOwner}(p)$ into one of the four nonzero colours $\{(v, 1), (v, 2), (v, 3), (v, 4)\}$ (\texttt{Ports.lean: ports\_exist}). Let $\sigma = P.\mathrm{swap} \in \mathrm{Perm}(A)$ be the involution exchanging $\mathrm{index}(e, \mathrm{false}) \leftrightarrow \mathrm{index}(e, \mathrm{true})$ for every $e \in E$ and fixing all unused arcs (including every mark $(v, 0)$).
+
+\subsection{Fifth-root flag cancellation on the permanent and principal permanents}
+
+Let $\zeta_5 = \exp(2\pi i / 5) \in \CC$ and $\mathrm{weight}(f) = \zeta_5^f$ for $f \in \mathrm{Flag}$ (\texttt{Flags.lean}). Given an edge-port input $x : E \times \mathrm{Bool} \to \mathrm{Fin}\,q$, let $\mathrm{request}(x, v) \in \mathrm{Label}(q)$ record the values of $x$ on the active nonzero ports of $v$ (padded by $0$ on unused slots). Define the arc-rule matrices $B_a(x) = P.\mathrm{marks}(\iota, x)(a) \in \CC^{m \times m}$ for $a = (v, f) \in A$ by placing on row $\iota(v, \ell, f')$ and column $\iota(v', \ell', f'')$ (where $(v', \cdot) = \sigma(a)$) the entry $\zeta_5^{f'} \cdot r_a(x, \ell, \ell')$, with
+\[
+  r_{(v, 0)}(x, \ell, \ell') = \mathbf{1}[\ell = \mathrm{request}(x, v)], \quad
+  r_{(v, j)}(x, \ell, \ell') = \mathbf{1}[\ell(j) = \mathrm{readFlag}(\ell', \sigma(v, j)_2)] \;\; (1 \le j \le 4),
+\]
+and $0$ outside the $\iota$-image. Crucially, $B_{(v, 0)}(x)$ depends \emph{only} on the half-edge coordinates of $x$ owned by $v$, while $B_{(v, j)}(x)$ for $j \neq 0$ is \emph{completely independent of $x$} (\texttt{Ports.lean: marks\_local}).
+
+\begin{lemma}[Permanent and weighted principal permanent readout (\texttt{Flags.lean}, \texttt{Layout.lean}, \texttt{Targets.lean})]
+\label{lem:perm-readout}
+Let $\mathbf{1}_A = \sum_{a \in A} e_a \in \mathbb{N}^A$ be the squarefree all-ones multi-index (\texttt{allExp A}). For every $x : E \times \mathrm{Bool} \to \mathrm{Fin}\,q$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Expanding $[t^{\mathbf{1}_A}]\,\perm_m\!\bigl(I_m + \sum_{a \in A} t_a B_a(x)\bigr)$ sums over row \emph{injections} $\phi : A \hookrightarrow \mathrm{Fin}\,m$ and permutations $\pi \in \mathrm{Perm}(A)$ (\texttt{Expansion.lean: mixed\_identity false}). Every nonzero term satisfies $\phi(v, f) = \iota(v, y(v, f), z_v(f))$ where $f \mapsto (y(v, f), z_v(f))$ is injective for each $v \in V$, and $\pi(a)_1 = \sigma(a)_1$ for all $a \in A$.
+\item If $y(v, f) \neq y(v, 0)$ for some $f \in \mathrm{Flag}$, then $S_0 = \{f' \in \mathrm{Flag} : y(v, f') = y(v, 0)\}$ satisfies $1 \le |S_0| \le 4$. Cyclically rotating $z_v(f') \mapsto z_v(f') + 1 \pmod 5$ on $f' \in S_0$ preserves injectivity of $f' \mapsto (y(v, f'), z_v(f'))$ while multiplying $\prod_{f' \in \mathrm{Flag}} \zeta_5^{z_v(f')}$ by $\zeta_5^{|S_0|} \neq 1$, forcing $\sum_{z_v} \prod_{f'} \zeta_5^{z_v(f')} = 0$ (\texttt{Flags.lean: flagSum\_cancel}).
+\item Consequently, only the uniform lift $y(v, f) = \mathrm{request}(x, v)$ survives, yielding
+\[
+  [t^{\mathbf{1}_A}]\,\perm_m\!\Bigl(I_m + \sum_{a \in A} t_a B_a(x)\Bigr) = \mu_\sigma \prod_{e \in E} \mathbf{1}[x(e, \mathrm{false}) = x(e, \mathrm{true})],
+\]
+where $\mu_\sigma = |\{\pi \in \mathrm{Perm}(A) : \forall a,\, \pi(a)_1 = \sigma(a)_1\}| \cdot (5! \cdot \zeta_5^{10})^{|V|} \neq 0$ (\texttt{Layout.lean: multiplier\_ne\_zero}). Similarly, for $D = 5 |V|$ and any weights $c : \mathbb{N} \to \CC$, evaluating around $0$ instead of $I_m$ yields
+\[
+  [t^{\mathbf{1}_A}]\Bigl(\sum_{j=0}^D c_j P_j\!\Bigl(\sum_{a \in A} t_a B_a(x)\Bigr)\Bigr) = c_D \mu_\sigma \prod_{e \in E} \mathbf{1}[x(e, \mathrm{false}) = x(e, \mathrm{true})].
+\]
+\end{enumerate}
+\end{lemma}
+
+\subsection{Sign alternation, non-injective collision vanishing, and rank-\texorpdfstring{$n^2$}{n\^2} cycle seams}
+
+Now suppose $f(X)$ has a size-$n$ determinant or border determinant representation. Let $H \in \CC^{n \times n}$ be nonsingular and $E_a(x) \in \CC^{n \times n}$ ($a \in A$) be slot-local in $x$ (meaning $E_a(x)$ depends only on $x$-ports at $v$ when $a = (v, 0)$, and is constant in $x$ when $a_2 \neq 0$). Set $\widetilde{B}_a(x) = H^{-1} E_a(x)$.
+
+\begin{lemma}[Alternating collision cancellation and single-open-cycle rank-$n^2$ cut (\texttt{Alternation.lean}, \texttt{CycleCut.lean}, \texttt{Decompose.lean})]
+\label{lem:det-cut}
+Let $n \ge 1$ and $q \ge 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Removal of row injectivity via equal-column determinants (\texttt{alt\_collision}, \texttt{marked\_alt}):} By \texttt{mixed\_identity true}, $[t^{\mathbf{1}_A}]\,\det(H + \sum_{a \in A} t_a E_a(x)) = (\det H) \sum_{\phi : A \hookrightarrow \mathrm{Fin}\,n} \sum_{\pi \in \mathrm{Perm}(A)} \mathrm{sgn}(\pi) \prod_{a \in A} \widetilde{B}_a(x)_{\phi(a), \phi(\pi(a))}$. For any \emph{non-injective} function $\phi : A \to \mathrm{Fin}\,n$ with $\phi(a_1) = \phi(a_2)$ ($a_1 \neq a_2$), the inner signed sum equals $\det_{a, b \in A}(\widetilde{B}_a(x)_{\phi(a), \phi(b)})$, whose columns $a_1$ and $a_2$ are identical and therefore vanishes. Hence
+\[
+  [t^{\mathbf{1}_A}]\,\det\!\Bigl(H + \sum_{a \in A} t_a E_a(x)\Bigr) = (\det H) \sum_{\pi \in \mathrm{Perm}(A)} \mathrm{sgn}(\pi) \sum_{\phi : A \to \mathrm{Fin}\,n} \prod_{a \in A} \widetilde{B}_a(x)_{\phi(a), \phi(\pi(a))}.
+\]
+\item \textbf{Balanced cycle-walk seam of size at most $2$ (\texttt{cut\_at}):} Fix any permutation $\pi \in \mathrm{Perm}(A)$. Starting from $S = \emptyset \subseteq A$, iteratively insert $\pi(a)$ whenever the exiting boundary $\mathrm{exits}(\pi, S) = \pi(S) \setminus S = \{a\}$ is nonempty, and start a fresh unvisited cycle whenever $\mathrm{exits}(\pi, S) = \emptyset$. Each insertion maintains $|\mathrm{exits}(\pi, S)| \le 1$ and increments the visited zero-mark set $U(S) = \{v \in V : (v, 0) \in S\}$ by at most $1$. Stopping when $|U(S_\pi)| = \lfloor |V|/2 \rfloor$ produces a balanced vertex cut $U_\pi \subseteq V$ whose bidirectional arc seam $T_\pi = (\pi(S_\pi) \setminus S_\pi) \cup (\pi(S_\pi^c) \setminus S_\pi^c)$ satisfies $|T_\pi| = 2\,|\mathrm{exits}(\pi, S_\pi)| \le 2$.
+\item \textbf{Rank-$n^2$ matrix flattening across $U_\pi$ (\texttt{factor\_sum}, \texttt{rank\_cycle}):} Conditioning on the boundary assignment $b : T_\pi \to \mathrm{Fin}\,n$ ($|T_\pi \to \mathrm{Fin}\,n| = n^{|T_\pi|} \le n^2$) splits $\sum_{\phi : A \to \mathrm{Fin}\,n} \prod_{a \in A} \widetilde{B}_a(x)_{\phi(a), \phi(\pi(a))} = \sum_{b : T_\pi \to \mathrm{Fin}\,n} \mathrm{side}_{S_\pi}(x|_{U_\pi}, b)\,\mathrm{side}_{S_\pi^c}(x|_{U_\pi^c}, b)$, whose matrix flattening across the half-edge partition owned by $U_\pi \mid U_\pi^c$ has rank at most $n^2$.
+\end{enumerate}
+\end{lemma}
+
+\section{Main stock-\texttt{Mathlib d13f23b7} theorems and model transfers}
+\label{sec:theorems}
+
+When $H \in \CC^{n \times n}$ is singular, $\det(z I_n + H) = \mathrm{charpoly}(-H)(z)$ vanishes for only finitely many $z \in \CC$, so $z I_n + H$ is invertible on a punctured neighborhood of $0$ (\texttt{Border.lean: shift\_unit}). Passing first $z \to 0$ and then $j \to \infty$ along a coefficientwise border sequence $f_j \to f$ keeps $(x \mapsto c \cdot \mathrm{readout}(f, J, B(x)))$ inside the affine Zariski closure of $\mathrm{sumSet}(G.\mathrm{portOwner}, q, n)$ (\texttt{Border.lean: border\_rank\_sum}).
+
+\begin{sloppypar}
+For any target exponent $C \in \mathbb{N}$, set $k = 8 C + 1$, $b = (k + 2)^2 = (8 C + 3)^2$, and $d = 3 b$, and take the $d \times d$ square grid $G = \mathrm{SquareGrid.graph}(d)$ ($|V| = d^2$, maximum degree $4$, and explicit jet degree $D = 5 d^2 = 45 (8 C + 3)^4$). Every balanced vertex subset $U_\pi \subseteq V$ of size $\lfloor d^2 / 2 \rfloor$ crosses at least $b = d/3 = (8 C + 3)^2$ grid edges (\texttt{SquareGrid.\allowbreak balanced\_cut}), satisfying $\sqrt{b} = k + 2 > k + 1$. Because the index set $\mathrm{Perm}(A)$ has fixed finite cardinality $(5 d^2)!$ independent of $q, m, n$, instantiating OpenAI's formalized Euclidean price theorem (\texttt{Support.OAI.\allowbreak Hierarchy.\allowbreak PrimeFlats} and \texttt{FamilyPrice.lean:\allowbreak\ indexed\_cut\_family\_hard}) yields a threshold $N$ such that every $q \ge N$ forces $q^{8 C + 1} < n^2$. Choosing $q = \max\{q' : D (q')^4 \le m\}$ with $A = 16 D + 1$ and $q \ge A^{2 C}$ gives $D q^4 \le m \le A q^4$ for all large $m$ (\texttt{Size.lean:\allowbreak\ choose\_alphabet}), so $n \le m^C \implies n^2 \le A^{2 C} q^{8 C} \le q^{8 C + 1}$, a contradiction!
+\end{sloppypar}
+
+To transfer this lower bound to border ABPs and affine-leaf formulas without blowup:
+\begin{sloppypar}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Unit-determinant Cramer pencils and exact $L \times L$ formula compilation (\texttt{Pencil.lean}, \texttt{Formula.lean}):} Define a unit-determinant affine linear system $M x = b$ with $\det M = 1$, affine entries in $M$ and $b$, and output coordinate $x_i$; Cramer's rule gives $x_i = \det(M[i \leftarrow b])$ of exact size $|\iota|$ (\texttt{Pencil.\allowbreak to\_det}). Joining two systems across an upper-triangular block matrix (\texttt{Pencil.\allowbreak join}) preserves $\det = 1$ and compiles every affine-leaf \texttt{Formula} with $L = F.\mathrm{leaves}$ leaves into an exact $L \times L$ affine determinant (\texttt{HasExactDeterminant F.leaves F.eval}).
+\item \textbf{Strict upper-triangular ABP and border ABP conversion (\texttt{Branching.lean}):} For any \texttt{ABP $\sigma$ $n$} with adjacency matrix $P.\mathrm{adj}$ on $\mathrm{Fin}(n+2)$, $(I - P.\mathrm{adj})^{-1} = \sum_{k=0}^{n+1} P.\mathrm{adj}^k$ by nilpotency ($P.\mathrm{adj}^{n+2} = 0$) and $\det(I - P.\mathrm{adj}) = 1$, converting \texttt{HasBorderABP $n$ $p$} directly into \texttt{HasBorderDeterminant $(n + 2)$ $p$}.
+\end{itemize}
+\end{sloppypar}
+
+\begin{theorem}[Main 3-kernel \texttt{-{}-compare} theorems]
+\label{thm:main-d13f23b7}
+\begin{sloppypar}
+In pure stock \texttt{Mathlib d13f23b7} (\texttt{Lean v4.34.1}, verified by \texttt{con-leche\allowbreak\ -{}-verified\allowbreak\ -{}-compare}, \texttt{con-ron\allowbreak\ -{}-verified\allowbreak\ -{}-compare}, and \texttt{nanoda\_bin} with axiom footprint $\{\texttt{propext},\allowbreak\ \texttt{Classical.choice},\allowbreak\ \texttt{Quot.sound}\}$):
+\end{sloppypar}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Super-quartic border determinantal permanent} (\texttt{permanent\_border\_\allowbreak determinant\_\allowbreak superquartic}): Eventually for all $m, n \in \mathbb{N}$, $\texttt{HasBorderDeterminant}\;n\;(\texttt{permanentPolynomial}\;m)$ implies $m^{1025} \le n^{256}$.
+\item \textbf{Superpolynomial border determinantal permanent} (\texttt{permanent\_border\_determinant\_\allowbreak superpolynomial}): For every $C \in \mathbb{N}$, eventually for all $m \in \mathbb{N}$ and all $n \le m^C$, $\neg\texttt{HasBorderDeterminant}\;n\;(\texttt{permanentPolynomial}\;m)$ (and consequently $\neg\texttt{HasExactDeterminant}\;n\;(\texttt{permanentPolynomial}\;m)$).
+\item \textbf{Fixed-degree principal permanent truncations} (\texttt{fixed\_degree\_principal\_\allowbreak permanent\_\allowbreak arbitrary\_exponent}): For every $C \in \mathbb{N}$, setting $D = 45(8C+3)^4$, eventually for all $m \in \mathbb{N}$, all coefficient sequences $c : \mathbb{N} \to \CC$ with $c_D \neq 0$, and all $n \le m^C$, $\neg\texttt{HasBorderDeterminant}\;n\;\bigl(\sum_{j=0}^D c_j P_j(X)\bigr)$.
+\item \textbf{Superpolynomial border ABP and formula lower bounds} (\texttt{permanent\_border\_abp\_\allowbreak and\_formula\_\allowbreak superpolynomial}): For every $C \in \mathbb{N}$, eventually for all $m \in \mathbb{N}$, no border ABP with $n \le m^C$ internal vertices computes $\perm_m$, and every affine-leaf formula $F$ computing $\perm_m$ satisfies $m^C < F.\mathrm{leaves}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Explicit finite thresholds via corank-1 implicit Artinian jet height}
+\label{sec:quantitative}
+
+While Section~\ref{sec:gridjet} uses $(5 d^2)!$ permutation summands on a square grid to achieve maximal formal simplicity in Lean, its asymptotic threshold $M_0(C)$ grows rapidly with $d$. In our companion analytic construction (backed by $16$ zero-import Lean~4.37.1 empty-axiom \texttt{[]} modules with $98$ public theorems and verified independently by our cold cross-family referee suite), we optimize the finite threshold for super-quartic border determinantal bounds by replacing the $(5 d^2)!$-term full expansion with a $2^d$-term implicit Artinian height recursion.
+
+At a smooth zero $Y_*$ of $f(X) = \det M(X)$ ($f(Y_*) = 0$, $\partial_N f(Y_*) \neq 0$), Jacobi's formula forces $\mathrm{corank}(M(Y_*)) = 1$. Over the commutative Artinian ring $R = \CC[t_1, \dots, t_d]/(t_1^2, \dots, t_d^2)$, Hensel lifting produces a unique root $z \in \mathfrak{m}_R$ of $f(Y_* + z N + \sum_{i=1}^d t_i D_i(\alpha_i)) = 0$. Propagating covectors down unary transitions of the normalized kernel recursion and halting immediately on scalar binary branches $(\rho x_H) C'_0 x_{J \setminus H}$ decomposes the top multilinear coefficient $T_f(\alpha) = [t_1 \cdots t_d] z$ into $\sum_{\emptyset \neq S \subsetneq [d]} T_S(\alpha)$ with flattening rank
+\[
+  \mathrm{rank}_{S \mid S^c}(T_S) \le R_S = \begin{cases} n & \text{if } |S| = d/2, \\ 1 & \text{if } |S| \neq d/2. \end{cases}
+\]
+By Hurwitz's theorem on the univariate normal line $\phi_j(w) = f_j(X_* + w N)$, a border sequence $f_j \to f$ admits a single shifted basepoint $X_{*,j} = X_* + z_j N$ ($z_j \to 0$) common to \emph{all} slot-direction tables $\alpha \in \prod_{i=1}^d \Omega_i$ simultaneously, so $T_{f_j} \to T_f$ entrywise even when $\|M_j\| \to \infty$.
+
+Routing $E = d(d-1)$ comparison wires between $d = 2r$ bipartite port pairs $(R_i, C_i)$ through a fixed background matrix $\epsilon A$ with rank-1 marked tangent matrices $M_i(\alpha_i)$ and simplex-difference Euclidean site vectors $u_{ij} = (e_i - e_j)/\sqrt{2} \in \RR^d$ requires row budget $m \ge 1 + ((3d+1) 2^{r-1} - d) q^{d-1}$ at total degree $D = d^2 + 2$, yielding the order-sensitive exponent $b_d = \sqrt{d^3/2}/(d - 1)$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item At $d = 30$ ($D = 902$), $b_{30} = \sqrt{13500}/29 \approx 4.0065 > 1025/256 > 4$.
+\item At $d = 110$ ($D = 12,102$, $\epsilon = 59$, $b_{110} > 7.48$), explicit Gaussian mean-width and supplier-radius evaluation proves $n^{16} \ge m^{65}$ ($n \ge m^{4.0625}$) unconditionally for every $m \ge 2^{10,000}$, with zero numerical flow search.
+\item Letting $d$ grow slowly with $\log m$ yields the concrete superpolynomial scaling $\log_2 n = \Omega\bigl((\log m)^{3/2} / (\log\log m)^{1/4}\bigr)$. Our cold referee audit also verified analytic Cauchy and Crofton linear-programming dual optimality on correlated antipodal wire configurations (confirming exact target price $2 E \log_2 q$ on the $161$-mark, $480$-wire Strassen $K_4$ construction with $R^2 = 537,710,925,289,019$).
+\end{itemize}
+
+\section{Multi-kernel verification and artifact inventory}
+\label{sec:verification}
+
+Table~\ref{tab:f2cones} summarizes the formal verification artifacts for this work: the pure stock-\texttt{Mathlib d13f23b7} challenge cone, the 3-kernel \texttt{-{}-compare}-verified \texttt{Front2Solution} proof cone (\texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, \texttt{nanoda\_bin}, plus planted-fault \texttt{False} negative control), and the 5-kernel zero-import Lean~4.37.1 empty-axiom (\texttt{[]}) algebraic certificate suite.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-kernel \texttt{Mathlib d13f23b7} comparator cones and 5-kernel zero-import Lean~4.37.1 certificates.}
+\label{tab:f2cones}
+\vspace{4pt}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Artifact & Mode & Decls & \texttt{.zst} & SHA-256 prefix / status \\
+\midrule
+\texttt{BorderPermanentSuperpolyChallenge.ndjson.zst} & locked target & $15{,}546$ & $12.1\,\mathrm{MB}$ & \texttt{\FtwoChallengeSha} \\
+\texttt{BorderPermanentSuperpolySolution.ndjson.zst} & 3-kernel \texttt{-{}-compare} & \FtwoSolutionDecls & \FtwoSolutionSize & \texttt{\FtwoSolutionSha} (PASS + neg.\ ctrl) \\
+Zero-import Lean~4.37.1 jet suite ($16$ files) & 5-kernel \texttt{[]} axioms & $98$ thms & source & $\le 232$ active LOC (PASS) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

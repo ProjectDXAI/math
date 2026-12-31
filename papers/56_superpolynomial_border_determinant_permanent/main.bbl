@@ -1,0 +1,59 @@
+\begin{thebibliography}{1}
+
+\bibitem{Barton2026Paper48}
+T.J. Barton.
+\newblock Cross-repository \texttt{Mathlib d13f23b7} kernel-cone linking and
+  dominator \texttt{ProofCut}s, codimension-2 exceptional {Hodge} pairings on
+  {$C^4$}, and unconditional cubic permanent {ABP} and formula lower bounds.
+\newblock DX Research Group (DXRG Inc.), \texttt{hexagon:2612.12072v1},
+  \url{https://hexagonmath.org/paper/2612.12072}, 2026.
+
+\bibitem{LandsbergRessayre2017}
+J.~M. Landsberg and Nicolas Ressayre.
+\newblock Permanent v.\ determinant: An algebro-geometric approach.
+\newblock {\em Linear Algebra and its Applications}, 528:80--101, 2017.
+
+\bibitem{MignonRessayre2004}
+Thierry Mignon and Nicolas Ressayre.
+\newblock A quadratic bound for the determinant and permanent problem.
+\newblock {\em International Mathematics Research Notices},
+  2004(79):4241--4253, 2004.
+
+\bibitem{Nisan1991}
+Noam Nisan.
+\newblock Lower bounds for non-commutative computation.
+\newblock {\em Proceedings of the Twenty-Third Annual ACM Symposium on Theory
+  of Computing (STOC)}, pages 410--418, 1991.
+
+\bibitem{OpenAIPermanentCubic2026}
+{OpenAI Math Contributors}.
+\newblock A cubic lower bound for border determinantal complexity of the
+  permanent (family 108, \texttt{ComparatorChallenges/PermanentCubic.lean}).
+\newblock \url{https://github.com/openai/math}, September 2026.
+
+\bibitem{OpenAIEuclideanSpectrum2026}
+{OpenAI Math Contributors}.
+\newblock Euclidean geometry in the asymptotic spectrum of tensors and
+  applications to {Valiant}'s hierarchy (family 379, \texttt{OAI.Hierarchy}).
+\newblock \url{https://github.com/openai/math}, November 2026.
+
+\bibitem{OpenAIMath2026}
+{OpenAI Math Contributors}.
+\newblock \texttt{openai/math}: Formalized mathematical challenges and
+  solutions in {Lean} 4 (\texttt{Mathlib d13f23b7}, revision
+  \texttt{0364b3e06d1c3b91}).
+\newblock \url{https://github.com/openai/math}, 2026.
+
+\bibitem{Strassen1988}
+Volker Strassen.
+\newblock The asymptotic spectrum of tensors.
+\newblock {\em Journal f\"ur die reine und angewandte Mathematik},
+  384:102--152, 1988.
+
+\bibitem{Valiant1979}
+Leslie~G. Valiant.
+\newblock Completeness classes in algebra.
+\newblock {\em Proceedings of the Eleventh Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 249--261, 1979.
+
+\end{thebibliography}
