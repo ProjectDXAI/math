@@ -1,0 +1,64 @@
+\begin{thebibliography}{10}
+
+\bibitem{Barton2026Paper47}
+T.J. Barton.
+\newblock 31-bit \texttt{con-ron} verification of the 99.74 {GB} full
+  {$\mathrm{GL}_n$} reciprocity cone, five crown-jewel sub-cones, exact
+  {Tannakian} dual recognition, and exceptional/dyadic {Langlands} extensions.
+\newblock DX Research Group (DXRG Inc.),
+  \url{https://github.com/ProjectDXAI/math}, 2026.
+
+\bibitem{Chenevier2019}
+Ga\"etan Chenevier.
+\newblock Subgroups of {$\mathrm{Spin}(7)$} or {$\mathrm{SO}(7)$} with each
+  element conjugate to some element of {$G_2$}, and applications to automorphic
+  forms.
+\newblock {\em Documenta Mathematica}, 24:95--161, 2019.
+
+\bibitem{ConstantTerm2026GLN}
+ConstantTerm Contributors.
+\newblock \texttt{constantterm/gln}: Formalized {Langlands} reciprocity for
+  {$\mathrm{GL}_n$} over number fields and split-reductive extensions in {Lean}
+  4.
+\newblock \url{https://github.com/constantterm/gln}, 2026.
+
+\bibitem{HarrisKhareThorne2023}
+Michael Harris, Chandrashekhar~B. Khare, and Jack~A. Thorne.
+\newblock A local-global principle for {$G_2$}-valued {Galois} representations.
+\newblock {\em Duke Mathematical Journal}, 172(9):1635--1679, 2023.
+
+\bibitem{HundleyLiu2022}
+Joseph Hundley and Baiying Liu.
+\newblock On automorphic descent from {$\mathrm{GL}_7$} to {$G_2$}.
+\newblock {\em Journal of the European Mathematical Society}, 24(3):755--799,
+  2022.
+
+\bibitem{Larsen1994}
+Michael Larsen.
+\newblock On the semisimplicity of low-dimensional representations of
+  semisimple groups in characteristic {$p$}.
+\newblock {\em Journal of Algebra}, 173(2):219--236, 1995.
+
+\bibitem{Liu2026GlobalLanglands}
+Jihao Liu.
+\newblock Global {Langlands} correspondence for reductive groups over function
+  fields (version 2).
+\newblock \url{https://jihaoliu.org/abs/2612.0205/}, 2026.
+
+\bibitem{NewtonThorne2021}
+James Newton and Jack~A. Thorne.
+\newblock Symmetric power functoriality for holomorphic modular forms, {II}.
+\newblock {\em Publications Math\'ematiques de l'IH\'ES}, 134:117--152, 2021.
+
+\bibitem{Soudry2005}
+David Soudry.
+\newblock On {Langlands} functoriality from classical groups to
+  {$\mathrm{GL}_n$}.
+\newblock {\em Ast\'erisque}, 298:335--396, 2005.
+
+\bibitem{Sutherland2026GLN}
+Andrew~V. Sutherland.
+\newblock Overview and challenge audit notes on \texttt{constantterm/gln}.
+\newblock \url{https://math.mit.edu/~drew/gln/}, 2026.
+
+\end{thebibliography}
