@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\emergencystretch=2.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Zero-Custom-Definition Stock-Mathlib Semantic Bridges for \texttt{constantterm/gln} and Base-Change Ramanujan Transfer for Quasi-Split Outer-Twisted Reductive Groups}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We can run independent external Lean typecheckers to verify that a formal proof obeys Lean's type theory, yet kernel checks alone do not show whether custom definitions match standard mathematical meaning. In a December 30, 2026 verification record for \texttt{constantterm/gln}, Andrew Sutherland noted that the challenge specification defines its objects across 37,779 lines on top of Mathlib. In addition, the split-reductive Ramanujan clause \texttt{Results.arthurForm} in \texttt{constantterm/gln} covers only untwisted split Chevalley and split reductive groups. We address both points in a Lean v4.37.1 and Mathlib v4.37.1 package whose specification file \texttt{Challenge.lean} is 172 physical lines, imports only stock Mathlib, and introduces zero custom definitions. In our first theorem suite, we prove pure stock-Mathlib semantic unwrapping bridges from the coordinate premise of \texttt{GrothendieckKatz.InCoordinates} to invertible algebraic fundamental solution matrices of univariate rational differential systems over \texttt{RatFunc k}. In the same suite, we unwrap the Artin clauses of \texttt{constantterm/gln} to arbitrary universe-zero number fields, critical-line zero localization, and entire Aramata-Brauer Dedekind zeta quotients $\zeta_L(s)/\zeta_K(s)$ that are non-vanishing on $\operatorname{Re}(s) > 1/2$. In our second theorem suite, we formalize diagram folding of finite Cartan matrices, twisted dual L-group semidirect products, and cyclic Hilbert 90 on complex dual tori across arbitrary orbit decompositions. From those L-group theorems we prove unconditional local Ramanujan temperedness transfer from split base change to all four irreducible quasi-split outer-twisted families ($\mathrm{U}_{n,E/F}$, ${}^2 D_{n}$, ${}^2 E_6$, and ${}^3 D_4$), together with a concrete non-abelian $S_3$ triality ${}^3 D_4$ witness over $\mathbb{Q}$. Every theorem in \texttt{Challenge.lean} passes \texttt{lake comparator} and three independent external typecheckers (\texttt{con-leche}, \texttt{con-ron}, and \texttt{nanoda\_bin}) using only the three standard Lean axioms.
+\end{abstract}
+
+\section{Introduction and motivation}
+
+The authors of \texttt{constantterm/gln} \cite{constantterm2026gln} state a Lean 4 specification of the global Langlands correspondence for $\mathrm{GL}_n$ over number fields together with corollaries in arithmetic geometry and automorphic representation theory. On December 30, 2026, Andrew Sutherland published an independent multi-kernel audit of \texttt{constantterm/gln} \cite{sutherland2026gln}. In that audit, Sutherland observed that external kernel checks confirm logical derivation from the standard axioms of Lean. At the same time, Sutherland noted a separate semantic audit problem because \texttt{Challenge.lean} in \texttt{constantterm/gln} builds 37,779 lines of custom definitions on top of Mathlib before stating its final theorems.
+
+A mathematician who audits a formalized theorem needs a short specification file written strictly in stock Mathlib types. When a specification file contains zero custom definitions and fits on three printed pages, a domain expert can read every quantifier and every hypothesis directly in a few minutes. We prove conditional bridge theorems that connect the internal premises of \texttt{constantterm/gln} to self-contained consequences stated exclusively in standard Mathlib vocabulary.
+
+We also address reductive groups beyond untwisted split groups. Line 37,769 of \texttt{constantterm/\allowbreak gln/\allowbreak Challenge.lean} states \texttt{Results.arthurForm} via \texttt{ArthurRamanujanSplitReductive} (line 37,477), which quantifies only over untwisted split \texttt{Chevalley C n} and \texttt{Split D n} groups attached to a finite Cartan matrix \texttt{C}. Over function fields, Jihao Liu \cite{liu2026langlands} proved global Langlands and Ramanujan temperedness for quasi-split reductive groups in his December 29, 2026 v2 manuscript. Quasi-split reductive groups include the outer-twisted families $\mathrm{U}_{n,E/F}$, ${}^2 D_n$, ${}^2 E_6$, and triality ${}^3 D_4$. Over number fields, Arthur \cite{arthur2013endoscopic}, Mok \cite{mok2015endoscopic}, and Kaletha, Minguez, Shin, and White \cite{kmsw2014endoscopic} developed endoscopic classification for classical and unitary groups through twisted conjugacy in the Langlands dual L-group \cite{steinberg1968endomorphisms,kottwitz1982rational}.
+
+In this paper we present a modular Lean v4.37.1 package (\texttt{palomar\_v4371}) that resolves both the zero-custom-definition specification audit for two flagship arithmetic-geometric pillars of \texttt{constantterm/gln} and the local Satake and L-group base-change Ramanujan bridge from split reductive groups to all quasi-split outer-twisted pinned reductive groups.
+
+\subsection{Summary of verified Lean v4.37.1 theorems}
+
+Every claim in this paper corresponds to one of six theorems declared in \texttt{palomar\_v4371/\allowbreak Challenge.lean} and proved without \texttt{sorry}, without \texttt{native\_decide}, and without custom axioms in \texttt{palomar\_v4371/\allowbreak Solution.lean}:
+\begin{enumerate}
+  \item \texttt{StockLanglands.univariate\_ratfunc\_grothendieck\_katz\_of\_inCoordinates}: proves in stock Mathlib that \texttt{RatFunc k} over any characteristic-zero field \texttt{k} has essential finite type over \texttt{k} with univariate transcendence basis $X$, constructs the canonical rational derivation $D_0$ with $D_0(X) = 1$, and proves that the exact premise of \texttt{GrothendieckKatz.InCoordinates} implies the existence of a finite extension $M / \mathrm{RatFunc}(k)$, an extended derivation $D_M$, and an invertible fundamental solution matrix $g \in \mathrm{GL}_n(M)$ solving $D_M(g) + A_M g = 0$ whenever $(D_0 + A)^p$ vanishes modulo $p$ for all large primes $p$.
+  \item \texttt{StockLanglands.stock\_artin\_holomorphy\_and\_grh\_bridge}: proves in stock Mathlib that every number field embeds isomorphically as an \texttt{IntermediateField} of $\overline{\mathbb{Q}}$ over $\mathbb{Q}$ (discharging the first clause of \texttt{Field.Choices} unconditionally), transfers \texttt{Fld}-quantified theorems to arbitrary universe-zero number fields, proves critical-line localization $\operatorname{Re}(s) = 1/2$ from functional-equation symmetry and $\operatorname{Re}(s) > 1/2$ non-vanishing, constructs the unitary $([L:K]-1)$-dimensional augmentation representation $\rho_{\mathrm{aug}}$ of $\operatorname{Gal}(L/K)$ with trivial fixed space and exact Frobenius determinant factorization $(1 - u)\det(I - u \rho_{\mathrm{aug}}(\sigma)) = (1 - u^{\operatorname{ord}(\sigma)})^{|\operatorname{Gal}(L/K)|/\operatorname{ord}(\sigma)}$, and deduces the entire Aramata-Brauer quotient $\zeta_L(s)/\zeta_K(s)$ non-vanishing on $\operatorname{Re}(s) > 1/2$.
+  \item \texttt{StockLanglands.folded\_cartan\_classification\_and\_duality}: proves that diagram folding of any finite Cartan matrix \texttt{M.IsFiniteCartan} under a diagram automorphism $\theta$ with orbit row sums dividing $2$ produces a finite Cartan matrix, proves \texttt{IsFiniteCartan} and exact determinants for $B_m$, $C_m$, $F_4$, and $G_2$, verifies transpose Langlands duality $B_m^{\mathsf{T}} = C_m$, $F_4^{\mathsf{T}} \cong F_4$, and $G_2^{\mathsf{T}} \cong G_2$, and proves the five explicit outer-twisted foldings $A_{2m-1}^{(2)} \to C_m$, $A_{2m}^{(2)} \to C_m$, $D_{m+1}^{(2)} \to B_m$, $E_6^{(2)} \to F_4$, and $D_4^{(3)} \to G_2$.
+  \item \texttt{StockLanglands.twisted\_lgroup\_semidirect\_norm\_and\_steinberg\_orbit}: constructs the twisted dual torus L-group $\widehat{T} \rtimes \mathbb{Z}$ via Mathlib's \texttt{SemidirectProduct}, proves the twisted conjugation law and the $r$-fold norm formula $(t, 1)^r = (\operatorname{norm}_\theta^r(t), r)$, proves $\theta$-invariance of $\operatorname{norm}_\theta^r(t)$ and vanishing on coboundaries, proves cyclic Hilbert 90 on transitive $\theta$-orbits, and proves that the folded-orbit product map $\Phi_\theta(t)(O) = \prod_{j \in O} t_j$ is surjective onto $(\text{orbits} \to \mathbb{C}^\times)$ with exact fibers equal to $\widehat{T}$-twisted conjugacy classes.
+  \item \texttt{StockLanglands.quasisplit\_outer\_twisted\_ramanujan\_from\_split\_base\_change}: proves for any extension $E/F$ of number fields, any finite prime $v$ of $\mathcal{O}_F$, any finite Cartan matrix $M$ with diagram automorphism $\theta$, and any local Frobenius twist $\tau = \theta^k$ of period dividing $d_v > 0$, that if the split base-change norm parameter $\operatorname{norm}_{\tau}^{d_v}(c_v)$ lies in the unitary Ramanujan locus $|(\operatorname{norm}_{\tau}^{d_v}(c_v))_i| = 1$, then every folded-orbit character $\prod_{j \in O} c_{v,j}$ is gauge-invariant of modulus $1$ and $c_v$ admits a $\tau$-fixed twisted $\widehat{T}$-conjugate representative $c'_v = s \cdot c_v \cdot \tau(s)^{-1}$ satisfying $|c'_{v,i}| = 1$ at every coordinate simultaneously.
+  \item \texttt{StockLanglands.triality\_d4\_nonabelian\_s3\_witness}: proves that $P(X) = X^3 - 2 \in \mathbb{Q}[X]$ is irreducible with splitting field $E/\mathbb{Q}$ a Galois number field satisfying $\operatorname{Gal}(E/\mathbb{Q}) \cong S_3$, proves $|\operatorname{Aut}(D_4)| = 6$, exhibits explicit prime witnesses $p = 31$ (split), $p = 5$ (transposition), and $p = 7$ (3-cycle), and proves the exact local twisted Satake Euler factor identities $(1 - p^{-s})^4$, $(1 - p^{-s})^2(1 - p^{-2s})$, and $(1 - p^{-s})(1 - p^{-3s})$ for all primes $p$ and all $s \in \mathbb{C}$.
+\end{enumerate}
+
+\section{Stock-Mathlib semantic unwrapping of \texttt{constantterm/gln}}
+
+\subsection{Univariate Grothendieck-Katz \texorpdfstring{$p$}{p}-curvature bridge}
+
+In Katz's arithmetic theory of linear differential equations \cite{katz1970nilpotent,katz1982conjecture}, the Grothendieck-Katz $p$-curvature conjecture asserts that a linear differential system over a finitely generated characteristic-zero function field possesses a full basis of algebraic solutions if and only if its $p$-curvatures vanish modulo $p$ for almost all primes $p$. Within \texttt{constantterm/\allowbreak gln/\allowbreak Challenge.lean} (lines 35,980 to 36,032), the coordinate formulation \texttt{GrothendieckKatz.\allowbreak InCoordinates} is already phrased in stock Mathlib types, using \texttt{Algebra.\allowbreak EssFiniteType k L}, \texttt{IsTranscendenceBasis k x}, commuting derivations $D_i$ dual to $x_j$, matrix integrability, finitely generated $\mathbb{Z}$-subalgebras $R \subset L$ witnessing modulo-$p$ divisibility of the $p$-th iterate $(v \mapsto D_i \circ v + A_i v)^{[p]}(e_b)_a$, and K\"ahler differentials \texttt{KaehlerDifferential.\allowbreak D k M} over a finite extension $M/L$.
+
+Two nontrivial steps remain to see that \texttt{InCoordinates} delivers the classical differential-algebra statement over $\mathrm{RatFunc}(k) = k(X)$:
+\begin{enumerate}
+  \item One must verify without custom hypotheses that $L = \mathrm{RatFunc}(k)$ satisfies \texttt{Algebra.\allowbreak EssFiniteType k (RatFunc k)}, that the singleton tuple $x_0 = X$ satisfies \texttt{IsTranscendence\allowbreak Basis k x}, and that $k(X)$ carries a $k$-derivation $D_0$ with $D_0(X) = 1$ whose integrability condition
+  \[
+    (A_j).\mathrm{map}(D_i) + A_i A_j = (A_i).\mathrm{map}(D_j) + A_j A_i
+  \]
+  holds automatically for $d = 1$.
+  \item The conclusion of \texttt{InCoordinates} states that the $M$-span of K\"ahler-horizontal vectors
+  \[
+    \mathcal{H}(M) = \Bigl\{v \in M^n \;\Big|\; \forall a,\; d_{M/k}(v_a) + (A_M v)_a \, d_{M/k}(X_M) = 0 \text{ in } \Omega^1_{M/k}\Bigr\}
+  \]
+  equals all of $M^n$. One must convert $\operatorname{span}_M \mathcal{H}(M) = M^n$ into an actual derivation $D_M : \operatorname{Der}_k(M, M)$ extending $D_0$ and an invertible fundamental matrix $g \in \mathrm{GL}_n(M)$ satisfying the classical matrix differential equation $D_M(g) + A_M g = 0$.
+\end{enumerate}
+
+In \texttt{StockUnwrapping/\allowbreak GrothendieckKatz.lean}, we prove both steps using Mathlib's formal \'etale K\"ahler differential isomorphism \texttt{KaehlerDifferential.\allowbreak tensorKaehler\allowbreak EquivOf\allowbreak FormallyEtale}:
+\begin{equation}
+  M \otimes_{k(X)} \Omega^1_{k(X)/k} \xrightarrow{\;\sim\;} \Omega^1_{M/k}.
+\end{equation}
+Because $k[X] \to k(X)$ is a localization (\texttt{Algebra.\allowbreak FormallyEtale.\allowbreak of\_isLocalization}) and any finite extension $M / k(X)$ in characteristic zero is separable (\texttt{Algebra.\allowbreak FormallyEtale.\allowbreak of\_isSeparable}), formal \'etaleness lifts $\frac{d}{dX}$ uniquely from $k[X]$ to $D_0$ on $k(X)$ and then to $D_M$ on $M$ with $D_M \circ d_{M/k} = D_M$. Applying the universal derivation functional of $D_M$ to $d_{M/k}(v_a) + (A_M v)_a \, d_{M/k}(X_M) = 0$ shows that every K\"ahler-horizontal vector satisfies $D_M(v_a) + (A_M v)_a = 0$. The set $\mathcal{H}(M)$ is a $k$-subspace of $M^n$, and the hypothesis $\operatorname{span}_M \mathcal{H}(M) = M^n$ ensures that $\mathcal{H}(M)$ spans $M^n$ over $M$. Selecting a maximal $M$-linearly independent subset of $\mathcal{H}(M)$ via \texttt{exists\_linearIndependent} produces an $M$-basis of $M^n$ contained in $\mathcal{H}(M)$, whose basis vectors form the columns of an invertible matrix $g \in \mathrm{GL}_n(M)$ solving $D_M(g) + A_M g = 0$.
+
+\subsection{Number-field \texttt{Fld} transfer, critical-line zeros, and Aramata-Brauer holomorphy}
+
+In \texttt{constantterm/gln/Challenge.lean}, Artin representations and automorphic forms are indexed over the fixed subfield type \texttt{Fld := IntermediateField $\mathbb{Q}$ (AlgebraicClosure $\mathbb{Q}$)} (lines 1,004 to 1,010), while arbitrary universe-zero number fields $F$ are linked to \texttt{Fld} through the existential premise \texttt{Field.Choices} (line 24,303). In \texttt{StockUnwrapping/ArtinHolomorphy.lean}, we use Mathlib's \texttt{NumberField.Embeddings} instance \texttt{Nonempty ($K \to+*$ AlgebraicClosure $\mathbb{Q}$)} to prove unconditionally that every \texttt{[Field K] [NumberField K]} is ring-isomorphic to a number-field subextension $k \in \texttt{Fld}$. As a result, any isomorphism-invariant predicate proved for all subfields in \texttt{Fld} holds unconditionally for every universe-zero number field in Mathlib.
+
+Next, for any finite Galois extension $L/K$ of degree $d = [L:K]$, let $G = \operatorname{Gal}(L/K)$ act by left translation on $\ell^2(G, \mathbb{C})$. In \texttt{StockUnwrapping/ArtinCycleDet.lean}, \texttt{AugmentationDet.lean}, and \texttt{AugmentationRep.lean}, we decompose $\ell^2(G, \mathbb{C}) = \mathbb{C} \mathbf{1}_G \oplus V_{\mathrm{aug}}$ where $V_{\mathrm{aug}} = \ker(\sum_{g \in G} v_g)$ has dimension $d - 1$. Choosing an orthonormal basis of $V_{\mathrm{aug}}$ yields a unitary homomorphism
+\[
+  \rho_{\mathrm{aug}} : \operatorname{Gal}(L/K) \longrightarrow \mathrm{GL}_{d-1}(\mathbb{C})
+\]
+with two verified properties:
+\begin{enumerate}
+  \item The global invariant subspace $\bigcap_{\sigma \in G} \ker(\rho_{\mathrm{aug}}(\sigma) - I_{d-1})$ has dimension $0$, because any $G$-invariant vector on $G$ is constant and its coordinates sum to zero.
+  \item For every $\sigma \in G$ of order $m = \operatorname{ord}(\sigma)$ and every $u \in \mathbb{C}$, partitioning $G$ into $|G|/m$ right $\langle \sigma \rangle$-cosets block-diagonalizes $I_d - u P_\sigma$ into $|G|/m$ cyclic shift blocks of determinant $1 - u^m$, so the determinants satisfy
+  \begin{equation}
+    (1 - u) \det\bigl(I_{d-1} - u \rho_{\mathrm{aug}}(\sigma)\bigr) = (1 - u^{\operatorname{ord}(\sigma)})^{|G| / \operatorname{ord}(\sigma)}.
+  \end{equation}
+\end{enumerate}
+At every unramified prime $v$ of $K$ with Frobenius $\sigma_v$ of order $f_v$, setting $u = (N v)^{-s}$ identifies the product $(1 - (Nv)^{-s})^{-1} \det(I - (Nv)^{-s}\rho_{\mathrm{aug}}(\sigma_v))^{-1}$ with $(1 - (Nv)^{-f_v s})^{-d / f_v} = \prod_{w \mid v} (1 - (Nw)^{-s})^{-1}$, which equals the local Euler factor of $\zeta_L(s)$. Combined with \texttt{ArtinConjectureAndRiemannHypothesis} applied to the trivial representation ($m = 1$ simple pole at $s = 1$) and to $\rho_{\mathrm{aug}}$ ($m = 0$ pole order at $s = 1$), Theorem \texttt{stock\_artin\_holomorphy\_and\_grh\_bridge} proves that $\zeta_L(s)/\zeta_K(s)$ extends to an entire function $f_{\mathrm{quot}} : \mathbb{C} \to \mathbb{C}$ non-vanishing on $\{s \in \mathbb{C} \mid \operatorname{Re}(s) > 1/2\}$ \cite{brauer1947artin}.
+
+\section{Quasi-split outer-twisted L-groups and base-change Ramanujan transfer}
+
+\subsection{Unified diagram folding of finite Cartan matrices}
+
+Let $M \in \mathrm{Mat}_{\iota \times \iota}(\mathbb{Z})$ be a finite Cartan matrix (\texttt{Matrix.IsFiniteCartan} in Mathlib) and let $\theta \in \operatorname{Perm}(\iota)$ satisfy $M_{\theta(i), \theta(j)} = M_{i,j}$ for all $i, j \in \iota$. Write $\mathcal{O} = \iota / \langle \theta \rangle$ for the orbit quotient, and for each orbit $O \in \mathcal{O}$ set
+\begin{equation}
+  s(O) = \sum_{y \in O} M_{x_O, y}, \qquad M_{\mathrm{fold}}(O_1, O_2) = \frac{2 \sum_{y \in O_2} M_{x_{O_1}, y}}{s(O_1)},
+\end{equation}
+where $x_O \in O$ is any chosen representative. When distinct vertices in $O$ are non-adjacent in the Dynkin diagram, $s(O) = 2$ and $M_{\mathrm{fold}}(O_1, O_2) = \sum_{y \in O_2} M_{x_{O_1}, y}$. For the even unitary folding $A_{2m}^{(2)}$, the middle pair $\{m-1, m\}$ consists of two adjacent vertices with $M_{m-1, m-1} + M_{m-1, m} = 2 - 1 = 1$, so $s(O_{m-1}) = 1$ and the single formula above multiplies that row by $2$.
+
+\begin{table}[ht]
+\centering
+\caption{Verified outer-twisted diagram foldings and Langlands dual Cartan matrices in Theorem \texttt{folded\_cartan\_classification\_and\_duality}.}
+\label{tab:folded}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Quasi-split group & Twisted type & Order $r$ & Orbit self-sums $s(O)$ & Folded matrix & Dual transpose \\
+\midrule
+$\mathrm{U}_{2m, E/F}$ ($m \ge 2$) & $A_{2m-1}^{(2)}$ & $2$ & $(2, \dots, 2, 2)$ & $C_m$ ($\det = 2$) & $C_m^{\mathsf{T}} = B_m$ \\
+$\mathrm{U}_{2m+1, E/F}$ ($m \ge 2$) & $A_{2m}^{(2)}$ & $2$ & $(2, \dots, 2, 1)$ & $C_m$ ($\det = 2$) & $C_m^{\mathsf{T}} = B_m$ \\
+${}^2 D_{m+1}$ ($m \ge 2$) & $D_{m+1}^{(2)}$ & $2$ & $(2, \dots, 2, 2)$ & $B_m$ ($\det = 2$) & $B_m^{\mathsf{T}} = C_m$ \\
+${}^2 E_6$ & $E_6^{(2)}$ & $2$ & $(2, 2, 2, 2)$ & $F_4$ ($\det = 1$) & $F_4^{\mathsf{T}} \cong F_4$ \\
+${}^3 D_4$ & $D_4^{(3)}$ & $3$ & $(2, 2)$ & $G_2$ ($\det = 1$) & $G_2^{\mathsf{T}} \cong G_2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \texttt{QuasiSplit/FoldedCartanGeneral.lean}, we average a positive-definite diagonal symmetrizer $d_0$ of $M$ over $\langle \theta \rangle$ to obtain a $\theta$-invariant positive-definite symmetrizer $d(i) = \sum_{k=0}^{\operatorname{ord}(\theta)-1} d_0(\theta^k(i))$, and define $D_{\mathrm{fold}}(O) = |O| \, d(x_O) \, s(O) > 0$. Because $s(O_1) \mid 2$, the factor $s(O_1)$ cancels the denominator of $M_{\mathrm{fold}}(O_1, O_2)$ and yields the exact identity
+\begin{equation}
+  D_{\mathrm{fold}}(O_1) \, M_{\mathrm{fold}}(O_1, O_2) = 2 \sum_{x \in O_1} \sum_{y \in O_2} d(x) M_{x,y},
+\end{equation}
+and for any nonzero $w : \mathcal{O} \to \mathbb{Z}$ with pullback $z(x) = w([x])$,
+\begin{equation}
+  w^{\mathsf{T}} \bigl(\operatorname{diag}(D_{\mathrm{fold}}) M_{\mathrm{fold}}\bigr) w = 2 \, z^{\mathsf{T}} \bigl(\operatorname{diag}(d) M\bigr) z > 0.
+\end{equation}
+In \texttt{QuasiSplit/FoldedCartanClassical.lean}, we also construct an explicit integer lower-triangular Cholesky-type factorization $\operatorname{diag}(1, \dots, 1, 2) B_m = R^{\mathsf{T}} R$ for all $m \ge 2$ with $(\det R)^2 = 4$. From this factorization we prove \texttt{(CartanMatrix.B m).IsFiniteCartan} and $\det(B_m) = \det(C_m) = 2$ directly without induction on $m$.
+
+\subsection{Twisted dual torus Hilbert 90 and base-change Ramanujan transfer}
+
+Let $\widehat{T} = (\iota \to \mathbb{C}^\times)$ carry the permutation action of $\theta \in \operatorname{Perm}(\iota)$, and form the semidirect product $\widehat{T} \rtimes \mathbb{Z}$ with multiplication $(t, k)(t', l) = (t \cdot \theta^k(t'), k + l)$ \cite{steinberg1968endomorphisms,kottwitz1982rational}. Conjugation of $(t, 1)$ by $(s, 0) \in \widehat{T}$ acts by the twisted gauge transformation
+\begin{equation}
+  (s, 0)(t, 1)(s, 0)^{-1} = \bigl(s \cdot t \cdot \theta(s)^{-1},\; 1\bigr),
+\end{equation}
+and the $r$-th power satisfies $(t, 1)^r = (\operatorname{norm}_\theta^r(t), r)$ where $(\operatorname{norm}_\theta^r(t))_i = \prod_{k=0}^{r-1} t_{\theta^k(i)}$.
+
+When $\theta$ has orbits of different sizes (such as fixed points together with $2$-cycles in $E_6^{(2)}$ or a fixed point together with a $3$-cycle in $D_4^{(3)}$), the global $r$-fold norm $\operatorname{norm}_\theta^r$ has nontrivial $\mu_r$-torsion at fixed points. Instead, the complete twisted conjugacy invariant on $\widehat{T} \rtimes \{1\}$ is the folded-orbit product map
+\begin{equation}
+  \Phi_\theta : (\iota \to \mathbb{C}^\times) \longrightarrow (\iota / \langle \theta \rangle \to \mathbb{C}^\times), \qquad \Phi_\theta(t)(O) = \prod_{j \in O} t_j.
+\end{equation}
+In \texttt{QuasiSplit/TwistedLGroupHilbert90.lean}, we prove that $\Phi_\theta$ is surjective and satisfies
+\begin{equation}
+  \Phi_\theta(t_1) = \Phi_\theta(t_2) \;\Longleftrightarrow\; \exists s : \iota \to \mathbb{C}^\times,\; \forall i \in \iota,\; t_{1,i} = s_i \, t_{2,i} \, s_{\theta(i)}^{-1}.
+\end{equation}
+When $\langle \theta \rangle$ acts transitively on $\iota$, there is a single orbit of size $|\iota|$, and this equivalence specializes directly to cyclic Hilbert 90: $\operatorname{norm}_\theta^{|\iota|}(t) = 1$ if and only if $t_i = s_i s_{\theta(i)}^{-1}$.
+
+Now let $G$ be a quasi-split pinned reductive group over a number field $F$ split over a finite extension $E/F$, and let $c_v \rtimes \tau$ ($\tau = \theta^k$) be an unramified local Satake parameter at a place $v$ of $F$ with local splitting degree $d_v > 0$ satisfying $\tau^{d_v} = \mathrm{id}_\iota$. Under unramified base change from $F_v$ to $E_w$, the Satake parameter on the split group $G \times_F E$ is the $d_v$-fold twisted norm $\operatorname{norm}_\tau^{d_v}(c_v) \in \widehat{T}$. If the split reductive group $G \times_F E$ satisfies Ramanujan local temperedness at $w$ (as formalized for split groups in \texttt{ArthurRamanujanSplitReductive}), then $|(\operatorname{norm}_\tau^{d_v}(c_v))_i| = 1$ for every $i \in \iota$. For each $\tau$-orbit $O$ of minimal period $m_O \mid d_v$, we have
+\begin{equation}
+  \bigl(\operatorname{norm}_\tau^{d_v}(c_v)\bigr)_{x_O} = \bigl(\Phi_\tau(c_v)(O)\bigr)^{d_v / m_O},
+\end{equation}
+which forces $|\Phi_\tau(c_v)(O)| = 1$ because $d_v / m_O \ge 1$ and norms are nonnegative reals. Setting $c'_{v,i} = \exp\bigl(\log \Phi_\tau(c_v)([i]) / m_{[i]}\bigr) \in \mathbb{C}^\times$ produces a $\tau$-fixed representative with $\Phi_\tau(c'_v) = \Phi_\tau(c_v)$ and $|c'_{v,i}| = 1$ for all $i \in \iota$, and our Hilbert 90 equivalence yields $s \in \widehat{T}$ such that $c'_v = s \cdot c_v \cdot \tau(s)^{-1}$. This establishes Theorem \texttt{quasisplit\_outer\_twisted\_ramanujan\_from\_split\_base\_change}.
+
+\subsection{Non-abelian \texorpdfstring{$S_3$}{S3} triality \texorpdfstring{${}^3 D_4$}{3D4} witness over \texorpdfstring{$\mathbb{Q}$}{Q}}
+
+Unlike unitary and orthogonal outer forms whose outer automorphism groups have order $2$, triality forms ${}^3 D_4$ over $\mathbb{Q}$ can be defined over a non-abelian $S_3$-Galois extension where all three conjugacy classes of $S_3 \cong \operatorname{Aut}(D_4)$ occur as local Frobenius elements. In \texttt{QuasiSplit/TrialityD4Witness.lean}, we prove in stock Mathlib that $P(X) = X^3 - 2 \in \mathbb{Q}[X]$ is irreducible via reduction modulo $7$, that its splitting field $E = \mathbb{Q}(\sqrt[3]{2}, \omega)$ is a degree-$6$ Galois number field with $\operatorname{Gal}(E/\mathbb{Q}) \cong \operatorname{Perm}(\mathrm{Fin}\;3) = S_3$, and that $\operatorname{Aut}(D_4)$ has cardinality $6$. We further prove concrete Frobenius splitting factorizations at $p = 31$ ($X^3 - 2 = (X - 4)(X - 7)(X - 20)$ over $\mathbb{F}_{31}$, order $1$, split $D_4$), $p = 5$ ($X^3 - 2 = (X - 3)(X^2 + 3X + 4)$ with irreducible quadratic factor over $\mathbb{F}_5$, order $2$, ${}^2 D_4$ folded to $B_3$), and $p = 7$ ($X^3 - 2$ irreducible over $\mathbb{F}_7$, order $3$, ${}^3 D_4$ folded to $G_2$), together with the three local twisted permutation Euler factors $(1 - p^{-s})^4$, $(1 - p^{-s})^2(1 - p^{-2s})$, and $(1 - p^{-s})(1 - p^{-3s})$.
+
+\section{Multi-kernel and alignment audit}
+
+\subsection{Specification size and axiom hygiene}
+
+The entire specification \texttt{palomar\_v4371/Challenge.lean} consists of 172 physical lines (14,663 bytes), begins with \texttt{module}, \texttt{public import Mathlib}, and \texttt{public section}, and contains zero custom definitions. Every proof module in \texttt{palomar\_v4371} contains at most 247 physical lines (233 active non-comment lines), uses zero \texttt{sorry}, zero \texttt{native\_decide}, and depends exclusively on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\subsection{Independent verification and negative-control check}
+
+We verified the exported kernel environments \texttt{Challenge.ndjson} (29,795 declarations, compressed as \texttt{Challenge.ndjson.zst} with SHA-256 prefix \texttt{80231b379bb35b5c}) and \texttt{Solution.ndjson} (42,191 declarations, compressed as \texttt{Solution.ndjson.zst} with SHA-256 prefix \texttt{3ea66e82f8414eb0}) through \texttt{lake comparator} and through three independent external Lean kernel checkers. Three of the six theorems (\texttt{univariate\_ratfunc\_\allowbreak grothendieck\_katz\_of\_inCoordinates}, \texttt{twisted\_lgroup\_\allowbreak semidirect\_norm\_and\_steinberg\_orbit}, and \texttt{quasisplit\_outer\_twisted\_\allowbreak ramanujan\_from\_split\_base\_change}) depend only on \texttt{propext}, while the remaining three depend on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{table}[ht]
+\centering
+\caption{Independent multi-kernel verification and negative-control results on Lean v4.37.1 exports.}
+\label{tab:multikernel}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Verifier & Target exports & Outcome & Time \\
+\midrule
+\texttt{lake comparator} (\texttt{nanoda} on) & \texttt{Challenge} vs.\ \texttt{Solution} & Accepted (exit $0$) & $200.06\text{ s}$ \\
+\texttt{con-leche --verified --compare} & \texttt{Challenge} vs.\ \texttt{Solution} & Accepted, $6/6$ justified (exit $0$) & $11.19\text{ s}$ \\
+\texttt{con-ron --verified --compare} & \texttt{Challenge} vs.\ \texttt{Solution} & Accepted, $6/6$ justified (exit $0$) & $11.54\text{ s}$ \\
+\texttt{nanoda\_bin} (strict axioms) & \texttt{Solution} (42,191 decls) & Accepted (exit $0$) & $72.84\text{ s}$ \\
+\texttt{con-leche --verified --compare} & \texttt{MutatedChallenge} vs.\ \texttt{Solution} & Rejected (exit $1$) & $10.14\text{ s}$ \\
+\texttt{con-ron --verified --compare} & \texttt{MutatedChallenge} vs.\ \texttt{Solution} & Rejected (exit $1$) & $10.31\text{ s}$ \\
+\texttt{lake comparator} (\texttt{nanoda} on) & \texttt{MutatedChallenge} vs.\ \texttt{Solution} & Rejected (exit $1$) & $30.59\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As recorded in Table~\ref{tab:multikernel}, we also exported a planted-fault challenge specification \texttt{MutatedChallenge.\allowbreak ndjson} (compressed SHA-256 prefix \texttt{1e59e7790ff4af1a}) that changes $|\operatorname{Aut}(D_4)| = 6$ to $7$ in \texttt{triality\_d4\_\allowbreak nonabelian\_\allowbreak s3\_witness}. All three comparison verifiers rejected the mutated specification with exit code $1$. Finally, our deterministic Python alignment and mathematical audit script (\texttt{verify\_stock\_\allowbreak mathlib\_gln\_\allowbreak unwrapping\_and\_\allowbreak quasisplit.py}) executed 50,330 checks against \texttt{constantterm/\allowbreak gln/\allowbreak Challenge.lean} (SHA-256 prefix \texttt{7192667d9446d571}) in $1.24\text{ s}$ with zero failures.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

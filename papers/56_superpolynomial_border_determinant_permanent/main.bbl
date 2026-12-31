@@ -1,4 +1,11 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{AnthropicVPVNP2026}
+{Anthropic}.
+\newblock {$\mathsf{VP} \neq \mathsf{VNP}$} over every field.
+\newblock
+  \url{https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md},
+  2026.
 
 \bibitem{Barton2026Paper48}
 T.J. Barton.
@@ -24,6 +31,14 @@ Noam Nisan.
 \newblock Lower bounds for non-commutative computation.
 \newblock {\em Proceedings of the Twenty-Third Annual ACM Symposium on Theory
   of Computing (STOC)}, pages 410--418, 1991.
+
+\bibitem{OpenAICircuitLowerBounds2026}
+{OpenAI}.
+\newblock Circuit lower bounds for {Hamiltonian} cycle and the permanent.
+\newblock OpenAI Math Release preprint (November 24, 2026, Family 379
+  collection),
+  \url{https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/README.md},
+  November 2026.
 
 \bibitem{OpenAIPermanentCubic2026}
 {OpenAI Math Contributors}.

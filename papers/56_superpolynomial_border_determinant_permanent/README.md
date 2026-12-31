@@ -1,4 +1,4 @@
-# Super-quartic and superpolynomial border determinantal, border ABP, and formula lower bounds for the permanent and fixed-degree principal permanents in Lean 4
+# Super-quartic and superpolynomial border determinantal, border ABP, and formula lower bounds for the permanent and exponent-dependent principal permanents in Lean 4
 
 ## Overview
 

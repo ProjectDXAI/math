@@ -1,0 +1,60 @@
+\begin{thebibliography}{1}
+
+\bibitem{anthropic2026_vpvnp}
+{Anthropic}.
+\newblock {$\mathsf{VP} \neq \mathsf{VNP}$} over every field.
+\newblock Lean 4 formalization (\texttt{anthropics/formal-math/vp-vnp}, Theorem
+  1.4 and Remark N.6,
+  \url{https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md}),
+  2026.
+
+\bibitem{burgisser2000}
+Peter B{\"u}rgisser.
+\newblock {\em Completeness and Reduction in Algebraic Complexity Theory},
+  volume~7 of {\em Algorithms and Computation in Mathematics}.
+\newblock Springer, 2000.
+
+\bibitem{burgisser2004}
+Peter B{\"u}rgisser.
+\newblock The complexity of factors of multivariate polynomials.
+\newblock {\em Foundations of Computational Mathematics}, 4(4):369--396, 2004.
+
+\bibitem{mulmuley_sohoni2001}
+Ketan~D. Mulmuley and Milind Sohoni.
+\newblock Geometric complexity theory {I}: An approach to the {P} vs.\ {NP} and
+  related problems.
+\newblock {\em SIAM Journal on Computing}, 31(2):496--526, 2001.
+
+\bibitem{openai2026_hc_perm}
+{OpenAI}.
+\newblock Circuit lower bounds for {Hamiltonian} cycle and the permanent.
+\newblock Preprint and Lean 4 formalization (\texttt{openai/math}, Family 379,
+  \url{https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/README.md}),
+  November 2026.
+
+\bibitem{openai2026_euclidean}
+{OpenAI}.
+\newblock Euclidean geometry in the asymptotic spectrum of tensors.
+\newblock Preprint and Lean 4 formalization (\texttt{openai/math}, Family 379,
+  \url{https://github.com/openai/math}), November 2026.
+
+\bibitem{openai2026_hierarchy}
+{OpenAI}.
+\newblock Paths, trees and grids separate {Valiant}'s hierarchy.
+\newblock Preprint and Lean 4 formalization (\texttt{openai/math}, Family 379,
+  \url{https://github.com/openai/math/blob/main/lean/docs/379.md}), November
+  2026.
+
+\bibitem{strassen1973}
+Volker Strassen.
+\newblock Vermeidung von divisionen.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  264:184--202, 1973.
+
+\bibitem{valiant1979}
+Leslie~G. Valiant.
+\newblock Completeness classes in algebra.
+\newblock In {\em Proceedings of the 11th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 249--261. ACM, 1979.
+
+\end{thebibliography}

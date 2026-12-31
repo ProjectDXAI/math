@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BorderVP.strassen_gate_homogenization",
+    "BorderVP.borderApprox_of_inhomogeneous_projection",
+    "BorderVP.borderApprox_of_euclidean_border_circuit",
+    "BorderVP.borderApprox_of_laurent_approximates",
+    "BorderVP.unconditional_permanent_and_hc_border_transfer_and_low_level_separation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

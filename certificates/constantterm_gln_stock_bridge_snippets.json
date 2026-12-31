@@ -1,0 +1,105 @@
+{
+  "source_repo": "https://github.com/constantterm/gln",
+  "source_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "challenge_lines": 37779,
+  "challenge_bytes": 1927468,
+  "snippets": [
+    {
+      "name": "Qb_def",
+      "start_line": 1002,
+      "snippet": "abbrev Qb : Type := AlgebraicClosure ℚ",
+      "snippet_sha256": "43cd3c25770226f1ff73200a8ba07ad8df745c8aa948ab9436c95f7cb23b494c"
+    },
+    {
+      "name": "Fld_def",
+      "start_line": 1008,
+      "snippet": "abbrev Fld : Type := IntermediateField ℚ Qb",
+      "snippet_sha256": "2a661d17aaa61848c09df848bea5474a284246e8fe7dffde36a1eca66a1978a5"
+    },
+    {
+      "name": "Completes_fe",
+      "start_line": 9834,
+      "snippet": "(∀ s, Λ s = η * conj (Λ (1 - conj s)))",
+      "snippet_sha256": "e33cd7802ff88525d4119eaf8624bafc26ec90a23f82f07a93d0d7cc4c74c2fd"
+    },
+    {
+      "name": "WeakFunctoriality",
+      "start_line": 17839,
+      "snippet": "def WeakFunctoriality : Prop := ∀ (k N : ℕ) (π : Fin k → CuspFormAnyRank E)",
+      "snippet_sha256": "1961a859afb3a4cd0c71b2f11d0681e9f106780f1801745a466d2b8fa06a7502"
+    },
+    {
+      "name": "LanglandsRiemannHypothesis",
+      "start_line": 17843,
+      "snippet": "def LanglandsRiemannHypothesis : Prop := ∀ (k N : ℕ) (π : Fin k → CuspFormAnyRank E)",
+      "snippet_sha256": "d9fae0241b1fc1224b992c06225f182392449287d5e32e9859ccac10cb8ed99b"
+    },
+    {
+      "name": "ArtinConjectureAndRiemannHypothesis_header",
+      "start_line": 22706,
+      "snippet": "def ArtinConjectureAndRiemannHypothesis : Prop := ∀ (k : Fld) [NumberField k] (n : ℕ) (r : Gal k →* LocalLanglandsTheory.Mat n) (h : IsArtin r),",
+      "snippet_sha256": "95a132f33b54526c7879315f89dc6df6a297ab075a1c40bd1a85c87fd22db1ca"
+    },
+    {
+      "name": "Artin_critical_line",
+      "start_line": 18233,
+      "snippet": "(∀ s, Λ s = 0 → s.re = 1 / 2)",
+      "snippet_sha256": "3f462581c401529ee9bc110b4efc1a3f775923d46ce1b06d4caa3097bda19f4c"
+    },
+    {
+      "name": "Artin_hasProd_pole_order",
+      "start_line": 22714,
+      "snippet": "∀ s : ℂ, 1 < s.re → HasProd (fun v => ((atPlace h v).InverseLFactor₂ s)⁻¹) (f s / (s - 1) ^ Module.finrank ℂ (invariants r))",
+      "snippet_sha256": "3a494000271a6dd28588031ea535a1f032727b7e91f40e526c9abb9c738b8fa9"
+    },
+    {
+      "name": "Field_Choices",
+      "start_line": 24303,
+      "snippet": "def Choices : Prop := (∃ (k : Fld) (_ : NumberField k), Nonempty (k ≃+* F))",
+      "snippet_sha256": "f43338837da4b21a9d0558c7656f078307c89bd757a884881a276bd7e2a757b3"
+    },
+    {
+      "name": "GrothendieckKatz_ZeroModP",
+      "start_line": 35988,
+      "snippet": "def ZeroModP (c : ℕ → L) : Prop :=\n  ∃ (R : Subalgebra ℤ L) (p₀ : ℕ), R.FG ∧ ∀ p ≥ p₀, p.Prime → ∃ r ∈ R, c p = p * r",
+      "snippet_sha256": "cc57eb9e3bf4b3ff96b3416abfaaa23ad683c7bdc8b8f014d72c7bcd5e4217d7"
+    },
+    {
+      "name": "GrothendieckKatz_Horizontal",
+      "start_line": 36004,
+      "snippet": "def Horizontal (v : Fin n → L) : Prop :=\n  ∀ a, KaehlerDifferential.D k L (v a) + ∑ l, (F l *ᵥ v) a • KaehlerDifferential.D k L (g l) = 0",
+      "snippet_sha256": "9dc67166c03c53334e6e2ce4d87600cdc36ebd6933dc8b83a20399c6f7195c8b"
+    },
+    {
+      "name": "GrothendieckKatz_Isotrivial",
+      "start_line": 36007,
+      "snippet": "def Isotrivial : Prop :=\n  ∃ (M : Type) (_ : Field M) (_ : Algebra k M) (_ : Algebra L M),\n    IsScalarTower k L M ∧ FiniteDimensional L M ∧",
+      "snippet_sha256": "4446b2c7c0da106a2d7baffb0335bab8928c931d03bb8ee4c3d7bdcbbe834c67"
+    },
+    {
+      "name": "GrothendieckKatz_InCoordinates",
+      "start_line": 36020,
+      "snippet": "def InCoordinates : Prop :=\n  ∀ (k L : Type) [Field k] [CharZero k] [Field L] [Algebra k L] [Algebra.EssFiniteType k L]\n    (n d : ℕ) (x : Fin d → L) (D : Fin d → Derivation k L L)\n    (A : Fin d → Matrix (Fin n) (Fin n) L),\n    IsTranscendenceBasis k x → (∀ i j, D i (x j) = if i = j then 1 else 0) →\n    (∀ i j, (A j).map (D i) + A i * A j = (A i).map (D j) + A j * A i) →\n    (∀ i a b, ZeroModP fun p =>\n      (fun (v : Fin n → L) c => D i (v c) + (A i *ᵥ v) c)^[p] (Pi.single b 1) a) →\n    Isotrivial k A x",
+      "snippet_sha256": "964b5eea495ede40c1aa79d9b9b76393e0070abfd75a298172a9b663d9ee3c45"
+    },
+    {
+      "name": "ArthurParameters_Cartan",
+      "start_line": 37261,
+      "snippet": "structure Cartan (ι : Type) [Fintype ι] [DecidableEq ι] where\n  A : Matrix ι ι ℤ\n  finite : A.IsFiniteCartan",
+      "snippet_sha256": "82358d66e59f4e0d4644ad394c56f78815a6ba9c37af2af7bf31a1aa1d491955"
+    },
+    {
+      "name": "ArthurParameters_SplitReductive",
+      "start_line": 37477,
+      "snippet": "def ArthurRamanujanSplitReductive : Prop := ∀ (ι n : Type) [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n] (C : Cartan ι),\n  (∀ G : Chevalley C n, G.Arthur) ∧ ∀ (κ : Type) [Fintype κ] (D : Datum C κ) (G : Split D n), G.Arthur",
+      "snippet_sha256": "9c7d30ce5fe6f150af1bad5cece702f6ab8c68cb51366a6f6c70b0f48fe7dc0c"
+    },
+    {
+      "name": "Results_arthurForm",
+      "start_line": 37770,
+      "snippet": "theorem arthurForm : ArthurParameters.ArthurRamanujanSplitReductive ∧",
+      "snippet_sha256": "65591034ba235e2d3ee4ed4f370feb20d06fe8422aa09f2bbfe0dcc83e427431"
+    }
+  ]
+}

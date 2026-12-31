@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StockLanglands.univariate_ratfunc_grothendieck_katz_of_inCoordinates",
+    "StockLanglands.stock_artin_holomorphy_and_grh_bridge",
+    "StockLanglands.folded_cartan_classification_and_duality",
+    "StockLanglands.twisted_lgroup_semidirect_norm_and_steinberg_orbit",
+    "StockLanglands.quasisplit_outer_twisted_ramanujan_from_split_base_change",
+    "StockLanglands.triality_d4_nonabelian_s3_witness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

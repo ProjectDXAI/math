@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+}
+
+\newcommand{\code}[1]{\text{\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\VF}{\mathrm{VF}}
+\newcommand{\VBP}{\mathrm{VBP}}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\BorderVF}{\overline{\mathrm{VF}}}
+\newcommand{\BorderVBP}{\overline{\mathrm{VBP}}}
+\newcommand{\BorderVP}{\overline{\mathrm{VP}}}
+\newcommand{\BorderVNP}{\overline{\mathrm{VNP}}}
+\newcommand{\hc}{\mathrm{HC}}
+\newcommand{\perm}{\mathrm{perm}}
+\newcommand{\homc}{\mathrm{hom}}
+
+\title{Gate-Level Strassen Homogenization, Inhomogeneous Projection Transfer, and the Four-Level Degree-Component Border Valiant Hierarchy in Lean~4}
+
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \href{https://orcid.org/0009-0002-1182-9992}{\texttt{0009-0002-1182-9992}}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize in Lean~4 the core algebraic closure, projection transfer, model comparison, and hierarchy separation theorems for unrestricted-degree, degree-component Zariski border arithmetic circuits over every field and in all characteristics.
+First, we prove a sharp gate-level Strassen homogenization theorem over every commutative ring: for any division-free arithmetic circuit of size $s$ (counting binary additions, subtractions, and multiplications with arbitrary variables and scalar constants) and any target degree $d \in \N$, the degree-$d$ homogeneous component of its output polynomial is computed exactly by a circuit of size at most $s(d+1)^2$, with equality $\sum_{j=0}^{d}(2j+1)=(d+1)^2$ per multiplication gate.
+Second, combining gate-level homogenization with Zariski continuity of linear coefficient maps, we prove an inhomogeneous affine projection transfer theorem for degree-component Zariski border approximation $\mathrm{BorderApprox}(d, s, p)$ over $\overline{F}$ when approximating circuits have unrestricted total degree and arbitrary non-degree-$d$ terms.
+Third, we prove that both coefficientwise Euclidean border circuits over $\C$ and formal Laurent-series border circuits over $F((T))$ (in every characteristic, including characteristic~2 and finite fields) imply degree-component Zariski border approximation at every degree, using a universal symbolic-wiring specialization over the infinite algebraically closed field $\overline{F}$ together with the constant-term homomorphism on $\overline{F}[[T]] \hookrightarrow \overline{F}((T))$.
+Fourth, we establish an unconditional transfer theorem lifting superpolynomial degree-component border lower bounds along any $p$-projection into the directed Hamiltonian cycle family $\hc_m$ or the permanent family $\perm_m$ via composed padding projections, together with an unconditional flattening-rank witness $\neg\mathrm{BorderApprox}(2, s, \sum_{i=1}^{2s+1} x_i y_i)$ for all $s \in \N$ and every field $F$.
+Fifth, linking directly against the \code{OAI.Computability} and \code{OAI.Hierarchy} modules of \code{openai/math} (\code{Mathlib} commit \code{d13f23b7}), we formalize the strict four-level degree-component border Valiant hierarchy $\BorderVF(F) \subsetneq \BorderVBP(F) \subsetneq \BorderVP(F) \subsetneq \BorderVNP(F)$ and exact-versus-border cross-separations from the graph-classification and homogeneous-flat hypotheses.
+All theorems are packaged in two audited suites: a Palomar-compliant Lean~v4.37.1 \code{module}-mode package and a direct \code{Mathlib} \code{d13f23b7} Lean~v4.34.1 bridge.
+Both suites pass \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, \code{nanoda_bin}, and planted-fault negative controls using only the three standard axioms $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$; the v4.37.1 package additionally passes \texttt{lake comparator} with Nanoda enabled.
+\end{abstract}
+
+\section{Introduction and Prior Formalization Boundary}
+
+Algebraic complexity theory studies the minimum number of arithmetic operations required to compute explicit families of multivariate polynomials~\cite{valiant1979,burgisser2000}.
+In geometric complexity theory~\cite{mulmuley_sohoni2001,burgisser2004}, exact computation is relaxed to border complexity, where a target polynomial lies in the Zariski, Euclidean, or formal Laurent-series closure of bounded-size algebraic models.
+When approximating circuits are allowed unrestricted total degree, extracting a single homogeneous component of degree $d$ raises a structural obstruction under inhomogeneous affine projections: substituting a variable by a nonzero constant mixes higher-degree terms of an approximating circuit down into the target degree $d_h$.
+
+Two major Lean~4 formalizations recently advanced algebraic circuit complexity over arbitrary fields.
+To maintain an exact attribution boundary, we record precisely what each prior work formalized and what remains outside its formalized scope:
+\begin{enumerate}
+\item \textbf{\code{openai/math} Family~379}~\cite{openai2026_hc_perm,openai2026_hierarchy,openai2026_euclidean} (Lean~v4.34.1, \code{Mathlib} commit \code{d13f23b7}) formalized exact $\VP \neq \VNP$ over every field, exact strict inclusions $\VF(F) \subsetneq \VBP(F) \subsetneq \VP(F) \subsetneq \VNP(F)$ (\code{OAI.Hierarchy.ConditionalGrid.strict_inclusions_of_graph_classification}), and exact superpolynomial circuit lower bounds $m^C < L_F(\hc_m)$ and (outside characteristic~2) $m^C < L_F(\perm_m)$ (\code{OAI.Computability.VPVNP.Separation.corollary12}).
+It also formalized degree-component Zariski border lower bounds (\code{DegreeBorderAtMost} and \code{BorderApprox}) for the three graph-contraction families on paths, complete binary trees, and square grids.
+As documented explicitly in \code{lean/docs/379.md}, degree-component border lower bounds for $\hc_m$ and $\perm_m$ and the strict four-level border hierarchy remained unformalized.
+\item \textbf{\code{anthropics/formal-math/vp-vnp}}~\cite{anthropic2026_vpvnp} (Lean~v4.33, Theorem~1.4 and Remark~N.6) formalized full-polynomial formal Laurent-series border lower bounds (\texttt{Approximates (hc F m) s} and \texttt{Approximates (perm F m) s} over \texttt{LaurentSeries F}, requiring non-positive Laurent coefficients to vanish or match the target at every monomial across all degrees) and proved $\VNP(F) \not\subseteq \BorderVP(F)$ in that Laurent model.
+It did not formalize unrestricted-degree degree-$m$-only Zariski border approximation \texttt{BorderApprox m s} (where coefficients at degrees other than $m$ may diverge or remain arbitrarily nonzero) and did not formalize the four-level border hierarchy $\BorderVF(F) \subsetneq \BorderVBP(F) \subsetneq \BorderVP(F) \subsetneq \BorderVNP(F)$.
+\end{enumerate}
+
+\subsection{Contributions}
+
+This paper closes those exact formalization gaps through five machine-checked results distributed across two complementary Lean~4 packages:
+\begin{itemize}
+\item \textbf{Package~A (\code{palomar_v4371}, Lean~v4.37.1 \code{module} mode, stock \texttt{Mathlib v4.37.1}):} A self-contained, Palomar-registry-compliant package whose \code{Challenge.lean} has 199 physical lines (10,250 bytes) and imports only \code{Mathlib}.
+It formalizes and proves five theorems: sharp gate-level Strassen homogenization (\code{strassen_gate_homogenization}), inhomogeneous affine projection transfer for unrestricted-degree Zariski border approximation (\code{borderApprox_of_inhomogeneous_projection}), Euclidean-to-Zariski border reduction over $\C$ (\code{borderApprox_of_euclidean_border_circuit}), Laurent-to-Zariski border reduction over every field in all characteristics (\code{borderApprox_of_laurent_approximates}), and unconditional permanent and Hamiltonian-cycle border transfer together with a flattening-rank border lower bound (\code{unconditional_permanent_and_hc_border_transfer_and_low_level_separation}).
+\item \textbf{Package~B (\code{d13f23b7_link}, Lean~v4.34.1, \code{Mathlib} \code{d13f23b7}):} A direct bridge compiling against the exact unmodified \code{OAI.Computability.VPVNP}, \code{OAI.Computability.BorderVNP.Model}, and \code{OAI.Hierarchy} modules of \code{openai/math}.
+It proves sharp Strassen homogenization directly on \code{OAI.Computability.VPVNP.circuitSize}, inhomogeneous projection transfer directly on \code{OAI.Computability.BorderVNP.BorderApprox}, permanent and Hamiltonian-cycle \code{borderSize} transfer via \code{OAI}'s own padding projections, and the full four-level degree-component border hierarchy $\BorderVF(F) \subsetneq \BorderVBP(F) \subsetneq \BorderVP(F) \subsetneq \BorderVNP(F)$ directly from \code{LowDegreeGraphTheorem} and \code{AllHomogeneousFlats}.
+\item \textbf{Multi-Kernel and Algebraic Verification:} Every Lean file in both packages obeys a strict size limit of at most 250 non-comment lines and depends only on $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$.
+Both packages pass independent export verification by \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, and \code{nanoda_bin}, plus planted-fault negative controls; Package~A also passes \texttt{lake comparator} with Nanoda enabled.
+A standalone Python verifier executes 2,485 exact algebraic tests across characteristics $0, 2, 3, 5, 7$.
+\end{itemize}
+
+\section{Arithmetic Circuits and Degree-Component Border Models}
+
+Let $R$ be a commutative ring and $\sigma$ a variable index type.
+A straight-line arithmetic program of size $n$ consists of $n$ topologically ordered binary gates with operations in $\{+, -, \times\}$.
+Each operand reference is either a variable $X_i$ ($i \in \sigma$), a scalar constant $C_r$ ($r \in R$), or a wire from an earlier gate $k \in \{0, \dots, j-1\}$.
+A circuit $c$ of size $n$ pairs a program of length $n$ with a designated output reference, computing a formal multivariate polynomial $c.\mathrm{polynomial} \in R[\sigma]$.
+We write $\mathrm{Computes}(s, p)$ if there exist $m \le s$ and a size-$m$ circuit $c$ over $R$ with $c.\mathrm{polynomial} = p$.
+An affine projection $\varphi : \sigma \to \tau \oplus R$ induces the ring homomorphism $\varphi.\mathrm{hom} : R[\sigma] \to R[\tau]$ substituting each $X_u$ by either a target variable $X_v$ or a scalar constant $C_a$.
+
+\begin{definition}[Degree-Component Zariski Border Approximation]
+Let $K$ be a field, $\sigma$ a type, and $d, s \in \N$.
+Write $\mathrm{DegreeMonomial}(\sigma, d) = \{\mu : \sigma \to_0 \N \mid \deg(\mu) = d\}$, and let $\mathrm{coeffVector}_d(p) : \mathrm{DegreeMonomial}(\sigma, d) \to K$ map $\mu$ to the $\mu$-coefficient of $p \in K[\sigma]$.
+Define the attainable image
+\[
+  \mathrm{circuitImage}(K, \sigma, d, s) = \{\mathrm{coeffVector}_d(p) \mid p \in K[\sigma],\; \mathrm{Computes}(s, p)\}.
+\]
+For any set $S \subseteq K^\iota$, its affine Zariski closure is
+\[
+  \mathrm{imageClosure}(S) = \{x \in K^\iota \mid \forall q \in K[\iota],\; (\forall y \in S,\; q(y) = 0) \implies q(x) = 0\}.
+\]
+We write $\mathrm{GeometricBorderApprox}(K, d, s, p)$ when $\mathrm{coeffVector}_d(p) \in \mathrm{imageClosure}(\mathrm{circuitImage}(K, \sigma, d, s))$.
+For a polynomial $p \in F[\sigma]$ over an arbitrary field $F$, its degree-$d$ Zariski border predicate is
+\[
+  \mathrm{BorderApprox}(d, s, p) \iff \mathrm{GeometricBorderApprox}(\overline{F}, d, s, \iota_F(p)),
+\]
+where $\iota_F : F[\sigma] \to \overline{F}[\sigma]$ is coefficient extension into the algebraic closure $\overline{F}$.
+\end{definition}
+
+Notice that $\mathrm{BorderApprox}(d, s, p)$ places no bound on the total degree of approximating circuits $q \in \overline{F}[\sigma]$ and places no constraint on coefficients of $q$ at degrees other than $d$.
+We compare this predicate against two stronger full-polynomial notions of border approximation:
+\begin{itemize}
+\item \textbf{Coefficientwise Euclidean border circuits over $\C$:} $\mathrm{HasBorderCircuit}(s, p)$ holds for $p \in \C[\sigma]$ if there is a sequence $P_k \in \C[\sigma]$ with $\mathrm{Computes}(s, P_k)$ for all $k$ such that $(P_k)_\mu \to p_\mu$ in $\C$ for every monomial $\mu$.
+\item \textbf{Formal Laurent-series border circuits over any field $F$:} Matching \code{anthropics/formal-math/vp-vnp}~\cite{anthropic2026_vpvnp}, $\mathrm{LaurentApproximates}(s, p)$ holds for $p \in F[\sigma]$ if there exists $Q \in F((T))[\sigma]$ with $\mathrm{Computes}(s, Q)$ over the field of formal Laurent series $F((T))$ such that for every monomial $\mu$ and every integer $i \le 0$, the $T^i$-coefficient of $Q_\mu$ equals $p_\mu$ if $i = 0$ and $0$ if $i < 0$.
+\end{itemize}
+
+\section{Main Theorems and Proof Architecture}
+
+\subsection{Sharp Gate-Level Strassen Homogenization}
+
+Classical homogenization of arithmetic circuits~\cite{strassen1973} replaces each wire $w$ by its homogeneous components $\homc_0(w), \dots, \homc_d(w)$.
+Our Lean formalization (\code{BorderVP.strassen_gate_homogenization} in Package~A and \code{Front1D13.strassen_circuitSize_homogeneousComponent} in Package~B) tracks exact binary gate counts over any commutative ring $R$, including characteristic~2 and zero-gate circuits.
+
+\begin{theorem}[Sharp Gate-Level Strassen Homogenization]\label{thm:strassen}
+Let $R$ be any commutative ring, $\sigma$ any type, and $p \in R[\sigma]$.
+If $\mathrm{Computes}(s, p)$, then for every $d \in \N$,
+\[
+  \mathrm{Computes}\bigl(s(d+1)^2,\, \homc_d(p)\bigr),
+\]
+with $\homc_d(p)$ homogeneous of degree $d$ and $\mathrm{coeffVector}_d(\homc_d(p)) = \mathrm{coeffVector}_d(p)$.
+Equivalently, on \code{OAI.Computability.VPVNP.circuitSize},
+\[
+  L_R(\homc_d(p)) \le L_R(p)\cdot (d+1)^2.
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure]
+We construct a monotone program builder maintaining a table of references for $\homc_j(w_i)$ across all earlier wires $i < k$ and all degrees $0 \le j \le d$.
+Constant leaves $C_a$ resolve to $C_a$ at $j=0$ and $C_0$ at $j \neq 0$; variable leaves $X_v$ resolve to $X_v$ at $j=1$ and $C_0$ at $j \neq 1$, using zero gates in both cases.
+Each addition or subtraction gate uses $d+1 \le (d+1)^2$ binary gates to compute $\homc_j(a) \pm \homc_j(b)$ for $0 \le j \le d$.
+Each multiplication gate computes the convolution $\homc_j(a \cdot b) = \sum_{u=0}^{j} \homc_u(a)\homc_{j-u}(b)$ for each $0 \le j \le d$ using $j+1$ multiplications and $j$ additions, totaling $\sum_{j=0}^{d}(2j+1) = (d+1)^2$ binary gates exactly.
+Reading the output reference at degree $d$ requires zero extra gates, so a size-$m$ circuit ($m \le s$) produces a circuit of size at most $m(d+1)^2 \le s(d+1)^2$.
+\end{proof}
+
+\subsection{Inhomogeneous Projection Transfer in the Degree-Component Border Model}
+
+Without homogenization, substituting variables by nonzero scalars in an unrestricted-degree approximating circuit contaminates degree $d_h$ with terms from degrees other than $d_g$ (verified explicitly by 500 contamination witnesses in Section~\ref{sec:verification}).
+Applying Theorem~\ref{thm:strassen} before projection isolates the degree-$d_g$ slice and yields a linear polynomial map between finite-dimensional coefficient spaces.
+
+\begin{theorem}[Inhomogeneous Projection Transfer]\label{thm:proj}
+Let $F$ be a field, $\sigma$ a finite type, $\tau$ any type, and $\varphi : \sigma \to \tau \oplus F$ an affine projection.
+Suppose $g \in F[\sigma]$ is homogeneous of degree $d_g$, $h = \varphi.\mathrm{hom}(g) \in F[\tau]$, and $\mathrm{BorderApprox}(d_g, s, g)$ holds.
+Then for every $d_h \in \N$,
+\[
+  \mathrm{BorderApprox}\bigl(d_h,\, s(d_g+1)^2,\, \homc_{d_h}(h)\bigr)
+  \quad\text{and}\quad
+  \mathrm{BorderApprox}\bigl(d_h,\, s(d_g+1)^2,\, h\bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure]
+Let $K = \overline{F}$ and let $\varphi_K$ be the scalar extension of $\varphi$ to $K$.
+Because $\sigma$ is finite, $\mathrm{DegreeMonomial}(\sigma, d_g)$ is finite, and for every $q \in K[\sigma]$ the map sending $\mathrm{coeffVector}_{d_g}(q)$ to $\mathrm{coeffVector}_{d_h}(\varphi_K.\mathrm{hom}(\homc_{d_g}(q)))$ is given by linear polynomials
+\[
+  \Phi_t(Z) = \sum_{\mu \in \mathrm{DegreeMonomial}(\sigma, d_g)} Z_\mu \cdot \bigl(\varphi_K.\mathrm{hom}(X^\mu)\bigr)_t
+\]
+for $t \in \mathrm{DegreeMonomial}(\tau, d_h)$.
+By Zariski preservation under polynomial maps (\code{imageClosure_polynomial}), $\mathrm{BorderApprox}(d_g, s, g)$ implies that $\mathrm{coeffVector}_{d_h}(\varphi_K.\mathrm{hom}(\homc_{d_g}(\iota_F(g))))$ lies in the Zariski closure of $\{\mathrm{coeffVector}_{d_h}(\varphi_K.\mathrm{hom}(\homc_{d_g}(q))) \mid \mathrm{Computes}(s, q)\}$.
+By Theorem~\ref{thm:strassen} and projection closure of exact circuits, each $\varphi_K.\mathrm{hom}(\homc_{d_g}(q))$ has circuit size at most $s(d_g+1)^2$.
+Since $g$ is homogeneous of degree $d_g$, $\homc_{d_g}(\iota_F(g)) = \iota_F(g)$, so $\varphi_K.\mathrm{hom}(\homc_{d_g}(\iota_F(g))) = \iota_F(h)$.
+\end{proof}
+
+\subsection{Euclidean and Laurent Border Approximation Imply Zariski Border Approximation}
+
+\begin{theorem}[Euclidean-to-Zariski Reduction over $\C$]\label{thm:euclid}
+For any variable type $\sigma$, size $s \in \N$, polynomial $p \in \C[\sigma]$, and degree $d \in \N$, if $\mathrm{HasBorderCircuit}(s, p)$ holds, then both $\mathrm{GeometricBorderApprox}(\C, d, s, p)$ and $\mathrm{BorderApprox}(d, s, p)$ hold.
+\end{theorem}
+
+\begin{proof}[Proof structure]
+Polynomial evaluation $v \mapsto q(v)$ on the product space $\C^{\mathrm{DegreeMonomial}(\sigma, d)}$ is continuous for every $q \in \C[\mathrm{DegreeMonomial}(\sigma, d)]$ by induction on $q$.
+If $q$ vanishes on $\mathrm{circuitImage}(\C, \sigma, d, s)$, then $q(\mathrm{coeffVector}_d(P_k)) = 0$ for all $k$, and coefficientwise convergence gives $q(\mathrm{coeffVector}_d(p)) = 0$ by uniqueness of limits in $\C$.
+Since $\C$ is algebraically closed, $\iota_\C : \C \to \overline{\C}$ is a ring isomorphism, pulling back any vanishing polynomial over $\overline{\C}$ to one over $\C$ and yielding $\mathrm{BorderApprox}(d, s, p)$.
+\end{proof}
+
+\begin{theorem}[Laurent-to-Zariski Reduction in All Characteristics]\label{thm:laurent}
+Let $F$ be any field (of arbitrary characteristic, finite or infinite), $\sigma$ any type, $s \in \N$, and $p \in F[\sigma]$.
+If $\mathrm{LaurentApproximates}(s, p)$ holds, then $\mathrm{BorderApprox}(d, s, p)$ holds for every $d \in \N$.
+\end{theorem}
+
+\begin{proof}[Proof structure]
+Let $K = \overline{F}$, and let $Q \in F((T))[\sigma]$ be computed by a size-$m$ circuit $c$ ($m \le s$) over $F((T))$.
+Abstract every scalar constant in $c$ by a fresh indeterminate in $\N$ (slot $0$ for the output reference and slots $2k+1, 2k+2$ for the operands of gate $k$), obtaining a symbolic circuit $c_{\mathrm{sym}}$ over $K[\N]$ with polynomial output $P_{\mathrm{sym}} \in (K[\N])[\sigma]$ and a scalar assignment $\mathrm{vals} : \N \to F((T))$.
+For any $f \in K[\mathrm{DegreeMonomial}(\sigma, d)]$ vanishing on $\mathrm{circuitImage}(K, \sigma, d, s)$, form $F_{\mathrm{comp}} = f(\{(P_{\mathrm{sym}})_\mu\}_{\mu}) \in K[\N]$.
+Every specialization $v : \N \to K$ yields an actual $m$-gate circuit over $K$, so $F_{\mathrm{comp}}(v) = 0$ for all $v : \N \to K$.
+Because $K = \overline{F}$ is always infinite (even when $F$ is finite), polynomial functional extensionality (\code{MvPolynomial.funext}) forces the formal identity $F_{\mathrm{comp}} = 0$ in $K[\N]$.
+Evaluating $F_{\mathrm{comp}} = 0$ along $\alpha_L \circ \mathrm{vals} : \N \to K((T))$ (where $\alpha_L : F((T)) \to K((T))$ maps coefficients via $\iota_F$) gives $f(\{(\iota_L(Q))_\mu\}_{\mu}) = 0$ in $K((T))$.
+By the non-positive coefficient hypothesis of $\mathrm{LaurentApproximates}$, each coordinate $(\iota_L(Q))_\mu$ lies in the image of the injective ring homomorphism $\mathrm{ofPowerSeries} : K[[T]] \hookrightarrow K((T))$ with constant term $(\iota_F(p))_\mu$.
+Injectivity pulls the equation back to $K[[T]]$, and applying the constant-term ring homomorphism $K[[T]] \to K$ yields $f(\mathrm{coeffVector}_d(\iota_F(p))) = 0$.
+\end{proof}
+
+\subsection{Permanent and Hamiltonian-Cycle Border Transfer and Flattening-Rank Witness}
+
+A single composed projection collapses arbitrary padding gaps in one step, avoiding iterated degree-squared blowups.
+
+\begin{theorem}[Unconditional Border Transfer and Flattening-Rank Separation]\label{thm:transfer}
+Over every field $F$:
+\begin{enumerate}
+\item If a family $h_n$ satisfies $\mathrm{PProjects}(h, \hc)$ (respectively $\mathrm{PProjects}(h, \perm)$) and has an eventual superpolynomial degree-component border lower bound along degrees $d_n$, then for every $C \in \N$ there exists $M \in \N$ such that for all $m \ge M$,
+\[
+  \neg \mathrm{BorderApprox}(m, m^C, \hc_m) \quad\text{and}\quad \neg \mathrm{LaurentApproximates}(m^C, \hc_m)
+\]
+(respectively for $\perm_m$), and over $\C$ additionally $\neg \mathrm{HasBorderCircuit}(m^C, \hc_m)$ (respectively for $\perm_m$).
+In Package~B, this lifts directly to $m^C < \mathrm{borderSize}(m, \hc_m)$ and $m^C < \mathrm{borderSize}(m, \perm_m)$ on \code{OAI}'s \code{borderSize}.
+\item Unconditionally in pure \code{Mathlib}, for every $s \in \N$, the degree-2 bilinear inner-product form $B_{2s+1} = \sum_{i=1}^{2s+1} X_{\mathrm{inl}(i)} X_{\mathrm{inr}(i)}$ satisfies
+\[
+  \neg \mathrm{BorderApprox}(2, s, B_{2s+1}), \quad \neg \mathrm{LaurentApproximates}(s, B_{2s+1}),
+\]
+and over $\C$, $\neg \mathrm{HasBorderCircuit}(s, B_{2s+1})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure]
+For part~(1), given $m \ge M$, extract $n = \lfloor (m / A')^{1/b'} \rfloor$ so that $2 \le r(n) \le m \le K n^{b'}$.
+Compose $m - r(n)$ single-step padding projections (diagonal $1$-padding for $\perm$, forced-arc subdivision for $\hc$) with the $p$-projection $\varphi_n$ into one single affine projection $\Phi : \mathrm{Fin}\, m \times \mathrm{Fin}\, m \to \iota_n \oplus F$ with $\Phi.\mathrm{hom}(S_m) = h_n$.
+Because $S_m$ is homogeneous of degree $m$, a single call to Theorem~\ref{thm:proj} transfers $\mathrm{BorderApprox}(m, m^C, S_m)$ to $\mathrm{BorderApprox}(d_n, m^C(m+1)^2, h_n)$, and $m^C(m+1)^2 \le n^{b'(C+2)+2}$ contradicts the superpolynomial border lower bound for $h_n$.
+The Laurent and Euclidean negations follow immediately from Theorems~\ref{thm:laurent} and~\ref{thm:euclid}.
+
+For part~(2), let $M(p)$ be the $r \times r$ cross-coefficient matrix $(p_{\{x_i, y_j\}})_{i,j}$ of any $p \in K[\mathrm{Fin}\,r \oplus \mathrm{Fin}\,r]$.
+Because the degree-2 cross-part of a product $f \cdot g$ satisfies
+\[
+  M(fg) = f_0 M(g) + g_0 M(f) + \ell_x(f)\ell_y(g)^\top + \ell_x(g)\ell_y(f)^\top,
+\]
+induction over any size-$m$ unrestricted-degree circuit ($m \le s$) shows that $M(p)$ lies in the span of $2m$ rank-1 matrices and therefore factors as $U V$ through $K^{2m}$.
+When $r = 2s + 1 > 2m$, the map $V$ has a nontrivial kernel vector, so $\det(M(p)) = 0$ for every $p$ with $\mathrm{Computes}(s, p)$.
+The determinant polynomial $q_{\det}$ in the degree-2 coordinates vanishes on $\mathrm{circuitImage}(K, \mathrm{Fin}\,r \oplus \mathrm{Fin}\,r, 2, s)$, while $q_{\det}(\mathrm{coeffVector}_2(B_r)) = \det(I_r) = 1 \neq 0$.
+\end{proof}
+
+\subsection{The Four-Level Degree-Component Border Valiant Hierarchy}
+
+In Package~B (\code{Front1D13.FourLevelBorderHierarchy}), we link directly against \code{OAI.Hierarchy.PolynomialFamily}, \code{DegreeBorderAtMost}, \code{HasFormula}, \code{HasABP}, \code{GraphWitnessSeparation}, and \code{GridSeparation}.
+For a field $F$ and a polynomial family $p \in \mathrm{PolynomialFamily}(F)$ satisfying $\mathrm{PFamily}(p)$, we define $\mathrm{HasVNP}(s, q)$ as exact realization by a circuit of size at most $s$ summed over $k \le s$ Boolean witness bits, and define the four degree-component border classes $\BorderVF(F)$, $\BorderVBP(F)$, $\BorderVP(F)$, and $\BorderVNP(F)$ by requiring that for every degree sequence $d : \N \to \N$ there exists a polynomially bounded size sequence $s : \N \to \N$ with $\mathrm{DegreeBorderAtMost}(\mathcal{M}, d(n), s(n), p_n)$ for all $n$.
+
+\begin{theorem}[Four-Level Degree-Component Border Valiant Hierarchy]\label{thm:hierarchy}
+For every field $F$:
+\begin{enumerate}
+\item Exact classes embed into their degree-component border closures:
+\[
+  \VF(F) \subseteq \BorderVF(F), \quad \VBP(F) \subseteq \BorderVBP(F), \quad \VP(F) \subseteq \BorderVP(F), \quad \VNP(F) \subseteq \BorderVNP(F).
+\]
+\item The four border classes form an ascending chain:
+\[
+  \BorderVF(F) \subseteq \BorderVBP(F) \subseteq \BorderVP(F) \subseteq \BorderVNP(F).
+\]
+\item Under the exact hypotheses of \code{OAI.Hierarchy.GraphWitnessSeparation} and \code{GridSeparation} (\texttt{LowDegreeGraphTheorem F} and \code{AllHomogeneousFlats} over the algebraic closure of the prime subfield of $F$), all three inclusions are strict and the three exact-versus-border cross-separations hold:
+\[
+  \BorderVF(F) \subsetneq \BorderVBP(F) \subsetneq \BorderVP(F) \subsetneq \BorderVNP(F),
+\]
+\[
+  \VBP(F) \not\subseteq \BorderVF(F), \quad \VP(F) \not\subseteq \BorderVBP(F), \quad \VNP(F) \not\subseteq \BorderVP(F).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure]
+Exact-to-border inclusions use scalar extension into $\overline{F}$ (with witness reindexing $W_n \simeq \mathrm{Fin}\,|W_n|$ for $\VNP$).
+The three border inclusions lift the exact model simulations of \code{OAI.Hierarchy.FormulaToABP} ($s \mapsto 5s + 3$), \code{OAI.Hierarchy.ABPCircuit} ($s \mapsto s(2|\sigma_n| + 3)$), and empty-witness circuits ($k = 0$) through \code{DegreeBorderAtMost.mono}.
+Strictness and cross-separations use the three explicit graph-contraction witnesses: paths lie in $\VBP(F) \subseteq \BorderVBP(F)$ but outside $\BorderVF(F)$; complete binary trees lie in $\VP(F) \subseteq \BorderVP(F)$ but outside $\BorderVBP(F)$; and square grids lie in $\VNP(F) \subseteq \BorderVNP(F)$ but outside $\BorderVP(F)$.
+Note that we do not assert $\BorderVP(F) \subseteq \VNP(F)$, which remains an open problem of geometric complexity theory; the proved chain is $\BorderVF(F) \subsetneq \BorderVBP(F) \subsetneq \BorderVP(F) \subsetneq \BorderVNP(F)$.
+\end{proof}
+
+\section{Formal Verification Receipts and Exact Algebraic Checks}\label{sec:verification}
+
+Both Lean packages were audited under the strict modular standard: zero \code{sorry} in solutions, zero custom axioms, zero \code{native_decide}, and every Lean source file strictly at most 250 non-comment lines (maximum 199 active lines in Package~A and 248 active lines in Package~B).
+In addition to Lean's own kernel, each exported challenge/solution cone pair was independently verified by \texttt{con-leche -{}-verified -{}-compare}, \texttt{con-ron -{}-verified -{}-compare}, and \code{nanoda_bin} (permitting only $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$), followed by a planted-fault negative control appending a false \code{sorry}-ed theorem \code{__planted_false_control} $: (0 : \mathrm{Nat}) = 1$ to the challenge file and confirming non-zero rejection by both \code{con-leche} and \code{con-ron}.
+Package~A was also checked directly by \texttt{lake comparator} with \texttt{enable\_nanoda: true}.
+
+\begin{table}[ht]
+\centering
+\caption{Multi-kernel verification summary for Package~A (\code{palomar_v4371}, Lean~v4.37.1 \code{module} mode) and Package~B (\code{d13f23b7_link}, Lean~v4.34.1 linked to \code{OAI}).}
+\label{tab:kernels}
+\smallskip
+{\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Verification Stage & Pkg~A RC & Pkg~A Wall (s) & Pkg~B RC & Pkg~B Wall (s) \\
+\midrule
+\texttt{lake comparator} (Lean + Nanoda) & $0$ & $253.59$ & n/a & n/a \\
+\texttt{con-leche -{}-verified -{}-compare} & $0$ & $12.93$ & $0$ & $6.07$ \\
+\texttt{con-ron -{}-verified -{}-compare} & $0$ & $12.05$ & $0$ & $4.74$ \\
+\code{nanoda_bin} (solution cone) & $0$ & $15.90$ & $0$ & $4.02$ \\
+Negative control (\code{con-leche}) & $1$ (rej.) & $20.63$ & $1$ (rej.) & $9.79$ \\
+Negative control (\code{con-ron}) & $1$ (rej.) & $15.66$ & $1$ (rej.) & $6.84$ \\
+\midrule
+Declarations accepted (\code{con-leche}/\code{con-ron}) & \multicolumn{2}{c}{$54{,}048$} & \multicolumn{2}{c}{$26{,}020$} \\
+Declarations checked (\code{nanoda_bin}) & \multicolumn{2}{c}{$56{,}183$} & \multicolumn{2}{c}{$27{,}488$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+The compressed export cones have the following SHA-256 digests:
+\begin{itemize}
+\item Package~A \code{Challenge.ndjson.zst} ($14{,}654{,}977$ bytes):\\
+{\footnotesize\code{2e3c8fdf2623d3968f33f0f3b2f76454322c39588a5628c8a2fa28bec488be1c}}.
+\item Package~A \code{Solution.ndjson.zst} ($49{,}873{,}729$ bytes):\\
+{\footnotesize\code{703d5705dd75c5d05a15d2371b86636de91e5c43d26ae912f4f383ad8fe829d9}}.
+\item Package~B \code{Front1D13Challenge.ndjson.zst} ($16{,}117{,}212$ bytes):\\
+{\footnotesize\code{4e494bec1673dc010076560d157782bb18a32ba7f61eef457d4f7f4430d663aa}}.
+\item Package~B \code{Front1D13Solution.ndjson.zst} ($18{,}159{,}195$ bytes):\\
+{\footnotesize\code{a1c66f10d8edd9892d105822043be2f9d93ac7eba4f2e8fd2c9f22d11fe7d950}}.
+\end{itemize}
+
+Finally, an independent exact Python verifier (\code{verify_strassen_border_vp_and_hierarchy.py}) executed $2{,}485$ deterministic exact algebraic checks across fields of characteristics $0, 2, 3, 5, 7$ in $0.06\,\mathrm{s}$: $600$ Strassen gate-level homogenization checks (verifying exact polynomial identity and the $s(d+1)^2$ gate ceiling), $500$ inhomogeneous projection transfer checks, $500$ planted high-degree garbage contamination witnesses confirming failure without homogenization and recovery after homogenization, $405$ formal Laurent-series border flattening-determinant checks with negative-power poles, $420$ flattening-rank checks for $B_{2s+1}$ versus unrestricted-degree size-$s$ circuits, and $60$ permanent and Hamiltonian-cycle homogeneity and padding checks.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

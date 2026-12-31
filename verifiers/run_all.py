@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unified runner for the ProjectDXAI/math verification suite.
 
-Replays all forty-eight deterministic Python certificate verifiers and (unless --python-only
+Replays all fifty deterministic Python certificate verifiers and (unless --python-only
 is passed) all 336 standalone zero-import Lean 4.37.1 modules under bare `lean`.
 Pass --multikernel to additionally run the 5-checker audit
 (`lean`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) with
@@ -69,6 +69,8 @@ PYTHON_VERIFIERS = [
     "verify_information_bressan_majorminor_nash.py",
     "verify_split_reductive_langlands_dicyclic_and_residual.py",
     "verify_superpolynomial_border_permanent_and_jets.py",
+    "verify_strassen_border_vp_and_hierarchy.py",
+    "verify_stock_mathlib_gln_unwrapping_and_quasisplit.py",
 ]
 
 LEAN_PATTERNS = [
@@ -138,7 +140,7 @@ def find_lean_binary() -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run ProjectDXAI/math verifiers.")
-    parser.add_argument("--python-only", action="store_true", help="Run only the 48 Python certificate scripts.")
+    parser.add_argument("--python-only", action="store_true", help="Run only the 50 Python certificate scripts.")
     parser.add_argument("--lean-only", action="store_true", help="Run only the 336 zero-import Lean 4 modules.")
     parser.add_argument("--multikernel", action="store_true", help="Also run the 5-checker Lean audit.")
     args = parser.parse_args()

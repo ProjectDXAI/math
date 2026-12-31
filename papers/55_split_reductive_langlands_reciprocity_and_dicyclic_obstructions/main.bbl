@@ -14,6 +14,7 @@ Ga\"etan Chenevier.
   element conjugate to some element of {$G_2$}, and applications to automorphic
   forms.
 \newblock {\em Documenta Mathematica}, 24:95--161, 2019.
+\newblock \url{https://arxiv.org/pdf/1606.02991#page=28}.
 
 \bibitem{ConstantTerm2026GLN}
 ConstantTerm Contributors.
@@ -60,5 +61,13 @@ David Soudry.
 Andrew~V. Sutherland.
 \newblock Overview and challenge audit notes on \texttt{constantterm/gln}.
 \newblock \url{https://math.mit.edu/~drew/gln/}, 2026.
+
+\bibitem{WeidnerPseudocharacters}
+Matt Weidner.
+\newblock Pseudocharacters and conjugacy in reductive groups (lemma 23 and
+  theorem 24).
+\newblock
+  \url{https://mattweidner.com/assets/pdf/pseudocharacters_revised_2_public.pdf#page=19},
+  2020.
 
 \end{thebibliography}

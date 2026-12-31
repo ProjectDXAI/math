@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "characteristics_tested": [
+    0,
+    2,
+    3,
+    5,
+    7
+  ],
+  "total_exact_checks": 2485,
+  "breakdown": {
+    "strassen_homogenization_checks": 600,
+    "inhomogeneous_projection_checks": 500,
+    "garbage_contamination_witnesses": 500,
+    "laurent_zariski_checks": 405,
+    "flattening_rank_lower_bound_checks": 420,
+    "permanent_and_hc_padding_checks": 60
+  },
+  "wall_seconds": 0.057
+}

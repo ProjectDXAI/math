@@ -1,0 +1,113 @@
+{
+  "suite": "verify_stock_mathlib_gln_unwrapping_and_quasisplit",
+  "status": "PASS",
+  "total_checks": 50330,
+  "passed_checks": 50330,
+  "failed_checks": 0,
+  "checks_by_category": {
+    "gln_challenge_alignment": 31,
+    "palomar_sernau_hygiene": 115,
+    "folded_cartan": 48326,
+    "hilbert90_ramanujan": 1524,
+    "triality_d4_s3": 189,
+    "artin_augmentation": 32,
+    "grothendieck_katz_p_curvature": 113
+  },
+  "elapsed_seconds": 0.188,
+  "gln_alignment": {
+    "gln_challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+    "gln_challenge_lines": 37779,
+    "gln_challenge_bytes": 1927468,
+    "palomar_challenge_sha256": "5d385969f58adcf99a0dc6826ec6ce770e59e4315dd8ec4b547bc62f71eb3cde",
+    "palomar_challenge_lines": 172,
+    "palomar_challenge_bytes": 14663
+  },
+  "palomar_lean_modules": {
+    "Challenge.lean": {
+      "physical_lines": 172,
+      "active_lines": 160,
+      "bytes": 14663
+    },
+    "QuasiSplit/FoldedCartanClassical.lean": {
+      "physical_lines": 135,
+      "active_lines": 126,
+      "bytes": 6883
+    },
+    "QuasiSplit/FoldedCartanClassifier.lean": {
+      "physical_lines": 188,
+      "active_lines": 179,
+      "bytes": 9689
+    },
+    "QuasiSplit/FoldedCartanFamilies.lean": {
+      "physical_lines": 181,
+      "active_lines": 173,
+      "bytes": 11966
+    },
+    "QuasiSplit/FoldedCartanGeneral.lean": {
+      "physical_lines": 193,
+      "active_lines": 186,
+      "bytes": 11624
+    },
+    "QuasiSplit/RamanujanBaseChange.lean": {
+      "physical_lines": 210,
+      "active_lines": 202,
+      "bytes": 12704
+    },
+    "QuasiSplit/TrialityD4Witness.lean": {
+      "physical_lines": 247,
+      "active_lines": 233,
+      "bytes": 14631
+    },
+    "QuasiSplit/TwistedLGroupHilbert90.lean": {
+      "physical_lines": 244,
+      "active_lines": 224,
+      "bytes": 13251
+    },
+    "Solution.lean": {
+      "physical_lines": 183,
+      "active_lines": 171,
+      "bytes": 15252
+    },
+    "StockUnwrapping/ArtinCycleDet.lean": {
+      "physical_lines": 197,
+      "active_lines": 189,
+      "bytes": 9197
+    },
+    "StockUnwrapping/ArtinHolomorphy.lean": {
+      "physical_lines": 106,
+      "active_lines": 96,
+      "bytes": 6317
+    },
+    "StockUnwrapping/AugmentationDet.lean": {
+      "physical_lines": 182,
+      "active_lines": 169,
+      "bytes": 9634
+    },
+    "StockUnwrapping/AugmentationRep.lean": {
+      "physical_lines": 143,
+      "active_lines": 125,
+      "bytes": 7786
+    },
+    "StockUnwrapping/GrothendieckKatz.lean": {
+      "physical_lines": 199,
+      "active_lines": 183,
+      "bytes": 11487
+    }
+  },
+  "triality_and_arithmetic": {
+    "primes_tested_up_to_200": 46,
+    "X3_sub_2_frobenius_counts": {
+      "split_1": 5,
+      "transposition_2": 23,
+      "threecycle_3": 16,
+      "ramified": 2
+    },
+    "X3_sub_4X_add_1_frobenius_counts": {
+      "split_1": 4,
+      "transposition_2": 27,
+      "threecycle_3": 15,
+      "ramified": 0
+    }
+  },
+  "failures": []
+}

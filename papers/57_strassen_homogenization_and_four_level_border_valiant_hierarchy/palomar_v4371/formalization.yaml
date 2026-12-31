@@ -1,0 +1,158 @@
+version: "v0.4"
+
+project:
+  name: "Gate-Level Strassen Homogenization, Inhomogeneous Projection Transfer, and Degree-Component Border Circuit Models"
+  description: >-
+    Lean 4 (Mathlib v4.37.1, module mode) formalization of sharp s*(d+1)^2
+    gate-level Strassen homogenization over every commutative ring (all
+    characteristics including characteristic 2), inhomogeneous affine projection
+    transfer for unrestricted-degree degree-component Zariski border circuits
+    (BorderApprox), Euclidean-to-Zariski border reduction over C, formal
+    Laurent-series-to-Zariski border reduction over every field via universal
+    symbolic circuit wiring over infinite algebraic closures, composed padding
+    p-projection border transfer onto the directed Hamiltonian cycle and
+    permanent families, and an unconditional degree-2 flattening-rank border
+    lower bound for rank-(2s+1) bilinear inner-product forms.
+  authors:
+    - "T.J. Barton"
+  license: "MIT"
+  responsible_maintainers:
+    - "T.J. Barton"
+
+classification:
+  arxiv:
+    - "cs.CC"
+    - "math.AG"
+  msc2020:
+    - "68Q17"
+    - "14Q20"
+    - "03B35"
+
+sources:
+  - title: "Gate-Level Strassen Homogenization, Inhomogeneous Projection Transfer, and the Four-Level Degree-Component Border Valiant Hierarchy in Lean 4"
+    authors:
+      - "T.J. Barton"
+    id: "https://hexagonmath.org/abs/2612.13494"
+    type: "paper"
+    location: "https://hexagonmath.org/abs/2612.13494"
+    relationship: "formalizes"
+    note: "Companion Hexagon Math manuscript presenting all five theorems formalized in Challenge.lean and Solution.lean."
+    license: "CC-BY-4.0"
+    author_endorsement: "self"
+  - title: "Vermeidung von Divisionen"
+    authors:
+      - "Volker Strassen"
+    id: "https://doi.org/10.1515/crll.1973.264.184"
+    type: "article"
+    location: "Journal fur die reine und angewandte Mathematik 264 (1973), 184-202"
+    relationship: "independently-proves"
+    note: "Formalizes sharp s*(d+1)^2 division-free gate homogenization at target degree d over arbitrary commutative rings and extends it to inhomogeneous affine projection transfer for unrestricted-degree Zariski border circuits."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Circuit lower bounds for Hamiltonian cycle and the permanent"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/README.md"
+    type: "paper"
+    location: "https://github.com/openai/math/blob/main/lean/docs/379.md"
+    relationship: "adapts"
+    note: "Adapts the degree-component Zariski BorderApprox model and composed permanent/Hamiltonian-cycle padding projections to transfer superpolynomial degree-component border lower bounds across inhomogeneous Valiant p-projections."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "VP != VNP over every field"
+    authors:
+      - "Anthropic"
+    id: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md"
+    type: "formalization"
+    location: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/Statement.lean"
+    relationship: "background"
+    note: "Proves that formal LaurentSeries border circuit approximation (LaurentApproximates, matching Statement.Approximates) implies degree-component Zariski BorderApprox at every degree over every field."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/openai/math"
+    relationship: "adapts"
+    note: "Independent Lean v4.37.1 module-mode formalization of Strassen homogenization, inhomogeneous projection border transfer, and three-model border comparison complementing Family 379."
+  - id: "https://github.com/anthropics/formal-math/tree/main/vp-vnp"
+    relationship: "independent"
+    note: "Relates LaurentSeries border approximation to unrestricted-degree degree-component Zariski BorderApprox via universal wiring polynomials over infinite algebraic closures."
+
+status:
+  scope: >-
+    Proves all five Challenge declarations unconditionally with zero custom
+    axioms: (1) sharp s*(d+1)^2 gate-level Strassen homogenization over every
+    CommRing; (2) inhomogeneous affine projection transfer for unrestricted-degree
+    Zariski BorderApprox; (3) Euclidean Tendsto HasBorderCircuit -> BorderApprox
+    over C; (4) LaurentApproximates -> BorderApprox over every Field; and (5)
+    composed padding p-projection border transfer onto hamiltonianCyclePolynomial
+    and permanentPolynomial (given a hard family with PProjects and
+    EventuallySuperpolyBorder) together with the unconditional pure-Mathlib
+    lower bound not BorderApprox 2 s (bilinearForm F (2*s+1)). The square-grid
+    Euclidean tensor price lower bound itself is formalized in openai/math and
+    linked separately in our companion Mathlib d13f23b7 package rather than
+    reproved inside this standalone Mathlib v4.37.1 snapshot.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+        - "Gemini 4 Carbon"
+      framework: "Antigravity"
+      tool_setup: "Human-steered Lean 4 v4.37.1 formalization with lake comparator, con-leche --verified --compare, con-ron --verified --compare, nanoda_bin, planted-fault negative controls, and a 2,485-check Python algebraic verifier."
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Apple M4 Max local workstation"
+      prompting_notes: "Two-phase kernel-lock and Sernau simplification standard (every module <= 199 active lines)."
+  spend_usd: "subscription-based"
+  notes: "All modules audited for <= 250 active lines, zero sorry, zero native_decide, and standard Lean axioms {propext, Classical.choice, Quot.sound}."
+
+fidelity:
+  divergences: >-
+    Theorem 5 states permanent and Hamiltonian-cycle superpolynomial border
+    lower bounds as an unconditional transfer implication from any hard family
+    satisfying PProjects and EventuallySuperpolyBorder, paired with an
+    unconditional flattening-rank non-membership theorem for rank-(2s+1)
+    bilinear forms in pure Mathlib v4.37.1.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "T.J. Barton"
+  notes: "Audited statement-by-statement in Challenge.lean (199 lines, public import Mathlib only) and verified by lake comparator (Lean + Nanoda), con-leche --verified --compare, con-ron --verified --compare, and planted-fault negative controls."
+
+alignment:
+  namespace: "BorderVP"
+  statements:
+    - source: "Theorem 3.1 (Sharp Gate-Level Strassen Homogenization)"
+      lean: "BorderVP.strassen_gate_homogenization"
+      module: "Solution"
+      status: "proved"
+      note: "Exact s*(d+1)^2 binary gate bound over arbitrary CommRing R."
+    - source: "Theorem 3.2 (Inhomogeneous Projection Transfer)"
+      lean: "BorderVP.borderApprox_of_inhomogeneous_projection"
+      module: "Solution"
+      status: "proved"
+      note: "Transfers unrestricted-degree Zariski BorderApprox across inhomogeneous affine projections."
+    - source: "Theorem 3.3 (Euclidean-to-Zariski Reduction over C)"
+      lean: "BorderVP.borderApprox_of_euclidean_border_circuit"
+      module: "Solution"
+      status: "proved"
+      note: "Proves HasBorderCircuit implies GeometricBorderApprox C and BorderApprox."
+    - source: "Theorem 3.4 (Laurent-to-Zariski Reduction in All Characteristics)"
+      lean: "BorderVP.borderApprox_of_laurent_approximates"
+      module: "Solution"
+      status: "proved"
+      note: "Proves LaurentApproximates implies BorderApprox over every field F."
+    - source: "Theorem 3.5 (Unconditional Border Transfer and Flattening-Rank Separation)"
+      lean: "BorderVP.unconditional_permanent_and_hc_border_transfer_and_low_level_separation"
+      module: "Solution"
+      status: "proved"
+      note: "Proves composed padding p-projection border transfer for HC and permanent plus unconditional rank-(2s+1) bilinear form lower bound."
+
+acknowledgements: "Thanks to the Mathlib community, the Lean Comparator / con-leche / con-ron / Nanoda authors, and the OpenAI Math and Anthropic Formal Math releases."

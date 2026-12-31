@@ -1,0 +1,73 @@
+\begin{thebibliography}{10}
+
+\bibitem{arthur2013endoscopic}
+James Arthur.
+\newblock {\em The Endoscopic Classification of Representations: Orthogonal and
+  Symplectic Groups}, volume~61 of {\em American Mathematical Society
+  Colloquium Publications}.
+\newblock American Mathematical Society, 2013.
+
+\bibitem{brauer1947artin}
+Richard Brauer.
+\newblock On {A}rtin's {$L$}-series with general group characters.
+\newblock {\em Annals of Mathematics}, 48(2):502--514, 1947.
+
+\bibitem{constantterm2026gln}
+{constantterm}.
+\newblock {gln}: Formal specification of the global {L}anglands correspondence
+  for {$\mathrm{GL}_n$} in {L}ean 4.
+\newblock GitHub repository, commit \texttt{2e2c0bfdd88e} (\texttt{Mathlib
+  d13f23b7}), \url{https://github.com/constantterm/gln}, 2026.
+
+\bibitem{kmsw2014endoscopic}
+Tasho Kaletha, Alberto Minguez, Sug~Woo Shin, and Paul-James White.
+\newblock Endoscopic classification of representations: Inner forms of unitary
+  groups.
+\newblock arXiv preprint \texttt{arXiv:1409.3731}, 2014.
+
+\bibitem{katz1970nilpotent}
+Nicholas~M. Katz.
+\newblock Nilpotent connections and the monodromy theorem: Applications of a
+  result of {T}urrittin.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 39:175--232,
+  1970.
+
+\bibitem{katz1982conjecture}
+Nicholas~M. Katz.
+\newblock A conjecture in the arithmetic theory of differential equations.
+\newblock {\em Bulletin de la Soci{\'e}t{\'e} Math{\'e}matique de France},
+  110:203--239, 1982.
+
+\bibitem{kottwitz1982rational}
+Robert~E. Kottwitz.
+\newblock Rational conjugacy classes in reductive groups.
+\newblock {\em Duke Mathematical Journal}, 49(4):785--806, 1982.
+
+\bibitem{liu2026langlands}
+Jihao Liu.
+\newblock Global {L}anglands and {R}amanujan for quasi-split reductive groups
+  over function fields.
+\newblock \url{https://jihaoliu.org/abs/2612.0205/}, 2026.
+\newblock Version 2, December 29, 2026.
+
+\bibitem{mok2015endoscopic}
+Chung~Pang Mok.
+\newblock Endoscopic classification of representations of quasi-split unitary
+  groups.
+\newblock {\em Memoirs of the American Mathematical Society}, 235(1108):1--248,
+  2015.
+
+\bibitem{steinberg1968endomorphisms}
+Robert Steinberg.
+\newblock {\em Endomorphisms of Linear Algebraic Groups}, volume~80 of {\em
+  Memoirs of the American Mathematical Society}.
+\newblock American Mathematical Society, 1968.
+
+\bibitem{sutherland2026gln}
+Andrew~V. Sutherland.
+\newblock Independent multi-kernel verification record for
+  \texttt{constantterm/gln}.
+\newblock \url{https://math.mit.edu/~drew/gln/}, 2026.
+\newblock Updated December 30, 2026.
+
+\end{thebibliography}
