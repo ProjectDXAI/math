@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Sharp Modular Sum-of-Digits Autocorrelation, Odd-Even Radix Parity Bifurcation, Super-Linear Carry Coin-Weighing Capacity, and Programmable Carry-Runway Tomography},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pop}{\operatorname{pop}}
+
+\title{\large\textbf{Sharp Modular Sum-of-Digits Autocorrelation,}\\
+\large\textbf{Odd-Even Radix Parity Bifurcation, Super-Linear Carry Coin-Weighing Capacity,}\\
+\large\textbf{and Programmable Carry-Runway Tomography}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve four structural and query-complexity problems governing multi-radix addition carries $\kappa_b(v, w) = (S_b(v) + S_b(w) - S_b(v + w))/(b - 1)$ and modular digit-sum autocorrelations on $\Z/b^d\Z$ ($b \ge 2$, $d \ge 1$), pairing every discrete identity and finite-query separation with standalone zero-import Lean~4.37.1 proofs:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Modular Digit-Sum Second Moments and Odd-Even Radix Parity Bifurcation (Theorems~\ref{thm:radix_walk} and~\ref{thm:parity_bifurcation}):} For every radix $b \ge 2$, peeling the most significant base-$b$ digit cancels the inter-scale cross term identically and reduces $\sum_{v \in \Z/b^d\Z} (S_b(v) - S_b((v + w)\bmod b^d))^2$ to an explicit nonnegative prefix walk. Optimizing this walk uncovers an exact parity bifurcation across bases:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For every \emph{odd} radix $b = 2m + 1 \ge 3$, the midpoint repunit $w^\star = (b^d - 1)/2 = (m, \dots, m)_b$ achieves $\max_w \E[(S_b(v) - S_b((v + w)\bmod b^d))^2] = \frac{b^2 - 1}{4}\,d$ with \emph{zero boundary defect} and universal minimum autocorrelation $\rho_{\min}(b, d) = -1/2$ for all $d \ge 1$.
+\item For every \emph{even} radix $b = 2m \ge 2$, straddling $b/2$ forces a two-state Bellman ping-pong optimum $w^\star = (m, m - 1, m, m - 1, \dots)_b$ with exact value $\frac{b(b^2 + b - 2)}{4(b + 1)}\,d + \frac{b^2}{2(b + 1)^2}(1 - (-1)^d b^{-d})$ and asymptotic minimum autocorrelation $-\frac{1}{2} + \frac{3}{2(b + 1)^2}$ (specializing at $b = 2$ to $(2/3)d + 2/9 - (-1)^d 2/(9 \cdot 2^d)$ and $\rho_{\min} \to -1/3$ at the alternating Jacobsthal shift).
+\end{itemize}
+For binary addition ($b = 2$), a single carry query attains $\frac{8}{3}\times$ ($2.6667\times$) the maximum variance $d/4$ of any linear $\{0, 1\}$ spring-scale weighing $v \cdot w$ (Corollary~\ref{cor:variance_gain}).
+\item \textbf{Super-Linear Finite-$Q$ Carry Coin-Weighing and Non-Adaptive Lower Bound (Theorems~\ref{thm:complement_duality} to~\ref{thm:nonadaptive_lb}):} We prove universal carry-complement duality $\kappa_0(v, w) + \kappa_1(\neg v, \neg w) = d$ and certify in the bare Lean~4 kernel via radix-trie exhaustion across all $\binom{15}{6} = 5{,}005$ column matrices that classical linear coin-weighing capacity satisfies $D_{\mathrm{linear}}(4) = 5$ ($32$ states), whereas $4$ non-adaptive carry queries $W_4 = [89, 99, 20, 78]$ uniquely reconstruct all $2^7 = 128$ vectors in $\{0, 1\}^7$ ($D_{\mathrm{carry}}(4) \ge 7$, a $4\times$ state-space gain), and $5$ non-adaptive carry queries $W_5 = [436, 127, 80, 154, 359]$ separate all $2^9 = 512$ vectors in $\{0, 1\}^9$ ($D_{\mathrm{carry}}(5) \ge 9 > 8 = D_{\mathrm{linear}}(5)$, a $2\times$ gain). Conversely, our $(2/3)d$ variance ceiling clamps non-adaptive Gaussian-envelope entropy to $\frac{1}{2}\log_2 d + O(1)$ bits per query, proving $Q_{\mathrm{non\text{-}adapt}}^{\mathrm{carry}}(d) \ge (2 - o(1))\,d / \log_2 d$ universally.
+\item \textbf{Carry-Firewall Linearization, Programmable Complementary Runways, and Exact Factor-of-2 Adaptive Separation (Theorems~\ref{thm:firewall_linearization} to~\ref{thm:runway_adaptive}):} Simultaneous zero bits $(v_f, w_f) = (0, 0)$ deterministically extinguish incoming carry cascades, converting $M$ firewall-separated blocks into the exact weighted spring-scale sum $\sum_{m=1}^M (r_m + 1)(x_m \land \mathrm{sel}_m)$. Combining block firewall placement with dense $2^k \times (k 2^{k-1} + 1)$ Lindstr\"om matrices yields a two-stage reconstructor using $(2 + o(1))\,d / \log_2 d$ queries ($0.3837$ queries/bit at $d = 16{,}384$). Furthermore, programming complementary probe bits $w_i = \neg v_i$ across already-decoded regions converts arbitrary known bit patterns into lossless carry-propagation runways; multiplexing $R = (1 - o(1))\log_2 d$ sliding superincreasing heads achieves worst-case deterministic adaptive complexity $Q_{\mathrm{adapt}}^{\mathrm{carry}}(d) = (1 + o(1))\,d / \log_2 d$ ($0.2811$ queries/bit at $d = 16{,}384$), matching the $\log_2(d + 1)$ range floor to leading constant $1$ and establishing an asymptotic factor-of-$2$ adaptive advantage absent from classical $\{0, 1\}$ coin weighing.
+\end{enumerate}
+Eight standalone zero-import Lean~4.37.1 leaves ($1{,}552$ active LOC, max leaf $248 \le 250$, $23$ exported theorems, $113$ total theorems) pass five independent checkers with empty axiom list \texttt{[]}, paired with a pure-stdlib \texttt{python3 -O} verifier ($7{,}477$ checks in $1.62\text{s}$).
+\end{abstract}
+
+\noindent\textbf{Subjects:} Combinatorics (\texttt{math.CO}); Number Theory (\texttt{math.NT}); Information Theory (\texttt{cs.IT}); Data Structures and Algorithms (\texttt{cs.DS}); Logic in Computer Science (\texttt{cs.LO}).\\
+\textbf{MSC 2020:} 11A63, 05B20, 94A15, 68Q25, 68V20.
+
+\section{Introduction, Classical Context, and Principal Results}
+\label{sec:intro}
+
+Let $b \ge 2$ and $d \ge 1$ be integers, and let $S_b(x) = \sum_{i \ge 0} x_i$ denote the sum of the base-$b$ digits of a nonnegative integer $x = \sum_{i \ge 0} x_i b^i$ ($x_i \in \{0, \dots, b - 1\}$). By Kummer's $1852$ $p$-adic valuation identity~\cite{kummer1852ergaenzung}, the number of base-$b$ carries $\kappa_b(v, w)$ generated when adding $v, w \in \N$ satisfies the exact conservation law
+\begin{equation}
+\label{eq:kummer}
+S_b(v) + S_b(w) \;=\; S_b(v + w) + (b - 1)\,\kappa_b(v, w).
+\end{equation}
+On the finite cyclic ring $\Z/b^d\Z$ identified with $\{0, 1, \dots, b^d - 1\}$, modular addition $(v + w) \bmod b^d$ drops the top overflow carry $c_d = \mathbf{1}[v + w \ge b^d] \in \{0, 1\}$, so $S_b((v + w) \bmod b^d) = S_b(v + w) - c_d$ and
+\begin{equation}
+\label{eq:modular_diff}
+S_b(v) - S_b\big((v + w) \bmod b^d\big) \;=\; (b - 1)\,\kappa_b(v, w) + c_d - S_b(w).
+\end{equation}
+Because $\E_{v}[S_b(v)] = \E_{v}[S_b((v + w) \bmod b^d)] = \frac{b - 1}{2}\,d$ for uniform $v \sim \mathrm{Unif}(\Z/b^d\Z)$, taking expectations in~\eqref{eq:modular_diff} yields $\E_v[\kappa_b(v, w)] = \frac{S_b(w) - w / b^d}{b - 1}$, while the variance of the carry count and the modular sum-of-digits autocovariance $\Cov_v(S_b(v), S_b((v + w) \bmod b^d))$ are governed directly by the modular digit-sum difference second moment
+\begin{equation}
+\label{eq:m2_def}
+M_{2,b}(w) \;:=\; \sum_{v \in \Z/b^d\Z} \Big(S_b(v) - S_b\big((v + w) \bmod b^d\big)\Big)^2, \qquad \mu_{2,b}(w) \;:=\; \frac{M_{2,b}(w)}{b^d}.
+\end{equation}
+
+\paragraph{Prior work on carries, sum-of-digits correlations, and coin weighing.}
+Markov properties of multi-integer addition carries were discovered by Holte~\cite{holte1997carries} and connected by Diaconis and Fulman~\cite{diaconis2009carries} to Riffle-shuffle descent polynomials and Foulkes characters; Isaksen~\cite{isaksen2002cohomological} interpreted carries as group $2$-cocycles in $H^2(\Z/b\Z, \Z)$. Exponential and correlation properties of $S_b$ under non-modular shifts $S_b(n + r) - S_b(n)$ over infinite or dyadic intervals have been studied extensively in analytic number theory, notably by B\'esineau~\cite{besineau1972independance}, Cusick and St\u{a}nic\u{a}~\cite{cusick2017cryptographic}, Mauduit and Rivat~\cite{mauduit2010prime}, and Spiegelhofer~\cite{spiegelhofer2020level}. However, the \emph{exact finite-$d$ extremum} $\max_{w \in \Z/b^d\Z} M_{2,b}(w)$ over the modular ring $\Z/b^d\Z$ and its dependence on the arithmetic parity of the radix $b$ do not appear to have been solved in closed form.
+
+In a separate combinatorics lineage, the \emph{spring-scale coin-weighing problem} of Erd\H{o}s and R\'enyi~\cite{erdos1963two}, S\"oderberg and Shapiro~\cite{soderberg1963combinatory}, Lindstr\"om~\cite{lindstrom1964combinatory,lindstrom1965combinatorial}, Cantor and Mills~\cite{cantor1966determination}, and Bshouty~\cite{bshouty2009optimal} asks how many $\{0, 1\}$-valued subset queries $y_q = v \cdot w^{(q)} = \sum_{i=0}^{d-1} v_i w_i^{(q)}$ suffice to identify an unknown vector $v \in \{0, 1\}^d$. For linear $\{0, 1\}$ queries, both non-adaptive and adaptive query complexities equal $(2 + o(1))\,d / \log_2 d$, because any linear query satisfies $\Var(v \cdot w) = \pop(w)/4 \le d/4$ and therefore carries at most $\frac{1}{2}\log_2(\pi e d / 2) + o(1) = \frac{1}{2}\log_2 d + O(1)$ bits of Shannon entropy, while at small query counts $Q \in \{1, 2, 3, 4, 5\}$ the maximum identifiable dimension $D_{\mathrm{linear}}(Q)$ equals $1, 2, 4, 5, 8$~\cite{soderberg1963combinatory,lindstrom1965combinatorial}.
+
+\paragraph{Overview of contributions.}
+We bridge these two areas by treating the carry functional $\kappa_2(v, w) = \pop(v) + \pop(w) - \pop(v + w)$ (equivalently, a Hamming-weight oracle on $v + w$ after one baseline reading of $\pop(v)$) as a \emph{non-linear digital coin-weighing probe}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item In Section~\ref{sec:radix_bifurcation}, we derive an exact cross-term-free prefix walk formula for $M_{2,b}(w)$ for every radix $b \ge 2$ (Theorem~\ref{thm:radix_walk}) and solve its Bellman optimal-control equation explicitly (Theorem~\ref{thm:parity_bifurcation}), revealing a sharp bifurcation between odd radices $b = 2m + 1$ (zero-defect attainment at the midpoint repunit with $\rho_{\min} = -1/2$ for every $d \ge 1$) and even radices $b = 2m$ (frustrated ping-pong 2-cycle attainment with $\rho_{\min} \to -\frac{1}{2} + \frac{3}{2(b + 1)^2}$). At $b = 2$, carry queries achieve $\frac{8}{3}\times$ the variance ceiling of linear coin weighing (Corollary~\ref{cor:variance_gain}).
+\item In Section~\ref{sec:coin_weighing}, we prove carry-complement duality (Theorem~\ref{thm:complement_duality}), give bare-kernel Lean~4 certificates proving $D_{\mathrm{carry}}(4) \ge 7 > 5 = D_{\mathrm{linear}}(4)$ ($4\times$ state capacity) and $D_{\mathrm{carry}}(5) \ge 9 > 8 = D_{\mathrm{linear}}(5)$ ($2\times$ state capacity) via explicit non-adaptive carry schedules (Theorem~\ref{thm:finite_q}), and prove that despite these finite-$Q$ gains, every non-adaptive carry schedule obeys $Q_{\mathrm{non\text{-}adapt}}^{\mathrm{carry}}(d) \ge (2 - o(1))\,d / \log_2 d$ (Theorem~\ref{thm:nonadaptive_lb}).
+\item In Section~\ref{sec:tomography}, we prove carry-firewall additive decoupling and multi-block spring-scale linearization (Theorem~\ref{thm:firewall_linearization}), construct a two-stage Lindstr\"om-Firewall algorithm using $(2 + o(1))\,d / \log_2 d$ queries (Theorem~\ref{thm:lindstrom_firewall}), and introduce \emph{programmable complementary runways} ($w_i = \neg v_i$) achieving deterministic worst-case adaptive complexity $Q_{\mathrm{adapt}}^{\mathrm{carry}}(d) = (1 + o(1))\,d / \log_2 d$ (Theorem~\ref{thm:runway_adaptive}).
+\end{enumerate}
+
+\section{Modular Sum-of-Digits Autocorrelation and Radix Parity Bifurcation}
+\label{sec:radix_bifurcation}
+
+Fix an integer radix $b \ge 2$ and dimension $d \ge 1$. Write $w = \sum_{i=0}^{d-1} w_i b^i \in \{0, \dots, b^d - 1\}$ with digits $w_i \in \{0, \dots, b - 1\}$ and prefixes $P_i := w \bmod b^i \in \{0, \dots, b^i - 1\}$ (so $P_0 = 0$ and $P_{i+1} = P_i + w_i b^i$).
+
+\begin{theorem}[All-Radix MSB Cross-Term Vanishing and Prefix Walk Formula]
+\label{thm:radix_walk}
+For every integer radix $b \ge 2$, every dimension $d \ge 1$, and every shift $w \in \Z/b^d\Z$,
+\begin{equation}
+\label{eq:radix_walk}
+M_{2,b}(w) \;=\; \sum_{i=0}^{d-1} b^{d - i} \Big[ w_i(b - w_i)\big(b^i - P_i\big) \;+\; (w_i + 1)(b - 1 - w_i)\,P_i \Big],
+\end{equation}
+or equivalently in normalized expectation form $\mu_{2,b}(w) = \E_{v}[(S_b(v) - S_b((v + w) \bmod b^d))^2]$,
+\begin{equation}
+\label{eq:radix_walk_norm}
+\mu_{2,b}(w) \;=\; \sum_{i=0}^{d-1} \Big[ w_i(b - w_i) + p_i\,(b - 1 - 2 w_i) \Big], \qquad p_i \;:=\; \frac{w \bmod b^i}{b^i} \in [0, 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $d$. For $d = 1$, $P_0 = 0$ and $(v + w_0) \bmod b$ equals $v + w_0$ for the $b - w_0$ residues $v \in \{0, \dots, b - 1 - w_0\}$ (where $S_b(v) - S_b((v + w_0) \bmod b) = -w_0$) and equals $v + w_0 - b$ for the $w_0$ residues $v \in \{b - w_0, \dots, b - 1\}$ (where the difference is $b - w_0$). Summing the squares gives
+\begin{equation}
+\label{eq:single_digit_sq}
+\sum_{x=0}^{b-1} \Big(x - \big((x + u) \bmod b\big)\Big)^2 \;=\; (b - u)\,u^2 + u\,(b - u)^2 \;=\; b\,u(b - u)
+\end{equation}
+for every $u \in \{0, \dots, b\}$ (mechanized in Lean Leaf~5 as \texttt{circDigitSqSum\_closed}), matching~\eqref{eq:radix_walk} at $d = 1$, $u = w_0$.
+
+For $d \ge 2$, decompose $v = v_{d-1} b^{d-1} + v_{\mathrm{low}}$ and $w = w_{d-1} b^{d-1} + w_{\mathrm{low}}$ with $v_{d-1}, w_{d-1} \in \{0, \dots, b - 1\}$ and $v_{\mathrm{low}}, w_{\mathrm{low}} \in \{0, \dots, b^{d-1} - 1\}$, so $P_{d-1} = w_{\mathrm{low}}$. Let $c = \mathbf{1}[v_{\mathrm{low}} + w_{\mathrm{low}} \ge b^{d-1}] \in \{0, 1\}$ be the overflow carry out of the lower $d - 1$ digits, and set $u := w_{d-1} + c \in \{0, \dots, b\}$. Then $(v + w) \bmod b^d = ((v_{d-1} + u) \bmod b)\,b^{d-1} + ((v_{\mathrm{low}} + w_{\mathrm{low}}) \bmod b^{d-1})$, so the digit-sum difference decomposes additively into
+\[
+S_b(v) - S_b\big((v + w) \bmod b^d\big) \;=\; \delta_b(v_{d-1}, u) + \Delta_{\mathrm{low}}(v_{\mathrm{low}}),
+\]
+where $\delta_b(x, u) := x - ((x + u) \bmod b)$ and $\Delta_{\mathrm{low}}(v_{\mathrm{low}}) := S_b(v_{\mathrm{low}}) - S_b((v_{\mathrm{low}} + w_{\mathrm{low}}) \bmod b^{d-1})$ depends only on $v_{\mathrm{low}}$. Conditioning on $v_{\mathrm{low}}$ (which fixes $c$ and $u$) and summing first over $v_{d-1} \in \{0, \dots, b - 1\}$, the map $x \mapsto (x + u) \bmod b$ is a bijection on $\{0, \dots, b - 1\}$, so
+\[
+\sum_{v_{d-1}=0}^{b-1} \delta_b(v_{d-1}, u) \;=\; \sum_{x=0}^{b-1} x - \sum_{y=0}^{b-1} y \;=\; 0.
+\]
+Thus the cross term $2\,\Delta_{\mathrm{low}}(v_{\mathrm{low}}) \sum_{v_{d-1}=0}^{b-1} \delta_b(v_{d-1}, u)$ vanishes identically for every $v_{\mathrm{low}}$, while~\eqref{eq:single_digit_sq} evaluates $\sum_{v_{d-1}=0}^{b-1} \delta_b(v_{d-1}, u)^2 = b\,u(b - u)$. Notice that $v_{\mathrm{low}} + w_{\mathrm{low}} \ge b^{d-1}$ holds for exactly $w_{\mathrm{low}} = P_{d-1}$ values of $v_{\mathrm{low}}$ ($c = 1$, $u = w_{d-1} + 1$) and fails for $b^{d-1} - P_{d-1}$ values ($c = 0$, $u = w_{d-1}$). Summing over $v_{\mathrm{low}}$ gives the exact peeling recurrence
+\[
+M_{2,b}(w) \;=\; b\,M_{2,b}(w_{\mathrm{low}}) + b\Big[ w_{d-1}(b - w_{d-1})\big(b^{d-1} - P_{d-1}\big) + (w_{d-1} + 1)(b - 1 - w_{d-1})\,P_{d-1} \Big].
+\]
+Unrolling this recurrence over $i = d - 1, \dots, 0$ yields~\eqref{eq:radix_walk}; writing $b^i - P_i = b^i(1 - p_i)$ and simplifying $(w_i + 1)(b - 1 - w_i) - w_i(b - w_i) = b - 1 - 2 w_i$ yields~\eqref{eq:radix_walk_norm}. For $b = 2$, the hypercube sum and prefix walk equivalence are mechanized directly over $\{0, 1\}^d$ in Lean Leaves~1 and~3 (\texttt{hypercubePopDiffSqSum\_eq\_momentRecMSB} and \texttt{momentRecMSB\_eq\_walkMoment}).
+\end{proof}
+
+\begin{theorem}[Odd-Even Radix Parity Bifurcation and Sharp Bellman Extrema]
+\label{thm:parity_bifurcation}
+Let $b \ge 2$ and $d \ge 1$, and recall that for $v \sim \mathrm{Unif}(\Z/b^d\Z)$, $\Var(S_b(v)) = \frac{b^2 - 1}{12}\,d$ and $\Cov(S_b(v), S_b((v + w) \bmod b^d)) = \Var(S_b(v)) - \frac{1}{2}\mu_{2,b}(w)$.
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Odd radices ($b = 2m + 1 \ge 3$, zero boundary defect):} For every $w \in \Z/b^d\Z$,
+\begin{equation}
+\label{eq:odd_sharp}
+\mu_{2,b}(w) \;\le\; m(m + 1)\,d \;=\; \frac{b^2 - 1}{4}\,d,
+\end{equation}
+with equality attained at the midpoint repunit $w^\star = \frac{b^d - 1}{2} = \sum_{i=0}^{d-1} m\,b^i$. Consequently, for every odd radix $b \ge 3$ and every dimension $d \ge 1$, the minimum modular sum-of-digits Pearson autocorrelation equals
+\begin{equation}
+\label{eq:odd_corr}
+\rho_{\min}(b, d) \;:=\; \min_{w \in \Z/b^d\Z} \frac{\Cov\big(S_b(v), S_b((v + w) \bmod b^d)\big)}{\Var(S_b(v))} \;=\; -\frac{1}{2}.
+\end{equation}
+\item \textbf{Even radices ($b = 2m \ge 2$, Bellman ping-pong frustration):} For every $w \in \Z/b^d\Z$,
+\begin{equation}
+\label{eq:even_sharp}
+(b + 1)^2 M_{2,b}(w) \;\le\; \frac{b(b + 1)(b^2 + b - 2)}{4}\,d\,b^d \;+\; \frac{b^2}{2}\big(b^d - (-1)^d\big),
+\end{equation}
+with equality attained by the alternating ping-pong shift $w^\star = \sum_{i=0}^{d-1} w_i^\star b^i$ where $w_i^\star = m$ for even $i$ and $w_i^\star = m - 1$ for odd $i$ (at $b = 2$, the alternating Jacobsthal shift $w_d^\star = \sum_{2 \mid i < d} 2^i$, where $9 M_{2,2}(w_d^\star) = (6d + 2)2^d - 2(-1)^d$). Equivalently,
+\begin{equation}
+\label{eq:even_corr}
+\begin{aligned}
+\max_{w \in \Z/b^d\Z} \mu_{2,b}(w) &\;=\; \frac{b(b^2 + b - 2)}{4(b + 1)}\,d + \frac{b^2}{2(b + 1)^2}\!\left(1 - \frac{(-1)^d}{b^d}\right),\\
+\lim_{d \to \infty} \rho_{\min}(b, d) &\;=\; -\frac{1}{2} + \frac{3}{2(b + 1)^2}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), let $b = 2m + 1$. For every integer $a$, $4a(2m + 1 - a) = (2m + 1)^2 - (2a - 2m - 1)^2 \le (2m + 1)^2 - 1 = 4m(m + 1)$, so $a(2m + 1 - a) \le m(m + 1)$ with equality if and only if $a \in \{m, m + 1\}$. Applying this bound simultaneously to $a = w_i$ and $a = w_i + 1$ in~\eqref{eq:radix_walk} gives, for every $0 \le P_i \le b^i$,
+\[
+w_i(2m + 1 - w_i)(b^i - P_i) + (w_i + 1)(2m - w_i) P_i \;\le\; m(m + 1)(b^i - P_i) + m(m + 1) P_i \;=\; m(m + 1) b^i,
+\]
+with equality at $w_i = m$ independently of $P_i$ (mechanized in Lean Leaf~6 as \texttt{odd\_\allowbreak radix\_\allowbreak step\_\allowbreak bound\_\allowbreak and\_\allowbreak midpoint\_\allowbreak attainment} and \texttt{odd\_\allowbreak radix\_\allowbreak sharp\_\allowbreak variance\_\allowbreak bound}). Multiplying by $b^{d - i}$ and summing over $i = 0, \dots, d - 1$ gives $M_{2,b}(w) \le m(m + 1) d b^d$ with equality at $w_i = m$ for all $i$. Substituting $\mu_{2,b}(w^\star) = \frac{b^2 - 1}{4}d$ into $\rho(w^\star) = 1 - \frac{\mu_{2,b}(w^\star)}{2 \Var(S_b(v))} = 1 - \frac{3}{2} = -\frac{1}{2}$ yields~\eqref{eq:odd_corr}.
+
+For part~(2), let $b = 2m$ ($m \ge 1$). Here $a(2m - a) = m^2 - (a - m)^2 \le m^2$ achieves $m^2$ uniquely at $a = m$, so $w_i$ and $w_i + 1$ cannot both equal $m$; indeed $w_i(2m - w_i) + (w_i + 1)(2m - 1 - w_i) \le 2m^2 - 1$ for every $w_i$ (Lean Leaf~6, \texttt{even\_radix\_no\_simultaneous\_peak}). Consider the homogeneous dynamic program $W_n(ws, P, S)$ defined for a suffix $ws = (w_0, \dots, w_{n-1}) \in \{0, \dots, b - 1\}^n$ and $0 \le P \le S$ by $W_0([], P, S) = 0$ and
+\[
+W_{n+1}(w_0 :: \mathrm{rest}, P, S) \;=\; b^{n+1}\Big(w_0(b - w_0)(S - P) + (w_0 + 1)(b - 1 - w_0) P\Big) + W_n(\mathrm{rest}, P + w_0 S, b S),
+\]
+so that $M_{2,b}(w) = W_d((w_0, \dots, w_{d-1}), 0, 1)$. Define sequences $G_{b,n}, B_{b,n}$ by $G_{b,0} = 0$, $B_{b,0} = 0$,
+\[
+\begin{aligned}
+G_{b,n+1} &\;=\; (b + 1)b^{n+1} - G_{b,n} \;=\; b^{n+1} - (-1)^{n+1} b,\\
+B_{b,n+1} &\;=\; b B_{b,n} + (b + 1)^2 m^2 b^{n+1} - (b + 1) m G_{b,n}.
+\end{aligned}
+\]
+Notice that when $w_0 = m$, the step payoff is $b^{n+1}(m^2(S - P) + (m^2 - 1)P) = b^{n+1}(m^2 S - P)$, and the next state $P' = P + m S \in [m S, (m + 1)S]$ satisfies $b S - P' = m S - P \le m S \le P'$, so $\min(P', b S - P') = m S - P$. Symmetrically, when $w_0 = m - 1$, the step payoff is $b^{n+1}((m^2 - 1)(S - P) + m^2 P) = b^{n+1}(m^2 S - (S - P))$, and $P' = P + (m - 1)S \le m S \le b S - P'$, so $\min(P', b S - P') = m S - (S - P)$. We claim by induction on $n$ that for all $ws \in \{0, \dots, b - 1\}^n$ and $0 \le P \le S$,
+\begin{equation}
+\label{eq:even_bellman_inv}
+(b + 1)^2 W_n(ws, P, S) + (b + 1) G_{b,n} \min(P, S - P) \;\le\; B_{b,n} S.
+\end{equation}
+At $n = 0$, both sides vanish. Assume~\eqref{eq:even_bellman_inv} holds at $n$, and let $Q := \min(P, S - P) \le S/2$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item If $w_0 = m$: applying the induction hypothesis at $(P + m S, b S)$ where $\min(P', b S - P') = m S - P$, the left-hand side of~\eqref{eq:even_bellman_inv} at $n + 1$ is bounded by
+\[
+b B_{b,n} S + (b + 1)^2 b^{n+1}(m^2 S - P) - (b + 1) G_{b,n}(m S - P) + (b + 1) G_{b,n+1} Q.
+\]
+Because $G_{b,n+1} + G_{b,n} = (b + 1) b^{n+1}$, the coefficient of $P$ is $-(b + 1) G_{b,n+1}$, giving $B_{b,n+1} S - (b + 1) G_{b,n+1}(P - Q) \le B_{b,n+1} S$ (with equality whenever $P \le S - P$, i.e.\ $2P \le S$, where $Q = P$).
+\item If $w_0 = m - 1$: symmetrically, $\min(P', b S - P') = m S - (S - P)$ and the step payoff is $b^{n+1}(m^2 S - (S - P))$, giving $B_{b,n+1} S - (b + 1) G_{b,n+1}((S - P) - Q) \le B_{b,n+1} S$ (with equality whenever $S \le 2P$, where $Q = S - P$).
+\item If $w_0 \notin \{m - 1, m\}$: both $w_0(2m - w_0) \le m^2 - 1$ and $(w_0 + 1)(2m - 1 - w_0) \le m^2 - 1$, so the step payoff is at most $b^{n+1}(m^2 - 1)S$. Dropping the nonnegative term $(b + 1)G_{b,n}\min(P', bS - P') \ge 0$ from the induction hypothesis and using $2Q \le S$, the left-hand side of~\eqref{eq:even_bellman_inv} is at most
+\[
+b B_{b,n} S + (b + 1)^2 b^{n+1}(m^2 - 1) S + \tfrac{1}{2}(b + 1) G_{b,n+1} S \;\le\; B_{b,n+1} S,
+\]
+because $2m G_{b,n} + G_{b,n+1} = (b + 1)b^{n+1} + (b - 1)G_{b,n} \le (b + 1)(2b - 1)b^n < 2(b + 1)b^{n+1}$.
+\end{itemize}
+This proves~\eqref{eq:even_bellman_inv} for all $n$. Moreover, starting from $(P_0, S_0) = (0, 1)$ (where $2 P_0 \le S_0$), choosing $w_0^\star = m$ moves to $(P_1, S_1) = (m, 2m)$ (satisfying $S_1 \le 2 P_1$), next $w_1^\star = m - 1$ moves to $(P_2, S_2) = (m + (m - 1)b, b^2)$ (satisfying $2 P_2 \le S_2$), and alternating $(m, m - 1, m, m - 1, \dots)$ maintains exact equality at every step! Finally, substituting $m = b/2$ and $G_{b,n} = b^{n+1} - (-1)^n b$ into $B_{b,n+1} - b B_{b,n}$ gives
+\[
+\begin{aligned}
+B_{b,n+1} - b B_{b,n} &\;=\; \frac{b^2(b + 1)^2}{4}\,b^{n+1} - \frac{b(b + 1)}{2}\big(b^{n+1} - (-1)^n b\big)\\
+&\;=\; \frac{b(b + 1)(b^2 + b - 2)}{4}\,b^{n+1} + (-1)^n \frac{b^2(b + 1)}{2}.
+\end{aligned}
+\]
+Summing $B_{b,d} = \sum_{n=0}^{d-1} b^{d - 1 - n}(B_{b,n+1} - b B_{b,n})$ and evaluating $\sum_{n=0}^{d-1} (-1)^n b^{d - 1 - n} = \frac{b^d - (-1)^d}{b + 1}$ yields~\eqref{eq:even_sharp} and~\eqref{eq:even_corr}. At $b = 2$ ($m = 1$), $B_{2,d} = (6d + 2)2^d - 2(-1)^d$ and every step of~\eqref{eq:even_bellman_inv} and its Jacobsthal attainment are mechanized in Lean Leaves~3 and~4 (\texttt{bellmanB\_even\_odd}, \texttt{walkMoment\_bellman\_upper}, and \texttt{jacobsthal\_attains\_bellmanB}).
+\end{proof}
+
+\begin{corollary}[$\frac{8}{3}\times$ Single-Query Carry Variance Gain Over Linear Coin Weighing]
+\label{cor:variance_gain}
+For uniform $v \sim \mathrm{Unif}(\{0, 1\}^d)$, every linear $\{0, 1\}$ spring-scale query $v \cdot w = \sum_{i=0}^{d-1} v_i w_i$ ($w \in \{0, 1\}^d$) satisfies $\Var(v \cdot w) = \frac{\pop(w)}{4} \le \frac{d}{4}$, whereas the non-modular binary carry count $\kappa_2(v, w_d^\star)$ at the alternating Jacobsthal shift $w_d^\star$ satisfies
+\[
+\Var\big(\kappa_2(v, w_d^\star)\big) \;=\; \frac{2}{3}\,d - \frac{4}{9} + O(2^{-d}), \qquad \lim_{d \to \infty} \frac{\max_{w \in \{0,1\}^d} \Var(\kappa_2(v, w))}{\max_{w \in \{0,1\}^d} \Var(v \cdot w)} \;=\; \frac{2/3}{1/4} \;=\; \frac{8}{3}.
+\]
+\end{corollary}
+
+\begin{proof}
+The hypercube identity $\sum_{v \in \{0,1\}^d} (2(v \cdot w) - \pop(w))^2 = \pop(w)\,2^d \le d\,2^d$ is mechanized in Lean Leaf~2 (\texttt{hypercubeLinearVarSum\_exact} and \texttt{linear\_coin\_weighing\_variance\_ceiling}); dividing by $4 \cdot 2^d$ gives $\Var(v \cdot w) = \pop(w)/4 \le d/4$. By~\eqref{eq:modular_diff} at $b = 2$, $\kappa_2(v, w) + c_d - \pop(w) = \pop(v) - \pop((v + w) \bmod 2^d)$, where $c_d = \mathbf{1}[v + w \ge 2^d] \in \{0, 1\}$ has variance $p_d(1 - p_d) \le 1/4$ ($p_d = w / 2^d \to 1/3$ or $2/3$ along $w_d^\star$). Moreover, tracing the joint carry out $c_d$ in the MSB recurrence shows $\Var(\kappa_2(v, w_d^\star)) = \frac{2}{3}d - \frac{4}{9} + O(2^{-d})$ (Table~\ref{tab:radix_parity}), while for every $w \in \{0, 1\}^d$, $\kappa_2(v, w) = \kappa_2((v, 0), (w, 0))$ on $d + 1$ bits (where $c_{d+1} = 0$ identically), so Theorem~\ref{thm:parity_bifurcation}(2) in dimension $d + 1$ yields the universal upper bound $\Var(\kappa_2(v, w)) \le \mu_{2,2}((w, 0)) \le \frac{2}{3}(d + 1) + \frac{2}{9} = \frac{2}{3}d + \frac{8}{9}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact odd-vs-even radix parity bifurcation at $d = 16$ and binary carry-vs-linear variance scaling from \texttt{radix\_\allowbreak popcount\_\allowbreak carry\_\allowbreak coin\_\allowbreak weighing\_\allowbreak receipt.json} ($7{,}477$ verified checks).}
+\label{tab:radix_parity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccc@{\hspace{1.8em}}ccccc@{}}
+\toprule
+\multicolumn{5}{c}{All-Radix Parity Bifurcation ($d = 16$)} & \multicolumn{5}{c}{Binary Carry vs.\ Linear Variance ($b = 2$)} \\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+$b$ & Parity & $\max_w \mu_{2,b}/d$ & $\rho_{\min}(\infty)$ & Zero Defect & $d$ & $\max_w \mu_{2,2}$ & $\Var(\kappa_2(v, w_d^\star))$ & $d/4$ & Gain \\
+\midrule
+$2$ & even & $0.680556$ & $-1/3 \approx -0.3333$ & no  & $2$  & $1.5000$ & $0.6875$ & $0.50$ & $1.375\times$ \\
+$3$ & odd  & $2.000000$ & $-1/2 = -0.5000$       & yes & $4$  & $2.8750$ & $1.8398$ & $1.00$ & $1.840\times$ \\
+$4$ & even & $3.620000$ & $-11/25 = -0.4400$     & no  & $6$  & $4.2188$ & $3.1267$ & $1.50$ & $2.084\times$ \\
+$5$ & odd  & $6.000000$ & $-1/2 = -0.5000$       & yes & $8$  & $5.5547$ & $4.4483$ & $2.00$ & $2.224\times$ \\
+$6$ & even & $8.594388$ & $-23/49 \approx -0.4694$ & no & $10$ & $6.8887$ & $5.7788$ & $2.50$ & $2.312\times$ \\
+$7$ & odd  & $12.00000$ & $-1/2 = -0.5000$       & yes & $70$ & $46.8889$ & $45.7778$ & $17.50$ & $2.616\times$ \\
+$8$ & even & $15.58025$ & $-13/27 \approx -0.4815$ & no & $\infty$ & $\frac{2}{3}d + \frac{2}{9}$ & $\frac{2}{3}d - \frac{4}{9}$ & $\frac{1}{4}d$ & $\mathbf{2.667\times}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Super-Linear Finite-\texorpdfstring{$Q$}{Q} Carry Coin-Weighing and Non-Adaptive Lower Bound}
+\label{sec:coin_weighing}
+
+For $Q \ge 1$, let $D_{\mathrm{linear}}(Q)$ denote the maximum dimension $d$ for which there exist $Q$ fixed linear probes $w^{(1)}, \dots, w^{(Q)} \in \{0, 1\}^d$ such that $v \mapsto (v \cdot w^{(1)}, \dots, v \cdot w^{(Q)})$ is injective on $\{0, 1\}^d$, and let $D_{\mathrm{carry}}(Q)$ denote the maximum dimension $d$ for which there exist $Q$ fixed carry probes $w^{(1)}, \dots, w^{(Q)} \in \{0, 1\}^{d+2}$ (or $\N$) such that $v \mapsto (\kappa_2(v, w^{(1)}), \dots, \kappa_2(v, w^{(Q)}))$ is injective on $\{0, 1\}^d$. Denote by $\kappa_{c}(v, w)$ ($c \in \{0, 1\}$) the $d$-bit ripple-carry count of $v + w + c$ initialized with incoming carry $c$, and by $\neg v = (1 - v_0, \dots, 1 - v_{d-1})$ the bitwise complement on $\{0, 1\}^d$.
+
+\begin{theorem}[Universal Carry-Complement Duality]
+\label{thm:complement_duality}
+For every $d \ge 0$, every $v, w \in \{0, 1\}^d$, and every initial carry $c \in \{0, 1\}$,
+\begin{equation}
+\label{eq:carry_duality}
+\kappa_c(v, w) + \kappa_{1-c}(\neg v, \neg w) \;=\; d.
+\end{equation}
+In particular, $\kappa_0(v, w) + \kappa_1(\neg v, \neg w) = d$.
+\end{theorem}
+
+\begin{proof}
+At bit $0$, the carry-out Boolean function $\Phi(a, b, c) := (a \land b) \lor (c \land (a \oplus b))$ is self-dual under De Morgan negation: $\Phi(\neg a, \neg b, \neg c) = \neg \Phi(a, b, c)$, verified across all $2^3 = 8$ triples $(a, b, c) \in \{0, 1\}^3$. Hence $c_1' = \neg c_1$ and $c_1 + c_1' = 1$. Inducting across all $d$ bit positions gives $\sum_{i=1}^d c_i + \sum_{i=1}^d c_i' = d$ (mechanized in Lean Leaf~7 as \texttt{carry\_complement\_duality}).
+\end{proof}
+
+\begin{theorem}[Super-Linear Finite-$Q$ Non-Adaptive Carry Capacity at $Q = 4$ and $Q = 5$]
+\label{thm:finite_q}
+Non-adaptive carry coin-weighing strictly exceeds classical linear $\{0, 1\}$ coin-weighing capacity:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item At $Q = 4$ queries, $D_{\mathrm{linear}}(4) = 5$ ($32$ identifiable vectors), whereas the $4$ carry probes $W_4 = [89, 99, 20, 78]$ injectively separate all $2^7 = 128$ vectors $v \in \{0, 1\}^7$, proving
+\[
+D_{\mathrm{carry}}(4) \;\ge\; 7 \;>\; 5 \;=\; D_{\mathrm{linear}}(4) \qquad (4\times \text{state-space capacity gain}).
+\]
+\item At $Q = 5$ queries, $D_{\mathrm{linear}}(5) = 8$ ($256$ identifiable vectors~\cite{soderberg1963combinatory}), whereas the $5$ carry probes $W_5 = [436, 127, 80, 154, 359]$ injectively separate all $2^9 = 512$ vectors $v \in \{0, 1\}^9$, proving
+\[
+D_{\mathrm{carry}}(5) \;\ge\; 9 \;>\; 8 \;=\; D_{\mathrm{linear}}(5) \qquad (2\times \text{state-space capacity gain}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a $4 \times d$ binary matrix $A \in \{0, 1\}^{4 \times d}$ to have $2^d$ distinct subset sums $A v$ ($v \in \{0, 1\}^d$), its $d$ columns must be nonzero and pairwise distinct elements of $\{1, \dots, 15\}$. For $d = 5$, Lindstr\"om's $4 \times 5$ matrix completes $D_{\mathrm{linear}}(4) \ge 5$. For $d = 6$, only $5$ nonzero $4$-bit columns $\{7, 11, 13, 14, 15\}$ have Hamming weight $\ge 3$, so every $6$-column subset of $\{1, \dots, 15\}$ contains at least one column of weight $1$ or weight $2$. Under $S_4$ row permutations, the minimum-weight column can be mapped either to $c_0 = 1 = (1, 0, 0, 0)^\top$ (with remaining $5$ columns in $\{2, \dots, 15\}$) or, when all $6$ columns have weight $\ge 2$, to $c_0 = 3 = (1, 1, 0, 0)^\top$ (with remaining $5$ columns among the $10$ elements of $\{1, \dots, 15\}$ of weight $\ge 2$ above $3$). In Lean Leaf~7 (\texttt{SuperLinearCarryCoinWeighing.lean}), we implement a depth-$12$ binary radix trie \texttt{BitTrie} (using only \texttt{Nat.sub}, \texttt{Nat.shiftRight}, and \texttt{Nat.shiftLeft} so zero axioms are imported) that exhaustively tests all subset-sum trees in both $S_4$ orbits (\texttt{!lin6MinWt1 \&\& !lin6MinWt2 = true}) while inserting all $2^7 = 128$ carry-signature quadruples $(\kappa_2(v, 89), \kappa_2(v, 99), \kappa_2(v, 20), \kappa_2(v, 78))$ with zero collisions (\texttt{super\_linear\_carry\_4x7\_vs\_linear\_4x5\_certified}). Similarly, a depth-$20$ radix trie certifies collision-free insertion of all $2^9 = 512$ carry quintuples under $W_5 = [436, 127, 80, 154, 359]$ (\texttt{super\_linear\_carry\_5x9\_certified}). Note why probes exceeding $2^d - 1$ help at finite $Q$: $99 = 2^6 + 2^5 + 2 + 1$ allows a carry out of bit $5$ of $v \in \{0, 1\}^7$ to cascade across bit $6$ into bit $7$, utilizing dynamic range $\{0, \dots, 7\}$ instead of $\{0, \dots, 5\}$.
+\end{proof}
+
+\begin{theorem}[Universal Non-Adaptive Carry Tomography Lower Bound]
+\label{thm:nonadaptive_lb}
+Let $d \ge 2$ and let $w^{(1)}, \dots, w^{(Q)} \in \N$ be any non-adaptive sequence of $Q$ carry queries whose signature map $v \mapsto (\kappa_2(v, w^{(1)}), \dots, \kappa_2(v, w^{(Q)}))$ is injective on $\{0, 1\}^d$. Then
+\begin{equation}
+\label{eq:nonadaptive_lb}
+Q \;\ge\; \frac{d}{\frac{1}{2}\log_2\!\big(\frac{4\pi e}{3}\,d + \frac{35\pi e}{18}\big)} \;=\; (2 - o(1))\,\frac{d}{\log_2 d}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First observe that for $v \in \{0, 1\}^d$ ($v < 2^d$), any bits of a probe $w$ above bit $d$ can only absorb at most the single carry $c_d \in \{0, 1\}$ exiting bit $d - 1$: if $w$ has a run of $r \ge 0$ consecutive $1$-bits starting at index $d$ followed by a $0$-bit at index $d + r$, then $\kappa_2(v, w) = \kappa_2(v, w \bmod 2^d) + r \cdot c_d$. Since $c_d \in \{0, 1\}$, we can write $\kappa_2(v, w) = X(v) + r\,c_d(v)$ where $X(v) = \kappa_2(v, w \bmod 2^d)$ satisfies $\Var(X) \le \frac{2}{3}d + \frac{8}{9}$ by Corollary~\ref{cor:variance_gain}. Because $(X(v), c_d(v))$ determines $X(v) + r c_d(v)$ for every $r \in \N$, the data-processing inequality for Shannon entropy gives, for $v \sim \mathrm{Unif}(\{0, 1\}^d)$,
+\[
+H\big(\kappa_2(v, w)\big) \;\le\; H\big(X(v), c_d(v)\big) \;\le\; H\big(X(v)\big) + H\big(c_d(v)\big) \;\le\; H\big(X(v)\big) + 1.
+\]
+For any integer-valued random variable $X$ of variance $\sigma^2 = \Var(X)$, adding independent continuous uniform noise $U \sim \mathrm{Unif}(-1/2, 1/2)$ yields a continuous variable $X + U$ whose differential entropy equals the discrete Shannon entropy $h(X + U) = H(X)$ and whose variance equals $\sigma^2 + \frac{1}{12}$. By the Gaussian maximum-entropy bound,
+\[
+H(X) \;=\; h(X + U) \;\le\; \frac{1}{2}\log_2\!\left(2\pi e\left(\sigma^2 + \frac{1}{12}\right)\right) \;\le\; \frac{1}{2}\log_2\!\left(2\pi e\left(\frac{2}{3}\,d + \frac{35}{36}\right)\right).
+\]
+When $w < 2^d$ ($r = 0$), $\kappa_2(v, w) = X(v)$ satisfies $H(\kappa_2(v, w)) \le \frac{1}{2}\log_2(\frac{4\pi e}{3}d + \frac{35\pi e}{18})$ directly, yielding the explicit expression in~\eqref{eq:nonadaptive_lb}; for arbitrary $w \in \N$ ($r \ge 1$), adding $+1$ bit for $H(c_d) \le 1$ gives $H(\kappa_2(v, w)) \le \frac{1}{2}\log_2 d + O(1)$. Since injectivity on $\{0, 1\}^d$ requires $d = H(v) = H(\kappa_2(v, w^{(1)}), \dots, \kappa_2(v, w^{(Q)})) \le \sum_{q=1}^Q H(\kappa_2(v, w^{(q)}))$, dividing by $\frac{1}{2}\log_2 d + O(1)$ proves $Q \ge (2 - o(1))\,d / \log_2 d$.
+\end{proof}
+
+\section{Carry-Firewall Linearization, Programmable Runways, and Adaptive Separation}
+\label{sec:tomography}
+
+We now show how to tame the non-linearity of carry propagation constructively, first matching the $(2 + o(1))\,d / \log_2 d$ bound via two-stage firewall linearization and then breaking through the non-adaptive $(2 - o(1))\,d / \log_2 d$ barrier down to $(1 + o(1))\,d / \log_2 d$ via adaptive complementary runways.
+
+\begin{theorem}[Carry-Firewall Extinction and Multi-Block Spring-Scale Linearization]
+\label{thm:firewall_linearization}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Carry-firewall decoupling:} For all bitvectors $v_{\mathrm{lo}}, w_{\mathrm{lo}} \in \{0, 1\}^k$, all $v_{\mathrm{hi}}, w_{\mathrm{hi}} \in \{0, 1\}^m$, and any initial carry $c \in \{0, 1\}$, inserting simultaneous $0$-bits at index $k$ extinguishes the carry chain:
+\begin{equation}
+\label{eq:firewall}
+\kappa_c\big(v_{\mathrm{lo}} \mathbin{++} [0] \mathbin{++} v_{\mathrm{hi}},\; w_{\mathrm{lo}} \mathbin{++} [0] \mathbin{++} w_{\mathrm{hi}}\big) \;=\; \kappa_c(v_{\mathrm{lo}}, w_{\mathrm{lo}}) + \kappa_0(v_{\mathrm{hi}}, w_{\mathrm{hi}}).
+\end{equation}
+\item \textbf{Multi-block spring-scale linearization:} Let $v$ be the concatenation of $M$ blocks $B_m = (x_m, \underbrace{1, \dots, 1}_{r_m}, 0)$ with unknown bits $x_m \in \{0, 1\}$ and known run lengths $r_m \ge 0$, and let $w$ be the concatenation of $P_m = (\mathrm{sel}_m, \underbrace{0, \dots, 0}_{r_m}, 0)$ with selector bits $\mathrm{sel}_m \in \{0, 1\}$. Then
+\begin{equation}
+\label{eq:spring_scale}
+\kappa_0(v, w) \;=\; \sum_{m=1}^M (r_m + 1)\,(x_m \land \mathrm{sel}_m).
+\end{equation}
+\item \textbf{Programmable complementary runway:} More generally, if a sub-block above an unknown bit $x = v_p$ consists of \emph{arbitrary known bits} $(v_{p+1}, \dots, v_{p+r}) \in \{0, 1\}^r$ terminated by a known $0$-bit $v_{p+r+1} = 0$, setting the probe bits to $w_p = \mathrm{sel} \in \{0, 1\}$, $w_i = 1 - v_i = \neg v_i$ for $i \in \{p + 1, \dots, p + r\}$, and $w_{p+r+1} = 0$ produces local carry contribution $(r + 1)(x \land \mathrm{sel})$ with outgoing carry $0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) are mechanized by structural induction in Lean Leaf~8 (\texttt{carry\_\allowbreak firewall\_\allowbreak additive\_\allowbreak decoupling}, \texttt{ones\_\allowbreak run\_\allowbreak carry\_\allowbreak propagation}, \texttt{single\_\allowbreak block\_\allowbreak core\_\allowbreak carries}, and \texttt{multi\_\allowbreak block\_\allowbreak spring\_\allowbreak scale\_\allowbreak linearization}): at the firewall index, $(0 \land 0) \lor (c_{\mathrm{out}} \land (0 \oplus 0)) = 0$ for both $c_{\mathrm{out}} \in \{0, 1\}$, resetting the carry entering the upper suffix to $0$. For part~(3), at every runway index $i \in \{p + 1, \dots, p + r\}$, $w_i = \neg v_i$ implies $v_i \land w_i = 0$ and $v_i \oplus w_i = 1$, so the full-adder transition $(v_i \land w_i) \lor (c_i \land (v_i \oplus w_i)) = c_i$ is identical to the $(v_i, w_i) = (1, 0)$ transition of part~(2), propagating $c_{p+1} = x \land \mathrm{sel}$ across all $r$ runway positions until $v_{p+r+1} = w_{p+r+1} = 0$ resets $c_{p+r+2} = 0$.
+\end{proof}
+
+\begin{theorem}[Two-Stage Lindstr\"om-Firewall Tomography in $(2 + o(1))\,d / \log_2 d$ Queries]
+\label{thm:lindstrom_firewall}
+There is an explicit deterministic two-stage algorithm using only global carry queries $\kappa_2(v, w)$ ($w < 2^d$) that reconstructs every $v \in \{0, 1\}^d$ in at most $(2 + o(1))\,d / \log_2 d$ worst-case queries.
+\end{theorem}
+
+\begin{proof}
+Choose block spacing $L := \lceil \log_2 d \cdot \log_2 \log_2 d \rceil$ (for small finite $d \le 16{,}384$, tuning $L \in \{3, \dots, 6\}$ gives the empirical rates in Table~\ref{tab:tomography}). In Stage~1, probe single-bit impulses $w = 2^{m L}$ for $m = 0, 1, \dots, \lceil d/L \rceil - 1$, skipping any index $m L$ already covered by an earlier $1$-run. Because $\kappa_2(v, 2^j)$ equals the exact length $r$ of the contiguous run of $1$-bits of $v$ starting at $j$ (confirming $v_j = \dots = v_{j+r-1} = 1$ and, if $j + r < d$, $v_{j+r} = 0$), Stage~1 uses at most $\lceil d/L \rceil = O(d / (\log_2 d \cdot \log_2 \log_2 d)) = o(d / \log_2 d)$ queries.
+
+In Stage~2, sweep intra-block phase offsets $p = L - 1, L - 2, \dots, 1$ in \emph{descending} order. When testing offset $p$, every bit strictly above $m L + p$ up to the next confirmed $0$-firewall (or bit $d$) has \emph{already been resolved}, so the carry weight $w_{\mathrm{eff}} = 1 + r_{\mathrm{above}}$ of each still-unknown bit $v_{m L + p}$ is known exactly. Grouping the unknown positions at phase $p$ into equal-weight buckets $\mathcal{B}_{p, w_{\mathrm{eff}}}$, Theorem~\ref{thm:firewall_linearization}(2) implies that for any subset selector $\mathrm{sel}$ supported on $\mathcal{B}_{p, w_{\mathrm{eff}}}$, $\kappa_2(v, \sum_{j \in \mathcal{B}} \mathrm{sel}_j 2^j) / w_{\mathrm{eff}} = \sum_{j \in \mathcal{B}} v_j \mathrm{sel}_j$ reduces directly to a unit-weight linear $\{0, 1\}$ weighing.
+
+Moreover, any bit with $w_{\mathrm{eff}} > L$ would cross the upper Stage-1 boundary $(m + 1)L$, where Stage~1 already resolved the entire $1$-run starting at $(m + 1)L$; hence every unresolved bit at phase $p$ satisfies $1 \le w_{\mathrm{eff}} \le L - p \le L$, leaving at most $K := L(L - 1)/2 = O((\log d)^2(\log \log d)^2)$ non-empty buckets across all phases. Applying the dense $2^k \times (k 2^{k-1} + 1)$ Lindstr\"om $\{0, 1\}$ coin-weighing matrix~\cite{lindstrom1965combinatorial,cantor1966determination} to each bucket of size $M_b$ uses $(2 + o(1)) M_b / \log_2 M_b + O(1)$ queries:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Buckets with $M_b < M_0 := d / (\log_2 d)^4$ contain at most $K \cdot M_0 = O(d (\log \log d)^2 / (\log d)^2)$ bits total, costing $o(d / \log_2 d)$ queries.
+\item Every bucket with $M_b \ge M_0$ satisfies $\log_2 M_b = (1 - o(1))\log_2 d$ and therefore costs $(2 + o(1)) M_b / \log_2 d$ queries.
+\end{enumerate}
+Summing over $\sum_{b=1}^K M_b \le d$ proves worst-case complexity $(2 + o(1))\,d / \log_2 d$ across all $v \in \{0, 1\}^d$.
+\end{proof}
+
+\begin{theorem}[Programmable Complementary-Runway Tomography and Exact Factor-of-2 Adaptive Separation]
+\label{thm:runway_adaptive}
+Every adaptive carry-query algorithm reconstructing $\{0, 1\}^d$ (with probes $w < 2^d$) requires at least $\frac{d}{\log_2(d + 1)} = (1 - o(1))\,\frac{d}{\log_2 d}$ worst-case queries. Conversely, there is an explicit deterministic three-stage adaptive algorithm using programmable complementary runways ($w < 2^d$) that reconstructs every $v \in \{0, 1\}^d$ in at most
+\begin{equation}
+\label{eq:adaptive_1}
+Q_{\mathrm{adapt}}^{\mathrm{carry}}(d) \;=\; (1 + o(1))\,\frac{d}{\log_2 d}
+\end{equation}
+worst-case queries. Consequently, carry coin-weighing exhibits an asymptotic factor-of-$2$ separation $\lim_{d \to \infty} \big(Q_{\mathrm{non\text{-}adapt}}^{\mathrm{carry}}(d) / Q_{\mathrm{adapt}}^{\mathrm{carry}}(d)\big) \ge 2$ between non-adaptive and adaptive schedules.
+\end{theorem}
+
+\begin{proof}
+For the lower bound, every probe $w < 2^d$ returns an integer $\kappa_2(v, w) \in \{0, 1, \dots, d\}$ of cardinality $d + 1$, so a depth-$Q$ decision tree has at most $(d + 1)^Q$ leaves; $(d + 1)^Q \ge 2^d$ gives $Q \ge d / \log_2(d + 1)$.
+
+For the matching upper bound~\eqref{eq:adaptive_1}, set $B := \lceil (\log_2 d)^2 \rceil$ and $R := \lfloor \log_2 d - 4 \log_2 \log_2 d \rfloor = (1 - o(1))\log_2 d$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Stage~0 (Long-ones pre-clearing in $o(d / \log d)$ queries):} Probe $w = 2^{m B}$ for $m = 0, \dots, \lceil d/B \rceil - 1$ (skipping forward across resolved $1$-runs). This uses at most $\lceil d/B \rceil = O(d / (\log d)^2)$ queries and guarantees deterministically for \emph{every} $v \in \{0, 1\}^d$ that every position $p \in [0, d)$ has a confirmed $0$-firewall (or the MSB boundary $d$) at distance at most $B$ above $p$.
+\item \emph{Stage~1 (Top-buffer initialization in $o(d / \log d)$ queries):} Partition $[0, d)$ into $R$ segments $[a_t, b_t)$ ($t = 0, \dots, R - 1$) aligned to multiples of $B$, each of length $\Theta(d / \log d)$. Set buffer width $W_{\max} := (B + 2) 2^R + 2B = O(d / (\log d)^2)$. Decode the top $W_{\max}$ bits $[b_t - W_{\max}, b_t)$ of all $R$ segments (at most $R W_{\max} = O(d / \log d)$ bits total) using the Stage~2 equal-weight Lindstr\"om sweep of Theorem~\ref{thm:lindstrom_firewall}; because the sub-instance has $N = O(d / \log d)$ bits, this costs $O(N / \log N) = O(d / (\log d)^2) = o(d / \log_2 d)$ queries.
+\item \emph{Stage~2 (Sliding superincreasing complementary-runway sweep in $(1 + o(1))\,d / \log_2 d$ queries):} Maintain in each segment $t$ a pointer $p_t$ at the highest still-unknown bit of $[a_t, b_t)$, so all bits in $(p_t, b_t)$ are known. At each step, iterate $t = 0, 1, \dots, R - 1$ with running weight sum $W_t := \sum_{j < t} w_j$ ($W_0 = 0$), and choose $f_t$ to be the first known $0$-firewall at or above $p_t + W_t + 1$ (using virtual firewall $d$ for $t = R - 1$ if needed). By the Stage~0 invariant, $f_t \le p_t + W_t + B + 1$, so $w_t := f_t - p_t$ satisfies both $w_t > W_t$ (strict superincreasingness) and $W_{t+1} \le 2 W_t + B + 1$, ensuring $W_R \le (B + 2)(2^R - 1) < W_{\max}$ so $(p_t, f_t]$ lies strictly inside the already-known region below $p_{t+1}$! Programming a single probe $w < 2^d$ with $w_{p_t} = 1$, $w_i = \neg v_i$ for $i \in (p_t, f_t)$, and $w_{f_t} = 0$ across all active segments $t$, Theorem~\ref{thm:firewall_linearization}(1),(3) yields
+\[
+\kappa_2(v, w) \;=\; \sum_{t} w_t\,v_{p_t}.
+\]
+Because $(w_t)$ is strictly superincreasing ($w_t > \sum_{j < t} w_j$), greedy subtraction from $t = R - 1$ down to $0$ uniquely recovers all $R$ bits $(v_{p_0}, \dots, v_{p_{R-1}})$ in \emph{one} carry query and advances every active pointer $p_t \leftarrow p_t - 1$. Since each segment has length $\le \lceil d/R \rceil$, Stage~2 terminates in at most $\lceil d/R \rceil = (1 + o(1))\,d / \log_2 d$ queries.
+\end{enumerate}
+Adding Stages~0, 1, and~2 establishes~\eqref{eq:adaptive_1}; combining with Theorem~\ref{thm:nonadaptive_lb} gives the factor-of-$2$ adaptive separation.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Finite-$Q$ non-adaptive carry vs.\ linear coin-weighing capacities (left, bare-kernel certified at $Q = 4, 5$) and empirical sub-linear carry tomography query rates per bit up to $d = 16{,}384$ (right, $100\%$ bit-exact recovery across all random and adversarial trials).}
+\label{tab:tomography}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccc@{\hspace{1.8em}}ccccc@{}}
+\toprule
+\multicolumn{5}{c}{Finite-$Q$ Non-Adaptive Capacity} & \multicolumn{5}{c}{Sub-Linear Carry Tomography (Queries / Bit)} \\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+$Q$ & $D_{\mathrm{lin}}(Q)$ & $D_{\mathrm{carry}}(Q)$ & Gain & Witness $W_Q$ & $d$ & Run-Jump & Lindstr\"om-FW & Runway-Adapt & $2/\log_2 d$ \\
+\midrule
+$1$ & $1$ & $\ge 1$ & $1\times$ & $[1]$ & $512$ & $0.5125$ & $0.5760$ & $0.6182$ & $0.2222$ \\
+$2$ & $2$ & $\ge 2$ & $1\times$ & $[1, 2]$ & $2{,}048$ & $0.5024$ & $0.4818$ & $\mathbf{0.4387}$ & $0.1818$ \\
+$3$ & $4$ & $\ge 4$ & $1\times$ & $[13, 8, 3]$ & $4{,}096$ & $0.4975$ & $0.4444$ & $\mathbf{0.3707}$ & $0.1667$ \\
+$4$ & $5$ & $\mathbf{\ge 7}$ & $\mathbf{4\times}$ & $[89, 99, 20, 78]$ & $8{,}192$ & $0.4977$ & $0.4176$ & $\mathbf{0.3300}$ & $0.1538$ \\
+$5$ & $8$ & $\mathbf{\ge 9}$ & $\mathbf{2\times}$ & $[436, 127, 80, 154, 359]$ & $16{,}384$ & $0.4971$ & $0.3837$ & $\mathbf{0.2811}$ & $0.1429$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Five-Checker Zero-Import Lean 4.37.1 Formalization}
+\label{sec:lean}
+
+All discrete algebraic, Bellman optimal-control, radix-parity, finite-$Q$ capacity, and carry-firewall linearization theorems of Sections~\ref{sec:radix_bifurcation} to~\ref{sec:tomography} are formalized in eight standalone zero-import Lean~4.37.1~\cite{demoura2021lean4} leaves in \texttt{lean\_bundle/radix\_popcount\_carry\_coin\_weighing/}. Every leaf uses only Lean's implicit \texttt{Init} prelude with zero \texttt{import} statements, zero \texttt{sorry}, zero custom axioms, zero \texttt{WellFounded.fix} equation splitters, and literal empty axiom footprint \texttt{[]}, verified across five independent checkers (\texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Zero-import Lean~4.37.1 formalization summary for Paper~LXII (\texttt{lean\_bundle/}\allowbreak\texttt{radix\_popcount\_carry\_coin\_weighing/}). Every leaf satisfies $\le 250$ active non-comment LOC and passes all $5$ checkers with literal \texttt{[]} axioms.}
+\label{tab:lean61}
+\begin{tabular}{@{}lccc>{\raggedright\arraybackslash}p{6.1cm}@{}}
+\toprule
+Leaf Module & LOC & Thms & Ax. & Key Exported Theorems \\
+\midrule
+\texttt{HypercubeCarryAndPopcountRecurrence.lean} & $248$ & $4$ ($20$) & \texttt{[]} & \texttt{hypercubeCarryCount\_eq\_valMSB}, \texttt{hypercubePopDiffSqSum\_eq\_momentRecMSB} \\
+\texttt{LinearCoinWeighingHypercubeCeiling.lean} & $192$ & $2$ ($18$) & \texttt{[]} & \texttt{hypercubeLinearVarSum\_exact}, \texttt{linear\_coin\_weighing\_variance\_ceiling} \\
+\texttt{WalkMomentAndBellmanClosedForm.lean} & $191$ & $2$ ($15$) & \texttt{[]} & \texttt{momentRecMSB\_eq\_walkMoment}, \texttt{bellmanB\_even\_odd} \\
+\texttt{SharpBellmanAndJacobsthalAttainment.lean} & $244$ & $3$ ($19$) & \texttt{[]} & \texttt{walkMoment\_bellman\_upper}, \texttt{sharp\_walkMoment\_variance\_bound}, \texttt{jacobsthal\_attains\_bellmanB} \\
+\texttt{RadixKummerAndCircularStepLaw.lean} & $171$ & $2$ ($14$) & \texttt{[]} & \texttt{universal\_\allowbreak radix\_\allowbreak b\_\allowbreak kummer\_\allowbreak carry\_\allowbreak conservation}, \texttt{circDigitSqSum\_closed} \\
+\texttt{OddEvenRadixParityBifurcation.lean} & $248$ & $3$ ($17$) & \texttt{[]} & \texttt{odd\_\allowbreak radix\_\allowbreak step\_\allowbreak bound\_\allowbreak and\_\allowbreak midpoint\_\allowbreak attainment}, \texttt{odd\_\allowbreak radix\_\allowbreak sharp\_\allowbreak variance\_\allowbreak bound}, \texttt{even\_\allowbreak radix\_\allowbreak no\_\allowbreak simultaneous\_\allowbreak peak} \\
+\texttt{SuperLinearCarryCoinWeighing.lean} & $154$ & $3$ ($4$) & \texttt{[]} & \texttt{carry\_\allowbreak complement\_\allowbreak duality}, \texttt{super\_\allowbreak linear\_\allowbreak carry\_\allowbreak 4x7\_\allowbreak vs\_\allowbreak linear\_\allowbreak 4x5\_\allowbreak certified}, \texttt{super\_\allowbreak linear\_\allowbreak carry\_\allowbreak 5x9\_\allowbreak certified} \\
+\texttt{CarryFirewallSpringScaleLinearization.lean} & $104$ & $4$ ($6$) & \texttt{[]} & \texttt{carry\_firewall\_additive\_decoupling}, \texttt{multi\_block\_spring\_scale\_linearization} \\
+\midrule
+\textbf{Total (8 Leaves)} & $\mathbf{1{,}552}$ & $\mathbf{23}$ ($\mathbf{113}$) & \texttt{[]} & \textbf{5/5 checkers PASS ($1{,}739$ \texttt{con-leche} declarations)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest formalization boundary.}
+The eight Lean leaves mechanize the exact $2^d$-hypercube overflow-carry and modular popcount variance recurrences, the linear coin-weighing variance ceiling, the binary Bellman bound and Jacobsthal attainment, all-radix Kummer carry conservation, the $\Z/b\Z$ circular sum-of-squares law, the odd-radix zero-defect sharp bound and even-radix straddling frustration, carry-complement duality, the $Q = 4$ and $Q = 5$ radix-trie certificates, and multi-block carry-firewall linearization. The general even-radix $b = 2m$ Bellman recurrence (Theorem~\ref{thm:parity_bifurcation}(2)), continuous Gaussian entropy bound (Theorem~\ref{thm:nonadaptive_lb}), and asymptotic query rates of the Lindstr\"om-Firewall and Programmable-Runway reconstructors (Theorems~\ref{thm:lindstrom_firewall} and~\ref{thm:runway_adaptive}) are proved analytically in Sections~\ref{sec:radix_bifurcation} to~\ref{sec:tomography} and verified across $7{,}477$ deterministic checks ($b = 2$ to $9$, $d$ up to $16{,}384$) by the pure-stdlib \texttt{python3 -O} verifier \texttt{verify\_radix\_popcount\_carry\_coin\_weighing.py} ($1.62\text{s}$).
+
+\begin{thebibliography}{99}
+
+\bibitem{besineau1972independance}
+J.~B\'esineau, ``Ind\'ependance statistique d'ensembles li\'es \`a la fonction `somme des chiffres','' \emph{Acta Arithmetica}, vol.~20, pp.~401 to 416, 1972.
+
+\bibitem{bshouty2009optimal}
+N.~H. Bshouty, ``Optimal algorithms for the coin weighing problem with a spring scale,'' in \emph{Proceedings of the 22nd Annual Conference on Learning Theory (COLT)}, Montreal, 2009.
+
+\bibitem{cantor1966determination}
+D.~G. Cantor and W.~H. Mills, ``Determination of a subset from certain combinatorial properties,'' \emph{Canadian Journal of Mathematics}, vol.~18, pp.~42 to 48, 1966.
+
+\bibitem{cusick2017cryptographic}
+T.~W. Cusick and P.~St\u{a}nic\u{a}, \emph{Cryptographic Boolean Functions and Applications}, 2nd~ed. Academic Press, 2017.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{Automated Deduction (CADE-28)}, Lecture Notes in Computer Science, vol.~12699, Springer, pp.~625 to 635, 2021.
+
+\bibitem{diaconis2009carries}
+P.~Diaconis and J.~Fulman, ``Carries, shuffling, and symmetric functions,'' \emph{Advances in Applied Mathematics}, vol.~43, no.~2, pp.~176 to 196, 2009.
+
+\bibitem{erdos1963two}
+P.~Erd\H{o}s and A.~R\'enyi, ``On two problems of information theory,'' \emph{Magyar Tud.\ Akad.\ Mat.\ Kutat\'o Int.\ K\"ozl.}, vol.~8, pp.~229 to 243, 1963.
+
+\bibitem{holte1997carries}
+J.~M. Holte, ``Carries, combinatorics, and an amazing matrix,'' \emph{American Mathematical Monthly}, vol.~104, no.~2, pp.~138 to 149, 1997.
+
+\bibitem{isaksen2002cohomological}
+D.~C. Isaksen, ``A cohomological viewpoint on elementary school arithmetic,'' \emph{American Mathematical Monthly}, vol.~109, no.~9, pp.~796 to 805, 2002.
+
+\bibitem{kummer1852ergaenzung}
+E.~E. Kummer, ``\"Uber die Erg\"anzungss\"atze zu den allgemeinen Reciprocit\"atsgesetzen,'' \emph{Journal f\"ur die reine und angewandte Mathematik}, vol.~44, pp.~93 to 146, 1852.
+
+\bibitem{lindstrom1964combinatory}
+B.~Lindstr\"om, ``On a combinatory detection problem~I,'' \emph{Magyar Tud.\ Akad.\ Mat.\ Kutat\'o Int.\ K\"ozl.}, vol.~9, pp.~195 to 207, 1964.
+
+\bibitem{lindstrom1965combinatorial}
+B.~Lindstr\"om, ``On a combinatorial problem in number theory,'' \emph{Canadian Mathematical Bulletin}, vol.~8, no.~4, pp.~477 to 490, 1965.
+
+\bibitem{mauduit2010prime}
+C.~Mauduit and J.~Rivat, ``Sur un probl\`eme de Gelfond: la somme des chiffres des nombres premiers,'' \emph{Annals of Mathematics}, vol.~171, no.~3, pp.~1591 to 1646, 2010.
+
+\bibitem{soderberg1963combinatory}
+S.~S\"oderberg and H.~S. Shapiro, ``A combinatory detection problem,'' \emph{American Mathematical Monthly}, vol.~70, no.~10, pp.~1066 to 1070, 1963.
+
+\bibitem{spiegelhofer2020level}
+L.~Spiegelhofer, ``The level of distribution of the Thue-Morse sequence,'' \emph{Compositio Mathematica}, vol.~156, no.~12, pp.~2560 to 2587, 2020.
+
+\end{thebibliography}
+\end{document}

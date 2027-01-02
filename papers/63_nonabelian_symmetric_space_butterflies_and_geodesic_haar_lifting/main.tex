@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Lossless Difference Pyramids, Polynomial-Conditioned Butterflies, and Linear-Time Geodesic Haar Lifting on Non-Abelian Symmetric Spaces},
+  pdfauthor={T.J. Barton}]{hyperref}
+
+\emergencystretch=2em
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SPD}{\mathrm{SPD}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pop}{\operatorname{pop}}
+
+\title{\large\textbf{Lossless Difference Pyramids, Polynomial-Conditioned Butterflies,}\\
+\large\textbf{and Linear-Time Geodesic Haar Lifting on Non-Abelian Symmetric Spaces}}
+\author{T.J.\ Barton\\
+DX Research Group (DXRG Inc.)\\
+ORCID: \texttt{0009-0002-1182-9992}\\
+\texttt{poof@dxrg.ai} $\cdot$ \texttt{https://github.com/ProjectDXAI/math}}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical Newton-Mahler finite-difference pyramids and dyadic Haar/Walsh transforms rely on abelian group subtraction $a - b$ (or $\F_2$ XOR), whereas manifold-valued signals in geometric mechanics, diffusion tensor imaging, and Lie-group filtering live on non-abelian Lie groups $G$ or curved Riemannian symmetric spaces $M$ such as the symmetric positive-definite cone $\SPD(n)$. Equipped with Loos's geodesic point-reflection operation $a \ominus b := \Sym_a(b)$ ($a b^{-1} a$ on Lie groups and $\SPD(n)$), $(M, \ominus)$ is neither commutative nor associative. We establish an exact algebraic and numerical conditioning theory for lossless multi-scale transforms over arbitrary point-reflection spaces, mechanized in zero-import Lean~4.37.1:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Necessary and Sufficient Left-Involutive Magma Characterization and Symmetry Dichotomy (Theorems~\ref{thm:iff_magma} and~\ref{thm:symmetry_dichotomy}):} Over an arbitrary set $M$ with binary operation $\ominus : M \times M \to M$, the apex-edge difference pyramid $\cS_\ominus : M^d \to M^d$ satisfies $\cS_\ominus(\cS_\ominus(v)) = v$ for all $d \ge 1$ and $v \in M^d$ \emph{if and only if} $a \ominus (a \ominus b) = b$ for all $a, b \in M$ (zero commutativity, associativity, or idempotence required). Transformations $\tau : M \to M$ leaving $\ominus$ invariant ($\tau(a) \ominus \tau(b) = a \ominus b$, such as abelian translations) localize exclusively to the single apex coordinate $0$, whereas magma homomorphisms $\phi(a \ominus b) = \phi(a) \ominus \phi(b)$ (including left and right Lie-group translations on $(G, a b^{-1} a)$, Riemannian isometries, and $\GL(n)$-congruence $P \mapsto Q P Q^\top$ on $\SPD(n)$) commute equivariantly across all levels.
+\item \textbf{Universal Tangent Differential $2\,\delta a - \delta b$ and the $3^{d-1}$ vs.\ $3^{\log_2 d} = d^{\log_2 3}$ Conditioning Dichotomy (Theorems~\ref{thm:tangent_3d} and~\ref{thm:butterfly}):} On any smooth symmetric space $(M, \ominus)$, differentiating $p \ominus p = p$ and $a \ominus (a \ominus b) = b$ with geodesic reversal $D_2(\ominus)_{(p,p)} = -I$ uniquely forces $d(\ominus)_{(p,p)}[\delta a, \delta b] = 2\,\delta a - \delta b$ of step operator norm $2 + 1 = 3$. On the linearized tangent magma $(\Z, 2a - b)$, sequential $\cS_{2a-b}$ amplifies unit inputs in $\{-1, +1\}^d$ to \emph{exact worst-case magnitude $3^{d-1}$} (attained on the alternating vector $[+1, -1, +1, -1, \dots]$, exceeding IEEE-754 \texttt{float64} precision by $d = 35$ and overflowing to $3^{63} \approx 1.14 \times 10^{30}$ at $d = 64$). To cure this exponential instability, we construct the stage-reversed Non-Abelian Butterfly $\cB_\ominus^{(k)} : M^{2^k} \to M^{2^k}$, proving exact two-sided bijectivity over every left-involutive magma in $\frac{1}{2}d\log_2 d$ reflections with circuit depth $k = \log_2 d$ and sharp linearized $\ell_\infty$ norm $3^k = d^{\log_2 3} \approx d^{1.5850}$, attained on the Prouhet-Thue-Morse vector $u_i = (-1)^{\pop(i)}$.
+\item \textbf{Linear-Time $O(d)$ Decimated Geodesic Haar Lifting with Constant Depth-$1$ Forward Conditioning (Theorem~\ref{thm:haar}):} Recursing exclusively on un-differenced even subsamples yields a decimated Geodesic Haar transform $\cH_\ominus^{(k)} : M^{2^k} \to M^{2^k}$ that is an exact bijection over every left-involutive magma, executes in \emph{exactly $2^k - 1 = d - 1$ reflections}, and bounds the forward nesting depth of \emph{every} multi-scale output across all $k$ scales by $\le 1$ (uniform forward linearized norm $3$ independent of $d$). In IEEE-754 \texttt{float64} benchmarks at $d = 64$, sequential $\cS_\ominus$ suffers total singular overflow on both $\SO(3)$ and $\SPD(3)$ (collapsing already at $d = 8$ on $\SPD(3)$), whereas $\cB_\ominus^{(6)}$ ($1.03 \times 10^{-14}$ on $\SO(3)$, $2.03 \times 10^{-14}$ on $\SPD(3)$) and $\cH_\ominus^{(6)}$ ($4.73 \times 10^{-15}$ on $\SO(3)$, $9.02 \times 10^{-15}$ on $\SPD(3)$ in $3\times$ fewer reflections) achieve machine-precision reconstruction.
+\end{enumerate}
+Four standalone zero-import Lean~4.37.1 leaves ($829$ active LOC, max leaf $244 \le 250$, $13$ exported theorems, $70$ total theorems) pass five independent checkers with empty axiom list \texttt{[]}, paired with a pure-stdlib \texttt{python3 -O} verifier ($572$ checks in $0.13\text{s}$).
+\end{abstract}
+
+\noindent\textbf{Subjects:} Differential Geometry (\texttt{math.DG}); Numerical Analysis (\texttt{math.NA}, \texttt{cs.NA}); Group Theory (\texttt{math.GR}); Logic in Computer Science (\texttt{cs.LO}).\\
+\textbf{MSC 2020:} 53C35, 65T60, 20N05, 65F35, 68V20.
+
+\section{Introduction, Geometric Multiscale Context, and Principal Results}
+\label{sec:intro}
+
+Given a vector $v = (v_0, \dots, v_{d-1})$ in an abelian group $(A, +)$, the classical Newton-Mahler finite-difference table sets $v^{(0)} := v$ and $v^{(r+1)}_i := v^{(r)}_i - v^{(r)}_{i+1}$ for $0 \le i < d - 1 - r$. Extracting the leading apex edge $\cS_{(-)}(v) := (v^{(0)}_0, v^{(1)}_0, \dots, v^{(d-1)}_0)$ yields an exact linear involution $\cS_{(-)}(\cS_{(-)}(v)) = v$: in matrix form, $L_{r,j} = (-1)^j \binom{r}{j}$ satisfies $L^2 = I_d$ over $\Z$, and over $\F_2$ ($a - b = a \oplus b$) $L \bmod 2$ is the self-inverse Sierpi\'nski-Pascal triangle.
+
+In nonlinear geometric data processing, signals take values in a non-abelian Lie group $G$ (such as rigid-body rotations $\SO(3)$ or special Euclidean poses $\mathrm{SE}(3)$) or in a curved Riemannian symmetric space $M$ (such as the cone $\SPD(n)$ of $n \times n$ symmetric positive-definite covariance matrices under the affine-invariant Riemannian metric~\cite{pennec2006riemannian,bhatia2007positive}). Following Loos's axiomatic characterization~\cite{loos1969symmetric}, a Riemannian symmetric space is governed globally by its geodesic point-reflection operator $\Sym_a(b) = \exp_a(-\log_a b)$ reflecting $b$ across $a$:
+\begin{equation}
+\label{eq:loos_reflection}
+a \ominus b \;:=\; \Sym_a(b) \;=\; a\,b^{-1}\,a \qquad \text{on any Lie group } G \text{ or } \SPD(n) \subset \GL(n, \R).
+\end{equation}
+Unlike abelian subtraction, the binary operation~\eqref{eq:loos_reflection} is neither commutative ($a b^{-1} a \neq b a^{-1} b$) nor associative ($(a \ominus b) \ominus c = a b^{-1} a c^{-1} a b^{-1} a \neq a b^{-1} c a^{-1} a = a \ominus (b \ominus c)$). Existing multiscale and wavelet constructions for manifold-valued data~\cite{rahman2005multiscale,grohs2010stability,wallner2020geometric} typically map neighborhoods into tangent spaces via $\log_p$/$\exp_p$ charts (which break global algebraic invertibility outside injectivity radii and require transcendental matrix logarithms and exponentials at every node) or apply midpoint subdivision schemes without exact involutive algebraic inverses. Conversely, Sweldens's lifting scheme~\cite{sweldens1998lifting} achieves in-place invertibility on Euclidean spaces via additive predict-update steps $d = o - P(e)$, $o = d + P(e)$.
+
+\paragraph{Questions resolved in this paper.}
+Replacing Euclidean subtraction $a - b$ directly by a point-reflection binary operation $a \ominus b$ raises three foundational questions:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Minimal algebraic axioms:} What is the exact necessary and sufficient algebraic law on a binary operation $(M, \ominus)$ for the full difference pyramid $\cS_\ominus : M^d \to M^d$ to be a lossless involution for all $d \ge 1$?
+\item \emph{Floating-point conditioning:} When $\cS_\ominus$ is executed in finite-precision arithmetic (such as IEEE-754 \texttt{float64}) on $\SO(3)$ or $\SPD(n)$, why does $\cS_\ominus$ suffer catastrophic singularity and overflow by $d = 8$ to $64$ even though every individual reflection $A B^{-1} A$ is smooth and isometric?
+\item \emph{Fast, well-conditioned non-abelian transforms:} Can one construct $\Theta(d \log d)$ butterfly and $O(d)$ wavelet-lifting bijections over \emph{arbitrary} non-associative point-reflection spaces $(M, \ominus)$ that eliminate exponential conditioning blow-up while preserving exact algebraic invertibility and Lie/congruence equivariance?
+\end{enumerate}
+
+We answer all three questions completely in Sections~\ref{sec:magma} to~\ref{sec:haar} and mechanize every algebraic bijection, symmetry law, circuit depth bound, and sharp tangent operator norm in zero-import Lean~4.37.1 (Section~\ref{sec:lean}).
+
+\section{Left-Involutive Magma Characterization and Symmetry Dichotomy}
+\label{sec:magma}
+
+Let $M$ be any set equipped with a binary operation $\ominus : M \times M \to M$ (a magma). Define the single-step adjacent difference $\Delta_\ominus : M^d \to M^{d-1}$ ($d \ge 1$) by $(\Delta_\ominus(v))_i := v_i \ominus v_{i+1}$ for $0 \le i < d - 1$ (with $\Delta_\ominus([a]) = []$), and define the apex-edge difference pyramid $\cS_\ominus : M^d \to M^d$ recursively by $\cS_\ominus([]) = []$ and
+\begin{equation}
+\label{eq:sierpinski_def}
+\cS_\ominus(a :: \mathrm{rest}) \;:=\; a :: \cS_\ominus\big(\Delta_\ominus(a :: \mathrm{rest})\big).
+\end{equation}
+
+\begin{definition}[Left-Involutive Magma]
+\label{def:left_involutive}
+A magma $(M, \ominus)$ is \emph{left-involutive} if every left translation $L_a(b) := a \ominus b$ is an involution on $M$:
+\begin{equation}
+\label{eq:left_involutive}
+a \ominus (a \ominus b) \;=\; b \qquad \forall\, a, b \in M.
+\end{equation}
+\end{definition}
+
+Examples satisfying~\eqref{eq:left_involutive} include: (i)~every abelian group $(A, -)$ ($a - (a - b) = b$); (ii)~every non-abelian group $G$ under the Loos symmetric-space core $a \ominus b := a b^{-1} a$ ($a (a b^{-1} a)^{-1} a = a (a^{-1} b a^{-1}) a = b$); (iii)~the positive-definite cone $\SPD(n)$ under $A \ominus B := A B^{-1} A$, since $A B^{-1} A$ is symmetric ($A^\top = A, (B^{-1})^\top = B^{-1}$) and positive-definite ($x^\top A B^{-1} A x = (A x)^\top B^{-1} (A x) > 0$ for $x \neq 0$); (iv)~every global Riemannian symmetric space $(M, g)$ under geodesic point reflection $\Sym_a(b)$, where $\Sym_a^2 = \id_M$ by definition~\cite{loos1969symmetric}; and (v)~every involutory rack or Takasaki kei~\cite{loos1969symmetric} (note that Definition~\ref{def:left_involutive} does \emph{not} even require idempotence $a \ominus a = a$ or self-distributivity $a \ominus (b \ominus c) = (a \ominus b) \ominus (a \ominus c)$!).
+
+\begin{theorem}[Necessary and Sufficient Characterization of Lossless Difference Pyramids]
+\label{thm:iff_magma}
+For any magma $(M, \ominus)$, the difference pyramid $\cS_\ominus : M^d \to M^d$ is an involution on $M^d$ for all $d \ge 1$ ($\cS_\ominus(\cS_\ominus(v)) = v$ for all finite lists $v$) \emph{if and only if} $(M, \ominus)$ is left-involutive ($a \ominus (a \ominus b) = b$ for all $a, b \in M$).
+\end{theorem}
+
+\begin{proof}
+For necessity ($\Rightarrow$), evaluate $\cS_\ominus$ at $d = 2$ on $[a, b]$: by~\eqref{eq:sierpinski_def}, $\Delta_\ominus([a, b]) = [a \ominus b]$, so $\cS_\ominus([a, b]) = [a, a \ominus b]$ and $\cS_\ominus(\cS_\ominus([a, b])) = [a, a \ominus (a \ominus b)]$. Equating second coordinates with $[a, b]$ yields $a \ominus (a \ominus b) = b$.
+
+For sufficiency ($\Leftarrow$), we first prove the flat-connection commutation identity
+\begin{equation}
+\label{eq:flat_comm}
+\Delta_\ominus\big(\cS_\ominus(a :: v)\big) \;=\; \cS_\ominus(v) \qquad \forall\, a \in M,\; \forall\, v \in M^n
+\end{equation}
+by induction on $n = |v|$. At $n = 0$ ($v = []$), both sides equal $[]$. For $n + 1$ with $v = b :: \mathrm{rest}$, expand~\eqref{eq:sierpinski_def} twice:
+\[
+\cS_\ominus(a :: b :: \mathrm{rest}) \;=\; a :: \cS_\ominus\big((a \ominus b) :: u\big) \;=\; a :: (a \ominus b) :: \cS_\ominus\big(\Delta_\ominus((a \ominus b) :: u)\big),
+\]
+where $u := \Delta_\ominus(b :: \mathrm{rest})$ has length $n$. Applying $\Delta_\ominus$ to the right-hand side produces leading entry $a \ominus (a \ominus b) = b$ by~\eqref{eq:left_involutive}, followed by
+\[
+\Delta_\ominus\Big((a \ominus b) :: \cS_\ominus\big(\Delta_\ominus((a \ominus b) :: u)\big)\Big) \;=\; \Delta_\ominus\Big(\cS_\ominus\big((a \ominus b) :: u\big)\Big) \;=\; \cS_\ominus(u),
+\]
+where the second equality applies the induction hypothesis of~\eqref{eq:flat_comm} to $u$ of length $n$ with head $a \ominus b$. Thus $\Delta_\ominus(\cS_\ominus(a :: b :: \mathrm{rest})) = b :: \cS_\ominus(\Delta_\ominus(b :: \mathrm{rest})) = \cS_\ominus(b :: \mathrm{rest})$, completing~\eqref{eq:flat_comm}. Now $\cS_\ominus(\cS_\ominus(v)) = v$ follows immediately by induction on $|v|$: for $v = []$ it is trivial, and for $a :: \mathrm{rest}$,
+\[
+\cS_\ominus\big(\cS_\ominus(a :: \mathrm{rest})\big) \;=\; a :: \cS_\ominus\Big(\Delta_\ominus\big(\cS_\ominus(a :: \mathrm{rest})\big)\Big) \;=\; a :: \cS_\ominus\big(\cS_\ominus(\mathrm{rest})\big) \;=\; a :: \mathrm{rest}
+\]
+by~\eqref{eq:flat_comm} and the induction hypothesis. Both directions are mechanized in Lean Leaf~1 (\texttt{universal\_\allowbreak magma\_\allowbreak sierpinski\_\allowbreak involutive} and \texttt{sierpinski\_\allowbreak involutive\_\allowbreak iff\_\allowbreak left\_\allowbreak involutive}).
+\end{proof}
+
+\begin{theorem}[Symmetry Dichotomy: Invariance-to-Apex Localization vs.\ Homomorphism Equivariance]
+\label{thm:symmetry_dichotomy}
+Let $(M, \ominus_M)$ and $(N, \ominus_N)$ be magmas.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Difference-invariant shifts localize to apex $0$:} If $\tau : M \to M$ satisfies $\tau(a) \ominus_M \tau(b) = a \ominus_M b$ for all $a, b \in M$ (for example, translation $\tau(x) = x + g$ on any abelian group $(A, -)$ or complementation $\tau(x) = \neg x$ on $(\F_2^m, \oplus)$), then for every $v = (v_0, \dots, v_{d-1}) \in M^d$ ($d \ge 1$),
+\[
+\cS_{\ominus_M}\big(\tau(v_0), \dots, \tau(v_{d-1})\big) \;=\; \big(\tau(y_0), y_1, \dots, y_{d-1}\big), \qquad y := \cS_{\ominus_M}(v).
+\]
+\item \textbf{Magma homomorphisms and Riemannian isometries act equivariantly:} If $\phi : M \to N$ satisfies $\phi(a \ominus_M b) = \phi(a) \ominus_N \phi(b)$ for all $a, b \in M$, then $\cS_{\ominus_N}(\phi(v_0), \dots, \phi(v_{d-1})) = (\phi(y_0), \dots, \phi(y_{d-1}))$, and the same componentwise equivariance holds for the butterfly $\cB_\ominus^{(k)}$ and geodesic Haar transform $\cH_\ominus^{(k)}$ of Sections~\ref{sec:conditioning} and~\ref{sec:haar}. In particular:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item On any non-abelian group $(G, a b^{-1} a)$, both left translations $L_g(x) = g x$ and right translations $R_h(x) = x h$ are magma automorphisms: $(g a)(g b)^{-1}(g a) = g(a b^{-1} a)$ and $(a h)(b h)^{-1}(a h) = (a b^{-1} a) h$.
+\item On $(\SPD(n), A B^{-1} A)$, every congruence $\phi_Q(P) = Q P Q^\top$ ($Q \in \GL(n, \R)$) and matrix inversion $\iota(P) = P^{-1}$ are magma automorphisms: $(Q A Q^\top)(Q B Q^\top)^{-1}(Q A Q^\top) = Q(A B^{-1} A)Q^\top$ and $(A B^{-1} A)^{-1} = A^{-1}(B^{-1})^{-1}A^{-1}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\tau(a) \ominus_M \tau(b) = a \ominus_M b$ implies $\Delta_{\ominus_M}(\tau(v_0), \dots, \tau(v_{d-1})) = \Delta_{\ominus_M}(v)$, so by~\eqref{eq:sierpinski_def} the head becomes $\tau(v_0) = \tau(y_0)$ while the tail $\cS_{\ominus_M}(\Delta_{\ominus_M}(v)) = (y_1, \dots, y_{d-1})$ is unchanged (Lean Leaf~1, \texttt{invariance\_\allowbreak localizes\_\allowbreak to\_\allowbreak apex}). For~(2), $\phi(a \ominus_M b) = \phi(a) \ominus_N \phi(b)$ implies $\phi$ commutes with $\Delta_\ominus$ and componentwise zipping \texttt{zipOp}, whence induction gives equivariance across all pyramid, butterfly, and Haar levels (Lean Leaf~1, \texttt{homomorphism\_\allowbreak equivariance\_\allowbreak sierpinski}). The $G \times G$ and $\GL(n, \R)$ identities follow by direct associative cancellation $(g b)^{-1} = b^{-1} g^{-1}$ and $(Q B Q^\top)^{-1} =\allowbreak Q^{-\top} B^{-1} Q^{-1}$. Lean Leaf~1 also certifies non-abelian $S_3$ involution and left-translation equivariance by kernel reflection (\texttt{nonabelian\_\allowbreak S3\_\allowbreak sierpinski\_\allowbreak involution\_\allowbreak certified}).
+\end{proof}
+
+\section{The \texorpdfstring{$3^{d-1}$}{3\^(d-1)} Tangent Conditioning Instability and Non-Abelian Butterflies}
+\label{sec:conditioning}
+
+Theorem~\ref{thm:iff_magma} guarantees that $\cS_\ominus$ is algebraically lossless over exact symbolic representations (such as finite groups $S_3$ or $\GL_2(\F_{11})$). Yet when $\cS_\ominus$ is evaluated in IEEE-754 \texttt{float64} arithmetic on smooth manifolds $\SO(3)$ or $\SPD(3)$, reconstruction fails completely by $d = 32$ to $64$ on $\SO(3)$ and already at $d = 8$ on $\SPD(3)$ (Table~\ref{tab:manifold_float64}). Theorem~\ref{thm:tangent_3d} explains this phenomenon from first principles.
+
+\begin{theorem}[Tangent Differential $2\,\delta a - \delta b$ and Exact $3^{d-1}$ Blow-Up]
+\label{thm:tangent_3d}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Let $M$ be a smooth manifold and $\ominus : M \times M \to M$ a $C^1$ binary operation satisfying $p \ominus p = p$ and $a \ominus (a \ominus b) = b$ for all $p, a, b \in M$, such that at $p \in M$ the geodesic symmetry $s_p(b) := p \ominus b$ has differential $(ds_p)_p = -I_{T_p M}$. Then the total differential of $\ominus$ at $(p, p)$ is uniquely forced to be the Takasaki linear reflection
+\begin{equation}
+\label{eq:tangent_2a_b}
+d(\ominus)_{(p,p)}[\delta a, \delta b] \;=\; 2\,\delta a - \delta b \qquad \forall\, \delta a, \delta b \in T_p M.
+\end{equation}
+\item Equip $M_{\mathrm{lin}} := \Z$ (or any normed space $V \neq \{0\}$) with the linearized operation $a \ominus_{\mathrm{lin}} b := 2a - b$. For every dimension $d \ge 1$, the sequential difference pyramid $\cS_{2a-b} : \Z^d \to \Z^d$ has exact $\ell_\infty \to \ell_\infty$ operator norm
+\begin{equation}
+\label{eq:seq_3_pow}
+\max_{v \in \{-1, +1\}^d} \big\|\cS_{2a-b}(v)\big\|_\infty \;=\; 3^{d-1},
+\end{equation}
+attained at the last coordinate $(\cS_{2a-b}(u^{(d)}))_{d-1} = \pm 3^{d-1}$ by the alternating unit vector $u^{(d)}_i = (-1)^i \in \{-1, +1\}^d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), write $D_1 := \partial_a(\ominus)_{(p,p)}$ and $D_2 := \partial_b(\ominus)_{(p,p)} = (ds_p)_p = -I_{T_p M}$. Differentiating the diagonal identity $\delta(p) := p \ominus p = p$ along any tangent vector $v \in T_p M$ by the chain rule gives $D_1(v) + D_2(v) = v$, whence $D_1 = I - D_2 = I - (-I) = 2I_{T_p M}$, proving~\eqref{eq:tangent_2a_b}. (Concretely, differentiating $A B^{-1} A$ at $A = B = P$ using $d(B^{-1}) = -B^{-1}(dB)B^{-1}$ gives $(dA)P^{-1}P - P P^{-1}(dB)P^{-1}P + P P^{-1}(dA) = 2\,dA - dB$.)
+
+For~(2), $|2a - b| \le 2|a| + |b| \le 3\max(|a|, |b|)$ implies by induction on pyramid level $r$ ($0 \le r \le d - 1$) that $\|v^{(r)}\|_\infty \le 3^r \|v^{(0)}\|_\infty \le 3^{d-1}\|v\|_\infty$. Conversely, on the scaled alternating sequence $u_i = (-1)^i m$ ($m \ge 1$), every adjacent step computes $2((-1)^i m) - ((-1)^{i+1} m) = (-1)^i (3m)$, multiplying every coordinate's magnitude by $3$ while preserving alternating signs! After $d - 1$ difference levels, the final apex coordinate has exact magnitude $3^{d-1} m$ ($3^{d-1}$ for $m = 1$, mechanized in Lean Leaf~3 as \texttt{sequential\_sierpinski\_exponential\_3\_pow\_blowup}).
+\end{proof}
+
+\begin{remark}[Exact \texttt{float64} precision collapse threshold]
+Because IEEE-754 double precision carries $53$ mantissa bits ($2^{53} \approx 9.01 \times 10^{15}$) and $3^{34} \approx 1.67 \times 10^{16} > 2^{53}$, sequential $\cS_\ominus$ loses all $53$ bits of mantissa precision by $d \approx 35$ even on compact $\SO(3)$ (and much earlier on non-compact $\SPD(3)$, where doubling log-eigenvalues $x \mapsto 2x - y$ drives eigenvalues past $\exp(\pm 709)$ into \texttt{float64} overflow/underflow singularity!).
+\end{remark}
+
+To eliminate this $3^{d-1}$ cascade while reducing the operation count from $\frac{d(d-1)}{2} = \Theta(d^2)$ to $\frac{1}{2}d\log_2 d = \Theta(d \log d)$, we introduce a stage-reversed divide-and-conquer butterfly over arbitrary left-involutive magmas. For $u, w \in M^m$, write $u \odot_\ominus w := (u_0 \ominus w_0, \dots, u_{m-1} \ominus w_{m-1})$.
+
+\begin{definition}[Stage-Reversed Non-Abelian Butterfly $\cB_\ominus^{(k)}$]
+\label{def:butterfly}
+For $k \ge 0$ and $d = 2^k$, define $\cB_{\mathrm{fwd},\ominus}^{(k)}, \cB_{\mathrm{inv},\ominus}^{(k)} : M^{2^k} \to M^{2^k}$ recursively by $\cB_{\mathrm{fwd},\ominus}^{(0)}(v) = v$, $\cB_{\mathrm{inv},\ominus}^{(0)}(w) = w$, and for $k + 1$:
+\begin{align}
+\label{eq:bfly_fwd}
+\cB_{\mathrm{fwd},\ominus}^{(k+1)}(L \mathbin{++} R) &\;:=\; \cB_{\mathrm{fwd},\ominus}^{(k)}(L) \;\mathbin{++}\; \cB_{\mathrm{fwd},\ominus}^{(k)}\big(L \odot_\ominus R\big) && (L, R \in M^{2^k}),\\
+\label{eq:bfly_inv}
+\cB_{\mathrm{inv},\ominus}^{(k+1)}(W_L \mathbin{++} W_R) &\;:=\; L \;\mathbin{++}\; \big(L \odot_\ominus R'\big), \quad L := \cB_{\mathrm{inv},\ominus}^{(k)}(W_L),\; R' := \cB_{\mathrm{inv},\ominus}^{(k)}(W_R).
+\end{align}
+\end{definition}
+
+Note why $\cB_{\mathrm{fwd},\ominus}^{(k)} \neq \cB_{\mathrm{inv},\ominus}^{(k)}$ whenever $\ominus$ is non-associative or non-commutative: $\cB_{\mathrm{fwd},\ominus}^{(k+1)}$ applies $L \odot_\ominus R$ \emph{before} recursing on the sub-blocks, so the exact inverse must invert the sub-blocks \emph{first} to recover $L$ and $R' = L \odot_\ominus R$, and only then cancel $L \odot_\ominus (L \odot_\ominus R) = R$ at the outer stage.
+
+\begin{theorem}[Non-Abelian Butterfly Bijection and Sharp $3^k = d^{\log_2 3}$ Prouhet-Thue-Morse Norm]
+\label{thm:butterfly}
+Let $(M, \ominus)$ be any left-involutive magma ($a \ominus (a \ominus b) = b$) and $d = 2^k$ ($k \ge 0$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact two-sided bijection and complexity:} $\cB_{\mathrm{inv},\ominus}^{(k)}(\cB_{\mathrm{fwd},\ominus}^{(k)}(v)) = v$ and $\cB_{\mathrm{fwd},\ominus}^{(k)}(\cB_{\mathrm{inv},\ominus}^{(k)}(w)) = w$ for all $v, w \in M^{2^k}$. Both transforms execute exactly $k\,2^{k-1} = \frac{1}{2} d \log_2 d$ magma reflections, and every output coordinate has $\ominus$-nesting depth at most $k = \log_2 d$.
+\item \textbf{Sharp polynomial tangent conditioning:} On the linearized symmetric-space magma $(\Z, 2a - b)$, for every $v \in \Z^{2^k}$ with $\|v\|_\infty \le B$, $\|\cB_{\mathrm{fwd},2a-b}^{(k)}(v)\|_\infty \le 3^k B = d^{\log_2 3} B$ ($d^{1.58496\dots} B$), and equality is attained on $\{-1, +1\}^{2^k}$ by the Prouhet-Thue-Morse sequence $t^{(k)}_i := (-1)^{\pop(i)}$:
+\begin{equation}
+\label{eq:thuemorse_sharp}
+\max_{v \in \{-1, +1\}^{2^k}} \big\|\cB_{\mathrm{fwd},2a-b}^{(k)}(v)\big\|_\infty \;=\; \Big|\big(\cB_{\mathrm{fwd},2a-b}^{(k)}(t^{(k)})\big)_{2^k - 1}\Big| \;=\; 3^k \;=\; d^{\log_2 3}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), at $k = 0$ both compositions are the identity. Assuming both hold at $k$, let $v = L \mathbin{++} R$ with $|L| = |R| = 2^k$. By~\eqref{eq:bfly_fwd} and~\eqref{eq:bfly_inv}, $\cB_{\mathrm{inv},\ominus}^{(k)}(\cB_{\mathrm{fwd},\ominus}^{(k)}(L)) = L$ and $\cB_{\mathrm{inv},\ominus}^{(k)}(\cB_{\mathrm{fwd},\ominus}^{(k)}(L \odot_\ominus R)) = L \odot_\ominus R$, after which $L \odot_\ominus (L \odot_\ominus R) = R$ by coordinatewise left-involutivity~\eqref{eq:left_involutive}, recovering $L \mathbin{++} R = v$. Conversely, for $w = W_L \mathbin{++} W_R$, let $L = \cB_{\mathrm{inv},\ominus}^{(k)}(W_L)$ and $R' = \cB_{\mathrm{inv},\ominus}^{(k)}(W_R)$; applying $\cB_{\mathrm{fwd},\ominus}^{(k+1)}$ to $L \mathbin{++} (L \odot_\ominus R')$ computes $L \odot_\ominus (L \odot_\ominus R') = R'$ and then $\cB_{\mathrm{fwd},\ominus}^{(k)}(L) \mathbin{++} \cB_{\mathrm{fwd},\ominus}^{(k)}(R') = W_L \mathbin{++} W_R = w$ (mechanized in Lean Leaf~2 as \texttt{nonabelian\_butterfly\_bijection}). The operation count satisfies $N_0 = 0$ and $N_{k+1} = 2 N_k + 2^k \Rightarrow N_k = k 2^{k-1}$, and the circuit depth bound $\le \mathrm{base} + k$ follows by induction since $L$ enters at depth $\mathrm{base}$ and $L \odot_\ominus R$ enters at depth $\mathrm{base} + 1$ (Lean Leaf~2, \texttt{butterfly\_max\_depth\_le}).
+
+For~(2), $\|L \odot_{2a-b} R\|_\infty \le 3\max(\|L\|_\infty, \|R\|_\infty) \le 3B$, so induction on $k$ yields $\|\cB_{\mathrm{fwd},2a-b}^{(k)}(v)\|_\infty \le 3^k B$ (Lean Leaf~3, \texttt{butterfly\_linearized\_sym\_bound}). By definition of binary popcount, the Prouhet-Thue-Morse vector satisfies $t^{(0)} = [+1]$ and $t^{(k+1)} = t^{(k)} \mathbin{++} (-t^{(k)})$. Therefore its two halves have opposite signs at every coordinate: $t^{(k)} \odot_{2a-b} (-t^{(k)}) = 2 t^{(k)} - (-t^{(k)}) = 3 t^{(k)}$. By homogeneity of $2a - b$, $(\cB_{\mathrm{fwd},2a-b}^{(k+1)}(t^{(k+1)}))_{2^{k+1}-1} = (\cB_{\mathrm{fwd},2a-b}^{(k)}(3 t^{(k)}))_{2^k - 1} = 3^k \cdot 3 = 3^{k+1}$ (mechanized in Lean Leaf~3 as \texttt{thueMorse\_attains\_butterfly\_3\_pow\_k}).
+\end{proof}
+
+\section{Linear-Time \texorpdfstring{$O(d)$}{O(d)} Geodesic Haar Lifting and Manifold Benchmarks}
+\label{sec:haar}
+
+While the butterfly $\cB_\ominus^{(k)}$ collapses conditioning from $3^{d-1}$ to $3^k = d^{\log_2 3}$ ($729$ instead of $1.14 \times 10^{30}$ at $d = 64$), it acts globally across all $d$ modes like a Walsh-Hadamard transform in $\frac{1}{2} d \log_2 d$ operations. For spatially localized multi-resolution compression and linear $O(d)$ runtime, we construct a decimated Geodesic Haar wavelet lifting transform that recurses \emph{strictly on un-differenced even subsamples}.
+
+\begin{definition}[Decimated Geodesic Haar Wavelet Lifting $\cH_\ominus^{(k)}$]
+\label{def:haar}
+For $v = (v_0, \dots, v_{2m-1}) \in M^{2m}$, define $\mathrm{even}(v) := (v_0, v_2, \dots, v_{2m-2}) \in M^m$, $\mathrm{odd}(v) := (v_1, v_3, \dots, v_{2m-1}) \in M^m$, and $\mathrm{interleave}(e, o) := (e_0, o_0, \dots, e_{m-1}, o_{m-1}) \in M^{2m}$. Define $\cH_{\mathrm{fwd},\ominus}^{(k)}, \cH_{\mathrm{inv},\ominus}^{(k)} : M^{2^k} \to M^{2^k}$ recursively by $\cH_{\mathrm{fwd},\ominus}^{(0)}(v) = v$, $\cH_{\mathrm{inv},\ominus}^{(0)}(w) = w$, and for $k + 1$:
+\begin{align}
+\label{eq:haar_fwd}
+\cH_{\mathrm{fwd},\ominus}^{(k+1)}(v) &\;:=\; \cH_{\mathrm{fwd},\ominus}^{(k)}\big(\mathrm{even}(v)\big) \;\mathbin{++}\; \big(\mathrm{even}(v) \odot_\ominus \mathrm{odd}(v)\big),\\
+\label{eq:haar_inv}
+\cH_{\mathrm{inv},\ominus}^{(k+1)}(W_{\mathrm{coarse}} \mathbin{++} D_1) &\;:=\; \mathrm{interleave}\big(E,\; E \odot_\ominus D_1\big), \quad E := \cH_{\mathrm{inv},\ominus}^{(k)}(W_{\mathrm{coarse}}).
+\end{align}
+\end{definition}
+
+\begin{theorem}[Linear-Time Geodesic Haar Bijection and Constant Depth-$1$ Forward Conditioning]
+\label{thm:haar}
+Let $(M, \ominus)$ be any left-involutive magma and $d = 2^k$ ($k \ge 0$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact two-sided bijection and $d - 1$ reflection count:} $\cH_{\mathrm{inv},\ominus}^{(k)}(\cH_{\mathrm{fwd},\ominus}^{(k)}(v)) = v$ and $\cH_{\mathrm{fwd},\ominus}^{(k)}(\cH_{\mathrm{inv},\ominus}^{(k)}(w)) = w$ for all $v, w \in M^{2^k}$. Both the forward and inverse transforms execute \emph{exactly $2^k - 1 = d - 1$} magma reflections.
+\item \textbf{Constant depth-$1$ forward conditioning:} Starting from inputs at nesting depth $0$, the coarse apex coordinate $(\cH_{\mathrm{fwd},\ominus}^{(k)}(v))_0 = v_0$ has depth $0$ and \emph{every} detail coefficient across all $k$ dyadic scales has forward $\ominus$-nesting depth \emph{equal to $1$} (of the form $v_{2j \cdot 2^s} \ominus v_{(2j+1)\cdot 2^s}$). In particular, on $(\Z, 2a - b)$, $\|\cH_{\mathrm{fwd},2a-b}^{(k)}(v)\|_\infty \le 3\|v\|_\infty$ \emph{uniformly for all $k \ge 1$}, while $\cH_{\mathrm{inv},\ominus}^{(k)}$ has maximum nesting depth $k = \log_2 d$ and linearized norm $\le 3^k = d^{\log_2 3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), induction on $k$ using $\mathrm{interleave}(\mathrm{even}(v), \mathrm{odd}(v)) = v$, $\mathrm{even}(\mathrm{interleave}(E, O)) = E$, $\mathrm{odd}(\mathrm{interleave}(E, O)) = O$, and $E \odot_\ominus (E \odot_\ominus O) = O$ establishes both bijection identities (mechanized in Lean Leaf~4 as \texttt{nonabelian\_haar\_bijection}). Because $\cH_{\mathrm{fwd},\ominus}^{(k+1)}$ makes only \emph{one} recursive call of size $2^k$ plus $2^k$ detail reflections, the reflection count obeys $C_0 = 0$ and $C_{k+1} = C_k + 2^k$, whence $C_k + 1 = 2^k$, i.e.\ $C_k = 2^k - 1 = d - 1$ (Lean Leaf~4, \texttt{haar\_op\_count\_exact}).
+
+For~(2), if every coordinate of $v$ has depth $0$, then $\mathrm{even}(v)$ and $\mathrm{odd}(v)$ are pure coordinate subsamples and therefore also have depth $0$! Thus $\mathrm{even}(v) \odot_\ominus \mathrm{odd}(v)$ has depth $0 + 1 = 1$, and by induction on $k$, $\cH_{\mathrm{fwd},\ominus}^{(k)}(\mathrm{even}(v))$ has depth $\le 1$ across all coordinates (Lean Leaf~4, \texttt{haar\_forward\_depth\_le\_one}). Consequently, every forward detail coefficient applies $\ominus$ to two raw un-differenced input samples $(v_{2j \cdot 2^s}, v_{(2j+1)\cdot 2^s})$, bounding its linearized norm by $2|v_{2j \cdot 2^s}| + |v_{(2j+1)\cdot 2^s}| \le 3\|v\|_\infty$ independently of $k$. During top-down reconstruction~\eqref{eq:haar_inv}, each scale $s$ increments the maximum depth of $E$ by at most $1$ ($E \odot_\ominus D_1$ combines depth-$\le (k - 1)$ entries of $E$ with depth-$0$ stored details $D_1$), giving inverse depth $k = \log_2 d$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Asymptotic and exact finite-$d$ complexity comparison across $(M, \ominus)$ alongside IEEE-754 \texttt{float64} round-trip relative Frobenius reconstruction errors $\max_i \|\widehat{X}_i - X_i\|_F / \|X_i\|_F$ on compact non-abelian $\SO(3)$ and curved $\SPD(3)$ from \texttt{nonabelian\_\allowbreak symmetric\_\allowbreak space\_\allowbreak butterflies\_\allowbreak receipt.json} ($572$ verified checks).}
+\label{tab:manifold_float64}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Reflection Count / Tangent Norm} & \multicolumn{2}{c}{$\SO(3)$ \texttt{float64} Rel.\ Error} & \multicolumn{3}{c}{$\SPD(3)$ \texttt{float64} Rel.\ Error} \\
+\cmidrule(r){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+$d = 2^k$ & $\cS_\ominus$ & $\cB_\ominus^{(k)}$ & $\cH_\ominus^{(k)}$ (Fwd/Inv) & $\cS_\ominus$ & $\cH_\ominus^{(k)}$ & $\cS_\ominus$ & $\cB_\ominus^{(k)}$ & $\cH_\ominus^{(k)}$ \\
+\midrule
+$4$  & $6$ / $3^3$    & $4$ / $9$     & $3$ / $(3, 9)$     & $1.07\text{e-}15$ & $6.46\text{e-}16$ & $1.77\text{e-}15$ & $9.75\text{e-}16$ & $8.51\text{e-}16$ \\
+$8$  & $28$ / $3^7$   & $12$ / $27$   & $7$ / $(3, 27)$    & $1.59\text{e-}14$ & $7.34\text{e-}16$ & $1.45\text{e+}00$ & $2.31\text{e-}15$ & $9.49\text{e-}16$ \\
+$16$ & $120$ / $3^{15}$ & $32$ / $81$ & $15$ / $(3, 81)$   & $4.59\text{e-}10$ & $1.79\text{e-}15$ & \texttt{OVERFLOW} & $6.98\text{e-}15$ & $2.02\text{e-}15$ \\
+$32$ & $496$ / $3^{31}$ & $80$ / $243$ & $31$ / $(3, 243)$ & $8.40\text{e-}03$ & $3.58\text{e-}15$ & \texttt{OVERFLOW} & $1.48\text{e-}14$ & $3.92\text{e-}15$ \\
+$64$ & $2016$ / $3^{63}$ & $192$ / $729$ & $\mathbf{63}$ / $\mathbf{(3, 729)}$ & \texttt{OVERFLOW} & $\mathbf{4.73\textbf{e-}15}$ & \texttt{OVERFLOW} & $\mathbf{2.03\textbf{e-}14}$ & $\mathbf{9.02\textbf{e-}15}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Discussion of finite-group and IEEE-754 manifold experiments.}
+Our pure-stdlib verifier tests all three transforms across two complementary regimes:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact non-abelian finite matrix group $\GL_2(\F_{11})$ (order $13{,}200$):} Over $\GL_2(\F_{11})$, Loos reflection $A B^{-1} A$ is both non-commutative and non-associative, yet $\cS_\ominus$, $\cB_\ominus^{(k)}$, and $\cH_\ominus^{(k)}$ all reconstruct random group trajectories of lengths $d = 2$ to $64$ with zero bit errors and obey exact left-translation equivariance.
+\item \emph{IEEE-754 \texttt{float64} trajectories on $\SO(3)$ and $\SPD(3)$ (Table~\ref{tab:manifold_float64}):} On $\SO(3)$ ($\sigma = 0.45$ axis-angle increments), sequential $\cS_\ominus$ degrades from $1.07 \times 10^{-15}$ at $d = 4$ to $4.59 \times 10^{-10}$ at $d = 16$, $8.40 \times 10^{-3}$ at $d = 32$, and singular determinant overflow at $d = 64$; on $\SPD(3)$ ($\sigma = 0.015$ log-eigenvalue increments), $\cS_\ominus$ already suffers $145\%$ relative error at $d = 8$ and singular overflow for all $d \ge 16$. By contrast, at $d = 64$, $\cB_\ominus^{(6)}$ achieves $1.03 \times 10^{-14}$ on $\SO(3)$ and $2.03 \times 10^{-14}$ on $\SPD(3)$ in $192$ reflections, while linear-time $\cH_\ominus^{(6)}$ achieves $4.73 \times 10^{-15}$ on $\SO(3)$ and $9.02 \times 10^{-15}$ on $\SPD(3)$ in only $63$ reflections (using zero matrix logarithms or exponentials).
+\end{enumerate}
+
+\section{Five-Checker Zero-Import Lean 4.37.1 Formalization}
+\label{sec:lean}
+
+Every algebraic characterization, symmetry law, butterfly bijection, geodesic Haar bijection, operation count, circuit depth bound, and sharp linearized tangent norm of Sections~\ref{sec:magma} to~\ref{sec:haar} is mechanized in four standalone zero-import Lean~4.37.1~\cite{demoura2021lean4} leaves in \texttt{lean\_\allowbreak bundle/\allowbreak nonabelian\_\allowbreak symmetric\_\allowbreak space\_\allowbreak butterflies/}, verified with empty axiom list \texttt{[]} across \texttt{lean 4.37.1}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Zero-import Lean~4.37.1 formalization summary for Paper~LXIII (\texttt{lean\_bundle/}\allowbreak\texttt{nonabelian\_symmetric\_space\_butterflies/}). Every leaf satisfies $\le 250$ active non-comment LOC and passes all $5$ checkers with literal \texttt{[]} axioms.}
+\label{tab:lean62}
+\begin{tabular}{@{}lccc>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Leaf Module & LOC & Thms & Ax. & Key Exported Theorems \\
+\midrule
+\texttt{LeftInvolutiveMagmaSierpinski.lean} & $163$ & $5$ ($11$) & \texttt{[]} & \texttt{sierpinski\_\allowbreak involutive\_\allowbreak iff\_\allowbreak left\_\allowbreak involutive}, \texttt{invariance\_\allowbreak localizes\_\allowbreak to\_\allowbreak apex}, \texttt{homomorphism\_\allowbreak equivariance\_\allowbreak sierpinski}, \texttt{nonabelian\_\allowbreak S3\_\allowbreak sierpinski\_\allowbreak involution\_\allowbreak certified} \\
+\texttt{NonAbelianButterflyBijection.lean} & $189$ & $2$ ($18$) & \texttt{[]} & \texttt{nonabelian\_\allowbreak butterfly\_\allowbreak bijection}, \texttt{butterfly\_\allowbreak max\_\allowbreak depth\_\allowbreak le} \\
+\texttt{SymmetricSpaceTangentConditioning.lean} & $244$ & $3$ ($21$) & \texttt{[]} & \texttt{butterfly\_\allowbreak linearized\_\allowbreak sym\_\allowbreak bound}, \texttt{thueMorse\_\allowbreak attains\_\allowbreak butterfly\_\allowbreak 3\_\allowbreak pow\_\allowbreak k}, \texttt{sequential\_\allowbreak sierpinski\_\allowbreak exponential\_\allowbreak 3\_\allowbreak pow\_\allowbreak blowup} \\
+\texttt{LinearTimeGeodesicHaarLifting.lean} & $233$ & $3$ ($20$) & \texttt{[]} & \texttt{nonabelian\_haar\_bijection}, \texttt{haar\_op\_count\_exact}, \texttt{haar\_forward\_depth\_le\_one} \\
+\midrule
+\textbf{Total (4 Leaves)} & $\mathbf{829}$ & $\mathbf{13}$ ($\mathbf{70}$) & \texttt{[]} & \textbf{5/5 checkers PASS ($775$ \texttt{con-leche} declarations)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest formalization boundary.}
+The four Lean leaves mechanize the exact if-and-only-if left-involutive magma characterization of $\cS_\ominus$, difference-invariance apex localization, magma homomorphism equivariance, concrete non-abelian $S_3$ Loos core certification, two-sided bijectivity and logarithmic circuit depth of $\cB_\ominus^{(k)}$, the $3^k$ upper bound and exact Prouhet-Thue-Morse attainment vs.\ $3^{d-1}$ alternating sequential blow-up on $(\Z, 2a - b)$, and two-sided bijectivity, $2^k - 1$ reflection count, and depth-$\le 1$ forward conditioning of $\cH_\ominus^{(k)}$. The smooth chain-rule derivation of $d(\ominus)_{(p,p)}[\delta a, \delta b] = 2\,\delta a - \delta b$ on $C^1$ symmetric spaces (Theorem~\ref{thm:tangent_3d}(1)) is proved analytically in Section~\ref{sec:conditioning}, while the $\GL_2(\F_{11})$ and IEEE-754 \texttt{float64} $\SO(3)$/$\SPD(3)$ benchmarks are verified deterministically in \texttt{verify\_nonabelian\_symmetric\_space\_butterflies.py} ($572$ checks in $0.13\text{s}$).
+
+\begin{thebibliography}{99}
+
+\bibitem{bhatia2007positive}
+R.~Bhatia, \emph{Positive Definite Matrices}. Princeton University Press, 2007.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{Automated Deduction (CADE-28)}, Lecture Notes in Computer Science, vol.~12699, Springer, pp.~625 to 635, 2021.
+
+\bibitem{grohs2010stability}
+P.~Grohs and J.~Wallner, ``Definability and stability of multiscale decompositions for manifold-valued data,'' \emph{Journal of Franklin Institute}, vol.~349, no.~5, pp.~1648 to 1664, 2012.
+
+\bibitem{helgason2001differential}
+S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces}. Graduate Studies in Mathematics, vol.~34, American Mathematical Society, 2001.
+
+\bibitem{loos1969symmetric}
+O.~Loos, \emph{Symmetric Spaces~I: General Theory}. W.~A. Benjamin, New York, 1969.
+
+\bibitem{pennec2006riemannian}
+X.~Pennec, P.~Fillard, and N.~Ayache, ``A Riemannian framework for tensor computing,'' \emph{International Journal of Computer Vision}, vol.~66, no.~1, pp.~41 to 66, 2006.
+
+\bibitem{rahman2005multiscale}
+I.~U. Rahman, I.~Drori, V.~C. Stodden, D.~L. Donoho, and P.~Schr\"oder, ``Multiscale representations for manifold-valued data,'' \emph{Multiscale Modeling \& Simulation}, vol.~4, no.~4, pp.~1201 to 1232, 2005.
+
+\bibitem{sweldens1998lifting}
+W.~Sweldens, ``The lifting scheme: a construction of second generation wavelets,'' \emph{SIAM Journal on Mathematical Analysis}, vol.~29, no.~2, pp.~511 to 546, 1998.
+
+\bibitem{wallner2020geometric}
+J.~Wallner, ``Geometric multiscale analysis: a survey,'' in \emph{Handbook of Variational Methods for Nonlinear Geometric Data}, Springer, pp.~121 to 152, 2020.
+
+\end{thebibliography}
+\end{document}

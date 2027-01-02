@@ -1,0 +1,379 @@
+{
+  "paper": "Paper LXII",
+  "status": "PASS",
+  "total_checks": 7477,
+  "elapsed_sec": 2.718,
+  "lean_bundle": {
+    "module_count": 8,
+    "total_active_loc": 1552,
+    "max_active_loc": 248,
+    "exported_theorems": 23,
+    "total_theorems": 113,
+    "modules": [
+      {
+        "file": "CarryFirewallSpringScaleLinearization.lean",
+        "active_loc": 104,
+        "exported_theorems": 4,
+        "total_theorems": 6
+      },
+      {
+        "file": "HypercubeCarryAndPopcountRecurrence.lean",
+        "active_loc": 248,
+        "exported_theorems": 4,
+        "total_theorems": 20
+      },
+      {
+        "file": "LinearCoinWeighingHypercubeCeiling.lean",
+        "active_loc": 192,
+        "exported_theorems": 2,
+        "total_theorems": 18
+      },
+      {
+        "file": "OddEvenRadixParityBifurcation.lean",
+        "active_loc": 248,
+        "exported_theorems": 3,
+        "total_theorems": 17
+      },
+      {
+        "file": "RadixKummerAndCircularStepLaw.lean",
+        "active_loc": 171,
+        "exported_theorems": 2,
+        "total_theorems": 14
+      },
+      {
+        "file": "SharpBellmanAndJacobsthalAttainment.lean",
+        "active_loc": 244,
+        "exported_theorems": 3,
+        "total_theorems": 19
+      },
+      {
+        "file": "SuperLinearCarryCoinWeighing.lean",
+        "active_loc": 154,
+        "exported_theorems": 3,
+        "total_theorems": 4
+      },
+      {
+        "file": "WalkMomentAndBellmanClosedForm.lean",
+        "active_loc": 191,
+        "exported_theorems": 2,
+        "total_theorems": 15
+      }
+    ]
+  },
+  "part1_radix_autocorrelation_and_parity": {
+    "binary_table": [
+      {
+        "d": 1,
+        "jacobsthal_shift": 1,
+        "max_circular_diff_second_moment": 1.0,
+        "min_popcount_autocovariance": -0.25,
+        "min_popcount_autocorrelation": -1.0,
+        "carry_variance_at_jacobsthal": 0.25,
+        "linear_variance_ceiling": 0.25,
+        "variance_gain_over_linear": 1.0
+      },
+      {
+        "d": 2,
+        "jacobsthal_shift": 1,
+        "max_circular_diff_second_moment": 1.5,
+        "min_popcount_autocovariance": -0.25,
+        "min_popcount_autocorrelation": -0.5,
+        "carry_variance_at_jacobsthal": 0.6875,
+        "linear_variance_ceiling": 0.5,
+        "variance_gain_over_linear": 1.375
+      },
+      {
+        "d": 3,
+        "jacobsthal_shift": 5,
+        "max_circular_diff_second_moment": 2.25,
+        "min_popcount_autocovariance": -0.375,
+        "min_popcount_autocorrelation": -0.5,
+        "carry_variance_at_jacobsthal": 1.234375,
+        "linear_variance_ceiling": 0.75,
+        "variance_gain_over_linear": 1.645833
+      },
+      {
+        "d": 4,
+        "jacobsthal_shift": 5,
+        "max_circular_diff_second_moment": 2.875,
+        "min_popcount_autocovariance": -0.4375,
+        "min_popcount_autocorrelation": -0.4375,
+        "carry_variance_at_jacobsthal": 1.83984375,
+        "linear_variance_ceiling": 1.0,
+        "variance_gain_over_linear": 1.839844
+      },
+      {
+        "d": 5,
+        "jacobsthal_shift": 21,
+        "max_circular_diff_second_moment": 3.5625,
+        "min_popcount_autocovariance": -0.53125,
+        "min_popcount_autocorrelation": -0.425,
+        "carry_variance_at_jacobsthal": 2.4755859375,
+        "linear_variance_ceiling": 1.25,
+        "variance_gain_over_linear": 1.980469
+      },
+      {
+        "d": 6,
+        "jacobsthal_shift": 21,
+        "max_circular_diff_second_moment": 4.21875,
+        "min_popcount_autocovariance": -0.609375,
+        "min_popcount_autocorrelation": -0.40625,
+        "carry_variance_at_jacobsthal": 3.126708984375,
+        "linear_variance_ceiling": 1.5,
+        "variance_gain_over_linear": 2.084473
+      },
+      {
+        "d": 7,
+        "jacobsthal_shift": 85,
+        "max_circular_diff_second_moment": 4.890625,
+        "min_popcount_autocovariance": -0.6953125,
+        "min_popcount_autocorrelation": -0.397321,
+        "carry_variance_at_jacobsthal": 3.78558349609375,
+        "linear_variance_ceiling": 1.75,
+        "variance_gain_over_linear": 2.163191
+      },
+      {
+        "d": 8,
+        "jacobsthal_shift": 85,
+        "max_circular_diff_second_moment": 5.5546875,
+        "min_popcount_autocovariance": -0.77734375,
+        "min_popcount_autocorrelation": -0.388672,
+        "carry_variance_at_jacobsthal": 4.4483489990234375,
+        "linear_variance_ceiling": 2.0,
+        "variance_gain_over_linear": 2.224174
+      },
+      {
+        "d": 9,
+        "jacobsthal_shift": 341,
+        "max_circular_diff_second_moment": 6.22265625,
+        "min_popcount_autocovariance": -0.861328125,
+        "min_popcount_autocorrelation": -0.382812,
+        "carry_variance_at_jacobsthal": 5.113063812255859,
+        "linear_variance_ceiling": 2.25,
+        "variance_gain_over_linear": 2.272473
+      },
+      {
+        "d": 10,
+        "jacobsthal_shift": 341,
+        "max_circular_diff_second_moment": 6.888671875,
+        "min_popcount_autocovariance": -0.9443359375,
+        "min_popcount_autocorrelation": -0.377734,
+        "carry_variance_at_jacobsthal": 5.778754234313965,
+        "linear_variance_ceiling": 2.5,
+        "variance_gain_over_linear": 2.311502
+      }
+    ],
+    "radix_parity_table": [
+      {
+        "radix_b": 2,
+        "parity": "even",
+        "d16_max_variance_per_digit": 0.680555,
+        "asymptotic_min_autocorrelation": -0.333333,
+        "zero_boundary_defect": false
+      },
+      {
+        "radix_b": 3,
+        "parity": "odd",
+        "d16_max_variance_per_digit": 2.0,
+        "asymptotic_min_autocorrelation": -0.5,
+        "zero_boundary_defect": true
+      },
+      {
+        "radix_b": 4,
+        "parity": "even",
+        "d16_max_variance_per_digit": 3.62,
+        "asymptotic_min_autocorrelation": -0.44,
+        "zero_boundary_defect": false
+      },
+      {
+        "radix_b": 5,
+        "parity": "odd",
+        "d16_max_variance_per_digit": 6.0,
+        "asymptotic_min_autocorrelation": -0.5,
+        "zero_boundary_defect": true
+      },
+      {
+        "radix_b": 6,
+        "parity": "even",
+        "d16_max_variance_per_digit": 8.594388,
+        "asymptotic_min_autocorrelation": -0.469388,
+        "zero_boundary_defect": false
+      },
+      {
+        "radix_b": 7,
+        "parity": "odd",
+        "d16_max_variance_per_digit": 12.0,
+        "asymptotic_min_autocorrelation": -0.5,
+        "zero_boundary_defect": true
+      },
+      {
+        "radix_b": 8,
+        "parity": "even",
+        "d16_max_variance_per_digit": 15.580247,
+        "asymptotic_min_autocorrelation": -0.481481,
+        "zero_boundary_defect": false
+      },
+      {
+        "radix_b": 9,
+        "parity": "odd",
+        "d16_max_variance_per_digit": 20.0,
+        "asymptotic_min_autocorrelation": -0.5,
+        "zero_boundary_defect": true
+      }
+    ]
+  },
+  "part2_superlinear_carry_coin_weighing": {
+    "finite_Q_table": [
+      {
+        "Q_queries": 1,
+        "D_linear_exact": 1,
+        "linear_max_states": 2,
+        "D_carry_verified": 1,
+        "carry_verified_states": 2,
+        "state_capacity_ratio": 1.0,
+        "witness_masks": [
+          1
+        ]
+      },
+      {
+        "Q_queries": 2,
+        "D_linear_exact": 2,
+        "linear_max_states": 4,
+        "D_carry_verified": 2,
+        "carry_verified_states": 4,
+        "state_capacity_ratio": 1.0,
+        "witness_masks": [
+          1,
+          2
+        ]
+      },
+      {
+        "Q_queries": 3,
+        "D_linear_exact": 4,
+        "linear_max_states": 16,
+        "D_carry_verified": 4,
+        "carry_verified_states": 16,
+        "state_capacity_ratio": 1.0,
+        "witness_masks": [
+          13,
+          8,
+          3
+        ]
+      },
+      {
+        "Q_queries": 4,
+        "D_linear_exact": 5,
+        "linear_max_states": 32,
+        "D_carry_verified": 7,
+        "carry_verified_states": 128,
+        "state_capacity_ratio": 4.0,
+        "witness_masks": [
+          89,
+          99,
+          20,
+          78
+        ]
+      },
+      {
+        "Q_queries": 5,
+        "D_linear_exact": 8,
+        "linear_max_states": 256,
+        "D_carry_verified": 9,
+        "carry_verified_states": 512,
+        "state_capacity_ratio": 2.0,
+        "witness_masks": [
+          436,
+          127,
+          80,
+          154,
+          359
+        ]
+      }
+    ]
+  },
+  "part3_carry_firewall_and_runway_tomography": {
+    "tomography_table": [
+      {
+        "d_bits": 70,
+        "run_jump_queries_per_bit": 0.4914,
+        "lindstrom_firewall_queries_per_bit": 0.6514,
+        "programmable_runway_queries_per_bit": 0.6514,
+        "nonadaptive_asymptotic_2_over_log2d": 0.3263,
+        "adaptive_asymptotic_1_over_log2d": 0.1632,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 128,
+        "run_jump_queries_per_bit": 0.5141,
+        "lindstrom_firewall_queries_per_bit": 0.6195,
+        "programmable_runway_queries_per_bit": 0.6195,
+        "nonadaptive_asymptotic_2_over_log2d": 0.2857,
+        "adaptive_asymptotic_1_over_log2d": 0.1429,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 256,
+        "run_jump_queries_per_bit": 0.4809,
+        "lindstrom_firewall_queries_per_bit": 0.5789,
+        "programmable_runway_queries_per_bit": 0.5789,
+        "nonadaptive_asymptotic_2_over_log2d": 0.25,
+        "adaptive_asymptotic_1_over_log2d": 0.125,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 512,
+        "run_jump_queries_per_bit": 0.5125,
+        "lindstrom_firewall_queries_per_bit": 0.576,
+        "programmable_runway_queries_per_bit": 0.6182,
+        "nonadaptive_asymptotic_2_over_log2d": 0.2222,
+        "adaptive_asymptotic_1_over_log2d": 0.1111,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 1024,
+        "run_jump_queries_per_bit": 0.5047,
+        "lindstrom_firewall_queries_per_bit": 0.5232,
+        "programmable_runway_queries_per_bit": 0.5112,
+        "nonadaptive_asymptotic_2_over_log2d": 0.2,
+        "adaptive_asymptotic_1_over_log2d": 0.1,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 2048,
+        "run_jump_queries_per_bit": 0.5024,
+        "lindstrom_firewall_queries_per_bit": 0.4818,
+        "programmable_runway_queries_per_bit": 0.4387,
+        "nonadaptive_asymptotic_2_over_log2d": 0.1818,
+        "adaptive_asymptotic_1_over_log2d": 0.0909,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 4096,
+        "run_jump_queries_per_bit": 0.4975,
+        "lindstrom_firewall_queries_per_bit": 0.4444,
+        "programmable_runway_queries_per_bit": 0.3707,
+        "nonadaptive_asymptotic_2_over_log2d": 0.1667,
+        "adaptive_asymptotic_1_over_log2d": 0.0833,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 8192,
+        "run_jump_queries_per_bit": 0.4977,
+        "lindstrom_firewall_queries_per_bit": 0.4176,
+        "programmable_runway_queries_per_bit": 0.33,
+        "nonadaptive_asymptotic_2_over_log2d": 0.1538,
+        "adaptive_asymptotic_1_over_log2d": 0.0769,
+        "exact_100pct_recovery": true
+      },
+      {
+        "d_bits": 16384,
+        "run_jump_queries_per_bit": 0.4971,
+        "lindstrom_firewall_queries_per_bit": 0.3837,
+        "programmable_runway_queries_per_bit": 0.2811,
+        "nonadaptive_asymptotic_2_over_log2d": 0.1429,
+        "adaptive_asymptotic_1_over_log2d": 0.0714,
+        "exact_100pct_recovery": true
+      }
+    ]
+  }
+}

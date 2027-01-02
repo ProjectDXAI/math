@@ -1,0 +1,200 @@
+{
+  "paper": "Paper LXIII",
+  "status": "PASS",
+  "total_checks": 572,
+  "elapsed_sec": 0.295,
+  "lean_bundle": {
+    "module_count": 4,
+    "total_active_loc": 829,
+    "max_active_loc": 244,
+    "exported_theorems": 13,
+    "total_theorems": 70,
+    "modules": [
+      {
+        "file": "LeftInvolutiveMagmaSierpinski.lean",
+        "active_loc": 163,
+        "exported_theorems": 5,
+        "total_theorems": 11
+      },
+      {
+        "file": "LinearTimeGeodesicHaarLifting.lean",
+        "active_loc": 233,
+        "exported_theorems": 3,
+        "total_theorems": 20
+      },
+      {
+        "file": "NonAbelianButterflyBijection.lean",
+        "active_loc": 189,
+        "exported_theorems": 2,
+        "total_theorems": 18
+      },
+      {
+        "file": "SymmetricSpaceTangentConditioning.lean",
+        "active_loc": 244,
+        "exported_theorems": 3,
+        "total_theorems": 21
+      }
+    ]
+  },
+  "part1_finite_groups_and_tangent_norms": {
+    "gl2_f11_order": 13200,
+    "tangent_norm_table": [
+      {
+        "k": 1,
+        "d": 2,
+        "sierpinski_op_count": 1,
+        "butterfly_op_count": 1,
+        "haar_op_count": 1,
+        "sierpinski_exact_linf_norm_str": "3^1",
+        "butterfly_exact_linf_norm": 3,
+        "haar_forward_exact_linf_norm": 3
+      },
+      {
+        "k": 2,
+        "d": 4,
+        "sierpinski_op_count": 6,
+        "butterfly_op_count": 4,
+        "haar_op_count": 3,
+        "sierpinski_exact_linf_norm_str": "3^3",
+        "butterfly_exact_linf_norm": 9,
+        "haar_forward_exact_linf_norm": 3
+      },
+      {
+        "k": 3,
+        "d": 8,
+        "sierpinski_op_count": 28,
+        "butterfly_op_count": 12,
+        "haar_op_count": 7,
+        "sierpinski_exact_linf_norm_str": "3^7",
+        "butterfly_exact_linf_norm": 27,
+        "haar_forward_exact_linf_norm": 3
+      },
+      {
+        "k": 4,
+        "d": 16,
+        "sierpinski_op_count": 120,
+        "butterfly_op_count": 32,
+        "haar_op_count": 15,
+        "sierpinski_exact_linf_norm_str": "3^15",
+        "butterfly_exact_linf_norm": 81,
+        "haar_forward_exact_linf_norm": 3
+      },
+      {
+        "k": 5,
+        "d": 32,
+        "sierpinski_op_count": 496,
+        "butterfly_op_count": 80,
+        "haar_op_count": 31,
+        "sierpinski_exact_linf_norm_str": "3^31",
+        "butterfly_exact_linf_norm": 243,
+        "haar_forward_exact_linf_norm": 3
+      },
+      {
+        "k": 6,
+        "d": 64,
+        "sierpinski_op_count": 2016,
+        "butterfly_op_count": 192,
+        "haar_op_count": 63,
+        "sierpinski_exact_linf_norm_str": "3^63",
+        "butterfly_exact_linf_norm": 729,
+        "haar_forward_exact_linf_norm": 3
+      },
+      {
+        "k": 7,
+        "d": 128,
+        "sierpinski_op_count": 8128,
+        "butterfly_op_count": 448,
+        "haar_op_count": 127,
+        "sierpinski_exact_linf_norm_str": "3^127",
+        "butterfly_exact_linf_norm": 2187,
+        "haar_forward_exact_linf_norm": 3
+      }
+    ]
+  },
+  "part2_manifold_float64_conditioning": {
+    "so3_table": [
+      {
+        "k": 2,
+        "d": 4,
+        "sierpinski_rel_error": 1.072225643643052e-15,
+        "sierpinski_status": "ACCURATE",
+        "butterfly_rel_error": 3.3173912477355955e-16,
+        "haar_rel_error": 6.460876612579211e-16
+      },
+      {
+        "k": 3,
+        "d": 8,
+        "sierpinski_rel_error": 1.5859884993005634e-14,
+        "sierpinski_status": "ACCURATE",
+        "butterfly_rel_error": 1.0190492755571725e-15,
+        "haar_rel_error": 7.338187872020388e-16
+      },
+      {
+        "k": 4,
+        "d": 16,
+        "sierpinski_rel_error": 4.593116672072739e-10,
+        "sierpinski_status": "ACCURATE",
+        "butterfly_rel_error": 1.4589509157393792e-15,
+        "haar_rel_error": 1.7876688044452067e-15
+      },
+      {
+        "k": 5,
+        "d": 32,
+        "sierpinski_rel_error": 0.008404406469264346,
+        "sierpinski_status": "PRECISION_COLLAPSE",
+        "butterfly_rel_error": 8.504385668400951e-15,
+        "haar_rel_error": 3.5805146393357076e-15
+      },
+      {
+        "k": 6,
+        "d": 64,
+        "sierpinski_rel_error": null,
+        "sierpinski_status": "SINGULAR_OVERFLOW",
+        "butterfly_rel_error": 1.0309521407089351e-14,
+        "haar_rel_error": 4.734312611363914e-15
+      }
+    ],
+    "spd3_table": [
+      {
+        "k": 2,
+        "d": 4,
+        "sierpinski_rel_error": 1.7728604578831145e-15,
+        "sierpinski_status": "ACCURATE",
+        "butterfly_rel_error": 9.75070630044128e-16,
+        "haar_rel_error": 8.514362625905856e-16
+      },
+      {
+        "k": 3,
+        "d": 8,
+        "sierpinski_rel_error": 1.4490525696143688,
+        "sierpinski_status": "PRECISION_COLLAPSE",
+        "butterfly_rel_error": 2.3102951539505055e-15,
+        "haar_rel_error": 9.486343263217209e-16
+      },
+      {
+        "k": 4,
+        "d": 16,
+        "sierpinski_rel_error": null,
+        "sierpinski_status": "SINGULAR_OVERFLOW",
+        "butterfly_rel_error": 6.977589562216446e-15,
+        "haar_rel_error": 2.0211480157071736e-15
+      },
+      {
+        "k": 5,
+        "d": 32,
+        "sierpinski_rel_error": null,
+        "sierpinski_status": "SINGULAR_OVERFLOW",
+        "butterfly_rel_error": 1.478809683980012e-14,
+        "haar_rel_error": 3.922741446043584e-15
+      },
+      {
+        "k": 6,
+        "d": 64,
+        "sierpinski_rel_error": null,
+        "sierpinski_status": "SINGULAR_OVERFLOW",
+        "butterfly_rel_error": 2.02708481817535e-14,
+        "haar_rel_error": 9.023178128176182e-15
+      }
+    ]
+  }
+}

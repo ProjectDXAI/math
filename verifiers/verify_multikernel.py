@@ -78,6 +78,8 @@ LEAN_PATTERNS = [
     "lean_bundle/superpolynomial_border_permanent_and_jets/*.lean",
     "lean_bundle/elliptic_miller_shift_cocycles/*.lean",
     "lean_bundle/fejer_lang_weil_character_deciders/*.lean",
+    "lean_bundle/radix_popcount_carry_coin_weighing/*.lean",
+    "lean_bundle/nonabelian_symmetric_space_butterflies/*.lean",
 ]
 
 # Exact legacy Paper I / II modules whose full transitive theorem export references
